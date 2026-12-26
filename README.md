@@ -33,3 +33,6 @@ Glossário pesquisável com conceitos, atributos, perícias, condições, combat
 ## v0.6.3
 Validação automática dos requisitos do catálogo, incluindo alternativas OR de Ameaçador, Atirador e Tiro Mortal; entradas específicas para arma predileta e característica das vantagens lendárias. O estágio futuro continua apenas prévia. 54 testes funcionais.
 
+
+## v0.6.4
+Nomes de raças centralizados; seletor de estágio com setas e cinco segmentos (prévia, sem conceder progressos); nome editável no cabeçalho, narrativa em seção própria; perícias em cartões compactos por atributo, mantendo descrições sob demanda.
