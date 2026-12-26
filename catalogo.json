@@ -4,805 +4,939 @@
       "id": "ambidestro",
       "name": "Ambidestro",
       "cat": "antecedente",
-      "req": "Novato, Agilidade d8+"
+      "req": "Novato, Agilidade d8+",
+      "effect": "Você usa a mão não dominante sem a penalidade habitual de −2. Empunhando duas armas, pode somar seus bônus de Aparar quando aplicáveis."
     },
     {
       "id": "antecedente-arcano",
       "name": "Antecedente Arcano",
       "cat": "antecedente",
-      "req": "Novato"
+      "req": "Novato",
+      "effect": "Escolha uma origem de poder (Magia, Milagres, Dom, Psiônicos ou Ciência Estranha, conforme o cenário). Ela abre acesso a poderes, Pontos de Poder e sua perícia arcana. Veja o capítulo de poderes."
     },
     {
       "id": "aristocrata",
       "name": "Aristocrata",
       "cat": "antecedente",
-      "req": "Novato"
+      "req": "Novato",
+      "effect": "Quem circula entre nobres e elites tem acesso a contatos privilegiados e bônus de +2 em Persuadir nas redes de contato da elite, além de +2 em Conhecimento Geral sobre seus costumes."
     },
     {
       "id": "atraente",
       "name": "Atraente",
       "cat": "antecedente",
-      "req": "Novato, Vigor d6+"
+      "req": "Novato, Vigor d6+",
+      "effect": "Quando o interlocutor se sente atraído pelo personagem, some +1 às rolagens de Performance e Persuadir."
     },
     {
       "id": "muito-atraente",
       "name": "Muito Atraente",
       "cat": "antecedente",
-      "req": "Novato, Atraente"
+      "req": "Novato, Atraente",
+      "effect": "Melhora Atraente: o bônus para Performance e Persuadir nessas situações passa a +2, não acumula com o anterior."
     },
     {
       "id": "brutamontes",
       "name": "Brutamontes",
       "cat": "antecedente",
-      "req": "Novato, Força d6+, Vigor d6+"
+      "req": "Novato, Força d6+, Vigor d6+",
+      "effect": "Atletismo passa a se vincular a Força, inclusive ao resistir. O alcance curto dos itens arremessados aumenta em um quadro; médio e longo acompanham a nova distância."
     },
     {
       "id": "carismatico",
       "name": "Carismático",
       "cat": "antecedente",
-      "req": "Novato, Espírito d8+"
+      "req": "Novato, Espírito d8+",
+      "effect": "Uma tentativa de Persuadir pode ser rerrolada gratuitamente. A rerrolagem segue as regras normais, inclusive falhas críticas."
     },
     {
       "id": "corajoso",
       "name": "Corajoso",
       "cat": "antecedente",
-      "req": "Novato, Espírito d6+"
+      "req": "Novato, Espírito d6+",
+      "effect": "Bônus de +2 para enfrentar Medo; reduza em 2 os resultados negativos da tabela de Medo."
     },
     {
       "id": "cura-rapida",
       "name": "Cura Rápida",
       "cat": "antecedente",
-      "req": "Novato, Vigor d8+"
+      "req": "Novato, Vigor d8+",
+      "effect": "Cura natural é mais frequente: teste a cada três dias, com +2 no teste de Vigor."
     },
     {
       "id": "famoso",
       "name": "Famoso",
       "cat": "antecedente",
-      "req": "Novato"
+      "req": "Novato",
+      "effect": "Quando reconhecido, ganha +1 em Persuadir e normalmente recebe duas vezes o cachê de Performance."
     },
     {
       "id": "muito-famoso",
       "name": "Muito Famoso",
       "cat": "antecedente",
-      "req": "Experiente, Famoso"
+      "req": "Experiente, Famoso",
+      "effect": "Substitui Famoso: reconhecimento dá +2 em Persuadir; apresentações podem render cinco vezes o pagamento habitual ou mais."
     },
     {
       "id": "furioso",
       "name": "Furioso",
       "cat": "antecedente",
-      "req": "Novato"
+      "req": "Novato",
+      "effect": "A fúria pode surgir após Abalado ou Ferido. Em fúria, exige ataques selvagens corpo a corpo, eleva Força um dado e Resistência em 2, ignora um nível de Ferimento; falha crítica pode atingir alvo errado. A cada cinco rodadas recebe Fadiga; Astúcia −2 pode encerrá-la."
     },
     {
       "id": "impulso",
       "name": "Impulso",
       "cat": "antecedente",
-      "req": "Novato, Espírito d8+"
+      "req": "Novato, Espírito d8+",
+      "effect": "Se gastar um Bene para rerrolar uma Característica, acrescente +2 à nova rolagem."
     },
     {
       "id": "ligeiro",
       "name": "Ligeiro",
       "cat": "antecedente",
-      "req": "Novato, Agilidade d6+"
+      "req": "Novato, Agilidade d6+",
+      "effect": "Movimentação aumenta dois quadros e o dado de corrida sobe um passo."
     },
     {
       "id": "linguista",
       "name": "Linguista",
       "cat": "antecedente",
-      "req": "Novato, Astúcia d6+"
+      "req": "Novato, Astúcia d6+",
+      "effect": "Conhece vários idiomas em d6: quantidade igual à metade do dado de Astúcia. Escolha os idiomas com o mestre."
     },
     {
       "id": "musculoso",
       "name": "Musculoso",
       "cat": "antecedente",
-      "req": "Novato, Força d6+, Vigor d6+"
+      "req": "Novato, Força d6+, Vigor d6+",
+      "effect": "Tamanho e Resistência aumentam 1; considere Força um dado acima para requisitos mínimos de equipamento e carga."
     },
     {
       "id": "prontidao",
       "name": "Prontidão",
       "cat": "antecedente",
-      "req": "Novato"
+      "req": "Novato",
+      "effect": "Acrescente +2 a Perceber para detectar detalhes, perigos e outras situações cabíveis."
     },
     {
       "id": "rapido",
       "name": "Rápido",
       "cat": "antecedente",
-      "req": "Novato, Agilidade d8+"
+      "req": "Novato, Agilidade d8+",
+      "effect": "Em iniciativa, pode descartar cartas de valor 5 ou inferior e sacar outra."
     },
     {
       "id": "resistencia-arcana",
       "name": "Resistência Arcana",
       "cat": "antecedente",
-      "req": "Novato, Espírito d8+"
+      "req": "Novato, Espírito d8+",
+      "effect": "Poderes direcionados ao herói sofrem −2 na perícia arcana, inclusive quando benéficos; reduz em 2 o dano mágico sofrido."
     },
     {
       "id": "resistencia-arcana-aprimorada",
       "name": "Resistência Arcana Aprimorada",
       "cat": "antecedente",
-      "req": "Novato, Resistência Arcana"
+      "req": "Novato, Resistência Arcana",
+      "effect": "Melhora Resistência Arcana: a penalidade dos poderes passa a −4 e o dano mágico é reduzido em 4."
     },
     {
       "id": "rico",
       "name": "Rico",
       "cat": "antecedente",
-      "req": "Novato"
+      "req": "Novato",
+      "effect": "Recursos iniciais são triplicados. Em cenários com renda, o livro sugere salário anual equivalente a $150 mil."
     },
     {
       "id": "podre-de-rico",
       "name": "Podre de Rico",
       "cat": "antecedente",
-      "req": "Novato, Rico"
+      "req": "Novato, Rico",
+      "effect": "Substitui Rico: cinco vezes os recursos iniciais e, quando aplicável, renda anual aproximada de $500 mil."
     },
     {
       "id": "sorte",
       "name": "Sorte",
       "cat": "antecedente",
-      "req": "Novato"
+      "req": "Novato",
+      "effect": "Comece cada sessão com um Bene adicional."
     },
     {
       "id": "sorte-grande",
       "name": "Sorte Grande",
       "cat": "antecedente",
-      "req": "Novato, Sorte"
+      "req": "Novato, Sorte",
+      "effect": "Substitui Sorte: comece com dois Benes adicionais, em vez de um."
     },
     {
       "id": "arma-predileta",
       "name": "Arma Predileta",
       "cat": "combate",
-      "req": "Novato, perícia com a arma escolhida em d8+"
+      "req": "Novato, perícia com a arma escolhida em d8+",
+      "effect": "Escolha uma arma e a perícia correspondente. Receba +1 no ataque com ela e +1 no Aparar quando preparada (se aplicável)."
     },
     {
       "id": "arma-predileta-aprimorada",
       "name": "Arma Predileta Aprimorada",
       "cat": "combate",
-      "req": "Experiente, Arma Predileta"
+      "req": "Experiente, Arma Predileta",
+      "effect": "Melhora Arma Predileta: os bônus de ataque e Aparar tornam-se +2."
     },
     {
       "id": "artista-marcial",
       "name": "Artista Marcial",
       "cat": "combate",
-      "req": "Novato, Lutar d6+"
+      "req": "Novato, Lutar d6+",
+      "effect": "Combate desarmado: +1 em Lutar, ataques naturais e dano adicional d4 (ou um passo maior se já houver dado semelhante)."
     },
     {
       "id": "guerreiro-marcial",
       "name": "Guerreiro Marcial",
       "cat": "combate",
-      "req": "Experiente, Artista Marcial"
+      "req": "Experiente, Artista Marcial",
+      "effect": "Melhora Artista Marcial: +2 em Lutar desarmado e aumenta o dado de dano desarmado."
     },
     {
       "id": "atacar-primeiro",
       "name": "Atacar Primeiro",
       "cat": "combate",
-      "req": "Novato, Agilidade d8+"
+      "req": "Novato, Agilidade d8+",
+      "effect": "Uma vez por turno, quando alguém entra no alcance, você pode efetuar um ataque livre de Lutar."
     },
     {
       "id": "atacar-primeiro-aprimorado",
       "name": "Atacar Primeiro Aprimorado",
       "cat": "combate",
-      "req": "Heroico, Atacar Primeiro"
+      "req": "Heroico, Atacar Primeiro",
+      "effect": "Atacar Primeiro pode reagir a até três inimigos entrando no alcance por turno."
     },
     {
       "id": "atirador",
       "name": "Atirador",
       "cat": "combate",
-      "req": "Experiente, Atletismo d8+ ou Atirar d8+"
+      "req": "Experiente, Atletismo d8+ ou Atirar d8+",
+      "effect": "Com ataque de Atirar ou arremesso, parado e com cadência 1, ignore até 2 pontos de penalidades especificadas ou some +1 na primeira rolagem."
     },
     {
       "id": "atirar-com-duas-armas",
       "name": "Atirar com Duas Armas",
       "cat": "combate",
-      "req": "Novato, Agilidade d8+"
+      "req": "Novato, Agilidade d8+",
+      "effect": "Pode atacar com uma segunda arma a distância na outra mão sem o modificador por ação múltipla correspondente. Penalidades de mão inábil ainda podem importar."
     },
     {
       "id": "bloquear",
       "name": "Bloquear",
       "cat": "combate",
-      "req": "Experiente, Lutar d8+"
+      "req": "Experiente, Lutar d8+",
+      "effect": "Some 1 ao Aparar e ignore um ponto do bônus de Agrupar dos adversários."
     },
     {
       "id": "bloquear-aprimorado",
       "name": "Bloquear Aprimorado",
       "cat": "combate",
-      "req": "Veterano, Bloquear"
+      "req": "Veterano, Bloquear",
+      "effect": "Melhora Bloquear: +2 no Aparar; neutraliza até dois pontos de Agrupar."
     },
     {
       "id": "brigao",
       "name": "Brigão",
       "cat": "combate",
-      "req": "Novato, Força d8+, Vigor d8+"
+      "req": "Novato, Força d8+, Vigor d8+",
+      "effect": "Some 1 à Resistência. Punhos passam a causar Força+d4 ou aumentam um dado quando combinados a capacidades semelhantes."
     },
     {
       "id": "calculista",
       "name": "Calculista",
       "cat": "combate",
-      "req": "Novato, Astúcia d8+"
+      "req": "Novato, Astúcia d8+",
+      "effect": "Quando a Carta de Ação vale 5 ou menos, ignore até dois pontos de penalidade em uma ação."
     },
     {
       "id": "contra-ataque",
       "name": "Contra-Ataque",
       "cat": "combate",
-      "req": "Experiente, Lutar d8+"
+      "req": "Experiente, Lutar d8+",
+      "effect": "Uma vez por turno, responda com um ataque livre a inimigo que errou uma rolagem de Lutar contra você."
     },
     {
       "id": "contra-ataque-aprimorado",
       "name": "Contra-Ataque Aprimorado",
       "cat": "combate",
-      "req": "Veterano, Contra-Ataque"
+      "req": "Veterano, Contra-Ataque",
+      "effect": "Melhora Contra-Ataque: permite reagir a até três ataques falhos por turno."
     },
     {
       "id": "corredor",
       "name": "Corredor",
       "cat": "combate",
-      "req": "Novato, Agilidade d8+, Atletismo d6+"
+      "req": "Novato, Agilidade d8+, Atletismo d6+",
+      "effect": "Ignora terreno difícil e recebe +2 em Atletismo ao escalar e nas perseguições."
     },
     {
       "id": "disparo-rapido",
       "name": "Disparo Rápido",
       "cat": "combate",
-      "req": "Experiente, Atirar d6+"
+      "req": "Experiente, Atirar d6+",
+      "effect": "Um ataque com Atirar por turno pode usar cadência de tiro um ponto maior."
     },
     {
       "id": "disparo-rapido-aprimorado",
       "name": "Disparo Rápido Aprimorado",
       "cat": "combate",
-      "req": "Veterano, Disparo Rápido"
+      "req": "Veterano, Disparo Rápido",
+      "effect": "Melhora Disparo Rápido: a cadência +1 pode beneficiar até dois ataques por turno."
     },
     {
       "id": "disparo-duplo",
       "name": "Disparo Duplo",
       "cat": "combate",
-      "req": "Experiente, Atirar d6+"
+      "req": "Experiente, Atirar d6+",
+      "effect": "Em disparo com cadência 1, acrescente +1 ao ataque e ao dano."
     },
     {
       "id": "duro-de-matar",
       "name": "Duro de Matar",
       "cat": "combate",
-      "req": "Novato, Espírito d8+"
+      "req": "Novato, Espírito d8+",
+      "effect": "Não aplique penalidades por Ferimento a testes de Vigor para evitar Sangramento."
     },
     {
       "id": "muito-duro-de-matar",
       "name": "Muito Duro de Matar",
       "cat": "combate",
-      "req": "Veterano, Duro de Matar"
+      "req": "Veterano, Duro de Matar",
+      "effect": "Se o herói morrer, o resultado de um dado pode permitir que sobreviva; consulte a condição exata no manual."
     },
     {
       "id": "esquiva",
       "name": "Esquiva",
       "cat": "combate",
-      "req": "Experiente, Agilidade d8+"
+      "req": "Experiente, Agilidade d8+",
+      "effect": "Ataques a distância contra você sofrem −2."
     },
     {
       "id": "esquiva-aprimorada",
       "name": "Esquiva Aprimorada",
       "cat": "combate",
-      "req": "Experiente, Esquiva"
+      "req": "Experiente, Esquiva",
+      "effect": "Além de Esquiva, acrescente +2 ao total de Evasão."
     },
     {
       "id": "finta",
       "name": "Finta",
       "cat": "combate",
-      "req": "Novato, Lutar d8+"
+      "req": "Novato, Lutar d8+",
+      "effect": "Ao usar Lutar em um Desafio, pode fazer o adversário resistir com Astúcia em vez de Agilidade."
     },
     {
       "id": "focado",
       "name": "Focado",
       "cat": "combate",
-      "req": "Experiente, Astúcia d8+"
+      "req": "Experiente, Astúcia d8+",
+      "effect": "Saque uma carta de iniciativa extra em cada rodada de combate e escolha uma."
     },
     {
       "id": "extremamente-focado",
       "name": "Extremamente Focado",
       "cat": "combate",
-      "req": "Experiente, Focado"
+      "req": "Experiente, Focado",
+      "effect": "Melhora Focado: saque duas cartas extras por rodada."
     },
     {
       "id": "frenesi",
       "name": "Frenesi",
       "cat": "combate",
-      "req": "Experiente, Lutar d8+"
+      "req": "Experiente, Lutar d8+",
+      "effect": "Um ataque corpo a corpo por turno pode usar um segundo dado de Lutar."
     },
     {
       "id": "frenesi-aprimorado",
       "name": "Frenesi Aprimorado",
       "cat": "combate",
-      "req": "Veterano, Frenesi"
+      "req": "Veterano, Frenesi",
+      "effect": "Melhora Frenesi: o segundo dado pode ser aplicado em dois ataques no turno."
     },
     {
       "id": "golpe-poderoso",
       "name": "Golpe Poderoso",
       "cat": "combate",
-      "req": "Carta Selvagem, Novato, Lutar d8+"
+      "req": "Carta Selvagem, Novato, Lutar d8+",
+      "effect": "Se sacar Curinga, dobre o dano do primeiro ataque bem-sucedido de Lutar naquela rodada."
     },
     {
       "id": "impiedoso",
       "name": "Impiedoso",
       "cat": "combate",
-      "req": "Experiente"
+      "req": "Experiente",
+      "effect": "Ao gastar um Bene para rerrolar dano, some +2."
     },
     {
       "id": "instinto-assassino",
       "name": "Instinto Assassino",
       "cat": "combate",
-      "req": "Experiente"
+      "req": "Experiente",
+      "effect": "Uma rerrolagem sem custo em qualquer Desafio iniciado pelo herói."
     },
     {
       "id": "lutador-improvisador",
       "name": "Lutador Improvisador",
       "cat": "combate",
-      "req": "Experiente, Astúcia d6+"
+      "req": "Experiente, Astúcia d6+",
+      "effect": "Remove a penalidade de −2 por atacar com arma improvisada."
     },
     {
       "id": "lutar-com-duas-armas",
       "name": "Lutar com Duas Armas",
       "cat": "combate",
-      "req": "Novato, Agilidade d8+"
+      "req": "Novato, Agilidade d8+",
+      "effect": "Pode atacar com uma segunda arma corpo a corpo na mão inábil sem a penalidade de ação múltipla correspondente."
     },
     {
       "id": "maos-firmes",
       "name": "Mãos Firmes",
       "cat": "combate",
-      "req": "Novato, Agilidade d8+"
+      "req": "Novato, Agilidade d8+",
+      "effect": "Remove penalidade de plataforma instável e reduz para −1 a penalidade de correr."
     },
     {
       "id": "matador-de-gigantes",
       "name": "Matador de Gigantes",
       "cat": "combate",
-      "req": "Veterano"
+      "req": "Veterano",
+      "effect": "Ataques contra criaturas de pelo menos três tamanhos acima causam +1d6 de dano."
     },
     {
       "id": "nervos-de-aco",
       "name": "Nervos de Aço",
       "cat": "combate",
-      "req": "Novato, Vigor d8+"
+      "req": "Novato, Vigor d8+",
+      "effect": "Ignore o primeiro nível de penalidade por Ferimento."
     },
     {
       "id": "nervos-de-aco-aprimorados",
       "name": "Nervos de Aço Aprimorados",
       "cat": "combate",
-      "req": "Novato, Nervos de Aço"
+      "req": "Novato, Nervos de Aço",
+      "effect": "Melhora Nervos de Aço: ignore dois níveis de penalidades por Ferimento."
     },
     {
       "id": "pugilista",
       "name": "Pugilista",
       "cat": "combate",
-      "req": "Experiente, Brigão"
+      "req": "Experiente, Brigão",
+      "effect": "Eleva o dado adicional de dano desarmado em um passo e dá outro +1 de Resistência."
     },
     {
       "id": "queixo-de-ferro",
       "name": "Queixo de Ferro",
       "cat": "combate",
-      "req": "Novato, Vigor d8+"
+      "req": "Novato, Vigor d8+",
+      "effect": "Recebe +2 nos testes de Vigor ou Absorção relacionados à prevenção de nocaute."
     },
     {
       "id": "reflexos-de-combate",
       "name": "Reflexos de Combate",
       "cat": "combate",
-      "req": "Experiente"
+      "req": "Experiente",
+      "effect": "Mais +2 em Espírito ao tentar sair de Abalado ou Atordoado."
     },
     {
       "id": "retirada",
       "name": "Retirada",
       "cat": "combate",
-      "req": "Novato, Agilidade d8+"
+      "req": "Novato, Agilidade d8+",
+      "effect": "Ao sair do combate corpo a corpo, um inimigo adjacente não pode atacar livremente."
     },
     {
       "id": "retirada-aprimorada",
       "name": "Retirada Aprimorada",
       "cat": "combate",
-      "req": "Experiente, Retirada"
+      "req": "Experiente, Retirada",
+      "effect": "Melhora Retirada: até três adversários adjacentes deixam de atacar livremente."
     },
     {
       "id": "rock-and-roll",
       "name": "Rock and Roll!",
       "cat": "combate",
-      "req": "Experiente, Atirar d8+"
+      "req": "Experiente, Atirar d8+",
+      "effect": "Parado, anula a penalidade de Recuo ao disparar com cadência 2 ou maior."
     },
     {
       "id": "tiro-mortal",
       "name": "Tiro Mortal",
       "cat": "combate",
-      "req": "Carta Selvagem, Novato, Atletismo ou Atirar d8+"
+      "req": "Carta Selvagem, Novato, Atletismo ou Atirar d8+",
+      "effect": "Se sacar Curinga, dobre o dano do primeiro ataque bem-sucedido de Atirar ou arremessar."
     },
     {
       "id": "varredura",
       "name": "Varredura",
       "cat": "combate",
-      "req": "Novato, Força d8+, Lutar d8+"
+      "req": "Novato, Força d8+, Lutar d8+",
+      "effect": "Uma vez por turno, Lutar com −2 para atingir os alvos ao alcance da arma, inclusive aliados."
     },
     {
       "id": "varredura-aprimorada",
       "name": "Varredura Aprimorada",
       "cat": "combate",
-      "req": "Veterano, Varredura"
+      "req": "Veterano, Varredura",
+      "effect": "Melhora Varredura: remove a penalidade de −2."
     },
     {
       "id": "campeao",
       "name": "Campeão",
       "cat": "estranhas",
-      "req": "Novato, Espírito d8+, Lutar d6+"
+      "req": "Novato, Espírito d8+, Lutar d6+",
+      "effect": "Some +2 ao dano contra seres sobrenaturais malignos."
     },
     {
       "id": "chi",
       "name": "Chi",
       "cat": "estranhas",
-      "req": "Veterano, Guerreiro Marcial"
+      "req": "Veterano, Guerreiro Marcial",
+      "effect": "Uma vez por luta, escolha rerrolar um ataque falho, obrigar o inimigo a rerrolar um ataque bem-sucedido ou somar +d6 ao dano desarmado."
     },
     {
       "id": "coragem-liquida",
       "name": "Coragem Líquida",
       "cat": "estranhas",
-      "req": "Novato, Vigor d8+"
+      "req": "Novato, Vigor d8+",
+      "effect": "Sob efeito de álcool, Vigor aumenta um passo e ignora um nível de Ferimento, com −1 em Agilidade, Astúcia e perícias vinculadas."
     },
     {
       "id": "curandeiro",
       "name": "Curandeiro",
       "cat": "estranhas",
-      "req": "Novato, Espírito d8+"
+      "req": "Novato, Espírito d8+",
+      "effect": "Some +2 em testes de Cura, inclusive cura realizada por poderes."
     },
     {
       "id": "elo-animal",
       "name": "Elo Animal",
       "cat": "estranhas",
-      "req": "Novato"
+      "req": "Novato",
+      "effect": "Pode gastar seus Benes para auxiliar animais sob seu controle."
     },
     {
       "id": "nocao-do-perigo",
       "name": "Noção do Perigo",
       "cat": "estranhas",
-      "req": "Novato"
+      "req": "Novato",
+      "effect": "Bônus de +2 em Perceber para antecipar emboscadas e perigos similares."
     },
     {
       "id": "senhor-das-feras",
       "name": "Senhor das Feras",
       "cat": "estranhas",
-      "req": "Novato, Espírito d8+"
+      "req": "Novato, Espírito d8+",
+      "effect": "Tenha um companheiro animal apropriado e facilidade de lidar com animais; defina a criatura com o mestre."
     },
     {
       "id": "sucateiro",
       "name": "Sucateiro",
       "cat": "estranhas",
-      "req": "Novato, Sorte"
+      "req": "Novato, Sorte",
+      "effect": "Uma vez por encontro, pode encontrar um objeto útil de acordo com a situação."
     },
     {
       "id": "comando",
       "name": "Comando",
       "cat": "liderança",
-      "req": "Novato, Astúcia d6+"
+      "req": "Novato, Astúcia d6+",
+      "effect": "Extras próximos no Raio de Comando recebem +1 ao tentar sair de Abalado ou Atordoado."
     },
     {
       "id": "presenca-de-comando",
       "name": "Presença de Comando",
       "cat": "liderança",
-      "req": "Experiente, Comando"
+      "req": "Experiente, Comando",
+      "effect": "Aumenta o Raio de Comando para 10 quadros."
     },
     {
       "id": "estrategista",
       "name": "Estrategista",
       "cat": "liderança",
-      "req": "Experiente, Astúcia d8+, Comando, Batalha d6+"
+      "req": "Experiente, Astúcia d8+, Comando, Batalha d6+",
+      "effect": "Saque uma carta de ação adicional que pode ser passada a um Extra aliado dentro do raio."
     },
     {
       "id": "mestre-estrategista",
       "name": "Mestre Estrategista",
       "cat": "liderança",
-      "req": "Veterano, Estrategista"
+      "req": "Veterano, Estrategista",
+      "effect": "Melhora Estrategista: duas cartas extras para distribuir."
     },
     {
       "id": "fervor",
       "name": "Fervor",
       "cat": "liderança",
-      "req": "Veterano, Espírito d8+, Comando"
+      "req": "Veterano, Espírito d8+, Comando",
+      "effect": "Extras no raio somam +1 aos danos de Lutar."
     },
     {
       "id": "inspirar",
       "name": "Inspirar",
       "cat": "liderança",
-      "req": "Experiente, Comando"
+      "req": "Experiente, Comando",
+      "effect": "Uma vez por turno, use Conhecimento Batalha para fornecer Suporte a uma Característica a aliados dentro do raio."
     },
     {
       "id": "lider-nato",
       "name": "Líder Nato",
       "cat": "liderança",
-      "req": "Experiente, Espírito d8+, Comando"
+      "req": "Experiente, Espírito d8+, Comando",
+      "effect": "Estende as vantagens de liderança a aliados Cartas Selvagens."
     },
     {
       "id": "mantenham-a-formacao",
       "name": "Mantenham a Formação!",
       "cat": "liderança",
-      "req": "Experiente, Astúcia d8+, Comando"
+      "req": "Experiente, Astúcia d8+, Comando",
+      "effect": "Extras dentro do Raio de Comando ganham +1 de Resistência."
     },
     {
       "id": "artifice",
       "name": "Artífice",
       "cat": "poder",
-      "req": "Experiente, Antecedente Arcano (qualquer um)"
+      "req": "Experiente, Antecedente Arcano (qualquer um)",
+      "effect": "Permite fabricar dispositivos arcanos para armazenar ou disponibilizar poderes."
     },
     {
       "id": "canalizacao",
       "name": "Canalização",
       "cat": "poder",
-      "req": "Experiente, Antecedente Arcano (qualquer um)"
+      "req": "Experiente, Antecedente Arcano (qualquer um)",
+      "effect": "Uma ampliação ao ativar o poder pode reduzir seu custo em 1 Ponto de Poder."
     },
     {
       "id": "concentracao",
       "name": "Concentração",
       "cat": "poder",
-      "req": "Experiente, Antecedente Arcano (qualquer um)"
+      "req": "Experiente, Antecedente Arcano (qualquer um)",
+      "effect": "Dobra a duração de poderes não instantâneos."
     },
     {
       "id": "drenar-a-alma",
       "name": "Drenar a Alma",
       "cat": "poder",
-      "req": "Experiente, Antecedente Arcano (qualquer um), perícia arcana d10+"
+      "req": "Experiente, Antecedente Arcano (qualquer um), perícia arcana d10+",
+      "effect": "Receba 5 Pontos de Poder ao aceitar um nível de Fadiga."
     },
     {
       "id": "engenhoqueiro",
       "name": "Engenhoqueiro",
       "cat": "poder",
-      "req": "Experiente, Antecedente Arcano (Ciência Estranha), Ciência Estranha d6+"
+      "req": "Experiente, Antecedente Arcano (Ciência Estranha), Ciência Estranha d6+",
+      "effect": "Gaste 3 Pontos de Poder para improvisar um aparelho que execute outro poder."
     },
     {
       "id": "esforco-extra",
       "name": "Esforço Extra",
       "cat": "poder",
-      "req": "Experiente, Antecedente Arcano (Dom), Foco d6+"
+      "req": "Experiente, Antecedente Arcano (Dom), Foco d6+",
+      "effect": "Gaste 1 Ponto de Poder para bônus +1 em Foco ou 3 para +2."
     },
     {
       "id": "guerreiro-sagrado-profano",
       "name": "Guerreiro Sagrado/ Profano",
       "cat": "poder",
-      "req": "Experiente, Antecedente Arcano (Milagres), Fé d6+"
+      "req": "Experiente, Antecedente Arcano (Milagres), Fé d6+",
+      "effect": "Converte Pontos de Poder em bônus de +1 a +4 em Absorção, um ponto por bônus."
     },
     {
       "id": "mago",
       "name": "Mago",
       "cat": "poder",
-      "req": "Experiente, Antecedente Arcano (Magia), Conjurar d6+"
+      "req": "Experiente, Antecedente Arcano (Magia), Conjurar d6+",
+      "effect": "Por um Ponto de Poder adicional, altere a Manifestação da magia conforme as regras."
     },
     {
       "id": "mentalista",
       "name": "Mentalista",
       "cat": "poder",
-      "req": "Experiente, Antecedente Arcano (Psiônicos), Psiônicos d6+"
+      "req": "Experiente, Antecedente Arcano (Psiônicos), Psiônicos d6+",
+      "effect": "Bônus de +2 em rolagens resistidas de Psiônicos."
     },
     {
       "id": "novos-poderes",
       "name": "Novos Poderes",
       "cat": "poder",
-      "req": "Novato, Antecedente Arcano (qualquer um)"
+      "req": "Novato, Antecedente Arcano (qualquer um)",
+      "effect": "Aprenda dois poderes adicionais disponíveis para sua origem e estágio."
     },
     {
       "id": "pontos-de-poder",
       "name": "Pontos de Poder",
       "cat": "poder",
-      "req": "Novato, Antecedente Arcano (qualquer um)"
+      "req": "Novato, Antecedente Arcano (qualquer um)",
+      "effect": "Receba 5 Pontos de Poder a mais. Só é adquirido uma vez a cada estágio."
     },
     {
       "id": "recarga-rapida",
       "name": "Recarga Rápida",
       "cat": "poder",
-      "req": "Experiente, Espírito d6+, Antecedente Arcano (qualquer um)"
+      "req": "Experiente, Espírito d6+, Antecedente Arcano (qualquer um)",
+      "effect": "Recupera 10 Pontos de Poder por hora."
     },
     {
       "id": "recarga-rapida-aprimorada",
       "name": "Recarga Rápida Aprimorada",
       "cat": "poder",
-      "req": "Veterano, Recarga Rápida"
+      "req": "Veterano, Recarga Rápida",
+      "effect": "Melhora Recarga Rápida: 20 Pontos de Poder por hora."
     },
     {
       "id": "surto-de-poder",
       "name": "Surto de Poder",
       "cat": "poder",
-      "req": "Carta Selvagem, Novato, Antecedente Arcano (qualquer um), perícia arcana d8+"
+      "req": "Carta Selvagem, Novato, Antecedente Arcano (qualquer um), perícia arcana d8+",
+      "effect": "Ao sacar Curinga em combate, recupere 10 Pontos de Poder."
     },
     {
       "id": "acrobata",
       "name": "Acrobata",
       "cat": "profissionais",
-      "req": "Novato, Agilidade d8+, Atletismo d8+"
+      "req": "Novato, Agilidade d8+, Atletismo d8+",
+      "effect": "Uma rerrolagem gratuita em Atletismo."
     },
     {
       "id": "as",
       "name": "Ás",
       "cat": "profissionais",
-      "req": "Novato, Agilidade d8+"
+      "req": "Novato, Agilidade d8+",
+      "effect": "Pilotos/condutores podem gastar Benes para absorver dano do veículo e ignorar até dois pontos das penalidades pertinentes."
     },
     {
       "id": "assassino",
       "name": "Assassino",
       "cat": "profissionais",
-      "req": "Novato, Agilidade d8+, Lutar d6+, Furtividade d8+"
+      "req": "Novato, Agilidade d8+, Lutar d6+, Furtividade d8+",
+      "effect": "Some +2 ao dano contra adversários Vulneráveis ou em situação de Finalização."
     },
     {
       "id": "combatente-acrobata",
       "name": "Combatente Acrobata",
       "cat": "profissionais",
-      "req": "Experiente, Acrobata"
+      "req": "Experiente, Acrobata",
+      "effect": "Ataques contra você, corpo a corpo ou distantes, sofrem −1."
     },
     {
       "id": "erudito",
       "name": "Erudito",
       "cat": "profissionais",
-      "req": "Novato, Pesquisar d8+"
+      "req": "Novato, Pesquisar d8+",
+      "effect": "Escolha uma perícia de conhecimento: recebe +2 nela."
     },
     {
       "id": "investigador",
       "name": "Investigador",
       "cat": "profissionais",
-      "req": "Novato, Astúcia d8+, Pesquisar d8+"
+      "req": "Novato, Astúcia d8+, Pesquisar d8+",
+      "effect": "Bônus de +2 em Pesquisar e em certos testes de Perceber."
     },
     {
       "id": "ladrao",
       "name": "Ladrão",
       "cat": "profissionais",
-      "req": "Novato, Agilidade d8+, Furtividade d6+, Ladinagem d6+"
+      "req": "Novato, Agilidade d8+, Furtividade d6+, Ladinagem d6+",
+      "effect": "Bônus de +1 em Ladinagem, escalada por Atletismo e Furtividade urbana."
     },
     {
       "id": "mateiro",
       "name": "Mateiro",
       "cat": "profissionais",
-      "req": "Novato, Espírito d6+, Sobrevivência d8+"
+      "req": "Novato, Espírito d6+, Sobrevivência d8+",
+      "effect": "Bônus de +2 em Sobrevivência e Furtividade em ambientes naturais."
     },
     {
       "id": "mcgyver",
       "name": "McGyver",
       "cat": "profissionais",
-      "req": "Novato, Astúcia d6+, Perceber d8+, Consertar d6+"
+      "req": "Novato, Astúcia d6+, Perceber d8+, Consertar d6+",
+      "effect": "Constrói dispositivos improvisados com sucata; o mestre avalia componentes e efeito."
     },
     {
       "id": "pau-pra-toda-obra",
       "name": "Pau Pra Toda Obra",
       "cat": "profissionais",
-      "req": "Novato, Astúcia d10+"
+      "req": "Novato, Astúcia d10+",
+      "effect": "Pode improvisar uma perícia que não possui em d4 ou d6 com ampliação, até substituir a habilidade."
     },
     {
       "id": "senhor-conserta-tudo",
       "name": "Senhor Conserta Tudo",
       "cat": "profissionais",
-      "req": "Novato, Consertar d8+"
+      "req": "Novato, Consertar d8+",
+      "effect": "Some +2 em Consertar; com ampliação, o reparo leva metade do tempo."
     },
     {
       "id": "soldado",
       "name": "Soldado",
       "cat": "profissionais",
-      "req": "Novato, Força d6+, Vigor d6+"
+      "req": "Novato, Força d6+, Vigor d6+",
+      "effect": "Considere Força um dado superior para carga e requisitos mínimos; rerrolagem de Vigor contra perigos ambientais."
     },
     {
       "id": "agitador",
       "name": "Agitador",
       "cat": "sociais",
-      "req": "Experiente, Espírito d8+"
+      "req": "Experiente, Espírito d8+",
+      "effect": "Uma vez por turno, um Desafio de Intimidar ou Provocar pode atingir inimigos em um modelo médio de explosão."
     },
     {
       "id": "ameacador",
       "name": "Ameaçador",
       "cat": "sociais",
-      "req": "Novato, qualquer um dentre Sanguinário, Desagradável, Sem Escrúpulos ou Feio."
+      "req": "Novato, qualquer um dentre Sanguinário, Desagradável, Sem Escrúpulos ou Feio.",
+      "effect": "Bônus de +2 em Intimidar, decorrente de certas complicações que tornam o personagem intimidador."
     },
     {
       "id": "cativar-o-ambiente",
       "name": "Cativar o Ambiente",
       "cat": "sociais",
-      "req": "Novato, Espírito d8+"
+      "req": "Novato, Espírito d8+",
+      "effect": "Ao dar Suporte com Performance ou Persuadir, uma vez por turno pode usar segundo dado para outro aliado."
     },
     {
       "id": "cativar-a-multidao",
       "name": "Cativar a Multidão",
       "cat": "sociais",
-      "req": "Experiente, Cativar o Ambiente"
+      "req": "Experiente, Cativar o Ambiente",
+      "effect": "Melhora Cativar o Ambiente: permite esse suporte a aliados adicionais duas vezes por turno."
     },
     {
       "id": "conexoes",
       "name": "Conexões",
       "cat": "sociais",
-      "req": "Novato"
+      "req": "Novato",
+      "effect": "Uma vez por sessão, seus contatos podem oferecer ajuda ou um favor plausível."
     },
     {
       "id": "confiavel",
       "name": "Confiável",
       "cat": "sociais",
-      "req": "Novato, Espírito d8+"
+      "req": "Novato, Espírito d8+",
+      "effect": "Rerrolagem gratuita nos testes de Suporte."
     },
     {
       "id": "elevar-o-moral",
       "name": "Elevar o Moral",
       "cat": "sociais",
-      "req": "Novato, Espírito d8+"
+      "req": "Novato, Espírito d8+",
+      "effect": "Após um Desafio, pode retirar Distraído ou Vulnerável conforme a regra."
     },
     {
       "id": "elo-comum",
       "name": "Elo Comum",
       "cat": "sociais",
-      "req": "Carta Selvagem, Novato, Espírito d8+"
+      "req": "Carta Selvagem, Novato, Espírito d8+",
+      "effect": "Pode transferir seus Benes para outros personagens."
     },
     {
       "id": "humilhar",
       "name": "Humilhar",
       "cat": "sociais",
-      "req": "Novato, Provocar d8+"
+      "req": "Novato, Provocar d8+",
+      "effect": "Uma rerrolagem gratuita quando usa Provocar."
     },
     {
       "id": "manha",
       "name": "Manha",
       "cat": "sociais",
-      "req": "Novato, Astúcia d6+"
+      "req": "Novato, Astúcia d6+",
+      "effect": "Bônus +2 em Conhecimento Geral relacionado ao crime e acesso a contatos no submundo."
     },
     {
       "id": "obstinado",
       "name": "Obstinado",
       "cat": "sociais",
-      "req": "Novato, Espírito d8+"
+      "req": "Novato, Espírito d8+",
+      "effect": "+2 para resistir a Desafios baseados em Astúcia ou Espírito."
     },
     {
       "id": "vontade-de-ferro",
       "name": "Vontade de Ferro",
       "cat": "sociais",
-      "req": "Experiente, Corajoso, Obstinado"
+      "req": "Experiente, Corajoso, Obstinado",
+      "effect": "Amplia a proteção de Corajoso e Obstinado: o bônus também ajuda a resistir e se recuperar de efeitos de poderes."
     },
     {
       "id": "provocador",
       "name": "Provocador",
       "cat": "sociais",
-      "req": "Novato, Provocar d6+"
+      "req": "Novato, Provocar d6+",
+      "effect": "Uma ampliação em Provocar permite incitar o inimigo a agir contra o personagem; consulte o efeito específico."
     },
     {
       "id": "replica",
       "name": "Réplica",
       "cat": "sociais",
-      "req": "Novato, Provocar d6+"
+      "req": "Novato, Provocar d6+",
+      "effect": "Ao resistir a Provocar ou Intimidar com ampliação, o adversário fica Distraído."
     },
     {
       "id": "duro-na-queda",
       "name": "Duro na Queda",
       "cat": "lendárias",
-      "req": "Lendário, Vigor d8+"
+      "req": "Lendário, Vigor d8+",
+      "effect": "Pode suportar quatro Ferimentos antes de ficar Incapacitado."
     },
     {
       "id": "muito-duro-na-queda",
       "name": "Muito Duro na Queda",
       "cat": "lendárias",
-      "req": "Lendário, Duro na Queda, Vigor d12+"
+      "req": "Lendário, Duro na Queda, Vigor d12+",
+      "effect": "Melhora Duro na Queda: suporta cinco Ferimentos antes da Incapacitação."
     },
     {
       "id": "mestre-de-arma",
       "name": "Mestre de Arma",
       "cat": "lendárias",
-      "req": "Lendário, Lutar d12+"
+      "req": "Lendário, Lutar d12+",
+      "effect": "Some +1 no Aparar e aumente o dado adicional de dano de Lutar para d8."
     },
     {
       "id": "mestre-das-armas",
       "name": "Mestre das Armas",
       "cat": "lendárias",
-      "req": "Lendário, Mestre de Arma"
+      "req": "Lendário, Mestre de Arma",
+      "effect": "Melhora Mestre de Arma: outro +1 no Aparar e dado adicional de dano passa a d10."
     },
     {
       "id": "parceiro",
       "name": "Parceiro",
       "cat": "lendárias",
-      "req": "Carta Selvagem, Lendário"
+      "req": "Carta Selvagem, Lendário",
+      "effect": "Recebe um aliado parceiro Carta Selvagem, definido com o mestre."
     },
     {
       "id": "profissional",
       "name": "Profissional",
       "cat": "lendárias",
-      "req": "Lendário, tipo de dado máximo na Característica afetada"
+      "req": "Lendário, tipo de dado máximo na Característica afetada",
+      "effect": "Aumente uma Característica que já está no máximo em um passo, elevando também seu limite."
     },
     {
       "id": "especialista",
       "name": "Especialista",
       "cat": "lendárias",
-      "req": "Lendário, Profissional na Característica afetada"
+      "req": "Lendário, Profissional na Característica afetada",
+      "effect": "Aumente mais um passo a mesma Característica aprimorada por Profissional."
     },
     {
       "id": "mestre",
       "name": "Mestre",
       "cat": "lendárias",
-      "req": "Carta Selvagem, Lendário, Especialista na Característica afetada"
+      "req": "Carta Selvagem, Lendário, Especialista na Característica afetada",
+      "effect": "Dado Selvagem d10 para a Característica já escolhida em Especialista."
     },
     {
       "id": "seguidores",
       "name": "Seguidores",
       "cat": "lendárias",
-      "req": "Carta Selvagem, Lendário"
+      "req": "Carta Selvagem, Lendário",
+      "effect": "Receba cinco seguidores, conforme a campanha."
     }
   ],
   "hinds": [
@@ -811,77 +945,88 @@
       "name": "Almofadinha",
       "levels": [
         1
-      ]
+      ],
+      "effect": "Penalidade de −2 ao Intimidar."
     },
     {
       "id": "analfabeto",
       "name": "Analfabeto",
       "levels": [
         1
-      ]
+      ],
+      "effect": "Não lê nem escreve, inclusive idiomas conhecidos."
     },
     {
       "id": "anemico",
       "name": "Anêmico",
       "levels": [
         1
-      ]
+      ],
+      "effect": "−2 em Vigor ao resistir à Fadiga."
     },
     {
       "id": "arrogante",
       "name": "Arrogante",
       "levels": [
         2
-      ]
+      ],
+      "effect": "Insiste em provar superioridade e enfrentar o inimigo mais poderoso."
     },
     {
       "id": "atrapalhado",
       "name": "Atrapalhado",
       "levels": [
         2
-      ]
+      ],
+      "effect": "−2 em Atletismo e Furtividade."
     },
     {
       "id": "boca-grande",
       "name": "Boca Grande",
       "levels": [
         1
-      ]
+      ],
+      "effect": "Tem dificuldade de guardar segredos e revela informações em momentos ruins."
     },
     {
       "id": "cauteloso",
       "name": "Cauteloso",
       "levels": [
         1
-      ]
+      ],
+      "effect": "Tende a planejar excessivamente e hesitar diante do risco."
     },
     {
       "id": "cego",
       "name": "Cego",
       "levels": [
         2
-      ]
+      ],
+      "effect": "−6 nas tarefas físicas que dependem da visão; recebe uma vantagem gratuita adicional de compensação."
     },
     {
       "id": "codigo-de-honra",
       "name": "Código de Honra",
       "levels": [
         2
-      ]
+      ],
+      "effect": "Cumpre a palavra e segue um código de conduta."
     },
     {
       "id": "covarde",
       "name": "Covarde",
       "levels": [
         2
-      ]
+      ],
+      "effect": "−2 em testes de Medo e resistência a Intimidar."
     },
     {
       "id": "curioso",
       "name": "Curioso",
       "levels": [
         2
-      ]
+      ],
+      "effect": "Busca respostas mesmo quando investigar traz perigo."
     },
     {
       "id": "deficiente-auditivo",
@@ -889,7 +1034,8 @@
       "levels": [
         1,
         2
-      ]
+      ],
+      "effect": "Menor: −4 para perceber sons; Maior: falha automática para ações que dependem de ouvir."
     },
     {
       "id": "delirante",
@@ -897,21 +1043,24 @@
       "levels": [
         1,
         2
-      ]
+      ],
+      "effect": "Uma crença falsa gera problemas ocasionais (Menor) ou frequentes (Maior). Defina a crença."
     },
     {
       "id": "desagradavel",
       "name": "Desagradável",
       "levels": [
         1
-      ]
+      ],
+      "effect": "−1 em Persuadir."
     },
     {
       "id": "desastrado",
       "name": "Desastrado",
       "levels": [
         1
-      ]
+      ],
+      "effect": "−2 para operar mecanismos ou equipamentos eletrônicos."
     },
     {
       "id": "desconfiado",
@@ -919,21 +1068,24 @@
       "levels": [
         1,
         2
-      ]
+      ],
+      "effect": "Desconfia de outros; na versão Maior, aliados sofrem −2 ao dar Suporte."
     },
     {
       "id": "desejo-de-morrer",
       "name": "Desejo de Morrer",
       "levels": [
         1
-      ]
+      ],
+      "effect": "Busca realizar um objetivo épico, mesmo que isso lhe custe a vida."
     },
     {
       "id": "excesso-de-confianca",
       "name": "Excesso de Confiança",
       "levels": [
         2
-      ]
+      ],
+      "effect": "Superestima as próprias capacidades e aceita perigos imprudentes."
     },
     {
       "id": "feio",
@@ -941,7 +1093,8 @@
       "levels": [
         1,
         2
-      ]
+      ],
+      "effect": "−1 em Persuadir (Menor) ou −2 (Maior) pela aparência."
     },
     {
       "id": "fobia",
@@ -949,7 +1102,8 @@
       "levels": [
         1,
         2
-      ]
+      ],
+      "effect": "Escolha o medo: na presença do objeto, −1 (Menor) ou −2 (Maior) nas Características."
     },
     {
       "id": "forasteiro",
@@ -957,7 +1111,8 @@
       "levels": [
         1,
         2
-      ]
+      ],
+      "effect": "−2 em interações sociais pertinentes; Maior significa ausência de direitos ou consequência equivalente."
     },
     {
       "id": "ganancioso",
@@ -965,7 +1120,8 @@
       "levels": [
         1,
         2
-      ]
+      ],
+      "effect": "Obcecado por dinheiro e posses; intensidade depende da gravidade."
     },
     {
       "id": "guiado",
@@ -973,7 +1129,8 @@
       "levels": [
         1,
         2
-      ]
+      ],
+      "effect": "Escolha uma crença ou objetivo que orienta as ações e pode causar conflito."
     },
     {
       "id": "habito",
@@ -981,42 +1138,48 @@
       "levels": [
         1,
         2
-      ]
+      ],
+      "effect": "Dependência de algo; privação pode causar Fadiga. Defina o hábito."
     },
     {
       "id": "heroico",
       "name": "Heroico",
       "levels": [
         2
-      ]
+      ],
+      "effect": "Auxilia pessoas necessitadas mesmo quando há risco ou custo."
     },
     {
       "id": "hesitante",
       "name": "Hesitante",
       "levels": [
         1
-      ]
+      ],
+      "effect": "Saca duas cartas de ação e escolhe a menor, com exceção do Curinga. Incompatível com Rápido e Focado."
     },
     {
       "id": "idoso",
       "name": "Idoso",
       "levels": [
         2
-      ]
+      ],
+      "effect": "Movimentação e corrida reduzidas; −1 em Agilidade, Força e Vigor (testes). Cinco pontos extras de perícias vinculadas a Astúcia."
     },
     {
       "id": "impulsivo",
       "name": "Impulsivo",
       "levels": [
         2
-      ]
+      ],
+      "effect": "Age imediatamente sem medir consequências."
     },
     {
       "id": "incredulo",
       "name": "Incrédulo",
       "levels": [
         1
-      ]
+      ],
+      "effect": "Não aceita facilmente explicações sobrenaturais, mesmo quando representem perigo."
     },
     {
       "id": "inimigo",
@@ -1024,7 +1187,8 @@
       "levels": [
         1,
         2
-      ]
+      ],
+      "effect": "Determine um rival recorrente; a gravidade dita sua ameaça."
     },
     {
       "id": "invejoso",
@@ -1032,7 +1196,8 @@
       "levels": [
         1,
         2
-      ]
+      ],
+      "effect": "Deseja posses ou posição alheias com intensidade variável."
     },
     {
       "id": "jovem",
@@ -1040,14 +1205,16 @@
       "levels": [
         1,
         2
-      ]
+      ],
+      "effect": "Menor: 4 pontos de atributos, 10 de perícias, +1 Bene. Maior: 3 pontos de atributos, 10 de perícias, +2 Benes e Pequeno."
     },
     {
       "id": "leal",
       "name": "Leal",
       "levels": [
         1
-      ]
+      ],
+      "effect": "Defende amigos e aliados apesar das consequências."
     },
     {
       "id": "lento",
@@ -1055,42 +1222,48 @@
       "levels": [
         1,
         2
-      ]
+      ],
+      "effect": "Menor: Movimentação −1 e corrida reduzida. Maior: Movimentação −2, corrida reduzida e −2 em Atletismo e resistências correspondentes. Não pode ter Ligeiro."
     },
     {
       "id": "lingua-presa",
       "name": "Língua Presa",
       "levels": [
         2
-      ]
+      ],
+      "effect": "−1 em Intimidar, Persuadir e Provocar por dificuldade de expressão."
     },
     {
       "id": "ma-sorte",
       "name": "Má Sorte",
       "levels": [
         2
-      ]
+      ],
+      "effect": "Um Bene a menos por sessão; incompatível com Sorte."
     },
     {
       "id": "mudo",
       "name": "Mudo",
       "levels": [
         2
-      ]
+      ],
+      "effect": "Não consegue falar."
     },
     {
       "id": "nao-sabe-nadar",
       "name": "Não Sabe Nadar",
       "levels": [
         1
-      ]
+      ],
+      "effect": "−2 em Atletismo ao nadar; custa 3 quadros de Movimentação por quadro na água."
     },
     {
       "id": "obeso",
       "name": "Obeso",
       "levels": [
         1
-      ]
+      ],
+      "effect": "Tamanho +1, Movimentação −1, corrida d4; Força considerada um dado menor para equipamento. Incompatível com Musculoso."
     },
     {
       "id": "obrigacao",
@@ -1098,7 +1271,8 @@
       "levels": [
         1,
         2
-      ]
+      ],
+      "effect": "Reserva 20 horas semanais (Menor) ou 40 (Maior) a um compromisso."
     },
     {
       "id": "pacifista",
@@ -1106,28 +1280,32 @@
       "levels": [
         1,
         2
-      ]
+      ],
+      "effect": "Menor: combate apenas para se defender; Maior: evita lutar."
     },
     {
       "id": "peculiaridade",
       "name": "Peculiaridade",
       "levels": [
         1
-      ]
+      ],
+      "effect": "Defina uma pequena mania persistente que atrapalha as relações."
     },
     {
       "id": "pequeno",
       "name": "Pequeno",
       "levels": [
         1
-      ]
+      ],
+      "effect": "Tamanho e Resistência −1 (Tamanho mínimo −1)."
     },
     {
       "id": "pobreza",
       "name": "Pobreza",
       "levels": [
         1
-      ]
+      ],
+      "effect": "Metade dos fundos iniciais e dificuldades financeiras frequentes."
     },
     {
       "id": "procurado",
@@ -1135,14 +1313,16 @@
       "levels": [
         1,
         2
-      ]
+      ],
+      "effect": "Autoridades procuram o personagem; defina motivo e gravidade."
     },
     {
       "id": "sanguinario",
       "name": "Sanguinário",
       "levels": [
         2
-      ]
+      ],
+      "effect": "Evita manter prisioneiros vivos, gerando consequências narrativas."
     },
     {
       "id": "segredo",
@@ -1150,7 +1330,8 @@
       "levels": [
         1,
         2
-      ]
+      ],
+      "effect": "Um segredo pode trazer consequências se descoberto."
     },
     {
       "id": "sem-escrupulos",
@@ -1158,14 +1339,16 @@
       "levels": [
         1,
         2
-      ]
+      ],
+      "effect": "Aceita métodos antiéticos para alcançar seus objetivos; severidade depende da versão."
     },
     {
       "id": "sem-nocao",
       "name": "Sem Noção",
       "levels": [
         2
-      ]
+      ],
+      "effect": "−1 em Conhecimento Geral e Perceber."
     },
     {
       "id": "sensivel",
@@ -1173,28 +1356,32 @@
       "levels": [
         1,
         2
-      ]
+      ],
+      "effect": "−2 para resistir a Provocar (Menor), ou −4 (Maior)."
     },
     {
       "id": "teimoso",
       "name": "Teimoso",
       "levels": [
         1
-      ]
+      ],
+      "effect": "Insiste em suas decisões, mesmo quando há razão para reconsiderar."
     },
     {
       "id": "um-braco-so",
       "name": "Um Braço Só",
       "levels": [
         2
-      ]
+      ],
+      "effect": "−4 nas tarefas que requerem duas mãos."
     },
     {
       "id": "um-olho-so",
       "name": "Um Olho Só",
       "levels": [
         2
-      ]
+      ],
+      "effect": "−2 nas ações a 5 quadros (10m) ou mais de distância."
     },
     {
       "id": "vergonha",
@@ -1202,7 +1389,8 @@
       "levels": [
         1,
         2
-      ]
+      ],
+      "effect": "Escolha um trauma ou evento passado que afete suas ações."
     },
     {
       "id": "vingativo",
@@ -1210,7 +1398,8 @@
       "levels": [
         1,
         2
-      ]
+      ],
+      "effect": "Busca retribuição por ofensas; na versão Maior, procura causar dano físico."
     },
     {
       "id": "visao-ruim",
@@ -1218,7 +1407,8 @@
       "levels": [
         1,
         2
-      ]
+      ],
+      "effect": "−1 ou −2 em tarefas visuais, conforme a gravidade; óculos podem compensar, mas podem quebrar após trauma."
     },
     {
       "id": "voto",
@@ -1226,169 +1416,202 @@
       "levels": [
         1,
         2
-      ]
+      ],
+      "effect": "Escolha uma promessa ou causa; a intensidade determina os sacrifícios exigidos."
     }
   ],
   "skills": [
     {
       "name": "Atirar",
       "attr": "Agilidade",
-      "base": 0
+      "base": 0,
+      "effect": "Usada para ataques feitos com armas a distância: arco, pistola, rifle e objetos semelhantes, quando não se trata de arremesso."
     },
     {
       "name": "Atletismo",
       "attr": "Agilidade",
-      "base": 4
+      "base": 4,
+      "effect": "Movimentos físicos gerais: correr em desafios, escalar, saltar, equilibrar-se, nadar, arremessar e realizar manobras."
     },
     {
       "name": "Cavalgar",
       "attr": "Agilidade",
-      "base": 0
+      "base": 0,
+      "effect": "Conduzir uma montaria, controlar sua direção e executar manobras com ela."
     },
     {
       "name": "Ciência",
       "attr": "Astúcia",
-      "base": 0
+      "base": 0,
+      "effect": "Conhecimento de ciências naturais e técnicas como física, química, biologia, geologia e engenharia."
     },
     {
       "name": "Ciência Estranha",
       "attr": "Astúcia",
-      "base": 0
+      "base": 0,
+      "effect": "Perícia arcana para ativar poderes da origem Ciência Estranha, normalmente por dispositivos e invenções."
     },
     {
       "name": "Conhecimento Acadêmico",
       "attr": "Astúcia",
-      "base": 0
+      "base": 0,
+      "effect": "Conhecimento de áreas acadêmicas como história, literatura, artes e ciências humanas."
     },
     {
       "name": "Conhecimento Batalha",
       "attr": "Astúcia",
-      "base": 0
+      "base": 0,
+      "effect": "Planejamento tático, estratégia e decisões em conflitos coletivos."
     },
     {
       "name": "Conhecimento Geral",
       "attr": "Astúcia",
-      "base": 4
+      "base": 4,
+      "effect": "Informações comuns do mundo, hábitos e fatos que uma pessoa daquela cultura normalmente conhece."
     },
     {
       "name": "Conjurar",
       "attr": "Astúcia",
-      "base": 0
+      "base": 0,
+      "effect": "Perícia arcana de quem usa a origem Magia para lançar poderes."
     },
     {
       "name": "Consertar",
       "attr": "Astúcia",
-      "base": 0
+      "base": 0,
+      "effect": "Reparar mecanismos e aparelhos, avaliar defeitos e improvisar consertos."
     },
     {
       "name": "Curar",
       "attr": "Astúcia",
-      "base": 0
+      "base": 0,
+      "effect": "Tratar doença e ferimentos, prestar primeiros socorros ou analisar evidências médicas."
     },
     {
       "name": "Dirigir",
       "attr": "Agilidade",
-      "base": 0
+      "base": 0,
+      "effect": "Pilotar veículos terrestres e realizar manobras com eles."
     },
     {
       "name": "Eletrônica",
       "attr": "Astúcia",
-      "base": 0
+      "base": 0,
+      "effect": "Operar sistemas elétricos e eletrônicos, circuitos e dispositivos."
     },
     {
       "name": "Fé",
       "attr": "Espírito",
-      "base": 0
+      "base": 0,
+      "effect": "Perícia arcana usada para os poderes da origem Milagres."
     },
     {
       "name": "Foco",
       "attr": "Espírito",
-      "base": 0
+      "base": 0,
+      "effect": "Perícia arcana ligada ao Espírito para controlar os poderes da origem Dom."
     },
     {
       "name": "Furtividade",
       "attr": "Agilidade",
-      "base": 4
+      "base": 4,
+      "effect": "Mover-se e esconder-se sem ser detectado."
     },
     {
       "name": "Hackear",
       "attr": "Astúcia",
-      "base": 0
+      "base": 0,
+      "effect": "Programar, acessar e comprometer sistemas informáticos em situações fictícias do jogo."
     },
     {
       "name": "Idiomas",
       "attr": "Astúcia",
-      "base": 0
+      "base": 0,
+      "effect": "Compreender e se comunicar em um idioma específico; d4 indica noções e d8 fluência. O cenário define se precisa dessa perícia."
     },
     {
       "name": "Intimidar",
       "attr": "Espírito",
-      "base": 0
+      "base": 0,
+      "effect": "Pressionar ou ameaçar alguém para influenciar comportamento e em Desafios."
     },
     {
       "name": "Jogar",
       "attr": "Astúcia",
-      "base": 0
+      "base": 0,
+      "effect": "Conhecimento e prática de apostas e jogos de azar."
     },
     {
       "name": "Ladinagem",
       "attr": "Agilidade",
-      "base": 0
+      "base": 0,
+      "effect": "Abrir fechaduras, realizar furtos e truques de mãos, manipular pequenos objetos discretamente."
     },
     {
       "name": "Lutar",
       "attr": "Agilidade",
-      "base": 0
+      "base": 0,
+      "effect": "Ataques e manobras em combate corpo a corpo, armado ou desarmado; determina Aparar."
     },
     {
       "name": "Navegar",
       "attr": "Agilidade",
-      "base": 0
+      "base": 0,
+      "effect": "Conduzir embarcações e realizar manobras sobre a água."
     },
     {
       "name": "Ocultismo",
       "attr": "Astúcia",
-      "base": 0
+      "base": 0,
+      "effect": "Conhecimento de entidades, fenômenos, acontecimentos e práticas sobrenaturais."
     },
     {
       "name": "Perceber",
       "attr": "Astúcia",
-      "base": 4
+      "base": 4,
+      "effect": "Detectar sons, detalhes, movimentos, pistas, emboscadas e outras informações sensoriais."
     },
     {
       "name": "Performance",
       "attr": "Espírito",
-      "base": 0
+      "base": 0,
+      "effect": "Apresentar-se diante de um público, atuar, cantar, dançar ou entreter."
     },
     {
       "name": "Persuadir",
       "attr": "Espírito",
-      "base": 4
+      "base": 4,
+      "effect": "Convencer outras pessoas e negociar pela argumentação ou simpatia."
     },
     {
       "name": "Pesquisar",
       "attr": "Astúcia",
-      "base": 0
+      "base": 0,
+      "effect": "Localizar informação escrita em livros, arquivos, redes e outras fontes de pesquisa."
     },
     {
       "name": "Pilotar",
       "attr": "Agilidade",
-      "base": 0
+      "base": 0,
+      "effect": "Pilotar veículos que se movem em três dimensões, como aviões e naves."
     },
     {
       "name": "Provocar",
       "attr": "Astúcia",
-      "base": 0
+      "base": 0,
+      "effect": "Usar insultos, piadas e provocações para desestabilizar alguém, especialmente em Desafios."
     },
     {
       "name": "Psiônicos",
       "attr": "Astúcia",
-      "base": 0
+      "base": 0,
+      "effect": "Perícia arcana para poderes da origem Psiônicos."
     },
     {
       "name": "Sobrevivência",
       "attr": "Astúcia",
-      "base": 0
+      "base": 0,
+      "effect": "Localizar alimento e água, construir abrigo, rastrear e lidar com ambientes selvagens."
     }
   ],
   "attrs": [
@@ -1397,5 +1620,12 @@
     "Espírito",
     "Força",
     "Vigor"
-  ]
+  ],
+  "attrDescriptions": {
+    "Agilidade": "Coordenação e destreza; reduz o custo de perícias como Lutar, Atirar, Atletismo e Furtividade.",
+    "Astúcia": "Raciocínio e percepção intelectual; conhecimento, pesquisa, tecnologia e vários poderes.",
+    "Espírito": "Determinação e vontade; resiste ao medo e ajuda em interações sociais ou sobrenaturais.",
+    "Força": "Potência física; dano corpo a corpo e limites de carga/equipamento.",
+    "Vigor": "Constituição física; resiste a venenos, fadiga e doenças e determina Resistência."
+  }
 }

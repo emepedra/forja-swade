@@ -5,5 +5,8 @@ Protótipo independente de criador de personagens para Savage Worlds Edição Av
 - Abra `index.html` no navegador. Não há instalação, servidor ou API.
 - `catalogo.json`: dados estruturados; `vantagens-complicacoes.mmd`: grafo Mermaid.
 - Salvamento local no navegador; exportação JSON.
-- Bônus raciais não humanos, equipamentos e efeitos situacionais exigem revisão do mestre.
+- As dez raças do livro-base estão disponíveis; atributos, perícias iniciais, vantagens/complicações raciais, limites e derivados aplicáveis entram automaticamente. Raças de cenário e efeitos situacionais exigem revisão do mestre. Equipamento e poderes são registrados manualmente.
 - v0.2: guia inicial em sete passos; 16 verificações no Chrome.
+
+- v0.3: seleção de raças, guia ampliado, descrições mecânicas das 223 entradas, espaçamento do mapa e importação local do manual Markdown sem envio a servidor. Arquivo integral do manual não integra este repositório.
+- O site é independente e não afiliado à Pinnacle ou Retropunk. O catálogo é um auxílio de jogo, consulte sua edição do livro para regras e exceções.

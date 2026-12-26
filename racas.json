@@ -1,0 +1,140 @@
+{
+  "human": {
+    "name": "Humano",
+    "free": 1,
+    "notes": [
+      "Adaptável: uma vantagem Novato gratuita, respeitando requisitos."
+    ]
+  },
+  "dwarf": {
+    "name": "Anão",
+    "attrs": {
+      "Vigor": 6
+    },
+    "pace": -1,
+    "run": -1,
+    "notes": [
+      "Vigor começa em d6 e pode chegar a d12+1.",
+      "Movimentação -1 e dado de corrida reduzido um passo.",
+      "Visão no escuro: ignora penalidades de penumbra e escuridão."
+    ]
+  },
+  "android": {
+    "name": "Androide",
+    "hinds": {
+      "forasteiro": 2,
+      "pacifista": 2,
+      "voto": 2
+    },
+    "notes": [
+      "Construto: +2 para sair de Abalado, ignora uma penalidade de Ferimento, não respira; imune a doença e veneno.",
+      "Não se cura naturalmente; reparo por Consertar, uma hora por Ferimento.",
+      "Complicações raciais Forasteiro, Pacifista e Voto (Maiores); modelo de combate pode variar conforme cenário."
+    ]
+  },
+  "aquarian": {
+    "name": "Aquariano",
+    "tough": 1,
+    "notes": [
+      "Respira na água e nada com Movimentação completa.",
+      "Precisa ficar uma hora imerso a cada 24h; a falta de água causa Fadiga.",
+      "Resistência +1; visão no escuro."
+    ]
+  },
+  "avian": {
+    "name": "Aviano",
+    "skills": {
+      "Perceber": 6
+    },
+    "tough": -1,
+    "pace": -1,
+    "run": -1,
+    "hinds": {
+      "nao-sabe-nadar": 1
+    },
+    "notes": [
+      "Perceber d6 de base, máximo d12+1.",
+      "Resistência -1; Movimentação terrestre -1 e corrida reduzida.",
+      "Voo com Movimentação 12; manobras com Atletismo.",
+      "Natação difícil: -2 no teste e custo triplo de deslocamento aquático."
+    ]
+  },
+  "elf": {
+    "name": "Elfo",
+    "attrs": {
+      "Agilidade": 6
+    },
+    "hinds": {
+      "desastrado": 1
+    },
+    "notes": [
+      "Agilidade d6 de base, máximo d12+1.",
+      "Desastrado (racial); visão no escuro."
+    ]
+  },
+  "halfelf": {
+    "name": "Meio-elfo",
+    "hinds": {
+      "forasteiro": 1
+    },
+    "notes": [
+      "Forasteiro (Menor racial); visão no escuro.",
+      "Herança: escolha vantagem Novato gratuita OU Agilidade d6, máximo d12+1."
+    ]
+  },
+  "small": {
+    "name": "Pequenino",
+    "attrs": {
+      "Espírito": 6
+    },
+    "pace": -1,
+    "run": -1,
+    "size": -1,
+    "edges": [
+      "sorte"
+    ],
+    "notes": [
+      "Espírito d6 de base e máximo d12+1.",
+      "Movimentação -1; corrida reduzida; Tamanho -1.",
+      "Sorte racial: +1 Bene por sessão."
+    ]
+  },
+  "rakashan": {
+    "name": "Rakashano",
+    "attrs": {
+      "Agilidade": 6
+    },
+    "hinds": {
+      "nao-sabe-nadar": 1,
+      "sanguinario": 2
+    },
+    "notes": [
+      "Agilidade d6 de base e máximo d12+1.",
+      "Garras e mordida: Força +d4; visão no escuro.",
+      "Natação difícil; Sanguinário racial.",
+      "Escolha uma raça inimiga comum no cenário (penalidade social de -2 entre as culturas)."
+    ]
+  },
+  "saurian": {
+    "name": "Sáurio",
+    "armor": 2,
+    "hinds": {
+      "forasteiro": 1
+    },
+    "edges": [
+      "prontidao"
+    ],
+    "notes": [
+      "Escamas dão Armadura +2; mordida causa Força +d4.",
+      "Forasteiro (Menor racial); Prontidão racial (+2 em Perceber).",
+      "Frio: -4 para resistir a ambiente frio e +4 dano de ataques de frio."
+    ]
+  },
+  "custom": {
+    "name": "Outra raça / cenário",
+    "notes": [
+      "Use esta opção para uma raça de suplemento ou homebrew.",
+      "Os bônus específicos não são automáticos; combine com o mestre."
+    ]
+  }
+}
