@@ -1,0 +1,530 @@
+flowchart LR
+  C["Personagem · Novato"]
+  P["Complicações · até 4 pontos"]
+  C --> P
+  P -->|2 pontos| VA["Vantagem"]
+  P -->|2 pontos| AT["Atributo +1 passo"]
+  P -->|1 ponto| PE["Perícia +1 ponto"]
+  P -->|1 ponto| DI["Recursos extras"]
+  H_almofadinha["Almofadinha · 1"] --> P
+  H_analfabeto["Analfabeto · 1"] --> P
+  H_anemico["Anêmico · 1"] --> P
+  H_arrogante["Arrogante · 2"] --> P
+  H_atrapalhado["Atrapalhado · 2"] --> P
+  H_boca_grande["Boca Grande · 1"] --> P
+  H_cauteloso["Cauteloso · 1"] --> P
+  H_cego["Cego · 2"] --> P
+  H_codigo_de_honra["Código de Honra · 2"] --> P
+  H_covarde["Covarde · 2"] --> P
+  H_curioso["Curioso · 2"] --> P
+  H_deficiente_auditivo["Deficiente Auditivo · 1/2"] --> P
+  H_delirante["Delirante · 1/2"] --> P
+  H_desagradavel["Desagradável · 1"] --> P
+  H_desastrado["Desastrado · 1"] --> P
+  H_desconfiado["Desconfiado · 1/2"] --> P
+  H_desejo_de_morrer["Desejo de Morrer · 1"] --> P
+  H_excesso_de_confianca["Excesso de Confiança · 2"] --> P
+  H_feio["Feio · 1/2"] --> P
+  H_fobia["Fobia · 1/2"] --> P
+  H_forasteiro["Forasteiro · 1/2"] --> P
+  H_ganancioso["Ganancioso · 1/2"] --> P
+  H_guiado["Guiado · 1/2"] --> P
+  H_habito["Hábito · 1/2"] --> P
+  H_heroico["Heroico · 2"] --> P
+  H_hesitante["Hesitante · 1"] --> P
+  H_idoso["Idoso · 2"] --> P
+  H_impulsivo["Impulsivo · 2"] --> P
+  H_incredulo["Incrédulo · 1"] --> P
+  H_inimigo["Inimigo · 1/2"] --> P
+  H_invejoso["Invejoso · 1/2"] --> P
+  H_jovem["Jovem · 1/2"] --> P
+  H_leal["Leal · 1"] --> P
+  H_lento["Lento · 1/2"] --> P
+  H_lingua_presa["Língua Presa · 2"] --> P
+  H_ma_sorte["Má Sorte · 2"] --> P
+  H_mudo["Mudo · 2"] --> P
+  H_nao_sabe_nadar["Não Sabe Nadar · 1"] --> P
+  H_obeso["Obeso · 1"] --> P
+  H_obrigacao["Obrigação · 1/2"] --> P
+  H_pacifista["Pacifista · 1/2"] --> P
+  H_peculiaridade["Peculiaridade · 1"] --> P
+  H_pequeno["Pequeno · 1"] --> P
+  H_pobreza["Pobreza · 1"] --> P
+  H_procurado["Procurado · 1/2"] --> P
+  H_sanguinario["Sanguinário · 2"] --> P
+  H_segredo["Segredo · 1/2"] --> P
+  H_sem_escrupulos["Sem Escrúpulos · 1/2"] --> P
+  H_sem_nocao["Sem Noção · 2"] --> P
+  H_sensivel["Sensível · 1/2"] --> P
+  H_teimoso["Teimoso · 1"] --> P
+  H_um_braco_so["Um Braço Só · 2"] --> P
+  H_um_olho_so["Um Olho Só · 2"] --> P
+  H_vergonha["Vergonha · 1/2"] --> P
+  H_vingativo["Vingativo · 1/2"] --> P
+  H_visao_ruim["Visão Ruim · 1/2"] --> P
+  H_voto["Voto · 1/2"] --> P
+  T_agilidade["Agilidade"]
+  T_astucia["Astúcia"]
+  T_espirito["Espírito"]
+  T_forca["Força"]
+  T_vigor["Vigor"]
+  T_atirar["Atirar"]
+  T_atletismo["Atletismo"]
+  T_cavalgar["Cavalgar"]
+  T_ciencia["Ciência"]
+  T_ciencia_estranha["Ciência Estranha"]
+  T_conhecimento_academico["Conhecimento Acadêmico"]
+  T_conhecimento_batalha["Conhecimento Batalha"]
+  T_conhecimento_geral["Conhecimento Geral"]
+  T_conjurar["Conjurar"]
+  T_consertar["Consertar"]
+  T_curar["Curar"]
+  T_dirigir["Dirigir"]
+  T_eletronica["Eletrônica"]
+  T_fe["Fé"]
+  T_foco["Foco"]
+  T_furtividade["Furtividade"]
+  T_hackear["Hackear"]
+  T_idiomas["Idiomas"]
+  T_intimidar["Intimidar"]
+  T_jogar["Jogar"]
+  T_ladinagem["Ladinagem"]
+  T_lutar["Lutar"]
+  T_navegar["Navegar"]
+  T_ocultismo["Ocultismo"]
+  T_perceber["Perceber"]
+  T_performance["Performance"]
+  T_persuadir["Persuadir"]
+  T_pesquisar["Pesquisar"]
+  T_pilotar["Pilotar"]
+  T_provocar["Provocar"]
+  T_psionicos["Psiônicos"]
+  T_sobrevivencia["Sobrevivência"]
+  R_novato["Novato"]
+  R_experiente["Experiente"]
+  R_veterano["Veterano"]
+  R_heroico["Heroico"]
+  R_lendario["Lendário"]
+  E_ambidestro["Ambidestro<br/>Novato, Agilidade d8+"]
+  R_novato --> E_ambidestro
+  T_agilidade -->|d8+| E_ambidestro
+  E_antecedente_arcano["Antecedente Arcano<br/>Novato"]
+  R_novato --> E_antecedente_arcano
+  E_aristocrata["Aristocrata<br/>Novato"]
+  R_novato --> E_aristocrata
+  E_atraente["Atraente<br/>Novato, Vigor d6+"]
+  R_novato --> E_atraente
+  T_vigor -->|d6+| E_atraente
+  E_muito_atraente["Muito Atraente<br/>Novato, Atraente"]
+  R_novato --> E_muito_atraente
+  E_atraente --> E_muito_atraente
+  E_brutamontes["Brutamontes<br/>Novato, Força d6+, Vigor d6+"]
+  R_novato --> E_brutamontes
+  T_forca -->|d6+| E_brutamontes
+  T_vigor -->|d6+| E_brutamontes
+  E_carismatico["Carismático<br/>Novato, Espírito d8+"]
+  R_novato --> E_carismatico
+  T_espirito -->|d8+| E_carismatico
+  E_corajoso["Corajoso<br/>Novato, Espírito d6+"]
+  R_novato --> E_corajoso
+  T_espirito -->|d6+| E_corajoso
+  E_cura_rapida["Cura Rápida<br/>Novato, Vigor d8+"]
+  R_novato --> E_cura_rapida
+  T_vigor -->|d8+| E_cura_rapida
+  E_famoso["Famoso<br/>Novato"]
+  R_novato --> E_famoso
+  E_muito_famoso["Muito Famoso<br/>Experiente, Famoso"]
+  R_experiente --> E_muito_famoso
+  E_famoso --> E_muito_famoso
+  E_furioso["Furioso<br/>Novato"]
+  R_novato --> E_furioso
+  E_impulso["Impulso<br/>Novato, Espírito d8+"]
+  R_novato --> E_impulso
+  T_espirito -->|d8+| E_impulso
+  E_ligeiro["Ligeiro<br/>Novato, Agilidade d6+"]
+  R_novato --> E_ligeiro
+  T_agilidade -->|d6+| E_ligeiro
+  E_linguista["Linguista<br/>Novato, Astúcia d6+"]
+  R_novato --> E_linguista
+  T_astucia -->|d6+| E_linguista
+  E_musculoso["Musculoso<br/>Novato, Força d6+, Vigor d6+"]
+  R_novato --> E_musculoso
+  T_forca -->|d6+| E_musculoso
+  T_vigor -->|d6+| E_musculoso
+  E_prontidao["Prontidão<br/>Novato"]
+  R_novato --> E_prontidao
+  E_rapido["Rápido<br/>Novato, Agilidade d8+"]
+  R_novato --> E_rapido
+  T_agilidade -->|d8+| E_rapido
+  E_resistencia_arcana["Resistência Arcana<br/>Novato, Espírito d8+"]
+  R_novato --> E_resistencia_arcana
+  T_espirito -->|d8+| E_resistencia_arcana
+  E_resistencia_arcana_aprimorada["Resistência Arcana Aprimorada<br/>Novato, Resistência Arcana"]
+  R_novato --> E_resistencia_arcana_aprimorada
+  E_resistencia_arcana --> E_resistencia_arcana_aprimorada
+  E_rico["Rico<br/>Novato"]
+  R_novato --> E_rico
+  E_podre_de_rico["Podre de Rico<br/>Novato, Rico"]
+  R_novato --> E_podre_de_rico
+  E_rico --> E_podre_de_rico
+  E_sorte["Sorte<br/>Novato"]
+  R_novato --> E_sorte
+  E_sorte_grande["Sorte Grande<br/>Novato, Sorte"]
+  R_novato --> E_sorte_grande
+  E_sorte --> E_sorte_grande
+  E_arma_predileta["Arma Predileta<br/>Novato, perícia com a arma escolhida em d8+"]
+  R_novato --> E_arma_predileta
+  E_arma_predileta_aprimorada["Arma Predileta Aprimorada<br/>Experiente, Arma Predileta"]
+  R_experiente --> E_arma_predileta_aprimorada
+  E_arma_predileta --> E_arma_predileta_aprimorada
+  E_artista_marcial["Artista Marcial<br/>Novato, Lutar d6+"]
+  R_novato --> E_artista_marcial
+  T_lutar -->|d6+| E_artista_marcial
+  E_guerreiro_marcial["Guerreiro Marcial<br/>Experiente, Artista Marcial"]
+  R_experiente --> E_guerreiro_marcial
+  E_artista_marcial --> E_guerreiro_marcial
+  E_atacar_primeiro["Atacar Primeiro<br/>Novato, Agilidade d8+"]
+  R_novato --> E_atacar_primeiro
+  T_agilidade -->|d8+| E_atacar_primeiro
+  E_atacar_primeiro_aprimorado["Atacar Primeiro Aprimorado<br/>Heroico, Atacar Primeiro"]
+  R_heroico --> E_atacar_primeiro_aprimorado
+  E_atacar_primeiro --> E_atacar_primeiro_aprimorado
+  E_atirador["Atirador<br/>Experiente, Atletismo d8+ ou Atirar d8+"]
+  R_experiente --> E_atirador
+  T_atletismo -->|OU d8+| E_atirador
+  T_atirar -->|OU d8+| E_atirador
+  E_atirar_com_duas_armas["Atirar com Duas Armas<br/>Novato, Agilidade d8+"]
+  R_novato --> E_atirar_com_duas_armas
+  T_agilidade -->|d8+| E_atirar_com_duas_armas
+  E_bloquear["Bloquear<br/>Experiente, Lutar d8+"]
+  R_experiente --> E_bloquear
+  T_lutar -->|d8+| E_bloquear
+  E_bloquear_aprimorado["Bloquear Aprimorado<br/>Veterano, Bloquear"]
+  R_veterano --> E_bloquear_aprimorado
+  E_bloquear --> E_bloquear_aprimorado
+  E_brigao["Brigão<br/>Novato, Força d8+, Vigor d8+"]
+  R_novato --> E_brigao
+  T_forca -->|d8+| E_brigao
+  T_vigor -->|d8+| E_brigao
+  E_calculista["Calculista<br/>Novato, Astúcia d8+"]
+  R_novato --> E_calculista
+  T_astucia -->|d8+| E_calculista
+  E_contra_ataque["Contra-Ataque<br/>Experiente, Lutar d8+"]
+  R_experiente --> E_contra_ataque
+  T_lutar -->|d8+| E_contra_ataque
+  E_contra_ataque_aprimorado["Contra-Ataque Aprimorado<br/>Veterano, Contra-Ataque"]
+  R_veterano --> E_contra_ataque_aprimorado
+  E_contra_ataque --> E_contra_ataque_aprimorado
+  E_corredor["Corredor<br/>Novato, Agilidade d8+, Atletismo d6+"]
+  R_novato --> E_corredor
+  T_agilidade -->|d8+| E_corredor
+  T_atletismo -->|d6+| E_corredor
+  E_disparo_rapido["Disparo Rápido<br/>Experiente, Atirar d6+"]
+  R_experiente --> E_disparo_rapido
+  T_atirar -->|d6+| E_disparo_rapido
+  E_disparo_rapido_aprimorado["Disparo Rápido Aprimorado<br/>Veterano, Disparo Rápido"]
+  R_veterano --> E_disparo_rapido_aprimorado
+  E_disparo_rapido --> E_disparo_rapido_aprimorado
+  E_disparo_duplo["Disparo Duplo<br/>Experiente, Atirar d6+"]
+  R_experiente --> E_disparo_duplo
+  T_atirar -->|d6+| E_disparo_duplo
+  E_duro_de_matar["Duro de Matar<br/>Novato, Espírito d8+"]
+  R_novato --> E_duro_de_matar
+  T_espirito -->|d8+| E_duro_de_matar
+  E_muito_duro_de_matar["Muito Duro de Matar<br/>Veterano, Duro de Matar"]
+  R_veterano --> E_muito_duro_de_matar
+  E_duro_de_matar --> E_muito_duro_de_matar
+  E_esquiva["Esquiva<br/>Experiente, Agilidade d8+"]
+  R_experiente --> E_esquiva
+  T_agilidade -->|d8+| E_esquiva
+  E_esquiva_aprimorada["Esquiva Aprimorada<br/>Experiente, Esquiva"]
+  R_experiente --> E_esquiva_aprimorada
+  E_esquiva --> E_esquiva_aprimorada
+  E_finta["Finta<br/>Novato, Lutar d8+"]
+  R_novato --> E_finta
+  T_lutar -->|d8+| E_finta
+  E_focado["Focado<br/>Experiente, Astúcia d8+"]
+  R_experiente --> E_focado
+  T_astucia -->|d8+| E_focado
+  E_extremamente_focado["Extremamente Focado<br/>Experiente, Focado"]
+  R_experiente --> E_extremamente_focado
+  E_focado --> E_extremamente_focado
+  E_frenesi["Frenesi<br/>Experiente, Lutar d8+"]
+  R_experiente --> E_frenesi
+  T_lutar -->|d8+| E_frenesi
+  E_frenesi_aprimorado["Frenesi Aprimorado<br/>Veterano, Frenesi"]
+  R_veterano --> E_frenesi_aprimorado
+  E_frenesi --> E_frenesi_aprimorado
+  E_golpe_poderoso["Golpe Poderoso<br/>Carta Selvagem, Novato, Lutar d8+"]
+  R_novato --> E_golpe_poderoso
+  T_lutar -->|d8+| E_golpe_poderoso
+  E_impiedoso["Impiedoso<br/>Experiente"]
+  R_experiente --> E_impiedoso
+  E_instinto_assassino["Instinto Assassino<br/>Experiente"]
+  R_experiente --> E_instinto_assassino
+  E_lutador_improvisador["Lutador Improvisador<br/>Experiente, Astúcia d6+"]
+  R_experiente --> E_lutador_improvisador
+  T_astucia -->|d6+| E_lutador_improvisador
+  E_lutar_com_duas_armas["Lutar com Duas Armas<br/>Novato, Agilidade d8+"]
+  R_novato --> E_lutar_com_duas_armas
+  T_agilidade -->|d8+| E_lutar_com_duas_armas
+  E_maos_firmes["Mãos Firmes<br/>Novato, Agilidade d8+"]
+  R_novato --> E_maos_firmes
+  T_agilidade -->|d8+| E_maos_firmes
+  E_matador_de_gigantes["Matador de Gigantes<br/>Veterano"]
+  R_veterano --> E_matador_de_gigantes
+  E_nervos_de_aco["Nervos de Aço<br/>Novato, Vigor d8+"]
+  R_novato --> E_nervos_de_aco
+  T_vigor -->|d8+| E_nervos_de_aco
+  E_nervos_de_aco_aprimorados["Nervos de Aço Aprimorados<br/>Novato, Nervos de Aço"]
+  R_novato --> E_nervos_de_aco_aprimorados
+  E_nervos_de_aco --> E_nervos_de_aco_aprimorados
+  E_pugilista["Pugilista<br/>Experiente, Brigão"]
+  R_experiente --> E_pugilista
+  E_brigao --> E_pugilista
+  E_queixo_de_ferro["Queixo de Ferro<br/>Novato, Vigor d8+"]
+  R_novato --> E_queixo_de_ferro
+  T_vigor -->|d8+| E_queixo_de_ferro
+  E_reflexos_de_combate["Reflexos de Combate<br/>Experiente"]
+  R_experiente --> E_reflexos_de_combate
+  E_retirada["Retirada<br/>Novato, Agilidade d8+"]
+  R_novato --> E_retirada
+  T_agilidade -->|d8+| E_retirada
+  E_retirada_aprimorada["Retirada Aprimorada<br/>Experiente, Retirada"]
+  R_experiente --> E_retirada_aprimorada
+  E_retirada --> E_retirada_aprimorada
+  E_rock_and_roll["Rock and Roll!<br/>Experiente, Atirar d8+"]
+  R_experiente --> E_rock_and_roll
+  T_atirar -->|d8+| E_rock_and_roll
+  E_tiro_mortal["Tiro Mortal<br/>Carta Selvagem, Novato, Atletismo ou Atirar d8+"]
+  R_novato --> E_tiro_mortal
+  T_atletismo -->|OU d8+| E_tiro_mortal
+  T_atirar -->|OU d8+| E_tiro_mortal
+  E_varredura["Varredura<br/>Novato, Força d8+, Lutar d8+"]
+  R_novato --> E_varredura
+  T_forca -->|d8+| E_varredura
+  T_lutar -->|d8+| E_varredura
+  E_varredura_aprimorada["Varredura Aprimorada<br/>Veterano, Varredura"]
+  R_veterano --> E_varredura_aprimorada
+  E_varredura --> E_varredura_aprimorada
+  E_campeao["Campeão<br/>Novato, Espírito d8+, Lutar d6+"]
+  R_novato --> E_campeao
+  T_espirito -->|d8+| E_campeao
+  T_lutar -->|d6+| E_campeao
+  E_chi["Chi<br/>Veterano, Guerreiro Marcial"]
+  R_veterano --> E_chi
+  E_guerreiro_marcial --> E_chi
+  E_coragem_liquida["Coragem Líquida<br/>Novato, Vigor d8+"]
+  R_novato --> E_coragem_liquida
+  T_vigor -->|d8+| E_coragem_liquida
+  E_curandeiro["Curandeiro<br/>Novato, Espírito d8+"]
+  R_novato --> E_curandeiro
+  T_espirito -->|d8+| E_curandeiro
+  E_elo_animal["Elo Animal<br/>Novato"]
+  R_novato --> E_elo_animal
+  E_nocao_do_perigo["Noção do Perigo<br/>Novato"]
+  R_novato --> E_nocao_do_perigo
+  E_senhor_das_feras["Senhor das Feras<br/>Novato, Espírito d8+"]
+  R_novato --> E_senhor_das_feras
+  T_espirito -->|d8+| E_senhor_das_feras
+  E_sucateiro["Sucateiro<br/>Novato, Sorte"]
+  R_novato --> E_sucateiro
+  E_sorte --> E_sucateiro
+  E_comando["Comando<br/>Novato, Astúcia d6+"]
+  R_novato --> E_comando
+  T_astucia -->|d6+| E_comando
+  E_presenca_de_comando["Presença de Comando<br/>Experiente, Comando"]
+  R_experiente --> E_presenca_de_comando
+  E_comando --> E_presenca_de_comando
+  E_estrategista["Estrategista<br/>Experiente, Astúcia d8+, Comando, Batalha d6+"]
+  R_experiente --> E_estrategista
+  T_astucia -->|d8+| E_estrategista
+  E_comando --> E_estrategista
+  T_conhecimento_batalha -->|d6+| E_estrategista
+  E_mestre_estrategista["Mestre Estrategista<br/>Veterano, Estrategista"]
+  R_veterano --> E_mestre_estrategista
+  E_estrategista --> E_mestre_estrategista
+  E_fervor["Fervor<br/>Veterano, Espírito d8+, Comando"]
+  R_veterano --> E_fervor
+  T_espirito -->|d8+| E_fervor
+  E_comando --> E_fervor
+  E_inspirar["Inspirar<br/>Experiente, Comando"]
+  R_experiente --> E_inspirar
+  E_comando --> E_inspirar
+  E_lider_nato["Líder Nato<br/>Experiente, Espírito d8+, Comando"]
+  R_experiente --> E_lider_nato
+  T_espirito -->|d8+| E_lider_nato
+  E_comando --> E_lider_nato
+  E_mantenham_a_formacao["Mantenham a Formação!<br/>Experiente, Astúcia d8+, Comando"]
+  R_experiente --> E_mantenham_a_formacao
+  T_astucia -->|d8+| E_mantenham_a_formacao
+  E_comando --> E_mantenham_a_formacao
+  E_artifice["Artífice<br/>Experiente, Antecedente Arcano (qualquer um)"]
+  R_experiente --> E_artifice
+  E_antecedente_arcano --> E_artifice
+  E_canalizacao["Canalização<br/>Experiente, Antecedente Arcano (qualquer um)"]
+  R_experiente --> E_canalizacao
+  E_antecedente_arcano --> E_canalizacao
+  E_concentracao["Concentração<br/>Experiente, Antecedente Arcano (qualquer um)"]
+  R_experiente --> E_concentracao
+  E_antecedente_arcano --> E_concentracao
+  E_drenar_a_alma["Drenar a Alma<br/>Experiente, Antecedente Arcano (qualquer um), perícia arcana d10+"]
+  R_experiente --> E_drenar_a_alma
+  E_antecedente_arcano --> E_drenar_a_alma
+  E_engenhoqueiro["Engenhoqueiro<br/>Experiente, Antecedente Arcano (Ciência Estranha), Ciência Estranha d6+"]
+  R_experiente --> E_engenhoqueiro
+  E_antecedente_arcano --> E_engenhoqueiro
+  T_ciencia_estranha -->|d6+| E_engenhoqueiro
+  E_esforco_extra["Esforço Extra<br/>Experiente, Antecedente Arcano (Dom), Foco d6+"]
+  R_experiente --> E_esforco_extra
+  E_antecedente_arcano --> E_esforco_extra
+  T_foco -->|d6+| E_esforco_extra
+  E_guerreiro_sagrado_profano["Guerreiro Sagrado/ Profano<br/>Experiente, Antecedente Arcano (Milagres), Fé d6+"]
+  R_experiente --> E_guerreiro_sagrado_profano
+  E_antecedente_arcano --> E_guerreiro_sagrado_profano
+  T_fe -->|d6+| E_guerreiro_sagrado_profano
+  E_mago["Mago<br/>Experiente, Antecedente Arcano (Magia), Conjurar d6+"]
+  R_experiente --> E_mago
+  E_antecedente_arcano --> E_mago
+  T_conjurar -->|d6+| E_mago
+  E_mentalista["Mentalista<br/>Experiente, Antecedente Arcano (Psiônicos), Psiônicos d6+"]
+  R_experiente --> E_mentalista
+  E_antecedente_arcano --> E_mentalista
+  T_psionicos -->|d6+| E_mentalista
+  E_novos_poderes["Novos Poderes<br/>Novato, Antecedente Arcano (qualquer um)"]
+  R_novato --> E_novos_poderes
+  E_antecedente_arcano --> E_novos_poderes
+  E_pontos_de_poder["Pontos de Poder<br/>Novato, Antecedente Arcano (qualquer um)"]
+  R_novato --> E_pontos_de_poder
+  E_antecedente_arcano --> E_pontos_de_poder
+  E_recarga_rapida["Recarga Rápida<br/>Experiente, Espírito d6+, Antecedente Arcano (qualquer um)"]
+  R_experiente --> E_recarga_rapida
+  T_espirito -->|d6+| E_recarga_rapida
+  E_antecedente_arcano --> E_recarga_rapida
+  E_recarga_rapida_aprimorada["Recarga Rápida Aprimorada<br/>Veterano, Recarga Rápida"]
+  R_veterano --> E_recarga_rapida_aprimorada
+  E_recarga_rapida --> E_recarga_rapida_aprimorada
+  E_surto_de_poder["Surto de Poder<br/>Carta Selvagem, Novato, Antecedente Arcano (qualquer um), perícia arcana d8+"]
+  R_novato --> E_surto_de_poder
+  E_antecedente_arcano --> E_surto_de_poder
+  E_acrobata["Acrobata<br/>Novato, Agilidade d8+, Atletismo d8+"]
+  R_novato --> E_acrobata
+  T_agilidade -->|d8+| E_acrobata
+  T_atletismo -->|d8+| E_acrobata
+  E_as["Ás<br/>Novato, Agilidade d8+"]
+  R_novato --> E_as
+  T_agilidade -->|d8+| E_as
+  E_assassino["Assassino<br/>Novato, Agilidade d8+, Lutar d6+, Furtividade d8+"]
+  R_novato --> E_assassino
+  T_agilidade -->|d8+| E_assassino
+  T_lutar -->|d6+| E_assassino
+  T_furtividade -->|d8+| E_assassino
+  E_combatente_acrobata["Combatente Acrobata<br/>Experiente, Acrobata"]
+  R_experiente --> E_combatente_acrobata
+  E_acrobata --> E_combatente_acrobata
+  E_erudito["Erudito<br/>Novato, Pesquisar d8+"]
+  R_novato --> E_erudito
+  T_pesquisar -->|d8+| E_erudito
+  E_investigador["Investigador<br/>Novato, Astúcia d8+, Pesquisar d8+"]
+  R_novato --> E_investigador
+  T_astucia -->|d8+| E_investigador
+  T_pesquisar -->|d8+| E_investigador
+  E_ladrao["Ladrão<br/>Novato, Agilidade d8+, Furtividade d6+, Ladinagem d6+"]
+  R_novato --> E_ladrao
+  T_agilidade -->|d8+| E_ladrao
+  T_furtividade -->|d6+| E_ladrao
+  T_ladinagem -->|d6+| E_ladrao
+  E_mateiro["Mateiro<br/>Novato, Espírito d6+, Sobrevivência d8+"]
+  R_novato --> E_mateiro
+  T_espirito -->|d6+| E_mateiro
+  T_sobrevivencia -->|d8+| E_mateiro
+  E_mcgyver["McGyver<br/>Novato, Astúcia d6+, Perceber d8+, Consertar d6+"]
+  R_novato --> E_mcgyver
+  T_astucia -->|d6+| E_mcgyver
+  T_perceber -->|d8+| E_mcgyver
+  T_consertar -->|d6+| E_mcgyver
+  E_pau_pra_toda_obra["Pau Pra Toda Obra<br/>Novato, Astúcia d10+"]
+  R_novato --> E_pau_pra_toda_obra
+  T_astucia -->|d10+| E_pau_pra_toda_obra
+  E_senhor_conserta_tudo["Senhor Conserta Tudo<br/>Novato, Consertar d8+"]
+  R_novato --> E_senhor_conserta_tudo
+  T_consertar -->|d8+| E_senhor_conserta_tudo
+  E_soldado["Soldado<br/>Novato, Força d6+, Vigor d6+"]
+  R_novato --> E_soldado
+  T_forca -->|d6+| E_soldado
+  T_vigor -->|d6+| E_soldado
+  E_agitador["Agitador<br/>Experiente, Espírito d8+"]
+  R_experiente --> E_agitador
+  T_espirito -->|d8+| E_agitador
+  E_ameacador["Ameaçador<br/>Novato, qualquer um dentre Sanguinário, Desagradável, Sem Escrúpulos ou Feio."]
+  R_novato --> E_ameacador
+  E_cativar_o_ambiente["Cativar o Ambiente<br/>Novato, Espírito d8+"]
+  R_novato --> E_cativar_o_ambiente
+  T_espirito -->|d8+| E_cativar_o_ambiente
+  E_cativar_a_multidao["Cativar a Multidão<br/>Experiente, Cativar o Ambiente"]
+  R_experiente --> E_cativar_a_multidao
+  E_cativar_o_ambiente --> E_cativar_a_multidao
+  E_conexoes["Conexões<br/>Novato"]
+  R_novato --> E_conexoes
+  E_confiavel["Confiável<br/>Novato, Espírito d8+"]
+  R_novato --> E_confiavel
+  T_espirito -->|d8+| E_confiavel
+  E_elevar_o_moral["Elevar o Moral<br/>Novato, Espírito d8+"]
+  R_novato --> E_elevar_o_moral
+  T_espirito -->|d8+| E_elevar_o_moral
+  E_elo_comum["Elo Comum<br/>Carta Selvagem, Novato, Espírito d8+"]
+  R_novato --> E_elo_comum
+  T_espirito -->|d8+| E_elo_comum
+  E_humilhar["Humilhar<br/>Novato, Provocar d8+"]
+  R_novato --> E_humilhar
+  T_provocar -->|d8+| E_humilhar
+  E_manha["Manha<br/>Novato, Astúcia d6+"]
+  R_novato --> E_manha
+  T_astucia -->|d6+| E_manha
+  E_obstinado["Obstinado<br/>Novato, Espírito d8+"]
+  R_novato --> E_obstinado
+  T_espirito -->|d8+| E_obstinado
+  E_vontade_de_ferro["Vontade de Ferro<br/>Experiente, Corajoso, Obstinado"]
+  R_experiente --> E_vontade_de_ferro
+  E_corajoso --> E_vontade_de_ferro
+  E_obstinado --> E_vontade_de_ferro
+  E_provocador["Provocador<br/>Novato, Provocar d6+"]
+  R_novato --> E_provocador
+  T_provocar -->|d6+| E_provocador
+  E_replica["Réplica<br/>Novato, Provocar d6+"]
+  R_novato --> E_replica
+  T_provocar -->|d6+| E_replica
+  E_duro_na_queda["Duro na Queda<br/>Lendário, Vigor d8+"]
+  R_lendario --> E_duro_na_queda
+  T_vigor -->|d8+| E_duro_na_queda
+  E_muito_duro_na_queda["Muito Duro na Queda<br/>Lendário, Duro na Queda, Vigor d12+"]
+  R_lendario --> E_muito_duro_na_queda
+  E_duro_na_queda --> E_muito_duro_na_queda
+  T_vigor -->|d12+| E_muito_duro_na_queda
+  E_mestre_de_arma["Mestre de Arma<br/>Lendário, Lutar d12+"]
+  R_lendario --> E_mestre_de_arma
+  T_lutar -->|d12+| E_mestre_de_arma
+  E_mestre_das_armas["Mestre das Armas<br/>Lendário, Mestre de Arma"]
+  R_lendario --> E_mestre_das_armas
+  E_mestre_de_arma --> E_mestre_das_armas
+  E_parceiro["Parceiro<br/>Carta Selvagem, Lendário"]
+  R_lendario --> E_parceiro
+  E_profissional["Profissional<br/>Lendário, tipo de dado máximo na Característica afetada"]
+  R_lendario --> E_profissional
+  E_especialista["Especialista<br/>Lendário, Profissional na Característica afetada"]
+  R_lendario --> E_especialista
+  E_mestre["Mestre<br/>Carta Selvagem, Lendário, Especialista na Característica afetada"]
+  R_lendario --> E_mestre
+  E_seguidores["Seguidores<br/>Carta Selvagem, Lendário"]
+  R_lendario --> E_seguidores
+  H_lento -. incompatível .-> E_ligeiro
+  H_hesitante -. incompatível .-> E_rapido
+  H_hesitante -. incompatível .-> E_focado
+  H_hesitante -. incompatível .-> E_extremamente_focado
+  H_ma_sorte -. incompatível .-> E_sorte
+  H_ma_sorte -. incompatível .-> E_sorte_grande
+  H_obeso -. incompatível .-> E_musculoso
+  H_sanguinario -->|OU| E_ameacador
+  H_desagradavel -->|OU| E_ameacador
+  H_sem_escrupulos -->|OU| E_ameacador
+  H_feio -->|OU| E_ameacador

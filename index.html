@@ -1,0 +1,1466 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Forja · SWADE</title><style>
+:root{color-scheme:dark;--bg:#0a1118;--panel:#111e29;--ink:#e9e5d6;--muted:#9eacb6;--gold:#efc27c;--line:#283e4b;--green:#7dd7ae;--red:#f18c92}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 15%,#1d2932,#080d12 70%);color:var(--ink);font:15px/1.45 system-ui,sans-serif}header{padding:22px 26px;border-bottom:1px solid var(--line);display:flex;gap:20px;align-items:center;justify-content:space-between}h1{font:700 28px Georgia,serif;margin:0;letter-spacing:.05em;color:var(--gold)}h2{font-size:17px;margin:0 0 12px}h3{font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:var(--gold);margin:22px 0 10px}small,.muted{color:var(--muted)}button,input,select{font:inherit;color:inherit;border:1px solid var(--line);background:#0c171f;border-radius:6px;padding:9px}button{cursor:pointer}button:hover,button:focus-visible{border-color:var(--gold)}button:disabled{opacity:.45;cursor:not-allowed}button.primary{background:var(--gold);color:#151719;font-weight:700}label{display:block;color:var(--muted);font-size:12px;margin-top:8px}input,select{width:100%}main{display:grid;grid-template-columns:320px minmax(0,1fr) 330px;min-height:calc(100vh - 86px)}aside{padding:18px;min-width:0;background:#0d1822db;overflow:auto;max-height:calc(100vh - 85px)}.left{border-right:1px solid var(--line)}.right{border-left:1px solid var(--line)}.workspace{min-width:0;padding:12px;display:flex;flex-direction:column;gap:8px}.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.toolbar input{flex:1;min-width:140px}.toolbar select{width:auto}.graphwrap{position:relative;flex:1;height:64vh;min-height:430px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:radial-gradient(circle at 50% 50%,#1b2c35,#080f15 72%)}svg{width:100%;height:100%;touch-action:none;display:block}.node{cursor:pointer}.node circle{stroke-width:3}.node text{fill:#e6e7e4;font-size:14px;paint-order:stroke;stroke:#0a1016;stroke-width:3px;stroke-linejoin:round;pointer-events:none}.node:focus circle{stroke:white;stroke-width:6}.node.active circle{stroke:var(--gold);fill:#725630}.node.ready circle{fill:#254a3d;stroke:#7dd7ae}.node.locked circle{fill:#18252e;stroke:#5a7181}.node.future circle{fill:#1f1e32;stroke:#766a9d}.node.hind circle{fill:#442431;stroke:#e28b95}.node.dim{opacity:.10}.graphwrap.compact .node text{display:none}.graphwrap.compact .node.selected text,.graphwrap.compact .node:hover text,.graphwrap.compact .node:focus text{display:block}.graphwrap.compact .hubtext{font-size:26px}.node.selected circle{filter:drop-shadow(0 0 5px #ffce7b);stroke-width:7}.links line{stroke:#556c77;stroke-width:1.5;opacity:.46}.links .prereq{stroke:#e8bc7c;stroke-width:2.5;opacity:.8}.links .block{stroke:#e28b95;stroke-dasharray:6 6;opacity:.9}.hub{fill:#142b39;stroke:#9b8060;stroke-width:2}.hubtext{fill:#efc27c;font-size:22px;font-weight:700;text-anchor:middle;paint-order:stroke;stroke:#07121a;stroke-width:5px}.budget{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:0 0 12px}.metric{padding:9px;border:1px solid var(--line);border-radius:8px;text-align:center;background:#132531}.metric strong{display:block;font-size:20px;color:var(--gold)}.metric small{font-size:10px}.row{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:5px 0;border-bottom:1px solid #1c303b}.row span{flex:1}.row button{min-width:33px;padding:4px}.row b{width:42px;text-align:center}.pill{display:inline-block;padding:3px 8px;border:1px solid var(--line);border-radius:20px;font-size:11px;margin:2px}.pill.ok{border-color:#47745e;color:var(--green)}.pill.no{border-color:#6e4148;color:var(--red)}.list{max-height:35vh;overflow:auto}.list button{display:block;width:100%;text-align:left;margin:4px 0;padding:8px 10px}.list button.on{border-color:var(--gold);background:#493b26}.list button small{display:block;font-size:11px}.detail{background:#14232d;border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:10px}.detail h2{color:var(--gold)}.help{font-size:12px;color:var(--muted)}.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--muted)}.legend span:before{content:"● ";color:var(--c)}.warning{color:var(--red);font-size:12px}.selected-list{font-size:13px}.selected-list button{padding:2px 6px}.tabs{display:flex;gap:6px;margin-bottom:8px}.tabs button{flex:1}.tabs .active{background:#3b3021;border-color:#ba925a}.foot{padding:12px;text-align:center;font-size:11px;color:var(--muted)}
+@media(max-width:1100px){main{grid-template-columns:275px minmax(0,1fr)}.right{grid-column:1/-1;max-height:none;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:12px}.right .list{max-height:330px}.right .detail{grid-row:span 2}.graphwrap{min-height:480px}}
+@media(max-width:680px){header{padding:14px;display:block}header h1{font-size:23px}main{display:flex;flex-direction:column}.left{max-height:none;border-right:0;order:0}.workspace{order:1}.right{display:block;order:2;max-height:none}.graphwrap{min-height:420px;height:55vh}.left details{margin-block:6px}.toolbar select{max-width:100%}.toolbar input{min-width:100%}.list{max-height:50vh}}
+.right{display:block}.right-panel[hidden]{display:none!important}.guide-intro{color:var(--muted);font-size:13px;line-height:1.55}.steps{list-style:none;counter-reset:step;padding:0;margin:18px 0}.steps li{counter-increment:step;position:relative;padding:0 0 16px 36px;margin:0 0 14px;border-bottom:1px solid var(--line)}.steps li:before{content:counter(step);position:absolute;top:0;left:0;width:25px;height:25px;display:grid;place-items:center;border:1px solid #927143;border-radius:50%;color:var(--gold);font-weight:800;background:#17222a}.steps strong{display:block;color:var(--ink);font-size:14px;line-height:1.7}.steps p,.guide-example p{color:var(--muted);font-size:13px;line-height:1.55;margin:5px 0}.guide-action{font-size:12px;margin-top:8px;color:var(--gold)}.guide-example{border:1px solid #725630;background:#2d271e;border-radius:8px;padding:13px;color:var(--gold)}.tabs{position:sticky;top:0;background:#0d1822;z-index:3;padding-bottom:10px}.tabs button{font-size:13px}</style></head><body><header><div><h1>FORJA DE PERSONAGENS</h1><small>Savage Worlds · Edição Aventura · protótipo v0.2</small></div><div><button id="export">Exportar ficha JSON</button> <button id="reset">Nova ficha</button></div></header>
+<main><aside class="left"><h2>01 / Construção</h2><label>Nome</label><input id="name" placeholder="Seu herói"><label>Conceito</label><input id="concept" placeholder="Ex.: exploradora arcana"><label>Raça / configuração</label><select id="race"><option value="human">Humano · Adaptável</option><option value="custom">Outra raça · bônus manuais</option></select><label>Estágio (prévia do mapa)</label><select id="rank"><option>Novato</option><option>Experiente</option><option>Veterano</option><option>Heroico</option><option>Lendário</option></select><p class="help">A ficha começa em Novato. Estágios futuros só liberam a visualização, não concedem progressos.</p><div class="budget" id="budget"></div><div id="warnings"></div><details open><summary><b>Atributos</b> · 5 pontos-base</summary><div id="attrs"></div></details><details><summary><b>Perícias</b> · 12 pontos-base</summary><div id="skills"></div></details><details open><summary><b>Complicações e vantagens</b></summary><div id="chosen" class="selected-list"></div><label>Recursos iniciais extras (cada compra custa 1 ponto)</label><div class="row"><span>Compras</span><button id="moneyMinus">−</button><b id="moneyNum"></b><button id="moneyPlus">+</button></div></details><h3>Derivados · base</h3><div id="derived"></div><p class="help">Armadura, benefícios raciais não humanos, efeitos situacionais, poderes, equipamento e progressos exigem conferência do mestre.</p></aside>
+<section class="workspace"><div class="toolbar"><input id="search" placeholder="Buscar nó: nome ou requisito..." aria-label="Buscar"><select id="category"><option value="all">Todos os grupos</option></select><select id="status"><option value="all">Todos os estados</option><option value="ready">Disponíveis / escolhidos</option><option value="future">Futuros</option></select><button id="zoomOut" aria-label="Reduzir zoom">−</button><button id="zoomIn" aria-label="Ampliar zoom">+</button><button id="fit">Enquadrar</button></div><div class="legend"><span style="--c:#7dd7ae">requisitos atendidos</span><span style="--c:#efc27c">escolhido</span><span style="--c:#5a7181">bloqueado</span><span style="--c:#766a9d">estágio futuro</span><span style="--c:#e28b95">complicação</span></div><div class="graphwrap"><svg id="graph" role="img" aria-label="Mapa radial de vantagens e complicações"><g id="world"><g class="links" id="links"></g><g id="hubs"></g><g id="nodes"></g></g></svg></div><small>Arraste o mapa para mover · use a roda ou os botões para dar zoom · clique em um nó para ver as regras. Linhas douradas = dependência; tracejadas rosa = incompatibilidade. Linhas cinza = agrupamento, não requisito.</small></section>
+<aside class="right"><div class="tabs" role="tablist" aria-label="Painel de ajuda"><button id="tabGuide" class="active" role="tab" aria-controls="guidePanel" aria-selected="true">Guia rápido</button><button id="tabExplore" role="tab" aria-controls="explorePanel" aria-selected="false">Explorar nós</button></div><section class="right-panel" id="guidePanel" role="tabpanel" aria-labelledby="tabGuide"><h2>Crie seu personagem</h2><p class="guide-intro">Uma ficha Novato começa com 5 pontos de atributos, 12 de perícias e, normalmente, uma vantagem gratuita se for humano.</p><ol class="steps"><li><strong>Conceito e raça</strong><p>Defina nome, ideia e raça na coluna esquerda. Humano Adaptável recebe uma vantagem Novato sem pagar pontos, desde que cumpra os requisitos.</p></li><li><strong>Escolha complicações</strong><p>No mapa, os nós rosa representam desvantagens. Selecione uma Menor (+1) ou Maior (+2). O máximo de benefício é 4 pontos, mesmo escolhendo mais.</p><button class="guide-action" id="guideHinds">Ver complicações</button></li><li><strong>Distribua atributos</strong><p>Os cinco atributos começam em d4. Use os botões + e − para subir ou descer dados (d4 → d6 → d8 → d10 → d12). Cada aumento custa 1 ponto de atributo. Acima dos 5 iniciais, cada aumento usa 2 pontos de complicação.</p></li><li><strong>Distribua perícias</strong><p>Abra Perícias: Atletismo, Conhecimento Geral, Furtividade, Perceber e Persuadir começam em d4. Cada aumento custa 1 ponto até igualar seu atributo associado; acima dele custa 2. Pontos extras de perícia custam 1 ponto de complicação.</p></li><li><strong>Escolha vantagens</strong><p>Explore os ramos do mapa. Verde significa requisitos atendidos; cinza, requisito pendente; roxo, estágio futuro; dourado, já escolhido. A vantagem custa 2 pontos de complicação, ou uma vantagem gratuita disponível.</p><button class="guide-action" id="guideEdges">Ver vantagens disponíveis</button></li><li><strong>Confira o orçamento</strong><p>Veja os três saldos na coluna esquerda. Você pode gastar os pontos de complicação em atributos, perícias, vantagens ou recursos iniciais. Cada compra de recursos custa 1 ponto e acrescenta o dobro dos fundos iniciais. Use o manual para benefícios especiais e regras raciais.</p></li><li><strong>Finalize e salve</strong><p>Revise os derivados e combine equipamento, histórico e eventuais poderes com o mestre. Exporte a ficha em JSON para guardar a montagem. O navegador salva seu progresso localmente.</p></li></ol><div class="guide-example"><b>Exemplo rápido</b><p>Escolha Arrogante (Maior, +2), suba Vigor de d4 para d6 usando 1 dos 5 pontos de atributo e selecione Atraente. Um humano pode usar a vantagem gratuita; os 2 pontos de complicação continuam disponíveis para outra vantagem ou para atributos.</p></div><p class="help">A criação inicial é Novato. O seletor de estágio serve para estudar caminhos de evolução, não para começar com vantagens avançadas.</p></section><section class="right-panel" id="explorePanel" role="tabpanel" aria-labelledby="tabExplore" hidden><div class="detail" id="detail"><h2>02 / Explore</h2><p>Selecione um nó ou busque pelo nome. O mapa mostra os caminhos possíveis, inclusive vantagens de estágios futuros.</p></div><div><h2>Catálogo</h2><div id="count" class="muted"></div><div class="list" id="list"></div></div><small>Base: manual fornecido, quadro de complicações e vantagens, requisitos detalhados. Sem reprodução de descrições do livro. Esta é uma ferramenta de montagem, não uma substituição do manual.</small></section></aside></main><div class="foot">Forja · dados e montagem local no navegador · sem login ou servidor</div>
+<script>
+const D={
+  "edges": [
+    {
+      "id": "ambidestro",
+      "name": "Ambidestro",
+      "cat": "antecedente",
+      "req": "Novato, Agilidade d8+"
+    },
+    {
+      "id": "antecedente-arcano",
+      "name": "Antecedente Arcano",
+      "cat": "antecedente",
+      "req": "Novato"
+    },
+    {
+      "id": "aristocrata",
+      "name": "Aristocrata",
+      "cat": "antecedente",
+      "req": "Novato"
+    },
+    {
+      "id": "atraente",
+      "name": "Atraente",
+      "cat": "antecedente",
+      "req": "Novato, Vigor d6+"
+    },
+    {
+      "id": "muito-atraente",
+      "name": "Muito Atraente",
+      "cat": "antecedente",
+      "req": "Novato, Atraente"
+    },
+    {
+      "id": "brutamontes",
+      "name": "Brutamontes",
+      "cat": "antecedente",
+      "req": "Novato, Força d6+, Vigor d6+"
+    },
+    {
+      "id": "carismatico",
+      "name": "Carismático",
+      "cat": "antecedente",
+      "req": "Novato, Espírito d8+"
+    },
+    {
+      "id": "corajoso",
+      "name": "Corajoso",
+      "cat": "antecedente",
+      "req": "Novato, Espírito d6+"
+    },
+    {
+      "id": "cura-rapida",
+      "name": "Cura Rápida",
+      "cat": "antecedente",
+      "req": "Novato, Vigor d8+"
+    },
+    {
+      "id": "famoso",
+      "name": "Famoso",
+      "cat": "antecedente",
+      "req": "Novato"
+    },
+    {
+      "id": "muito-famoso",
+      "name": "Muito Famoso",
+      "cat": "antecedente",
+      "req": "Experiente, Famoso"
+    },
+    {
+      "id": "furioso",
+      "name": "Furioso",
+      "cat": "antecedente",
+      "req": "Novato"
+    },
+    {
+      "id": "impulso",
+      "name": "Impulso",
+      "cat": "antecedente",
+      "req": "Novato, Espírito d8+"
+    },
+    {
+      "id": "ligeiro",
+      "name": "Ligeiro",
+      "cat": "antecedente",
+      "req": "Novato, Agilidade d6+"
+    },
+    {
+      "id": "linguista",
+      "name": "Linguista",
+      "cat": "antecedente",
+      "req": "Novato, Astúcia d6+"
+    },
+    {
+      "id": "musculoso",
+      "name": "Musculoso",
+      "cat": "antecedente",
+      "req": "Novato, Força d6+, Vigor d6+"
+    },
+    {
+      "id": "prontidao",
+      "name": "Prontidão",
+      "cat": "antecedente",
+      "req": "Novato"
+    },
+    {
+      "id": "rapido",
+      "name": "Rápido",
+      "cat": "antecedente",
+      "req": "Novato, Agilidade d8+"
+    },
+    {
+      "id": "resistencia-arcana",
+      "name": "Resistência Arcana",
+      "cat": "antecedente",
+      "req": "Novato, Espírito d8+"
+    },
+    {
+      "id": "resistencia-arcana-aprimorada",
+      "name": "Resistência Arcana Aprimorada",
+      "cat": "antecedente",
+      "req": "Novato, Resistência Arcana"
+    },
+    {
+      "id": "rico",
+      "name": "Rico",
+      "cat": "antecedente",
+      "req": "Novato"
+    },
+    {
+      "id": "podre-de-rico",
+      "name": "Podre de Rico",
+      "cat": "antecedente",
+      "req": "Novato, Rico"
+    },
+    {
+      "id": "sorte",
+      "name": "Sorte",
+      "cat": "antecedente",
+      "req": "Novato"
+    },
+    {
+      "id": "sorte-grande",
+      "name": "Sorte Grande",
+      "cat": "antecedente",
+      "req": "Novato, Sorte"
+    },
+    {
+      "id": "arma-predileta",
+      "name": "Arma Predileta",
+      "cat": "combate",
+      "req": "Novato, perícia com a arma escolhida em d8+"
+    },
+    {
+      "id": "arma-predileta-aprimorada",
+      "name": "Arma Predileta Aprimorada",
+      "cat": "combate",
+      "req": "Experiente, Arma Predileta"
+    },
+    {
+      "id": "artista-marcial",
+      "name": "Artista Marcial",
+      "cat": "combate",
+      "req": "Novato, Lutar d6+"
+    },
+    {
+      "id": "guerreiro-marcial",
+      "name": "Guerreiro Marcial",
+      "cat": "combate",
+      "req": "Experiente, Artista Marcial"
+    },
+    {
+      "id": "atacar-primeiro",
+      "name": "Atacar Primeiro",
+      "cat": "combate",
+      "req": "Novato, Agilidade d8+"
+    },
+    {
+      "id": "atacar-primeiro-aprimorado",
+      "name": "Atacar Primeiro Aprimorado",
+      "cat": "combate",
+      "req": "Heroico, Atacar Primeiro"
+    },
+    {
+      "id": "atirador",
+      "name": "Atirador",
+      "cat": "combate",
+      "req": "Experiente, Atletismo d8+ ou Atirar d8+"
+    },
+    {
+      "id": "atirar-com-duas-armas",
+      "name": "Atirar com Duas Armas",
+      "cat": "combate",
+      "req": "Novato, Agilidade d8+"
+    },
+    {
+      "id": "bloquear",
+      "name": "Bloquear",
+      "cat": "combate",
+      "req": "Experiente, Lutar d8+"
+    },
+    {
+      "id": "bloquear-aprimorado",
+      "name": "Bloquear Aprimorado",
+      "cat": "combate",
+      "req": "Veterano, Bloquear"
+    },
+    {
+      "id": "brigao",
+      "name": "Brigão",
+      "cat": "combate",
+      "req": "Novato, Força d8+, Vigor d8+"
+    },
+    {
+      "id": "calculista",
+      "name": "Calculista",
+      "cat": "combate",
+      "req": "Novato, Astúcia d8+"
+    },
+    {
+      "id": "contra-ataque",
+      "name": "Contra-Ataque",
+      "cat": "combate",
+      "req": "Experiente, Lutar d8+"
+    },
+    {
+      "id": "contra-ataque-aprimorado",
+      "name": "Contra-Ataque Aprimorado",
+      "cat": "combate",
+      "req": "Veterano, Contra-Ataque"
+    },
+    {
+      "id": "corredor",
+      "name": "Corredor",
+      "cat": "combate",
+      "req": "Novato, Agilidade d8+, Atletismo d6+"
+    },
+    {
+      "id": "disparo-rapido",
+      "name": "Disparo Rápido",
+      "cat": "combate",
+      "req": "Experiente, Atirar d6+"
+    },
+    {
+      "id": "disparo-rapido-aprimorado",
+      "name": "Disparo Rápido Aprimorado",
+      "cat": "combate",
+      "req": "Veterano, Disparo Rápido"
+    },
+    {
+      "id": "disparo-duplo",
+      "name": "Disparo Duplo",
+      "cat": "combate",
+      "req": "Experiente, Atirar d6+"
+    },
+    {
+      "id": "duro-de-matar",
+      "name": "Duro de Matar",
+      "cat": "combate",
+      "req": "Novato, Espírito d8+"
+    },
+    {
+      "id": "muito-duro-de-matar",
+      "name": "Muito Duro de Matar",
+      "cat": "combate",
+      "req": "Veterano, Duro de Matar"
+    },
+    {
+      "id": "esquiva",
+      "name": "Esquiva",
+      "cat": "combate",
+      "req": "Experiente, Agilidade d8+"
+    },
+    {
+      "id": "esquiva-aprimorada",
+      "name": "Esquiva Aprimorada",
+      "cat": "combate",
+      "req": "Experiente, Esquiva"
+    },
+    {
+      "id": "finta",
+      "name": "Finta",
+      "cat": "combate",
+      "req": "Novato, Lutar d8+"
+    },
+    {
+      "id": "focado",
+      "name": "Focado",
+      "cat": "combate",
+      "req": "Experiente, Astúcia d8+"
+    },
+    {
+      "id": "extremamente-focado",
+      "name": "Extremamente Focado",
+      "cat": "combate",
+      "req": "Experiente, Focado"
+    },
+    {
+      "id": "frenesi",
+      "name": "Frenesi",
+      "cat": "combate",
+      "req": "Experiente, Lutar d8+"
+    },
+    {
+      "id": "frenesi-aprimorado",
+      "name": "Frenesi Aprimorado",
+      "cat": "combate",
+      "req": "Veterano, Frenesi"
+    },
+    {
+      "id": "golpe-poderoso",
+      "name": "Golpe Poderoso",
+      "cat": "combate",
+      "req": "Carta Selvagem, Novato, Lutar d8+"
+    },
+    {
+      "id": "impiedoso",
+      "name": "Impiedoso",
+      "cat": "combate",
+      "req": "Experiente"
+    },
+    {
+      "id": "instinto-assassino",
+      "name": "Instinto Assassino",
+      "cat": "combate",
+      "req": "Experiente"
+    },
+    {
+      "id": "lutador-improvisador",
+      "name": "Lutador Improvisador",
+      "cat": "combate",
+      "req": "Experiente, Astúcia d6+"
+    },
+    {
+      "id": "lutar-com-duas-armas",
+      "name": "Lutar com Duas Armas",
+      "cat": "combate",
+      "req": "Novato, Agilidade d8+"
+    },
+    {
+      "id": "maos-firmes",
+      "name": "Mãos Firmes",
+      "cat": "combate",
+      "req": "Novato, Agilidade d8+"
+    },
+    {
+      "id": "matador-de-gigantes",
+      "name": "Matador de Gigantes",
+      "cat": "combate",
+      "req": "Veterano"
+    },
+    {
+      "id": "nervos-de-aco",
+      "name": "Nervos de Aço",
+      "cat": "combate",
+      "req": "Novato, Vigor d8+"
+    },
+    {
+      "id": "nervos-de-aco-aprimorados",
+      "name": "Nervos de Aço Aprimorados",
+      "cat": "combate",
+      "req": "Novato, Nervos de Aço"
+    },
+    {
+      "id": "pugilista",
+      "name": "Pugilista",
+      "cat": "combate",
+      "req": "Experiente, Brigão"
+    },
+    {
+      "id": "queixo-de-ferro",
+      "name": "Queixo de Ferro",
+      "cat": "combate",
+      "req": "Novato, Vigor d8+"
+    },
+    {
+      "id": "reflexos-de-combate",
+      "name": "Reflexos de Combate",
+      "cat": "combate",
+      "req": "Experiente"
+    },
+    {
+      "id": "retirada",
+      "name": "Retirada",
+      "cat": "combate",
+      "req": "Novato, Agilidade d8+"
+    },
+    {
+      "id": "retirada-aprimorada",
+      "name": "Retirada Aprimorada",
+      "cat": "combate",
+      "req": "Experiente, Retirada"
+    },
+    {
+      "id": "rock-and-roll",
+      "name": "Rock and Roll!",
+      "cat": "combate",
+      "req": "Experiente, Atirar d8+"
+    },
+    {
+      "id": "tiro-mortal",
+      "name": "Tiro Mortal",
+      "cat": "combate",
+      "req": "Carta Selvagem, Novato, Atletismo ou Atirar d8+"
+    },
+    {
+      "id": "varredura",
+      "name": "Varredura",
+      "cat": "combate",
+      "req": "Novato, Força d8+, Lutar d8+"
+    },
+    {
+      "id": "varredura-aprimorada",
+      "name": "Varredura Aprimorada",
+      "cat": "combate",
+      "req": "Veterano, Varredura"
+    },
+    {
+      "id": "campeao",
+      "name": "Campeão",
+      "cat": "estranhas",
+      "req": "Novato, Espírito d8+, Lutar d6+"
+    },
+    {
+      "id": "chi",
+      "name": "Chi",
+      "cat": "estranhas",
+      "req": "Veterano, Guerreiro Marcial"
+    },
+    {
+      "id": "coragem-liquida",
+      "name": "Coragem Líquida",
+      "cat": "estranhas",
+      "req": "Novato, Vigor d8+"
+    },
+    {
+      "id": "curandeiro",
+      "name": "Curandeiro",
+      "cat": "estranhas",
+      "req": "Novato, Espírito d8+"
+    },
+    {
+      "id": "elo-animal",
+      "name": "Elo Animal",
+      "cat": "estranhas",
+      "req": "Novato"
+    },
+    {
+      "id": "nocao-do-perigo",
+      "name": "Noção do Perigo",
+      "cat": "estranhas",
+      "req": "Novato"
+    },
+    {
+      "id": "senhor-das-feras",
+      "name": "Senhor das Feras",
+      "cat": "estranhas",
+      "req": "Novato, Espírito d8+"
+    },
+    {
+      "id": "sucateiro",
+      "name": "Sucateiro",
+      "cat": "estranhas",
+      "req": "Novato, Sorte"
+    },
+    {
+      "id": "comando",
+      "name": "Comando",
+      "cat": "liderança",
+      "req": "Novato, Astúcia d6+"
+    },
+    {
+      "id": "presenca-de-comando",
+      "name": "Presença de Comando",
+      "cat": "liderança",
+      "req": "Experiente, Comando"
+    },
+    {
+      "id": "estrategista",
+      "name": "Estrategista",
+      "cat": "liderança",
+      "req": "Experiente, Astúcia d8+, Comando, Batalha d6+"
+    },
+    {
+      "id": "mestre-estrategista",
+      "name": "Mestre Estrategista",
+      "cat": "liderança",
+      "req": "Veterano, Estrategista"
+    },
+    {
+      "id": "fervor",
+      "name": "Fervor",
+      "cat": "liderança",
+      "req": "Veterano, Espírito d8+, Comando"
+    },
+    {
+      "id": "inspirar",
+      "name": "Inspirar",
+      "cat": "liderança",
+      "req": "Experiente, Comando"
+    },
+    {
+      "id": "lider-nato",
+      "name": "Líder Nato",
+      "cat": "liderança",
+      "req": "Experiente, Espírito d8+, Comando"
+    },
+    {
+      "id": "mantenham-a-formacao",
+      "name": "Mantenham a Formação!",
+      "cat": "liderança",
+      "req": "Experiente, Astúcia d8+, Comando"
+    },
+    {
+      "id": "artifice",
+      "name": "Artífice",
+      "cat": "poder",
+      "req": "Experiente, Antecedente Arcano (qualquer um)"
+    },
+    {
+      "id": "canalizacao",
+      "name": "Canalização",
+      "cat": "poder",
+      "req": "Experiente, Antecedente Arcano (qualquer um)"
+    },
+    {
+      "id": "concentracao",
+      "name": "Concentração",
+      "cat": "poder",
+      "req": "Experiente, Antecedente Arcano (qualquer um)"
+    },
+    {
+      "id": "drenar-a-alma",
+      "name": "Drenar a Alma",
+      "cat": "poder",
+      "req": "Experiente, Antecedente Arcano (qualquer um), perícia arcana d10+"
+    },
+    {
+      "id": "engenhoqueiro",
+      "name": "Engenhoqueiro",
+      "cat": "poder",
+      "req": "Experiente, Antecedente Arcano (Ciência Estranha), Ciência Estranha d6+"
+    },
+    {
+      "id": "esforco-extra",
+      "name": "Esforço Extra",
+      "cat": "poder",
+      "req": "Experiente, Antecedente Arcano (Dom), Foco d6+"
+    },
+    {
+      "id": "guerreiro-sagrado-profano",
+      "name": "Guerreiro Sagrado/ Profano",
+      "cat": "poder",
+      "req": "Experiente, Antecedente Arcano (Milagres), Fé d6+"
+    },
+    {
+      "id": "mago",
+      "name": "Mago",
+      "cat": "poder",
+      "req": "Experiente, Antecedente Arcano (Magia), Conjurar d6+"
+    },
+    {
+      "id": "mentalista",
+      "name": "Mentalista",
+      "cat": "poder",
+      "req": "Experiente, Antecedente Arcano (Psiônicos), Psiônicos d6+"
+    },
+    {
+      "id": "novos-poderes",
+      "name": "Novos Poderes",
+      "cat": "poder",
+      "req": "Novato, Antecedente Arcano (qualquer um)"
+    },
+    {
+      "id": "pontos-de-poder",
+      "name": "Pontos de Poder",
+      "cat": "poder",
+      "req": "Novato, Antecedente Arcano (qualquer um)"
+    },
+    {
+      "id": "recarga-rapida",
+      "name": "Recarga Rápida",
+      "cat": "poder",
+      "req": "Experiente, Espírito d6+, Antecedente Arcano (qualquer um)"
+    },
+    {
+      "id": "recarga-rapida-aprimorada",
+      "name": "Recarga Rápida Aprimorada",
+      "cat": "poder",
+      "req": "Veterano, Recarga Rápida"
+    },
+    {
+      "id": "surto-de-poder",
+      "name": "Surto de Poder",
+      "cat": "poder",
+      "req": "Carta Selvagem, Novato, Antecedente Arcano (qualquer um), perícia arcana d8+"
+    },
+    {
+      "id": "acrobata",
+      "name": "Acrobata",
+      "cat": "profissionais",
+      "req": "Novato, Agilidade d8+, Atletismo d8+"
+    },
+    {
+      "id": "as",
+      "name": "Ás",
+      "cat": "profissionais",
+      "req": "Novato, Agilidade d8+"
+    },
+    {
+      "id": "assassino",
+      "name": "Assassino",
+      "cat": "profissionais",
+      "req": "Novato, Agilidade d8+, Lutar d6+, Furtividade d8+"
+    },
+    {
+      "id": "combatente-acrobata",
+      "name": "Combatente Acrobata",
+      "cat": "profissionais",
+      "req": "Experiente, Acrobata"
+    },
+    {
+      "id": "erudito",
+      "name": "Erudito",
+      "cat": "profissionais",
+      "req": "Novato, Pesquisar d8+"
+    },
+    {
+      "id": "investigador",
+      "name": "Investigador",
+      "cat": "profissionais",
+      "req": "Novato, Astúcia d8+, Pesquisar d8+"
+    },
+    {
+      "id": "ladrao",
+      "name": "Ladrão",
+      "cat": "profissionais",
+      "req": "Novato, Agilidade d8+, Furtividade d6+, Ladinagem d6+"
+    },
+    {
+      "id": "mateiro",
+      "name": "Mateiro",
+      "cat": "profissionais",
+      "req": "Novato, Espírito d6+, Sobrevivência d8+"
+    },
+    {
+      "id": "mcgyver",
+      "name": "McGyver",
+      "cat": "profissionais",
+      "req": "Novato, Astúcia d6+, Perceber d8+, Consertar d6+"
+    },
+    {
+      "id": "pau-pra-toda-obra",
+      "name": "Pau Pra Toda Obra",
+      "cat": "profissionais",
+      "req": "Novato, Astúcia d10+"
+    },
+    {
+      "id": "senhor-conserta-tudo",
+      "name": "Senhor Conserta Tudo",
+      "cat": "profissionais",
+      "req": "Novato, Consertar d8+"
+    },
+    {
+      "id": "soldado",
+      "name": "Soldado",
+      "cat": "profissionais",
+      "req": "Novato, Força d6+, Vigor d6+"
+    },
+    {
+      "id": "agitador",
+      "name": "Agitador",
+      "cat": "sociais",
+      "req": "Experiente, Espírito d8+"
+    },
+    {
+      "id": "ameacador",
+      "name": "Ameaçador",
+      "cat": "sociais",
+      "req": "Novato, qualquer um dentre Sanguinário, Desagradável, Sem Escrúpulos ou Feio."
+    },
+    {
+      "id": "cativar-o-ambiente",
+      "name": "Cativar o Ambiente",
+      "cat": "sociais",
+      "req": "Novato, Espírito d8+"
+    },
+    {
+      "id": "cativar-a-multidao",
+      "name": "Cativar a Multidão",
+      "cat": "sociais",
+      "req": "Experiente, Cativar o Ambiente"
+    },
+    {
+      "id": "conexoes",
+      "name": "Conexões",
+      "cat": "sociais",
+      "req": "Novato"
+    },
+    {
+      "id": "confiavel",
+      "name": "Confiável",
+      "cat": "sociais",
+      "req": "Novato, Espírito d8+"
+    },
+    {
+      "id": "elevar-o-moral",
+      "name": "Elevar o Moral",
+      "cat": "sociais",
+      "req": "Novato, Espírito d8+"
+    },
+    {
+      "id": "elo-comum",
+      "name": "Elo Comum",
+      "cat": "sociais",
+      "req": "Carta Selvagem, Novato, Espírito d8+"
+    },
+    {
+      "id": "humilhar",
+      "name": "Humilhar",
+      "cat": "sociais",
+      "req": "Novato, Provocar d8+"
+    },
+    {
+      "id": "manha",
+      "name": "Manha",
+      "cat": "sociais",
+      "req": "Novato, Astúcia d6+"
+    },
+    {
+      "id": "obstinado",
+      "name": "Obstinado",
+      "cat": "sociais",
+      "req": "Novato, Espírito d8+"
+    },
+    {
+      "id": "vontade-de-ferro",
+      "name": "Vontade de Ferro",
+      "cat": "sociais",
+      "req": "Experiente, Corajoso, Obstinado"
+    },
+    {
+      "id": "provocador",
+      "name": "Provocador",
+      "cat": "sociais",
+      "req": "Novato, Provocar d6+"
+    },
+    {
+      "id": "replica",
+      "name": "Réplica",
+      "cat": "sociais",
+      "req": "Novato, Provocar d6+"
+    },
+    {
+      "id": "duro-na-queda",
+      "name": "Duro na Queda",
+      "cat": "lendárias",
+      "req": "Lendário, Vigor d8+"
+    },
+    {
+      "id": "muito-duro-na-queda",
+      "name": "Muito Duro na Queda",
+      "cat": "lendárias",
+      "req": "Lendário, Duro na Queda, Vigor d12+"
+    },
+    {
+      "id": "mestre-de-arma",
+      "name": "Mestre de Arma",
+      "cat": "lendárias",
+      "req": "Lendário, Lutar d12+"
+    },
+    {
+      "id": "mestre-das-armas",
+      "name": "Mestre das Armas",
+      "cat": "lendárias",
+      "req": "Lendário, Mestre de Arma"
+    },
+    {
+      "id": "parceiro",
+      "name": "Parceiro",
+      "cat": "lendárias",
+      "req": "Carta Selvagem, Lendário"
+    },
+    {
+      "id": "profissional",
+      "name": "Profissional",
+      "cat": "lendárias",
+      "req": "Lendário, tipo de dado máximo na Característica afetada"
+    },
+    {
+      "id": "especialista",
+      "name": "Especialista",
+      "cat": "lendárias",
+      "req": "Lendário, Profissional na Característica afetada"
+    },
+    {
+      "id": "mestre",
+      "name": "Mestre",
+      "cat": "lendárias",
+      "req": "Carta Selvagem, Lendário, Especialista na Característica afetada"
+    },
+    {
+      "id": "seguidores",
+      "name": "Seguidores",
+      "cat": "lendárias",
+      "req": "Carta Selvagem, Lendário"
+    }
+  ],
+  "hinds": [
+    {
+      "id": "almofadinha",
+      "name": "Almofadinha",
+      "levels": [
+        1
+      ]
+    },
+    {
+      "id": "analfabeto",
+      "name": "Analfabeto",
+      "levels": [
+        1
+      ]
+    },
+    {
+      "id": "anemico",
+      "name": "Anêmico",
+      "levels": [
+        1
+      ]
+    },
+    {
+      "id": "arrogante",
+      "name": "Arrogante",
+      "levels": [
+        2
+      ]
+    },
+    {
+      "id": "atrapalhado",
+      "name": "Atrapalhado",
+      "levels": [
+        2
+      ]
+    },
+    {
+      "id": "boca-grande",
+      "name": "Boca Grande",
+      "levels": [
+        1
+      ]
+    },
+    {
+      "id": "cauteloso",
+      "name": "Cauteloso",
+      "levels": [
+        1
+      ]
+    },
+    {
+      "id": "cego",
+      "name": "Cego",
+      "levels": [
+        2
+      ]
+    },
+    {
+      "id": "codigo-de-honra",
+      "name": "Código de Honra",
+      "levels": [
+        2
+      ]
+    },
+    {
+      "id": "covarde",
+      "name": "Covarde",
+      "levels": [
+        2
+      ]
+    },
+    {
+      "id": "curioso",
+      "name": "Curioso",
+      "levels": [
+        2
+      ]
+    },
+    {
+      "id": "deficiente-auditivo",
+      "name": "Deficiente Auditivo",
+      "levels": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "delirante",
+      "name": "Delirante",
+      "levels": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "desagradavel",
+      "name": "Desagradável",
+      "levels": [
+        1
+      ]
+    },
+    {
+      "id": "desastrado",
+      "name": "Desastrado",
+      "levels": [
+        1
+      ]
+    },
+    {
+      "id": "desconfiado",
+      "name": "Desconfiado",
+      "levels": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "desejo-de-morrer",
+      "name": "Desejo de Morrer",
+      "levels": [
+        1
+      ]
+    },
+    {
+      "id": "excesso-de-confianca",
+      "name": "Excesso de Confiança",
+      "levels": [
+        2
+      ]
+    },
+    {
+      "id": "feio",
+      "name": "Feio",
+      "levels": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "fobia",
+      "name": "Fobia",
+      "levels": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "forasteiro",
+      "name": "Forasteiro",
+      "levels": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "ganancioso",
+      "name": "Ganancioso",
+      "levels": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "guiado",
+      "name": "Guiado",
+      "levels": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "habito",
+      "name": "Hábito",
+      "levels": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "heroico",
+      "name": "Heroico",
+      "levels": [
+        2
+      ]
+    },
+    {
+      "id": "hesitante",
+      "name": "Hesitante",
+      "levels": [
+        1
+      ]
+    },
+    {
+      "id": "idoso",
+      "name": "Idoso",
+      "levels": [
+        2
+      ]
+    },
+    {
+      "id": "impulsivo",
+      "name": "Impulsivo",
+      "levels": [
+        2
+      ]
+    },
+    {
+      "id": "incredulo",
+      "name": "Incrédulo",
+      "levels": [
+        1
+      ]
+    },
+    {
+      "id": "inimigo",
+      "name": "Inimigo",
+      "levels": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "invejoso",
+      "name": "Invejoso",
+      "levels": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "jovem",
+      "name": "Jovem",
+      "levels": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "leal",
+      "name": "Leal",
+      "levels": [
+        1
+      ]
+    },
+    {
+      "id": "lento",
+      "name": "Lento",
+      "levels": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "lingua-presa",
+      "name": "Língua Presa",
+      "levels": [
+        2
+      ]
+    },
+    {
+      "id": "ma-sorte",
+      "name": "Má Sorte",
+      "levels": [
+        2
+      ]
+    },
+    {
+      "id": "mudo",
+      "name": "Mudo",
+      "levels": [
+        2
+      ]
+    },
+    {
+      "id": "nao-sabe-nadar",
+      "name": "Não Sabe Nadar",
+      "levels": [
+        1
+      ]
+    },
+    {
+      "id": "obeso",
+      "name": "Obeso",
+      "levels": [
+        1
+      ]
+    },
+    {
+      "id": "obrigacao",
+      "name": "Obrigação",
+      "levels": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "pacifista",
+      "name": "Pacifista",
+      "levels": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "peculiaridade",
+      "name": "Peculiaridade",
+      "levels": [
+        1
+      ]
+    },
+    {
+      "id": "pequeno",
+      "name": "Pequeno",
+      "levels": [
+        1
+      ]
+    },
+    {
+      "id": "pobreza",
+      "name": "Pobreza",
+      "levels": [
+        1
+      ]
+    },
+    {
+      "id": "procurado",
+      "name": "Procurado",
+      "levels": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "sanguinario",
+      "name": "Sanguinário",
+      "levels": [
+        2
+      ]
+    },
+    {
+      "id": "segredo",
+      "name": "Segredo",
+      "levels": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "sem-escrupulos",
+      "name": "Sem Escrúpulos",
+      "levels": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "sem-nocao",
+      "name": "Sem Noção",
+      "levels": [
+        2
+      ]
+    },
+    {
+      "id": "sensivel",
+      "name": "Sensível",
+      "levels": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "teimoso",
+      "name": "Teimoso",
+      "levels": [
+        1
+      ]
+    },
+    {
+      "id": "um-braco-so",
+      "name": "Um Braço Só",
+      "levels": [
+        2
+      ]
+    },
+    {
+      "id": "um-olho-so",
+      "name": "Um Olho Só",
+      "levels": [
+        2
+      ]
+    },
+    {
+      "id": "vergonha",
+      "name": "Vergonha",
+      "levels": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "vingativo",
+      "name": "Vingativo",
+      "levels": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "visao-ruim",
+      "name": "Visão Ruim",
+      "levels": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "voto",
+      "name": "Voto",
+      "levels": [
+        1,
+        2
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "name": "Atirar",
+      "attr": "Agilidade",
+      "base": 0
+    },
+    {
+      "name": "Atletismo",
+      "attr": "Agilidade",
+      "base": 4
+    },
+    {
+      "name": "Cavalgar",
+      "attr": "Agilidade",
+      "base": 0
+    },
+    {
+      "name": "Ciência",
+      "attr": "Astúcia",
+      "base": 0
+    },
+    {
+      "name": "Ciência Estranha",
+      "attr": "Astúcia",
+      "base": 0
+    },
+    {
+      "name": "Conhecimento Acadêmico",
+      "attr": "Astúcia",
+      "base": 0
+    },
+    {
+      "name": "Conhecimento Batalha",
+      "attr": "Astúcia",
+      "base": 0
+    },
+    {
+      "name": "Conhecimento Geral",
+      "attr": "Astúcia",
+      "base": 4
+    },
+    {
+      "name": "Conjurar",
+      "attr": "Astúcia",
+      "base": 0
+    },
+    {
+      "name": "Consertar",
+      "attr": "Astúcia",
+      "base": 0
+    },
+    {
+      "name": "Curar",
+      "attr": "Astúcia",
+      "base": 0
+    },
+    {
+      "name": "Dirigir",
+      "attr": "Agilidade",
+      "base": 0
+    },
+    {
+      "name": "Eletrônica",
+      "attr": "Astúcia",
+      "base": 0
+    },
+    {
+      "name": "Fé",
+      "attr": "Espírito",
+      "base": 0
+    },
+    {
+      "name": "Foco",
+      "attr": "Espírito",
+      "base": 0
+    },
+    {
+      "name": "Furtividade",
+      "attr": "Agilidade",
+      "base": 4
+    },
+    {
+      "name": "Hackear",
+      "attr": "Astúcia",
+      "base": 0
+    },
+    {
+      "name": "Idiomas",
+      "attr": "Astúcia",
+      "base": 0
+    },
+    {
+      "name": "Intimidar",
+      "attr": "Espírito",
+      "base": 0
+    },
+    {
+      "name": "Jogar",
+      "attr": "Astúcia",
+      "base": 0
+    },
+    {
+      "name": "Ladinagem",
+      "attr": "Agilidade",
+      "base": 0
+    },
+    {
+      "name": "Lutar",
+      "attr": "Agilidade",
+      "base": 0
+    },
+    {
+      "name": "Navegar",
+      "attr": "Agilidade",
+      "base": 0
+    },
+    {
+      "name": "Ocultismo",
+      "attr": "Astúcia",
+      "base": 0
+    },
+    {
+      "name": "Perceber",
+      "attr": "Astúcia",
+      "base": 4
+    },
+    {
+      "name": "Performance",
+      "attr": "Espírito",
+      "base": 0
+    },
+    {
+      "name": "Persuadir",
+      "attr": "Espírito",
+      "base": 4
+    },
+    {
+      "name": "Pesquisar",
+      "attr": "Astúcia",
+      "base": 0
+    },
+    {
+      "name": "Pilotar",
+      "attr": "Agilidade",
+      "base": 0
+    },
+    {
+      "name": "Provocar",
+      "attr": "Astúcia",
+      "base": 0
+    },
+    {
+      "name": "Psiônicos",
+      "attr": "Astúcia",
+      "base": 0
+    },
+    {
+      "name": "Sobrevivência",
+      "attr": "Astúcia",
+      "base": 0
+    }
+  ],
+  "attrs": [
+    "Agilidade",
+    "Astúcia",
+    "Espírito",
+    "Força",
+    "Vigor"
+  ]
+};
+const key=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ranks=['Novato','Experiente','Veterano','Heroico','Lendário'];
+const initial=()=>({name:'',concept:'',race:'human',attrs:Object.fromEntries(D.attrs.map(a=>[a,4])),skills:Object.fromEntries(D.skills.map(s=>[s.name,s.base])),hinds:{},edges:{},money:0,arcane:'',manual:{}});
+let S=initial();try{let x=JSON.parse(localStorage.getItem('swade-forja-v01'));if(x)S={...initial(),...x}}catch{}
+let selected=null,zoom=.35,pan={x:0,y:0},drag=null;const cats=[...new Set(D.edges.map(e=>e.cat)),'complicações'];const edgeMap=Object.fromEntries(D.edges.map(e=>[e.id,e]));const hindMap=Object.fromEntries(D.hinds.map(e=>[e.id,e]));const items=[...D.edges,...D.hinds.map(h=>({...h,cat:'complicações',req:'Complicação '+h.levels.map(x=>x===1?'Menor':'Maior').join(' ou ')}))];
+const conflicts={'lento':['ligeiro'],'hesitante':['rapido','focado','extremamente-focado'],'ma-sorte':['sorte','sorte-grande'],'obeso':['musculoso']};
+const arcana={'Ciência Estranha':'Ciência Estranha','Dom':'Foco','Milagres':'Fé','Magia':'Conjurar','Psiônicos':'Psiônicos'};
+function spend(s=S){let hp=Object.values(s.hinds).reduce((a,b)=>a+b,0),y=s.hinds.jovem||0,ap=5-y,sp=y?10:12;let as=D.attrs.reduce((a,n)=>a+(s.attrs[n]-4)/2,0),raw=0,smart=0;for(const sk of D.skills){let attr=sk.name==='Atletismo'&&s.edges.brutamontes?s.attrs.Força:s.attrs[sk.attr];let c=0;for(let d=Math.max(4,sk.base+2);d<=s.skills[sk.name];d+=2)c+=d<=attr?1:2;raw+=c;if(sk.attr==='Astúcia')smart+=c}let sc=raw-(s.hinds.idoso?Math.min(5,smart):0),free=(s.race==='human'?1:0)+(s.hinds.cego?1:0),usedfree=Object.values(s.edges).filter(v=>v==='free').length,paid=Object.values(s.edges).filter(v=>v==='paid').length,extra=Math.max(0,as-ap)*2+Math.max(0,sc-sp)+paid*2+s.money;return {hp,cap:Math.min(4,hp),ap,sp,as,sc,free,usedfree,extra,left:Math.min(4,hp)-extra}}
+function rankOf(e){return ranks.findIndex(r=>key(e.req).split('-').includes(key(r)))}
+function prereqs(e,s=S){let need=[],manual=[];let req=e.req.replace(/\.$/,'');let parts=req.split(/,\s*/);const edgeKeys=Object.keys(edgeMap);
+function checkTerm(term){term=term.trim();if(!term)return;if(ranks.some(r=>key(r)===key(term)))return;if(term==='Carta Selvagem')return;
+ if(/^qualquer um dentre/i.test(term)){const h=['sanguinario','desagradavel','sem-escrupulos','feio'];if(!h.some(k=>s.hinds[k]))need.push('Uma das complicações: Sanguinário, Desagradável, Sem Escrúpulos ou Feio');return;}
+ if(/^Antecedente Arcano/i.test(term)){if(!s.edges['antecedente-arcano'])need.push('Antecedente Arcano');let type=term.match(/\((.*?)\)/)?.[1];if(type&&type!=='qualquer um'&&s.arcane!==type)need.push('Antecedente Arcano: '+type);return;}
+ if(/perícia com a arma escolhida/i.test(term)){if(!['Atirar','Atletismo','Lutar'].some(n=>(s.skills[n]||0)>=8))need.push('Atirar, Atletismo ou Lutar d8');manual.push('Defina a arma e confira a perícia correspondente.');return}
+ if(/perícia arcana/i.test(term)){let d=Number(term.match(/d(\d+)/)?.[1]);let sk=arcana[s.arcane];if(!sk||s.skills[sk]<d)need.push('Perícia arcana da origem escolhida d'+d);return}
+ let m=term.match(/^(.+?) d(\d+)\+?$/i);if(m){let n=Number(m[2]),names=m[1].split(/\s+ou\s+/i).map(x=>x.replace(/\s+d\d+\+?/g,'').trim()).map(x=>x==='Batalha'?'Conhecimento Batalha':x);if(!names.some(nm=>(s.attrs[nm]??s.skills[nm]??0)>=n))need.push(term);return}
+ let k=key(term);if(edgeKeys.includes(k)){if(!s.edges[k])need.push(edgeMap[k].name);return;}
+ if(/característica afetada/i.test(term)){const dep=k.startsWith('profissional')?'profissional':k.startsWith('especialista')?'especialista':null;if(dep&&!s.edges[dep])need.push(edgeMap[dep].name);manual.push(term);return}
+ manual.push(term);
+}
+for(let p of parts)checkTerm(p);for(let [h,es] of Object.entries(conflicts))if(s.hinds[h]&&es.includes(e.id))need.push('Incompatível com '+hindMap[h].name);return {need,manual}}
+function statusOf(n){if(n.cat==='complicações')return S.hinds[n.id]?'active':'hind';if(S.edges[n.id])return 'active';if(rankOf(n)>ranks.indexOf($('rank').value))return 'future';let r=prereqs(n);return r.need.length||r.manual.length&&!S.manual[n.id]?'locked':'ready'}
+function canBuy(e){let b=spend(),p=prereqs(e);return rankOf(e)===0&&!p.need.length&&(!p.manual.length||S.manual[e.id])&&(b.free>b.usedfree||b.left>=2)}
+function validState(){let b=spend();if(b.left<0||b.usedfree>b.free)return false;for(let id of Object.keys(S.edges)){let p=prereqs(edgeMap[id]);if(p.need.length||p.manual.length&&!S.manual[id])return false}return true}
+function edit(fn){let old=JSON.stringify(S);fn();if(!validState()){S=JSON.parse(old);alert('Esta alteração deixaria o orçamento ou uma vantagem selecionada inválidos. Remova a dependência primeiro.');}render()}
+function buy(id){let e=edgeMap[id];if(S.edges[id]){edit(()=>{delete S.edges[id];if(id==='antecedente-arcano')S.arcane=''});return;}if(!canBuy(e))return;edit(()=>{let b=spend();S.edges[id]=b.free>b.usedfree?'free':'paid';if(id==='antecedente-arcano'&&!S.arcane)S.arcane='Magia'})}
+function chooseH(id,lvl){edit(()=>{if(S.hinds[id]===lvl)delete S.hinds[id];else S.hinds[id]=lvl;})}
+function changeTrait(kind,name,d){edit(()=>{let cur=S[kind][name],min=kind==='attrs'?4:D.skills.find(s=>s.name===name).base;let next=cur+d;if(kind==='skills'&&cur===0&&d>0)next=4;if(kind==='skills'&&cur===4&&d<0&&min===0)next=0;if(next<min||next>12)return;S[kind][name]=next;})}
+function rows(list,kind){return list.map(n=>'<div class="row"><span>'+esc(n.name)+(n.base?' ★':'')+(kind==='skills'?'<br><small>'+esc(n.attr)+'</small>':'')+'</span><button data-trait="'+kind+'" data-name="'+esc(n.name)+'" data-d="-2">−</button><b>'+(S[kind][n.name]?'d'+S[kind][n.name]:'—')+'</b><button data-trait="'+kind+'" data-name="'+esc(n.name)+'" data-d="2">+</button></div>').join('')}
+function renderSheet(){let b=spend();$('budget').innerHTML=[['Atributos',b.ap-b.as],['Perícias',b.sp-b.sc],['Complic.',b.left]].map(([n,v])=>'<div class="metric"><strong>'+v+'</strong><small>'+n+'</small></div>').join('');$('warnings').innerHTML=(b.hp>4?'<div class="warning">Acima de 4: não gera pontos extras.</div>':'')+(S.race!=='human'?'<div class="warning">Raça não humana: aplique bônus especiais com o mestre. Não automatizados.</div>':'')+'<small>Vantagens gratuitas: '+(b.free-b.usedfree)+' · '+b.cap+' pontos de complicações obtidos</small>';
+$('attrs').innerHTML=rows(D.attrs.map(name=>({name})),'attrs');$('skills').innerHTML=rows(D.skills,'skills');$('moneyNum').textContent=S.money;
+$('chosen').innerHTML=Object.entries(S.hinds).map(([k,v])=>'<div class="row"><span>'+esc(hindMap[k].name)+' ('+(v===2?'Maior':'Menor')+')</span><button data-remove-h="'+k+'">×</button></div>').join('')+Object.entries(S.edges).map(([k,v])=>'<div class="row"><span>'+esc(edgeMap[k].name)+' <small>'+ (v==='free'?'gratuita':'2 pts')+'</small></span><button data-remove-e="'+k+'">×</button></div>').join('')+(S.edges['antecedente-arcano']?'<label>Origem arcana</label><select id="arcane">'+Object.keys(arcana).map(a=>'<option '+(a===S.arcane?'selected':'')+'>'+esc(a)+'</option>').join('')+'</select>':'');
+let size=(S.edges.musculoso?1:0)+(S.hinds.obeso?1:0)-(S.hinds.pequeno||S.hinds.jovem===2?1:0),pace=6+(S.edges.ligeiro?2:0)-(S.hinds.idoso?1:0)-(S.hinds.lento||0)-(S.hinds.obeso?1:0);let parry=2+(S.skills.Lutar||0)/2+(S.edges.bloquear?1:0)+(S.edges['bloquear-aprimorado']?1:0);let tough=2+S.attrs.Vigor/2+size+(S.edges.brigao?1:0)+(S.edges.pugilista?1:0);$('derived').innerHTML='<div class="budget">'+[['Mov.',pace],['Aparar',parry],['Resist.',tough]].map(([n,v])=>'<div class="metric"><strong>'+v+'</strong><small>'+n+'</small></div>').join('')+'</div><small>Tamanho '+size+' · fundos base $'+(500*(S.hinds.pobreza ? .5 : 1)+(1000*S.money))+' antes de outras vantagens e regras de cenário</small>';
+document.querySelectorAll('[data-trait]').forEach(b=>b.onclick=()=>changeTrait(b.dataset.trait,b.dataset.name,Number(b.dataset.d)));document.querySelectorAll('[data-remove-h]').forEach(b=>b.onclick=()=>chooseH(b.dataset.removeH,S.hinds[b.dataset.removeH]));document.querySelectorAll('[data-remove-e]').forEach(b=>b.onclick=()=>buy(b.dataset.removeE));if($('arcane'))$('arcane').onchange=ev=>edit(()=>S.arcane=ev.target.value);
+}
+function filter(n){let q=key($('search').value),cat=$('category').value,st=$('status').value;return (!q||key(n.name+' '+n.req).includes(q))&&(cat==='all'||cat===n.cat)&&(st==='all'||st==='ready'&&n.cat!=='complicações'&&['active','ready'].includes(statusOf(n))||st==='future'&&statusOf(n)==='future')}
+function switchTab(tab){let isGuide=tab==='guide';$('guidePanel').hidden=!isGuide;$('explorePanel').hidden=isGuide;$('tabGuide').classList.toggle('active',isGuide);$('tabExplore').classList.toggle('active',!isGuide);$('tabGuide').setAttribute('aria-selected',String(isGuide));$('tabExplore').setAttribute('aria-selected',String(!isGuide));}function show(id,open=true){if(open)switchTab('explore');selected=id;let n=items.find(x=>x.id===id);if(!n)return;let h=hindMap[id],p=h?null:prereqs(n),b=spend();$('detail').innerHTML='<small>'+esc(n.cat.toUpperCase())+'</small><h2>'+esc(n.name)+'</h2><p>'+esc(n.req)+'</p>'+(h?'<p>Concede '+h.levels.join(' ou ')+' ponto(s), até o limite de 4. Confira efeitos no manual (pp. 24–32).</p>'+h.levels.map(x=>'<button data-hlevel="'+x+'" class="'+(S.hinds[id]===x?'primary':'')+'">'+(S.hinds[id]===x?'Remover ': 'Escolher ')+(x===1?'Menor (+1)':'Maior (+2)')+'</button>').join(' '):'<div>'+ (p.need.length?p.need.map(x=>'<span class="pill no">'+esc(x)+'</span>').join(''):'<span class="pill ok">Requisitos básicos atendidos</span>')+'</div>'+(rankOf(n)>0?'<p class="warning">Vantagem de '+esc(ranks[rankOf(n)])+'. Não disponível para a criação Novato.</p>':'')+(p.manual.length?'<p class="warning">Valide com o mestre: '+esc(p.manual.join('; '))+'</p><label><input type="checkbox" id="manual" style="width:auto" '+(S.manual[id]?'checked':'')+'> Condições manuais conferidas</label>':'')+'<p><small>'+ (b.free>b.usedfree?'Uma vantagem gratuita disponível.':'Custo: 2 pontos de complicação.')+'</small></p><button id="buy" class="primary" '+(!S.edges[id]&&!canBuy(n)?'disabled':'')+'>'+(S.edges[id]?'Remover vantagem':'Escolher vantagem')+'</button>');
+document.querySelectorAll('[data-hlevel]').forEach(b=>b.onclick=()=>chooseH(id,Number(b.dataset.hlevel)));if($('buy'))$('buy').onclick=()=>buy(id);if($('manual'))$('manual').onchange=ev=>edit(()=>S.manual[id]=ev.target.checked);draw();}
+function draw(){let ns=$('nodes');for(let n of items){let el=document.getElementById('node-'+n.id);if(el)el.setAttribute('class','node '+statusOf(n)+(filter(n)?'':' dim')+(selected===n.id?' selected':''));}let filtered=items.filter(filter);$('count').textContent=filtered.length+' de '+items.length+' nós';$('list').innerHTML=filtered.map(n=>'<button data-id="'+n.id+'" class="'+(n.id===selected?'on':'')+'">'+esc(n.name)+' <small>'+esc(n.req)+'</small></button>').join('');$('list').querySelectorAll('button').forEach(b=>b.onclick=()=>{show(b.dataset.id);centerNode(b.dataset.id)});transform();}
+let positions={};
+function renderGraph(){let links=[],hubs=[],nodes=[];let W=2600,H=2300;const center={x:0,y:0};hubs.push('<circle class="hub" cx="0" cy="0" r="110"/><text class="hubtext" x="0" y="0">PERSONAGEM</text><text class="hubtext" x="0" y="28" style="font-size:18px">NOVATO</text>');
+let total=cats.reduce((sum,c)=>sum+Math.sqrt(items.filter(n=>n.cat===c).length),0),offset=-Math.PI/2;cats.forEach((cat,i)=>{let arr=items.filter(n=>n.cat===cat),span=Math.sqrt(arr.length)/total*Math.PI*2,ang=offset+span/2;offset+=span;let cx=Math.cos(ang)*275,cy=Math.sin(ang)*275;hubs.push('<circle class="hub" cx="'+cx+'" cy="'+cy+'" r="55"/><text class="hubtext" x="'+cx+'" y="'+(cy+6)+'" style="font-size:24px">'+esc(cat.toUpperCase())+'</text>');links.push('<line x1="0" y1="0" x2="'+cx+'" y2="'+cy+'"/>');arr.forEach((n,j)=>{let slots=Math.ceil(arr.length/4),band=Math.floor(j/slots),slot=j%slots,at=ang+((slot+.5)/slots-.5)*span*.86;let rad=430+band*140;let x=Math.cos(at)*rad,y=Math.sin(at)*rad;positions[n.id]={x,y};let side=x<0?-1:1;links.push('<line x1="'+cx+'" y1="'+cy+'" x2="'+x+'" y2="'+y+'"/>');nodes.push('<g id="node-'+n.id+'" class="node" transform="translate('+x+' '+y+')" tabindex="0" role="button" aria-label="'+esc(n.name)+'"><circle r="17"/><text x="'+(side*23)+'" y="5" text-anchor="'+(side<0?'end':'start')+'">'+esc(n.name)+'</text></g>')})});
+function line(a,b,cl){if(!positions[a]||!positions[b])return;let p=positions[a],q=positions[b];links.push('<line class="'+cl+'" x1="'+p.x+'" y1="'+p.y+'" x2="'+q.x+'" y2="'+q.y+'"/>')}
+for(let e of D.edges){for(let a of D.edges){if(a.id===e.id)continue;let terms=e.req.split(/,\s*/).map(key);if(terms.includes(a.id)||(a.id==='antecedente-arcano'&&key(e.req).includes('antecedente-arcano')))line(a.id,e.id,'prereq')}}
+for(let [h,es] of Object.entries(conflicts))for(let e of es)line(h,e,'block');for(let h of ['sanguinario','desagradavel','sem-escrupulos','feio'])line(h,'ameacador','prereq');
+$('links').innerHTML=links.join('');$('hubs').innerHTML=hubs.join('');$('nodes').innerHTML=nodes.join('');for(let n of items){let el=$('node-'+n.id);el.onclick=()=>{if(!drag?.moved)show(n.id)};el.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();show(n.id)}}}}
+function transform(){document.querySelector('.graphwrap').classList.toggle('compact',zoom<.48);let rect=$('graph').getBoundingClientRect();$('world').setAttribute('transform','translate('+(rect.width/2+pan.x)+' '+(rect.height/2+pan.y)+') scale('+zoom+')')}
+function fit(){let rect=$('graph').getBoundingClientRect();let max=Math.max(...Object.values(positions).map(p=>Math.max(Math.abs(p.x),Math.abs(p.y))))+130;zoom=Math.max(.07,Math.min(rect.width,rect.height)/(2*max));pan={x:0,y:0};transform()}
+function focusCategory(){let c=$('category').value;if(c==='all'){fit();return;}let ps=items.filter(n=>n.cat===c).map(n=>positions[n.id]),xs=ps.map(p=>p.x),ys=ps.map(p=>p.y),x=(Math.min(...xs)+Math.max(...xs))/2,y=(Math.min(...ys)+Math.max(...ys))/2,r=$('graph').getBoundingClientRect();zoom=Math.min(1.15,Math.min(r.width/(Math.max(...xs)-Math.min(...xs)+420),r.height/(Math.max(...ys)-Math.min(...ys)+200)));pan={x:-x*zoom,y:-y*zoom};transform()}function centerNode(id){let p=positions[id];if(p){zoom=.85;pan={x:-p.x*zoom,y:-p.y*zoom};transform()}}
+function render(){renderSheet();if(selected)show(selected,false);else draw();try{localStorage.setItem('swade-forja-v01',JSON.stringify(S))}catch{}}
+$('name').value=S.name;$('concept').value=S.concept;$('race').value=S.race;$('name').oninput=e=>{S.name=e.target.value;localStorage.setItem('swade-forja-v01',JSON.stringify(S))};$('concept').oninput=e=>{S.concept=e.target.value;localStorage.setItem('swade-forja-v01',JSON.stringify(S))};$('race').onchange=e=>{edit(()=>S.race=e.target.value);$('race').value=S.race};$('rank').onchange=draw;$('category').innerHTML+=[...cats].map(c=>'<option>'+esc(c)+'</option>').join('');for(let id of ['search','category','status'])$(id).addEventListener(id==='search'?'input':'change',()=>{draw();if(id==='category')focusCategory();});$('fit').onclick=fit;$('zoomIn').onclick=()=>{zoom=Math.min(3,zoom*1.3);transform()};$('zoomOut').onclick=()=>{zoom=Math.max(.05,zoom/1.3);transform()};$('graph').addEventListener('wheel',e=>{e.preventDefault();let r=$('graph').getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2,old=zoom;zoom=Math.max(.05,Math.min(3,zoom*Math.exp(-e.deltaY*.0015)));pan.x=x-(x-pan.x)*zoom/old;pan.y=y-(y-pan.y)*zoom/old;transform()},{passive:false});$('graph').onpointerdown=e=>{drag={x:e.clientX,y:e.clientY,px:pan.x,py:pan.y,moved:false}};$('graph').onpointermove=e=>{if(!drag)return;let dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>5){drag.moved=true;pan={x:drag.px+dx,y:drag.py+dy};transform()}};window.addEventListener('pointerup',()=>setTimeout(()=>drag=null,0));window.addEventListener('resize',transform);
+$('moneyMinus').onclick=()=>edit(()=>S.money=Math.max(0,S.money-1));$('moneyPlus').onclick=()=>edit(()=>S.money++);$('reset').onclick=()=>{if(confirm('Criar ficha nova e substituir os dados locais?')){S=initial();selected=null;$('name').value='';$('concept').value='';$('race').value=S.race;render()}};$('export').onclick=()=>{let b=new Blob([JSON.stringify({...S,orcamento:spend(),versao:'0.2',fonte:'SWADE edição brasileira, manual fornecido'},null,2)],{type:'application/json'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=(key(S.name)||'personagem')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),500)};
+$('tabGuide').onclick=()=>switchTab('guide');$('tabExplore').onclick=()=>switchTab('explore');$('guideHinds').onclick=()=>{$('category').value='complicações';$('search').value='';$('status').value='all';draw();focusCategory();switchTab('explore');};$('guideEdges').onclick=()=>{$('category').value='all';$('search').value='';$('status').value='ready';draw();fit();switchTab('explore');};renderGraph();fit();render();
+</script></body></html>

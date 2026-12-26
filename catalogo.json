@@ -1,0 +1,1401 @@
+{
+  "edges": [
+    {
+      "id": "ambidestro",
+      "name": "Ambidestro",
+      "cat": "antecedente",
+      "req": "Novato, Agilidade d8+"
+    },
+    {
+      "id": "antecedente-arcano",
+      "name": "Antecedente Arcano",
+      "cat": "antecedente",
+      "req": "Novato"
+    },
+    {
+      "id": "aristocrata",
+      "name": "Aristocrata",
+      "cat": "antecedente",
+      "req": "Novato"
+    },
+    {
+      "id": "atraente",
+      "name": "Atraente",
+      "cat": "antecedente",
+      "req": "Novato, Vigor d6+"
+    },
+    {
+      "id": "muito-atraente",
+      "name": "Muito Atraente",
+      "cat": "antecedente",
+      "req": "Novato, Atraente"
+    },
+    {
+      "id": "brutamontes",
+      "name": "Brutamontes",
+      "cat": "antecedente",
+      "req": "Novato, Força d6+, Vigor d6+"
+    },
+    {
+      "id": "carismatico",
+      "name": "Carismático",
+      "cat": "antecedente",
+      "req": "Novato, Espírito d8+"
+    },
+    {
+      "id": "corajoso",
+      "name": "Corajoso",
+      "cat": "antecedente",
+      "req": "Novato, Espírito d6+"
+    },
+    {
+      "id": "cura-rapida",
+      "name": "Cura Rápida",
+      "cat": "antecedente",
+      "req": "Novato, Vigor d8+"
+    },
+    {
+      "id": "famoso",
+      "name": "Famoso",
+      "cat": "antecedente",
+      "req": "Novato"
+    },
+    {
+      "id": "muito-famoso",
+      "name": "Muito Famoso",
+      "cat": "antecedente",
+      "req": "Experiente, Famoso"
+    },
+    {
+      "id": "furioso",
+      "name": "Furioso",
+      "cat": "antecedente",
+      "req": "Novato"
+    },
+    {
+      "id": "impulso",
+      "name": "Impulso",
+      "cat": "antecedente",
+      "req": "Novato, Espírito d8+"
+    },
+    {
+      "id": "ligeiro",
+      "name": "Ligeiro",
+      "cat": "antecedente",
+      "req": "Novato, Agilidade d6+"
+    },
+    {
+      "id": "linguista",
+      "name": "Linguista",
+      "cat": "antecedente",
+      "req": "Novato, Astúcia d6+"
+    },
+    {
+      "id": "musculoso",
+      "name": "Musculoso",
+      "cat": "antecedente",
+      "req": "Novato, Força d6+, Vigor d6+"
+    },
+    {
+      "id": "prontidao",
+      "name": "Prontidão",
+      "cat": "antecedente",
+      "req": "Novato"
+    },
+    {
+      "id": "rapido",
+      "name": "Rápido",
+      "cat": "antecedente",
+      "req": "Novato, Agilidade d8+"
+    },
+    {
+      "id": "resistencia-arcana",
+      "name": "Resistência Arcana",
+      "cat": "antecedente",
+      "req": "Novato, Espírito d8+"
+    },
+    {
+      "id": "resistencia-arcana-aprimorada",
+      "name": "Resistência Arcana Aprimorada",
+      "cat": "antecedente",
+      "req": "Novato, Resistência Arcana"
+    },
+    {
+      "id": "rico",
+      "name": "Rico",
+      "cat": "antecedente",
+      "req": "Novato"
+    },
+    {
+      "id": "podre-de-rico",
+      "name": "Podre de Rico",
+      "cat": "antecedente",
+      "req": "Novato, Rico"
+    },
+    {
+      "id": "sorte",
+      "name": "Sorte",
+      "cat": "antecedente",
+      "req": "Novato"
+    },
+    {
+      "id": "sorte-grande",
+      "name": "Sorte Grande",
+      "cat": "antecedente",
+      "req": "Novato, Sorte"
+    },
+    {
+      "id": "arma-predileta",
+      "name": "Arma Predileta",
+      "cat": "combate",
+      "req": "Novato, perícia com a arma escolhida em d8+"
+    },
+    {
+      "id": "arma-predileta-aprimorada",
+      "name": "Arma Predileta Aprimorada",
+      "cat": "combate",
+      "req": "Experiente, Arma Predileta"
+    },
+    {
+      "id": "artista-marcial",
+      "name": "Artista Marcial",
+      "cat": "combate",
+      "req": "Novato, Lutar d6+"
+    },
+    {
+      "id": "guerreiro-marcial",
+      "name": "Guerreiro Marcial",
+      "cat": "combate",
+      "req": "Experiente, Artista Marcial"
+    },
+    {
+      "id": "atacar-primeiro",
+      "name": "Atacar Primeiro",
+      "cat": "combate",
+      "req": "Novato, Agilidade d8+"
+    },
+    {
+      "id": "atacar-primeiro-aprimorado",
+      "name": "Atacar Primeiro Aprimorado",
+      "cat": "combate",
+      "req": "Heroico, Atacar Primeiro"
+    },
+    {
+      "id": "atirador",
+      "name": "Atirador",
+      "cat": "combate",
+      "req": "Experiente, Atletismo d8+ ou Atirar d8+"
+    },
+    {
+      "id": "atirar-com-duas-armas",
+      "name": "Atirar com Duas Armas",
+      "cat": "combate",
+      "req": "Novato, Agilidade d8+"
+    },
+    {
+      "id": "bloquear",
+      "name": "Bloquear",
+      "cat": "combate",
+      "req": "Experiente, Lutar d8+"
+    },
+    {
+      "id": "bloquear-aprimorado",
+      "name": "Bloquear Aprimorado",
+      "cat": "combate",
+      "req": "Veterano, Bloquear"
+    },
+    {
+      "id": "brigao",
+      "name": "Brigão",
+      "cat": "combate",
+      "req": "Novato, Força d8+, Vigor d8+"
+    },
+    {
+      "id": "calculista",
+      "name": "Calculista",
+      "cat": "combate",
+      "req": "Novato, Astúcia d8+"
+    },
+    {
+      "id": "contra-ataque",
+      "name": "Contra-Ataque",
+      "cat": "combate",
+      "req": "Experiente, Lutar d8+"
+    },
+    {
+      "id": "contra-ataque-aprimorado",
+      "name": "Contra-Ataque Aprimorado",
+      "cat": "combate",
+      "req": "Veterano, Contra-Ataque"
+    },
+    {
+      "id": "corredor",
+      "name": "Corredor",
+      "cat": "combate",
+      "req": "Novato, Agilidade d8+, Atletismo d6+"
+    },
+    {
+      "id": "disparo-rapido",
+      "name": "Disparo Rápido",
+      "cat": "combate",
+      "req": "Experiente, Atirar d6+"
+    },
+    {
+      "id": "disparo-rapido-aprimorado",
+      "name": "Disparo Rápido Aprimorado",
+      "cat": "combate",
+      "req": "Veterano, Disparo Rápido"
+    },
+    {
+      "id": "disparo-duplo",
+      "name": "Disparo Duplo",
+      "cat": "combate",
+      "req": "Experiente, Atirar d6+"
+    },
+    {
+      "id": "duro-de-matar",
+      "name": "Duro de Matar",
+      "cat": "combate",
+      "req": "Novato, Espírito d8+"
+    },
+    {
+      "id": "muito-duro-de-matar",
+      "name": "Muito Duro de Matar",
+      "cat": "combate",
+      "req": "Veterano, Duro de Matar"
+    },
+    {
+      "id": "esquiva",
+      "name": "Esquiva",
+      "cat": "combate",
+      "req": "Experiente, Agilidade d8+"
+    },
+    {
+      "id": "esquiva-aprimorada",
+      "name": "Esquiva Aprimorada",
+      "cat": "combate",
+      "req": "Experiente, Esquiva"
+    },
+    {
+      "id": "finta",
+      "name": "Finta",
+      "cat": "combate",
+      "req": "Novato, Lutar d8+"
+    },
+    {
+      "id": "focado",
+      "name": "Focado",
+      "cat": "combate",
+      "req": "Experiente, Astúcia d8+"
+    },
+    {
+      "id": "extremamente-focado",
+      "name": "Extremamente Focado",
+      "cat": "combate",
+      "req": "Experiente, Focado"
+    },
+    {
+      "id": "frenesi",
+      "name": "Frenesi",
+      "cat": "combate",
+      "req": "Experiente, Lutar d8+"
+    },
+    {
+      "id": "frenesi-aprimorado",
+      "name": "Frenesi Aprimorado",
+      "cat": "combate",
+      "req": "Veterano, Frenesi"
+    },
+    {
+      "id": "golpe-poderoso",
+      "name": "Golpe Poderoso",
+      "cat": "combate",
+      "req": "Carta Selvagem, Novato, Lutar d8+"
+    },
+    {
+      "id": "impiedoso",
+      "name": "Impiedoso",
+      "cat": "combate",
+      "req": "Experiente"
+    },
+    {
+      "id": "instinto-assassino",
+      "name": "Instinto Assassino",
+      "cat": "combate",
+      "req": "Experiente"
+    },
+    {
+      "id": "lutador-improvisador",
+      "name": "Lutador Improvisador",
+      "cat": "combate",
+      "req": "Experiente, Astúcia d6+"
+    },
+    {
+      "id": "lutar-com-duas-armas",
+      "name": "Lutar com Duas Armas",
+      "cat": "combate",
+      "req": "Novato, Agilidade d8+"
+    },
+    {
+      "id": "maos-firmes",
+      "name": "Mãos Firmes",
+      "cat": "combate",
+      "req": "Novato, Agilidade d8+"
+    },
+    {
+      "id": "matador-de-gigantes",
+      "name": "Matador de Gigantes",
+      "cat": "combate",
+      "req": "Veterano"
+    },
+    {
+      "id": "nervos-de-aco",
+      "name": "Nervos de Aço",
+      "cat": "combate",
+      "req": "Novato, Vigor d8+"
+    },
+    {
+      "id": "nervos-de-aco-aprimorados",
+      "name": "Nervos de Aço Aprimorados",
+      "cat": "combate",
+      "req": "Novato, Nervos de Aço"
+    },
+    {
+      "id": "pugilista",
+      "name": "Pugilista",
+      "cat": "combate",
+      "req": "Experiente, Brigão"
+    },
+    {
+      "id": "queixo-de-ferro",
+      "name": "Queixo de Ferro",
+      "cat": "combate",
+      "req": "Novato, Vigor d8+"
+    },
+    {
+      "id": "reflexos-de-combate",
+      "name": "Reflexos de Combate",
+      "cat": "combate",
+      "req": "Experiente"
+    },
+    {
+      "id": "retirada",
+      "name": "Retirada",
+      "cat": "combate",
+      "req": "Novato, Agilidade d8+"
+    },
+    {
+      "id": "retirada-aprimorada",
+      "name": "Retirada Aprimorada",
+      "cat": "combate",
+      "req": "Experiente, Retirada"
+    },
+    {
+      "id": "rock-and-roll",
+      "name": "Rock and Roll!",
+      "cat": "combate",
+      "req": "Experiente, Atirar d8+"
+    },
+    {
+      "id": "tiro-mortal",
+      "name": "Tiro Mortal",
+      "cat": "combate",
+      "req": "Carta Selvagem, Novato, Atletismo ou Atirar d8+"
+    },
+    {
+      "id": "varredura",
+      "name": "Varredura",
+      "cat": "combate",
+      "req": "Novato, Força d8+, Lutar d8+"
+    },
+    {
+      "id": "varredura-aprimorada",
+      "name": "Varredura Aprimorada",
+      "cat": "combate",
+      "req": "Veterano, Varredura"
+    },
+    {
+      "id": "campeao",
+      "name": "Campeão",
+      "cat": "estranhas",
+      "req": "Novato, Espírito d8+, Lutar d6+"
+    },
+    {
+      "id": "chi",
+      "name": "Chi",
+      "cat": "estranhas",
+      "req": "Veterano, Guerreiro Marcial"
+    },
+    {
+      "id": "coragem-liquida",
+      "name": "Coragem Líquida",
+      "cat": "estranhas",
+      "req": "Novato, Vigor d8+"
+    },
+    {
+      "id": "curandeiro",
+      "name": "Curandeiro",
+      "cat": "estranhas",
+      "req": "Novato, Espírito d8+"
+    },
+    {
+      "id": "elo-animal",
+      "name": "Elo Animal",
+      "cat": "estranhas",
+      "req": "Novato"
+    },
+    {
+      "id": "nocao-do-perigo",
+      "name": "Noção do Perigo",
+      "cat": "estranhas",
+      "req": "Novato"
+    },
+    {
+      "id": "senhor-das-feras",
+      "name": "Senhor das Feras",
+      "cat": "estranhas",
+      "req": "Novato, Espírito d8+"
+    },
+    {
+      "id": "sucateiro",
+      "name": "Sucateiro",
+      "cat": "estranhas",
+      "req": "Novato, Sorte"
+    },
+    {
+      "id": "comando",
+      "name": "Comando",
+      "cat": "liderança",
+      "req": "Novato, Astúcia d6+"
+    },
+    {
+      "id": "presenca-de-comando",
+      "name": "Presença de Comando",
+      "cat": "liderança",
+      "req": "Experiente, Comando"
+    },
+    {
+      "id": "estrategista",
+      "name": "Estrategista",
+      "cat": "liderança",
+      "req": "Experiente, Astúcia d8+, Comando, Batalha d6+"
+    },
+    {
+      "id": "mestre-estrategista",
+      "name": "Mestre Estrategista",
+      "cat": "liderança",
+      "req": "Veterano, Estrategista"
+    },
+    {
+      "id": "fervor",
+      "name": "Fervor",
+      "cat": "liderança",
+      "req": "Veterano, Espírito d8+, Comando"
+    },
+    {
+      "id": "inspirar",
+      "name": "Inspirar",
+      "cat": "liderança",
+      "req": "Experiente, Comando"
+    },
+    {
+      "id": "lider-nato",
+      "name": "Líder Nato",
+      "cat": "liderança",
+      "req": "Experiente, Espírito d8+, Comando"
+    },
+    {
+      "id": "mantenham-a-formacao",
+      "name": "Mantenham a Formação!",
+      "cat": "liderança",
+      "req": "Experiente, Astúcia d8+, Comando"
+    },
+    {
+      "id": "artifice",
+      "name": "Artífice",
+      "cat": "poder",
+      "req": "Experiente, Antecedente Arcano (qualquer um)"
+    },
+    {
+      "id": "canalizacao",
+      "name": "Canalização",
+      "cat": "poder",
+      "req": "Experiente, Antecedente Arcano (qualquer um)"
+    },
+    {
+      "id": "concentracao",
+      "name": "Concentração",
+      "cat": "poder",
+      "req": "Experiente, Antecedente Arcano (qualquer um)"
+    },
+    {
+      "id": "drenar-a-alma",
+      "name": "Drenar a Alma",
+      "cat": "poder",
+      "req": "Experiente, Antecedente Arcano (qualquer um), perícia arcana d10+"
+    },
+    {
+      "id": "engenhoqueiro",
+      "name": "Engenhoqueiro",
+      "cat": "poder",
+      "req": "Experiente, Antecedente Arcano (Ciência Estranha), Ciência Estranha d6+"
+    },
+    {
+      "id": "esforco-extra",
+      "name": "Esforço Extra",
+      "cat": "poder",
+      "req": "Experiente, Antecedente Arcano (Dom), Foco d6+"
+    },
+    {
+      "id": "guerreiro-sagrado-profano",
+      "name": "Guerreiro Sagrado/ Profano",
+      "cat": "poder",
+      "req": "Experiente, Antecedente Arcano (Milagres), Fé d6+"
+    },
+    {
+      "id": "mago",
+      "name": "Mago",
+      "cat": "poder",
+      "req": "Experiente, Antecedente Arcano (Magia), Conjurar d6+"
+    },
+    {
+      "id": "mentalista",
+      "name": "Mentalista",
+      "cat": "poder",
+      "req": "Experiente, Antecedente Arcano (Psiônicos), Psiônicos d6+"
+    },
+    {
+      "id": "novos-poderes",
+      "name": "Novos Poderes",
+      "cat": "poder",
+      "req": "Novato, Antecedente Arcano (qualquer um)"
+    },
+    {
+      "id": "pontos-de-poder",
+      "name": "Pontos de Poder",
+      "cat": "poder",
+      "req": "Novato, Antecedente Arcano (qualquer um)"
+    },
+    {
+      "id": "recarga-rapida",
+      "name": "Recarga Rápida",
+      "cat": "poder",
+      "req": "Experiente, Espírito d6+, Antecedente Arcano (qualquer um)"
+    },
+    {
+      "id": "recarga-rapida-aprimorada",
+      "name": "Recarga Rápida Aprimorada",
+      "cat": "poder",
+      "req": "Veterano, Recarga Rápida"
+    },
+    {
+      "id": "surto-de-poder",
+      "name": "Surto de Poder",
+      "cat": "poder",
+      "req": "Carta Selvagem, Novato, Antecedente Arcano (qualquer um), perícia arcana d8+"
+    },
+    {
+      "id": "acrobata",
+      "name": "Acrobata",
+      "cat": "profissionais",
+      "req": "Novato, Agilidade d8+, Atletismo d8+"
+    },
+    {
+      "id": "as",
+      "name": "Ás",
+      "cat": "profissionais",
+      "req": "Novato, Agilidade d8+"
+    },
+    {
+      "id": "assassino",
+      "name": "Assassino",
+      "cat": "profissionais",
+      "req": "Novato, Agilidade d8+, Lutar d6+, Furtividade d8+"
+    },
+    {
+      "id": "combatente-acrobata",
+      "name": "Combatente Acrobata",
+      "cat": "profissionais",
+      "req": "Experiente, Acrobata"
+    },
+    {
+      "id": "erudito",
+      "name": "Erudito",
+      "cat": "profissionais",
+      "req": "Novato, Pesquisar d8+"
+    },
+    {
+      "id": "investigador",
+      "name": "Investigador",
+      "cat": "profissionais",
+      "req": "Novato, Astúcia d8+, Pesquisar d8+"
+    },
+    {
+      "id": "ladrao",
+      "name": "Ladrão",
+      "cat": "profissionais",
+      "req": "Novato, Agilidade d8+, Furtividade d6+, Ladinagem d6+"
+    },
+    {
+      "id": "mateiro",
+      "name": "Mateiro",
+      "cat": "profissionais",
+      "req": "Novato, Espírito d6+, Sobrevivência d8+"
+    },
+    {
+      "id": "mcgyver",
+      "name": "McGyver",
+      "cat": "profissionais",
+      "req": "Novato, Astúcia d6+, Perceber d8+, Consertar d6+"
+    },
+    {
+      "id": "pau-pra-toda-obra",
+      "name": "Pau Pra Toda Obra",
+      "cat": "profissionais",
+      "req": "Novato, Astúcia d10+"
+    },
+    {
+      "id": "senhor-conserta-tudo",
+      "name": "Senhor Conserta Tudo",
+      "cat": "profissionais",
+      "req": "Novato, Consertar d8+"
+    },
+    {
+      "id": "soldado",
+      "name": "Soldado",
+      "cat": "profissionais",
+      "req": "Novato, Força d6+, Vigor d6+"
+    },
+    {
+      "id": "agitador",
+      "name": "Agitador",
+      "cat": "sociais",
+      "req": "Experiente, Espírito d8+"
+    },
+    {
+      "id": "ameacador",
+      "name": "Ameaçador",
+      "cat": "sociais",
+      "req": "Novato, qualquer um dentre Sanguinário, Desagradável, Sem Escrúpulos ou Feio."
+    },
+    {
+      "id": "cativar-o-ambiente",
+      "name": "Cativar o Ambiente",
+      "cat": "sociais",
+      "req": "Novato, Espírito d8+"
+    },
+    {
+      "id": "cativar-a-multidao",
+      "name": "Cativar a Multidão",
+      "cat": "sociais",
+      "req": "Experiente, Cativar o Ambiente"
+    },
+    {
+      "id": "conexoes",
+      "name": "Conexões",
+      "cat": "sociais",
+      "req": "Novato"
+    },
+    {
+      "id": "confiavel",
+      "name": "Confiável",
+      "cat": "sociais",
+      "req": "Novato, Espírito d8+"
+    },
+    {
+      "id": "elevar-o-moral",
+      "name": "Elevar o Moral",
+      "cat": "sociais",
+      "req": "Novato, Espírito d8+"
+    },
+    {
+      "id": "elo-comum",
+      "name": "Elo Comum",
+      "cat": "sociais",
+      "req": "Carta Selvagem, Novato, Espírito d8+"
+    },
+    {
+      "id": "humilhar",
+      "name": "Humilhar",
+      "cat": "sociais",
+      "req": "Novato, Provocar d8+"
+    },
+    {
+      "id": "manha",
+      "name": "Manha",
+      "cat": "sociais",
+      "req": "Novato, Astúcia d6+"
+    },
+    {
+      "id": "obstinado",
+      "name": "Obstinado",
+      "cat": "sociais",
+      "req": "Novato, Espírito d8+"
+    },
+    {
+      "id": "vontade-de-ferro",
+      "name": "Vontade de Ferro",
+      "cat": "sociais",
+      "req": "Experiente, Corajoso, Obstinado"
+    },
+    {
+      "id": "provocador",
+      "name": "Provocador",
+      "cat": "sociais",
+      "req": "Novato, Provocar d6+"
+    },
+    {
+      "id": "replica",
+      "name": "Réplica",
+      "cat": "sociais",
+      "req": "Novato, Provocar d6+"
+    },
+    {
+      "id": "duro-na-queda",
+      "name": "Duro na Queda",
+      "cat": "lendárias",
+      "req": "Lendário, Vigor d8+"
+    },
+    {
+      "id": "muito-duro-na-queda",
+      "name": "Muito Duro na Queda",
+      "cat": "lendárias",
+      "req": "Lendário, Duro na Queda, Vigor d12+"
+    },
+    {
+      "id": "mestre-de-arma",
+      "name": "Mestre de Arma",
+      "cat": "lendárias",
+      "req": "Lendário, Lutar d12+"
+    },
+    {
+      "id": "mestre-das-armas",
+      "name": "Mestre das Armas",
+      "cat": "lendárias",
+      "req": "Lendário, Mestre de Arma"
+    },
+    {
+      "id": "parceiro",
+      "name": "Parceiro",
+      "cat": "lendárias",
+      "req": "Carta Selvagem, Lendário"
+    },
+    {
+      "id": "profissional",
+      "name": "Profissional",
+      "cat": "lendárias",
+      "req": "Lendário, tipo de dado máximo na Característica afetada"
+    },
+    {
+      "id": "especialista",
+      "name": "Especialista",
+      "cat": "lendárias",
+      "req": "Lendário, Profissional na Característica afetada"
+    },
+    {
+      "id": "mestre",
+      "name": "Mestre",
+      "cat": "lendárias",
+      "req": "Carta Selvagem, Lendário, Especialista na Característica afetada"
+    },
+    {
+      "id": "seguidores",
+      "name": "Seguidores",
+      "cat": "lendárias",
+      "req": "Carta Selvagem, Lendário"
+    }
+  ],
+  "hinds": [
+    {
+      "id": "almofadinha",
+      "name": "Almofadinha",
+      "levels": [
+        1
+      ]
+    },
+    {
+      "id": "analfabeto",
+      "name": "Analfabeto",
+      "levels": [
+        1
+      ]
+    },
+    {
+      "id": "anemico",
+      "name": "Anêmico",
+      "levels": [
+        1
+      ]
+    },
+    {
+      "id": "arrogante",
+      "name": "Arrogante",
+      "levels": [
+        2
+      ]
+    },
+    {
+      "id": "atrapalhado",
+      "name": "Atrapalhado",
+      "levels": [
+        2
+      ]
+    },
+    {
+      "id": "boca-grande",
+      "name": "Boca Grande",
+      "levels": [
+        1
+      ]
+    },
+    {
+      "id": "cauteloso",
+      "name": "Cauteloso",
+      "levels": [
+        1
+      ]
+    },
+    {
+      "id": "cego",
+      "name": "Cego",
+      "levels": [
+        2
+      ]
+    },
+    {
+      "id": "codigo-de-honra",
+      "name": "Código de Honra",
+      "levels": [
+        2
+      ]
+    },
+    {
+      "id": "covarde",
+      "name": "Covarde",
+      "levels": [
+        2
+      ]
+    },
+    {
+      "id": "curioso",
+      "name": "Curioso",
+      "levels": [
+        2
+      ]
+    },
+    {
+      "id": "deficiente-auditivo",
+      "name": "Deficiente Auditivo",
+      "levels": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "delirante",
+      "name": "Delirante",
+      "levels": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "desagradavel",
+      "name": "Desagradável",
+      "levels": [
+        1
+      ]
+    },
+    {
+      "id": "desastrado",
+      "name": "Desastrado",
+      "levels": [
+        1
+      ]
+    },
+    {
+      "id": "desconfiado",
+      "name": "Desconfiado",
+      "levels": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "desejo-de-morrer",
+      "name": "Desejo de Morrer",
+      "levels": [
+        1
+      ]
+    },
+    {
+      "id": "excesso-de-confianca",
+      "name": "Excesso de Confiança",
+      "levels": [
+        2
+      ]
+    },
+    {
+      "id": "feio",
+      "name": "Feio",
+      "levels": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "fobia",
+      "name": "Fobia",
+      "levels": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "forasteiro",
+      "name": "Forasteiro",
+      "levels": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "ganancioso",
+      "name": "Ganancioso",
+      "levels": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "guiado",
+      "name": "Guiado",
+      "levels": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "habito",
+      "name": "Hábito",
+      "levels": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "heroico",
+      "name": "Heroico",
+      "levels": [
+        2
+      ]
+    },
+    {
+      "id": "hesitante",
+      "name": "Hesitante",
+      "levels": [
+        1
+      ]
+    },
+    {
+      "id": "idoso",
+      "name": "Idoso",
+      "levels": [
+        2
+      ]
+    },
+    {
+      "id": "impulsivo",
+      "name": "Impulsivo",
+      "levels": [
+        2
+      ]
+    },
+    {
+      "id": "incredulo",
+      "name": "Incrédulo",
+      "levels": [
+        1
+      ]
+    },
+    {
+      "id": "inimigo",
+      "name": "Inimigo",
+      "levels": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "invejoso",
+      "name": "Invejoso",
+      "levels": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "jovem",
+      "name": "Jovem",
+      "levels": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "leal",
+      "name": "Leal",
+      "levels": [
+        1
+      ]
+    },
+    {
+      "id": "lento",
+      "name": "Lento",
+      "levels": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "lingua-presa",
+      "name": "Língua Presa",
+      "levels": [
+        2
+      ]
+    },
+    {
+      "id": "ma-sorte",
+      "name": "Má Sorte",
+      "levels": [
+        2
+      ]
+    },
+    {
+      "id": "mudo",
+      "name": "Mudo",
+      "levels": [
+        2
+      ]
+    },
+    {
+      "id": "nao-sabe-nadar",
+      "name": "Não Sabe Nadar",
+      "levels": [
+        1
+      ]
+    },
+    {
+      "id": "obeso",
+      "name": "Obeso",
+      "levels": [
+        1
+      ]
+    },
+    {
+      "id": "obrigacao",
+      "name": "Obrigação",
+      "levels": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "pacifista",
+      "name": "Pacifista",
+      "levels": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "peculiaridade",
+      "name": "Peculiaridade",
+      "levels": [
+        1
+      ]
+    },
+    {
+      "id": "pequeno",
+      "name": "Pequeno",
+      "levels": [
+        1
+      ]
+    },
+    {
+      "id": "pobreza",
+      "name": "Pobreza",
+      "levels": [
+        1
+      ]
+    },
+    {
+      "id": "procurado",
+      "name": "Procurado",
+      "levels": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "sanguinario",
+      "name": "Sanguinário",
+      "levels": [
+        2
+      ]
+    },
+    {
+      "id": "segredo",
+      "name": "Segredo",
+      "levels": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "sem-escrupulos",
+      "name": "Sem Escrúpulos",
+      "levels": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "sem-nocao",
+      "name": "Sem Noção",
+      "levels": [
+        2
+      ]
+    },
+    {
+      "id": "sensivel",
+      "name": "Sensível",
+      "levels": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "teimoso",
+      "name": "Teimoso",
+      "levels": [
+        1
+      ]
+    },
+    {
+      "id": "um-braco-so",
+      "name": "Um Braço Só",
+      "levels": [
+        2
+      ]
+    },
+    {
+      "id": "um-olho-so",
+      "name": "Um Olho Só",
+      "levels": [
+        2
+      ]
+    },
+    {
+      "id": "vergonha",
+      "name": "Vergonha",
+      "levels": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "vingativo",
+      "name": "Vingativo",
+      "levels": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "visao-ruim",
+      "name": "Visão Ruim",
+      "levels": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "voto",
+      "name": "Voto",
+      "levels": [
+        1,
+        2
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "name": "Atirar",
+      "attr": "Agilidade",
+      "base": 0
+    },
+    {
+      "name": "Atletismo",
+      "attr": "Agilidade",
+      "base": 4
+    },
+    {
+      "name": "Cavalgar",
+      "attr": "Agilidade",
+      "base": 0
+    },
+    {
+      "name": "Ciência",
+      "attr": "Astúcia",
+      "base": 0
+    },
+    {
+      "name": "Ciência Estranha",
+      "attr": "Astúcia",
+      "base": 0
+    },
+    {
+      "name": "Conhecimento Acadêmico",
+      "attr": "Astúcia",
+      "base": 0
+    },
+    {
+      "name": "Conhecimento Batalha",
+      "attr": "Astúcia",
+      "base": 0
+    },
+    {
+      "name": "Conhecimento Geral",
+      "attr": "Astúcia",
+      "base": 4
+    },
+    {
+      "name": "Conjurar",
+      "attr": "Astúcia",
+      "base": 0
+    },
+    {
+      "name": "Consertar",
+      "attr": "Astúcia",
+      "base": 0
+    },
+    {
+      "name": "Curar",
+      "attr": "Astúcia",
+      "base": 0
+    },
+    {
+      "name": "Dirigir",
+      "attr": "Agilidade",
+      "base": 0
+    },
+    {
+      "name": "Eletrônica",
+      "attr": "Astúcia",
+      "base": 0
+    },
+    {
+      "name": "Fé",
+      "attr": "Espírito",
+      "base": 0
+    },
+    {
+      "name": "Foco",
+      "attr": "Espírito",
+      "base": 0
+    },
+    {
+      "name": "Furtividade",
+      "attr": "Agilidade",
+      "base": 4
+    },
+    {
+      "name": "Hackear",
+      "attr": "Astúcia",
+      "base": 0
+    },
+    {
+      "name": "Idiomas",
+      "attr": "Astúcia",
+      "base": 0
+    },
+    {
+      "name": "Intimidar",
+      "attr": "Espírito",
+      "base": 0
+    },
+    {
+      "name": "Jogar",
+      "attr": "Astúcia",
+      "base": 0
+    },
+    {
+      "name": "Ladinagem",
+      "attr": "Agilidade",
+      "base": 0
+    },
+    {
+      "name": "Lutar",
+      "attr": "Agilidade",
+      "base": 0
+    },
+    {
+      "name": "Navegar",
+      "attr": "Agilidade",
+      "base": 0
+    },
+    {
+      "name": "Ocultismo",
+      "attr": "Astúcia",
+      "base": 0
+    },
+    {
+      "name": "Perceber",
+      "attr": "Astúcia",
+      "base": 4
+    },
+    {
+      "name": "Performance",
+      "attr": "Espírito",
+      "base": 0
+    },
+    {
+      "name": "Persuadir",
+      "attr": "Espírito",
+      "base": 4
+    },
+    {
+      "name": "Pesquisar",
+      "attr": "Astúcia",
+      "base": 0
+    },
+    {
+      "name": "Pilotar",
+      "attr": "Agilidade",
+      "base": 0
+    },
+    {
+      "name": "Provocar",
+      "attr": "Astúcia",
+      "base": 0
+    },
+    {
+      "name": "Psiônicos",
+      "attr": "Astúcia",
+      "base": 0
+    },
+    {
+      "name": "Sobrevivência",
+      "attr": "Astúcia",
+      "base": 0
+    }
+  ],
+  "attrs": [
+    "Agilidade",
+    "Astúcia",
+    "Espírito",
+    "Força",
+    "Vigor"
+  ]
+}
