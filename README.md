@@ -13,3 +13,7 @@ Protótipo independente de criador de personagens para Savage Worlds Edição Av
 
 ## v0.4
 Catálogo de equipamentos pessoais e poderes do livro-base, orçamento em moeda do cenário, quantidade e remoção, limite de poderes por Antecedente Arcano, seleção Novato e explicação detalhada dos três orçamentos. Dados são parâmetros de jogo; textos integrais são consultáveis após importação local do manual. Armadura do tronco usa o maior valor selecionado; itens de suplementos, veículos, efeitos situacionais e restrições do cenário são conferidos pelo mestre. Importação JSON versionada e ficha para impressão/PDF via navegador.
+
+## v0.5.0
+Fluxograma de categorias, estágios e dependências; ocultação dinâmica, busca que revela cadeia de requisitos e estágio central atualizado.
+
