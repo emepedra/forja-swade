@@ -36,3 +36,6 @@ Validação automática dos requisitos do catálogo, incluindo alternativas OR d
 
 ## v0.6.4
 Nomes de raças centralizados; seletor de estágio com setas e cinco segmentos (prévia, sem conceder progressos); nome editável no cabeçalho, narrativa em seção própria; perícias em cartões compactos por atributo, mantendo descrições sob demanda.
+
+## v0.6.5
+As seções do manual importado são salvas localmente no armazenamento do navegador e restauradas automaticamente ao abrir a página, inclusive após atualizações. O botão Manual local salvo permite trocar ou remover a cópia. Nenhum texto original é hospedado ou enviado; limpar os dados do site ou trocar de navegador exige nova importação.
