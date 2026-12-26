@@ -59,3 +59,12 @@ Distribuição responsiva balanceada dos cartões: calcula a capacidade da largu
 Câmera ancorada ao nó editado nas reorganizações do mapa compacto, preservando a posição na tela e o zoom. Se o nó desaparecer, a câmera mantém a região do vizinho mais próximo.
 Origem Arcana inicia sem seleção, opções em cartões e seleção removível. Complicações, vantagens e poderes aprendidos em cartões com hover e remoção. Poderes escolhidos exclusivamente no mapa; manifestações ocultas.
 Categorias do mapa com hover explicativo e acesso por foco; Poderes na extrema esquerda, Complicações na extrema direita.
+
+## v0.6.8
+Catálogo de equipamentos simplificado: nome, preço e ação Comprar sem borda; informações mecânicas e notas factuais no hover/foco de todo o cartão. Compra em dois passos com quantidade, atalhos e confirmação condicionada ao saldo.
+Alternador experimental de visualização: Colunas, Ilhas (três categorias por linha), Trilha (camadas de dependência e estágio) e Foco (escolhidos, disponíveis e alcançáveis). As regras e ficha são compartilhadas entre modos.
+Clique no nó abre visão de relações: requisitos anteriores por estágio, condições da ficha, item central, desbloqueios do mesmo estágio nas laterais e futuros abaixo. Modos com hover e filtros de estágio em caixas diretas; zoom e guia reorganizados.
+Busca destaca sem reorganizar os nós; guia de sete etapas expansível no cabeçalho e navegável horizontalmente em telas estreitas; filtros em duas linhas e ações de expandir/recolher toda a ficha.
+Linhas de dependência mascaradas nas áreas internas de nós e condições da ficha, inclusive nós esmaecidos.
+Incompatibilidades de criação são relações vermelhas bidirecionais na visão de relações; a escolha de uma bloqueia a outra. Busca com X para limpar mantendo a câmera e a disposição.
+Cartões da ficha: amarelo fosco para concessões raciais fixas, vermelho discreto para complicações escolhidas e verde discreto para vantagens escolhidas.
