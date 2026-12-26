@@ -39,3 +39,6 @@ Nomes de raças centralizados; seletor de estágio com setas e cinco segmentos (
 
 ## v0.6.5
 As seções do manual importado são salvas localmente no armazenamento do navegador e restauradas automaticamente ao abrir a página, inclusive após atualizações. O botão Manual local salvo permite trocar ou remover a cópia. Nenhum texto original é hospedado ou enviado; limpar os dados do site ou trocar de navegador exige nova importação.
+
+## v0.6.6
+Filtro compacto mantém vantagens alcançáveis com pontos restantes, distinguindo-as das selecionáveis. Simulação considera requisitos AND/OR, custo de atributos/perícias, limites raciais e orçamento de compra; outras vantagens e complicações faltantes continuam bloqueadas. Poderes no mapa têm grupo próprio, estágio, custo de conjuração, vagas e ação de aprender/remover, com caminho para Antecedente Arcano. Nome do personagem usa fonte do título.
