@@ -74,3 +74,7 @@ Filtros do mapa e modo de visualização persistem no navegador. Criação de no
 
 ## v0.7.0
 Exportação XML para Fantasy Grounds Unity (SavageWorlds) com atributos, perícias, vantagens, complicações, origem arcana, poderes, moedas e inventário. JSON continua sendo a opção para reimportação na Forja.
+
+## v0.7.1
+Clique abre cartão no mapa; Focar abre a árvore de relações. Subexpansões independentes preservam o foco e o zoom.
+Controles Recolher, Focar e Descrição integral mais visíveis; requisitos acima do nome; cursor grab/grabbing ao mover mapa.
