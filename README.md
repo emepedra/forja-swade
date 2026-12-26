@@ -84,3 +84,6 @@ Filtro de disponibilidade simula complicações adicionais até quatro pontos na
 
 ## v0.7.3
 Configuração de campanha padrão: Cura passa a Experiente, regra opcional Cura Rápida ativa e regra opcional Riqueza ao finalizar a criação. O saldo de criação não é transferido; Riqueza inicial vem de Pobreza/Rico/Podre de Rico e Fama altera rolagens. Compras em jogo registram o resultado definido pela mesa. Regras padrão continuam disponíveis antes de finalizar.
+
+## v0.7.4
+Riqueza aparece ao lado dos atributos desde a criação, automaticamente calculada e sem controles diretos. Não consome pontos de atributo. Em jogo aplica apenas os resultados de compra e as mudanças das vantagens/complicações relevantes.
