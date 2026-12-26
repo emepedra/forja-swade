@@ -68,3 +68,6 @@ Busca destaca sem reorganizar os nós; guia de sete etapas expansível no cabeç
 Linhas de dependência mascaradas nas áreas internas de nós e condições da ficha, inclusive nós esmaecidos.
 Incompatibilidades de criação são relações vermelhas bidirecionais na visão de relações; a escolha de uma bloqueia a outra. Busca com X para limpar mantendo a câmera e a disposição.
 Cartões da ficha: amarelo fosco para concessões raciais fixas, vermelho discreto para complicações escolhidas e verde discreto para vantagens escolhidas.
+
+## v0.6.9
+Filtros do mapa e modo de visualização persistem no navegador. Criação de nova ficha usa diálogo de confirmação da Forja, sem alerta nativo.
