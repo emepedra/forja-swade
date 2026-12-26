@@ -71,3 +71,6 @@ Cartões da ficha: amarelo fosco para concessões raciais fixas, vermelho discre
 
 ## v0.6.9
 Filtros do mapa e modo de visualização persistem no navegador. Criação de nova ficha usa diálogo de confirmação da Forja, sem alerta nativo.
+
+## v0.7.0
+Exportação XML para Fantasy Grounds Unity (SavageWorlds) com atributos, perícias, vantagens, complicações, origem arcana, poderes, moedas e inventário. JSON continua sendo a opção para reimportação na Forja.
