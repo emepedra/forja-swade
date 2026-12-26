@@ -29,3 +29,7 @@ Caixa de detalhes com altura calculada pelo conteúdo, descrição integral em M
 ## v0.6.2
 Glossário pesquisável com conceitos, atributos, perícias, condições, combate, equipamentos e poderes.
 
+
+## v0.6.3
+Validação automática dos requisitos do catálogo, incluindo alternativas OR de Ameaçador, Atirador e Tiro Mortal; entradas específicas para arma predileta e característica das vantagens lendárias. O estágio futuro continua apenas prévia. 54 testes funcionais.
+
