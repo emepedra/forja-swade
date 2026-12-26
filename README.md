@@ -78,3 +78,9 @@ Exportação XML para Fantasy Grounds Unity (SavageWorlds) com atributos, períc
 ## v0.7.1
 Clique abre cartão no mapa; Focar abre a árvore de relações. Subexpansões independentes preservam o foco e o zoom.
 Controles Recolher, Focar e Descrição integral mais visíveis; requisitos acima do nome; cursor grab/grabbing ao mover mapa.
+
+## v0.7.2
+Filtro de disponibilidade simula complicações adicionais até quatro pontos na criação, ligado por padrão e persistente. Não altera a ficha nem habilita compra antes dos requisitos reais.
+
+## v0.7.3
+Configuração de campanha padrão: Cura passa a Experiente, regra opcional Cura Rápida ativa e regra opcional Riqueza ao finalizar a criação. O saldo de criação não é transferido; Riqueza inicial vem de Pobreza/Rico/Podre de Rico e Fama altera rolagens. Compras em jogo registram o resultado definido pela mesa. Regras padrão continuam disponíveis antes de finalizar.
