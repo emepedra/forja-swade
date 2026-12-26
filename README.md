@@ -42,3 +42,20 @@ As seções do manual importado são salvas localmente no armazenamento do naveg
 
 ## v0.6.6
 Filtro compacto mantém vantagens alcançáveis com pontos restantes, distinguindo-as das selecionáveis. Simulação considera requisitos AND/OR, custo de atributos/perícias, limites raciais e orçamento de compra; outras vantagens e complicações faltantes continuam bloqueadas. Poderes no mapa têm grupo próprio, estágio, custo de conjuração, vagas e ação de aprender/remover, com caminho para Antecedente Arcano. Nome do personagem usa fonte do título.
+
+## v0.6.7
+Removido o botão Ver caminho de requisitos dos nós. A busca continua permitindo revelar cadeias de dependência.
+
+Animação de abertura/recolhimento com transição simultânea de caixa, nós e câmera; respeita redução de movimento. Faixa superior inteira recolhe o nó. Catálogo de equipamentos com cabeçalho compacto e ordenação por custo e nome nos dois sentidos.
+
+Ficha lateral com cabeçalhos maiores e área clicável, expansão/recolhimento de 180 ms (redução de movimento respeitada) e menos texto repetido.
+Raça sob o nome do personagem, estágio e barra de progressão à direita do nome, liberando espaço na ficha lateral.
+História do personagem oculta na ficha, dados previamente preenchidos preservados na importação/exportação.
+Estatísticas uniformes em cartões com descrição sob demanda e sem texto explicativo redundante no rodapé.
+Painel de ficha redimensionável e recolhível por barra lateral, empurra o mapa em vez de sobrepor. Largura persistente e cartões em grades adaptativas.
+Equipamentos e recursos reorganizados: fundos extras, saldo, inventário, gastos e armadura em cartões responsivos; observações recolhidas.
+Hover em cartões inteiros de atributos/perícias e nos saldos de atributos, perícias e complicações.
+Distribuição responsiva balanceada dos cartões: calcula a capacidade da largura disponível e divide as linhas em grupos de tamanho semelhante; cada linha ocupa toda a largura.
+Câmera ancorada ao nó editado nas reorganizações do mapa compacto, preservando a posição na tela e o zoom. Se o nó desaparecer, a câmera mantém a região do vizinho mais próximo.
+Origem Arcana inicia sem seleção, opções em cartões e seleção removível. Complicações, vantagens e poderes aprendidos em cartões com hover e remoção. Poderes escolhidos exclusivamente no mapa; manifestações ocultas.
+Categorias do mapa com hover explicativo e acesso por foco; Poderes na extrema esquerda, Complicações na extrema direita.
