@@ -17,3 +17,7 @@ Catálogo de equipamentos pessoais e poderes do livro-base, orçamento em moeda 
 ## v0.5.0
 Fluxograma de categorias, estágios e dependências; ocultação dinâmica, busca que revela cadeia de requisitos e estágio central atualizado.
 
+
+## v0.6.0
+Famílias de pré-requisitos no fluxograma, conexões reais esmaecidas até a aquisição, cartões expansíveis no mapa, atributos compactos e perícias agrupadas. Conferência de design em DESIGN-AUDIT.md.
+
