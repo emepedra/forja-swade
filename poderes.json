@@ -1,0 +1,434 @@
+[
+  {
+    "id": "adivinhacao",
+    "name": "Adivinhação",
+    "rank": "H",
+    "pp": "5",
+    "range": "Pessoal",
+    "duration": "5 min."
+  },
+  {
+    "id": "ajuda",
+    "name": "Ajuda",
+    "rank": "N",
+    "pp": "1",
+    "range": "As",
+    "duration": "I"
+  },
+  {
+    "id": "amigo-das-feras",
+    "name": "Amigo das Feras",
+    "rank": "N",
+    "pp": "E",
+    "range": "As",
+    "duration": "10 min."
+  },
+  {
+    "id": "andar-nas-paredes",
+    "name": "Andar Nas Paredes",
+    "rank": "N",
+    "pp": "2",
+    "range": "As",
+    "duration": "5"
+  },
+  {
+    "id": "atordoar",
+    "name": "Atordoar",
+    "rank": "N",
+    "pp": "2",
+    "range": "As",
+    "duration": "I"
+  },
+  {
+    "id": "aumentar-reduzir-caracteristica",
+    "name": "Aumentar/Reduzir Característica",
+    "rank": "N",
+    "pp": "2",
+    "range": "As",
+    "duration": "5/I"
+  },
+  {
+    "id": "banir",
+    "name": "Banir",
+    "rank": "V",
+    "pp": "3",
+    "range": "As",
+    "duration": "I"
+  },
+  {
+    "id": "barreira",
+    "name": "Barreira",
+    "rank": "E",
+    "pp": "2",
+    "range": "As",
+    "duration": "5"
+  },
+  {
+    "id": "campo-de-dano",
+    "name": "Campo de Dano",
+    "rank": "E",
+    "pp": "4",
+    "range": "As",
+    "duration": "5"
+  },
+  {
+    "id": "cavar",
+    "name": "Cavar",
+    "rank": "N",
+    "pp": "2",
+    "range": "As",
+    "duration": "5"
+  },
+  {
+    "id": "cegar",
+    "name": "Cegar",
+    "rank": "N",
+    "pp": "2",
+    "range": "As",
+    "duration": "I"
+  },
+  {
+    "id": "confusao",
+    "name": "Confusão",
+    "rank": "N",
+    "pp": "1",
+    "range": "As",
+    "duration": "E"
+  },
+  {
+    "id": "conjurar-aliado",
+    "name": "Conjurar Aliado",
+    "rank": "N",
+    "pp": "Esp.",
+    "range": "As",
+    "duration": "5"
+  },
+  {
+    "id": "crescimento-encolhimento",
+    "name": "Crescimento/Encolhimento",
+    "rank": "E",
+    "pp": "E",
+    "range": "As",
+    "duration": "5"
+  },
+  {
+    "id": "cura",
+    "name": "Cura",
+    "rank": "N",
+    "pp": "3",
+    "range": "T",
+    "duration": "I"
+  },
+  {
+    "id": "dadiva-do-guerreiro",
+    "name": "Dádiva do Guerreiro",
+    "rank": "E",
+    "pp": "4",
+    "range": "As",
+    "duration": "5"
+  },
+  {
+    "id": "deflexao",
+    "name": "Deflexão",
+    "rank": "N",
+    "pp": "3",
+    "range": "As",
+    "duration": "5"
+  },
+  {
+    "id": "detectar-ocultar-arcano",
+    "name": "Detectar/Ocultar Arcano",
+    "rank": "N",
+    "pp": "2",
+    "range": "As",
+    "duration": "E"
+  },
+  {
+    "id": "devastacao",
+    "name": "Devastação",
+    "rank": "N",
+    "pp": "2",
+    "range": "As",
+    "duration": "I"
+  },
+  {
+    "id": "disfarce",
+    "name": "Disfarce",
+    "rank": "E",
+    "pp": "2",
+    "range": "As",
+    "duration": "10 min."
+  },
+  {
+    "id": "dissipar",
+    "name": "Dissipar",
+    "rank": "E",
+    "pp": "1",
+    "range": "As",
+    "duration": "I"
+  },
+  {
+    "id": "drenar-pontos-de-poder",
+    "name": "Drenar Pontos de Poder",
+    "rank": "V",
+    "pp": "2",
+    "range": "As",
+    "duration": "I"
+  },
+  {
+    "id": "elo-mental",
+    "name": "Elo Mental",
+    "rank": "N",
+    "pp": "1",
+    "range": "As",
+    "duration": "30m"
+  },
+  {
+    "id": "empatia",
+    "name": "Empatia",
+    "rank": "N",
+    "pp": "1",
+    "range": "As",
+    "duration": "5"
+  },
+  {
+    "id": "enredar",
+    "name": "Enredar",
+    "rank": "N",
+    "pp": "2",
+    "range": "As",
+    "duration": "I"
+  },
+  {
+    "id": "explosao",
+    "name": "Explosão",
+    "rank": "E",
+    "pp": "3",
+    "range": "Asx2",
+    "duration": "I"
+  },
+  {
+    "id": "falar-idioma",
+    "name": "Falar Idioma",
+    "rank": "N",
+    "pp": "1",
+    "range": "As",
+    "duration": "10 min."
+  },
+  {
+    "id": "fantoche",
+    "name": "Fantoche",
+    "rank": "V",
+    "pp": "3",
+    "range": "As",
+    "duration": "5"
+  },
+  {
+    "id": "ferir",
+    "name": "Ferir",
+    "rank": "N",
+    "pp": "2",
+    "range": "As",
+    "duration": "5"
+  },
+  {
+    "id": "iluminar-obscurecer",
+    "name": "Iluminar/Obscurecer",
+    "rank": "N",
+    "pp": "2",
+    "range": "As",
+    "duration": "10 min."
+  },
+  {
+    "id": "ilusao",
+    "name": "Ilusão",
+    "rank": "N",
+    "pp": "3",
+    "range": "As",
+    "duration": "5"
+  },
+  {
+    "id": "intangibilidade",
+    "name": "Intangibilidade",
+    "rank": "H",
+    "pp": "5",
+    "range": "As",
+    "duration": "5"
+  },
+  {
+    "id": "invisibilidade",
+    "name": "Invisibilidade",
+    "rank": "E",
+    "pp": "5",
+    "range": "As",
+    "duration": "5"
+  },
+  {
+    "id": "leitura-de-objeto",
+    "name": "Leitura de Objeto",
+    "rank": "E",
+    "pp": "2",
+    "range": "T",
+    "duration": "E"
+  },
+  {
+    "id": "leitura-mental",
+    "name": "Leitura Mental",
+    "rank": "N",
+    "pp": "2",
+    "range": "As",
+    "duration": "I"
+  },
+  {
+    "id": "limpeza-mental",
+    "name": "Limpeza Mental",
+    "rank": "V",
+    "pp": "3",
+    "range": "As",
+    "duration": "I"
+  },
+  {
+    "id": "manipulacao-elemental",
+    "name": "Manipulação Elemental",
+    "rank": "N",
+    "pp": "1",
+    "range": "As",
+    "duration": "5"
+  },
+  {
+    "id": "medo",
+    "name": "Medo",
+    "rank": "N",
+    "pp": "2",
+    "range": "As",
+    "duration": "I"
+  },
+  {
+    "id": "morosidade-velocidade",
+    "name": "Morosidade/Velocidade",
+    "rank": "E",
+    "pp": "2",
+    "range": "As",
+    "duration": "I/5"
+  },
+  {
+    "id": "mudanca-de-forma",
+    "name": "Mudança de Forma",
+    "rank": "N",
+    "pp": "Esp.",
+    "range": "Pessoal",
+    "duration": "5"
+  },
+  {
+    "id": "protecao",
+    "name": "Proteção",
+    "rank": "N",
+    "pp": "1",
+    "range": "As",
+    "duration": "5"
+  },
+  {
+    "id": "protecao-ambiental",
+    "name": "Proteção Ambiental",
+    "rank": "N",
+    "pp": "2",
+    "range": "As",
+    "duration": "1 hora"
+  },
+  {
+    "id": "protecao-arcana",
+    "name": "Proteção Arcana",
+    "rank": "N",
+    "pp": "1",
+    "range": "As",
+    "duration": "5"
+  },
+  {
+    "id": "raio",
+    "name": "Raio",
+    "rank": "N",
+    "pp": "1",
+    "range": "Asx2",
+    "duration": "I"
+  },
+  {
+    "id": "rajada",
+    "name": "Rajada",
+    "rank": "N",
+    "pp": "2",
+    "range": "Cone",
+    "duration": "I"
+  },
+  {
+    "id": "ressurreicao",
+    "name": "Ressurreição",
+    "rank": "H",
+    "pp": "30",
+    "range": "T",
+    "duration": "I"
+  },
+  {
+    "id": "som-silencio",
+    "name": "Som/Silêncio",
+    "rank": "N",
+    "pp": "1",
+    "range": "Asx5/ As",
+    "duration": "I/5"
+  },
+  {
+    "id": "sono",
+    "name": "Sono",
+    "rank": "E",
+    "pp": "2",
+    "range": "As",
+    "duration": "1 hora"
+  },
+  {
+    "id": "telecinese",
+    "name": "Telecinese",
+    "rank": "E",
+    "pp": "5",
+    "range": "Asx2",
+    "duration": "5"
+  },
+  {
+    "id": "teleporte",
+    "name": "Teleporte",
+    "rank": "E",
+    "pp": "2",
+    "range": "As",
+    "duration": "I"
+  },
+  {
+    "id": "visao-distante",
+    "name": "Visão Distante",
+    "rank": "E",
+    "pp": "2",
+    "range": "As",
+    "duration": "5"
+  },
+  {
+    "id": "visao-sombria",
+    "name": "Visão Sombria",
+    "rank": "N",
+    "pp": "1",
+    "range": "As",
+    "duration": "1 hora"
+  },
+  {
+    "id": "voar",
+    "name": "Voar",
+    "rank": "V",
+    "pp": "3",
+    "range": "As",
+    "duration": "5"
+  },
+  {
+    "id": "zumbi",
+    "name": "Zumbi",
+    "rank": "V",
+    "pp": "3",
+    "range": "As",
+    "duration": "1 hora"
+  }
+]

@@ -10,3 +10,6 @@ Protótipo independente de criador de personagens para Savage Worlds Edição Av
 
 - v0.3: seleção de raças, guia ampliado, descrições mecânicas das 223 entradas, espaçamento do mapa e importação local do manual Markdown sem envio a servidor. Arquivo integral do manual não integra este repositório.
 - O site é independente e não afiliado à Pinnacle ou Retropunk. O catálogo é um auxílio de jogo, consulte sua edição do livro para regras e exceções.
+
+## v0.4
+Catálogo de equipamentos pessoais e poderes do livro-base, orçamento em moeda do cenário, quantidade e remoção, limite de poderes por Antecedente Arcano, seleção Novato e explicação detalhada dos três orçamentos. Dados são parâmetros de jogo; textos integrais são consultáveis após importação local do manual. Armadura do tronco usa o maior valor selecionado; itens de suplementos, veículos, efeitos situacionais e restrições do cenário são conferidos pelo mestre. Importação JSON versionada e ficha para impressão/PDF via navegador.

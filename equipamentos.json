@@ -1,0 +1,2272 @@
+[
+  {
+    "id": "equipamento-comum-animais-e-arreios-cavalo",
+    "name": "Cavalo",
+    "category": "Equipamento comum",
+    "group": "EQUIPAMENTO COMUM · ANIMAIS E ARREIOS",
+    "price": 300,
+    "stats": {}
+  },
+  {
+    "id": "equipamento-comum-animais-e-arreios-cavalo-de-guerra",
+    "name": "Cavalo de Guerra",
+    "category": "Equipamento comum",
+    "group": "EQUIPAMENTO COMUM · ANIMAIS E ARREIOS",
+    "price": 750,
+    "stats": {}
+  },
+  {
+    "id": "equipamento-comum-animais-e-arreios-sela",
+    "name": "Sela",
+    "category": "Equipamento comum",
+    "group": "EQUIPAMENTO COMUM · ANIMAIS E ARREIOS",
+    "price": 10,
+    "stats": {
+      "PESO": "5"
+    }
+  },
+  {
+    "id": "equipamento-comum-animais-e-arreios-sela-elaborada",
+    "name": "Sela Elaborada",
+    "category": "Equipamento comum",
+    "group": "EQUIPAMENTO COMUM · ANIMAIS E ARREIOS",
+    "price": 50,
+    "stats": {
+      "PESO": "5"
+    }
+  },
+  {
+    "id": "equipamento-comum-equipamento-de-aventura-algemas-grilhoes",
+    "name": "Algemas (grilhões)",
+    "category": "Equipamento comum",
+    "group": "EQUIPAMENTO COMUM · EQUIPAMENTO DE AVENTURA",
+    "price": 15,
+    "stats": {
+      "PESO": "1"
+    }
+  },
+  {
+    "id": "equipamento-comum-equipamento-de-aventura-aljava-contem-20-flechas-virotes",
+    "name": "Aljava (contém 20 flechas/virotes)",
+    "category": "Equipamento comum",
+    "group": "EQUIPAMENTO COMUM · EQUIPAMENTO DE AVENTURA",
+    "price": 25,
+    "stats": {
+      "PESO": "1"
+    }
+  },
+  {
+    "id": "equipamento-comum-equipamento-de-aventura-apito",
+    "name": "Apito",
+    "category": "Equipamento comum",
+    "group": "EQUIPAMENTO COMUM · EQUIPAMENTO DE AVENTURA",
+    "price": 2,
+    "stats": {}
+  },
+  {
+    "id": "equipamento-comum-equipamento-de-aventura-camera-descartavel",
+    "name": "Câmera (descartável)",
+    "category": "Equipamento comum",
+    "group": "EQUIPAMENTO COMUM · EQUIPAMENTO DE AVENTURA",
+    "price": 10,
+    "stats": {
+      "PESO": "0,5"
+    }
+  },
+  {
+    "id": "equipamento-comum-equipamento-de-aventura-camera-digital",
+    "name": "Câmera (digital)",
+    "category": "Equipamento comum",
+    "group": "EQUIPAMENTO COMUM · EQUIPAMENTO DE AVENTURA",
+    "price": 300,
+    "stats": {
+      "PESO": "0,5"
+    }
+  },
+  {
+    "id": "equipamento-comum-equipamento-de-aventura-camera-normal",
+    "name": "Câmera (normal)",
+    "category": "Equipamento comum",
+    "group": "EQUIPAMENTO COMUM · EQUIPAMENTO DE AVENTURA",
+    "price": 75,
+    "stats": {
+      "PESO": "1"
+    }
+  },
+  {
+    "id": "equipamento-comum-equipamento-de-aventura-cantil-odre",
+    "name": "Cantil (odre)",
+    "category": "Equipamento comum",
+    "group": "EQUIPAMENTO COMUM · EQUIPAMENTO DE AVENTURA",
+    "price": 5,
+    "stats": {
+      "PESO": "0,5"
+    }
+  },
+  {
+    "id": "equipamento-comum-equipamento-de-aventura-cobertor",
+    "name": "Cobertor",
+    "category": "Equipamento comum",
+    "group": "EQUIPAMENTO COMUM · EQUIPAMENTO DE AVENTURA",
+    "price": 10,
+    "stats": {
+      "PESO": "2"
+    }
+  },
+  {
+    "id": "equipamento-comum-equipamento-de-aventura-corda-canhamo-10-quadros-20-metros",
+    "name": "Corda, canhamo (10 quadros/20 metros)",
+    "category": "Equipamento comum",
+    "group": "EQUIPAMENTO COMUM · EQUIPAMENTO DE AVENTURA",
+    "price": 10,
+    "stats": {
+      "PESO": "7,5"
+    }
+  },
+  {
+    "id": "equipamento-comum-equipamento-de-aventura-corda-nylon-10-quadros-20-metros",
+    "name": "Corda, nylon (10 quadros/20 metros)",
+    "category": "Equipamento comum",
+    "group": "EQUIPAMENTO COMUM · EQUIPAMENTO DE AVENTURA",
+    "price": 10,
+    "stats": {
+      "PESO": "1,5"
+    }
+  },
+  {
+    "id": "equipamento-comum-equipamento-de-aventura-frasco-ceramica",
+    "name": "Frasco (cerâmica)",
+    "category": "Equipamento comum",
+    "group": "EQUIPAMENTO COMUM · EQUIPAMENTO DE AVENTURA",
+    "price": 5,
+    "stats": {
+      "PESO": "0,5"
+    }
+  },
+  {
+    "id": "equipamento-comum-equipamento-de-aventura-gancho-de-escalada",
+    "name": "Gancho de Escalada",
+    "category": "Equipamento comum",
+    "group": "EQUIPAMENTO COMUM · EQUIPAMENTO DE AVENTURA",
+    "price": 100,
+    "stats": {
+      "PESO": "1"
+    }
+  },
+  {
+    "id": "equipamento-comum-equipamento-de-aventura-gazuas",
+    "name": "Gazúas",
+    "category": "Equipamento comum",
+    "group": "EQUIPAMENTO COMUM · EQUIPAMENTO DE AVENTURA",
+    "price": 200,
+    "stats": {
+      "PESO": "0,5"
+    }
+  },
+  {
+    "id": "equipamento-comum-equipamento-de-aventura-guarda-chuva",
+    "name": "Guarda-Chuva",
+    "category": "Equipamento comum",
+    "group": "EQUIPAMENTO COMUM · EQUIPAMENTO DE AVENTURA",
+    "price": 5,
+    "stats": {
+      "PESO": "1"
+    }
+  },
+  {
+    "id": "equipamento-comum-equipamento-de-aventura-isqueiro",
+    "name": "Isqueiro",
+    "category": "Equipamento comum",
+    "group": "EQUIPAMENTO COMUM · EQUIPAMENTO DE AVENTURA",
+    "price": 2,
+    "stats": {}
+  },
+  {
+    "id": "equipamento-comum-equipamento-de-aventura-kit-de-ferramentas",
+    "name": "Kit de Ferramentas",
+    "category": "Equipamento comum",
+    "group": "EQUIPAMENTO COMUM · EQUIPAMENTO DE AVENTURA",
+    "price": 200,
+    "stats": {
+      "PESO": "2,5"
+    }
+  },
+  {
+    "id": "equipamento-comum-equipamento-de-aventura-kit-de-primeiros-socorros",
+    "name": "Kit de Primeiros Socorros",
+    "category": "Equipamento comum",
+    "group": "EQUIPAMENTO COMUM · EQUIPAMENTO DE AVENTURA",
+    "price": 10,
+    "stats": {
+      "PESO": "0,5"
+    }
+  },
+  {
+    "id": "equipamento-comum-equipamento-de-aventura-kit-medico",
+    "name": "Kit Médico",
+    "category": "Equipamento comum",
+    "group": "EQUIPAMENTO COMUM · EQUIPAMENTO DE AVENTURA",
+    "price": 100,
+    "stats": {
+      "PESO": "2"
+    }
+  },
+  {
+    "id": "equipamento-comum-equipamento-de-aventura-lamparina-4-horas-4-quadros-de-raio",
+    "name": "Lamparina (4 horas, 4 quadros de raio)",
+    "category": "Equipamento comum",
+    "group": "EQUIPAMENTO COMUM · EQUIPAMENTO DE AVENTURA",
+    "price": 25,
+    "stats": {
+      "PESO": "1,5"
+    }
+  },
+  {
+    "id": "equipamento-comum-equipamento-de-aventura-lanterna-10-quadros-de-feixe",
+    "name": "Lanterna (10 quadros de feixe)",
+    "category": "Equipamento comum",
+    "group": "EQUIPAMENTO COMUM · EQUIPAMENTO DE AVENTURA",
+    "price": 20,
+    "stats": {
+      "PESO": "1,5"
+    }
+  },
+  {
+    "id": "equipamento-comum-equipamento-de-aventura-martelo",
+    "name": "Martelo",
+    "category": "Equipamento comum",
+    "group": "EQUIPAMENTO COMUM · EQUIPAMENTO DE AVENTURA",
+    "price": 10,
+    "stats": {
+      "PESO": "0,5"
+    }
+  },
+  {
+    "id": "equipamento-comum-equipamento-de-aventura-mochila",
+    "name": "Mochila",
+    "category": "Equipamento comum",
+    "group": "EQUIPAMENTO COMUM · EQUIPAMENTO DE AVENTURA",
+    "price": 50,
+    "stats": {
+      "PESO": "1"
+    }
+  },
+  {
+    "id": "equipamento-comum-equipamento-de-aventura-oculos",
+    "name": "Óculos",
+    "category": "Equipamento comum",
+    "group": "EQUIPAMENTO COMUM · EQUIPAMENTO DE AVENTURA",
+    "price": 20,
+    "stats": {
+      "PESO": "0,5"
+    }
+  },
+  {
+    "id": "equipamento-comum-equipamento-de-aventura-oleo-para-lamparina-meio-litro",
+    "name": "Óleo (para lamparina; meio litro)",
+    "category": "Equipamento comum",
+    "group": "EQUIPAMENTO COMUM · EQUIPAMENTO DE AVENTURA",
+    "price": 2,
+    "stats": {
+      "PESO": "0,5"
+    }
+  },
+  {
+    "id": "equipamento-comum-equipamento-de-aventura-pa",
+    "name": "Pá",
+    "category": "Equipamento comum",
+    "group": "EQUIPAMENTO COMUM · EQUIPAMENTO DE AVENTURA",
+    "price": 5,
+    "stats": {
+      "PESO": "2,5"
+    }
+  },
+  {
+    "id": "equipamento-comum-equipamento-de-aventura-pe-de-cabra",
+    "name": "Pé de Cabra",
+    "category": "Equipamento comum",
+    "group": "EQUIPAMENTO COMUM · EQUIPAMENTO DE AVENTURA",
+    "price": 10,
+    "stats": {
+      "PESO": "1"
+    }
+  },
+  {
+    "id": "equipamento-comum-equipamento-de-aventura-pederneira-e-aco",
+    "name": "Pederneira e Aço",
+    "category": "Equipamento comum",
+    "group": "EQUIPAMENTO COMUM · EQUIPAMENTO DE AVENTURA",
+    "price": 3,
+    "stats": {
+      "PESO": "0,5"
+    }
+  },
+  {
+    "id": "equipamento-comum-equipamento-de-aventura-pedra-de-amolar",
+    "name": "Pedra de Amolar",
+    "category": "Equipamento comum",
+    "group": "EQUIPAMENTO COMUM · EQUIPAMENTO DE AVENTURA",
+    "price": 5,
+    "stats": {
+      "PESO": "0,5"
+    }
+  },
+  {
+    "id": "equipamento-comum-equipamento-de-aventura-sabao",
+    "name": "Sabão",
+    "category": "Equipamento comum",
+    "group": "EQUIPAMENTO COMUM · EQUIPAMENTO DE AVENTURA",
+    "price": 1,
+    "stats": {
+      "PESO": "0,1"
+    }
+  },
+  {
+    "id": "equipamento-comum-equipamento-de-aventura-saco-de-dormir-cobertor-preparado-para-o-inverno",
+    "name": "Saco de dormir (cobertor; preparado para o inverno)",
+    "category": "Equipamento comum",
+    "group": "EQUIPAMENTO COMUM · EQUIPAMENTO DE AVENTURA",
+    "price": 25,
+    "stats": {
+      "PESO": "2"
+    }
+  },
+  {
+    "id": "equipamento-comum-equipamento-de-aventura-tocha-uma-hora-4-quadros-de-raio",
+    "name": "Tocha (uma hora, 4 quadros de raio)",
+    "category": "Equipamento comum",
+    "group": "EQUIPAMENTO COMUM · EQUIPAMENTO DE AVENTURA",
+    "price": 5,
+    "stats": {
+      "PESO": "0,5"
+    }
+  },
+  {
+    "id": "equipamento-comum-equipamento-de-aventura-vela-uma-hora-2-quadros-de-raio",
+    "name": "Vela (uma hora, 2 quadros de raio)",
+    "category": "Equipamento comum",
+    "group": "EQUIPAMENTO COMUM · EQUIPAMENTO DE AVENTURA",
+    "price": 1,
+    "stats": {
+      "PESO": "0,5"
+    }
+  },
+  {
+    "id": "equipamento-comum-vestuario-botas-de-inverno",
+    "name": "Botas de Inverno",
+    "category": "Equipamento comum",
+    "group": "EQUIPAMENTO COMUM · VESTUÁRIO",
+    "price": 100,
+    "stats": {
+      "PESO": "0,5"
+    }
+  },
+  {
+    "id": "equipamento-comum-vestuario-botas-caminhada",
+    "name": "Botas, Caminhada",
+    "category": "Equipamento comum",
+    "group": "EQUIPAMENTO COMUM · VESTUÁRIO",
+    "price": 100,
+    "stats": {
+      "PESO": "1"
+    }
+  },
+  {
+    "id": "equipamento-comum-vestuario-equipamento-de-inverno-capa-jaqueta",
+    "name": "Equipamento de Inverno (capa/jaqueta)",
+    "category": "Equipamento comum",
+    "group": "EQUIPAMENTO COMUM · VESTUÁRIO",
+    "price": 200,
+    "stats": {
+      "PESO": "1,5"
+    }
+  },
+  {
+    "id": "equipamento-comum-vestuario-vestuario-camuflado",
+    "name": "Vestuário Camuflado",
+    "category": "Equipamento comum",
+    "group": "EQUIPAMENTO COMUM · VESTUÁRIO",
+    "price": 20,
+    "stats": {
+      "PESO": "1,5"
+    }
+  },
+  {
+    "id": "equipamento-comum-vestuario-vestuario-casual",
+    "name": "Vestuário, Casual",
+    "category": "Equipamento comum",
+    "group": "EQUIPAMENTO COMUM · VESTUÁRIO",
+    "price": 20,
+    "stats": {
+      "PESO": "1"
+    }
+  },
+  {
+    "id": "equipamento-comum-vestuario-vestuario-formal",
+    "name": "Vestuário, Formal",
+    "category": "Equipamento comum",
+    "group": "EQUIPAMENTO COMUM · VESTUÁRIO",
+    "price": 200,
+    "stats": {
+      "PESO": "1,5"
+    }
+  },
+  {
+    "id": "equipamento-comum-computador-e-eletronicos-desktop",
+    "name": "Desktop",
+    "category": "Equipamento comum",
+    "group": "EQUIPAMENTO COMUM · COMPUTADOR E ELETRÔNICOS",
+    "price": 800,
+    "stats": {
+      "PESO": "10"
+    }
+  },
+  {
+    "id": "equipamento-comum-computador-e-eletronicos-de-mao",
+    "name": "De Mão",
+    "category": "Equipamento comum",
+    "group": "EQUIPAMENTO COMUM · COMPUTADOR E ELETRÔNICOS",
+    "price": 250,
+    "stats": {
+      "PESO": "0,5"
+    }
+  },
+  {
+    "id": "equipamento-comum-computador-e-eletronicos-gps",
+    "name": "GPS",
+    "category": "Equipamento comum",
+    "group": "EQUIPAMENTO COMUM · COMPUTADOR E ELETRÔNICOS",
+    "price": 250,
+    "stats": {
+      "PESO": "0,5"
+    }
+  },
+  {
+    "id": "equipamento-comum-computador-e-eletronicos-laptop",
+    "name": "Laptop",
+    "category": "Equipamento comum",
+    "group": "EQUIPAMENTO COMUM · COMPUTADOR E ELETRÔNICOS",
+    "price": 1200,
+    "stats": {
+      "PESO": "2,5"
+    }
+  },
+  {
+    "id": "equipamento-comum-acessorios-para-armas-de-fogo-bipe-tripe",
+    "name": "Bipé/Tripé",
+    "category": "Equipamento comum",
+    "group": "EQUIPAMENTO COMUM · ACESSÓRIOS PARA ARMAS DE FOGO",
+    "price": 100,
+    "stats": {
+      "PESO": "1"
+    }
+  },
+  {
+    "id": "equipamento-comum-acessorios-para-armas-de-fogo-luneta-de-rifle",
+    "name": "Luneta de Rifle",
+    "category": "Equipamento comum",
+    "group": "EQUIPAMENTO COMUM · ACESSÓRIOS PARA ARMAS DE FOGO",
+    "price": 100,
+    "stats": {
+      "PESO": "1"
+    }
+  },
+  {
+    "id": "equipamento-comum-acessorios-para-armas-de-fogo-mira-laser-red-dot",
+    "name": "Mira Laser/Red Dot",
+    "category": "Equipamento comum",
+    "group": "EQUIPAMENTO COMUM · ACESSÓRIOS PARA ARMAS DE FOGO",
+    "price": 150,
+    "stats": {
+      "PESO": "0,5"
+    }
+  },
+  {
+    "id": "equipamento-comum-comida-refeicao-fast-food",
+    "name": "Refeição Fast Food",
+    "category": "Equipamento comum",
+    "group": "EQUIPAMENTO COMUM · COMIDA",
+    "price": 8,
+    "stats": {
+      "PESO": "0,5"
+    }
+  },
+  {
+    "id": "equipamento-comum-comida-rpc-refeicao-pronta-para-comer",
+    "name": "RPC (Refeição Pronta para Comer)",
+    "category": "Equipamento comum",
+    "group": "EQUIPAMENTO COMUM · COMIDA",
+    "price": 10,
+    "stats": {
+      "PESO": "0,5"
+    }
+  },
+  {
+    "id": "equipamento-comum-comida-racoes-de-viagem",
+    "name": "Rações de Viagem",
+    "category": "Equipamento comum",
+    "group": "EQUIPAMENTO COMUM · COMIDA",
+    "price": 10,
+    "stats": {
+      "PESO": "2,5"
+    }
+  },
+  {
+    "id": "equipamento-comum-defesa-arma-atordoante",
+    "name": "Arma Atordoante",
+    "category": "Equipamento comum",
+    "group": "EQUIPAMENTO COMUM · DEFESA",
+    "price": 25,
+    "stats": {
+      "PESO": "0,25"
+    }
+  },
+  {
+    "id": "equipamento-comum-defesa-spray-de-pimenta",
+    "name": "Spray de Pimenta",
+    "category": "Equipamento comum",
+    "group": "EQUIPAMENTO COMUM · DEFESA",
+    "price": 15,
+    "stats": {
+      "PESO": "0,25"
+    }
+  },
+  {
+    "id": "equipamento-comum-vigilancia-botao-camera",
+    "name": "Botão Câmera",
+    "category": "Equipamento comum",
+    "group": "EQUIPAMENTO COMUM · VIGILÂNCIA",
+    "price": 50,
+    "stats": {}
+  },
+  {
+    "id": "equipamento-comum-vigilancia-bug-micro-transmissor",
+    "name": "“Bug” (Micro-Transmissor)",
+    "category": "Equipamento comum",
+    "group": "EQUIPAMENTO COMUM · VIGILÂNCIA",
+    "price": 30,
+    "stats": {}
+  },
+  {
+    "id": "equipamento-comum-vigilancia-detector-de-transmissao",
+    "name": "Detector de Transmissão",
+    "category": "Equipamento comum",
+    "group": "EQUIPAMENTO COMUM · VIGILÂNCIA",
+    "price": 525,
+    "stats": {
+      "PESO": "0,5"
+    }
+  },
+  {
+    "id": "equipamento-comum-vigilancia-escuta-telefonica",
+    "name": "Escuta Telefônica",
+    "category": "Equipamento comum",
+    "group": "EQUIPAMENTO COMUM · VIGILÂNCIA",
+    "price": 250,
+    "stats": {}
+  },
+  {
+    "id": "equipamento-comum-vigilancia-interceptador-de-celular",
+    "name": "Interceptador de Celular",
+    "category": "Equipamento comum",
+    "group": "EQUIPAMENTO COMUM · VIGILÂNCIA",
+    "price": 650,
+    "stats": {
+      "PESO": "2,5"
+    }
+  },
+  {
+    "id": "equipamento-comum-vigilancia-telefone-de-reparos",
+    "name": "Telefone de Reparos",
+    "category": "Equipamento comum",
+    "group": "EQUIPAMENTO COMUM · VIGILÂNCIA",
+    "price": 150,
+    "stats": {
+      "PESO": "2"
+    }
+  },
+  {
+    "id": "equipamento-comum-vigilancia-microfone-parabolico",
+    "name": "Microfone Parabólico",
+    "category": "Equipamento comum",
+    "group": "EQUIPAMENTO COMUM · VIGILÂNCIA",
+    "price": 750,
+    "stats": {
+      "PESO": "2"
+    }
+  },
+  {
+    "id": "equipamento-comum-vigilancia-oculos-de-visao-noturna",
+    "name": "Óculos de Visão Noturna",
+    "category": "Equipamento comum",
+    "group": "EQUIPAMENTO COMUM · VIGILÂNCIA",
+    "price": 500,
+    "stats": {
+      "PESO": "1,5"
+    }
+  },
+  {
+    "id": "armaduras-antigas-e-medievais-tecido-couro-leve-jaqueta-tronco-bracos",
+    "name": "Jaqueta (tronco, braços)",
+    "category": "Armaduras",
+    "group": "ARMADURAS ANTIGAS E MEDIEVAIS · TECIDO/COURO LEVE",
+    "price": 20,
+    "stats": {
+      "ARMADURA": "+1",
+      "FOR. MIN.": "d4",
+      "PESO": "2,5"
+    }
+  },
+  {
+    "id": "armaduras-antigas-e-medievais-tecido-couro-leve-manto-tronco-bracos-pernas",
+    "name": "Manto (tronco, braços, pernas)",
+    "category": "Armaduras",
+    "group": "ARMADURAS ANTIGAS E MEDIEVAIS · TECIDO/COURO LEVE",
+    "price": 30,
+    "stats": {
+      "ARMADURA": "+1",
+      "FOR. MIN.": "d4",
+      "PESO": "4"
+    }
+  },
+  {
+    "id": "armaduras-antigas-e-medievais-tecido-couro-leve-calcas-pernas",
+    "name": "Calças (pernas)",
+    "category": "Armaduras",
+    "group": "ARMADURAS ANTIGAS E MEDIEVAIS · TECIDO/COURO LEVE",
+    "price": 20,
+    "stats": {
+      "ARMADURA": "+1",
+      "FOR. MIN.": "d4",
+      "PESO": "2,5"
+    }
+  },
+  {
+    "id": "armaduras-antigas-e-medievais-tecido-couro-leve-capuz-cabeca",
+    "name": "Capuz (cabeça)",
+    "category": "Armaduras",
+    "group": "ARMADURAS ANTIGAS E MEDIEVAIS · TECIDO/COURO LEVE",
+    "price": 5,
+    "stats": {
+      "ARMADURA": "+1",
+      "FOR. MIN.": "d4",
+      "PESO": "0,5"
+    }
+  },
+  {
+    "id": "armaduras-antigas-e-medievais-couro-grosso-pele-rigida-jaqueta-tronco-bracos",
+    "name": "Jaqueta (tronco, braços)",
+    "category": "Armaduras",
+    "group": "ARMADURAS ANTIGAS E MEDIEVAIS · COURO GROSSO/PELE RÍGIDA",
+    "price": 80,
+    "stats": {
+      "ARMADURA": "+2",
+      "FOR. MIN.": "d6",
+      "PESO": "4"
+    }
+  },
+  {
+    "id": "armaduras-antigas-e-medievais-couro-grosso-pele-rigida-calcas-pernas",
+    "name": "Calças (pernas)",
+    "category": "Armaduras",
+    "group": "ARMADURAS ANTIGAS E MEDIEVAIS · COURO GROSSO/PELE RÍGIDA",
+    "price": 40,
+    "stats": {
+      "ARMADURA": "+2",
+      "FOR. MIN.": "d6",
+      "PESO": "3,5"
+    }
+  },
+  {
+    "id": "armaduras-antigas-e-medievais-couro-grosso-pele-rigida-capuz-cabeca",
+    "name": "Capuz (cabeça)",
+    "category": "Armaduras",
+    "group": "ARMADURAS ANTIGAS E MEDIEVAIS · COURO GROSSO/PELE RÍGIDA",
+    "price": 20,
+    "stats": {
+      "ARMADURA": "+2",
+      "FOR. MIN.": "d6",
+      "PESO": "0,5"
+    }
+  },
+  {
+    "id": "armaduras-antigas-e-medievais-cota-de-malha-camisa-tronco-bracos",
+    "name": "Camisa (tronco, braços)",
+    "category": "Armaduras",
+    "group": "ARMADURAS ANTIGAS E MEDIEVAIS · COTA DE MALHA",
+    "price": 300,
+    "stats": {
+      "ARMADURA": "+3",
+      "FOR. MIN.": "d8",
+      "PESO": "12,5"
+    }
+  },
+  {
+    "id": "armaduras-antigas-e-medievais-cota-de-malha-calcas-pernas",
+    "name": "Calças (pernas)",
+    "category": "Armaduras",
+    "group": "ARMADURAS ANTIGAS E MEDIEVAIS · COTA DE MALHA",
+    "price": 150,
+    "stats": {
+      "ARMADURA": "+3",
+      "FOR. MIN.": "d8",
+      "PESO": "5"
+    }
+  },
+  {
+    "id": "armaduras-antigas-e-medievais-cota-de-malha-capuz-de-cota-ou-elmo-cabeca",
+    "name": "Capuz de Cota ou Elmo (cabeça)",
+    "category": "Armaduras",
+    "group": "ARMADURAS ANTIGAS E MEDIEVAIS · COTA DE MALHA",
+    "price": 25,
+    "stats": {
+      "ARMADURA": "+3",
+      "FOR. MIN.": "d8",
+      "PESO": "2"
+    }
+  },
+  {
+    "id": "armaduras-antigas-e-medievais-armadura-de-bronze-cenarios-pre-idade-do-ferro-barda-de-bronze-cavalo",
+    "name": "Barda de Bronze (cavalo)",
+    "category": "Armaduras",
+    "group": "ARMADURAS ANTIGAS E MEDIEVAIS · ARMADURA DE BRONZE (CENÁRIOS PRÉ IDADE DO FERRO)",
+    "price": 1500,
+    "stats": {
+      "ARMADURA": "+3",
+      "FOR. MIN.": "d10",
+      "PESO": "25"
+    }
+  },
+  {
+    "id": "armaduras-antigas-e-medievais-armadura-de-bronze-cenarios-pre-idade-do-ferro-corselete-de-bronze-tronco",
+    "name": "Corselete de Bronze (tronco)",
+    "category": "Armaduras",
+    "group": "ARMADURAS ANTIGAS E MEDIEVAIS · ARMADURA DE BRONZE (CENÁRIOS PRÉ IDADE DO FERRO)",
+    "price": 80,
+    "stats": {
+      "ARMADURA": "+3",
+      "FOR. MIN.": "d8",
+      "PESO": "6,5"
+    }
+  },
+  {
+    "id": "armaduras-antigas-e-medievais-armadura-de-bronze-cenarios-pre-idade-do-ferro-bracadeiras-bracos",
+    "name": "Braçadeiras (braços)",
+    "category": "Armaduras",
+    "group": "ARMADURAS ANTIGAS E MEDIEVAIS · ARMADURA DE BRONZE (CENÁRIOS PRÉ IDADE DO FERRO)",
+    "price": 40,
+    "stats": {
+      "ARMADURA": "+3",
+      "FOR. MIN.": "d8",
+      "PESO": "2,5"
+    }
+  },
+  {
+    "id": "armaduras-antigas-e-medievais-armadura-de-bronze-cenarios-pre-idade-do-ferro-grevas-pernas",
+    "name": "Grevas (pernas)",
+    "category": "Armaduras",
+    "group": "ARMADURAS ANTIGAS E MEDIEVAIS · ARMADURA DE BRONZE (CENÁRIOS PRÉ IDADE DO FERRO)",
+    "price": 50,
+    "stats": {
+      "ARMADURA": "+3",
+      "FOR. MIN.": "d8",
+      "PESO": "3"
+    }
+  },
+  {
+    "id": "armaduras-antigas-e-medievais-armadura-de-bronze-cenarios-pre-idade-do-ferro-elmo-de-bronze-cabeca",
+    "name": "Elmo de Bronze (cabeça)",
+    "category": "Armaduras",
+    "group": "ARMADURAS ANTIGAS E MEDIEVAIS · ARMADURA DE BRONZE (CENÁRIOS PRÉ IDADE DO FERRO)",
+    "price": 25,
+    "stats": {
+      "ARMADURA": "+3",
+      "FOR. MIN.": "d8",
+      "PESO": "3"
+    }
+  },
+  {
+    "id": "armaduras-antigas-e-medievais-malha-de-placas-barda-de-placas-cavalo",
+    "name": "Barda de Placas (cavalo)",
+    "category": "Armaduras",
+    "group": "ARMADURAS ANTIGAS E MEDIEVAIS · MALHA DE PLACAS",
+    "price": 1500,
+    "stats": {
+      "ARMADURA": "+4",
+      "FOR. MIN.": "d10",
+      "PESO": "25"
+    }
+  },
+  {
+    "id": "armaduras-antigas-e-medievais-malha-de-placas-corselete-tronco",
+    "name": "Corselete (tronco)",
+    "category": "Armaduras",
+    "group": "ARMADURAS ANTIGAS E MEDIEVAIS · MALHA DE PLACAS",
+    "price": 500,
+    "stats": {
+      "ARMADURA": "+4",
+      "FOR. MIN.": "d10",
+      "PESO": "15"
+    }
+  },
+  {
+    "id": "armaduras-antigas-e-medievais-malha-de-placas-bracadeiras-bracos",
+    "name": "Braçadeiras (braços)",
+    "category": "Armaduras",
+    "group": "ARMADURAS ANTIGAS E MEDIEVAIS · MALHA DE PLACAS",
+    "price": 200,
+    "stats": {
+      "ARMADURA": "+4",
+      "FOR. MIN.": "d10",
+      "PESO": "5"
+    }
+  },
+  {
+    "id": "armaduras-antigas-e-medievais-malha-de-placas-grevas-pernas",
+    "name": "Grevas (pernas)",
+    "category": "Armaduras",
+    "group": "ARMADURAS ANTIGAS E MEDIEVAIS · MALHA DE PLACAS",
+    "price": 200,
+    "stats": {
+      "ARMADURA": "+4",
+      "FOR. MIN.": "d10",
+      "PESO": "5"
+    }
+  },
+  {
+    "id": "armaduras-antigas-e-medievais-malha-de-placas-elmo-pesado-cabeca",
+    "name": "Elmo Pesado (cabeça)",
+    "category": "Armaduras",
+    "group": "ARMADURAS ANTIGAS E MEDIEVAIS · MALHA DE PLACAS",
+    "price": 100,
+    "stats": {
+      "ARMADURA": "+4",
+      "FOR. MIN.": "d10",
+      "PESO": "2"
+    }
+  },
+  {
+    "id": "armaduras-antigas-e-medievais-malha-de-placas-elmo-pesado-fechado-cabeca",
+    "name": "Elmo Pesado, Fechado (cabeça)",
+    "category": "Armaduras",
+    "group": "ARMADURAS ANTIGAS E MEDIEVAIS · MALHA DE PLACAS",
+    "price": 200,
+    "stats": {
+      "ARMADURA": "+4",
+      "FOR. MIN.": "d10",
+      "PESO": "4"
+    }
+  },
+  {
+    "id": "armaduras-modernas-tecido-couro-casaco-grosso-jaqueta-de-couro-tronco-bracos",
+    "name": "Casaco Grosso, Jaqueta de Couro (tronco, braços)",
+    "category": "Armaduras",
+    "group": "ARMADURAS MODERNAS · TECIDO/COURO",
+    "price": 100,
+    "stats": {
+      "ARMADURA": "+1",
+      "FOR. MIN.": "d4",
+      "PESO": "2,5"
+    }
+  },
+  {
+    "id": "armaduras-modernas-tecido-couro-calcoes-de-couro-para-cavalgar-pernas",
+    "name": "Calções de Couro para Cavalgar (pernas)",
+    "category": "Armaduras",
+    "group": "ARMADURAS MODERNAS · TECIDO/COURO",
+    "price": 70,
+    "stats": {
+      "ARMADURA": "+1",
+      "FOR. MIN.": "d4",
+      "PESO": "2,5"
+    }
+  },
+  {
+    "id": "armaduras-modernas-tecido-couro-jaqueta-de-motociclista-de-kevlar-tronco-bracos",
+    "name": "Jaqueta de Motociclista de Kevlar (tronco, braços).",
+    "category": "Armaduras",
+    "group": "ARMADURAS MODERNAS · TECIDO/COURO",
+    "price": 350,
+    "stats": {
+      "ARMADURA": "+2",
+      "FOR. MIN.": "d4",
+      "PESO": "4"
+    }
+  },
+  {
+    "id": "armaduras-modernas-tecido-couro-calcas-de-motociclista-de-kevlar-pernas",
+    "name": "Calças de Motociclista de Kevlar (pernas)",
+    "category": "Armaduras",
+    "group": "ARMADURAS MODERNAS · TECIDO/COURO",
+    "price": 175,
+    "stats": {
+      "ARMADURA": "+2",
+      "FOR. MIN.": "d4",
+      "PESO": "2"
+    }
+  },
+  {
+    "id": "armaduras-modernas-tecido-couro-capacete-de-bicicleta-cabeca",
+    "name": "Capacete de Bicicleta (cabeça)",
+    "category": "Armaduras",
+    "group": "ARMADURAS MODERNAS · TECIDO/COURO",
+    "price": 50,
+    "stats": {
+      "ARMADURA": "+2",
+      "FOR. MIN.": "d4",
+      "PESO": "0,5"
+    }
+  },
+  {
+    "id": "armaduras-modernas-tecido-couro-capacete-de-motociclista-cabeca",
+    "name": "Capacete de Motociclista (cabeça)",
+    "category": "Armaduras",
+    "group": "ARMADURAS MODERNAS · TECIDO/COURO",
+    "price": 100,
+    "stats": {
+      "ARMADURA": "+3",
+      "FOR. MIN.": "d4",
+      "PESO": "1,5"
+    }
+  },
+  {
+    "id": "armaduras-modernas-armadura-corporal-jaqueta-a-prova-de-balas-era-do-vietna-tronco",
+    "name": "Jaqueta à Prova de Balas (Era do Vietnã, tronco)",
+    "category": "Armaduras",
+    "group": "ARMADURAS MODERNAS · ARMADURA CORPORAL",
+    "price": 40,
+    "stats": {
+      "ARMADURA": "+2",
+      "FOR. MIN.": "d6",
+      "PESO": "5"
+    }
+  },
+  {
+    "id": "armaduras-modernas-armadura-corporal-colete-de-kevlar-tronco",
+    "name": "Colete de Kevlar (tronco)",
+    "category": "Armaduras",
+    "group": "ARMADURAS MODERNAS · ARMADURA CORPORAL",
+    "price": 200,
+    "stats": {
+      "ARMADURA": "+2*",
+      "FOR. MIN.": "d6",
+      "PESO": "2,5"
+    }
+  },
+  {
+    "id": "armaduras-modernas-armadura-corporal-colete-de-kevlar-com-placas-de-ceramica-tronco",
+    "name": "Colete de Kevlar com placas de cerâmica (tronco)",
+    "category": "Armaduras",
+    "group": "ARMADURAS MODERNAS · ARMADURA CORPORAL",
+    "price": 500,
+    "stats": {
+      "ARMADURA": "+4*",
+      "FOR. MIN.": "d8",
+      "PESO": "8,5"
+    }
+  },
+  {
+    "id": "armaduras-modernas-armadura-corporal-capacete-de-kevlar-cabeca",
+    "name": "Capacete de Kevlar (cabeça)",
+    "category": "Armaduras",
+    "group": "ARMADURAS MODERNAS · ARMADURA CORPORAL",
+    "price": 80,
+    "stats": {
+      "ARMADURA": "+4*",
+      "FOR. MIN.": "d4",
+      "PESO": "2,5"
+    }
+  },
+  {
+    "id": "armaduras-modernas-armadura-corporal-traje-antibombas-corpo-inteiro",
+    "name": "Traje Antibombas (corpo inteiro)",
+    "category": "Armaduras",
+    "group": "ARMADURAS MODERNAS · ARMADURA CORPORAL",
+    "price": 25000,
+    "stats": {
+      "ARMADURA": "+10",
+      "FOR. MIN.": "d12",
+      "PESO": "40"
+    }
+  },
+  {
+    "id": "armaduras-futuristicas-leve-civil-armadura-corporal-tronco-bracos-pernas",
+    "name": "Armadura Corporal (tronco, braços, pernas)",
+    "category": "Armaduras",
+    "group": "ARMADURAS FUTURÍSTICAS · LEVE/CIVIL",
+    "price": 200,
+    "stats": {
+      "ARMADURA": "+4*",
+      "FOR. MIN.": "d4",
+      "PESO": "2"
+    }
+  },
+  {
+    "id": "armaduras-futuristicas-armadura-militar-traje-de-batalha-de-infantaria-tronco-bracos-pernas",
+    "name": "Traje de Batalha de Infantaria (tronco, braços, pernas)",
+    "category": "Armaduras",
+    "group": "ARMADURAS FUTURÍSTICAS · ARMADURA MILITAR",
+    "price": 800,
+    "stats": {
+      "ARMADURA": "+6*",
+      "FOR. MIN.": "d6",
+      "PESO": "6"
+    }
+  },
+  {
+    "id": "armaduras-futuristicas-armadura-militar-capacete-de-batalha-cabeca-rosto-inteiro",
+    "name": "Capacete de Batalha (cabeça, rosto inteiro)",
+    "category": "Armaduras",
+    "group": "ARMADURAS FUTURÍSTICAS · ARMADURA MILITAR",
+    "price": 100,
+    "stats": {
+      "ARMADURA": "+6*",
+      "FOR. MIN.": "d6",
+      "PESO": "1"
+    }
+  },
+  {
+    "id": "escudos-antigas-e-medievais-pequeno",
+    "name": "Pequeno",
+    "category": "Escudos",
+    "group": "ESCUDOS · ANTIGAS E MEDIEVAIS",
+    "price": 50,
+    "stats": {
+      "APARAR": "+1",
+      "FOR. MIN.": "d4",
+      "PESO": "2"
+    }
+  },
+  {
+    "id": "escudos-antigas-e-medievais-media",
+    "name": "Média",
+    "category": "Escudos",
+    "group": "ESCUDOS · ANTIGAS E MEDIEVAIS",
+    "price": 100,
+    "stats": {
+      "APARAR": "+2",
+      "FOR. MIN.": "d6",
+      "PESO": "4",
+      "COBERTURA": "-2"
+    }
+  },
+  {
+    "id": "escudos-antigas-e-medievais-grande",
+    "name": "Grande",
+    "category": "Escudos",
+    "group": "ESCUDOS · ANTIGAS E MEDIEVAIS",
+    "price": 200,
+    "stats": {
+      "APARAR": "+3",
+      "FOR. MIN.": "d8",
+      "PESO": "6",
+      "COBERTURA": "-4"
+    }
+  },
+  {
+    "id": "escudos-modernas-escudo-anti-choque",
+    "name": "Escudo Anti choque",
+    "category": "Escudos",
+    "group": "ESCUDOS · MODERNAS",
+    "price": 80,
+    "stats": {
+      "APARAR": "+3",
+      "FOR. MIN.": "d4",
+      "PESO": "2,5",
+      "COBERTURA": "-4"
+    }
+  },
+  {
+    "id": "escudos-modernas-escudo-balistico",
+    "name": "Escudo Balístico",
+    "category": "Escudos",
+    "group": "ESCUDOS · MODERNAS",
+    "price": 250,
+    "stats": {
+      "APARAR": "+3",
+      "FOR. MIN.": "d6",
+      "PESO": "4,5",
+      "COBERTURA": "-4"
+    }
+  },
+  {
+    "id": "escudos-futuristas-escudo-de-polimero-pequeno",
+    "name": "Escudo de Polímero, Pequeno",
+    "category": "Escudos",
+    "group": "ESCUDOS · FUTURISTAS",
+    "price": 200,
+    "stats": {
+      "APARAR": "+1",
+      "FOR. MIN.": "d4",
+      "PESO": "1"
+    }
+  },
+  {
+    "id": "escudos-futuristas-escudo-de-polimero-medio",
+    "name": "Escudo de Polímero, Médio",
+    "category": "Escudos",
+    "group": "ESCUDOS · FUTURISTAS",
+    "price": 300,
+    "stats": {
+      "APARAR": "+2",
+      "FOR. MIN.": "d4",
+      "PESO": "2",
+      "COBERTURA": "-2"
+    }
+  },
+  {
+    "id": "escudos-futuristas-escudo-de-polimero-grande",
+    "name": "Escudo de Polímero, Grande",
+    "category": "Escudos",
+    "group": "ESCUDOS · FUTURISTAS",
+    "price": 400,
+    "stats": {
+      "APARAR": "+3",
+      "FOR. MIN.": "d6",
+      "PESO": "3",
+      "COBERTURA": "-4"
+    }
+  },
+  {
+    "id": "armas-de-combate-corpo-a-corpo-medievais-adaga-faca",
+    "name": "Adaga/Faca",
+    "category": "Armas (jogo)",
+    "group": "ARMAS DE COMBATE CORPO A CORPO · MEDIEVAIS",
+    "price": 25,
+    "stats": {
+      "FORÇA MIN.": "d4",
+      "PESO": "0,5",
+      "DANO": "For+d4"
+    }
+  },
+  {
+    "id": "armas-de-combate-corpo-a-corpo-medievais-alabarda",
+    "name": "Alabarda",
+    "category": "Armas (jogo)",
+    "group": "ARMAS DE COMBATE CORPO A CORPO · MEDIEVAIS",
+    "price": 250,
+    "stats": {
+      "FORÇA MIN.": "d8",
+      "PESO": "3",
+      "DANO": "For+d8"
+    }
+  },
+  {
+    "id": "armas-de-combate-corpo-a-corpo-medievais-bastao",
+    "name": "Bastão",
+    "category": "Armas (jogo)",
+    "group": "ARMAS DE COMBATE CORPO A CORPO · MEDIEVAIS",
+    "price": 10,
+    "stats": {
+      "FORÇA MIN.": "d4",
+      "PESO": "2",
+      "DANO": "For+d4"
+    }
+  },
+  {
+    "id": "armas-de-combate-corpo-a-corpo-medievais-clava-leve",
+    "name": "Clava Leve",
+    "category": "Armas (jogo)",
+    "group": "ARMAS DE COMBATE CORPO A CORPO · MEDIEVAIS",
+    "price": 25,
+    "stats": {
+      "FORÇA MIN.": "d4",
+      "PESO": "1",
+      "DANO": "For+d4"
+    }
+  },
+  {
+    "id": "armas-de-combate-corpo-a-corpo-medievais-clava-pesada",
+    "name": "Clava Pesada",
+    "category": "Armas (jogo)",
+    "group": "ARMAS DE COMBATE CORPO A CORPO · MEDIEVAIS",
+    "price": 50,
+    "stats": {
+      "FORÇA MIN.": "d6",
+      "PESO": "2,5",
+      "DANO": "For+d6"
+    }
+  },
+  {
+    "id": "armas-de-combate-corpo-a-corpo-medievais-espada-curta",
+    "name": "Espada Curta",
+    "category": "Armas (jogo)",
+    "group": "ARMAS DE COMBATE CORPO A CORPO · MEDIEVAIS",
+    "price": 100,
+    "stats": {
+      "FORÇA MIN.": "d6",
+      "PESO": "1",
+      "DANO": "For+d6"
+    }
+  },
+  {
+    "id": "armas-de-combate-corpo-a-corpo-medievais-espada-grande",
+    "name": "Espada Grande",
+    "category": "Armas (jogo)",
+    "group": "ARMAS DE COMBATE CORPO A CORPO · MEDIEVAIS",
+    "price": 400,
+    "stats": {
+      "FORÇA MIN.": "d10",
+      "PESO": "3",
+      "DANO": "For+d10"
+    }
+  },
+  {
+    "id": "armas-de-combate-corpo-a-corpo-medievais-espada-longa",
+    "name": "Espada Longa",
+    "category": "Armas (jogo)",
+    "group": "ARMAS DE COMBATE CORPO A CORPO · MEDIEVAIS",
+    "price": 300,
+    "stats": {
+      "FORÇA MIN.": "d8",
+      "PESO": "1,5",
+      "DANO": "For+d8"
+    }
+  },
+  {
+    "id": "armas-de-combate-corpo-a-corpo-medievais-katana",
+    "name": "Katana",
+    "category": "Armas (jogo)",
+    "group": "ARMAS DE COMBATE CORPO A CORPO · MEDIEVAIS",
+    "price": 1000,
+    "stats": {
+      "FORÇA MIN.": "d6",
+      "PESO": "1,5",
+      "DANO": "For+d6+1"
+    }
+  },
+  {
+    "id": "armas-de-combate-corpo-a-corpo-medievais-lanca",
+    "name": "Lança",
+    "category": "Armas (jogo)",
+    "group": "ARMAS DE COMBATE CORPO A CORPO · MEDIEVAIS",
+    "price": 100,
+    "stats": {
+      "FORÇA MIN.": "d6",
+      "PESO": "1,5",
+      "DANO": "For+d6"
+    }
+  },
+  {
+    "id": "armas-de-combate-corpo-a-corpo-medievais-lanca-de-cavalaria",
+    "name": "Lança de Cavalaria",
+    "category": "Armas (jogo)",
+    "group": "ARMAS DE COMBATE CORPO A CORPO · MEDIEVAIS",
+    "price": 300,
+    "stats": {
+      "FORÇA MIN.": "d8",
+      "PESO": "3",
+      "DANO": "For+d8"
+    }
+  },
+  {
+    "id": "armas-de-combate-corpo-a-corpo-medievais-maca",
+    "name": "Maça",
+    "category": "Armas (jogo)",
+    "group": "ARMAS DE COMBATE CORPO A CORPO · MEDIEVAIS",
+    "price": 100,
+    "stats": {
+      "FORÇA MIN.": "d6",
+      "PESO": "2",
+      "DANO": "For+d6"
+    }
+  },
+  {
+    "id": "armas-de-combate-corpo-a-corpo-medievais-machado-de-batalha",
+    "name": "Machado de Batalha",
+    "category": "Armas (jogo)",
+    "group": "ARMAS DE COMBATE CORPO A CORPO · MEDIEVAIS",
+    "price": 300,
+    "stats": {
+      "FORÇA MIN.": "d8",
+      "PESO": "2",
+      "DANO": "For+d8"
+    }
+  },
+  {
+    "id": "armas-de-combate-corpo-a-corpo-medievais-machado-de-mao",
+    "name": "Machado de Mão",
+    "category": "Armas (jogo)",
+    "group": "ARMAS DE COMBATE CORPO A CORPO · MEDIEVAIS",
+    "price": 100,
+    "stats": {
+      "FORÇA MIN.": "d6",
+      "PESO": "1",
+      "DANO": "For+d6"
+    }
+  },
+  {
+    "id": "armas-de-combate-corpo-a-corpo-medievais-machado-grande",
+    "name": "Machado Grande",
+    "category": "Armas (jogo)",
+    "group": "ARMAS DE COMBATE CORPO A CORPO · MEDIEVAIS",
+    "price": 400,
+    "stats": {
+      "FORÇA MIN.": "d10",
+      "PESO": "3,5",
+      "DANO": "For+d10"
+    }
+  },
+  {
+    "id": "armas-de-combate-corpo-a-corpo-medievais-malho",
+    "name": "Malho",
+    "category": "Armas (jogo)",
+    "group": "ARMAS DE COMBATE CORPO A CORPO · MEDIEVAIS",
+    "price": 400,
+    "stats": {
+      "FORÇA MIN.": "d10",
+      "PESO": "5",
+      "DANO": "For+d10"
+    }
+  },
+  {
+    "id": "armas-de-combate-corpo-a-corpo-medievais-mangual",
+    "name": "Mangual",
+    "category": "Armas (jogo)",
+    "group": "ARMAS DE COMBATE CORPO A CORPO · MEDIEVAIS",
+    "price": 200,
+    "stats": {
+      "FORÇA MIN.": "d6",
+      "PESO": "1,5",
+      "DANO": "For+d6"
+    }
+  },
+  {
+    "id": "armas-de-combate-corpo-a-corpo-medievais-martelo-de-guerra",
+    "name": "Martelo de Guerra",
+    "category": "Armas (jogo)",
+    "group": "ARMAS DE COMBATE CORPO A CORPO · MEDIEVAIS",
+    "price": 250,
+    "stats": {
+      "FORÇA MIN.": "d6",
+      "PESO": "1",
+      "DANO": "For+d6"
+    }
+  },
+  {
+    "id": "armas-de-combate-corpo-a-corpo-medievais-pique",
+    "name": "Pique",
+    "category": "Armas (jogo)",
+    "group": "ARMAS DE COMBATE CORPO A CORPO · MEDIEVAIS",
+    "price": 400,
+    "stats": {
+      "FORÇA MIN.": "d8",
+      "PESO": "9",
+      "DANO": "For+d8"
+    }
+  },
+  {
+    "id": "armas-de-combate-corpo-a-corpo-medievais-rapieira",
+    "name": "Rapieira",
+    "category": "Armas (jogo)",
+    "group": "ARMAS DE COMBATE CORPO A CORPO · MEDIEVAIS",
+    "price": 150,
+    "stats": {
+      "FORÇA MIN.": "d4",
+      "PESO": "1",
+      "DANO": "For+d4"
+    }
+  },
+  {
+    "id": "armas-de-combate-corpo-a-corpo-modernas-baioneta",
+    "name": "Baioneta",
+    "category": "Armas (jogo)",
+    "group": "ARMAS DE COMBATE CORPO A CORPO · MODERNAS",
+    "price": 25,
+    "stats": {
+      "FORÇA MIN.": "d4",
+      "PESO": "0,5",
+      "DANO": "For+d4"
+    }
+  },
+  {
+    "id": "armas-de-combate-corpo-a-corpo-modernas-bastao-de-disparo",
+    "name": "Bastão de Disparo",
+    "category": "Armas (jogo)",
+    "group": "ARMAS DE COMBATE CORPO A CORPO · MODERNAS",
+    "price": 5,
+    "stats": {
+      "FORÇA MIN.": "d6",
+      "PESO": "1",
+      "DANO": "3d6"
+    }
+  },
+  {
+    "id": "armas-de-combate-corpo-a-corpo-modernas-canivete",
+    "name": "Canivete",
+    "category": "Armas (jogo)",
+    "group": "ARMAS DE COMBATE CORPO A CORPO · MODERNAS",
+    "price": 10,
+    "stats": {
+      "FORÇA MIN.": "d4",
+      "PESO": "0,25",
+      "DANO": "For+d4"
+    }
+  },
+  {
+    "id": "armas-de-combate-corpo-a-corpo-modernas-cassetete-porrete",
+    "name": "Cassetete/ Porrete",
+    "category": "Armas (jogo)",
+    "group": "ARMAS DE COMBATE CORPO A CORPO · MODERNAS",
+    "price": 10,
+    "stats": {
+      "FORÇA MIN.": "d4",
+      "PESO": "0,5",
+      "DANO": "For+d4"
+    }
+  },
+  {
+    "id": "armas-de-combate-corpo-a-corpo-modernas-faca-de-sobrevivencia",
+    "name": "Faca de Sobrevivência",
+    "category": "Armas (jogo)",
+    "group": "ARMAS DE COMBATE CORPO A CORPO · MODERNAS",
+    "price": 50,
+    "stats": {
+      "FORÇA MIN.": "d4",
+      "PESO": "0,5",
+      "DANO": "For+d4"
+    }
+  },
+  {
+    "id": "armas-de-combate-corpo-a-corpo-modernas-motoserra",
+    "name": "Motoserra",
+    "category": "Armas (jogo)",
+    "group": "ARMAS DE COMBATE CORPO A CORPO · MODERNAS",
+    "price": 200,
+    "stats": {
+      "FORÇA MIN.": "d6",
+      "PESO": "10",
+      "DANO": "2d6+4"
+    }
+  },
+  {
+    "id": "armas-de-combate-corpo-a-corpo-modernas-soqueiras",
+    "name": "Soqueiras",
+    "category": "Armas (jogo)",
+    "group": "ARMAS DE COMBATE CORPO A CORPO · MODERNAS",
+    "price": 20,
+    "stats": {
+      "FORÇA MIN.": "d4",
+      "PESO": "0,5",
+      "DANO": "For+d4"
+    }
+  },
+  {
+    "id": "armas-de-combate-corpo-a-corpo-futuristas-espada-laser",
+    "name": "Espada Laser",
+    "category": "Armas (jogo)",
+    "group": "ARMAS DE COMBATE CORPO A CORPO · FUTURISTAS",
+    "price": 1,
+    "stats": {
+      "FORÇA MIN.": "d4",
+      "PESO": "1",
+      "DANO": "For+d6+8"
+    }
+  },
+  {
+    "id": "armas-de-combate-corpo-a-corpo-futuristas-espada-molecular",
+    "name": "Espada Molecular",
+    "category": "Armas (jogo)",
+    "group": "ARMAS DE COMBATE CORPO A CORPO · FUTURISTAS",
+    "price": 500,
+    "stats": {
+      "FORÇA MIN.": "d6",
+      "PESO": "1",
+      "DANO": "For+d8+2"
+    }
+  },
+  {
+    "id": "armas-de-combate-corpo-a-corpo-futuristas-faca-molecular",
+    "name": "Faca Molecular",
+    "category": "Armas (jogo)",
+    "group": "ARMAS DE COMBATE CORPO A CORPO · FUTURISTAS",
+    "price": 250,
+    "stats": {
+      "FORÇA MIN.": "d4",
+      "PESO": "0,25",
+      "DANO": "For+d4+2"
+    }
+  },
+  {
+    "id": "armas-de-combate-a-distancia-medievais-adaga-faca",
+    "name": "Adaga/Faca",
+    "category": "Armas (jogo)",
+    "group": "ARMAS DE COMBATE A DISTÂNCIA · MEDIEVAIS",
+    "price": 25,
+    "stats": {
+      "FOR. MIN.": "d4",
+      "PESO": "0,5",
+      "DANO": "For+d4",
+      "DIST.": "03/06/12",
+      "CDT": "1"
+    }
+  },
+  {
+    "id": "armas-de-combate-a-distancia-medievais-arco",
+    "name": "Arco",
+    "category": "Armas (jogo)",
+    "group": "ARMAS DE COMBATE A DISTÂNCIA · MEDIEVAIS",
+    "price": 250,
+    "stats": {
+      "FOR. MIN.": "d6",
+      "PESO": "1,5",
+      "DANO": "2d6",
+      "DIST.": "12/24/48",
+      "CDT": "1"
+    }
+  },
+  {
+    "id": "armas-de-combate-a-distancia-medievais-arco-longo",
+    "name": "Arco Longo",
+    "category": "Armas (jogo)",
+    "group": "ARMAS DE COMBATE A DISTÂNCIA · MEDIEVAIS",
+    "price": 300,
+    "stats": {
+      "FOR. MIN.": "d8",
+      "PESO": "1,5",
+      "DANO": "2d6",
+      "DIST.": "15/30/60",
+      "PA": "1",
+      "CDT": "1"
+    }
+  },
+  {
+    "id": "armas-de-combate-a-distancia-medievais-besta-engatilhada-manualmente",
+    "name": "Besta (Engatilhada Manualmente)",
+    "category": "Armas (jogo)",
+    "group": "ARMAS DE COMBATE A DISTÂNCIA · MEDIEVAIS",
+    "price": 250,
+    "stats": {
+      "FOR. MIN.": "d6",
+      "PESO": "2,5",
+      "DANO": "2d6",
+      "DIST.": "10/20/40",
+      "PA": "2",
+      "CDT": "1"
+    }
+  },
+  {
+    "id": "armas-de-combate-a-distancia-medievais-besta-pesada",
+    "name": "Besta, Pesada",
+    "category": "Armas (jogo)",
+    "group": "ARMAS DE COMBATE A DISTÂNCIA · MEDIEVAIS",
+    "price": 400,
+    "stats": {
+      "FOR. MIN.": "d6",
+      "PESO": "4",
+      "DANO": "2d8",
+      "DIST.": "15/30/60",
+      "PA": "2",
+      "CDT": "1"
+    }
+  },
+  {
+    "id": "armas-de-combate-a-distancia-medievais-funda-atletismo-arremessar",
+    "name": "Funda (Atletismo (Arremessar))",
+    "category": "Armas (jogo)",
+    "group": "ARMAS DE COMBATE A DISTÂNCIA · MEDIEVAIS",
+    "price": 10,
+    "stats": {
+      "FOR. MIN.": "d4",
+      "PESO": "0,5",
+      "DANO": "For+d4",
+      "DIST.": "04/08/16",
+      "CDT": "1"
+    }
+  },
+  {
+    "id": "armas-de-combate-a-distancia-medievais-lanca-dardo",
+    "name": "Lança/Dardo",
+    "category": "Armas (jogo)",
+    "group": "ARMAS DE COMBATE A DISTÂNCIA · MEDIEVAIS",
+    "price": 100,
+    "stats": {
+      "FOR. MIN.": "d6",
+      "PESO": "1,5",
+      "DANO": "For+d6",
+      "DIST.": "03/06/12",
+      "CDT": "1"
+    }
+  },
+  {
+    "id": "armas-de-combate-a-distancia-medievais-machado-arremesso",
+    "name": "Machado, Arremesso",
+    "category": "Armas (jogo)",
+    "group": "ARMAS DE COMBATE A DISTÂNCIA · MEDIEVAIS",
+    "price": 100,
+    "stats": {
+      "FOR. MIN.": "d6",
+      "PESO": "1,5",
+      "DANO": "For+d6",
+      "DIST.": "03/06/12",
+      "CDT": "1"
+    }
+  },
+  {
+    "id": "armas-de-combate-a-distancia-medievais-rede-balanceada",
+    "name": "Rede (Balanceada)",
+    "category": "Armas (jogo)",
+    "group": "ARMAS DE COMBATE A DISTÂNCIA · MEDIEVAIS",
+    "price": 50,
+    "stats": {
+      "FOR. MIN.": "d4",
+      "PESO": "4",
+      "DIST.": "03/06/12",
+      "CDT": "1"
+    }
+  },
+  {
+    "id": "armas-de-combate-a-distancia-modernas-arco-composto",
+    "name": "Arco Composto",
+    "category": "Armas (jogo)",
+    "group": "ARMAS DE COMBATE A DISTÂNCIA · MODERNAS",
+    "price": 200,
+    "stats": {
+      "FOR. MIN.": "d6",
+      "PESO": "1,5",
+      "DANO": "For+d6",
+      "DIST.": "12/24/48",
+      "PA": "1",
+      "CDT": "1"
+    }
+  },
+  {
+    "id": "armas-de-combate-a-distancia-modernas-besta",
+    "name": "Besta",
+    "category": "Armas (jogo)",
+    "group": "ARMAS DE COMBATE A DISTÂNCIA · MODERNAS",
+    "price": 300,
+    "stats": {
+      "FOR. MIN.": "d6",
+      "PESO": "3,5",
+      "DANO": "2d6",
+      "DIST.": "15/30/60",
+      "PA": "2",
+      "CDT": "1"
+    }
+  },
+  {
+    "id": "armas-de-polvora-negra-pistolas-pistola-flintlock",
+    "name": "Pistola Flintlock",
+    "category": "Armas (jogo)",
+    "group": "ARMAS DE PÓLVORA NEGRA · PISTOLAS",
+    "price": 150,
+    "stats": {
+      "FOR. MIN.": "d4",
+      "PESO": "1,5",
+      "DANO": "2d6+1",
+      "DIST.": "5/10/20",
+      "CDT": "1"
+    }
+  },
+  {
+    "id": "armas-de-polvora-negra-mosquetes-bacamarte",
+    "name": "Bacamarte",
+    "category": "Armas (jogo)",
+    "group": "ARMAS DE PÓLVORA NEGRA · MOSQUETES",
+    "price": 300,
+    "stats": {
+      "FOR. MIN.": "d6",
+      "PESO": "6",
+      "DANO": "1–3d6",
+      "DIST.": "10/20/40",
+      "CDT": "1"
+    }
+  },
+  {
+    "id": "armas-de-polvora-negra-mosquetes-brown-bess-ou-mosquetes-similares",
+    "name": "Brown Bess ou Mosquetes Similares",
+    "category": "Armas (jogo)",
+    "group": "ARMAS DE PÓLVORA NEGRA · MOSQUETES",
+    "price": 300,
+    "stats": {
+      "FOR. MIN.": "d6",
+      "PESO": "7,5",
+      "DANO": "2d8",
+      "DIST.": "10/20/40",
+      "CDT": "1"
+    }
+  },
+  {
+    "id": "armas-de-polvora-negra-mosquetes-estriados-rifle-kentucky",
+    "name": "Rifle Kentucky",
+    "category": "Armas (jogo)",
+    "group": "ARMAS DE PÓLVORA NEGRA · MOSQUETES ESTRIADOS",
+    "price": 300,
+    "stats": {
+      "FOR. MIN.": "d6",
+      "PESO": "4",
+      "DANO": "2d8",
+      "DIST.": "15/30/60",
+      "PA": "2",
+      "CDT": "1"
+    }
+  },
+  {
+    "id": "armas-de-polvora-negra-mosquetes-estriados-springfield-modelo-1861",
+    "name": "Springfield Modelo 1861",
+    "category": "Armas (jogo)",
+    "group": "ARMAS DE PÓLVORA NEGRA · MOSQUETES ESTRIADOS",
+    "price": 250,
+    "stats": {
+      "FOR. MIN.": "d6",
+      "PESO": "5,5",
+      "DANO": "2d8",
+      "DIST.": "15/30/60",
+      "CDT": "1"
+    }
+  },
+  {
+    "id": "pistolas-revolveres-colt-peacemaker-45",
+    "name": "Colt Peacemaker (.45)",
+    "category": "Armas (jogo)",
+    "group": "PISTOLAS · REVÓLVERES",
+    "price": 200,
+    "stats": {
+      "FOR. MIN.": "d4",
+      "PESO": "2",
+      "DANO": "2d6+1",
+      "DIST.": "12/24/48",
+      "PA": "1",
+      "CDT": "1",
+      "TIROS": "6"
+    }
+  },
+  {
+    "id": "pistolas-revolveres-derringer-41",
+    "name": "Derringer (.41)",
+    "category": "Armas (jogo)",
+    "group": "PISTOLAS · REVÓLVERES",
+    "price": 100,
+    "stats": {
+      "FOR. MIN.": "d4",
+      "PESO": "0,5",
+      "DANO": "2d4",
+      "DIST.": "3/6/12",
+      "CDT": "1",
+      "TIROS": "2"
+    }
+  },
+  {
+    "id": "pistolas-revolveres-revolver-policial-38",
+    "name": "Revólver Policial (.38)",
+    "category": "Armas (jogo)",
+    "group": "PISTOLAS · REVÓLVERES",
+    "price": 150,
+    "stats": {
+      "FOR. MIN.": "d4",
+      "PESO": "1",
+      "DANO": "2d6",
+      "DIST.": "10/20/40",
+      "CDT": "1",
+      "TIROS": "6"
+    }
+  },
+  {
+    "id": "pistolas-revolveres-smith-wesson-357",
+    "name": "Smith & Wesson (.357)",
+    "category": "Armas (jogo)",
+    "group": "PISTOLAS · REVÓLVERES",
+    "price": 250,
+    "stats": {
+      "FOR. MIN.": "d4",
+      "PESO": "2,5",
+      "DANO": "2d6+1",
+      "DIST.": "12/24/48",
+      "PA": "1",
+      "CDT": "1",
+      "TIROS": "6"
+    }
+  },
+  {
+    "id": "pistolas-semi-automaticas-colt-1911-45",
+    "name": "Colt 1911 (.45)",
+    "category": "Armas (jogo)",
+    "group": "PISTOLAS · SEMI-AUTOMÁTICAS",
+    "price": 200,
+    "stats": {
+      "FOR. MIN.": "d4",
+      "PESO": "2",
+      "DANO": "2d6+1",
+      "DIST.": "12/24/48",
+      "PA": "1",
+      "CDT": "1",
+      "TIROS": "7"
+    }
+  },
+  {
+    "id": "pistolas-semi-automaticas-desert-eagle-50",
+    "name": "Desert Eagle (.50)",
+    "category": "Armas (jogo)",
+    "group": "PISTOLAS · SEMI-AUTOMÁTICAS",
+    "price": 300,
+    "stats": {
+      "FOR. MIN.": "d6",
+      "PESO": "4",
+      "DANO": "2d8",
+      "DIST.": "15/30/60",
+      "PA": "2",
+      "CDT": "1",
+      "TIROS": "7"
+    }
+  },
+  {
+    "id": "pistolas-semi-automaticas-glock-9mm",
+    "name": "Glock (9mm)",
+    "category": "Armas (jogo)",
+    "group": "PISTOLAS · SEMI-AUTOMÁTICAS",
+    "price": 200,
+    "stats": {
+      "FOR. MIN.": "d4",
+      "PESO": "1,5",
+      "DANO": "2d6",
+      "DIST.": "12/24/48",
+      "PA": "1",
+      "CDT": "1",
+      "TIROS": "17"
+    }
+  },
+  {
+    "id": "pistolas-semi-automaticas-ruger-22",
+    "name": "Ruger (.22)",
+    "category": "Armas (jogo)",
+    "group": "PISTOLAS · SEMI-AUTOMÁTICAS",
+    "price": 100,
+    "stats": {
+      "FOR. MIN.": "d4",
+      "PESO": "1",
+      "DANO": "2d4",
+      "DIST.": "10/20/40",
+      "CDT": "1",
+      "TIROS": "9"
+    }
+  },
+  {
+    "id": "submetralhadoras-h-k-mp5-9mm",
+    "name": "H&K MP5 (9mm)",
+    "category": "Armas (jogo)",
+    "group": "SUBMETRALHADORAS",
+    "price": 300,
+    "stats": {
+      "FOR. MIN.": "d6",
+      "PESO": "5",
+      "DANO": "2d6",
+      "DIST.": "12/24/48",
+      "PA": "1",
+      "CDT": "3",
+      "TIROS": "30"
+    }
+  },
+  {
+    "id": "submetralhadoras-tommy-gun-45",
+    "name": "Tommy Gun (.45)",
+    "category": "Armas (jogo)",
+    "group": "SUBMETRALHADORAS",
+    "price": 350,
+    "stats": {
+      "FOR. MIN.": "d6",
+      "PESO": "6,5",
+      "DANO": "2d6+1",
+      "DIST.": "12/24/48",
+      "PA": "1",
+      "CDT": "3",
+      "TIROS": "20"
+    }
+  },
+  {
+    "id": "submetralhadoras-uzi-9mm",
+    "name": "Uzi (9mm)",
+    "category": "Armas (jogo)",
+    "group": "SUBMETRALHADORAS",
+    "price": 300,
+    "stats": {
+      "FOR. MIN.": "d4",
+      "PESO": "4,5",
+      "DANO": "2d6",
+      "DIST.": "12/24/48",
+      "PA": "1",
+      "CDT": "3",
+      "TIROS": "32"
+    }
+  },
+  {
+    "id": "escopetas-cano-duplo",
+    "name": "Cano Duplo",
+    "category": "Armas (jogo)",
+    "group": "ESCOPETAS",
+    "price": 150,
+    "stats": {
+      "FOR. MIN.": "d6",
+      "PESO": "5,5",
+      "DANO": "1–3d6",
+      "DIST.": "12/24/48",
+      "CDT": "1",
+      "TIROS": "2"
+    }
+  },
+  {
+    "id": "escopetas-cano-serrado-cd",
+    "name": "Cano Serrado CD",
+    "category": "Armas (jogo)",
+    "group": "ESCOPETAS",
+    "price": 150,
+    "stats": {
+      "FOR. MIN.": "d4",
+      "PESO": "3",
+      "DANO": "1–3d6",
+      "DIST.": "5/10/20",
+      "CDT": "1",
+      "TIROS": "2"
+    }
+  },
+  {
+    "id": "escopetas-pump-action",
+    "name": "Pump Action",
+    "category": "Armas (jogo)",
+    "group": "ESCOPETAS",
+    "price": 150,
+    "stats": {
+      "FOR. MIN.": "d4",
+      "PESO": "4",
+      "DANO": "1–3d6",
+      "DIST.": "12/24/48",
+      "CDT": "1",
+      "TIROS": "6"
+    }
+  },
+  {
+    "id": "escopetas-espingarda-de-assalto",
+    "name": "Espingarda de Assalto",
+    "category": "Armas (jogo)",
+    "group": "ESCOPETAS",
+    "price": 450,
+    "stats": {
+      "FOR. MIN.": "d6",
+      "PESO": "5",
+      "DANO": "1–3d6",
+      "DIST.": "12/24/48",
+      "CDT": "1",
+      "TIROS": "12"
+    }
+  },
+  {
+    "id": "rifles-rifles-com-acao-por-alavanda-e-ferrolho-barrett-50",
+    "name": "Barrett (.50)",
+    "category": "Armas (jogo)",
+    "group": "RIFLES · RIFLES COM AÇÃO POR ALAVANDA E FERROLHO",
+    "price": 750,
+    "stats": {
+      "FOR. MIN.": "d8",
+      "PESO": "17,5",
+      "DANO": "2d10",
+      "DIST.": "50/100/200",
+      "PA": "4",
+      "CDT": "1",
+      "TIROS": "10"
+    }
+  },
+  {
+    "id": "rifles-rifles-com-acao-por-alavanda-e-ferrolho-carabina-spencer-52",
+    "name": "Carabina Spencer (.52)",
+    "category": "Armas (jogo)",
+    "group": "RIFLES · RIFLES COM AÇÃO POR ALAVANDA E FERROLHO",
+    "price": 250,
+    "stats": {
+      "FOR. MIN.": "d4",
+      "PESO": "4",
+      "DANO": "2d8",
+      "DIST.": "20/40/80",
+      "PA": "2",
+      "CDT": "1",
+      "TIROS": "7"
+    }
+  },
+  {
+    "id": "rifles-rifles-com-acao-por-alavanda-e-ferrolho-m1-garand-30-06",
+    "name": "M1 Garand (.30-06)",
+    "category": "Armas (jogo)",
+    "group": "RIFLES · RIFLES COM AÇÃO POR ALAVANDA E FERROLHO",
+    "price": 300,
+    "stats": {
+      "FOR. MIN.": "d6",
+      "PESO": "5",
+      "DANO": "2d8",
+      "DIST.": "24/48/96",
+      "PA": "2",
+      "CDT": "1",
+      "TIROS": "8"
+    }
+  },
+  {
+    "id": "rifles-rifles-com-acao-por-alavanda-e-ferrolho-rifle-de-caca-308",
+    "name": "Rifle de Caça (.308)",
+    "category": "Armas (jogo)",
+    "group": "RIFLES · RIFLES COM AÇÃO POR ALAVANDA E FERROLHO",
+    "price": 350,
+    "stats": {
+      "FOR. MIN.": "d6",
+      "PESO": "4",
+      "DANO": "2d8",
+      "DIST.": "24/48/96",
+      "PA": "2",
+      "CDT": "1",
+      "TIROS": "5"
+    }
+  },
+  {
+    "id": "rifles-rifles-com-acao-por-alavanda-e-ferrolho-sharps-big-50-50",
+    "name": "Sharps Big 50 (.50)",
+    "category": "Armas (jogo)",
+    "group": "RIFLES · RIFLES COM AÇÃO POR ALAVANDA E FERROLHO",
+    "price": 400,
+    "stats": {
+      "FOR. MIN.": "d8",
+      "PESO": "5,5",
+      "DANO": "2d10",
+      "DIST.": "30/60/120",
+      "PA": "2",
+      "CDT": "1",
+      "TIROS": "1"
+    }
+  },
+  {
+    "id": "rifles-rifles-com-acao-por-alavanda-e-ferrolho-winchester-73-44-40",
+    "name": "Winchester ‘73 (.44-40)",
+    "category": "Armas (jogo)",
+    "group": "RIFLES · RIFLES COM AÇÃO POR ALAVANDA E FERROLHO",
+    "price": 300,
+    "stats": {
+      "FOR. MIN.": "d6",
+      "PESO": "5",
+      "DANO": "2d8-1",
+      "DIST.": "24/48/96",
+      "PA": "2",
+      "CDT": "1",
+      "TIROS": "15"
+    }
+  },
+  {
+    "id": "rifles-rifles-de-assalto-a-k-4-7-7-62mm",
+    "name": "A K 4 7 (7.62mm)",
+    "category": "Armas (jogo)",
+    "group": "RIFLES · RIFLES DE ASSALTO",
+    "price": 450,
+    "stats": {
+      "FOR. MIN.": "d6",
+      "PESO": "5",
+      "DANO": "2d8+1",
+      "DIST.": "24/48/96",
+      "PA": "2",
+      "CDT": "3",
+      "TIROS": "30"
+    }
+  },
+  {
+    "id": "rifles-rifles-de-assalto-m-1-6-5-56mm",
+    "name": "M - 1 6 (5.56mm)",
+    "category": "Armas (jogo)",
+    "group": "RIFLES · RIFLES DE ASSALTO",
+    "price": 400,
+    "stats": {
+      "FOR. MIN.": "d6",
+      "PESO": "4",
+      "DANO": "2d8",
+      "DIST.": "24/48/96",
+      "PA": "2",
+      "CDT": "3",
+      "TIROS": "20/30"
+    }
+  },
+  {
+    "id": "rifles-rifles-de-assalto-steyr-aug-5-56mm",
+    "name": "Steyr AUG (5.56mm)",
+    "category": "Armas (jogo)",
+    "group": "RIFLES · RIFLES DE ASSALTO",
+    "price": 400,
+    "stats": {
+      "FOR. MIN.": "d6",
+      "PESO": "4",
+      "DANO": "2d8",
+      "DIST.": "24/48/96",
+      "PA": "2",
+      "CDT": "3",
+      "TIROS": "30"
+    }
+  },
+  {
+    "id": "metralhadoras-browning-bar-30-06",
+    "name": "Browning (BAR) (.30-06)",
+    "category": "Armas (jogo)",
+    "group": "METRALHADORAS",
+    "price": 300,
+    "stats": {
+      "FOR. MIN.": "d8",
+      "PESO": "8,5",
+      "DANO": "2d8",
+      "DIST.": "20/40/60",
+      "PA": "2",
+      "CDT": "3",
+      "TIROS": "20"
+    }
+  },
+  {
+    "id": "metralhadoras-gatling-45",
+    "name": "Gatling (.45)",
+    "category": "Armas (jogo)",
+    "group": "METRALHADORAS",
+    "price": 500,
+    "stats": {
+      "FOR. MIN.": "NA",
+      "PESO": "85",
+      "DANO": "2d8",
+      "DIST.": "24/48/96",
+      "PA": "2",
+      "CDT": "3",
+      "TIROS": "100"
+    }
+  },
+  {
+    "id": "metralhadoras-minigun-7-62mm",
+    "name": "Minigun (7.62mm)",
+    "category": "Armas (jogo)",
+    "group": "METRALHADORAS",
+    "price": 100000,
+    "stats": {
+      "FOR. MIN.": "d10",
+      "PESO": "42,5",
+      "DANO": "2d8+1",
+      "DIST.": "30/60/120",
+      "PA": "2",
+      "CDT": "5",
+      "TIROS": "4000"
+    }
+  },
+  {
+    "id": "metralhadoras-mg42-7-92mm",
+    "name": "MG42 (7.92mm)",
+    "category": "Armas (jogo)",
+    "group": "METRALHADORAS",
+    "price": 750,
+    "stats": {
+      "FOR. MIN.": "d10",
+      "PESO": "13",
+      "DANO": "2d8+1",
+      "DIST.": "30/60/120",
+      "PA": "2",
+      "CDT": "4",
+      "TIROS": "200"
+    }
+  },
+  {
+    "id": "metralhadoras-m2-browning-50",
+    "name": "M2 Browning (.50)",
+    "category": "Armas (jogo)",
+    "group": "METRALHADORAS",
+    "price": 1500,
+    "stats": {
+      "FOR. MIN.": "NA",
+      "PESO": "42,5",
+      "DANO": "2d10",
+      "DIST.": "50/100/200",
+      "PA": "4",
+      "CDT": "3",
+      "TIROS": "200"
+    }
+  },
+  {
+    "id": "metralhadoras-m60-7-62mm",
+    "name": "M60 (7.62mm)",
+    "category": "Armas (jogo)",
+    "group": "METRALHADORAS",
+    "price": 6000,
+    "stats": {
+      "FOR. MIN.": "d8",
+      "PESO": "16,5",
+      "DANO": "2d8+1",
+      "DIST.": "30/60/120",
+      "PA": "2",
+      "CDT": "3",
+      "TIROS": "100"
+    }
+  },
+  {
+    "id": "metralhadoras-saw-5-56mm",
+    "name": "SAW (5.56mm)",
+    "category": "Armas (jogo)",
+    "group": "METRALHADORAS",
+    "price": 4000,
+    "stats": {
+      "FOR. MIN.": "d8",
+      "PESO": "10",
+      "DANO": "2d8",
+      "DIST.": "30/60/120",
+      "PA": "2",
+      "CDT": "4",
+      "TIROS": "200"
+    }
+  },
+  {
+    "id": "lasers-futuristas-pistola",
+    "name": "Pistola",
+    "category": "Armas (jogo)",
+    "group": "LASERS (FUTURISTAS)",
+    "price": 250,
+    "stats": {
+      "FOR. MIN.": "d4",
+      "PESO": "1",
+      "DANO": "2d6",
+      "DIST.": "15/30/60",
+      "PA": "2",
+      "CDT": "1",
+      "TIROS": "50"
+    }
+  },
+  {
+    "id": "lasers-futuristas-rifle",
+    "name": "Rifle",
+    "category": "Armas (jogo)",
+    "group": "LASERS (FUTURISTAS)",
+    "price": 700,
+    "stats": {
+      "FOR. MIN.": "d6",
+      "PESO": "4",
+      "DANO": "3d6",
+      "DIST.": "30/60/120",
+      "PA": "2",
+      "CDT": "3",
+      "TIROS": "100"
+    }
+  },
+  {
+    "id": "lasers-futuristas-submetralhadora",
+    "name": "Submetralhadora",
+    "category": "Armas (jogo)",
+    "group": "LASERS (FUTURISTAS)",
+    "price": 500,
+    "stats": {
+      "FOR. MIN.": "d4",
+      "PESO": "2",
+      "DANO": "2d6",
+      "DIST.": "15/30/60",
+      "PA": "2",
+      "CDT": "4",
+      "TIROS": "100"
+    }
+  },
+  {
+    "id": "lasers-futuristas-gatling-laser",
+    "name": "Gatling Laser",
+    "category": "Armas (jogo)",
+    "group": "LASERS (FUTURISTAS)",
+    "price": 1000,
+    "stats": {
+      "FOR. MIN.": "d8",
+      "PESO": "10",
+      "DANO": "3d6+4",
+      "DIST.": "50/100/200",
+      "PA": "2",
+      "CDT": "4",
+      "TIROS": "800"
+    }
+  }
+]
