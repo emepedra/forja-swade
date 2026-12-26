@@ -21,3 +21,7 @@ Fluxograma de categorias, estágios e dependências; ocultação dinâmica, busc
 ## v0.6.0
 Famílias de pré-requisitos no fluxograma, conexões reais esmaecidas até a aquisição, cartões expansíveis no mapa, atributos compactos e perícias agrupadas. Conferência de design em DESIGN-AUDIT.md.
 
+
+## v0.6.1
+Caixa de detalhes com altura calculada pelo conteúdo, descrição integral em Markdown formatado e ação principal junto ao título. Sem rolagem interna no nó.
+
