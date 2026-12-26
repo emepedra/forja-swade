@@ -25,3 +25,7 @@ Famílias de pré-requisitos no fluxograma, conexões reais esmaecidas até a aq
 ## v0.6.1
 Caixa de detalhes com altura calculada pelo conteúdo, descrição integral em Markdown formatado e ação principal junto ao título. Sem rolagem interna no nó.
 
+
+## v0.6.2
+Glossário pesquisável com conceitos, atributos, perícias, condições, combate, equipamentos e poderes.
+
