@@ -1027,7 +1027,7 @@
   },
   {
     "id": "escudos-antigas-e-medievais-pequeno",
-    "name": "Pequeno",
+    "name": "Escudo Pequeno",
     "category": "Escudos",
     "group": "ESCUDOS · ANTIGAS E MEDIEVAIS",
     "price": 50,
@@ -1039,7 +1039,7 @@
   },
   {
     "id": "escudos-antigas-e-medievais-media",
-    "name": "Média",
+    "name": "Escudo Médio",
     "category": "Escudos",
     "group": "ESCUDOS · ANTIGAS E MEDIEVAIS",
     "price": 100,
@@ -1052,7 +1052,7 @@
   },
   {
     "id": "escudos-antigas-e-medievais-grande",
-    "name": "Grande",
+    "name": "Escudo Grande",
     "category": "Escudos",
     "group": "ESCUDOS · ANTIGAS E MEDIEVAIS",
     "price": 200,
