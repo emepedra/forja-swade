@@ -1,0 +1,3 @@
+[mcp_servers.designlang]
+command = "node"
+args = ["design/mcp.mjs"]

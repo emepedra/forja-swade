@@ -1,0 +1,13 @@
+{
+  "name": "forja-design",
+  "private": true,
+  "scripts": {
+    "mcp": "node mcp.mjs",
+    "axe": "node audit.cjs"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "designlang": "13.4.1",
+    "playwright": "1.66.1"
+  }
+}
