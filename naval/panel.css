@@ -1,0 +1,58 @@
+
+/* FORJA NAVAL - isolated styles */
+.app-tabs{display:flex;align-items:center;gap:8px;flex:none;padding:7px 18px;background:#0d1822;border-bottom:1px solid var(--line)}
+.app-tabs button{font-size:14px;padding:7px 18px;font-weight:700;border-radius:5px}
+.app-tabs button[aria-selected=true]{color:var(--gold);border-color:var(--gold);background:#182632}
+body.naval-active>header,body.naval-active>#guideShell,body.naval-active>main{display:none!important}
+#navalPanel[hidden]{display:none!important}
+#navalPanel{flex:1 1 auto;overflow:auto;min-height:0;padding:18px;overscroll-behavior:contain;background:#0a1118}
+.naval-wrap{max-width:1500px;margin:auto;display:grid;grid-template-columns:minmax(270px,.9fr) minmax(420px,1.6fr);gap:14px}
+.naval-banner{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.naval-banner h2{font:700 25px Georgia,serif;color:var(--gold);margin:0}
+.naval-banner-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.naval-status{font-size:13px;color:var(--muted);border:1px solid var(--line);padding:6px 10px;border-radius:5px}.naval-status.online{color:var(--green)}
+.naval-card{min-width:0;background:#111e29;border:1px solid var(--line);border-radius:9px;padding:14px}
+.naval-card h3{font-size:16px;letter-spacing:.02em;text-transform:none;margin:0 0 12px;color:var(--ink)}.naval-card h4{font-size:14px;margin:12px 0 8px;color:var(--gold)}
+.naval-stack{display:grid;gap:12px;align-content:start;min-width:0}
+.naval-wide{grid-column:1/-1}
+.naval-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,125px),1fr));gap:7px}
+.naval-type-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.naval-type{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:58px;font-weight:700}
+.naval-type[aria-pressed=true]{border-color:var(--gold);color:var(--gold);background:#23303a}
+.naval-type small{font-weight:400;font-size:12px}.naval-label{font-size:13px;color:var(--ink);font-weight:650;margin-top:10px}
+#navalPanel textarea{background:#0c171f;color:var(--ink);border:1px solid var(--line);border-radius:6px;width:100%;font:inherit;margin-top:4px;padding:8px;resize:vertical;min-height:72px}
+#navalPanel input,#navalPanel select{margin-top:4px;min-width:0}
+.naval-hero{display:grid;grid-template-columns:minmax(115px,1fr) 1.5fr;gap:12px;align-items:start}
+.naval-photo{aspect-ratio:4/3;background:#0b151f;border:1px solid var(--line);border-radius:6px;display:grid;place-items:center;overflow:hidden;color:var(--muted);font-size:13px;position:relative}
+.naval-photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.naval-avatar{aspect-ratio:1;max-width:90px;margin:auto;min-width:58px}
+.naval-photo-button{display:block;width:100%;margin-top:5px;padding:5px;font-size:13px}
+.naval-stat{background:#0c171f;border:1px solid #2e4452;border-radius:6px;min-height:58px;padding:7px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.naval-stat strong{font-size:23px;color:var(--gold);line-height:1.25}.naval-stat span{font-size:13px;color:var(--muted)}
+.naval-pair{display:flex;align-items:center;gap:6px;justify-content:center}.naval-pair button{padding:4px 12px;min-width:35px;font-weight:700}
+.naval-track{height:8px;display:flex;gap:3px;margin-top:3px;width:100%;min-width:48px}
+.naval-track i{flex:1;background:#2a3d49;border-radius:3px}.naval-track i.fill{background:var(--green)}.naval-track i.hurt{background:var(--red)}
+.naval-ship-track{height:12px;display:flex;gap:4px;margin:8px 0}.naval-ship-track i{flex:1;background:#2a3d49;border-radius:3px}.naval-ship-track i.hurt{background:var(--red)}
+.naval-muted{color:var(--muted);font-size:13px}.naval-warning{color:var(--red);font-weight:700;font-size:13px}
+.naval-roomrow{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.naval-roomrow input{flex:1;min-width:140px}
+.naval-crew-range{display:flex;height:13px;border-radius:6px;overflow:hidden;margin:8px 0;background:#253947}.naval-crew-range span{display:block}.naval-crew-range .insuff{background:#83565b}.naval-crew-range .reduced{background:#a88652}.naval-crew-range .ideal{background:#457c65}
+.naval-upgrades{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:7px}
+.naval-upgrade{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:5px;background:#0c171f;border:1px solid var(--line);border-radius:6px;padding:9px}
+.naval-upgrade.active{border-color:var(--green)}.naval-upgrade strong{font-size:14px}.naval-upgrade .naval-muted{font-size:12px}
+.naval-crew-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,158px),1fr));gap:8px}.naval-person{background:#0c171f;border:1px solid var(--line);border-radius:7px;padding:10px;text-align:center;min-width:0;overflow-wrap:anywhere}
+.naval-person h4{margin:7px 0 4px;text-align:center;font-size:15px}.naval-person input,.naval-person select{font-size:13px;padding:6px}.naval-person .naval-photo-button{font-size:12px}
+.naval-person button[data-naval-remove]{padding:4px 9px;margin-top:6px}
+.naval-controls{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.naval-pill{display:inline-flex;gap:4px;align-items:center;background:#10242d;border:1px solid var(--line);border-radius:6px;padding:6px 9px;color:var(--green);font-size:13px}
+.naval-notice{color:var(--gold);min-height:18px;font-size:13px}.naval-personal-wounds{margin-top:6px;display:flex;gap:6px;align-items:center;justify-content:center;font-size:13px}.naval-personal-wounds button{padding:3px 10px}
+@media(max-width:780px){#navalPanel{padding:10px}.naval-wrap{grid-template-columns:1fr}.naval-type-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.naval-hero{grid-template-columns:minmax(100px,.8fr) 1.3fr}.naval-banner{align-items:flex-start}.naval-banner-actions{width:100%}.naval-controls{grid-template-columns:1fr}.app-tabs{padding:6px 10px}}
+@media(prefers-reduced-motion:no-preference){.naval-type,.naval-upgrade,.naval-stat,.app-tabs button{transition:background .12s,border-color .12s}}
+
+
+.pirate-brand{font:700 17px Georgia,serif;color:var(--gold);margin-right:8px;white-space:nowrap}@media(max-width:600px){.app-tabs{flex-wrap:wrap}.pirate-brand{flex-basis:100%}}
+body.pirate-auth-locked > :not(#pirateLogin){display:none!important}
+#pirateLogin[hidden]{display:none!important}#pirateLogin{flex:1;display:grid;place-items:center;padding:18px;background:#0a1118}
+.pirate-login-card{max-width:520px;width:100%;padding:26px;background:#111e29;border:1px solid var(--line);border-radius:12px;text-align:center}
+.pirate-login-card h1{font-size:24px;margin-bottom:18px}.pirate-login-card h2{font-size:20px}.pirate-login-card p{color:var(--muted)}#pirateLoginActions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+#pirateLoginActions button{font-weight:700;border-color:var(--gold);color:var(--gold);padding:10px 15px}#pirateLoginStatus{color:var(--red)}#pirateAdmin{max-width:min(720px,95vw);width:95vw}.pirate-access-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px;border:1px solid var(--line);border-radius:6px;margin:8px 0}.pirate-access-actions{display:flex;gap:6px;flex-wrap:wrap}#pirateAccessButton[hidden],#pirateSignOut[hidden]{display:none!important}#pirateSignOut{margin-left:auto}
+@media(max-width:600px){.pirate-access-row{align-items:flex-start;flex-direction:column}}

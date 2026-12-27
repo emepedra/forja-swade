@@ -1,0 +1,17 @@
+{
+  "name": "forja-swade",
+  "private": true,
+  "version": "0.8.1",
+  "scripts": {
+    "test": "node --test tests/*.test.cjs",
+    "stage": "node naval/stage.cjs",
+    "emulators": "firebase emulators:start --config firebase.local.json --project demo-forja-naval --only auth,database,storage,hosting",
+    "test:browser": "node tests/naval-access-browser.cjs"
+  },
+  "dependencies": {
+    "firebase": "13.4.0"
+  },
+  "devDependencies": {
+    "firebase-tools": "14.27.0"
+  }
+}

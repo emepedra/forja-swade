@@ -6,3 +6,16 @@ Thumbs.db
 selftest.html
 *.png
 *.pdf
+
+# Firebase local
+node_modules/
+firebase-public/
+.firebase/
+.firebaserc
+naval/firebase-config.js
+*-debug.log
+.env*
+
+.firebase-prod/
+firebase.prod.local.json
+redirect-public/

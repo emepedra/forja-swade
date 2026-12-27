@@ -1,0 +1,493 @@
+{
+  "schema": 1,
+  "ships": [
+    {
+      "id": "escuna",
+      "name": "Escuna",
+      "role": "Exploração, reconhecimento e fuga.",
+      "idealMin": 8,
+      "maxCrew": 15,
+      "cp": 4,
+      "toughness": 11,
+      "armor": 3,
+      "wounds": 3,
+      "move": 20,
+      "rateMin": 1,
+      "rateMax": 2,
+      "em": 4,
+      "cargo": "Muito baixa"
+    },
+    {
+      "id": "brig",
+      "name": "Brig",
+      "role": "Navio versátil de combate e abordagens.",
+      "idealMin": 10,
+      "maxCrew": 25,
+      "cp": 6,
+      "toughness": 13,
+      "armor": 4,
+      "wounds": 3,
+      "move": 20,
+      "rateMin": 1,
+      "rateMax": 3,
+      "em": 6,
+      "cargo": "Média"
+    },
+    {
+      "id": "navio-pirata",
+      "name": "Navio Pirata",
+      "role": "Abordagem, saque e fuga.",
+      "idealMin": 20,
+      "maxCrew": 30,
+      "cp": 7,
+      "toughness": 13,
+      "armor": 3,
+      "wounds": 3,
+      "move": 15,
+      "rateMin": 2,
+      "rateMax": 3,
+      "em": 7,
+      "cargo": "Boa"
+    },
+    {
+      "id": "fragata",
+      "name": "Fragata",
+      "role": "Principal navio militar.",
+      "idealMin": 25,
+      "maxCrew": 50,
+      "cp": 8,
+      "toughness": 15,
+      "armor": 5,
+      "wounds": 4,
+      "move": 15,
+      "rateMin": 2,
+      "rateMax": 4,
+      "em": 8,
+      "cargo": "Média"
+    },
+    {
+      "id": "galeao",
+      "name": "Galeão",
+      "role": "Fortaleza flutuante e navio de linha.",
+      "idealMin": 75,
+      "maxCrew": 100,
+      "cp": 10,
+      "toughness": 17,
+      "armor": 6,
+      "wounds": 5,
+      "move": 10,
+      "rateMin": 3,
+      "rateMax": 5,
+      "em": 10,
+      "cargo": "Boa"
+    },
+    {
+      "id": "nau",
+      "name": "Nau",
+      "role": "Transporte oceânico, comboios e longas viagens.",
+      "idealMin": 35,
+      "maxCrew": 60,
+      "cp": 6,
+      "toughness": 16,
+      "armor": 5,
+      "wounds": 4,
+      "move": 10,
+      "rateMin": 2,
+      "rateMax": 3,
+      "em": null,
+      "cargo": "Enorme"
+    }
+  ],
+  "upgrades": [
+    {
+      "id": "ampliacao-cdt-1-2",
+      "name": "Ampliação CdT 1 → 2",
+      "category": "Artilharia",
+      "em": 1,
+      "percent": 5,
+      "from": 1,
+      "to": 2,
+      "effect": "CdT +1",
+      "max": 1
+    },
+    {
+      "id": "ampliacao-cdt-2-3",
+      "name": "Ampliação CdT 2 → 3",
+      "category": "Artilharia",
+      "em": 2,
+      "percent": 10,
+      "from": 2,
+      "to": 3,
+      "effect": "CdT +1",
+      "max": 1
+    },
+    {
+      "id": "ampliacao-cdt-3-4",
+      "name": "Ampliação CdT 3 → 4",
+      "category": "Artilharia",
+      "em": 3,
+      "percent": 15,
+      "from": 3,
+      "to": 4,
+      "effect": "CdT +1",
+      "max": 1
+    },
+    {
+      "id": "ampliacao-cdt-4-5",
+      "name": "Ampliação CdT 4 → 5",
+      "category": "Artilharia",
+      "em": 4,
+      "percent": 20,
+      "from": 4,
+      "to": 5,
+      "effect": "CdT +1",
+      "max": 1
+    },
+    {
+      "id": "recarga-aprimorada",
+      "name": "Recarga Aprimorada",
+      "category": "Artilharia",
+      "em": 2,
+      "percent": 10,
+      "effect": "Reduz em 1 as Ações de Recarga, mínimo de 1.",
+      "max": 1
+    },
+    {
+      "id": "canhoes-frontais",
+      "name": "Canhões Frontais",
+      "category": "Artilharia",
+      "em": 1,
+      "percent": 5,
+      "effect": "CdT 1 frontal.",
+      "max": 1,
+      "excluded": [
+        "escuna"
+      ]
+    },
+    {
+      "id": "canhoes-traseiros",
+      "name": "Canhões Traseiros",
+      "category": "Artilharia",
+      "em": 1,
+      "percent": 5,
+      "effect": "CdT 1 traseira.",
+      "max": 1,
+      "excluded": [
+        "escuna"
+      ]
+    },
+    {
+      "id": "morteiro",
+      "name": "Morteiro",
+      "category": "Artilharia",
+      "em": 2,
+      "percent": 10,
+      "effect": "Bombardeio de 3d6.",
+      "max": 1,
+      "only": [
+        "galeao"
+      ],
+      "exclusive": "bateria-de-morteiros"
+    },
+    {
+      "id": "bateria-de-morteiros",
+      "name": "Bateria de Morteiros",
+      "category": "Artilharia",
+      "em": 3,
+      "percent": 15,
+      "effect": "Bombardeio de 4d6+1.",
+      "max": 1,
+      "only": [
+        "galeao"
+      ],
+      "exclusive": "morteiro"
+    },
+    {
+      "id": "casco-reforcado",
+      "name": "Casco Reforçado",
+      "category": "Estrutura",
+      "em": 2,
+      "percent": 10,
+      "effect": "+1 Resistência.",
+      "max": 1
+    },
+    {
+      "id": "blindagem-adicional",
+      "name": "Blindagem Adicional",
+      "category": "Estrutura",
+      "em": 2,
+      "percent": 15,
+      "effect": "+1 Armadura e Resistência.",
+      "max": 2
+    },
+    {
+      "id": "estrutura-reforcada",
+      "name": "Estrutura Reforçada",
+      "category": "Estrutura",
+      "em": 4,
+      "percent": 25,
+      "effect": "+1 Ferimento máximo.",
+      "max": 1,
+      "only": [
+        "fragata",
+        "galeao"
+      ]
+    },
+    {
+      "id": "velas-aprimoradas",
+      "name": "Velas Aprimoradas",
+      "category": "Navegação",
+      "em": 2,
+      "percent": 10,
+      "effect": "+5 Deslocamento.",
+      "max": 1
+    },
+    {
+      "id": "navegacao-aprimorada",
+      "name": "Navegação Aprimorada",
+      "category": "Navegação",
+      "em": 2,
+      "percent": 10,
+      "effect": "+1 em Navegar ao operar a embarcação.",
+      "max": 1
+    },
+    {
+      "id": "alojamentos-ampliados",
+      "name": "Alojamentos Ampliados",
+      "category": "Tripulação",
+      "em": 2,
+      "percent": 10,
+      "effect": "+1 CP máximo e +20% de capacidade de tripulantes.",
+      "max": 1
+    },
+    {
+      "id": "instalacoes-de-suporte",
+      "name": "Instalações de Suporte",
+      "category": "Tripulação",
+      "em": 2,
+      "percent": 10,
+      "effect": "+2 em Reparar e Curar a bordo.",
+      "max": 1
+    },
+    {
+      "id": "equipamentos-de-abordagem",
+      "name": "Equipamentos de Abordagem",
+      "category": "Abordagem",
+      "em": 2,
+      "percent": 5,
+      "effect": "+2 em manobras de Atracamento.",
+      "max": 1
+    },
+    {
+      "id": "arsenal-de-bordo",
+      "name": "Arsenal de Bordo",
+      "category": "Abordagem",
+      "em": 2,
+      "percent": 10,
+      "effect": "Ampliações em Embates eliminam 1d6 tripulantes em vez de 1d4.",
+      "max": 1
+    },
+    {
+      "id": "protecoes-de-combate",
+      "name": "Proteções de Combate",
+      "category": "Abordagem",
+      "em": 2,
+      "percent": 10,
+      "effect": "Reduz em 1 as baixas sofridas em Embates, mínimo de 1.",
+      "max": 1
+    },
+    {
+      "id": "porao-ampliado",
+      "name": "Porão Ampliado",
+      "category": "Utilidade",
+      "em": 2,
+      "percent": 10,
+      "effect": "+1 categoria de Carga.",
+      "max": 1
+    },
+    {
+      "id": "compartimento-especial",
+      "name": "Compartimento Especial",
+      "category": "Utilidade",
+      "em": 1,
+      "percent": 5,
+      "effect": "Instala um compartimento secreto, luxuoso ou destinado a suprimentos.",
+      "max": 999
+    }
+  ],
+  "cannons": [
+    {
+      "id": "canhoes-pequenos",
+      "name": "Canhões Pequenos",
+      "category": "Artilharia",
+      "em": 0,
+      "percent": 2,
+      "damage": "3d6+1",
+      "ap": 2
+    },
+    {
+      "id": "canhoes-padrao",
+      "name": "Canhões Padrão",
+      "category": "Artilharia",
+      "em": 0,
+      "percent": 4,
+      "damage": "3d6+1",
+      "ap": 4
+    },
+    {
+      "id": "canhoes-de-elite",
+      "name": "Canhões de Elite",
+      "category": "Artilharia",
+      "em": 0,
+      "percent": 8,
+      "damage": "3d6+1",
+      "ap": 5
+    }
+  ],
+  "specialists": [
+    {
+      "id": "timoneiro",
+      "name": "Timoneiro",
+      "role": "Manobras",
+      "effect": "+1 em Navegar para Mudar de Posição.",
+      "cost": 1000,
+      "share": 5,
+      "max": 1
+    },
+    {
+      "id": "navegador",
+      "name": "Navegador",
+      "role": "Navegação",
+      "effect": "+2 em Navegar para navegação, rotas e viagens.",
+      "cost": 1500,
+      "share": 5,
+      "max": 1
+    },
+    {
+      "id": "mestre-artilheiro",
+      "name": "Mestre Artilheiro",
+      "role": "Artilharia",
+      "effect": "+2 em Atirar com Canhões e Morteiros.",
+      "cost": 3000,
+      "share": 10,
+      "max": 1
+    },
+    {
+      "id": "cozinheiro",
+      "name": "Cozinheiro",
+      "role": "Moral",
+      "effect": "+1 em testes para recuperar Moral.",
+      "cost": 750,
+      "share": 1,
+      "max": 1
+    },
+    {
+      "id": "capataz",
+      "name": "Capataz",
+      "role": "Disciplina",
+      "effect": "+2 em Intimidar quando utilizado para comandar a tripulação.",
+      "cost": 1000,
+      "share": 10,
+      "max": 1
+    },
+    {
+      "id": "olheiro",
+      "name": "Olheiro",
+      "role": "Vigilância",
+      "effect": "+1 em testes para detectar navios, perigos e ameaças.",
+      "cost": 800,
+      "share": 5,
+      "max": 1
+    },
+    {
+      "id": "carpinteiro-naval",
+      "name": "Carpinteiro Naval",
+      "role": "Reparos",
+      "effect": "+2 em Consertar para reparos do navio.",
+      "cost": 1500,
+      "share": 5,
+      "max": 1
+    },
+    {
+      "id": "medico-de-bordo",
+      "name": "Médico de Bordo",
+      "role": "Sobrevivência",
+      "effect": "Quando a tripulação sofrer baixas, reduza em 2 o número de tripulantes perdidos. Ou em 1 durante abordagens.",
+      "cost": 2000,
+      "share": 10,
+      "max": 2
+    },
+    {
+      "id": "contramestre",
+      "name": "Contramestre",
+      "role": "Comando",
+      "effect": "+2 em Persuadir quando utilizado para comandar a tripulação.",
+      "cost": 1500,
+      "share": 5,
+      "max": 1
+    },
+    {
+      "id": "intendente",
+      "name": "Intendente",
+      "role": "Suprimentos",
+      "effect": "Reduz em 10% o custo de recursos utilizados para manutenção e reparos.",
+      "cost": 1000,
+      "share": 5,
+      "max": 1
+    },
+    {
+      "id": "veterano-de-guerra",
+      "name": "Veterano de Guerra",
+      "role": "Combate",
+      "effect": "Uma vez por combate, quando o navio sofrer um Ferimento, pode impedir completamente a perda de tripulantes causada por esse Ferimento.",
+      "cost": 2500,
+      "share": 5,
+      "max": 1
+    },
+    {
+      "id": "mestre-dos-marinheiros",
+      "name": "Mestre dos Marinheiros",
+      "role": "Tripulação",
+      "effect": "Uma vez por viagem, pode impedir que uma situação estressante reduza a Moral em 1.",
+      "cost": 2000,
+      "share": 10,
+      "max": 1
+    },
+    {
+      "id": "mestre-de-abordagem",
+      "name": "Mestre de Abordagem",
+      "role": "Combate corpo a corpo",
+      "effect": "+1 em testes de Abordagem realizados pela tripulação.",
+      "cost": 1500,
+      "share": 5,
+      "max": 1
+    }
+  ],
+  "repairs": [
+    {
+      "id": "emergencia",
+      "name": "Emergência",
+      "hours": null,
+      "modifier": -2,
+      "price": 0,
+      "note": "Ignora penalidades temporariamente; não recupera ferimentos."
+    },
+    {
+      "id": "porto",
+      "name": "Porto",
+      "hours": 4,
+      "modifier": 0,
+      "price": 500,
+      "note": "Custo e tempo por ferimento. Registre o resultado manualmente."
+    },
+    {
+      "id": "alto-mar",
+      "name": "Alto-mar",
+      "hours": 8,
+      "modifier": -4,
+      "price": 500,
+      "note": "Custo e tempo por ferimento. Registre o resultado manualmente."
+    }
+  ],
+  "reviewHash": "afd9fbd7608ec0b2f76cd5dd412a1db41842943250fbebf1217fb6c26a83e8d6"
+}

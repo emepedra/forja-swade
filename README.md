@@ -87,3 +87,16 @@ Configuração de campanha padrão: Cura passa a Experiente, regra opcional Cura
 
 ## v0.7.4
 Riqueza aparece ao lado dos atributos desde a criação, automaticamente calculada e sem controles diretos. Não consome pontos de atributo. Em jogo aplica apenas os resultados de compra e as mudanças das vantagens/complicações relevantes.
+
+## v0.7.5
+- Pobreza e Rico/Podre de Rico são mutuamente incompatíveis; a seleção, a simulação, as relações do mapa e a validação usam a mesma regra. Fichas antigas recebem um aviso sem apagar escolhas.
+
+## MESA PIRATA AGGHHHH — v0.8.1
+
+- Aba **Navios**: painel coletivo, seis modelos, 21 melhorias, 13 especialistas, CP, ferimentos, moral, reparos e economia. Um navio por campanha, todos os jogadores autorizados podem editar o estado de bordo; ferimentos pessoais são somente leitura no painel naval.
+- Google Auth: solicitação de acesso, aprovação/revogação por proprietário ou mestre, promoção a mestre apenas pelo proprietário. Manual da mesa é conteúdo privado autenticado, fora do HTML e GitHub.
+- Realtime Database + Cloud Storage. Dados, permissões, imagens e configuração privada isolados do Tabletop e dos outros apps. O link curto redireciona ao domínio principal.
+- Catálogo: `node naval/sync-catalog.cjs <snapshot-json-do-doc> naval/catalog.json`; `node naval/build.cjs` gera a edição pública, `--local` também atualiza a edição privada. Nunca versionar snapshot original ou manual.
+- Testes: `npm test`; use `npm run stage` após instalar dependências; emuladores no projeto demo. O teste browser usa CDP em Chrome headless porta 9333 + staging HTTP na porta 8383 e contas fictícias. O arquivo `tests/naval-access-browser.cjs` verifica aprovações, revogação, compartilhamento, uploads e concorrência.
+- **Deploy:** o repo público no GitHub não é a origem do deploy Firebase. A branch mesa-pirata isola as mudanças do Pages. Não substituir as regras inteiras do projeto: mesclar apenas o namespace `forjaNaval` nas regras RTDB vigentes e manter outros apps intactos; o Storage exige Blaze. Arquivos locais de configuração, regras de produção mescladas, artefatos e dados privados são ignorados pela versão.
+- Sincronização do Google Doc: PR revisável para o catálogo, sem publicação automática. Mudanças em redação, enumerações, limites ausentes e divergências precisam de revisão.

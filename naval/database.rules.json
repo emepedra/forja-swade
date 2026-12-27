@@ -1,0 +1,187 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "forjaNaval": {
+      "rooms": {
+        "$room": {
+          ".read": "(((auth != null && auth.token.email_verified === true && auth.token.firebase.sign_in_provider === 'google.com' && (auth.token.email === root.child('forjaNaval/ownerEmail').val() || auth.token.email === root.child('forjaNaval/ownerAlias').val())) || (auth != null && auth.token.email_verified === true && auth.token.firebase.sign_in_provider === 'google.com' && root.child('forjaNaval/access').child(auth.uid).child('role').val() === 'manager')) || (auth != null && auth.token.email_verified === true && auth.token.firebase.sign_in_provider === 'google.com' && root.child('forjaNaval/access').child(auth.uid).child('role').val() === 'player')) && $room.matches(/^[a-f0-9]{32}$/)",
+          "ship": {
+            ".write": "(((auth != null && auth.token.email_verified === true && auth.token.firebase.sign_in_provider === 'google.com' && (auth.token.email === root.child('forjaNaval/ownerEmail').val() || auth.token.email === root.child('forjaNaval/ownerAlias').val())) || (auth != null && auth.token.email_verified === true && auth.token.firebase.sign_in_provider === 'google.com' && root.child('forjaNaval/access').child(auth.uid).child('role').val() === 'manager')) || (auth != null && auth.token.email_verified === true && auth.token.firebase.sign_in_provider === 'google.com' && root.child('forjaNaval/access').child(auth.uid).child('role').val() === 'player')) && $room.matches(/^[a-f0-9]{32}$/) && newData.exists()",
+            ".validate": "newData.hasChildren(['schema','type','name','description','portrait','commonCrew','minOperational','baseValue','emOverride','wounds','cp','morale','ignoredWounds','cannon','economyMode','manualWealth','repairNotes','repairType'])",
+            "schema": {
+              ".validate": "newData.val() === 1"
+            },
+            "type": {
+              ".validate": "newData.isString() && (newData.val() === '' || newData.val().matches(/^(escuna|brig|navio-pirata|fragata|galeao|nau)$/))"
+            },
+            "upgrades": {
+              "$id": {
+                ".validate": "$id.matches(/^[a-z0-9-]{1,80}$/) && newData.isNumber() && newData.val() >= 1 && newData.val() <= 999 && newData.val() % 1 === 0"
+              }
+            },
+            "npcs": {
+              "$id": {
+                ".validate": "$id.matches(/^[a-f0-9]{32}$/) && newData.hasChildren(['name','specialty','role','portrait'])",
+                "name": {
+                  ".validate": "newData.isString() && newData.val().length <= 80"
+                },
+                "specialty": {
+                  ".validate": "newData.isString() && newData.val().length <= 80"
+                },
+                "role": {
+                  ".validate": "newData.isString() && newData.val().length <= 80"
+                },
+                "portrait": {
+                  ".validate": "newData.isString() && newData.val().length <= 2000 && (newData.val() === '' || newData.val().beginsWith('https://') || newData.val().beginsWith('http://127.0.0.1:9199/'))"
+                },
+                "$other": {
+                  ".validate": false
+                }
+              }
+            },
+            "$other": {
+              ".validate": false
+            },
+            "name": {
+              ".validate": "newData.isString() && newData.val().length <= 80"
+            },
+            "description": {
+              ".validate": "newData.isString() && newData.val().length <= 2500"
+            },
+            "repairNotes": {
+              ".validate": "newData.isString() && newData.val().length <= 2500"
+            },
+            "cannon": {
+              ".validate": "newData.isString() && newData.val().length <= 80"
+            },
+            "portrait": {
+              ".validate": "newData.isString() && newData.val().length <= 2000 && (newData.val() === '' || newData.val().beginsWith('https://') || newData.val().beginsWith('http://127.0.0.1:9199/'))"
+            },
+            "commonCrew": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 10000 && newData.val() % 1 === 0"
+            },
+            "minOperational": {
+              ".validate": "newData.isNumber() && newData.val() >= -1 && newData.val() <= 10000 && newData.val() % 1 === 0"
+            },
+            "baseValue": {
+              ".validate": "newData.isNumber() && newData.val() >= -1 && newData.val() <= 1000000000 && newData.val() % 1 === 0"
+            },
+            "emOverride": {
+              ".validate": "newData.isNumber() && newData.val() >= -1 && newData.val() <= 1000 && newData.val() % 1 === 0"
+            },
+            "wounds": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 20 && newData.val() % 1 === 0"
+            },
+            "cp": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100 && newData.val() % 1 === 0"
+            },
+            "morale": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 3 && newData.val() % 1 === 0"
+            },
+            "ignoredWounds": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 20 && newData.val() % 1 === 0"
+            },
+            "manualWealth": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1000 && newData.val() % 1 === 0"
+            },
+            "economyMode": {
+              ".validate": "newData.val() === 'sum' || newData.val() === 'manual'"
+            },
+            "repairType": {
+              ".validate": "newData.val() === 'emergencia' || newData.val() === 'porto' || newData.val() === 'alto-mar'"
+            }
+          },
+          "players": {
+            "$uid": {
+              ".write": "(((auth != null && auth.token.email_verified === true && auth.token.firebase.sign_in_provider === 'google.com' && (auth.token.email === root.child('forjaNaval/ownerEmail').val() || auth.token.email === root.child('forjaNaval/ownerAlias').val())) || (auth != null && auth.token.email_verified === true && auth.token.firebase.sign_in_provider === 'google.com' && root.child('forjaNaval/access').child(auth.uid).child('role').val() === 'manager')) || (auth != null && auth.token.email_verified === true && auth.token.firebase.sign_in_provider === 'google.com' && root.child('forjaNaval/access').child(auth.uid).child('role').val() === 'player')) && auth.uid === $uid && $room.matches(/^[a-f0-9]{32}$/) && root.child('forjaNaval').child('rooms').child($room).child('ship').exists()",
+              ".validate": "newData.hasChildren(['name','wealth','wounds','maxWounds','portrait']) && newData.child('wounds').val() <= newData.child('maxWounds').val()",
+              "$other": {
+                ".validate": false
+              },
+              "name": {
+                ".validate": "newData.isString() && newData.val().length <= 80"
+              },
+              "portrait": {
+                ".validate": "newData.isString() && newData.val().length <= 2000 && (newData.val() === '' || newData.val().beginsWith('https://') || newData.val().beginsWith('http://127.0.0.1:9199/'))"
+              },
+              "wealth": {
+                ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 12 && newData.val() % 1 === 0"
+              },
+              "wounds": {
+                ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 8 && newData.val() % 1 === 0"
+              },
+              "maxWounds": {
+                ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 8 && newData.val() % 1 === 0"
+              }
+            }
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      },
+      "ownerEmail": {
+        ".read": false,
+        ".write": false
+      },
+      "ownerAlias": {
+        ".read": false,
+        ".write": false
+      },
+      "ownerReady": {
+        ".read": "(auth != null && auth.token.email_verified === true && auth.token.firebase.sign_in_provider === 'google.com' && (auth.token.email === root.child('forjaNaval/ownerEmail').val() || auth.token.email === root.child('forjaNaval/ownerAlias').val()))",
+        ".write": false
+      },
+      "access": {
+        ".read": "((auth != null && auth.token.email_verified === true && auth.token.firebase.sign_in_provider === 'google.com' && (auth.token.email === root.child('forjaNaval/ownerEmail').val() || auth.token.email === root.child('forjaNaval/ownerAlias').val())) || (auth != null && auth.token.email_verified === true && auth.token.firebase.sign_in_provider === 'google.com' && root.child('forjaNaval/access').child(auth.uid).child('role').val() === 'manager'))",
+        "$uid": {
+          ".read": "auth != null && auth.token.email_verified === true && auth.token.firebase.sign_in_provider === 'google.com' && auth.uid === $uid",
+          ".write": "((auth != null && auth.token.email_verified === true && auth.token.firebase.sign_in_provider === 'google.com' && (auth.token.email === root.child('forjaNaval/ownerEmail').val() || auth.token.email === root.child('forjaNaval/ownerAlias').val())) || (auth != null && auth.token.email_verified === true && auth.token.firebase.sign_in_provider === 'google.com' && root.child('forjaNaval/access').child(auth.uid).child('role').val() === 'manager')) && ((auth != null && auth.token.email_verified === true && auth.token.firebase.sign_in_provider === 'google.com' && (auth.token.email === root.child('forjaNaval/ownerEmail').val() || auth.token.email === root.child('forjaNaval/ownerAlias').val())) || ((!data.exists() || data.child('role').val() === 'player') && (!newData.exists() || newData.child('role').val() === 'player')))",
+          ".validate": "newData.hasChildren(['email','name','role']) && newData.child('email').val() === root.child('forjaNaval/requests').child($uid).child('email').val()",
+          "email": {
+            ".validate": "newData.isString() && newData.val().length <= 320"
+          },
+          "name": {
+            ".validate": "newData.isString() && newData.val().length <= 100"
+          },
+          "role": {
+            ".validate": "newData.val() === 'player' || newData.val() === 'manager'"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      },
+      "requests": {
+        ".read": "((auth != null && auth.token.email_verified === true && auth.token.firebase.sign_in_provider === 'google.com' && (auth.token.email === root.child('forjaNaval/ownerEmail').val() || auth.token.email === root.child('forjaNaval/ownerAlias').val())) || (auth != null && auth.token.email_verified === true && auth.token.firebase.sign_in_provider === 'google.com' && root.child('forjaNaval/access').child(auth.uid).child('role').val() === 'manager'))",
+        "$uid": {
+          ".read": "auth != null && auth.token.email_verified === true && auth.token.firebase.sign_in_provider === 'google.com' && auth.uid === $uid",
+          ".write": "auth != null && auth.token.email_verified === true && auth.token.firebase.sign_in_provider === 'google.com' && auth.uid === $uid && newData.exists()",
+          ".validate": "newData.hasChildren(['email','name'])",
+          "email": {
+            ".validate": "newData.isString() && newData.val() === auth.token.email && newData.val().length <= 320"
+          },
+          "name": {
+            ".validate": "newData.isString() && newData.val().length <= 100"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      },
+      "manual": {
+        ".read": "(((auth != null && auth.token.email_verified === true && auth.token.firebase.sign_in_provider === 'google.com' && (auth.token.email === root.child('forjaNaval/ownerEmail').val() || auth.token.email === root.child('forjaNaval/ownerAlias').val())) || (auth != null && auth.token.email_verified === true && auth.token.firebase.sign_in_provider === 'google.com' && root.child('forjaNaval/access').child(auth.uid).child('role').val() === 'manager')) || (auth != null && auth.token.email_verified === true && auth.token.firebase.sign_in_provider === 'google.com' && root.child('forjaNaval/access').child(auth.uid).child('role').val() === 'player'))",
+        ".write": false
+      },
+      "campaignRoom": {
+        ".read": "(((auth != null && auth.token.email_verified === true && auth.token.firebase.sign_in_provider === 'google.com' && (auth.token.email === root.child('forjaNaval/ownerEmail').val() || auth.token.email === root.child('forjaNaval/ownerAlias').val())) || (auth != null && auth.token.email_verified === true && auth.token.firebase.sign_in_provider === 'google.com' && root.child('forjaNaval/access').child(auth.uid).child('role').val() === 'manager')) || (auth != null && auth.token.email_verified === true && auth.token.firebase.sign_in_provider === 'google.com' && root.child('forjaNaval/access').child(auth.uid).child('role').val() === 'player'))",
+        ".write": false
+      },
+      "mediaKey": {
+        ".read": "(((auth != null && auth.token.email_verified === true && auth.token.firebase.sign_in_provider === 'google.com' && (auth.token.email === root.child('forjaNaval/ownerEmail').val() || auth.token.email === root.child('forjaNaval/ownerAlias').val())) || (auth != null && auth.token.email_verified === true && auth.token.firebase.sign_in_provider === 'google.com' && root.child('forjaNaval/access').child(auth.uid).child('role').val() === 'manager')) || (auth != null && auth.token.email_verified === true && auth.token.firebase.sign_in_provider === 'google.com' && root.child('forjaNaval/access').child(auth.uid).child('role').val() === 'player'))",
+        ".write": false
+      }
+    }
+  }
+}
