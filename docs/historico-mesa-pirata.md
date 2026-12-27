@@ -4,9 +4,9 @@
 
 ## Onde retomar
 
-**27/12/2026 · Entrevista de direção de arte · Decisões 01 a 06 registradas**
+**27/12/2026 · Entrevista de direção de arte · Decisões 01 a 07 registradas**
 
-Pedra quer definir a experiência antes de alterar o site. A próxima pergunta é a 07, sobre a composição da ficha no celular. Faça uma pergunta por vez, em português, e espere a resposta. As decisões deste documento descrevem o que se pretende construir. A interface temática ainda não foi implementada.
+Pedra quer definir a experiência antes de alterar o site. A próxima pergunta é a 08, sobre como o mestre vai controlar a iniciativa. Faça uma pergunta por vez, em português, e espere a resposta. As decisões deste documento descrevem o que se pretende construir. A interface temática ainda não foi implementada.
 
 Para continuar em outra ferramenta, use a branch `mesa-pirata` de `emepedra/forja-swade`. Antes de editar, confira a versão mais recente deste arquivo e as mudanças de outras frentes. Acrescente as decisões com data e número, atualize o ponto de retomada e preserve a sequência das revisões. Quando uma escolha mudar, indique qual entrada ela substitui. Diferencie respostas de Pedra, sugestões das IAs e resultados testados.
 
@@ -57,6 +57,18 @@ O efeito precisa funcionar em celular e desktop. Manter a ficha, as escolhas, o 
 
 A proposta aceita combina retrato em moldura de madeira, atributos em placas metálicas, vantagens em cartas ilustradas, inventário em couro e informações pessoais em papel. No celular, reorganizar esses materiais na vertical e manter campos e botões legíveis. A posição de cada peça ainda será definida.
 
+### 07 — Resumo de aventura e modo combate
+
+**Decisão de Pedra.** Durante a sessão, abrir a ficha no resumo de aventura. A primeira tela deve reunir retrato compacto, identidade, condições atuais, estatísticas essenciais e atalhos. A ordem e os campos exatos continuam em aberto. A proposta de separar a criação do personagem do uso em jogo ainda precisa de confirmação.
+
+**Rolagens.** Nesta etapa, a ficha serve para consulta e acompanhamento. Não incluir botão de rolar dados nem associar o toque num dado ilustrado a uma rolagem. Pedra prevê implementar rolagens futuramente. O modo combate não depende delas.
+
+**Direção proposta por Pedra.** Quando o mestre iniciar a iniciativa, as fichas da mesa devem entrar em uma visualização de combate e mostrar a ordem dos participantes. Esse modo é uma mudança temporária de uso da ficha, independente da transformação narrativa registrada em 03 a 05. Considerar celular e computador nas duas versões artísticas.
+
+**Contexto de regras.** No SWADE, a iniciativa usa [Cartas de Ação](https://shop.peginc.com/products/savage-worlds-over-sized-action-deck-swade-print-pdf). A ordem pode mudar a cada rodada. O [catálogo da Forja](../index.html) já descreve vantagens que permitem trocar cartas ou escolher entre várias. Levar essas exceções em conta antes de automatizar a distribuição.
+
+**Em aberto.** Definir se o mestre registra a ordem de um baralho físico, se o site distribui as cartas ou se as duas opções coexistem. Também faltam decidir como mostrar a vez atual, permitir consulta ao resto da ficha e encerrar o combate.
+
 ## Contexto técnico para as outras frentes
 
 - **Base conferida** em `9c65a09` (v0.8.3), antes deste histórico. A edição da campanha fica em `mesa-pirata`. Preservar a `main` e o site publicado. Esta etapa não inclui deploy.
@@ -65,6 +77,6 @@ A proposta aceita combina retrato em moldura de madeira, atributos em placas met
 - **Usabilidade** — em 390 × 844, a ficha original começava recolhida, os controles ocupavam grande parte da altura e os nós do mapa ficavam minúsculos. Uma cópia experimental local, fora desta branch, separou Ficha, Catálogo, Mapa e Navios, ampliou controles e testou zoom por pinça e atalhos navais. O teste de toque em 320 × 568 após arrastar o mapa ficou pendente. A navegação experimental ainda precisa ser avaliada com Pedra. Não pressupor que o protótipo está no GitHub.
 - **Verificação para futuras mudanças** — usar Node 24 e `npm test`. As instruções do [diretório de design](../design/README.md) cobrem as dependências e o Axe. Conferir edição, rolagem, filtros, zoom, compras, alternância de telas e persistência em celular e desktop. Distinguir simulação de toque, aparelho físico e teste com a mesa conectada.
 
-## Próxima pergunta proposta · 07
+## Próxima pergunta proposta · 08
 
-Ao abrir a ficha no celular durante a sessão, o que precisa estar à mão antes de rolar a tela? Decidir essa prioridade antes de desenhar o topo da ficha.
+Como o mestre deve conduzir a iniciativa na mesa? Começar pela escolha entre registrar a ordem definida fora do site e distribuir cartas pela própria interface.
