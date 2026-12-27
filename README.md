@@ -103,3 +103,9 @@ Riqueza aparece ao lado dos atributos desde a criação, automaticamente calcula
 
 ## v0.8.2
 - Rota amigável /navios/nome-do-navio, baseada no nome atual; links legados continuam válidos. O navio canônico é resolvido depois da autenticação. Hospedagem Firebase reescreve /navios/** para index.html e o domínio curto preserva o caminho.
+
+### Previa de compartilhamento do navio
+
+A pagina `/navios/going-merry` tem metadados Open Graph e uma miniatura JPEG de 600 x 315. Apenas o nome e a miniatura sao publicos; a sessao normal e o controle de acesso permanecem intactos. O HTML da raiz nao tem esses metadados. A imagem original, URLs privadas do Storage, e dados do navio/personagens nunca entram no repositorio.
+
+A imagem e o arquivo `meta.json` (`name` e `slug`) ficam em `.firebase-prod/ship-preview/`, ignorado pelo Git; `thumbnail.jpg` e uma copia reduzida da foto autorizada. `node naval/stage.cjs` gera `navio-preview.html` e o JPEG com hash. A configuracao de producao deve reescrever apenas o caminho exato `/navios/<slug>` para `/navio-preview.html` antes do wildcard. Ao trocar o retrato ou nome, atualizar a miniatura e o slug no staging/Hosting; esta implementacao estatica nao atualiza automaticamente pela edicao da ficha. Isso evita custos de uma funcao de servidor exclusiva para a previa.
