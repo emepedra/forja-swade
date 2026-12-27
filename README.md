@@ -100,3 +100,6 @@ Riqueza aparece ao lado dos atributos desde a criação, automaticamente calcula
 - Testes: `npm test`; use `npm run stage` após instalar dependências; emuladores no projeto demo. O teste browser usa CDP em Chrome headless porta 9333 + staging HTTP na porta 8383 e contas fictícias. O arquivo `tests/naval-access-browser.cjs` verifica aprovações, revogação, compartilhamento, uploads e concorrência.
 - **Deploy:** o repo público no GitHub não é a origem do deploy Firebase. A branch mesa-pirata isola as mudanças do Pages. Não substituir as regras inteiras do projeto: mesclar apenas o namespace `forjaNaval` nas regras RTDB vigentes e manter outros apps intactos; o Storage exige Blaze. Arquivos locais de configuração, regras de produção mescladas, artefatos e dados privados são ignorados pela versão.
 - Sincronização do Google Doc: PR revisável para o catálogo, sem publicação automática. Mudanças em redação, enumerações, limites ausentes e divergências precisam de revisão.
+
+## v0.8.2
+- Rota amigável /navios/nome-do-navio, baseada no nome atual; links legados continuam válidos. O navio canônico é resolvido depois da autenticação. Hospedagem Firebase reescreve /navios/** para index.html e o domínio curto preserva o caminho.

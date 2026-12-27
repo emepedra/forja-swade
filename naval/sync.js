@@ -1,5 +1,6 @@
 (function(root,factory){const m=factory(root);if(typeof module==='object'&&module.exports)module.exports=m;else root.ForjaNavalSync=m})(globalThis,function(root){
 'use strict';
+const shipSlug=n=>String(n||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,80).replace(/-$/,'')||'navio';
 const validRoom=v=>typeof v==='string'&&/^[a-f0-9]{32}$/.test(v);
 function roomId(){return Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('')}
 const clone=v=>JSON.parse(JSON.stringify(v));
@@ -18,7 +19,7 @@ function localStore(M,storage,uid,key='forja-naval-local-v1'){
  async upload(blob){return new Promise((res,rej)=>{let reader=new FileReader();reader.onload=()=>res(reader.result);reader.onerror=rej;reader.readAsDataURL(blob)})}};
 }
 let sdkPromise;
-function loadSDK(){if(root.firebase?.storage)return Promise.resolve(root.firebase);if(sdkPromise)return sdkPromise;sdkPromise=(async()=>{for(let n of ['app','auth','database','storage'])await new Promise((resolve,reject)=>{let s=document.createElement('script');s.src='naval/vendor/firebase-'+n+'-compat.js';s.onload=resolve;s.onerror=()=>reject(Error('SDK Firebase não encontrado. Execute a preparação de hospedagem.'));document.head.append(s)});return root.firebase})();return sdkPromise}
+function loadSDK(){if(root.firebase?.storage)return Promise.resolve(root.firebase);if(sdkPromise)return sdkPromise;sdkPromise=(async()=>{for(let n of ['app','auth','database','storage'])await new Promise((resolve,reject)=>{let s=document.createElement('script');s.src='/naval/vendor/firebase-'+n+'-compat.js';s.onload=resolve;s.onerror=()=>reject(Error('SDK Firebase não encontrado. Execute a preparação de hospedagem.'));document.head.append(s)});return root.firebase})();return sdkPromise}
 async function connectAuth(settings){
  let sdk=await loadSDK(),cfg=settings.config;if(!cfg?.projectId||!cfg?.databaseURL)throw Error('Configure o projeto Firebase antes de conectar.');
  const em=settings.emulator;if(em&&!['localhost','127.0.0.1'].includes(location.hostname))throw Error('Emulador permitido apenas localmente.');
@@ -47,5 +48,5 @@ async function firebaseStore(M,settings,id,{create=false,draft=null}={}){
 async function imageBlob(file){if(!file||!/^image\/(jpeg|png|webp|gif)$/.test(file.type)||file.size>12*1024*1024)throw Error('Escolha JPEG, PNG, WebP ou GIF de até 12 MB.');let obj=URL.createObjectURL(file);
  try{let i=new Image();await new Promise((r,j)=>{i.onload=r;i.onerror=()=>j(Error('Imagem inválida'));i.src=obj});let ratio=Math.min(1,640/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(i.width*ratio));c.height=Math.max(1,Math.round(i.height*ratio));let ctx=c.getContext('2d');ctx.fillStyle='#0d1822';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(i,0,0,c.width,c.height);let b=await new Promise(r=>c.toBlob(r,'image/jpeg',.82));if(!b||b.size>1024*1024)throw Error('Não foi possível compactar a imagem.');return b}finally{URL.revokeObjectURL(obj)}
 }
-return {validRoom,roomId,localStore,firebaseStore,imageBlob,normalize,connectAuth};
+return {validRoom,roomId,localStore,firebaseStore,imageBlob,normalize,connectAuth,shipSlug};
 });
