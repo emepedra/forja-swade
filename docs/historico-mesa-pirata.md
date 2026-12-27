@@ -4,9 +4,9 @@
 
 ## Onde retomar
 
-**27/12/2026 · Entrevista de direção de arte · Decisões 01 a 07 registradas**
+**27/12/2026 · Entrevista de direção de arte · Decisões 01 a 08 registradas**
 
-Pedra quer definir a experiência antes de alterar o site. A próxima pergunta é a 08, sobre como o mestre vai controlar a iniciativa. Faça uma pergunta por vez, em português, e espere a resposta. As decisões deste documento descrevem o que se pretende construir. A interface temática ainda não foi implementada.
+Pedra quer definir a experiência antes de alterar o site. A entrevista está pausada para testar a integração com o Fantasy Grounds. Leia a decisão 08 e o roteiro no fim. Faça uma pergunta por vez, em português, e espere a resposta. As decisões deste documento descrevem o que se pretende construir. A interface temática ainda não foi implementada.
 
 Para continuar em outra ferramenta, use a branch `mesa-pirata` de `emepedra/forja-swade`. Antes de editar, confira a versão mais recente deste arquivo e as mudanças de outras frentes. Acrescente as decisões com data e número, atualize o ponto de retomada e preserve a sequência das revisões. Quando uma escolha mudar, indique qual entrada ela substitui. Diferencie respostas de Pedra, sugestões das IAs e resultados testados.
 
@@ -69,6 +69,14 @@ A proposta aceita combina retrato em moldura de madeira, atributos em placas met
 
 **Em aberto.** Definir se o mestre registra a ordem de um baralho físico, se o site distribui as cartas ou se as duas opções coexistem. Também faltam decidir como mostrar a vez atual, permitir consulta ao resto da ficha e encerrar o combate.
 
+### 08 — O celular acompanha o Fantasy Grounds
+
+**Decisão de Pedra.** Durante a sessão, o computador concentra as rolagens no Fantasy Grounds (FG). O celular funciona como extensão da mesa para consultar a ficha e acompanhar recursos, na linha do Tabletop Tracker. A referência é conceitual. Os projetos continuam separados. Esta decisão atualiza a 07 sobre rolagens futuras. Elas ficam fora do plano atual para o celular. A viabilidade de comandar o FG a partir do celular não foi descartada tecnicamente.
+
+**Prioridade imediata.** Provar o fluxo de mão única para um personagem. Quando o FG confirmar ferimentos ou cura, a ficha deve refletir o total correto sem exigir lançamento manual no celular. A conexão com Navios e a direção artística ficam para depois da prova. A pergunta sobre baralho físico ou digital ficou suspensa. Se a iniciativa vier do FG, avaliar reaproveitar as cartas e a ordem dele.
+
+**Depois da prova, se Pedra aprovar.** Investigar Fadiga, Benes, condições como Abalado, início e fim de combate, carta individual, ordem da rodada, destaque do turno atual e resultados de rolagens. Navios dependem de como o mestre os representa no FG. Nenhum desses campos adicionais foi validado.
+
 ## Contexto técnico para as outras frentes
 
 - **Base conferida** em `9c65a09` (v0.8.3), antes deste histórico. A edição da campanha fica em `mesa-pirata`. Preservar a `main` e o site publicado. Esta etapa não inclui deploy.
@@ -77,6 +85,32 @@ A proposta aceita combina retrato em moldura de madeira, atributos em placas met
 - **Usabilidade** — em 390 × 844, a ficha original começava recolhida, os controles ocupavam grande parte da altura e os nós do mapa ficavam minúsculos. Uma cópia experimental local, fora desta branch, separou Ficha, Catálogo, Mapa e Navios, ampliou controles e testou zoom por pinça e atalhos navais. O teste de toque em 320 × 568 após arrastar o mapa ficou pendente. A navegação experimental ainda precisa ser avaliada com Pedra. Não pressupor que o protótipo está no GitHub.
 - **Verificação para futuras mudanças** — usar Node 24 e `npm test`. As instruções do [diretório de design](../design/README.md) cobrem as dependências e o Axe. Conferir edição, rolagem, filtros, zoom, compras, alternância de telas e persistência em celular e desktop. Distinguir simulação de toque, aparelho físico e teste com a mesa conectada.
 
-## Próxima pergunta proposta · 08
+## Pesquisa e roteiro de teste · 27/12/2026
 
-Como o mestre deve conduzir a iniciativa na mesa? Começar pela escolha entre registrar a ordem definida fora do site e distribuir cartas pela própria interface.
+### O que foi conferido
+
+- A API Lua do FG oferece [DB.addHandler](https://fantasygroundsunity.atlassian.net/wiki/spaces/FGCP/pages/996644582/DB) para observar mudanças e [Interface.openURL](https://fantasygroundsunity.atlassian.net/wiki/spaces/FGCP/pages/996644632/Interface) para fazer requisições em segundo plano. Há [limitações para conexões iniciadas por aplicativos externos](https://www.fantasygrounds.com/forums/archive/index.php/t-85345.html). Ainda é preciso validar o comportamento da versão instalada numa sessão.
+- No módulo SWADE instalado, dentro de `SavageWorlds.pak`, o arquivo `scripts/manager_damagetype.lua` registra `main.wounds`. Em `scripts/manager_action_damage.lua`, linhas 644–685, o mestre aplica dano subtraindo ferimentos do valor atual. As linhas 782–795 mostram a atualização direta. Confirmar em jogo qual nó recebe a alteração para personagens vinculados ao rastreador de combate.
+- A edição brasileira local de Savage Worlds Edição Aventura, transcrita por Pedra em Markdown, trata de dano, absorção e cura nas linhas 4134, 4220 e 4238. Uma rolagem de dano pode resultar em menos ferimentos após absorção. Usar o estado aplicado pelo FG, nunca calcular dano pelo texto do chat.
+- Em [index.html](../index.html), a ficha usa `S.currentWounds` positivo. A simulação em Chromium a 390 × 844 reproduziu a sequência abaixo injetando valores convertidos na ficha. O exportador `fantasyGroundsXml` gravou valores positivos. Verificar o sinal na importação real com ficha descartável antes de alterar a exportação.
+- Em [naval/panel.js](../naval/panel.js), `personalProjection` e `syncPersonal` enviam o estado local para o navio. Em [naval/sync.js](../naval/sync.js), o Firebase já recebe atualizações da sala. Isso ainda não sincroniza o FG com a ficha. Evitar que a cópia do celular sobrescreva a fonte do mestre.
+
+### Prova mínima
+
+1. Usar um personagem fictício, campanha de teste e um navegador isolado. A extensão observa o personagem escolhido no FG do mestre. Uma ponte local transmite somente o total necessário à ficha de teste.
+2. Validar a sequência abaixo. Repetir uma mensagem deve manter o total. Reabrir a ficha deve recuperar o estado atual. Alterar outro personagem não pode afetar o primeiro.
+
+| Situação | Valor no FG | Ferimentos na ficha |
+|---|---:|---:|
+| Início | 0 | 0 |
+| Primeiro ferimento | -1 | 1 |
+| Segundo ferimento | -2 | 2 |
+| Cura parcial | -1 | 1 |
+| Cura completa | 0 | 0 |
+
+3. Separar os resultados de simulação, teste no navegador, teste com a extensão carregada pelo mestre e teste em aparelho físico. A primeira prova local em endereço de loopback só atende o próprio computador.
+4. Para a etapa remota, avaliar uma ponte autenticada entre o FG e o Firebase, vinculando campanha, personagem e jogador por identificadores estáveis. Prever autorização, reconexão, ordem dos eventos e estados de incapacitação. Não embutir credenciais no site ou na extensão. Nada de publicar ou alterar campanhas reais durante a prova.
+
+### Ponto de retomada
+
+Pedra pediu a execução diretamente pela CLI do Claude Code para esta prova. O primeiro marco é verificar a entrega local e registrar o que funcionou. Antes de levar a integração ao celular real, confirmar que a extensão no FG do mestre detecta dano, absorção e cura no personagem correto.
