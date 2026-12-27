@@ -1,7 +1,7 @@
 {
   "name": "forja-swade",
   "private": true,
-  "version": "0.8.2",
+  "version": "0.8.3",
   "scripts": {
     "test": "node --test tests/*.test.cjs",
     "stage": "node naval/stage.cjs",

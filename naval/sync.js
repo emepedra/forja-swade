@@ -20,10 +20,12 @@ function localStore(M,storage,uid,key='forja-naval-local-v1'){
 }
 let sdkPromise;
 function loadSDK(){if(root.firebase?.storage)return Promise.resolve(root.firebase);if(sdkPromise)return sdkPromise;sdkPromise=(async()=>{for(let n of ['app','auth','database','storage'])await new Promise((resolve,reject)=>{let s=document.createElement('script');s.src='/naval/vendor/firebase-'+n+'-compat.js';s.onload=resolve;s.onerror=()=>reject(Error('SDK Firebase não encontrado. Execute a preparação de hospedagem.'));document.head.append(s)});return root.firebase})();return sdkPromise}
+const resolveAuthDomain=(configured,host)=>host==='mesa-pirata-agghhhh.web.app' ? host : configured;
+const authMode=(ua='',platform='',touchPoints=0)=>/iPhone|iPad|iPod|Android/i.test(ua)||(platform==='MacIntel'&&touchPoints>1)?'redirect':'popup';
 async function connectAuth(settings){
  let sdk=await loadSDK(),cfg=settings.config;if(!cfg?.projectId||!cfg?.databaseURL)throw Error('Configure o projeto Firebase antes de conectar.');
  const em=settings.emulator;if(em&&!['localhost','127.0.0.1'].includes(location.hostname))throw Error('Emulador permitido apenas localmente.');
- let app=sdk.apps.find(a=>a.name==='forja-naval')||sdk.initializeApp(cfg,'forja-naval'),auth=app.auth(),db=app.database(),storage=app.storage();
+ let app=sdk.apps.find(a=>a.name==='forja-naval')||sdk.initializeApp({...cfg,authDomain:resolveAuthDomain(cfg.authDomain,location.hostname)},'forja-naval'),auth=app.auth(),db=app.database(),storage=app.storage();
  if(em&&!root.__forjaEmulators){auth.useEmulator('http://127.0.0.1:9099',{disableWarnings:true});db.useEmulator('127.0.0.1',9000);storage.useEmulator('127.0.0.1',9199);root.__forjaEmulators=true}
  await auth.setPersistence(sdk.auth.Auth.Persistence.LOCAL);return {sdk,app,auth,db,storage}
 }
@@ -48,5 +50,5 @@ async function firebaseStore(M,settings,id,{create=false,draft=null}={}){
 async function imageBlob(file){if(!file||!/^image\/(jpeg|png|webp|gif)$/.test(file.type)||file.size>12*1024*1024)throw Error('Escolha JPEG, PNG, WebP ou GIF de até 12 MB.');let obj=URL.createObjectURL(file);
  try{let i=new Image();await new Promise((r,j)=>{i.onload=r;i.onerror=()=>j(Error('Imagem inválida'));i.src=obj});let ratio=Math.min(1,640/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(i.width*ratio));c.height=Math.max(1,Math.round(i.height*ratio));let ctx=c.getContext('2d');ctx.fillStyle='#0d1822';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(i,0,0,c.width,c.height);let b=await new Promise(r=>c.toBlob(r,'image/jpeg',.82));if(!b||b.size>1024*1024)throw Error('Não foi possível compactar a imagem.');return b}finally{URL.revokeObjectURL(obj)}
 }
-return {validRoom,roomId,localStore,firebaseStore,imageBlob,normalize,connectAuth,shipSlug};
+return {validRoom,roomId,localStore,firebaseStore,imageBlob,normalize,connectAuth,shipSlug,resolveAuthDomain,authMode};
 });
