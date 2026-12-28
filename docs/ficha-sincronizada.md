@@ -66,9 +66,11 @@ Corrigido por causa dele:
 - Arma chegava guardada e não aparecia na aba Combat.
 - Duas abas da Forja no mesmo navegador podiam apagar a ficha da conta.
 
-### Personagem com magia (em andamento)
+### Personagem com magia
 
-Uma maga dentro das regras nasceu no FG com 10 Pontos de Poder. Da Forja para o FG, com a aba da ponte à vista, tirar ou pôr um poder levou cerca de 1 segundo e gastar um ponto, 0,3. Falta conferir o caminho do FG para a Forja e a rolagem do poder.
+Pedra fez os cinco passos no PC e todos passaram: a maga nasceu no FG com origem, poderes e 10 Pontos de Poder; pontos e poderes mudaram nos dois sentidos; o Bolt rolou com Spellcasting. Mudanças na ficha também chegaram rápido à tela do mestre.
+
+Da Forja para o FG, com a aba da ponte à vista, um poder leva cerca de 1 segundo e um ponto gasto, 0,3. Pedra decidiu não baixar mais esse tempo. O PC do mestre é lento, então evite aumentar a frequência das consultas do FG.
 
 Corrigido por causa dele:
 
