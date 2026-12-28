@@ -77,7 +77,18 @@ R.newErrors(antes, depois); // só os erros criados ou agravados
 
 No `index.html`, `edit`, `buy`, `choosePower`, `changeRace` e o botão de finalizar chamam `ForjaRegras`. `validState` continua em uso no mapa, para calcular o que é alcançável.
 
-Testes: `tests/creation-rules.test.cjs`, `tests/forja-browser-regression.js` e, com o mestre e o jogador juntos, `npm run test:ficha`.
+## Criação guiada
+
+[personagem/criacao.js](../personagem/criacao.js) mostra uma etapa por vez: nome e raça, complicações, atributos, perícias, vantagens, poderes (só com Antecedente Arcano), equipamento e revisão.
+
+- **Quando aparece:** em toda ficha em criação, no aparelho do jogador. "Abrir ficha completa" mostra o mapa, e o botão "Criação guiada" volta. A escolha fica no aparelho. O mestre com a ficha de um jogador aberta vê sempre a ficha completa.
+- **Mesma ficha:** as etapas chamam `changeTrait`, `chooseH`, `buy`, `choosePower`, `changeRace` e `purchaseGear`. Não há regra nova nem dado novo na ficha; a etapa atual fica só no aparelho.
+- **Bloqueio:** `ForjaRegras.blocked(decisão)` diz antes do toque se a escolha seria recusada e por quê.
+- **Fim:** finalizar mostra o export para o Fantasy Grounds, a cópia em JSON e o PDF.
+- **Trocar de raça com conflito** oferece recomeçar os pontos e mantém nome, conceito e a mesma ficha na conta.
+- **Só na ficha completa:** recursos do cenário, gastos manuais, armadura fora do catálogo e observações.
+
+Testes: `npm run test:criacao` cria um personagem inteiro no celular e no computador. Os outros são `tests/creation-rules.test.cjs`, `tests/forja-browser-regression.js` e, com o mestre e o jogador juntos, `npm run test:ficha`.
 
 ## Limites conhecidos
 

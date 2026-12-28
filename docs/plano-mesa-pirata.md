@@ -16,7 +16,7 @@ A lista de itens é de Pedra. Os marcados com ➕ são sugestões do Claude, ain
 ## Retomar aqui
 
 1. **P1 e P6** estão prontos no FG simulado. Falta o teste no FG real com Pedra. Quem está com o `index.html` aparece nos PRs abertos.
-2. **P3**: o verificador já mostra na ficha o motivo de cada recusa ([regras-criacao.md](regras-criacao.md)). Falta a tela guiada.
+2. **P3**: a criação guiada e o verificador estão prontos ([regras-criacao.md](regras-criacao.md)). Falta alguém que nunca usou criar um personagem no celular.
 3. **P2** (regra de progresso) é o próximo item livre. Também não precisa do `index.html`.
 4. **P5a** (regras do navio) também está livre e começa em arquivo novo. **P5b** espera P5a e um teste com navio fictício no FG. As regras sem resposta usam os valores provisórios de P5.
 
@@ -29,7 +29,7 @@ Estados: livre, em andamento, esperando, em revisão, pronto. Quem está com o i
 | **P0** | Ferimentos entre FG e ficha | nada | sim | 28/12 | na `mesa-pirata`; falta testar no FG real |
 | **P1** | Ficha inteira na conta e nas três vias | P0 | sim | 31/12 | pronto no FG simulado; falta testar no FG real |
 | **P2** | Mecânica de level up | nada para a regra; P1 para ligar | só para ligar | regra 30/12, ligada 02/01 | livre |
-| **P3** | Verificador da criação e tela guiada | nada para o verificador; P1 para a tela | só para a tela | verificador 29/12, tela 01/01 | verificador ligado à ficha; tela guiada livre |
+| **P3** | Verificador da criação e tela guiada | nada para o verificador; P1 para a tela | só para a tela | verificador 29/12, tela 01/01 | pronto; falta testar com um jogador |
 | **P4** | Tela em jogo, tela do mestre e tela de level up | P1, P2 | sim | 02/01 | livre |
 | **P5a** | Navio: regras do documento no site | nada para as regras; P1 para o painel | só pelo build | regras 31/12, painel 02/01 | livre |
 | **P5b** | Navio nas três vias, com o FG | P1, P5a, `docs/ficha-navio.md` | só pelo build | depois do ensaio | esperando |
@@ -87,11 +87,12 @@ Conferido na v0.8.3 (`0e78725`) e, quando indicado, no Chromium. P0 já está na
 
 ### P3. Criação de personagem
 
-- **Existe:** guia de sete passos, mapa de vantagens, validação parcial e botão Finalizar.
+- **Existe, na ficha completa:** guia de sete passos, mapa de vantagens, validação parcial e botão Finalizar.
 - **Existe, na `mesa-pirata`:** o verificador, em `personagem/creation-rules.js`, com testes e a referência em `docs/regras-criacao.md`. Ele recebe a ficha e devolve erros, pendências e avisos, com o motivo. As regras saem do documento do sistema indicado por Pedra, que é privado: não copiar o texto para o repositório.
 - **Existe, na ficha:** o motivo de cada recusa, o quadro de erros e pendências, e aviso sem trava quando a mudança é do mestre.
-- **Falta:** a tela que mostra só a etapa atual, com pontos restantes e o motivo de cada bloqueio, sem depender do mapa no celular.
-- **Atenção:** com as regras padrão (`campaignRules` falso) não há como finalizar.
+- **Existe, na criação guiada:** `personagem/criacao.js` mostra uma etapa por vez, com pontos restantes, o motivo de cada bloqueio, revisão e export no fim. É o modo padrão da ficha em criação; "Abrir ficha completa" volta ao mapa.
+- **Falta:** o teste com um jogador que nunca usou, no celular dele.
+- **Atenção:** com as regras padrão (`campaignRules` falso) não há como finalizar. A criação guiada termina direto no export.
 - **Mudança do mestre fora do orçamento:** já entra sem travar a edição. O quadro "Fora das regras" mostra o que foi.
 - **Reaproveitar:** o verificador também serve ao level up e às mudanças vindas do FG. Ver D6.
 - **Pronto quando:** alguém que nunca usou cria um personagem válido no celular sem ajuda e vê o botão de export no fim.
