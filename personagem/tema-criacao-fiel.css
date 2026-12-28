@@ -31,10 +31,10 @@
 #criacao .trilhas-centro-naval .trilhas-busca{margin:0 0 8px}
 #criacao .trilhas-centro-naval input{min-height:43px;width:100%;border-color:#ac864b;color:#372819;background:#faedcd}
 #criacao .trilhas-quadro-naval{position:relative;margin:0;display:block!important}
-#criacao .trilha-ribbon{position:relative;display:flex;align-items:center;justify-content:center;gap:15px;background:linear-gradient(#1d686b,#0f454a);color:#fff2ce;border:4px double #c49746;border-radius:9px;padding:7px 12px;box-shadow:0 3px 5px #65431b6e}
+#criacao .trilha-ribbon{position:relative;display:flex;align-items:center;justify-content:center;gap:15px;background-color:#0f454a;background-image:linear-gradient(#1d686b,#0f454a);color:#fff2ce;border:4px double #c49746;border-radius:9px;padding:7px 12px;box-shadow:0 3px 5px #65431b6e}
 #criacao .trilha-ribbon h3{margin:0;font-size:27px;color:#fff2ce;font-family:Georgia,serif}
-#criacao .trilha-ribbon span{font-size:20px;color:#ead292}
-#criacao .trilha-mapa-sub{margin:8px 0 10px;text-align:center;color:#5c452d;font-size:12px}
+#criacao .trilha-ribbon span{font-size:20px;color:#fff2ce}
+#criacao .trilha-mapa-sub{margin:8px 0 10px;text-align:center;color:#3f2d1b;font-size:12px}
 #criacao .trilha-familia-naval{position:relative;margin:8px 0 13px;padding:9px;border:2px solid #aa844a;border-radius:9px;background:#f3ddafd1;box-shadow:inset 0 0 0 2px #fff0c7}
 #criacao .trilha-familia-naval[hidden],#criacao .trilha-patamar[hidden]{display:none!important}
 #criacao .trilha-familia-titulo{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;text-align:center;color:#5b3d20;font:700 15px Georgia,serif;margin:2px 0 8px;gap:6px}

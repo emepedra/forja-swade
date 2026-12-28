@@ -34,3 +34,27 @@ test('HTTP GET exposes only list; POST fixed action, authenticated own protectio
  }
  const s=res();await h(req('GET',{}, {origin:'https://evil.example'}),s);a.equal(s.code,403);
 });
+
+test('Master password CAS isolated, ETag stale rejected and owner transition invalidates request',async()=>{
+ let hash=await C.hashPassword('ficticio-antigo'),owner='dono',etag=0;
+ const old=hash,next1=await C.hashPassword('ficticio-novo'),next2=await C.hashPassword('ficticio-outro');
+ const writes=[];
+ const store=createStore({
+  read:async(path,tag)=>{if(path==='ownerLinkUid')return {value:owner};if(path==='profileMasterPassword')return {value:hash,etag:tag?String(etag):undefined};throw Error('wrong read')},
+  cas:async(path,tag,value)=>{a.equal(path,'profileMasterPassword');if(tag!==String(etag))return false;hash=value;etag++;writes.push(path);return true}
+ });
+ a.equal(await store.setMasterPasswordCAS('errado',old,next1),false);
+ const r=await Promise.all([store.setMasterPasswordCAS(owner,old,next1),store.setMasterPasswordCAS(owner,old,next2)]);
+ a.equal(r.filter(Boolean).length,1);a.deepEqual(writes,['profileMasterPassword']);
+ owner='novo-dono';a.equal(await store.setMasterPasswordCAS('dono',hash,next1),false);
+});
+test('HTTP Mestre password update uses Bearer and shares master password throttle with login',async()=>{
+ const keys=[];
+ const services={readOwner:async()=> 'dono',readMasterHash:async()=>C.hashPassword('ficticio-antigo'),setMasterPasswordCAS:async()=>true,verifyIdentity:async()=>({uid:'dono',mesaPirataLink:true,firebase:{sign_in_provider:'custom'}})};
+ const h=handler({services,origins:originSet(['https://mesa-pirata.web.app']),allow:()=>true,allowPassword:key=>{keys.push(key);return keys.length<=2}});
+ const body={acao:'alterarSenhaMestre',senhaAtual:'ficticio-antigo',senha:'ficticio-nova'};
+ let s=res();await h(req('POST',body),s);a.equal(s.code,403);
+ s=res();await h(req('POST',body,{auth:'Bearer fake.id.token'}),s);a.equal(s.code,200);
+ s=res();await h(req('POST',{acao:'login',perfil:'mestre',senha:'ficticio-antigo'}),s);a.equal(s.code,429);
+ a.deepEqual(keys,['fake-ip|mestre','fake-ip|mestre','fake-ip|mestre']);
+});

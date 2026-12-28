@@ -6,7 +6,7 @@ const FLAGS=R.LIST.filter(r=>r.flag),NOTE_WAIT=700;
 const ICONS={bene:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/>',cond:'<path d="M12 3 22 20H2Z"/><path d="M12 10v4M12 17v.01"/>',paz:'<path d="M5 4l14 16M19 4 5 20"/><path d="M4 15l5 5M20 15l-5 5"/>',sono:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',nova:'<path d="M5 21V4M5 5h13l-3 4 3 4H5"/>',volta:'<path d="M9 7 4 12l5 5"/><path d="M4 12h10a5 5 0 0 1 0 10h-2"/>',navio:'<path d="M2 17h20l-3 5H6Z"/><path d="M11 17V2M11 4c5 1 7 5 7 9h-7M11 6c-4 1-6 4-6 7h6"/>'};
 const QUICK=[['bene','Dar bene'],['cond','Condição'],['paz','Fim da luta'],['sono','Descanso 1 h'],['nova','Nova sessão'],['volta','Desfazer']];
 const ATTR={agility:'Agilidade',smarts:'Astúcia',spirit:'Espírito',strength:'Força',vigor:'Vigor'};
-let M,esc,go,store=null,online=false,shown=false,tab='mesa',open='',stops=[],sheets={},scenes=null,fg=null,refused=false,skip=new Set(),notes={},timers={},history=[],busy=false,last='',root=null,dlg=null,tabButton=null,toastTimer,accept=null,numbers=null;
+let M,esc,go,store=null,online=false,shown=false,tab='mesa',open='',stops=[],sheets={},scenes=null,fg=null,refused=false,skip=new Set(),notes={},timers={},history=[],busy=false,last='',root=null,dlg=null,tabButton=null,toastTimer,accept=null,numbers=null,crewGrid=null;
 const icon=n=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+ICONS[n]+'</svg>';
 const allowed=()=>!!store&&store.mode==='firebase'&&ForjaAccess.isAdmin();
 const data=()=>store.read(),players=()=>data().players,first=n=>String(n||'').trim().split(/\s+/)[0];
@@ -64,7 +64,7 @@ function body(){
 function draw(){
  if(!shown||!allowed())return;const html=body();if(html===last)return;last=html;
  const f=document.activeElement,mine=f&&root.contains(f),key=mine&&f.dataset.ms?JSON.stringify(f.dataset):'',id=mine?f.id:'',sel=id&&f.tagName==='TEXTAREA'?[f.selectionStart,f.selectionEnd,f.scrollTop]:null,top=root.scrollTop;
- root.innerHTML='<div class="ms-wrap">'+html+'</div>';root.scrollTop=top;
+ root.innerHTML='<div class="ms-wrap">'+html+'</div>';crewGrid?.render(open);root.scrollTop=top;crewGrid?.animate();
  const next=id?$m(id):key?[...root.querySelectorAll('[data-ms]')].find(b=>JSON.stringify(b.dataset)===key):null;if(next){next.focus({preventScroll:true});if(sel){next.setSelectionRange(sel[0],sel[1]);next.scrollTop=sel[2]}}
 }
 function toast(text,can){const a=$m('mestreAviso');a.firstElementChild.textContent=text;a.lastElementChild.hidden=!can;a.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>a.hidden=true,can?7000:5000)}
@@ -126,7 +126,7 @@ function npcForm(sid,nid){
 function sendNote(id){clearTimeout(timers[id]);const text=notes[id];if(text===undefined||!online||!scenes?.[id])return;area('/scenes/'+id+'/notes').set(text).then(()=>{if(notes[id]===text)delete notes[id]},e=>toast('Não guardei a anotação. '+failText(e),false))}
 
 const ACT={
- aba(b){tab=b.v;draw()},abre(b){open=open===b.id?'':b.id;draw()},rapida(b){QUICKLY[b.v]()},fecha(){dlg.close()},desfazer:back,
+ aba(b){tab=b.v;draw()},abre(b){const next=open===b.id?'':b.id;crewGrid?.capture(next);open=next;draw()},rapida(b){QUICKLY[b.v]()},fecha(){dlg.close()},desfazer:back,
  navios(){go('navios')},ficha(b){ForjaFicha.openView(b.id);go('personagens')},
  passo(b){const d=Number(b.d);
   if(b.t==='navio')return sail({wounds:'Ferimentos do navio',cp:'Pontos de Tripulação',morale:'Moral',commonCrew:'Tripulantes comuns'}[b.k]+(d>0?' +1.':' −1.'),(s,all)=>{const x=G.ship(M,P,s,all),top={wounds:x?.woundsMax,cp:x?.cp,morale:3,commonCrew:10000}[b.k],v=s[b.k]+d;if(!x||v<0||d>0&&v>top)return false;s[b.k]=v});
@@ -147,7 +147,7 @@ const ACT={
    return async()=>{const made=(await area(at).once('value')).val()||{};await area(at).update(Object.fromEntries(list.filter(([id])=>made[id]&&!made[id].made).map(([id])=>[id+'/go',null])))}})}
 };
 function build(){
- root=document.createElement('section');root.id='mestrePanel';root.hidden=true;root.setAttribute('role','tabpanel');root.setAttribute('aria-labelledby','tabMestre');$m('navalPanel').after(root);dlg=document.createElement('dialog');dlg.id='mestreJanela';dlg.setAttribute('aria-labelledby','mestreJanelaTitulo');
+ root=document.createElement('section');root.id='mestrePanel';root.hidden=true;root.setAttribute('role','tabpanel');root.setAttribute('aria-labelledby','tabMestre');$m('navalPanel').after(root);crewGrid=typeof ForjaMestreGrid!=='undefined'?ForjaMestreGrid.create(root):null;if(crewGrid)addEventListener('resize',()=>crewGrid.resize());dlg=document.createElement('dialog');dlg.id='mestreJanela';dlg.setAttribute('aria-labelledby','mestreJanelaTitulo');
  const note=document.createElement('div');note.id='mestreAviso';note.hidden=true;note.setAttribute('role','status');note.innerHTML='<span></span><button data-ms="desfazer">Desfazer</button>';document.body.append(dlg,note);
  const click=e=>{const b=e.target.closest('[data-ms]');if(b&&!b.disabled&&allowed())ACT[b.dataset.ms]({...b.dataset})};for(const x of [root,dlg,note])x.addEventListener('click',click);
  dlg.addEventListener('submit',e=>{const fd=new FormData(e.target),f=accept;if(e.submitter?.value!=='ok')return;const text=f.check?.(fd);if(text){e.preventDefault();e.target.querySelector('[role=alert]').innerHTML=text;return}setTimeout(()=>f.done(fd))});
@@ -156,14 +156,14 @@ function build(){
  root.addEventListener('focusout',e=>{if(e.target.dataset.nota)sendNote(e.target.dataset.nota)});
  addEventListener('pagehide',()=>{for(const id of Object.keys(notes))sendNote(id)});
 }
-function detach(){for(const id of Object.keys(notes))sendNote(id);for(const f of stops.splice(0))f();store=null;sheets={};scenes=null;fg=null;refused=busy=false;history=[];notes={};skip.clear();last='';open='';if(dlg?.open)dlg.close();if(root)root.innerHTML='';const n=$m('mestreAviso');if(n)n.hidden=true}
+function detach(){for(const id of Object.keys(notes))sendNote(id);for(const f of stops.splice(0))f();store=null;sheets={};scenes=null;fg=null;refused=busy=false;history=[];notes={};skip.clear();last='';open='';crewGrid?.clear();if(dlg?.open)dlg.close();if(root)root.innerHTML='';const n=$m('mestreAviso');if(n)n.hidden=true}
 function watch(path,f,bad=()=>{}){const ref=store.db.ref(path),g=s=>{f(s.val());draw()};ref.on('value',g,bad);stops.push(()=>ref.off('value',g))}
 return {
  init(ctx){({model:M,escape:esc,activate:go}=ctx);build();tabButton=document.createElement('button');Object.assign(tabButton,{id:'tabMestre',textContent:'Mestre',hidden:true,onclick:()=>go('mestre')});tabButton.setAttribute('role','tab');tabButton.setAttribute('aria-controls','mestrePanel');tabButton.setAttribute('aria-selected','false');$m('tabNavios').after(tabButton)},
  // Chamado a cada novidade da mesa. Devolve se esta conta pode usar o painel.
  attach(next,connected){
   const can=next?.mode==='firebase'&&ForjaAccess.isAdmin();if(!root)return can;
-  if(!can){if(store)detach()}else if(next!==store){if(store)detach();store=next;if(matchMedia('(min-width:1100px)').matches)open=people()[0]?.[0]||'';
+  if(!can){if(store)detach()}else if(next!==store){if(store)detach();store=next;
    watch('forjaNaval/master/'+store.id+'/scenes',v=>{scenes=v||{};refused=false},()=>{refused=true;draw()});watch('forjaNaval/master/'+store.id+'/ponte',v=>fg=v?'on':'off',()=>{fg='denied';draw()})}
   tabButton.hidden=!can;if(!can)return false;
   const was=online;online=connected;if(online&&!was)for(const id of Object.keys(notes))sendNote(id);

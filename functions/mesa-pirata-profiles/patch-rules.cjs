@@ -14,7 +14,7 @@ a['.read']='('+a['.read']+') || (('+reader+' || '+writer+') && '+prefix+')';
 a['.write']='('+a['.write']+') || ('+grantWrite+')';
 a['.validate']='('+a['.validate']+') || (('+grantWrite+') && newData.hasChildren(["name","email","role"]))';
 n.ownerLinkUid['.read']=reader;
-n.profileMasterPassword={'.read':reader,'.write':false};
+n.profileMasterPassword={'.read':'('+reader+') || ('+writer+')','.write':'('+writer+') && data.exists() && newData.exists() && newData.isString() && newData.val().matches(/^scrypt[$]v1[$][A-Za-z0-9_-]{22}[$][A-Za-z0-9_-]{43}$/)','.validate':'newData.isString() && newData.val().matches(/^scrypt[$]v1[$][A-Za-z0-9_-]{22}[$][A-Za-z0-9_-]{43}$/)'};
 n.profileAuth={
  '.read':writer,'.write':writer,
  directory:{'.read':reader,'$uid':{

@@ -1,0 +1,34 @@
+'use strict';
+const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),http=require('http'),a=require('node:assert/strict');
+const base=process.env.MESA_BASE||path.join(__dirname,'..');
+const raw=fs.readFileSync(path.join(base,'index.html'),'utf8'),style=raw.match(/<style>([\s\S]*?)<\/style>/)[1],patch='';
+const script=fs.readFileSync(path.join(base,'naval/room-access.js'),'utf8'),gate=fs.readFileSync(path.join(base,'naval/access.js'),'utf8').match(/gate\.innerHTML='([^']+)'/)[1];
+const page=(patched)=>'<!doctype html><html lang=pt-BR><head><meta name=viewport content="width=device-width,initial-scale=1"><style>'+style+(patched?'\n'+patch:'')+'</style></head><body class="pirate-auth-locked" data-tema-mesa="true" data-tema="historico"><section id="pirateLogin">'+gate+'</section><script>'+script.replace(/<\/script/gi,'<\\/script')+'</script></body></html>';
+const srv=http.createServer((q,r)=>{let u=new URL(q.url,'http://localhost');if(u.pathname.startsWith('/assets-gemini/')){const f=path.join(base,'assets-gemini',path.basename(u.pathname));if(!fs.existsSync(f))return r.writeHead(404).end();r.setHeader('Content-Type',f.endsWith('.png')?'image/png':'image/jpeg');return fs.createReadStream(f).pipe(r)}r.setHeader('Content-Type','text/html; charset=utf-8');r.end(page(u.searchParams.get('patched')!=='0'))});
+const contrast=()=>page.evaluate; // isolated contrast evaluation below.
+async function getContrast(p){return p.evaluate(()=>{
+ const rgb=s=>{let m=s.match(/rgba?\(([^)]+)\)/);return m?m[1].split(',').map(Number):null};
+ const lum=c=>{const lin=x=>{x/=255;return x<=.04045?x/12.92:((x+.055)/1.055)**2.4};return .2126*lin(c[0])+.7152*lin(c[1])+.0722*lin(c[2])};
+ const ratio=(a,b)=>(Math.max(lum(a),lum(b))+.05)/(Math.min(lum(a),lum(b))+.05);
+ const selector='#pirateLogin h1,#pirateLogin h2,#pirateLogin p,#pirateLogin h3,#pirateLogin small,#pirateLogin button,#pirateLogin label span,#pirateLogin input,.room-access-dialog h2,.room-access-dialog p,.room-access-dialog button,.room-access-dialog label span,.room-access-dialog input';
+ const items=[];for(const e of document.querySelectorAll(selector)){
+  if(!e.getClientRects().length||(!e.textContent.trim()&&!e.matches('input')))continue;
+  const st=getComputedStyle(e);let b=e;let bg;while(b){bg=rgb(getComputedStyle(b).backgroundColor);if(bg&&bg[3]!==0)break;b=b.parentElement}
+  if(!bg)continue;const fg=rgb(st.color);if(!fg)continue;
+  items.push({text:e.textContent.trim().slice(0,45)||e.id,ratio:ratio(fg,bg),fg:st.color,bg:getComputedStyle(b).backgroundColor,opacity:st.opacity});
+  if(e.matches('input')){const ps=getComputedStyle(e,'::placeholder');items.push({text:'placeholder '+e.id,ratio:ratio(rgb(ps.color),bg),opacity:ps.opacity})}
+ }return items;
+})}
+async function fixture(p){
+ await p.evaluate(()=>{const status=document.querySelector('#pirateLoginStatus');document.querySelector('#pirateLoginText').textContent='Escolha seu perfil ou crie um novo jogador.';const mount=document.createElement('div');mount.className='room-access-mount';document.querySelector('#pirateLoginActions').append(mount);const client={
+ list:async()=>({ok:true,perfis:[{id:'mestre',name:'Mestre'},{id:'mp-link-'+ 'a'.repeat(32),name:'Ana de Teste'},{id:'mp-link-'+ 'b'.repeat(32),name:'Bruno de Teste'}]}),
+ login:async(id,password)=>{await new Promise(r=>setTimeout(r,100));return {ok:false,error:password?'invalid_credentials':'password_required'}},create:async()=>({ok:false,error:'profile_exists'}),protect:async()=>({ok:false,error:'invalid_password'})};
+ window.testClient=client;ForjaRoomAccess.mount(mount,{client,status});
+ });await p.getByRole('button',{name:'Ana de Teste'}).waitFor();
+}
+async function checks(p,w,stage){const rows=await getContrast(p);a.ok(rows.length>0);for(const item of rows){a.ok(item.ratio>=4.5,JSON.stringify(item));a.equal(item.opacity,'1',JSON.stringify(item))};const metrics=await p.evaluate(()=>{const gate=document.querySelector('#pirateLogin'),c=document.querySelector('.pirate-login-card'),r=c.getBoundingClientRect();return {overflow:document.documentElement.scrollWidth>innerWidth,gate:gate.getBoundingClientRect().height,top:r.top,bottom:r.bottom,width:r.width,centerX:(r.left+r.right)/2,centerY:(r.top+r.bottom)/2,vw:innerWidth,vh:innerHeight,position:getComputedStyle(c).position,animation:getComputedStyle(c).animationName,transform:getComputedStyle(c).transform}});
+ a.equal(metrics.overflow,false);a.equal(metrics.gate,metrics.vh);a.equal(metrics.animation,'none');a.equal(metrics.transform,'none');a.ok(Math.abs(metrics.centerX-w/2)<2);if(metrics.bottom<=metrics.vh)a.ok(Math.abs(metrics.centerY-metrics.vh/2)<2);console.log('PASS',w,stage,'min ratio',Math.min(...rows.map(x=>x.ratio)).toFixed(2), 'center',metrics.centerY, 'of',metrics.vh);
+}
+(async()=>{await new Promise(r=>srv.listen(0,'127.0.0.1',r));const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_BIN});try{
+ for(const w of [390,1440]){const p=await browser.newPage({viewport:{width:w,height:844},deviceScaleFactor:1});const u='http://127.0.0.1:'+srv.address().port+'/';await p.goto(u+'?patched=0');await fixture(p);if(process.env.FOTOS)await p.screenshot({path:path.join(process.env.FOTOS,w+'-antes.png')});await p.goto(u);await fixture(p);await checks(p,w,'perfis');if(process.env.FOTOS)await p.screenshot({path:path.join(process.env.FOTOS,w+'-login.png')});await p.getByRole('button',{name:'Mestre',exact:true}).click();await p.locator('input[type=password]').fill('errada');await p.getByRole('button',{name:'Entrar',exact:true}).click();await p.getByText('Senha incorreta ou perfil indisponível.').waitFor();await checks(p,w,'erro');if(process.env.FOTOS)await p.screenshot({path:path.join(process.env.FOTOS,w+'-senha-erro.png')});await p.getByRole('button',{name:'Voltar aos perfis'}).click();await p.getByRole('button',{name:'Novo jogador'}).click();await checks(p,w,'novo');await p.getByLabel('Nome do jogador').fill('Fictício');await p.evaluate(()=>{const el=document.querySelector('input');el.disabled=true;document.querySelector('#pirateLoginActions .primary').disabled=true;});await checks(p,w,'disabled');await p.evaluate(()=>{document.body.classList.remove('pirate-auth-locked');document.getElementById('pirateLogin').hidden=true;ForjaRoomAccess.openPassword({client:testClient});});await p.getByLabel('Nova senha',{exact:true}).waitFor();const ratios=await getContrast(p);a.ok(ratios.every(x=>x.ratio>=4.5&&x.opacity==='1'),JSON.stringify(ratios));const d=await p.locator('dialog[open]').boundingBox();a.ok(Math.abs(d.x+d.width/2-w/2)<2);a.ok(Math.abs(d.y+d.height/2-422)<2);console.log('PASS',w,'proteção',Math.min(...ratios.map(x=>x.ratio)).toFixed(2));if(process.env.FOTOS)await p.screenshot({path:path.join(process.env.FOTOS,w+'-proteger.png')});await p.close()}
+ }finally{await browser.close();srv.closeAllConnections();srv.close()}})().catch(e=>{console.error(e);process.exitCode=1})

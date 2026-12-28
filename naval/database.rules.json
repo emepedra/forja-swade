@@ -565,8 +565,9 @@
         ".write": false
       },
       "profileMasterPassword": {
-        ".read": "auth != null && auth.uid === '__mesa_pirata_link_issuer' && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataIssuer === true && auth.token.mesaPirataLink !== true && auth.token.mesaPirataProfileWriter !== true",
-        ".write": false
+        ".read": "(auth != null && auth.uid === '__mesa_pirata_link_issuer' && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataIssuer === true && auth.token.mesaPirataLink !== true && auth.token.mesaPirataProfileWriter !== true) || (auth != null && auth.uid === '__mesa_pirata_profile_writer' && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataProfileWriter === true && auth.token.mesaPirataLink !== true && auth.token.mesaPirataIssuer !== true)",
+        ".write": "(auth != null && auth.uid === '__mesa_pirata_profile_writer' && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataProfileWriter === true && auth.token.mesaPirataLink !== true && auth.token.mesaPirataIssuer !== true) && data.exists() && newData.exists() && newData.isString() && newData.val().matches(/^scrypt[$]v1[$][A-Za-z0-9_-]{22}[$][A-Za-z0-9_-]{43}$/)",
+        ".validate": "newData.isString() && newData.val().matches(/^scrypt[$]v1[$][A-Za-z0-9_-]{22}[$][A-Za-z0-9_-]{43}$/)"
       },
       "profileAuth": {
         ".read": "auth != null && auth.uid === '__mesa_pirata_profile_writer' && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataProfileWriter === true && auth.token.mesaPirataLink !== true && auth.token.mesaPirataIssuer !== true",

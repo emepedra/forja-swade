@@ -33,6 +33,7 @@ function createClient({endpoint,session,fetcher=root.fetch}){
   async login(perfil,senha){if(perfil!=='mestre'&&!profileId.test(perfil))return{ok:false,error:'invalid_request'};const body={acao:'login',perfil,...(senha===undefined?{}:{senha})};try{return await sign(await call(body))}finally{body.senha=''}},
   async create(nome){if(!validName(nome))return{ok:false,error:'invalid_name'};return sign(await call({acao:'criar',nome:nome.trim()}))},
   async protect(senha,senhaAtual){if(!validPassword(senha))return{ok:false,error:'invalid_password'};const body={acao:'proteger',senha,...(senhaAtual?{senhaAtual}:{})};try{return await call(body,true)}finally{body.senha='';body.senhaAtual=''}},
+  async alterMaster(senha,senhaAtual){if(!validPassword(senha)||!validPassword(senhaAtual))return{ok:false,error:'invalid_password'};const body={acao:'alterarSenhaMestre',senha,senhaAtual};try{return await call(body,true)}finally{body.senha='';body.senhaAtual=''}},
   async reset(perfil){if(!profileId.test(perfil))return{ok:false,error:'invalid_request'};return call({acao:'resetar',perfil},true)}
  };
 }
@@ -72,10 +73,10 @@ function showDialog(title,description){
  const d=node('dialog',null,'room-access-dialog');d.id='roomAccessDialog';
  const head=node('div',null,'dialog-top');head.append(node('h2',title),button('Fechar',()=>d.close(),'room-secondary'));const status=node('p','','room-access-status');status.setAttribute('role','status');d.append(head,node('p',description),status);document.body.append(d);d.addEventListener('close',()=>{for(const i of d.querySelectorAll('input[type=password]'))i.value='';d.remove()},{once:true});d.showModal();return{d,status}
 }
-function openPassword({client}){
- const {d,status}=showDialog('Senha do seu perfil','Defina uma senha para impedir que outros usem seu perfil. Se já tiver senha, informe a atual.');
- const f=node('form',null,'room-access-form'),old=field(f,'Senha atual, se já houver','password','current-password','room-current-password'),pass=field(f,'Nova senha','password','new-password','room-new-password'),again=field(f,'Confirme a nova senha','password','new-password','room-repeat-password');pass.required=again.required=true;const go=submit(f,'Salvar senha');d.insertBefore(f,status);
- f.onsubmit=async ev=>{ev.preventDefault();let current=old.value,newP=pass.value,repeat=again.value;if(newP!==repeat){status.textContent='As senhas novas não coincidem.';return}if(!validPassword(newP)){status.textContent=allowedErrors.invalid_password;return}old.value=pass.value=again.value='';go.disabled=true;const x=await client.protect(newP,current);current=newP=repeat='';go.disabled=false;status.textContent=x.ok?'Senha salva.':errorText(x)};
+function openPassword({client,owner=false}){
+ const {d,status}=owner?showDialog('Alterar senha do Mestre','Informe a senha atual e escolha uma nova senha para entrar como mestre.'):showDialog('Senha do seu perfil','Defina uma senha para impedir que outros usem seu perfil. Se já tiver senha, informe a atual.');
+ const f=node('form',null,'room-access-form'),old=field(f,owner?'Senha atual':'Senha atual, se já houver','password','current-password','room-current-password'),pass=field(f,'Nova senha','password','new-password','room-new-password'),again=field(f,'Confirme a nova senha','password','new-password','room-repeat-password');old.required=owner;pass.required=again.required=true;const go=submit(f,'Salvar senha');d.insertBefore(f,status);
+ f.onsubmit=async ev=>{ev.preventDefault();let current=old.value,newP=pass.value,repeat=again.value;if(newP!==repeat){status.textContent='As senhas novas não coincidem.';return}if(!validPassword(newP)||(owner&&!validPassword(current))){status.textContent=allowedErrors.invalid_password;return}old.value=pass.value=again.value='';go.disabled=true;const x=owner?await client.alterMaster(newP,current):await client.protect(newP,current);current=newP=repeat='';go.disabled=false;status.textContent=x.ok?'Senha salva.':errorText(x)};
 }
 function openReset({client,profile,name}){
  const {d,status}=showDialog('Remover senha','Ao remover a senha de '+String(name||'este jogador')+', o perfil ficará aberto até o jogador definir outra. Nenhuma senha será exibida.');

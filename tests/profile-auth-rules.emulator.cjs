@@ -12,11 +12,17 @@ async function db(path,{token,method='GET',body,admin=false}={}){
 const deny=async r=>{const x=await r;a.ok([401,403].includes(x.status),'denied: '+x.status)};
 test('profiles rules: private hashes, exact issuer/writer, atomic player-only grant, FG own export maintained',async()=>{
  const rt=await auth(issuer,{mesaPirataIssuer:true}),wt=await auth(writer,{mesaPirataProfileWriter:true}),pt=await auth(uid,{mesaPirataLink:true}),ot=await auth(owner,{mesaPirataLink:true}),other=await auth('wrong',{mesaPirataIssuer:true});
- const data={forjaNaval:{ownerLinkUid:owner,ownerReady:true,profileMasterPassword:'fake-hash',rooms:{[room]:{ship:{name:'Teste'}}}},bora:{a:1},tracker:{a:1}};
+ const data={forjaNaval:{ownerLinkUid:owner,ownerReady:true,profileMasterPassword:'scrypt$v1$'+'a'.repeat(22)+'$'+'b'.repeat(43),rooms:{[room]:{ship:{name:'Teste'}}}},bora:{a:1},tracker:{a:1}};
  a.equal((await db('',{admin:true,method:'PUT',body:data})).status,200);
  for(const token of [pt,ot,other]){await deny(db('forjaNaval/profileMasterPassword',{token}));await deny(db('forjaNaval/profileAuth',{token}))}
  a.equal((await db('forjaNaval/profileMasterPassword',{token:rt})).status,200);
- await deny(db('forjaNaval/profileMasterPassword',{token:wt}));await deny(db('forjaNaval/profileMasterPassword',{token:wt,method:'PUT',body:'bad'}));
+ a.equal((await db('forjaNaval/profileMasterPassword',{token:wt})).status,200);
+ const newHash='scrypt$v1$'+'c'.repeat(22)+'$'+'d'.repeat(43);
+ await deny(db('forjaNaval/profileMasterPassword',{token:wt,method:'PUT',body:'bad'}));
+ await deny(db('forjaNaval/profileMasterPassword',{token:wt,method:'DELETE'}));
+ for(const token of [pt,ot,rt,other])await deny(db('forjaNaval/profileMasterPassword',{token,method:'PUT',body:newHash}));
+ a.equal((await db('forjaNaval/profileMasterPassword',{token:wt,method:'PUT',body:newHash})).status,200);
+ a.equal(await (await db('forjaNaval/profileMasterPassword',{token:rt})).json(),newHash);
  await deny(db('forjaNaval/ownerLinkUid',{token:wt,method:'PUT',body:uid}));
  for(const token of [rt,wt])for(const path of ['', 'bora','tracker','forjaNaval/rooms','forjaNaval/access'])await deny(db(path,{token}));
  // Writer cannot grant arbitrary player/manager before private reservation.

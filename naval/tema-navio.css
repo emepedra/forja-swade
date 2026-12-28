@@ -49,7 +49,7 @@ body.naval-active #navalPanel .naval-hero input[data-naval-field="name"]{font:70
 body.naval-active #navalPanel input,body.naval-active #navalPanel textarea,body.naval-active #navalPanel select{
   color:#2c2116;background:#fff9e9;border:1px solid #9e8158;border-radius:6px;box-shadow:inset 0 1px 2px #946b3022;max-width:100%;box-sizing:border-box;
 }
-body.naval-active #navalPanel input::placeholder,body.naval-active #navalPanel textarea::placeholder{color:#79674d}
+body.naval-active #navalPanel input::placeholder,body.naval-active #navalPanel textarea::placeholder{color:#5c4a36;opacity:1}
 body.naval-active #navalPanel button{
   color:#332411;font-weight:700;background:linear-gradient(#fff0d5,#e4cda2);border:1px solid #927245;border-radius:7px;box-shadow:0 1px 2px #6b4b2e55;
 }

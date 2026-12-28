@@ -11,8 +11,9 @@
 #criacao .criacao-cartao.escolhido{background:#d3d9b3;border-color:#33736d}
 #criacao .criacao-cartao p,#criacao .criacao-cartao ul{color:var(--ink)}
 #criacao button,.forja-level-up button{color:var(--ink);background:#f7e7c3;border-color:#a5844d;box-shadow:inset 0 1px 0 #fff3d4}
-#criacao button.primary,#criacao .criacao-passos [aria-current],#criacao [aria-pressed=true],.forja-level-up .primary{color:#fff2d4;background:linear-gradient(#2c777a,#124c50);border-color:#ae8245;box-shadow:inset 0 0 0 2px #d2af65;font-weight:bold}
+#criacao button.primary,#criacao .criacao-passos [aria-current],#criacao [aria-pressed=true],.forja-level-up .primary{color:#fff2d4;background-color:#15565a;background-image:linear-gradient(#2c777a,#124c50);border-color:#ae8245;box-shadow:inset 0 0 0 2px #d2af65;font-weight:bold}
 #criacao input,#criacao select,.forja-level-up select{color:var(--ink);background:#fff0d0;border-color:#b28d50}
+#criacao input::placeholder,#criacao textarea::placeholder{color:#5c4a36;opacity:1}
 #criacao .criacao-passos button{font-family:Georgia,serif;font-weight:bold}
 #criacao .criacao-motivo,#criacao .criacao-cartao .criacao-motivo{color:var(--red)}
 #criacao button:focus-visible,.forja-level-up :focus-visible{outline:3px solid #177b82!important;outline-offset:2px}

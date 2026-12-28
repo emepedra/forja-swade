@@ -20,6 +20,12 @@ function createStore({read,cas,finalize,renameGrant,sign,verifyIdentity}){
   readMasterHash:()=>read('profileMasterPassword').then(x=>x.value),
   readDirectory:()=>read('profileAuth/directory').then(x=>x.value),
   readRecord,readGrant,sign,verifyIdentity,
+  async setMasterPasswordCAS(uid,old,next){
+   if(!C.ownerUid(uid)||typeof old!=='string'||!old||typeof next!=='string'||!/^scrypt\$v1\$[A-Za-z0-9_-]{22}\$[A-Za-z0-9_-]{43}$/.test(next))return false;
+   const {value,etag}=await read('profileMasterPassword',true);
+   if(!etag||value!==old||(await read('ownerLinkUid')).value!==uid)return false;
+   return cas('profileMasterPassword',etag,next);
+  },
   async createPlayerAtomic({name,key,uid}){
    if(!C.UID.test(uid)||!HASH.test(key)||C.nameInput(name)?.key!==key)throw Error('invalid profile');
    const result=await transaction(s=>{

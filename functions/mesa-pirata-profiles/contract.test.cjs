@@ -4,7 +4,7 @@ const uid='mp-link-'+'1'.repeat(32),owner='legacy-owner',other='mp-link-'+'2'.re
 const session=id=>({uid:id,mesaPirataLink:true,firebase:{sign_in_provider:'custom'}});
 function store(){
  const rows={[uid]:{uid,role:'player',active:true}},grants={[uid]:{role:'player'}},names={},dir={},mint=[];let ownerHash=null;
- return {rows,grants,mint,dir,names,setMaster:h=>ownerHash=h,readOwner:async()=>owner,readMasterHash:async()=>ownerHash,readRecord:async id=>rows[id]&&{...rows[id]},readGrant:async id=>grants[id],sign:async(id,claims)=>{mint.push([id,claims]);return 'fake-'+id},
+ return {rows,grants,mint,dir,names,setMaster:h=>ownerHash=h,setMasterPasswordCAS:async(uid,old,next)=>{if(uid!==owner||old!==ownerHash)return false;ownerHash=next;return true},readOwner:async()=>owner,readMasterHash:async()=>ownerHash,readRecord:async id=>rows[id]&&{...rows[id]},readGrant:async id=>grants[id],sign:async(id,claims)=>{mint.push([id,claims]);return 'fake-'+id},
  createPlayerAtomic:async({uid:id,name,key})=>{if(names[key])return {existing:names[key]};names[key]=id;rows[id]={uid:id,role:'player',active:true};dir[id]={name,active:true};grants[id]={role:'player'};return {created:id}},
  setPasswordCAS:async(id,expected,next)=>{if(!rows[id]||(rows[id].passwordHash??null)!==expected)return false;rows[id].passwordHash=next;return true},
  renamePlayerAtomic:async(id,n)=>{if(!rows[id])return {};if(names[n.key]&&names[n.key]!==id)return {existing:names[n.key]};for(const k of Object.keys(names))if(names[k]===id)delete names[k];names[n.key]=id;dir[id]={name:n.name,active:true};return {renamed:true}}
@@ -46,4 +46,18 @@ test('only current master can rename/reset player; UID unchanged and no hidden f
  a.equal((await C.rename({perfil:uid,nome:'Novo'},session(owner),s)).status,200);
  a.deepEqual(C.publicProfiles(s.dir),[{id:'mestre',name:'Mestre'},{id:uid,name:'Novo'}]);
  a.equal((await C.resetPassword({perfil:uid},session(owner),s)).status,200);a.equal((await C.login({perfil:uid},s)).token,'fake-'+uid);
+});
+
+test('Mestre password changed by current owner only, old login denied, concurrent CAS wins once',async()=>{
+ const s=store();await s.setMaster(await C.hashPassword('ficticio-antigo'));
+ const body={senha:'ficticio-novo',senhaAtual:'ficticio-antigo'};
+ a.equal((await C.alterMasterPassword(body,session(uid),s)).status,403);
+ a.equal((await C.alterMasterPassword(body,{...session(owner),mesaPirataLink:false},s)).status,403);
+ a.equal((await C.alterMasterPassword({senha:'ficticio-novo'},session(owner),s)).status,400);
+ a.equal((await C.alterMasterPassword({...body,senhaAtual:'ficticio-incorreto'},session(owner),s)).status,401);
+ const result=await Promise.all([C.alterMasterPassword(body,session(owner),s),C.alterMasterPassword({...body,senha:'ficticio-outro'},session(owner),s)]);
+ a.equal(result.filter(x=>x.status===200).length,1);
+ a.equal((await C.login({perfil:'mestre',senha:'ficticio-antigo'},s)).status,401);
+ const winning=result[0].status===200?body.senha:'ficticio-outro';
+ a.equal((await C.login({perfil:'mestre',senha:winning},s)).status,200);
 });

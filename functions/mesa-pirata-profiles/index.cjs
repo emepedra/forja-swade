@@ -16,5 +16,5 @@ function services(){
  return proxy;
 }
 const origins=originSet(['https://mesa-pirata.web.app',...env('MP_ALLOWED_ORIGINS').split(',').map(x=>x.trim()).filter(Boolean)]);
-const facade={};for(const name of ['readDirectory','readOwner','readMasterHash','readRecord','readGrant','sign','verifyIdentity','createPlayerAtomic','setPasswordCAS','renamePlayerAtomic'])facade[name]=(...args)=>services()[name](...args);
-exports.mesaPirataProfiles=onRequest({region:'us-central1',serviceAccount:runtimeSA,minInstances:0,maxInstances:1,invoker:'private',concurrency:2,timeoutSeconds:25,memory:'256MiB',cors:false},handler({origins,services:facade}));
+const facade={};for(const name of ['readDirectory','readOwner','readMasterHash','readRecord','readGrant','sign','verifyIdentity','createPlayerAtomic','setPasswordCAS','setMasterPasswordCAS','renamePlayerAtomic'])facade[name]=(...args)=>services()[name](...args);
+exports.mesaPirataProfiles=onRequest({region:'us-central1',serviceAccount:runtimeSA,minInstances:0,maxInstances:1,invoker:'public',concurrency:2,timeoutSeconds:25,memory:'256MiB',cors:false},handler({origins,services:facade}));

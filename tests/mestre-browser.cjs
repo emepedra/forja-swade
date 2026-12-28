@@ -62,7 +62,19 @@ async function test(br,width,height){
  assert.equal(await loc('.ms-fg').textContent(),'Ponte não conectada nesta sala');
  assert.equal(await loc('.ms-pc').count(),6);
  assert.equal(await loc('#personagemWorkspace').isVisible(),false,'A criação deve ceder a tela ao Mestre');
+ assert.equal(await loc('.ms-pc.aberto').count(),0,'all cards initially collapsed');
  await shot('mesa');
+ // Regression: card opens in its visual row, displaced cards move without overlap.
+ const gridState=()=>page.evaluate(()=>[...document.querySelectorAll('.ms-mesa > .ms-pc')].map(e=>({id:e.querySelector('.ms-topo[data-ms="abre"]')?.dataset.id||'',row:e.style.getPropertyValue('--ms-grid-row'),col:e.style.getPropertyValue('--ms-grid-column'),top:e.offsetTop,left:e.offsetLeft,w:e.offsetWidth,h:e.offsetHeight})).filter(e=>e.id));
+ const before=await gridState();
+ if(!mobile){
+  const picked=before.find(c=>c.id==='p1');assert.ok(picked);
+  await click('.ms-pc .ms-topo[data-id=p1]');
+  const after=await gridState(),expanded=after.find(c=>c.id==='p1');assert.equal(expanded.row,picked.row);assert.match(expanded.col,/span 2$/);
+  for(let i=0;i<after.length;i++)for(let j=i+1;j<after.length;j++){const x=after[i],y=after[j];assert.ok(x.left+x.w<=y.left+1||y.left+y.w<=x.left+1||x.top+x.h<=y.top+1||y.top+y.h<=x.top+1,'grid overlap')}
+  await click('.ms-pc .ms-topo[data-id=p1]');
+  await click('.ms-pc .ms-topo[data-id=p0]');
+ } 
  if(mobile)await click('.ms-pc [data-id=p0]');
  await click('[data-id=p0][data-k=bennies][data-d="1"]');
  assert.equal(await loc('.ms-pc.aberto .ms-bene b').innerText(),'4');

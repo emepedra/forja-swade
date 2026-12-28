@@ -19,6 +19,7 @@ async function browserPage(width){
     else out={token:'header.claim.signature'};
    }else if(b.acao==='criar'){if(b.nome==='Ana'){status=409;out={error:'profile_exists',id:'mp-link-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'}}else{status=201;out={id:'new',token:'header.new.signature'}}}
    else if(b.acao==='proteger'){if(!options.headers.Authorization){status=403;out={error:'request_denied'}}else out={ok:true}}
+   else if(b.acao==='alterarSenhaMestre'){if(!options.headers.Authorization||b.senhaAtual!=='segredo123'){status=401;out={error:'invalid_credentials'}}else out={ok:true}}
    else if(b.acao==='resetar'){if(!options.headers.Authorization){status=403;out={error:'request_denied'}}else{protectedPlayer=false;out={ok:true}}}
    return {ok:status>=200&&status<300,status,json:async()=>out};
   };
@@ -83,4 +84,39 @@ test('ForjaAccess integration preserves custom session entry and does not consum
  assert.equal(await page.locator('#pirateLinkInput').count(),0);
  await page.locator('#pirateSignOut').click();await page.getByRole('button',{name:'Ana'}).waitFor();
  assert.equal(await page.evaluate(()=>ForjaAccess.isAllowed()),false);assert.equal(await page.evaluate(()=>denied),1);
+});
+
+for(const width of [390,1440])test('owner password change requires old plus confirmation and uses bearer '+width,async t=>{
+ const {browser,page}=await browserPage(width);t.after(()=>browser.close());await mount(page);
+ await page.evaluate(()=>ForjaRoomAccess.openPassword({client:roomClient,owner:true}));
+ await page.getByRole('heading',{name:'Alterar senha do Mestre'}).waitFor();
+ assert.equal(await page.locator('#room-current-password').getAttribute('required'),'');
+ await page.locator('#room-current-password').fill('segredo123');
+ await page.locator('#room-new-password').fill('segredo456');
+ await page.locator('#room-repeat-password').fill('segredo789');
+ await page.getByRole('button',{name:'Salvar senha'}).click();
+ assert.equal(await page.evaluate(()=>calls.filter(x=>x.b?.acao==='alterarSenhaMestre').length),0);
+ await page.locator('#room-repeat-password').fill('segredo456');
+ await page.getByRole('button',{name:'Salvar senha'}).click();
+ await page.getByText('Senha salva.').waitFor();
+ assert.deepEqual(await page.evaluate(()=>calls.at(-1)),{method:'POST',b:{acao:'alterarSenhaMestre',senha:'segredo456',senhaAtual:'segredo123'},auth:true});
+ assert.equal(await page.locator('#room-current-password').inputValue(),'');
+ assert.equal(await page.locator('#room-new-password').inputValue(),'');
+ assert.equal(await page.locator('#room-repeat-password').inputValue(),'');
+});
+test('ForjaAccess exposes distinct master password action only for current owner',async t=>{
+ const {browser,page}=await browserPage(1440);t.after(()=>browser.close());
+ await page.evaluate(()=>{
+   const nav=document.createElement('nav'),tab=document.createElement('button');tab.id='tabNavios';nav.append(tab);document.body.append(nav);
+   window.fetch=mockFetch;
+   const auth={currentUser:{uid:'owner-demo',getIdToken:async()=> 'id-token'},onAuthStateChanged(cb){cb(this.currentUser)}};
+   const db={ref(p){return{once:async()=>({val:()=>p.endsWith('/ownerReady')}),on(_,cb){cb({val:()=>p.endsWith('/ownerReady')?true:null})},off(){}}}};
+   window.ForjaNavalSync={connectAuth:async()=>({auth,db}),takeAccessLink:()=>null,isLinkUser:async()=>true};
+ });
+ await page.addScriptTag({path:path.join(base,'access.js')});
+ await page.evaluate(()=>ForjaAccess.start({accessEndpoint:'https://mesa-pirata-agghhhh.web.app/api/mesa-pirata/acesso'}));
+ await page.waitForFunction(()=>window.ForjaAccess.isOwner());
+ await page.getByRole('button',{name:'Alterar senha',exact:true}).click();
+ await page.getByRole('heading',{name:'Alterar senha do Mestre'}).waitFor();
+ assert.equal(await page.locator('#room-current-password').getAttribute('required'),'');
 });

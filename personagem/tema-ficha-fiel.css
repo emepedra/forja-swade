@@ -116,8 +116,8 @@ body.forja-em-jogo[data-tema="fantasia"] #personagemWorkspace{background-image:l
 #emJogo.ej-fiel .ej-stat-title{overflow-wrap:normal;word-break:normal;white-space:nowrap;font-size:clamp(11px,.98vw,14px);gap:3px}
 #emJogo.ej-fiel .ej-mark{font-size:14px}
 #emJogo.ej-fiel .ej-trait-label i{font-family:"Segoe UI Symbol",Georgia,serif}
-body.forja-em-jogo:not(.naval-active)>header button:not(.primary){color:#49321e;background:#f4e5c6;border-color:#9e7d49}
-body.forja-em-jogo:not(.naval-active)>footer{color:#593b24;background:#e3cba6;border-color:#936e42}
+body.forja-em-jogo:not(.naval-active)>header button:not(.primary){color:#382515;background:#f4e5c6;border-color:#9e7d49}
+body.forja-em-jogo:not(.naval-active)>footer{color:#3a2b1d;background:#eee1c5;border-color:#936e42}
 @media(max-width:790px){
  #emJogo.ej-fiel .ej-resource h3{font-size:12px}
  #emJogo.ej-fiel .ej-stat-title{font-size:11.5px}
