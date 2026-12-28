@@ -65,7 +65,7 @@ function createFG({catalog,races,powers,gear}){
   return {list:'weaponlist',f:[...same.map(x=>x[0]==='carried'?['carried','number',2]:x),['isequipment','number',1],['traittype','string',weaponKind(g)],['damage','string',st.DANO.replace(/^\d+–/,'').replace(/For/g,'Str')],['armorpiercing','number',parseInt(st.PA)||0],['range','string',st['DIST.']||''],['rof','string',st.CDT||''],['shots','number',parseInt(st.TIROS)||0],['minstr','string',st['FORÇA MIN.']||st['FOR. MIN.']||''],['cost','string',money(g.price)],['notes','string',info]]};
  }
 
- // O que o FG deve ter. way: both = os dois lados mudam; out = so a Forja manda; delta = numero calculado, que o FG tambem ajusta com bonus.
+ // O que o FG deve ter. way: both = os dois lados mudam; out = so a Forja manda; conta = numero que o FG calcula sozinho; so vai no arquivo XML.
  function wanted(flat){
   const s=sheet(flat),n=numbers(s),w={},put=(key,v,way,where)=>{w[key]={v,way,...where}};
   const scalar=(key,v,way,...set)=>put(key,v,way,{set}),item=(key,v,way,list,f)=>put(key,v,way,{list,f});
@@ -74,7 +74,7 @@ function createFG({catalog,races,powers,gear}){
   const notes=[s.concept,s.background].filter(Boolean).join('\n\n');scalar('notes',notes||null,'both',['notes','string',notes]);
   if(flat.advances!=null)scalar('advances',Number(flat.advances)||0,'out',['advances','number',Number(flat.advances)||0]);
   for(const [pt,en] of Object.entries(ATTRS)){const v=s.attrs[pt]||4;scalar('attrs/'+pt,v,'both',[en,'dice',die(v)],[en+'Mod','number',mod(v)])}
-  for(const k of ['size','armor','parry','toughness','pace']){scalar('calc/'+k,n[k],'delta',[k,'number',n[k]]);scalar('bonus/'+k,n.extra[k],'out',['bonus.'+k,'number',n.extra[k]])}
+  for(const k of ['size','armor','parry','toughness','pace']){scalar('calc/'+k,n[k],'conta',[k,'number',n[k]]);scalar('bonus/'+k,n.extra[k],'out',['bonus.'+k,'number',n.extra[k]])}
   scalar('calc/run',n.run,'out',['rundie','dice',die(n.run)]);
   if(n.rules)scalar('wealth',n.wealth,n.play?'both':'out',['wealth.wealth','dice',die(n.wealth)],['wealth.wealthMod','number',mod(n.wealth)],['deadbroke','number',n.wealth?0:1]);
   if(!n.play)item('coins',n.funds,'out','coins',[['name','string','$'],['amount','number',n.funds]]);
@@ -101,7 +101,6 @@ function createFG({catalog,races,powers,gear}){
   const at=(key,v)=>{got[key]={v}};
   at('name',raw.name||null);at('notes',raw.notes||null);at('race',raw.race||null);
   for(const [pt,en] of Object.entries(ATTRS))at('attrs/'+pt,!raw[en]?null:trait(raw[en],num(raw[en+'Mod'])));
-  for(const k of ['size','armor','parry','toughness','pace'])at('calc/'+k,num(raw[k]));
   if(raw['wealth.wealth'])at('wealth',num(raw.deadbroke)?0:trait(raw['wealth.wealth'],num(raw['wealth.wealthMod'])));
   for(const x of items){
    const gearList=['invlist','weaponlist','armorlist'].includes(x.list);let key=x.tag;
@@ -141,19 +140,19 @@ function createFG({catalog,races,powers,gear}){
   const cut=photo.indexOf('!'),text=cut<0?photo:photo.slice(0,cut),baseText=cut<0?'':photo.slice(cut+1);
   const base=readBase(baseText),want=wanted(flat),got=read(text,want,base),next={},lines=[],set={},wrote={};let conflict=false;
   const known=base?{...base}:null;if(known)for(const [k,v] of Object.entries(written))if(v===null)delete known[k];else known[k]=v;
-  const write=(key,w,g,only)=>{
+  const write=(key,w,g)=>{
    if(!w){if(g?.node)lines.push('X~'+g.node);return}
-   if(w.set){for(const x of only||w.set)lines.push('S~'+x[0]+'~'+x[1]+'~'+enc(x[2]));return}
+   if(w.set){for(const x of w.set)lines.push('S~'+x[0]+'~'+x[1]+'~'+enc(x[2]));return}
    // Guardar ou empunhar e escolha feita no FG: so vai na criacao do item.
    const f=key==='arcano'&&!g?[...w.f,['powerpoints','number',w.f.find(x=>x[0]==='powerpointsmax')[2]]]:g?.node?w.f.filter(x=>x[0]!=='carried'):w.f;
    lines.push('I~'+(g?.node?g.node.split('/')[0]:w.list)+'~'+(g?.node?'#'+g.node.split('/')[1]:'')+'~'+enc(key)+'~'+f.map(field).join(';'));
   };
   for(const key of new Set([...Object.keys(want),...Object.keys(got),...Object.keys(base||{})])){
    const w=want[key],g=got[key],way=w?.way||(/^(raca\/|calc\/|arcano$|coins$|race$|wildcard$|advances$)/.test(key)?'out':'both'),f=w?mark(w.v):null,b=known?known[key]??null:null;
+   if(way==='conta')continue;
    if(way!=='both'){
     if(w)next[key]=f;if(known&&f===b)continue;
-    if(way==='delta'){const v=w.set[0],now=g?.v||0,to=known&&b!==null?now+w.v-Number(b):key==='calc/pace'&&now>0&&!known?now:w.v;if(to!==now)write(key,w,g,[[v[0],v[1],to]])}
-    else if(w||b!==null)write(key,w,g);
+    if(w||b!==null)write(key,w,g);
     continue;
    }
    const now=mark(g?.v);

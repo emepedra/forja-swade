@@ -4,7 +4,7 @@
 local SCALARS = {
 	"name", "race", "notes", "advances", "deadbroke",
 	"agility", "agilityMod", "smarts", "smartsMod", "spirit", "spiritMod", "strength", "strengthMod", "vigor", "vigorMod",
-	"size", "armor", "parry", "toughness", "pace", "rundie", "wealth.wealth", "wealth.wealthMod",
+	"rundie", "wealth.wealth", "wealth.wealthMod",
 };
 -- Lista e o campo que vai no retrato alem do nome.
 local LISTS = {
@@ -98,37 +98,73 @@ local function put(node, sPath, sType, sValue)
 	end
 end
 
--- Ao abrir a ficha, o ruleset refaz estes numeros: a conta do livro mais as linhas de "bonuslist".
--- O que a Forja soma por fora (vantagens, raca, armadura) fica em uma linha chamada "Forja".
+-- Tamanho, armadura, Movimentacao, Aparar e Resistencia: o ruleset refaz a conta ao abrir a ficha,
+-- do livro mais as linhas ligadas em "bonuslist". O que a Forja soma por fora (vantagens, raca, armadura)
+-- fica em uma linha chamada "Forja", e recount faz a mesma conta com a ficha fechada.
 local BONUS = { size = true, armor = true, pace = true, parry = true, toughness = true };
 
-local function setBonus(node, sStat, sName, fValue)
-	local nodeList, nodeRow = DB.createChild(DB.createChild(node, "bonuslist"), sStat), nil;
+local function bonusList(node, sStat)
+	return DB.createChild(DB.createChild(node, "bonuslist"), sStat);
+end
+
+local function setBonus(node, sStat, sName, nValue)
+	local nodeList, nodeRow = bonusList(node, sStat), nil;
 	for _, child in pairs(DB.getChildren(nodeList) or {}) do
 		if DB.getValue(child, "name", "") == sName then
 			nodeRow = child;
 		end
 	end
-	local nOld = nodeRow and DB.getValue(nodeRow, "bonus", 0) or 0;
-	local nNew = fValue(nOld);
-	if nNew ~= 0 then
+	if nValue ~= 0 then
 		nodeRow = nodeRow or DB.createChild(nodeList);
 		DB.setValue(nodeRow, "name", "string", sName);
 		DB.setValue(nodeRow, "readonly", "number", 1);
 		DB.setValue(nodeRow, "enabled", "number", 1);
-		DB.setValue(nodeRow, "bonus", "number", nNew);
+		DB.setValue(nodeRow, "bonus", "number", nValue);
 	elseif nodeRow then
 		DB.deleteNode(nodeRow);
 	end
-	return nNew - nOld;
 end
 
-local function putBonus(node, sStat, n)
-	local nDelta = setBonus(node, sStat, "Forja", function() return n; end);
-	-- Com a ficha fechada o ruleset nao leva a armadura para a Resistencia.
-	if sStat == "armor" and nDelta ~= 0 then
-		local nArmor = DB.getValue(node, "armor", 0);
-		setBonus(node, "toughness", "[Armor]", function(nOld) return nOld == nArmor and nOld or nOld + nDelta; end);
+local function bonus(node, sStat)
+	local n = 0;
+	for _, child in pairs(DB.getChildren(bonusList(node, sStat)) or {}) do
+		if DB.getValue(child, "enabled", 0) == 1 then
+			n = n + DB.getValue(child, "bonus", 0);
+		end
+	end
+	return n;
+end
+
+local function half(node, sDice, sMod)
+	local t = DB.getValue(node, sDice);
+	local sDie = type(t) == "table" and (type(t[1]) == "table" and t[1].type or t[1]) or "d4";
+	return math.floor(((tonumber(tostring(sDie):match("d(%d+)")) or 4) + DB.getValue(node, sMod, 0)) / 2);
+end
+
+local function recount(node)
+	local nArmor, nFighting = bonus(node, "armor"), 0;
+	if ArmorManager and ArmorManager.isTorsoArmor then
+		for _, child in pairs(DB.getChildren(node, "armorlist") or {}) do
+			if DB.getValue(child, "carried", 0) == 2 and ArmorManager.isTorsoArmor(child) then
+				nArmor = nArmor + DB.getValue(child, "protection", 0);
+			end
+		end
+	end
+	for _, child in pairs(DB.getChildren(node, "skills") or {}) do
+		if DB.getValue(child, "name", ""):lower() == "fighting" then
+			nFighting = half(child, "skill", "skillmod");
+		end
+	end
+	setBonus(node, "toughness", "[Armor]", nArmor);
+	local tNew = {
+		size = bonus(node, "size"), armor = nArmor, pace = math.max(0, 6 + bonus(node, "pace")),
+		parry = math.max(1, 2 + nFighting + bonus(node, "parry")),
+		toughness = math.max(1, 2 + half(node, "vigor", "vigorMod") + bonus(node, "toughness")),
+	};
+	for sStat, n in pairs(tNew) do
+		if DB.getValue(node, sStat, 0) ~= n then
+			DB.setValue(node, sStat, "number", n);
+		end
 	end
 end
 
@@ -173,7 +209,7 @@ local function applyLine(node, sLine)
 		local sStat = sPath:match("^bonus%.(%w+)$");
 		if sStat then
 			if BONUS[sStat] then
-				putBonus(node, sStat, tonumber(decode(sValue)) or 0);
+				setBonus(node, sStat, "Forja", tonumber(decode(sValue)) or 0);
 			end
 		elseif allowed(sPath) then
 			put(node, sPath, sType, sValue);
@@ -195,6 +231,7 @@ local function applyLine(node, sLine)
 	end
 	local sBase = sLine:match("^B~(.*)$");
 	if sBase then
+		recount(node);
 		DB.setValue(node, "mesapirata.campos", "string", sBase);
 	end
 end

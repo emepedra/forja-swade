@@ -44,7 +44,7 @@ Nomes lidos no ruleset SavageWorlds e na campanha de teste, em 28/12/2026. A tab
 | Riqueza depois de finalizar | `wealth.wealth`, `deadbroke` | os dois |
 | Item do FG que a Forja não conhece | qualquer uma das listas | os dois, como texto em "Do Fantasy Grounds" |
 | Raça e o que vem dela, fundos da criação, Antecedente Arcano | `race`, `special`, `coins`, `arcanebackgrounds` | só a Forja |
-| Movimentação, Aparar, Resistência, Armadura, Tamanho, corrida | `pace`, `parry`, `toughness`, `armor`, `size`, `rundie` | calculados pela Forja; um ajuste feito no FG fica no FG |
+| Movimentação, Aparar, Resistência, Armadura, Tamanho, corrida | `pace`, `parry`, `toughness`, `armor`, `size`, `rundie` | o FG faz a conta do livro; o que a Forja soma por fora (vantagens, raça, armadura) fica na linha "Forja" da lista de bônus. Um bônus criado pelo mestre no FG fica no FG |
 
 - Cada item leva a chave da Forja no campo `forja`. Item posto pelo mestre é reconhecido pelo registro do livro ou pelo nome, em inglês ou português.
 - Se os dois lados mudarem o mesmo campo, vale o FG, e a ficha anterior fica em Versões.
