@@ -6,7 +6,7 @@
 
 **27/12/2026 · Entrevista de direção de arte · Decisões 01 a 08 registradas**
 
-Pedra quer definir a experiência antes de alterar o site. A leitura local no iPhone e o acesso privado no notebook passaram. A prova de internet está documentada no fim. A integração definitiva ainda está em aberto. Leia a decisão 08 e o roteiro no fim. Faça uma pergunta por vez, em português, e espere a resposta. As decisões deste documento descrevem o que se pretende construir. A interface temática ainda não foi implementada.
+Pedra quer definir a experiência antes de alterar o site. Pedra confirmou o contador no iPhone pela rede local, no notebook pelo Tailscale e pela internet via Firebase. O ensaio de internet foi encerrado. A integração definitiva ainda está em aberto. Leia a decisão 08 e o roteiro no fim. Faça uma pergunta por vez, em português, e espere a resposta. As decisões deste documento descrevem o que se pretende construir. A interface temática ainda não foi implementada.
 
 Para continuar em outra ferramenta, use a branch `mesa-pirata` de `emepedra/forja-swade`. Antes de editar, confira a versão mais recente deste arquivo e as mudanças de outras frentes. Acrescente as decisões com data e número, atualize o ponto de retomada e preserve a sequência das revisões. Quando uma escolha mudar, indique qual entrada ela substitui. Diferencie respostas de Pedra, sugestões das IAs e resultados testados.
 
@@ -136,11 +136,11 @@ Pedra autorizou um canal separado por um dia, só com o contador fictício. O na
 
 - A página e o código publicados foram conferidos pelo Olimpo e coincidiram com os arquivos locais. A tela Google abriu depois de usar o endereço de retorno já configurado no projeto. Pedra autorizou a inclusão de um único domínio temporário no Auth e pediu a retirada no fim do teste. As regras, o cliente OAuth e os sites principais foram preservados.
 - Em simulação, o painel de retomada enviou dano e cura sem duplicar, recusou sala ou jogador diferente e preservou uma alteração concorrente. O leitor em tela pequena acompanhou 0 → 1 → 2 → 1 e ocultou o número ao perder a conexão com o banco.
-- **Leitura autenticada ao vivo pela internet pendente.** A ponte local mudou de 1 para 0 sem confirmação recente do painel original. O painel de retomada aguarda o login do mestre. **O último total salvo, sozinho, não comprova sincronização.**
+- **Confirmação de Pedra em 27/12/2026, às 22h08 de Brasília, repassada por Stella.** O contador funcionou pela internet via Firebase. A confirmação de SSH do notebook foi independente. O leitor HTTPS consulta diretamente o banco.
+- **Verificação técnica.** O número da revisão da ponte passou de 33 para 39. Nas duas leituras finais o FG marcou 0 e o painel de envio indicou 0 confirmado pelo Firebase nos últimos 15 segundos. Não houve observação independente da sequência completa de dano e cura na tela remota. A sequência da prova local e as simulações estão registradas separadamente.
+- **Encerramento.** A entrada temporária estava presente antes e ausente depois da retirada no Firebase Auth. A comparação das listas preservou todos os demais domínios e a consulta pública do projeto confirmou a ausência. O painel de envio da prova de internet foi desligado. A ponte e o espelho privado anteriores foram preservados. O canal estático expira em 28/12/2026 às 21h57 de Brasília. A retirada da entrada não encerra sessões já autenticadas.
 - A pasta local `internet` inclui o guia e os testes. O painel inicial cria a sala, o de retomada exige a ficha fictícia existente. Evitar dois envios simultâneos. Se o PC parar, o leitor ainda pode indicar o último estado salvo. Para a ficha definitiva, indicar também se o mestre continua conectado.
 
 ### Ponto de retomada
-
-Na prova de internet, confirmar o login no PC e no leitor. Observar dano e cura na ficha de teste, com confirmação recente no PC e os mesmos números no dispositivo externo. Ao encerrar, retirar apenas o domínio temporário e conferir os demais.
 
 Definir com Pedra como levar a leitura autenticada à própria ficha, sem depender da rede do mestre para exibir o contador. Preservar o FG como fonte dos ferimentos e evitar o envio de valores antigos por `syncPersonal`. A função `permit` em [naval/panel.js](../naval/panel.js) prioriza a campanha sobre o convite. Não usar a campanha para testes. Antes de ampliar para outros recursos, validar vínculo entre ficha e jogador, reconexão, dano com absorção e incapacitação.
