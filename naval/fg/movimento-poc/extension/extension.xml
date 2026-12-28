@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root version="3.0">
+ <properties><name>Mesa Pirata - Movimento POC</name><version>0.1</version><author>Mesa Pirata</author><description>Ensaio local separado de movimento nativo em mapas. Ativar no chat somente na campanha de teste.</description><ruleset><name>SavageWorlds</name></ruleset></properties>
+ <base><script name="MesaPirataMovimento" file="scripts/mesa_pirata_movimento.lua"/></base>
+</root>
