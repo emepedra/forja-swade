@@ -7,13 +7,13 @@ const CODE='ab'.repeat(16),sword='armas-de-combate-corpo-a-corpo-medievais-adaga
 const flat=(over={})=>{const s=R.initialSheet();for(const [k,v] of Object.entries({name:'Ana Bonny',concept:'Capitã',background:'Filha do mar.',edges:{sorte:'free'},hinds:{fobia:2},inventory:{[sword]:2},...over}))s[k]=v&&typeof v==='object'&&!Array.isArray(v)?{...s[k],...v}:v;return {characterId:CODE,...X.flatten(s)}};
 // Lua real, ponte real e a mesma conta do painel, com a ficha da conta em memoria.
 async function game(t,start=flat()){
- const b=createBridge({hold:20,limit:300});await new Promise(r=>b.server.listen(0,'127.0.0.1',r));const port=b.server.address().port,m={flat:start,sets:[],written:{},conflicts:0,stuck:0};
+ let closing=false,asyncError=null;const pending=new Set();const b=createBridge({hold:20,limit:300});await new Promise(r=>b.server.listen(0,'127.0.0.1',r));const port=b.server.address().port,m={flat:start,sets:[],written:{},conflicts:0,stuck:0};
  const post=(url,body)=>new Promise((ok,no)=>{const r=http.request({host:'127.0.0.1',port,path:url,method:'POST',agent:false,headers:{Host:'localhost:'+port,Origin:'http://localhost:'+port,'Content-Type':'application/json'}},x=>{x.resume();x.on('end',()=>x.statusCode===200?ok():no(Error(url+' '+x.statusCode)))});r.on('error',no);r.end(JSON.stringify(body))});
  const work=async()=>{const p=m.photo;if(!p)return;let plan=fg.plan(m.flat,p.text,{written:m.written});m.last=plan;
   if(Object.keys(plan.set).length){if(plan.conflict)m.conflicts++;m.sets.push(plan.set);m.flat=X.apply(m.flat,plan.set);Object.assign(m.written,plan.wrote);plan=fg.plan(m.flat,p.text,{written:m.written})}
   await post('/ordens',{id:p.id,hash:p.hash,lines:plan.lines.length||plan.changed?[...plan.lines,'B~'+plan.base]:[]})};
- await new Promise(ok=>{m.es=http.get({host:'127.0.0.1',port,path:'/eventos',agent:false,headers:{Host:'localhost:'+port}},r=>{let buf='';r.setEncoding('utf8');r.on('error',()=>{});r.on('data',async d=>{buf+=d;let i;while((i=buf.indexOf('\n\n'))>=0){const e=buf.slice(0,i);buf=buf.slice(i+2);if(e.startsWith('event: teimosa'))m.stuck++;if(!e.startsWith('event: ficha'))continue;m.photo=JSON.parse(e.split('data: ')[1]);await work()}});ok()})});
- t.after(()=>{m.es.destroy();b.server.close();b.server.closeAllConnections()});
+ await new Promise(ok=>{m.es=http.get({host:'127.0.0.1',port,path:'/eventos',agent:false,headers:{Host:'localhost:'+port}},r=>{let buf='';r.setEncoding('utf8');r.on('error',()=>{});r.on('data',async d=>{buf+=d;let i;while((i=buf.indexOf('\n\n'))>=0){const e=buf.slice(0,i);buf=buf.slice(i+2);if(e.startsWith('event: teimosa'))m.stuck++;if(!e.startsWith('event: ficha'))continue;m.photo=JSON.parse(e.split('data: ')[1]);if(closing)continue;const job=work().catch(err=>{if(!closing||!['ECONNRESET','EPIPE'].includes(err.code))asyncError=err});pending.add(job);await job;pending.delete(job)}});ok()})});
+ t.after(async()=>{closing=true;m.es.destroy();await Promise.allSettled([...pending]);b.server.close();b.server.closeAllConnections();if(asyncError)throw asyncError});
  await post('/vinculos',{links:[]});await post('/valores',{online:true,players:{}});await post('/fichas',{create:[CODE],tags:[]});
  const w=Sim.world(port,[]);w.command('on');m.w=w;m.post=post;m.work=work;
  m.settle=async(n=9)=>{for(let i=0;i<n;i++){await w.turn();await new Promise(r=>setTimeout(r,3))}};

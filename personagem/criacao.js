@@ -10,7 +10,7 @@ const remember=()=>{try{localStorage.setItem(KEY,JSON.stringify(memory))}catch{}
 const store=()=>{try{localStorage.setItem(sheetKey,JSON.stringify(S))}catch{}};
 const plural=(n,one,many)=>n+' '+(n===1?one:many),level=v=>v===2?'Maior':'Menor';
 const BUDGET=['points-exceeded','free-edges-exceeded'];
-let shell=null,shown=false,ready=null,last=null,raceError=null,search={},moved=false,blockedOpen=false;
+let shell=null,shown=false,ready=null,last=null,raceError=null,search={},moved=false,blockedOpen=false,returnSpot=null;
 
 // Primeira versão da Mesa Pirata: raça humana automática; reabra esta configuração em uma atualização futura.
 const RACE_SELECTION_ENABLED=false;
@@ -30,7 +30,15 @@ function place(){if(memory.ficha!==S.characterId){memory.ficha=S.characterId;mem
 function go(id){memory.etapa=id;memory.vistas=[...new Set([...(memory.vistas||[]),id])];raceError=null;search={};ForjaTrilhas.leave();moved=true;remember();render()}
 
 const active=()=>!ForjaFicha.viewing()&&(ready===S.characterId||S.phase!=='play'&&memory.modo!=='ficha');
-function mode(guided){memory.modo=guided?'guiada':'ficha';ready=null;moved=true;remember();render();if(!guided){renderGraph();fit()}}
+function mode(guided){
+ if(!guided&&active()&&S.phase==='creation')returnSpot={id:S.characterId,step:memory.etapa,scroll:part('corpo')?.scrollTop||0};
+ memory.modo=guided?'guiada':'ficha';ready=null;moved=true;remember();render();
+ if(!guided){renderGraph();fit();$('voltarCriacao')?.focus({preventScroll:true})}
+ else if(active()){
+  if(returnSpot?.id===S.characterId&&returnSpot.step===memory.etapa)part('corpo').scrollTop=returnSpot.scroll;
+  part('corpo').querySelector('h2')?.focus({preventScroll:true});returnSpot=null;
+ }
+}
 
 // Pendencias por etapa. Pontos de complicacao sobrando se gastam em Vantagens.
 function issues(){
@@ -44,12 +52,15 @@ const why=text=>make('p',{className:'criacao-motivo',textContent:text});
 
 function build(){
  shell=make('section',{id:'criacao',aria:{label:'Criação guiada'}},
-  make('div',{className:'criacao-topo'},make('div',{id:'criacaoConta'}),button('completa','Abrir ficha completa',()=>mode(false))),
+  make('div',{className:'criacao-topo'},make('div',{id:'criacaoConta'}),ForjaFicha.advancedFiles()),
   make('nav',{className:'criacao-passos',aria:{label:'Etapas da criação'}}),
   make('div',{className:'criacao-saldo',aria:{role:'status'}}),
   make('div',{className:'criacao-corpo'}),
   make('div',{className:'criacao-rodape'}));
  const main=$('personagemWorkspace');main.prepend(shell);
+ // A volta precisa estar fora do menu Arquivos (recolhido no celular) e fora de qualquer painel que sobreponha o mapa.
+ const back=make('div',{id:'voltarCriacaoBar',hidden:true},make('button',{id:'voltarCriacao',type:'button',className:'primary',textContent:'← Voltar à criação guiada',onclick:()=>mode(true)}));
+ document.querySelector('header').after(back);
  // O catalogo e aberto pelos dois modos, entao nao pode ficar dentro do painel escondido.
  main.append($('catalogDialog'),$('budgetDialog'));
  $('fileActions').prepend(make('button',{id:'abrirCriacao',type:'button',className:'primary',textContent:'Criação guiada',onclick:()=>mode(true)}));
@@ -66,12 +77,14 @@ function render(){
  if(ready&&(ready!==S.characterId||S.phase!=='play'))ready=null;
  last={phase:S.phase,id:S.characterId};
  const on=active();$('abrirCriacao').hidden=on||S.phase==='play'||!!ForjaFicha.viewing();
+ $('voltarCriacaoBar').hidden=on||S.phase!=='creation'||!!ForjaFicha.viewing();
+ if(returnSpot&&returnSpot.id!==S.characterId)returnSpot=null;
  const account=$('fichaConta'),extras=$('fichaExtras');
  if(on!==shown){shown=on;document.body.classList.toggle('criando',on);shell.hidden=!on;moved=on}
  if(account){if(on&&account.parentNode!==$('criacaoConta'))$('criacaoConta').append(...[account,extras].filter(Boolean));if(!on&&account.parentNode===$('criacaoConta'))document.querySelector('#sheetPanel .sheet-heading').after(...[account,extras].filter(Boolean))}
  shell.hidden=!on;if(!on)return;
  const f=document.activeElement,focus=shell.contains(f)&&f.dataset.k?{k:f.dataset.k,at:f.selectionStart}:null,body=part('corpo'),top=body.scrollTop;
- shell.querySelector('[data-k=completa]').hidden=!!ready;if(ready)drawReady();else draw();
+ if(ready)drawReady();else draw();
  if(moved){moved=false;body.scrollTop=0;part('passos').querySelector('[aria-current]')?.scrollIntoView({block:'nearest',inline:'center'});if(focus)body.querySelector('h2')?.focus({preventScroll:true});return}
  body.scrollTop=top;
  if(focus){const n=[...shell.querySelectorAll('[data-k]')].find(n=>n.dataset.k===focus.k);if(n){(n.disabled&&[...(n.parentNode?.querySelectorAll('button')||[])].find(b=>!b.disabled)||n).focus({preventScroll:true});if(focus.at!=null)try{n.setSelectionRange(focus.at,focus.at)}catch{}}}
@@ -236,7 +249,7 @@ function drawReview(b,list){
 function drawReady(){
  part('passos').replaceChildren();part('saldo').replaceChildren();
  part('corpo').replaceChildren(make('div',{className:'criacao-largura criacao-pronto'},make('h2',{textContent:'Personagem pronto'+(S.name?': '+S.name:''),tabIndex:-1}),make('p',{className:'criacao-ajuda',textContent:'Agora mande a ficha para o mestre importar no Fantasy Grounds.'}),
-  button('exportar','Exportar para Fantasy Grounds',()=>ForjaFicha.exportFG(),{className:'primary criacao-inteiro'}),button('json','Baixar uma cópia (JSON)',()=>$('export').click(),{className:'criacao-inteiro'}),button('pdf','Salvar em PDF',()=>$('pdfSheet').click(),{className:'criacao-inteiro'}),stats()));
+  button('exportar','Exportar para Fantasy Grounds',()=>ForjaFicha.exportFG(),{className:'primary criacao-inteiro'}),stats()));
  part('rodape').replaceChildren(make('span'),button('ficha','Abrir a ficha',()=>{ready=null;render();renderGraph();fit()},{className:'primary'}));
 }
 return {render,go,mode,active};

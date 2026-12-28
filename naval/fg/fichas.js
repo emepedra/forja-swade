@@ -2,14 +2,15 @@
 window.PonteFichas=(function(){
 'use strict';
 const X=ForjaSheet,GAP=350;
-let t=null,FG=null,docs={},photos={},written={},busy={},timers={},sentFichas='';
+let t=null,FG=null,docs={},photos={},written={},busy={},timers={},sentFichas='',promoting=new Set();
 const cid=uid=>docs[uid]?.fields?.characterId,active=uid=>!!docs[uid]?.fields&&docs[uid].meta?.active!==false;
 // O personagem do FG daquela ficha. Uma copia feita no FG leva o mesmo codigo; vale a vinculada ou a mais antiga.
-function sheetOf(uid){const all=t.sheets().filter(s=>s.ficha&&s.ficha===cid(uid));return all.find(s=>t.links().some(l=>l.id===s.id&&l.uid===uid))||all[0]}
+function sheetOf(uid){const all=t.sheets().filter(s=>s.ficha&&s.ficha===cid(uid));return all.find(s=>t.links().some(l=>l.id===s.id&&l.uid===uid))||all.find(s=>!t.links().some(l=>l.id===s.id))}
 const linked=(id,uid)=>t.links().some(l=>l.id===id&&l.uid===uid),uidOf=id=>Object.keys(docs).find(u=>active(u)&&sheetOf(u)?.id===id&&linked(id,u));
 // Desvinculada de proposito: nao volta sozinha.
 const looseKey=()=>'mesa-pirata-fg-soltas:'+t.room,loose=()=>{try{return JSON.parse(localStorage.getItem(looseKey()))||[]}catch{return []}};
-const wants=uid=>{const f=docs[uid].fg||{};return (f.go||0)>(f.made||0)&&active(uid)};
+const requested=uid=>{const d=docs[uid],f=d?.fg||{};return active(uid)&&f.asked>0&&f.requestedCharacterId===cid(uid)&&/^[a-f0-9]{32}$/.test(cid(uid))};
+const wants=uid=>{const f=docs[uid].fg||{};return (f.go||0)>(f.made||0)&&active(uid)&&(!f.requestedCharacterId||f.requestedCharacterId===cid(uid))};
 const ref=uid=>t.db.ref('forjaNaval/sheets/'+t.room+'/'+uid);
 const failed=e=>t?.warn(/permission/i.test(e.code||e.message)?'Esta conta não pode alterar a ficha desse jogador.':'Não sincronizei a ficha: '+e.message);
 
@@ -17,15 +18,23 @@ function watch(uid){
  if(docs[uid])return;const d=docs[uid]={stops:[]};
  for(const k of ['fields','meta','fg']){const r=ref(uid).child(k),f=s=>{d[k]=s.val();refresh()};r.on('value',f,()=>{});d.stops.push(()=>r.off('value',f))}
 }
+function promote(uid){
+ const d=docs[uid],f=d.fg||{};if(!requested(uid)||f.error||f.asked<=(f.go||0)||promoting.has(uid)||!t.online()||!t.alive?.())return;
+ const ctx=t,character=cid(uid),asked=f.asked;promoting.add(uid);
+ ref(uid).child('fg/go').transaction(old=>t===ctx&&cid(uid)===character&&docs[uid]?.fg?.asked===asked&&(old||0)<asked?asked:undefined).catch(failed).finally(()=>{promoting.delete(uid)});
+}
 function refresh(){
  if(!t)return;for(const u of Object.keys(t.players()))watch(u);
  const create=[],tags=[];
  for(const uid of Object.keys(docs)){
-  if(!active(uid))continue;const s=sheetOf(uid),link=t.links().find(l=>l.uid===uid);
+  if(!active(uid)||!t.players()[uid])continue;const character=cid(uid),d=docs[uid],f=d.fg||{};if(!/^[a-f0-9]{32}$/.test(character))continue;
+  const duplicate=Object.keys(docs).some(u=>u!==uid&&active(u)&&cid(u)===character)||t.sheets().some(s=>s.ficha===character&&t.links().some(l=>l.id===s.id&&l.uid!==uid));
+  if(duplicate){if(requested(uid)&&!f.error&&t.online())ref(uid).child('fg/error').set('identidade').catch(failed);continue}
+  promote(uid);const s=sheetOf(uid),link=t.links().find(l=>l.uid===uid);
   // O jogador trocou de ficha: o personagem antigo fica no FG, solto, e o novo pode ser importado.
   if(!s&&link){const x=t.sheets().find(y=>y.id===link.id);if(x?.ficha)return t.unlink(link.id)}
   if(!s){if(link){const x=t.sheets().find(y=>y.id===link.id);if(x&&!x.ficha)tags.push({id:x.id,ficha:cid(uid)})}else if(wants(uid))create.push(cid(uid));continue}
-  if(wants(uid)||!docs[uid].fg?.made)ref(uid).child('fg/made').set(t.stamp).catch(failed);
+  if((!f.requestedCharacterId||f.requestedCharacterId===character)&&(wants(uid)||!f.made))ref(uid).child('fg/made').set(t.stamp).catch(failed);
   if(!link&&!t.links().some(l=>l.id===s.id)&&t.players()[uid]&&!loose().includes(s.id))return t.link(s.id,uid);
   soon(s.id);
  }
@@ -55,14 +64,14 @@ async function work(id){
 const ask=uids=>Promise.all(uids.map(u=>ref(u).child('fg/go').set(t.stamp))).catch(failed);
 function draw(){
  const box=document.getElementById('exportadas');if(!box||!t)return;const all=Object.keys(docs).filter(u=>active(u)&&!sheetOf(u));
- box.replaceChildren(...all.map(u=>t.el('li',{},t.el('div',{className:'linha'},t.el('strong',{textContent:docs[u].fields.name||'Sem nome'}),t.el('small',{textContent:wants(u)?'Será criado quando o Fantasy Grounds responder':docs[u].fg?.asked?'Exportado pelo jogador':'Ainda não exportado pelo jogador'}),t.el('button',{textContent:'Importar',disabled:wants(u),onclick:()=>ask([u])})))));
+ box.replaceChildren(...all.map(u=>t.el('li',{},t.el('div',{className:'linha'},t.el('strong',{textContent:docs[u].fields.name||'Sem nome'}),t.el('small',{textContent:wants(u)?'Será criado quando o Fantasy Grounds responder':docs[u].fg?.asked?(requested(u)?'Aguardando conexão da ponte':'Exportado pelo jogador'):'Ainda não exportado pelo jogador'}),t.el('button',{textContent:requested(u)?'Envio automático':'Importar',disabled:wants(u)||requested(u),onclick:()=>ask([u])})))));
  if(!all.length)box.append(t.el('li',{textContent:'Nenhum personagem esperando importação.'}));
- const ready=all.filter(u=>docs[u].fg?.asked&&!wants(u)),b=document.getElementById('importar');b.disabled=!ready.length;b.onclick=()=>ask(ready);
+ const ready=all.filter(u=>docs[u].fg?.asked&&!requested(u)&&!wants(u)),b=document.getElementById('importar');b.disabled=!ready.length;b.onclick=()=>ask(ready);
 }
 return {refresh,loosen(id,on){localStorage.setItem(looseKey(),JSON.stringify([...loose().filter(x=>x!==id),...(on?[id]:[])]))},synced:id=>!!(t&&uidOf(id)&&photos[id]),
  photo(p){photos[p.id]=p;if(!t)return;t.draw();soon(p.id)},
  async open(ctx){
   if(!FG){const [catalog,races,powers,gear]=await Promise.all(['catalogo','racas','poderes','equipamentos'].map(f=>fetch('/'+f+'.json').then(r=>r.json())));FG=ForjaFichaFG.createFG({catalog,races,powers,gear})}
-  t=ctx;sentFichas='';refresh()},
- close(){for(const d of Object.values(docs))for(const f of d.stops)f();for(const k of Object.values(timers))clearTimeout(k);t=null;docs={};photos={};written={};busy={}}};
+  t=ctx;sentFichas='';promoting=new Set();refresh()},
+ close(){for(const d of Object.values(docs))for(const f of d.stops)f();for(const k of Object.values(timers))clearTimeout(k);t=null;docs={};photos={};written={};busy={};promoting.clear()}};
 })();

@@ -13,9 +13,9 @@ function fakeRoom(ship){
   players['p'+i]={name,wounds:i%3,maxWounds:3,play:{bennies:3-i%3,shaken:i===1?1:0}};
  const room={players,ship:{...ship,name:'Vento Sul',commonCrew:8,cp:2,morale:3}};
  const scenes={s1:{name:'Porto',at:1,npcs:{n1:{name:'Guarda',count:2,attrs:{vigor:6},skills:'Lutar d6'}}}};
- window.writes=[];
+ window.writes=[];window.mockListeners={};
  const db={ref(key){return {
-  on(event,cb){cb({val:()=>key.endsWith('/scenes')?scenes:null})},off(){},
+  on(event,cb){window.mockListeners[key]=cb;cb({val:()=>key.endsWith('/scenes')?scenes:null})},off(){},
   async set(v){
    writes.push([key,v]);
    if(key==='forjaNaval/rooms/mock/unlocks/arcane')room.unlocks=v?{arcane:v}:{};
@@ -53,6 +53,13 @@ async function test(br,width,height){
  assert.equal(await loc('#tabMestre').isVisible(),false);
  await page.evaluate(fakeRoom,ship);
  await click('#tabMestre');
+ assert.equal(await loc('.ms-fg').textContent(),'Ponte não conectada nesta sala');
+ assert.match(await loc('.ms-fg-ajuda').textContent(),/mesma sala/);
+ await page.evaluate(()=>window.mockListeners['forjaNaval/master/mock/ponte']({val:()=>({at:123})}));
+ assert.equal(await loc('.ms-fg').textContent(),'Ponte Fantasy Grounds conectada');
+ assert.equal(await loc('.ms-fg-ajuda').count(),0);
+ await page.evaluate(()=>window.mockListeners['forjaNaval/master/mock/ponte']({val:()=>null}));
+ assert.equal(await loc('.ms-fg').textContent(),'Ponte não conectada nesta sala');
  assert.equal(await loc('.ms-pc').count(),6);
  assert.equal(await loc('#personagemWorkspace').isVisible(),false,'A criação deve ceder a tela ao Mestre');
  await shot('mesa');

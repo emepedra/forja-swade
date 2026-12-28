@@ -1,15 +1,15 @@
 {
   "name": "forja-swade",
   "private": true,
-  "version": "0.10.0",
+  "version": "0.10.2",
   "scripts": {
     "test": "node --test tests/*.test.cjs",
     "stage": "node naval/stage.cjs",
     "emulators": "firebase emulators:start --config firebase.local.json --project demo-forja-naval --only auth,database,storage,hosting",
     "test:criacao": "node tests/criacao-guiada.cjs",
     "test:trilhas": "node tests/trilhas.cjs",
-    "test:browser": "node tests/naval-access-browser.cjs",
-    "test:emulator": "firebase emulators:exec --config firebase.local.json --project demo-forja-naval --only auth,database \"node --test --test-force-exit tests/naval-wounds.emulator.cjs\"",
+    "test:browser": "npm run stage && firebase emulators:exec --config firebase.local.json --project demo-forja-naval --only auth,database,storage \"node tests/naval-access-browser.cjs\"",
+    "test:emulator": "firebase emulators:exec --config firebase.local.json --project demo-forja-naval --only auth,database,storage \"node --test --test-concurrency=1 --test-force-exit tests/link-auth.emulator.cjs tests/naval-wounds.emulator.cjs\"",
     "test:e2e": "npm run stage && firebase emulators:exec --config firebase.local.json --project demo-forja-naval --only auth,database \"node tests/naval-fg-e2e.cjs\"",
     "ponte": "node naval/fg/ponte.cjs",
     "ensaio": "node naval/fg/ensaio.cjs",

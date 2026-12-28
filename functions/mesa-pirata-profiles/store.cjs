@@ -1,0 +1,69 @@
+'use strict';
+const C=require('./contract.cjs');
+const HASH=/^[a-f0-9]{64}$/;
+const empty=()=>({directory:{},records:{},names:{}});
+function state(raw){return {...empty(),...(raw||{})}}
+function createStore({read,cas,finalize,renameGrant,sign,verifyIdentity}){
+ async function transaction(f){
+  for(let i=0;i<4;i++){
+   const {value,etag}=await read('profileAuth',true);
+   if(!etag)throw Error('missing_etag');
+   const s=state(value),result=f(s);if(!result.write)return result.value;
+   if(await cas('profileAuth',etag,result.write))return result.value;
+  }
+  throw Error('profile contention');
+ }
+ const readRecord=id=>C.UID.test(id)?read('profileAuth/records/'+id).then(x=>x.value):null;
+ const readGrant=id=>C.UID.test(id)?read('access/'+id).then(x=>x.value):null;
+ return {
+  readOwner:()=>read('ownerLinkUid').then(x=>x.value),
+  readMasterHash:()=>read('profileMasterPassword').then(x=>x.value),
+  readDirectory:()=>read('profileAuth/directory').then(x=>x.value),
+  readRecord,readGrant,sign,verifyIdentity,
+  async createPlayerAtomic({name,key,uid}){
+   if(!C.UID.test(uid)||!HASH.test(key)||C.nameInput(name)?.key!==key)throw Error('invalid profile');
+   const result=await transaction(s=>{
+    const existing=s.names[key];if(existing){return {value:{existing,pending:s.records[existing]?.pendingGrant===true}}}
+    if(s.records[uid]||s.directory[uid])throw Error('duplicate uid');
+    s.records[uid]={uid,role:'player',active:false,pendingGrant:true};
+    s.directory[uid]={name,active:false};s.names[key]=uid;
+    return {write:s,value:{created:uid,pending:true}};
+   });
+   const id=result.created||result.existing;
+   if(result.pending){
+    // Atomic PATCH: mark both records active and create player-only grant.
+    // If concurrent creation has already finalized, verify current grant; never recreate an active revoked grant.
+    const before=await readRecord(id);
+    if(before?.pendingGrant===true){
+     try{await finalize(id)}catch{
+      if(!C.allowedPlayer(await readRecord(id),await readGrant(id),id))throw Error('profile finalize failed');
+     }
+    }
+    if(!C.allowedPlayer(await readRecord(id),await readGrant(id),id))throw Error('profile finalize failed');
+   }
+   return result.created?{created:result.created}:{existing:result.existing};
+  },
+  async setPasswordCAS(uid,old,next){
+   if(!C.UID.test(uid))return false;
+   return transaction(s=>{
+    const r=s.records[uid];
+    if(!r||r.active!==true||r.role!=='player'||(r.passwordHash??null)!==old)return {value:false};
+    if(next===null)delete r.passwordHash;else r.passwordHash=next;
+    return {write:s,value:true};
+   });
+  },
+  async renamePlayerAtomic(uid,{name,key}){
+   if(!C.UID.test(uid)||!HASH.test(key)||C.nameInput(name)?.key!==key)return {};
+   const result=await transaction(s=>{
+    if(!s.records[uid]||s.records[uid].active!==true||!s.directory[uid])return {value:{}};
+    if(s.names[key]&&s.names[key]!==uid)return {value:{existing:s.names[key]}};
+    for(const x of Object.keys(s.names))if(s.names[x]===uid)delete s.names[x];
+    s.names[key]=uid;s.directory[uid].name=name;
+    return {write:s,value:{renamed:true}};
+   });
+   if(result.renamed&&renameGrant)await renameGrant(uid,name);
+   return result;
+  }
+ }
+}
+module.exports={createStore};

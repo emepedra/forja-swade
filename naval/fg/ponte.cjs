@@ -25,7 +25,19 @@ function readSheets(raw){
 
 const describe=v=>R.LIST.map((r,i)=>v[i]?(r.flag?r.name:r.name+' '+v[i]):'').filter(Boolean).join(', ')||'Sem ferimentos';
 
-function createBridge({setup={},vendor=null,hold=1000,limit=8000,patience=20000}={}){
+// Entrada Mestre da ponte local: só encaminha login, nunca atua como proxy genérico.
+const PROFILE_PATH='/api/mesa-pirata/acesso',PROFILE_HOSTS=new Set(['mesa-pirata-agghhhh.web.app','mesa-pirata.web.app','mesa-pirata-agghhhh.firebaseapp.com','mesa-pirata.firebaseapp.com']);
+async function masterProfileLogin(body,setup){
+ if(setup.emulator)return {status:503,data:{error:'try_later'}}; // teste precisa receber emissor fictício explícito.
+ try{
+  const u=new URL(setup.accessEndpoint||PROFILE_PATH,'https://mesa-pirata-agghhhh.web.app/');
+  if(u.protocol!=='https:'||u.port||u.username||u.password||u.search||u.hash||!PROFILE_HOSTS.has(u.hostname)||u.pathname!==PROFILE_PATH)throw Error('endpoint');
+  const r=await fetch(u.href,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body),cache:'no-store',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000)});
+  const data=await r.json();return {status:r.status,data};
+ }catch{return {status:503,data:{error:'try_later'}}}
+}
+const PROFILE_ERRORS=new Set(['invalid_credentials','password_required','invalid_request','invalid_password','request_denied','try_later']);
+function createBridge({setup={},vendor=null,hold=1000,limit=8000,patience=20000,profileLogin=masterProfileLogin}={}){
  let sheets=[],links=new Map(),values={},online=false,ready=false,panel=null,fgAt=0,raw='',waiters=new Set(),photos=new Map(),parts=new Map(),orders=new Map(),create=[],tags=[],sceneHash='',tries=new Map(),npcs=new Map(); // tries: ficha -> pedidos do modo acao, em ordem
  const memory=new Map(); // vinculo -> {done:{n,seen,total}, flight:{n,...}}
  const wake=()=>{for(const w of [...waiters])w()};
@@ -141,7 +153,7 @@ function createBridge({setup={},vendor=null,hold=1000,limit=8000,patience=20000}
    }
    return true}
  };
- const files={'/':['painel.html','text/html'],'/painel.js':['painel.js','text/javascript'],'/sync.js':['../sync.js','text/javascript'],'/recursos.js':['../recursos.js','text/javascript'],'/acao.js':['../acao.js','text/javascript'],'/cena.js':['cena.js','text/javascript'],'/mestre-regras.js':['../mestre-regras.js','text/javascript'],'/npcs.js':['npcs.js','text/javascript'],'/sheet.js':['../sheet.js','text/javascript'],'/ficha-fg.js':['../../personagem/ficha-fg.js','text/javascript'],'/fichas.js':['fichas.js','text/javascript'],'/catalogo.json':['../../catalogo.json','application/json'],'/racas.json':['../../racas.json','application/json'],'/poderes.json':['../../poderes.json','application/json'],'/equipamentos.json':['../../equipamentos.json','application/json']};
+ const files={'/':['painel.html','text/html'],'/painel.js':['painel.js','text/javascript'],'/sync.js':['../sync.js','text/javascript'],'/room-access.js':['../room-access.js','text/javascript'],'/recursos.js':['../recursos.js','text/javascript'],'/acao.js':['../acao.js','text/javascript'],'/cena.js':['cena.js','text/javascript'],'/mestre-regras.js':['../mestre-regras.js','text/javascript'],'/npcs.js':['npcs.js','text/javascript'],'/sheet.js':['../sheet.js','text/javascript'],'/ficha-fg.js':['../../personagem/ficha-fg.js','text/javascript'],'/fichas.js':['fichas.js','text/javascript'],'/catalogo.json':['../../catalogo.json','application/json'],'/racas.json':['../../racas.json','application/json'],'/poderes.json':['../../poderes.json','application/json'],'/equipamentos.json':['../../equipamentos.json','application/json']};
 
  const server=http.createServer(async(req,res)=>{try{
   const port=server.address().port,url=new URL(req.url,'http://ponte');
@@ -162,6 +174,17 @@ function createBridge({setup={},vendor=null,hold=1000,limit=8000,patience=20000}
   // Abrir o painel por um link ou por outro programa pode. Outro site ler ou embutir a ponte, nao.
   const opening=url.pathname==='/'&&req.method==='GET'&&req.headers['sec-fetch-mode']==='navigate'&&req.headers['sec-fetch-dest']==='document';
   if(req.headers.host!=='localhost:'+port||(!opening&&['cross-site','same-site'].includes(req.headers['sec-fetch-site'])))return reply(res,403,{});
+  if(url.pathname===PROFILE_PATH){
+   if(req.method!=='POST'||url.search||req.headers.origin!=='http://localhost:'+port||req.headers['content-type']!=='application/json')return reply(res,403,{error:'request_denied'});
+   let bytes=0,chunks=[];for await(const c of req){bytes+=c.length;if(bytes>1024)return reply(res,413,{error:'invalid_request'});chunks.push(c)}
+   let body;try{body=JSON.parse(Buffer.concat(chunks).toString('utf8'))}catch{return reply(res,400,{error:'invalid_request'})}
+   if(!body||Object.keys(body).sort().join(',')!=='acao,perfil,senha'||body.acao!=='login'||body.perfil!=='mestre'||typeof body.senha!=='string'||Buffer.byteLength(body.senha)<8||Buffer.byteLength(body.senha)>128||body.senha.includes('\u0000'))return reply(res,400,{error:'invalid_request'});
+   let result;try{result=await profileLogin(body,setup)}catch{result={status:503,data:{error:'try_later'}}}finally{body.senha='';chunks=[]}
+   const token=result?.data?.token;
+   if(result?.status===200&&typeof token==='string'&&token.length<=8192&&/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(token))return reply(res,200,{token});
+   const code=[400,401,403,429,503].includes(result?.status)?result.status:503,error=PROFILE_ERRORS.has(result?.data?.error)?result.data.error:'try_later';
+   return reply(res,code,{error});
+  }
   if(req.method==='POST'){
    if(!Object.hasOwn(posts,url.pathname)||req.headers.origin!=='http://localhost:'+port||req.headers['content-type']!=='application/json')return reply(res,403,{});
    let data='';for await(const c of req){data+=c;if(data.length>300000)return reply(res,413,{})}
@@ -190,8 +213,8 @@ function load(args){
  const web=get('web')||path.join(__dirname,'..','..','firebase-public','naval'),file=get('sala');
  if(!file)throw Error('Indique o arquivo da sala de teste: --sala=caminho');
  const room=fs.readFileSync(file,'utf8').trim();if(!ROOM.test(room))throw Error('O arquivo da sala não tem um código válido.');
- const text=fs.readFileSync(path.join(web,'firebase-config.js'),'utf8'),{config}=JSON.parse(text.slice(text.indexOf('{'),text.lastIndexOf('}')+1));
- return {setup:{config,room},vendor:path.join(web,'vendor')};
+ const text=fs.readFileSync(path.join(web,'firebase-config.js'),'utf8'),{config,accessEndpoint}=JSON.parse(text.slice(text.indexOf('{'),text.lastIndexOf('}')+1));
+ return {setup:{config,room,accessEndpoint},vendor:path.join(web,'vendor')};
 }
 module.exports={createBridge,readSheets,load,PORT};
 if(require.main===module){try{

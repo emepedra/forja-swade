@@ -40,10 +40,11 @@ async function run(op){
  later(()=>post('/resultado',result));
 }
 function stop(){for(let f of stops.splice(0))f();source?.close();source=null;online=false;alive=0;draw()}
-async function open(){
- stop();warn('');$('entrar').hidden=true;
+async function open(stillAllowed=()=>true){
+ stop();warn('');$('acessoPonte').hidden=true;
  let campaign=(await session.db.ref('forjaNaval/campaignRoom').once('value')).val();
- if(campaign===room)throw Error('Esta sala é a da campanha. A ponte ainda só aceita sala de teste.');
+ if(!stillAllowed())return;
+ if(campaign===room)throw Object.assign(Error('A ponte só aceita sala de teste.'),{code:'campanha'});
  let base=session.db.ref('forjaNaval/rooms/'+room+'/players'),conn=session.db.ref('.info/connected');links=readLinks();
  let es=source=new EventSource('/eventos'),timer;
  es.onopen=()=>{later(()=>post('/vinculos',{links}));sendValues();draw()};
@@ -53,11 +54,11 @@ async function open(){
  es.addEventListener('cena',e=>cena().show(JSON.parse(e.data).text));es.addEventListener('acao',e=>cena().answer(JSON.parse(e.data)));
  es.addEventListener('npc',e=>npcs().made(JSON.parse(e.data).id));es.addEventListener('npcpreso',e=>npcs().stuck(JSON.parse(e.data).id));
  es.addEventListener('teimosa',e=>{const s=sheets.find(x=>x.id===JSON.parse(e.data).id);warn('O Fantasy Grounds não aceitou uma mudança na ficha de '+(s?.name||'um personagem')+'. O resto continua sincronizado.')});
- es.addEventListener('vivo',()=>{clearTimeout(timer);timer=setTimeout(()=>{alive=0;draw();cena().refresh();npcs().refresh()},15000);if(!alive){alive=1;draw();cena().refresh();npcs().refresh()}});
+ es.addEventListener('vivo',()=>{clearTimeout(timer);timer=setTimeout(()=>{alive=0;draw();cena().refresh();npcs().refresh()},15000);if(!alive){alive=1;draw();cena().refresh();fichas().refresh()}npcs().refresh()});
  es.addEventListener('trocado',()=>{stop();$('estado').textContent='A ponte foi aberta em outra aba.'});
  let onPlayers=s=>{players=s.val()||{};sendValues();draw();fichas().refresh();cena().refresh()},onConn=s=>{online=s.val()===true;sendValues();draw();cena().refresh();npcs().refresh()};
  base.on('value',onPlayers,()=>{stop();warn('O Firebase recusou a leitura da sala.')});conn.on('value',onConn);
- await fichas().open({db:session.db,uid:session.auth.currentUser.uid,stamp:session.sdk.database.ServerValue.TIMESTAMP,room,post:(u,b)=>later(()=>post(u,b)),warn,el,newId:N.roomId,sheets:()=>sheets,players:()=>players,links:()=>links,online:()=>online,
+ await fichas().open({db:session.db,uid:session.auth.currentUser.uid,stamp:session.sdk.database.ServerValue.TIMESTAMP,room,post:(u,b)=>later(()=>post(u,b)),warn,el,newId:N.roomId,sheets:()=>sheets,players:()=>players,links:()=>links,online:()=>online,alive:()=>!!alive,
   link:(id,uid)=>saveLinks([...links,{id,uid,link:key(),from:'forja'}]),unlink:id=>saveLinks(links.filter(l=>l.id!==id)),draw});stops.push(()=>fichas().close());
  cena().open({db:session.db,stamp:session.sdk.database.ServerValue.TIMESTAMP,room,post,warn,players:()=>players,links:()=>links,online:()=>online,alive:()=>!!alive});stops.push(()=>cena().close());
  npcs().open({db:session.db,stamp:session.sdk.database.ServerValue.TIMESTAMP,room,post,warn,online:()=>online,alive:()=>!!alive});stops.push(()=>npcs().close());
@@ -65,12 +66,27 @@ async function open(){
 }
 async function start(){
  let s=await (await fetch('/setup')).json();room=s.room;session=await N.connectAuth(s);
+ let gen=0,offAccess=null;const incoming=N.takeAccessLink(),profile=ForjaRoomAccess.createClient({endpoint:'/api/mesa-pirata/acesso',session});
+ if(incoming){try{await session.auth.signOut();await N.signInLink(session.auth,incoming,s.accessEndpoint)}catch{warn('O link não funcionou. Confira se ainda está válido.')}}
+ const lock=msg=>{stop();$('estado').textContent=msg;$('acessoPonte').hidden=false;$('sairPonte').hidden=!session.auth.currentUser};
  session.auth.onAuthStateChanged(async u=>{
-  if(!u){stop();$('estado').textContent='Entre com a conta do mestre.';$('entrar').hidden=false;return}
-  try{await open()}catch(e){stop();$('estado').textContent='A ponte não abriu.';warn(/permission/i.test(e.code||e.message)?'Esta conta não tem acesso à mesa.':e.message);$('entrar').hidden=false}
+  const mine=++gen;offAccess?.();offAccess=null;stop();
+  if(!await N.isLinkUser(u)){if(mine===gen)lock('Entre com a senha do mestre.');return}
+  if(mine!==gen)return;const ref=session.db.ref('forjaNaval/access/'+u.uid);
+  let opened=false,serial=0,authorized=false;const cb=async snap=>{const revision=++serial;
+   let owner=false;try{owner=(await session.db.ref('forjaNaval/ownerReady').once('value')).val()===true}catch{}
+   if(mine!==gen||revision!==serial)return;
+   authorized=owner||snap.val()?.role==='manager';
+   if(!authorized){opened=false;lock('Este link não tem autorização de mestre.');return}
+   if(opened)return;opened=true;try{await open(()=>mine===gen&&authorized);if(mine===gen&&authorized)$('sairPonte').hidden=false}catch(e){opened=false;lock(e.code==='campanha'?'A ponte só aceita sala de teste.':'A ponte não abriu. Verifique a autorização e a sala de teste.')}
+  };
+  ref.on('value',cb,()=>lock('A autorização de mestre não pôde ser verificada.'));offAccess=()=>ref.off('value',cb);
  });
- $('entrar').onclick=async()=>{let p=new session.sdk.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});try{await session.auth.signInWithPopup(p)}catch(e){warn('O login não terminou ('+(e.code||e.message)+').')}};
+ $('acessoPonte').onsubmit=async ev=>{ev.preventDefault();const input=$('linkPonte'),go=$('entrar');let senha=input.value;input.value='';
+  if(!ForjaRoomAccess.validPassword(senha)){warn('Digite a senha do mestre.');return}go.disabled=true;warn('');
+  try{await session.auth.signOut();const r=await profile.login('mestre',senha);if(!r.ok)warn(r.error==='invalid_credentials'||r.error==='password_required'?'Senha do mestre incorreta.':'Não foi possível entrar. Tente novamente.')}catch{warn('Não foi possível entrar. Tente novamente.')}finally{senha='';go.disabled=false}};
+ $('sairPonte').onclick=()=>session.auth.signOut();
 }
 window.PonteFG={session:()=>session};
-start().catch(e=>{$('estado').textContent='A ponte não abriu.';warn(e.message)});
+start().catch(()=>{$('estado').textContent='A ponte não abriu.';warn('Não foi possível conectar.')});
 })();

@@ -64,6 +64,37 @@ Estado: **Decidida** (requisito aprovado, não necessariamente implementado); **
 - D-028 | Solução da equipe: os adaptadores de Benes, defesa, equipamento, PP e turno são integrados por ações validadas, com estado/efeitos resolvidos no FG. A interface distingue pedido aceito e resultado. Estado: candidato integrado 3db6f45, simulação validada; ensaio físico pendente.
 - D-029 | Pedra: subir o trabalho pronto em PR e, após verificação, publicar Mesa Pirata. Estado: autorização explícita em 28/12; mudanças futuras seguem o fluxo de publicação da documentação do projeto.
 
+## D-030 — Acesso exclusivamente por link na Mesa Pirata (28/12/2026)
+
+Pedra solicitou retirar o login com Google da Mesa Pirata e usar links de autenticação individuais. Informou que não há jogadores/fichas reais a migrar. Decisão: Custom Auth Firebase, claim dedicada e autorização por UID (dono e allowlist); nenhuma mudança de provedor global para os demais apps. O convite não expõe senha/e-mail e seu segredo deve permanecer privado. O primeiro link mestre é JWT temporário, com abertura válida por até 1 hora e sessão persistente do Firebase; o emissor persistente fica como candidato separado, não ativado nem cobrado ainda. Autorização explícita de Pedra para permissão IAM estritamente temporária de assinatura (até 15 minutos), removida depois de emitir o link mestre. O link, UID e credenciais nunca entram no Git. Ver [acesso por link](acesso-por-link.md) e [emissor persistente, proposta](emissor-links-mesa-pirata.md).
+
+## D-032 a D-034 - Qualidade de vida (28/12/2026)
+
+- **D-032 | Pedra:** qualquer membro autorizado da mesa pode enviar explicitamente o manual uma vez; os demais reutilizam a mesma cópia sem upload local. Sem conteúdo privado no Git. Candidato implementado e testado isoladamente. [Manual compartilhado](manual-compartilhado-mesa.md).
+- **D-033 | Pedra:** na criação guiada, abrir ficha completa exige retorno visível que preserve etapa e escolhas. Candidato implementado/testado. [Retorno](voltar-ficha.md).
+- **D-034 | Pedra:** corrigir status do Fantasy Grounds que afirmava estar fechado enquanto outra sala recebia heartbeat. Candidato diferencia conexão da sala e estado do programa. [Ponte](status-ponte-fg.md).
+## D-035 - Exportação direta e arquivos avançados (28/12/2026)
+
+Pedra definiu os links de acesso como convites de confiança com papel/permissões; todos os convites de jogador desta versão autorizam enviar a própria ficha diretamente ao Fantasy Grounds conectado do mestre, sem aprovação manual intermediária. A ação principal da ficha deve ser **Exportar para Fantasy Grounds**. Importar ficha, salvar PDF e exportar JSON continuam disponíveis em **Opções avançadas**, recolhidas por padrão. Estado: decisão aprovada, implementação e verificação em andamento. Reutilizar o protocolo existente de importação, sem alegar sucesso antes da confirmação do FG; quando desconectado, informar como conectar. Não alterar a função de outros apps.
+## D-040 - Convites permanentes (28/12/2026; substituída por D-036)
+
+Pedra aprovou o emissor persistente de links. A implantação chegou à criação privada de uma função, sem invocação pública, sem regras novas, sem rewrite e sem convites publicados; a decisão foi substituída pela entrada por perfil antes de produzir acesso persistente. A infraestrutura técnica mínima pode ser reaproveitada.
+
+## D-036 - Entrada por perfil em uma única mesa (28/12/2026)
+
+Pedra substituiu o link pelo seletor de perfil: Mestre com senha obrigatória; lista pública mínima de perfis de jogadores, sem senha por padrão; Novo jogador registra o nome e entra; senha individual opcional configurável depois; reset pelo Mestre. Não há criação de salas nesta versão. A identidade do perfil permanece estável, o jogador mantém autorização de exportar a própria ficha, sem confirmação adicional. A proteção dos demais módulos Firebase foi autorizada explicitamente por Pedra: identidades da Mesa não acessam outros ramos; permissões dos demais usuários não mudam. Não publicar senha, hash, UID de mestre, conteúdo de manual ou dados reais.
+
+## D-037 - Reset da Mesa Pirata e novo navio fictício (28/12/2026)
+
+Pedra pediu zerar os logins, fichas, progresso e dados anteriores somente da Mesa Pirata, preservando a estrutura/código/regras. Confirmou preservar o manual compartilhado e preencher um navio fictício completo. Reiniciar com acesso Mestre novo e sem perfis de jogadores. Outros aplicativos e recursos globais não entram no reset. Backup restrito antes de substituir os dados; apenas informações fictícias e estado técnico não secreto entram no Git.
+
+## D-038 - Criação guiada, cabeçalho compacto (28/12/2026)
+
+Pedra pediu remover o botão Abrir ficha completa da criação e compactar os cabeçalhos redundantes. O fluxo guiado é principal; a função interna e o retorno ficam para compatibilidade de estados legados. A versão visual fiel aos mockups históricos/fantásticos permanece separada até integração validada; manter cordas apenas entre pré-requisitos reais, nós e detalhes responsivos. Auditoria de frontend morto pelo Antigravity adiada por Pedra; não executar agora.
+
+## D-039 - Movimento nativo do Fantasy Grounds e extensão única (28/12/2026)
+
+Pedra autorizou testar posicionamento e movimento pela API nativa do FG, sem simular cliques. O ensaio físico confirmado coloca tokens e mede distância, não valida ainda paredes/deslocamento máximo nas regras. Solicita unificar extensão da ficha/combate e a POC de movimento; não confundir POC física com controle já integrado ao frontend. Resultado e integração serão registrados em frente separada.
 ## D-031 — Roteamento de agentes por competência e saldo semanal (28/12/2026)
 
 Decisão de Pedra: avaliar e distribuir adequadamente as funções entre os agentes disponíveis na Íris. Se alguém estiver acima da barra esperada semanal de saldo, priorizar frentes adequadas para essa capacidade, a menos que a qualidade vá cair. Verificar o saldo real e a disponibilidade antes de decidir; não gastar por gastar nem sacrificar adequação, segurança ou qualidade. Evitar duplicidade e colisões de arquivos. Regra canônica em AGENTS.md.

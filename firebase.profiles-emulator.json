@@ -1,0 +1,17 @@
+{
+  "database": {
+    "rules": "naval/database.rules.json"
+  },
+  "emulators": {
+    "auth": {
+      "port": 19199
+    },
+    "database": {
+      "port": 19100
+    },
+    "ui": {
+      "enabled": false
+    },
+    "singleProjectMode": true
+  }
+}
