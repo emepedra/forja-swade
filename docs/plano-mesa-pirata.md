@@ -6,7 +6,7 @@ A lista de itens é de Pedra. Os marcados com ➕ são sugestões do Claude, ain
 
 ## Retomar aqui
 
-1. **P0** está em andamento, em outra conversa do Claude. O PR dele toca a tela da ficha: espere o merge antes de editar `index.html`.
+1. **P0** está em revisão no [PR 2](https://github.com/emepedra/forja-swade/pull/2). Ele toca a tela da ficha: espere o merge antes de editar `index.html`.
 2. Enquanto isso, **P2** (regra de progresso), **P5** (navio) e **P6** (export para o FG) podem começar fora do `index.html`.
 3. Depois de P0, o primeiro a usar o `index.html` é **P1**.
 
@@ -16,7 +16,7 @@ Estados: livre, em andamento, em revisão, pronto. Quem está com o item aparece
 
 | Item | O que entrega | Depende de | Toca `index.html`? | Prazo | Estado |
 |---|---|---|---|---|---|
-| **P0** | Ferimentos entre FG e ficha, nos dois sentidos | nada | sim | 28/12 | em andamento |
+| **P0** | Ferimentos entre FG e ficha, nos dois sentidos | nada | sim | 28/12 | em revisão, falta o FG real |
 | **P1** | Ficha guardada na conta, com cópia de segurança | P0 | sim | 29/12 | livre |
 | **P2** | Mecânica de level up | nada para a regra | só para ligar | 30/12 | livre |
 | **P3** | Criação de personagem guiada | P1 | sim | 01/01 | livre |
@@ -35,14 +35,14 @@ Conferido no código da v0.8.3 (`0e78725`) e, quando indicado, no Chromium.
 
 ### P0. Ferimentos entre Fantasy Grounds e ficha
 
-- **Existe:** as duas direções foram provadas em separado, com uma ficha de teste, passando por um programa aberto no PC do mestre.
-- **Falta:** o PR da integração. As provas estão só no PC de Pedra (`D:\Projetos\forja-fg-poc` e `D:\Projetos\forja-fg-site`); a ponte definitiva precisa entrar no repositório.
+- **Existe, no [PR 2](https://github.com/emepedra/forja-swade/pull/2):** soma das mudanças no Firebase, regra para o mestre alterar ferimentos de qualquer jogador, ponte e extensão em `naval/fg/`. Uso e limites em `naval/fg/LEIA-ME.md`, que chega com o merge.
+- **Falta:** testar a extensão 0.2 no FG real, com absorção e incapacitação. Segundo o PR, até agora ela só rodou com o FG simulado.
 - **Pronto quando:** mestre e jogador mudam ferimentos ao mesmo tempo sem um apagar o outro, e o ataque com absorção no rastreador de combate do FG foi testado.
 
 ### P1. Integração da ficha de personagem
 
 - **Existe:** a ficha completa fica só no navegador (`localStorage`, chave `swade-forja-v01`), uma por aparelho. O Firebase recebe apenas nome, Riqueza, ferimentos e retrato. Há exportar e importar JSON.
-- **Falta:** guardar a ficha completa na conta Google; abrir a mesma ficha no celular e no computador; o mestre consultar todas; ligar cada ficha a um personagem do FG por identificador (`characterId`), não por nome.
+- **Falta:** guardar a ficha completa na conta Google; abrir a mesma ficha no celular e no computador; o mestre consultar todas; ligar cada ficha a um personagem do FG por identificador (`characterId`). No P0, o vínculo é feito pelo jogador e fica no navegador do mestre.
 - ➕ **Queda de internet e cópia de segurança:** aviso de "salvo" ou "pendente", envio ao reconectar, e versões anteriores para restaurar. Hoje, limpar os dados do navegador apaga a ficha.
 - **Cuidados:** as regras recusam campos desconhecidos na sala, então o nó novo precisa de regra própria. Na primeira entrada, uma ficha local e uma da conta podem ser diferentes: perguntar qual vale e guardar a outra.
 - **Pronto quando:** criar no computador, abrir no celular, desligar a rede, editar, religar e não perder nada.
@@ -102,9 +102,10 @@ Fontes: [DB](https://fantasygroundsunity.atlassian.net/wiki/spaces/FGCP/pages/99
 ### P7. Pacote do mestre, publicação e contas ➕
 
 - **PC do mestre:** um ZIP com a extensão, a ponte e um guia de uma página: instalar, abrir, conferir se está ligado, desligar. Testar em um PC sem Node instalado.
-- **Publicação:** o deploy sai do PC de Pedra, onde está a configuração de produção. As regras novas entram só no trecho `forjaNaval`, preservando os outros apps. Antes, anotar a versão no ar e guardar as regras atuais para poder voltar.
+- **Publicação:** o deploy sai do PC de Pedra, onde está a configuração de produção. As regras novas entram só no trecho `forjaNaval`, preservando os outros apps. **Ordem:** primeiro a regra, depois o site 0.9.0, e então todos recarregam a página. A versão antiga pode apagar ferimentos vindos do FG. Antes, anotar a versão no ar e guardar as regras atuais para poder voltar.
+- **Trava da ponte:** ela recusa a sala da campanha de propósito. Retirar só com o ok de Pedra, depois do teste no FG real.
 - **Contas:** cada jogador entra com Google e é aprovado antes do ensaio. O mestre precisa do papel de mestre.
-- **Permissões:** conferir no emulador que o mestre altera o que deve em qualquer ficha, o jogador só na dele, e quem não foi aprovado não lê nada. Hoje `npm test` não cobre as regras.
+- **Permissões:** conferir no emulador que o mestre altera o que deve em qualquer ficha, o jogador só na dele, e quem não foi aprovado não lê nada. O PR 2 traz `npm run test:emulator` para os ferimentos; falta cobrir o que P1 e P6 acrescentarem.
 
 ### P8. Ensaio geral de 05/01 ➕
 
