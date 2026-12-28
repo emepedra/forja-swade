@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Painel do mestre</title>
+<meta name="claude:search" content="Prévia do painel do mestre da Mesa Pirata, para Savage Worlds (SWADE). Mostra um cartão por personagem e o navio, com ferimentos, fadiga, benes e condições, e abre os detalhes ao toque. Tem ações rápidas e uma área para preparar cenas e NPCs. Os dados são inventados. Visual escuro com dourado, para celular e segundo monitor.">
+<style>
+:root{color-scheme:dark;--bg:#0a1118;--panel:#111e29;--deep:#0c171f;--ink:#e9e5d6;--muted:#a3b1bb;--gold:#efc27c;--line:#2c4452;--green:#7dd7ae;--red:#f18c92}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0}ul{padding:0;list-style:none}
+h1,h2,.serif{font-family:Georgia,"Times New Roman",serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:#172733;font-size:15px;font-weight:600;cursor:pointer;touch-action:manipulation}
+button:hover{border-color:var(--gold)}button:disabled{opacity:.4;cursor:default;border-color:var(--line)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button.main{background:var(--gold);color:#17120a;border-color:var(--gold)}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+small,.sub{font-size:14px;color:var(--muted)}
+.wrap{max-width:1500px;margin:auto;padding:0 max(14px,env(safe-area-inset-right,0px)) 90px max(14px,env(safe-area-inset-left,0px))}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:14px 0 10px}
+header h1{font-size:25px;line-height:1.1;color:var(--gold)}
+.fg{display:flex;align-items:center;gap:7px;font-size:14px;color:var(--green);margin-left:auto}.fg::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--green)}
+.tabs{display:flex;gap:8px}.tabs [aria-selected=true]{color:var(--gold);border-color:var(--gold);background:#1d2f3b}
+.nota{font-size:14px;color:var(--muted);padding-bottom:12px}
+.acoes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.acoes button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:62px;padding:6px 4px;line-height:1.15;font-size:14px}.acoes svg{color:var(--gold);width:21px;height:21px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column}
+.card.aberto{border-color:var(--gold)}
+.topo{background:none;border:0;border-radius:12px;width:100%;text-align:left;font-weight:400;padding:12px;display:block}
+.navio{margin-bottom:12px}.navio .topo{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px}
+.navio .nome{flex:1 1 210px;display:flex;align-items:center;gap:10px}.navio .nome svg{width:34px;height:34px;color:var(--gold);stroke-width:1.6}
+.nome strong{display:block;font:700 18px/1.2 Georgia,serif}
+.med{display:grid;gap:5px;font-size:14px;color:var(--muted)}.med b{color:var(--ink);font-size:16px}
+.navio .meds{display:grid;grid-template-columns:repeat(4,auto);gap:10px 24px;flex:1 1 440px;justify-content:space-between}
+.mesa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pc .topo{display:grid;gap:9px;justify-items:center;text-align:center;padding:12px 10px;flex:1;align-content:start}
+.pc.aberto{grid-column:1/-1}
+.av{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;border:3px solid var(--green);background:var(--deep);font:700 19px Georgia,serif;color:var(--ink)}
+.ruim .av{border-color:var(--red)}.alerta .av{border-color:var(--gold)}.fora .av{border-color:#64747e;color:var(--muted)}
+.selo{display:inline-block;font-size:14px;font-weight:700;padding:2px 10px;border-radius:99px;background:#163a30;color:#a5ebcb}
+.ruim .selo{background:#51262c;color:#ffc4c8}.alerta .selo{background:#4a3a1c;color:#ffdca4}.fora .selo{background:#36434c;color:#dfe5e9}
+.pips{display:flex;gap:5px;width:100%;max-width:150px}.pips i{flex:1;min-width:12px;height:10px;border-radius:3px;background:#263a47;border:1px solid #3e5768}.pips i.on{background:var(--red);border-color:var(--red)}.pips i.bom{background:var(--green);border-color:var(--green)}
+.rec{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 12px;font-size:14px;color:var(--muted)}.rec span{display:flex;align-items:center;gap:5px}.rec b{color:var(--ink);font-size:16px}.rec .q{color:var(--gold)}
+.conds{font-size:14px;color:#ffc4c8;line-height:1.3}
+.mais{padding:0 12px 12px;display:grid;gap:12px}
+.passos{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:0 22px}
+.passo{display:grid;grid-template-columns:minmax(0,1fr) 44px 58px 44px;align-items:center;gap:6px;padding:6px 0;border-top:1px solid var(--line)}
+.passo button{padding:0;font-size:21px}.passo output{text-align:center;font-weight:700;font-size:18px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}.chips button{border-radius:99px;font-weight:500;padding:6px 14px}.chips [aria-pressed=true]{background:#51262c;border-color:var(--red);color:#ffd9db;font-weight:700}
+.fatos{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;color:var(--muted)}.fatos b{color:var(--ink)}
+.bots{display:flex;flex-wrap:wrap;gap:8px}.bots button{flex:1 1 130px}
+.prov{display:inline-block;font-size:13px;font-weight:600;color:#ffdca4;border:1px dashed #a98545;border-radius:5px;padding:0 6px;white-space:nowrap}
+h3{font-size:16px;color:var(--gold)}
+.duas{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px 24px}.duas li{padding:7px 0;border-top:1px solid var(--line);font-size:15px}.duas h3{margin-bottom:6px}
+.prep{display:grid;gap:12px}.cena{padding:14px;gap:12px}.cena h2{font-size:21px}.cab{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}.cab>div{flex:1 1 220px}
+.npc{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.npc label{display:contents;cursor:pointer}.npc input{width:22px;height:22px;accent-color:var(--gold);margin:0}
+.npc strong{font-size:16px}.npc small{display:block}.tag{font-size:14px;color:var(--muted);text-align:right}.tag.fila{color:var(--gold)}
+label.campo{display:grid;gap:4px;font-size:14px;color:var(--muted)}
+input[type=text],input[type=number],select,textarea{width:100%;background:var(--deep);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:16px;min-height:44px}textarea{min-height:84px;resize:vertical}
+dialog{width:min(560px,100%);max-width:100%;max-height:92dvh;overflow:auto;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--ink);padding:18px}
+dialog::backdrop{background:#000b}dialog form{display:grid;gap:14px}dialog h2{font-size:23px;color:var(--gold)}dialog p{color:var(--ink)}
+.opc{display:grid;gap:7px}.opc label{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;align-items:center;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;cursor:pointer}.opc label:has(:checked){border-color:var(--gold);background:#1d2f3b}.opc input{width:20px;height:20px;accent-color:var(--gold);margin:0}
+.dois{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cinco{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.cinco select{padding:8px 2px}
+#aviso{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 28px);background:var(--ink);color:#101b23;border-radius:10px;padding:6px 8px 6px 16px;display:flex;align-items:center;gap:12px;font-size:15px}#aviso[hidden]{display:none}#aviso button{background:#101b23;color:var(--ink);border-color:#101b23}
+@media(max-width:620px){dialog{margin:auto 0 0;border-radius:16px 16px 0 0}.navio .meds{grid-template-columns:repeat(2,minmax(0,1fr))}header .tabs{order:3;width:100%}.tabs button{flex:1}}
+@media(min-width:700px){.acoes{grid-template-columns:repeat(6,minmax(0,1fr))}.acoes button{flex-direction:row;gap:8px;min-height:48px;font-size:15px}.mesa{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1100px){.mesa{display:flex;align-items:stretch}.pc{flex:1}.pc.aberto{flex:2.6}.pc .topo{flex:none}.prep{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
+@media(max-width:400px){.cinco{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style></head><body>
+<div class="wrap">
+<header><h1>Painel do mestre</h1><div class="tabs" role="tablist" aria-label="Área do painel"><button role="tab" id="t-mesa" data-a="aba" data-v="mesa">Mesa</button><button role="tab" id="t-prep" data-a="aba" data-v="prep">Preparar</button></div><span class="fg">Fantasy Grounds conectado</span></header>
+<p class="nota">Prévia com personagens inventados. Pode mexer em tudo: nada aqui muda a mesa de verdade.</p>
+<main id="app"></main></div>
+<dialog id="dlg" aria-labelledby="dlgt"></dialog>
+<div id="aviso" role="status" hidden><span></span><button data-a="desfazer">Desfazer</button></div>
+<script>
+{
+const $=s=>document.querySelector(s),esc=v=>String(v).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),lim=(v,a,b)=>Math.min(b,Math.max(a,v));
+const I={bene:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/>',cond:'<path d="M12 3 22 20H2Z"/><path d="M12 10v4M12 17v.01"/>',paz:'<path d="M5 4l14 16M19 4 5 20"/><path d="M4 15l5 5M20 15l-5 5"/>',sono:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',nova:'<path d="M5 21V4M5 5h13l-3 4 3 4H5"/>',volta:'<path d="M9 7 4 12l5 5"/><path d="M4 12h10a5 5 0 0 1 0 10h-2"/>',navio:'<path d="M2 17h20l-3 5H6Z"/><path d="M11 17V2M11 4c5 1 7 5 7 9h-7M11 6c-4 1-6 4-6 7h6"/>'};
+const ic=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
+const CONDS=['Abalado','Distraído','Vulnerável','Atordoado','Enredado','Preso'];
+const pc=(id,nome,papel,ini,fer,fad,bene,conds,mov,apa,res)=>({id,nome,papel,ini,fer,max:3,fad,bene,comeco:id==='tome'?4:3,conds,inc:false,mov,apa,res});
+let S={aba:'mesa',aberto:innerWidth<1100?'':'ines',navio:{nome:'Boa Esperança',fer:1,cp:4,moral:2,comuns:9},
+ pcs:[pc('ines','Inês Calado','Artilheira','IC',2,0,1,['Abalado'],6,5,'6 (1)'),pc('bento','Bento Farol','Navegador','BF',0,1,3,[],6,4,'5'),pc('tome','Tomé Rasga-Vela','Espadachim','TR',1,0,4,['Vulnerável'],8,7,'5'),pc('marg','Marguerite Dufour','Cirurgiã','MD',0,0,2,[],6,4,'5'),pc('jonas','Jonas Quilha','Carpinteiro','JQ',0,0,0,[],6,6,'8 (2)')],
+ cenas:[{id:'c1',nome:'Emboscada no cais',nota:'O contramestre quer prender um tripulante vivo. Se perder metade dos guardas, foge para o armazém.',npcs:[{id:'n1',nome:'Contramestre Varela',cs:true,q:1,d:'Aparar 6, Resistência 7 (1). Lutar d8, Intimidar d8',fg:'nao',ok:true},{id:'n2',nome:'Guarda do porto',cs:false,q:6,d:'Aparar 5, Resistência 6 (1). Lutar d6, Atirar d6',fg:'nao',ok:true}]},
+ {id:'c2',nome:'Patrulha em alto-mar',nota:'Aparece ao amanhecer do terceiro dia. O capitão aceita suborno.',npcs:[{id:'n3',nome:'Capitão Ferraz',cs:true,q:1,d:'Aparar 7, Resistência 6. Navegar d8, Lutar d8',fg:'sim',ok:false},{id:'n4',nome:'Marinheiro armado',cs:false,q:10,d:'Aparar 5, Resistência 5. Lutar d6, Atirar d6',fg:'nao',ok:true}]}]};
+let hist=[],tempo;
+const NAV={tipo:'Brig',ideal:10,maxTrip:25,cp:6,fer:3},ESP=['Timoneiro','Carpinteiro Naval'],MEL=['Velas Aprimoradas','Casco Reforçado'];
+const trip=n=>n.comuns+S.pcs.length+ESP.length,cpMax=n=>n.moral===0?0:trip(n)>=NAV.ideal?NAV.cp:NAV.cp/2;
+const muda=(txt,f)=>{const antes=JSON.stringify(S);f();S.navio.cp=Math.min(S.navio.cp,cpMax(S.navio));if(JSON.stringify(S)===antes)return avisa('Nada mudou.',false);hist.push(antes);if(hist.length>40)hist.shift();draw();avisa(txt,true)};
+function avisa(t,d){const a=$('#aviso');a.firstElementChild.textContent=t;a.lastElementChild.hidden=!d;a.hidden=false;clearTimeout(tempo);tempo=setTimeout(()=>a.hidden=true,6000)}
+const estado=p=>p.inc?['fora','Incapacitado']:p.conds.includes('Atordoado')?['alerta','Atordoado']:p.conds.includes('Abalado')?['alerta','Abalado']:p.fer?['ruim','Ferido']:p.fad?['alerta',p.fad>1?'Exausto':'Fatigado']:['ok','Bem'];
+const pena=p=>Math.min(3,p.fer)+p.fad+(p.conds.some(c=>['Distraído','Atordoado','Enredado','Preso'].includes(c))?2:0);
+const pips=(n,m,c='on')=>`<span class="pips">${Array.from({length:m},(_,i)=>`<i class="${i<n?c:''}"></i>`).join('')}</span>`;
+const passo=(nome,v,m,k,id,extra='')=>`<div class="passo"><span>${nome} ${extra}</span><button data-a="passo" data-k="${k}" data-id="${id}" data-d="-1" aria-label="Diminuir ${nome}" ${v<=0?'disabled':''}>−</button><output>${v}${m==null?'':' / '+m}</output><button data-a="passo" data-k="${k}" data-id="${id}" data-d="1" aria-label="Aumentar ${nome}" ${m!=null&&v>=m?'disabled':''}>+</button></div>`;
+function cardPC(p){const [c,t]=estado(p),ab=S.aberto===p.id,outras=p.conds.filter(x=>x!==t),pn=pena(p);
+ return `<article class="card pc ${c} ${ab?'aberto':''}"><button class="topo" data-a="abre" data-id="${p.id}" aria-expanded="${ab}"><span class="av" aria-hidden="true">${esc(p.ini)}</span><span class="nome"><strong>${esc(p.nome)}</strong><small>${esc(p.papel)}</small></span><span class="selo">${t}</span><span role="img" aria-label="Ferimentos: ${p.fer} de ${p.max}" style="display:contents">${pips(p.fer,p.max)}</span><span class="rec"><span class="q">${ic('bene')}<b>${p.bene}</b> ${p.bene===1?'bene':'benes'}</span>${p.fad&&t!=='Fatigado'&&t!=='Exausto'?`<span>Fadiga <b>${p.fad}</b></span>`:''}</span>${outras.length?`<span class="conds">${outras.join(', ')}</span>`:''}</button>${ab?`<div class="mais"><div class="passos">${passo('Ferimentos',p.fer,p.max,'fer',p.id)}${passo('Fadiga',p.fad,2,'fad',p.id)}${passo('Benes',p.bene,null,'bene',p.id)}</div><div class="chips" role="group" aria-label="Condições">${[...CONDS,'Incapacitado'].map(x=>`<button data-a="cond" data-id="${p.id}" data-c="${x}" aria-pressed="${x==='Incapacitado'?p.inc:p.conds.includes(x)}">${x}</button>`).join('')}</div><div class="fatos">${pn?`<span>Penalidade nos testes <b>−${pn}</b></span>`:''}<span>Movimentação <b>${p.mov}</b></span><span>Aparar <b>${p.apa}</b></span><span>Resistência <b>${p.res}</b></span></div><div class="bots"><button data-a="dano" data-id="${p.id}">Aplicar dano</button><button data-a="ficha">Abrir ficha completa</button></div></div>`:''}</article>`}
+function cardNavio(){const n=S.navio,ab=S.aberto==='navio',m=cpMax(n),t=trip(n),pv='<span class="prov">provisório</span>';
+ return `<article class="card navio ${ab?'aberto':''}"><button class="topo" data-a="abre" data-id="navio" aria-expanded="${ab}"><span class="nome">${ic('navio')}<span><strong>${esc(n.nome)}</strong><small>${NAV.tipo}</small></span></span><span class="meds"><span class="med"><span>Ferimentos <b>${n.fer}/${NAV.fer}</b></span>${pips(n.fer,NAV.fer)}</span><span class="med"><span>Pontos de Tripulação <b>${n.cp}/${m}</b></span>${m?pips(n.cp,m,'bom'):''}</span><span class="med"><span>Moral <b>${n.moral}/3</b></span>${pips(n.moral,3,'bom')}</span><span class="med"><span>Tripulação <b>${t}</b></span><span>${t>=NAV.ideal?'Completa':'Abaixo do ideal'}</span></span></span></button>${ab?`<div class="mais"><div class="passos">${passo('Ferimentos',n.fer,NAV.fer,'fer','navio')}${passo('Pontos de Tripulação',n.cp,m,'cp','navio')}${passo('Moral',n.moral,3,'moral','navio')}${passo('Tripulantes comuns',n.comuns,NAV.maxTrip-S.pcs.length-ESP.length,'comuns','navio')}</div>${t<NAV.ideal?'<p class="conds">Com menos de 10 a bordo, os Pontos de Tripulação caem pela metade.</p>':''}${n.moral===0?'<p class="conds">Moral em zero: motim.</p>':''}<div class="fatos"><span>Resistência <b>14 (4)</b></span><span>Movimentação <b>25</b></span><span>Lotação <b>${NAV.maxTrip}</b> ${pv}</span><span>Valor base <b>$10.000</b> ${pv}</span></div><div class="duas"><div><h3>Especialistas</h3><ul>${ESP.map(x=>`<li>${x}</li>`).join('')}</ul></div><div><h3>Melhorias</h3><ul>${MEL.map(x=>`<li>${x}</li>`).join('')}</ul></div></div><div class="bots"><button data-a="viagem">Fim de viagem</button><button data-a="cpcheio">Tripulação descansou</button></div></div>`:''}</article>`}
+const ACOES=[['bene','Dar bene'],['cond','Condição'],['paz','Fim da luta'],['sono','Descanso 1 h'],['nova','Nova sessão'],['volta','Desfazer']];
+const conta=c=>c.npcs.filter(x=>x.ok&&x.fg==='nao').reduce((a,x)=>a+x.q,0);
+function draw(){
+ const f=document.activeElement,k=f?.dataset?.a?JSON.stringify(f.dataset):null;
+ for(const v of ['mesa','prep'])$('#t-'+v).setAttribute('aria-selected',S.aba===v);
+ $('#app').innerHTML=S.aba==='mesa'?`<div class="acoes">${ACOES.map(([a,t])=>`<button data-a="${a==='volta'?'desfazer':'rapida'}" data-v="${a}" ${a==='volta'&&!hist.length?'disabled':''}>${ic(a)}<span>${t}</span></button>`).join('')}</div>${cardNavio()}<section class="mesa" aria-label="Personagens">${S.pcs.map(cardPC).join('')}</section>`
+ :`<p class="nota">Só o mestre vê esta parte. Dá para preparar pelo celular; o que você enviar fica na fila até o Fantasy Grounds abrir no PC.</p><div class="prep">${S.cenas.map(c=>{const n=conta(c);return `<article class="card cena"><div class="cab"><div><h2>${esc(c.nome)}</h2></div><button data-a="npc" data-id="${c.id}">Novo NPC</button></div><label class="campo">Anotações<textarea id="nota-${c.id}" data-nota="${c.id}">${esc(c.nota)}</textarea></label><div>${c.npcs.map(x=>`<div class="npc"><label><input type="checkbox" id="ck-${x.id}" data-ck="${x.id}" ${x.ok?'checked':''} ${x.fg!=='nao'?'disabled':''}><span><strong>${x.q>1?x.q+' × ':''}${esc(x.nome)}</strong><small>${x.cs?'Carta Selvagem':'Extra'}. ${esc(x.d)}</small></span></label><span class="tag ${x.fg}">${{nao:'',fila:'Na fila',sim:'No FG'}[x.fg]}</span></div>`).join('')||'<p class="sub">Nenhum NPC nesta cena.</p>'}</div><button class="main" data-a="enviar" data-id="${c.id}" ${n?'':'disabled'}>${n?`Enviar ${n} ao Fantasy Grounds`:'Nada para enviar'}</button></article>`}).join('')}</div><p style="margin-top:12px"><button data-a="cena">Nova cena</button></p>`;
+ if(k)[...document.querySelectorAll('[data-a]')].find(b=>JSON.stringify(b.dataset)===k)?.focus({preventScroll:true});
+}
+const quem=(marcados=()=>true)=>`<div class="opc" role="group" aria-label="Quem recebe">${S.pcs.map(p=>`<label><input type="checkbox" name="q" value="${p.id}" ${marcados(p)?'checked':''}><span>${esc(p.nome)}</span></label>`).join('')}</div>`;
+const radios=(n,l,s=0)=>`<div class="opc">${l.map(([v,t],i)=>`<label><input type="radio" name="${n}" value="${v}" ${i===s?'checked':''}><span>${t}</span></label>`).join('')}</div>`;
+let aoOk;
+function abre(t,corpo,ok,f){aoOk=f;const d=$('#dlg');d.innerHTML=`<form method="dialog"><h2 id="dlgt">${t}</h2>${corpo}<div class="bots"><button type="button" data-a="fecha">Cancelar</button><button class="main" value="ok">${ok}</button></div></form>`;d.showModal()}
+const alvos=fd=>S.pcs.filter(p=>fd.getAll('q').includes(p.id));
+const R={
+ bene:()=>abre('Dar bene','<p>O bene deixa repetir uma rolagem ou tentar evitar um ferimento. Dê um por boa interpretação ou boa ideia, e um para todos quando um jogador tirar o Curinga na iniciativa.</p>'+quem(),'Dar 1 bene',fd=>{const a=alvos(fd);muda(`Bene para ${a.length} ${a.length===1?'personagem':'personagens'}.`,()=>a.forEach(p=>p.bene=lim(p.bene+1,0,20)))}),
+ cond:()=>abre('Aplicar condição',radios('c',[['Abalado','<b>Abalado</b><br><small>Só faz ações livres até se recuperar.</small>'],['Distraído','<b>Distraído</b><br><small>−2 nos próprios testes.</small>'],['Vulnerável','<b>Vulnerável</b><br><small>Quem ataca ganha +2.</small>'],['Atordoado','<b>Atordoado</b><br><small>Não age nem se move.</small>']])+quem(()=>false),'Aplicar',fd=>{const a=alvos(fd),c=fd.get('c');muda(a.length?`${c}: ${a.map(p=>p.nome.split(' ')[0]).join(', ')}.`:'',()=>a.forEach(p=>{if(!p.conds.includes(c))p.conds.push(c)}))}),
+ paz:()=>abre('Fim da luta','<p>Tira Abalado, Distraído, Vulnerável, Atordoado, Enredado e Preso. Ferimentos, fadiga e benes ficam como estão.</p>'+quem(),'Limpar condições',fd=>muda('Condições limpas.',()=>alvos(fd).forEach(p=>p.conds=[]))),
+ sono:()=>abre('Descanso de 1 hora','<p>Cada um recupera um nível de fadiga, e quem tem Pontos de Poder recupera 5. Ferimentos não saram com descanso curto. Desmarque quem ainda sofre a causa da fadiga, como fome ou frio.</p>'+quem(),'Descansar',fd=>muda('Uma hora de descanso.',()=>alvos(fd).forEach(p=>p.fad=lim(p.fad-1,0,2)))),
+ nova:()=>abre('Nova sessão','<p>Os benes voltam ao valor inicial: 3 para cada um, mais os de vantagens como Sorte. O que sobrou da sessão passada se perde. Ferimentos e fadiga continuam.</p>'+quem(),'Começar sessão',fd=>muda('Benes de volta ao valor inicial.',()=>alvos(fd).forEach(p=>p.bene=p.comeco)))};
+const A={
+ aba:b=>{S.aba=b.dataset.v;draw()},abre:b=>{S.aberto=S.aberto===b.dataset.id?'':b.dataset.id;draw()},
+ rapida:b=>R[b.dataset.v](),fecha:()=>$('#dlg').close(),
+ desfazer:()=>{if(!hist.length)return;const {aba,aberto}=S;S={...JSON.parse(hist.pop()),aba,aberto};draw();avisa('Desfeito.',false)},
+ passo:b=>{const {k,id}=b.dataset,d=+b.dataset.d,o=id==='navio'?S.navio:S.pcs.find(p=>p.id===id),nome={fer:'Ferimentos',fad:'Fadiga',bene:'Benes',cp:'Pontos de Tripulação',moral:'Moral',comuns:'Tripulantes comuns'}[k];muda(`${nome} de ${o.nome}: ${o[k]+d}.`,()=>o[k]=Math.max(0,o[k]+d))},
+ cond:b=>{const p=S.pcs.find(x=>x.id===b.dataset.id),c=b.dataset.c,tem=c==='Incapacitado'?p.inc:p.conds.includes(c);muda(`${p.nome}: ${tem?'sem ':''}${c}.`,()=>{if(c==='Incapacitado')p.inc=!p.inc;else p.conds=tem?p.conds.filter(x=>x!==c):[...p.conds,c]})},
+ dano:b=>{const p=S.pcs.find(x=>x.id===b.dataset.id);abre('Dano em '+esc(p.nome),`<p>Quanto o dano passou da Resistência (${esc(p.res)})?</p>`+radios('n',[[0,'0 a 3: '+(p.conds.includes('Abalado')?'1 ferimento, porque já está Abalado':'fica Abalado')],[1,'4 a 7: 1 ferimento e Abalado'],[2,'8 a 11: 2 ferimentos e Abalado'],[3,'12 a 15: 3 ferimentos e Abalado']])+'<p class="sub">Pelo ataque no Fantasy Grounds isso já acontece sozinho. Use aqui para queda, fogo e outros perigos.</p>','Aplicar dano',fd=>muda('Dano aplicado em '+p.nome+'.',()=>{let n=+fd.get('n');if(!n&&p.conds.includes('Abalado'))n=1;if(!p.conds.includes('Abalado'))p.conds.push('Abalado');if(p.fer+n>p.max)p.inc=true;p.fer=Math.min(p.max,p.fer+n)}))},
+ ficha:()=>avisa('No site, abre a ficha inteira do jogador, já editável.',false),
+ viagem:()=>abre('Fim de viagem','<p>A moral da tripulação cai 1. Em zero, há motim.</p>','Baixar moral',()=>muda('Fim de viagem: moral −1.',()=>S.navio.moral=Math.max(0,S.navio.moral-1))),
+ cpcheio:()=>muda('Pontos de Tripulação recuperados.',()=>S.navio.cp=cpMax(S.navio)),
+ enviar:b=>{const c=S.cenas.find(x=>x.id===b.dataset.id),n=conta(c);muda(`${n} NPCs na fila do Fantasy Grounds.`,()=>c.npcs.forEach(x=>{if(x.ok&&x.fg==='nao')x.fg='fila'}))},
+ cena:()=>abre('Nova cena','<label class="campo">Nome<input type="text" id="cn" name="nome" required maxlength="80"></label>','Criar cena',fd=>muda('Cena criada.',()=>S.cenas.push({id:'c'+Date.now(),nome:fd.get('nome'),nota:'',npcs:[]}))),
+ npc:b=>{const c=S.cenas.find(x=>x.id===b.dataset.id),dado=['d4','d6','d8','d10','d12'];abre('Novo NPC',`<label class="campo">Nome<input type="text" id="nn" name="nome" required maxlength="80"></label><div class="dois"><label class="campo">Tipo<select id="nt" name="cs"><option value="">Extra (cai com 1 ferimento)</option><option value="1">Carta Selvagem</option></select></label><label class="campo">Quantidade<input type="number" id="nq" name="q" min="1" max="30" value="1" required></label></div><div class="cinco">${['Agilidade','Astúcia','Espírito','Força','Vigor'].map((a,i)=>`<label class="campo">${a}<select id="at${i}" name="a">${dado.map(d=>`<option ${d==='d6'?'selected':''}>${d}</option>`).join('')}</select></label>`).join('')}</div><label class="campo">Perícias<input type="text" id="np" name="p" value="Lutar d6, Perceber d6" maxlength="200"></label>`,'Salvar NPC',fd=>{const v=+fd.getAll('a')[4].slice(1),l=+(/lutar d(\d+)/i.exec(fd.get('p'))?.[1]||0);muda('NPC salvo.',()=>c.npcs.push({id:'n'+Date.now(),nome:fd.get('nome'),cs:!!fd.get('cs'),q:lim(+fd.get('q')||1,1,30),d:`Aparar ${2+l/2}, Resistência ${2+v/2}. ${fd.get('p')}`,fg:'nao',ok:true}))})}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)A[b.dataset.a](b)});
+$('#dlg').addEventListener('submit',e=>{if(e.submitter?.value!=='ok')return;const fd=new FormData(e.target),f=aoOk;setTimeout(()=>f(fd))});
+document.addEventListener('change',e=>{const id=e.target.dataset.ck;if(id){for(const c of S.cenas)for(const n of c.npcs)if(n.id===id)n.ok=e.target.checked;draw();$('#ck-'+id)?.focus()}});
+document.addEventListener('input',e=>{const id=e.target.dataset.nota;if(id)S.cenas.find(c=>c.id===id).nota=e.target.value});
+const h=window.claude?.hot;h?.snapshot?.(()=>({S,hist}));const ini=d=>{if(d?.S){S=d.S;hist=d.hist||[]}draw()};h?.ready?h.ready(ini):ini(h?.data);
+}
+</script></body></html>
