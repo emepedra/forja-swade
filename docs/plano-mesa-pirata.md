@@ -131,13 +131,13 @@ Conferido na v0.8.3 (`0e78725`) e, quando indicado, no Chromium. P0 já está na
   - os ferimentos saem positivos (`2`), mas o FG usa negativos (`-2`);
   - `advances` sai sempre `0`; vai depender de P2.
 - **O site consegue gravar direto na pasta?** Na prática, não. O iPhone não oferece essa função, e o Chrome bloqueia a pasta AppData, onde fica a instalação do FG no PC de Pedra.
-- **Quem importa, jogador ou mestre?** Em verificação na conversa de P1 e P6. O caminho abaixo serve se for só o mestre.
+- **Quem importa: só o mestre.** Um moderador do fórum do FG [confirmou em 2025](https://www.fantasygrounds.com/forums/archive/index.php/t-85423.html?pda=1) que o jogador não importa XML na campanha do mestre. Por isso há dois botões.
 - **Caminho proposto**, reaproveitando a ponte de P0:
   1. O jogador toca em **Exportar para Fantasy Grounds**. A ficha vai para o Firebase.
-  2. A ponte, aberta no PC do mestre, grava o XML em uma pasta da Mesa Pirata dentro da pasta de dados do FG.
-  3. O mestre usa **Importar personagens de jogadores**. A extensão chama `DB.import(arquivo, "charsheet", "character")` e guarda o `characterId` na ficha criada.
-- **Provar primeiro, na campanha de teste:** se `DB.import` aceita o caminho completo do arquivo. A documentação descreve a função, mas não diz quais pastas valem.
-- **Risco principal:** importar de novo cria outra ficha. Se o `characterId` já existir, a extensão deve atualizar os campos ou parar e avisar, nunca duplicar.
+  2. O mestre usa **Importar personagens de jogadores**.
+  3. A ponte entrega a ficha à extensão, que cria o personagem direto na campanha com `DB.createChild` e `DB.setValue`, sem arquivo nem pasta. O `characterId` fica gravado na ficha criada.
+- **Provar primeiro, na campanha de teste:** se uma ficha criada assim abre e rola normalmente no FG. Se não, a alternativa é a ponte gravar o XML no PC do mestre e a extensão chamar `DB.import`, sem saber ainda quais pastas valem.
+- **Risco principal:** importar de novo pode criar outra ficha. Se o `characterId` já existir, a extensão deve atualizar os campos ou parar e avisar, nunca duplicar.
 - **Não fazer:** gravar no `db.xml` da campanha por fora. O FG pode sobrescrever o arquivo ou perder dados.
 - **Plano B para o ensaio:** baixar o XML corrigido e importar à mão.
 
