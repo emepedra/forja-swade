@@ -18,7 +18,7 @@ A lista de itens é de Pedra. Os marcados com ➕ são sugestões do Claude, ain
 1. **P1 e P6** estão em andamento na mesma conversa do Claude. Ela usa o `index.html`; não abra outro PR que toque nele.
 2. **P3**: o verificador está pronto no [PR 4](https://github.com/emepedra/forja-swade/pull/4), esperando o merge de Pedra. Depois falta ligá-lo ao `index.html` e fazer a tela guiada.
 3. **P2** (regra de progresso) é o próximo item livre. Também não precisa do `index.html`.
-4. **P5a** (regras do navio) também está livre e começa em arquivo novo. **P5b** espera P1, um teste com navio fictício no FG e as dúvidas que sobraram em P5.
+4. **P5a** (regras do navio) também está livre e começa em arquivo novo. **P5b** espera P1 e um teste com navio fictício no FG. As regras sem resposta usam os valores provisórios de P5.
 
 ## Quadro
 
@@ -147,22 +147,28 @@ As rolagens continuam no FG. O site recebe o resultado e aplica o efeito, com de
 
 **P5b. Espera P1:** tabela de campos do navio e as três vias, no mesmo modelo da ficha. A Stella descreveu os campos do site e os possíveis destinos no FG no [PR 5](https://github.com/emepedra/forja-swade/pull/5), em `docs/ficha-navio.md`, que espera o merge de Pedra. Antes de codificar, teste a correspondência com um veículo fictício em campanha de teste.
 
-**Dúvidas do navio.** Conferidas em 27/12 com o documento de regras e o PR 5.
+**Valores provisórios do navio.** Em 27/12 Pedra decidiu manter placeholders por enquanto, porque ainda não há resposta. **Nenhum valor desta tabela é regra da mesa.** O Claude escolheu cada um só para o código e os testes não pararem.
 
-Respondidas em parte:
+| Código | Dúvida em aberto | Placeholder |
+|---|---|---|
+| N1 | Valor base de cada modelo | $10.000 para todos |
+| N2 | Espaços de Melhoria da Nau, ausente da tabela do documento | 6 |
+| N3 | Com quantos tripulantes o navio fica com zero CP | só com nenhum tripulante; de 1 até o mínimo ideal, metade dos CP |
+| N4 | Máximo de tripulantes: 20 ou 25 no Brig, 40 ou 50 na Fragata | 25 e 50, como no site |
+| N5 | Dois especialistas da mesma função | um por função e dois Médicos, como no catálogo |
+| N6 | Ordem das categorias de Carga | Muito baixa, Baixa, Média, Boa, Grande, Enorme |
+| N7 | Navio capturado vira segundo navio | não; fica só anotado, com um navio por sala |
+| N8 | O que muda entre 2 e 16 canhões frontais e traseiros | nada; cada bateria instalada tem CdT 1 |
 
-1. **Como o navio aparece no FG?** A Stella aponta a ficha de veículo, que tem campos para resistência, tripulação, armas e modificações. CP e moral não têm campo confirmado. Falta o teste com navio fictício e escolher quais campos o mestre altera na sessão.
-2. **Canhões frontais e traseiros.** São espaço para instalar por melhoria, com CdT 1 cada, segundo o documento de regras. Falta dizer o que muda entre 2 e 16 canhões.
+Como usar em P5a:
 
-Sem resposta, para Pedra ou o mestre:
+- Guarde todos em um único arquivo, `naval/provisorios.json` (a criar), com o código de cada um. Não os coloque em `naval/catalog.json`, que é gerado do documento de regras, nem espalhe os valores pelo código.
+- Leia sempre desse arquivo. Para N4 e N5, que já estão no catálogo, registre ali só que são provisórios.
+- O valor que o mestre preencher no site (N1, N2 e N3) vale mais que o placeholder. Não grave o placeholder na sala.
+- Na tela, mostre "provisório" ao lado de cada número que venha de um placeholder, inclusive o preço das melhorias.
+- Quando Pedra ou o mestre responder, troque o valor no arquivo, tire a marca e apague a linha daqui.
 
-3. Qual é o valor base de cada modelo? Sem ele, o preço das melhorias não sai. O mestre já pode preencher no site.
-4. Quantos Espaços de Melhoria a Nau tem? Ela não aparece na tabela. O mestre já pode preencher no site.
-5. Com quantos tripulantes o navio fica com zero CP? O mestre já pode preencher no site.
-6. O máximo é 20 ou 25 no Brig, e 40 ou 50 na Fragata? O documento traz os dois. O site usa 25 e 50; o Claude sugere manter.
-7. Pode haver dois especialistas da mesma função, cada um com sua parte do saque? O bônus não soma. O catálogo marca um de cada, menos o Médico, com dois; a tela só limita o Médico.
-8. Qual é a ordem das categorias de Carga?
-9. Um navio capturado vira um segundo navio da tripulação? Hoje o site só guarda um.
+**Ainda por testar:** como o navio aparece no FG. A Stella aponta a ficha de veículo, que tem campos para resistência, tripulação, armas e modificações. CP e moral não têm campo confirmado. Falta o teste com navio fictício e escolher quais campos o mestre altera na sessão.
 
 ### P6. Export direto para o Fantasy Grounds
 
