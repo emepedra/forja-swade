@@ -14,7 +14,7 @@
 .trilhas-painel h3{margin:0;font:700 22px/1.2 Georgia,serif;color:var(--gold);text-transform:none;letter-spacing:0}.trilhas-painel p{line-height:1.45}.trilhas-painel button{min-height:44px;max-width:100%;white-space:normal}.trilhas-painel .criacao-busca{flex-direction:column}.trilha-efeito{font-size:15px}.trilhas-painel>p:not(.trilha-efeito){margin:12px 0 8px}.trilhas-painel>.criacao-linha+p.criacao-ajuda{margin-top:2px}
 .trilhas-painel:focus:not(:focus-visible){outline:0}.trilha-acoes{display:flex;gap:8px;position:sticky;bottom:0;background:inherit;padding:10px 0 0;margin-top:12px}.trilha-acoes button{flex:1}
 .trilha-dado{display:grid;grid-template-columns:minmax(0,1fr) 36px 40px 36px;align-items:center;min-height:42px;border-top:1px solid var(--line);text-align:center}.trilha-dado>span{text-align:left;font-size:14px;line-height:1.2}.trilha-dado small{display:block;color:var(--green);font-size:12.5px}.trilha-dado b{color:var(--gold);font-size:16px}.trilhas .trilha-dado button{min-height:34px;padding:0;font-size:18px}.trilha-dado.quer>span{color:var(--gold)}
-@media(max-width:999px){
+
 .trilhas-dados{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.trilhas-dados button{min-height:52px;padding:5px 1px;font-size:12px;color:var(--muted)}.trilhas-dados b{display:block;color:var(--gold);font-size:17px}.trilhas-dados .quer{border-color:var(--gold)}
 .trilhas-metas{display:grid;gap:6px;margin-top:8px}.trilhas-metas button{text-align:left;min-height:44px;color:var(--gold)}
 .trilhas-estagio{border-top:1px solid var(--line);margin-top:12px}.trilhas-estagio.vazio,.trilhas .apaga{display:none!important}.trilhas-estagio summary{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:48px;cursor:pointer}.trilhas-estagio summary strong{font:700 19px Georgia,serif;color:var(--gold)}.trilhas-estagio summary span{color:var(--muted);font-size:13px}
@@ -23,16 +23,19 @@
 .trilhas-grade>.leque{grid-column:1/-1;gap:0;justify-items:start}.trilhas .leque>button.trilha-no,.trilhas .trilha-ramo>button.trilha-no,.trilhas .trilhas-porta>button.trilha-no{flex-direction:row;justify-content:flex-start;text-align:left;gap:10px;min-height:60px;width:auto}.trilha-ramos{margin-left:28px;border-left:3px solid #3d5565}.leque.on>.trilha-ramos{border-color:var(--gold)}.trilha-ramo{position:relative;padding-left:16px}.trilha-ramo::before{content:"";position:absolute;left:0;top:30px;width:16px;border-top:3px solid #3d5565}.trilhas .trilhas-porta{align-items:flex-start;flex-direction:column;gap:2px}
 .trilhas-veu{position:fixed;inset:0;background:#0009;z-index:50}.trilhas-painel{position:fixed;z-index:51;inset:auto 0 0;max-height:78dvh;overflow:auto;overscroll-behavior:contain;background:#14232d;border-top:2px solid var(--gold);border-radius:14px 14px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));outline:0}.trilhas-painel .trilha-fechar{width:46px;font-size:24px;padding:0;flex:none}
 .trilhas-painel .trilha-dado{grid-template-columns:minmax(0,1fr) 52px 54px 52px}.trilhas .trilhas-painel .trilha-dado button{min-height:48px}
-}
+
+/* A mesma criação do celular utiliza o espaço maior sem mudar a hierarquia. */
+body.criando header #toggleFiles{display:block;margin-left:auto}
+body.criando header>#fileActions{display:none;flex-basis:100%}
+body.criando header>#fileActions.mobile-visible{display:flex;flex-wrap:wrap;gap:6px}
 @media(min-width:1000px){
-.criacao-corpo:has(.trilhas){container-type:size;padding-block:0;scroll-padding:70px 0 12px}body.criando:has(.trilhas) .foot{display:none}.criacao-largura:has(.trilhas){padding-top:9px;max-width:1700px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:18px;align-items:center}.criacao-largura:has(.trilhas)>*{grid-column:1/-1}.criacao-largura:has(.trilhas)>h2{grid-column:1}.criacao-largura:has(.trilhas)>.criacao-ajuda{display:none}.criacao-largura:has(.trilhas)>.trilhas-grupos{grid-column:2;grid-row:1;margin:0;justify-content:center}.criacao-largura:has(.trilhas)>.trilhas-modo{grid-column:3;grid-row:1;margin:0}.criacao-largura:has(.trilhas) .trilhas-modo button{flex:none}
-.trilhas{display:grid;grid-template-columns:230px minmax(0,1fr) 300px;gap:18px;align-items:start;margin-top:8px}.trilhas-ficha,.trilhas-painel{position:sticky;top:0;max-height:100cqh;overflow:auto;padding:4px 4px 14px;outline-offset:-2px}
-.trilhas-ficha h3{display:flex;justify-content:space-between;align-items:baseline;gap:6px;font:700 16px Georgia,serif;color:var(--gold);text-transform:none;letter-spacing:0;margin:16px 0 5px}.trilhas-ficha h3:first-child{margin-top:4px}.trilhas-ficha h3 span{font:12.5px system-ui,sans-serif;color:var(--muted);white-space:nowrap}.trilhas-ficha h3 b{color:var(--ink);font-size:15px}
-.trilha-item{display:block;width:100%;text-align:left;border:1px solid var(--line);border-radius:7px;padding:8px 10px;margin-top:5px;font-size:13px;color:var(--gold);background:none}
-.trilhas-painel{background:#101b23;border-left:1px solid var(--line);padding:4px 4px 14px 18px}.trilhas-painel .trilha-acoes{bottom:-14px;padding-bottom:12px}
-.trilhas-mapa{min-width:0;padding-bottom:24px}.trilhas-quadro{position:relative}.trilhas-fios{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.trilhas-fios path{fill:none;stroke:#3d5565;stroke-width:2.5}.trilhas-fios .foco{stroke:var(--ink)}.trilhas-fios .on{stroke:var(--gold)}
-.trilhas-estagios,.trilhas-faixa{display:grid;column-gap:14px}.trilhas-estagios{position:sticky;top:0;z-index:3;background:#101b23;border-bottom:1px solid var(--line);padding:6px 0}.trilhas-estagios h3{font:700 18px Georgia,serif;color:var(--gold);margin:0;text-transform:none;letter-spacing:0}.trilhas-estagios small{display:block;color:var(--muted);font-size:12.5px;line-height:1.25}
-.trilhas-faixa{grid-auto-rows:minmax(50px,auto);row-gap:4px;padding-bottom:12px;border-bottom:1px solid var(--line)}.trilhas button.trilha-no{text-align:left;gap:9px;padding:3px 5px 3px 3px;border-radius:26px 9px 9px 26px;z-index:1}.trilhas .apaga{opacity:.22}
+ .criacao-topo,.criacao-passos,.criacao-saldo,.criacao-rodape{padding-inline:max(16px,calc((100% - 1100px)/2))}
+ .criacao-largura{max-width:1100px}
+ .criacao-largura:has(.trilhas){max-width:1100px}
+ .trilhas-modo button{flex:1 1 0;max-width:none}
+ .trilhas-dados{grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:8px}
+ .trilhas-grade{grid-template-columns:repeat(auto-fill,minmax(142px,1fr));gap:16px 10px}
+ .trilhas button.trilha-no{min-height:110px;padding:8px 6px}
+ .trilha-nome strong{font-size:15px}
+ .trilhas-painel{inset:50% auto auto 50%;transform:translate(-50%,-50%);width:min(640px,calc(100vw - 48px));max-height:82dvh;border:2px solid var(--gold);border-radius:14px;padding:22px;background:#14232d;box-shadow:0 18px 70px #0009}
 }
-@media(min-width:1000px) and (max-width:1199px){.trilhas{grid-template-columns:188px minmax(0,1fr) 226px;gap:10px}.trilhas-estagios,.trilhas-faixa{column-gap:4px}.criacao-corpo:has(.trilhas){padding-inline:10px}.trilhas-painel{padding-left:12px}.trilhas-ficha h3 span{font-size:12px}.trilhas button.trilha-no{gap:6px;padding-right:0}.trilha-medalha{width:36px;height:36px}.trilha-nome strong{font-size:12.5px}.trilha-nome small{font-size:12px}}
-@media(min-width:1600px){.trilhas{grid-template-columns:260px minmax(0,1fr) 350px;gap:30px}.trilhas-estagios,.trilhas-faixa{column-gap:34px}.trilha-nome strong{font-size:15px}}

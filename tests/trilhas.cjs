@@ -3,7 +3,7 @@ const a=require('node:assert/strict'),path=require('node:path'),{chromium}=requi
 const url='file://'+path.join(__dirname,'..','index.html').replace(/\\/g,'/'),out=process.argv[2];
 const sizes={celular:{viewport:{width:390,height:844},isMobile:true,hasTouch:true},estreito:{viewport:{width:360,height:640},isMobile:true,hasTouch:true},d1024:{viewport:{width:1024,height:768}},d1280:{viewport:{width:1280,height:720}},d1440:{viewport:{width:1440,height:900}},d1920:{viewport:{width:1920,height:1080}}};
 async function run(br,name,size){
- const ctx=await br.newContext(size),p=await ctx.newPage(),errors=[],mobile=!!size.isMobile;p.setDefaultTimeout(5000);
+ const ctx=await br.newContext(size),p=await ctx.newPage(),errors=[],mobile=true;p.setDefaultTimeout(5000);
  p.on('pageerror',e=>errors.push(e.message));await p.route('**/*',r=>r.request().url().startsWith('file:')?r.continue():r.abort());
  const k=s=>p.locator('[data-k="'+s+'"]'),no=id=>p.locator('[data-no="'+id+'"]'),pan=p.locator('.trilhas-painel'),shut=async()=>{if(mobile&&await pan.count())await k('fechar').click()},S=f=>p.evaluate(f),shot=async n=>{if(out)await p.screenshot({path:path.join(out,name+'-'+n+'.png')})};
  const focus=()=>p.evaluate(()=>document.activeElement.dataset?.k||document.activeElement.tagName);
@@ -42,20 +42,13 @@ async function run(br,name,size){
  await k('busca-t').pressSequentially('espirito d8');a.equal(await focus(),'busca-t');a.equal(await p.locator('[data-no]:not(.apaga)').count(),1);await k('busca-t').fill('zzz');a.equal(await p.locator('.trilhas-nada').isVisible(),true);await k('busca-t').fill('ladinagem');a.match(await p.locator('.trilhas-nada').innerText(),/abas com número/);a.match(await k('grupo-profissionais').innerText(),/1/);await k('busca-t').fill('');await fits();
  if(mobile){await no('finta').click();a.equal(await focus(),'fechar');await p.keyboard.press('Escape');a.equal(await pan.count(),0);a.equal(await focus(),'t-finta');await no('finta').click();for(let i=0;i<12;i++){await p.keyboard.press('Tab');a.equal(await p.evaluate(()=>!!document.activeElement.closest('.trilhas-painel')),true)}await p.locator('.trilhas-veu').click({position:{x:9,y:9}});a.equal(await pan.count(),0);
   a.deepEqual(await p.evaluate(()=>[...document.querySelectorAll('.trilhas button')].filter(n=>n.offsetParent&&Math.min(n.offsetWidth,n.offsetHeight)<44).map(n=>n.textContent)),[])}
- else{
-  // O aviso "libera" e o destaque mostram as mesmas vantagens.
-  await k('mais-Vigor').click();await k('mais-Vigor').hover();const n=await p.locator('.brilha').count();a.ok(n>0);a.match(await p.locator('.trilhas-ficha').innerText(),new RegExp('Vigor\\s*\\+ libera '+n));await shot(3);
-  // Teclado: o foco não se perde nem fica escondido.
-  await k('mais-Força').focus();for(let i=0;i<8&&await focus()==='mais-Força';i++)await p.keyboard.press('Enter');a.equal(await focus(),'menos-Força');
-  await no('retirada').focus();await p.keyboard.press('ArrowRight');a.equal(await focus(),'t-retirada-aprimorada');a.equal(await pan.locator('h3').first().innerText(),'Retirada Aprimorada');
-  for(const key of ['ArrowDown','ArrowUp'])for(let i=0;i<26;i++){await p.keyboard.press(key);a.equal(await p.evaluate(()=>{const r=document.activeElement.getBoundingClientRect(),h=document.querySelector('.trilhas-estagios').getBoundingClientRect(),c=document.querySelector('.criacao-corpo').getBoundingClientRect();return r.top>=h.bottom-1&&r.bottom<=c.bottom+1}),true,name+' nó escondido')}
-  await p.setViewportSize({width:390,height:844});await p.locator('.trilhas-estagio').first().waitFor();a.equal(await pan.count(),0);await p.setViewportSize(size.viewport);await p.locator('.trilhas-quadro').waitFor();await fits()}
+
  // Subir Agilidade pode devolver pontos de perícia, e o botão diz isso.
  await p.evaluate(()=>{S={...initial(),name:'Teste',characterId:S.characterId};S.skills.Lutar=8;render()});await no('retirada').click();a.match(await k('sobe-Agilidade').innerText(),/2 pontos de atributo; devolve 2 pontos de perícia/);await shut();
  // Vantagem de estágio maior que já veio na ficha pode sair por aqui.
  await p.evaluate(()=>{S.edges={frenesi:'paid'};render()});if(mobile&&!await no('frenesi').isVisible())await p.locator('.trilhas-estagio summary').nth(1).click();await no('frenesi').click();await k('escolher').click();a.equal(await S(()=>Object.keys(S.edges).length),0);await shut();
  // Fechar quando o botão de origem sumiu, e alargar com um dado aberto.
- if(mobile){await no('finta').click();await k('meta').click();await shut();await k('meta-finta').click();await k('meta').click();await k('fechar').click();a.equal(await focus(),'t-finta');await k('d-Vigor').click();await p.setViewportSize({width:1280,height:720});await p.locator('.trilhas-quadro').waitFor();a.equal(await k('mais-Vigor').count(),1);await p.setViewportSize(size.viewport);await p.locator('.trilhas-dados').waitFor()}
+ if(mobile){await no('finta').click();await k('meta').click();await shut();await k('meta-finta').click();await k('meta').click();await k('fechar').click();a.equal(await focus(),'t-finta');await k('d-Vigor').click();await p.setViewportSize({width:1280,height:720});await p.locator('.trilhas-dados').waitFor();a.equal(await k('mais-Vigor').count(),1);await p.setViewportSize(size.viewport);await p.locator('.trilhas-dados').waitFor();await shut()}
  // Ligação entre grupos: Sucateiro depende de Sorte, que é de Antecedentes.
  await p.evaluate(()=>{S={...initial(),name:'Teste',characterId:S.characterId,hinds:{curioso:2,leal:1,teimoso:1}};render()});await k('grupo-estranhas').click();a.match(await no('sucateiro').innerText(),/Depois de Sorte/);await no('sucateiro').click();await k('ver-sorte').click();await k('escolher').click();await shut();a.match(await no('sucateiro').innerText(),/Pode pegar/);
  // Poder: a porta de entrada, a origem e as vantagens que ela abre.
