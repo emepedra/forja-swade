@@ -4,6 +4,7 @@
 const http=require('node:http'),fs=require('node:fs'),path=require('node:path');
 const R=require('../recursos.js'),COUNT=R.LIST.length;
 const A=require('../acao.js'),SCENE='_cena';
+const {createMovement}=require('./movimento.cjs');
 const PORT=47841,ID=/^[\w-]{1,64}$/,KEY=/^[a-f0-9]{8}$/,ROOM=/^[a-f0-9]{32}$/,CODE=ROOM;
 // Linhas que o painel pode mandar para a ficha do FG. A extensao ainda confere campos e listas.
 const LINE=/^(S~[\w.]+~\w+~[\w.\/=-]*|I~\w+~(#[\w-]+)?~[\w.\/=-]*~[\w.\/=:;!-]*|X~\w+\/[\w-]+|B~[\w.\/=~,-]*)$/;
@@ -38,6 +39,7 @@ async function masterProfileLogin(body,setup){
 }
 const PROFILE_ERRORS=new Set(['invalid_credentials','password_required','invalid_request','invalid_password','request_denied','try_later']);
 function createBridge({setup={},vendor=null,hold=1000,limit=8000,patience=20000,profileLogin=masterProfileLogin}={}){
+ const movement=createMovement({delay:hold});
  let sheets=[],links=new Map(),values={},online=false,ready=false,panel=null,fgAt=0,raw='',waiters=new Set(),photos=new Map(),parts=new Map(),orders=new Map(),create=[],tags=[],sceneHash='',tries=new Map(),npcs=new Map(); // tries: ficha -> pedidos do modo acao, em ordem
  const memory=new Map(); // vinculo -> {done:{n,seen,total}, flight:{n,...}}
  const wake=()=>{for(const w of [...waiters])w()};
@@ -157,6 +159,7 @@ function createBridge({setup={},vendor=null,hold=1000,limit=8000,patience=20000,
 
  const server=http.createServer(async(req,res)=>{try{
   const port=server.address().port,url=new URL(req.url,'http://ponte');
+  if(url.pathname.startsWith('/movimento/'))return movement.handle(req,res,port);
   if(url.pathname==='/fg/sync'){
    if(req.method!=='GET'||req.headers.host!=='127.0.0.1:'+port||fromBrowser(req.headers))return reply(res,403,{});
    fgAt=Date.now();const before=JSON.stringify(sheets);raw=url.searchParams.get('f')||'';sheets=readSheets(raw);for(const id of (url.searchParams.get('p')||'').split(','))if(npcs.delete(id)||/^[a-f0-9]{32}$/.test(id))tell('npc',{id});const c=url.searchParams.get('c')||'';sceneHash=/^\d{1,10}$/.test(c)?c:'';if(!sceneHash&&photos.has(SCENE)){photos.delete(SCENE);tell('cena',{text:''})}
