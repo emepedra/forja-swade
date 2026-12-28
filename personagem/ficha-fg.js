@@ -184,7 +184,7 @@ function createFG({catalog,races,powers,gear}){
   if(flat.characterId)out+='<mesapirata>'+one(['ficha','string',flat.characterId])+'</mesapirata>';
   return '<?xml version="1.0" encoding="utf-8"?>\n<root version="5.1" dataversion="20260124" release="5.20|CoreRPG:8"><character>'+out+'</character></root>';
  }
- return {wanted,read,plan,xml};
+ return {wanted,read,plan,xml,numbers:flat=>numbers(sheet(flat))};
 }
-return {createFG,enc,dec,packBase,readBase,OPEN};
+return {createFG,enc,dec,packBase,readBase,OPEN,SKILLS:NAMES.skills,BOOK};
 });

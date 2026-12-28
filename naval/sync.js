@@ -47,6 +47,8 @@ async function firebaseStore(M,settings,id,{create=false,draft=null}={}){
  async publish(p){requireOnline();await playerRef.set(M.serializePlayer(p));return true},
  async publishProfile(p,who){requireOnline();return publishProfile(M,cardRef(who),p)},
  async changeResources(what,who){requireOnline();return recursos().change(cardRef(who),what)},
+ // Igual, mas devolve o cartao de antes e o de depois, para quem oferece desfazer.
+ async tradeResources(what,who){requireOnline();return recursos().trade(cardRef(who),what)},
  async unlink(){requireOnline();await playerRef.remove();return true},
  async upload(blob){requireOnline();let media=(await db.ref('forjaNaval/mediaKey').once('value')).val();if(!validRoom(media))throw Error('Imagens ainda não configuradas para a mesa.');let path='forjaNaval/'+media+'/'+roomId()+'.jpg';let ref=storage.ref(path);await ref.put(blob,{contentType:'image/jpeg',cacheControl:'private, max-age=3600'});return ref.getDownloadURL()}};
 }
