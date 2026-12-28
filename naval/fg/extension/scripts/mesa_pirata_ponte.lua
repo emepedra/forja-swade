@@ -76,7 +76,7 @@ local function amount(node, tField)
 		return #findEffects(nodeAt, tField) > 0 and 1 or 0;
 	end
 	local n = (tonumber(DB.getValue(nodeAt, sPath, 0)) or 0) * tField.sign;
-	if n < 0 then
+	if n <= 0 then -- "<=" tambem troca o -0 que o FG real escreve como "-0"
 		n = 0;
 	end
 	n = math.min(99, math.floor(n));

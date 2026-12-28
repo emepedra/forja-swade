@@ -1,6 +1,6 @@
 # Ponte com o Fantasy Grounds
 
-Junta a ficha inteira do Fantasy Grounds (FG) com a da Forja, nos dois sentidos, e cria no FG os personagens que os jogadores exportam. Extensão 0.4, ainda só para sala de teste e ainda não testada no FG real.
+Junta a ficha inteira do Fantasy Grounds (FG) com a da Forja, nos dois sentidos, e cria no FG os personagens que os jogadores exportam. Extensão 0.5, ainda só para sala de teste. Testada no FG real (v5.1.19, SWADE v5.20.5) em 28/12/2026.
 
 ## Como funciona
 
@@ -44,7 +44,7 @@ Nomes lidos no ruleset SavageWorlds e na campanha de teste, em 28/12/2026. A tab
 | Riqueza depois de finalizar | `wealth.wealth`, `deadbroke` | os dois |
 | Item do FG que a Forja não conhece | qualquer uma das listas | os dois, como texto em "Do Fantasy Grounds" |
 | Raça e o que vem dela, fundos da criação, Antecedente Arcano | `race`, `special`, `coins`, `arcanebackgrounds` | só a Forja |
-| Movimentação, Aparar, Resistência, Armadura, Tamanho, corrida | `pace`, `parry`, `toughness`, `armor`, `size`, `rundie` | calculados pela Forja; um ajuste feito no FG fica no FG |
+| Movimentação, Aparar, Resistência, Armadura, Tamanho, corrida | `pace`, `parry`, `toughness`, `armor`, `size`, `rundie` | o FG faz a conta do livro; o que a Forja soma por fora (vantagens, raça, armadura) fica na linha "Forja" da lista de bônus. Um bônus criado pelo mestre no FG fica no FG |
 
 - Cada item leva a chave da Forja no campo `forja`. Item posto pelo mestre é reconhecido pelo registro do livro ou pelo nome, em inglês ou português.
 - Se os dois lados mudarem o mesmo campo, vale o FG, e a ficha anterior fica em Versões.
@@ -54,7 +54,7 @@ Nomes lidos no ruleset SavageWorlds e na campanha de teste, em 28/12/2026. A tab
 
 ## Usar com a sala de teste
 
-1. Compacte o conteúdo de `extension/` em um zip com `extension.xml` na raiz, renomeie para `.ext` e copie para a pasta `extensions` do FG. Desligue as extensões das provas anteriores.
+1. Compacte o conteúdo de `extension/` em um zip com `extension.xml` na raiz, renomeie para `.ext` e copie para a pasta `extensions` do FG. Para trocar uma versão, grave por cima do mesmo arquivo e use `/reload` no chat. Desligue as extensões das provas anteriores.
 2. Tenha `firebase-public/naval` com a configuração web e o SDK (`npm run stage`).
 3. Rode `node naval/fg/ponte.cjs --sala=caminho/do/arquivo` com o arquivo que guarda o código da sala fictícia. `--web=` indica outra pasta de configuração.
 4. Abra `http://localhost:47841/`, entre com Google e deixe a aba aberta.
@@ -67,6 +67,9 @@ O painel recusa a sala da campanha de propósito. Ver "Antes de usar na campanha
 ## Limites conhecidos
 
 - Iniciativa, retrato e progressos ainda não vão. O campo `advances` espera a mecânica de level up (P2). Ver [ficha sincronizada](../../docs/ficha-sincronizada.md).
+- Distraído e Vulnerável vindos da Forja duram uma rodada no rastreador, porque é assim que o ruleset cria o efeito.
+- Arma nova chega em uso (aba Combat). Guardar ou empunhar depois é escolha do FG e não volta para a Forja.
+- Para achar problemas, `http://localhost:47841/diagnostico` mostra o último texto que o FG mandou e quantas fichas a ponte entendeu.
 - O PC do mestre precisa ficar com a ponte e o painel abertos. A Forja continua funcionando sem eles, e as mudanças entram quando voltam.
 - Se a ponte cair, o FG não é avisado. A próxima mudança de ferimentos, fadiga, benes, Abalado ou Incapacitado no FG retoma a conversa após 15 segundos, ou use `/ponte on`.
 - Quem usava a extensão 0.2 precisa escolher de novo por qual lado começar, vinculando outra vez.

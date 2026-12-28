@@ -15,7 +15,7 @@ async function game(t,start=flat()){
  await new Promise(ok=>{m.es=http.get({host:'127.0.0.1',port,path:'/eventos',agent:false,headers:{Host:'localhost:'+port}},r=>{let buf='';r.setEncoding('utf8');r.on('error',()=>{});r.on('data',async d=>{buf+=d;let i;while((i=buf.indexOf('\n\n'))>=0){const e=buf.slice(0,i);buf=buf.slice(i+2);if(e.startsWith('event: teimosa'))m.stuck++;if(!e.startsWith('event: ficha'))continue;m.photo=JSON.parse(e.split('data: ')[1]);await work()}});ok()})});
  t.after(()=>{m.es.destroy();b.server.close();b.server.closeAllConnections()});
  await post('/vinculos',{links:[]});await post('/valores',{online:true,players:{}});await post('/fichas',{create:[CODE],tags:[]});
- const w=Sim.world(port,[]);w.command('on');m.w=w;m.post=post;
+ const w=Sim.world(port,[]);w.command('on');m.w=w;m.post=post;m.work=work;
  m.settle=async(n=9)=>{for(let i=0;i<n;i++){await w.turn();await new Promise(r=>setTimeout(r,3))}};
  m.edit=async(k,v)=>{m.flat=X.apply(m.flat,{[k]:v});await work();await m.settle()};
  await m.settle(12);m.id=w.ids()[0];return m;
@@ -56,10 +56,10 @@ test('os dois lados mudam ao mesmo tempo: partes diferentes valem as duas; na me
  w.die(id,'spirit','d6');m.flat=X.apply(m.flat,{'attrs/Espírito':10});await m.settle();a.equal(m.flat['attrs/Espírito'],6);a.equal(w.die(id,'spirit'),'d6');a.equal(m.conflicts,1);
 });
 test('bônus que o FG soma à movimentação não é desfeito nem volta para a Forja',lua,async t=>{
- const m=await game(t),{w,id}=m;w.put(id,'pace',4);await m.settle();a.equal(w.get(id,'pace'),4);a.deepEqual(m.sets,[]);await m.edit('edges/ligeiro','free');a.equal(w.get(id,'pace'),6);await m.settle();a.equal(w.get(id,'pace'),6);
+ const m=await game(t),{w,id}=m;w.put(id,'bonuslist.pace.id-00009.bonus',-2);w.put(id,'bonuslist.pace.id-00009.enabled',1);await m.edit('edges/ligeiro','free');a.equal(w.get(id,'pace'),6);await m.settle();a.equal(w.get(id,'pace'),6);
 });
 test('resposta perdida e FG reaberto não repetem nem apagam',lua,async t=>{
- const m=await game(t),{w,id}=m;m.flat=X.apply(m.flat,{'attrs/Vigor':10});w.put(id,'pace',5);await w.turn({drop:true});await m.settle();a.equal(w.die(id,'vigor'),'d10');a.equal(w.get(id,'toughness'),7);a.equal(w.get(id,'pace'),5);
+ const m=await game(t),{w,id}=m;m.flat=X.apply(m.flat,{'attrs/Vigor':10});await m.work();await w.turn({drop:true});await m.settle();a.equal(w.die(id,'vigor'),'d10');a.equal(w.get(id,'toughness'),7);
  a.equal(w.ids().length,1);a.deepEqual(m.sets,[]);
 });
 test('número que o FG não aceita não prende a ponte',lua,async t=>{
@@ -68,4 +68,22 @@ test('número que o FG não aceita não prende a ponte',lua,async t=>{
 test('XML sai com ferimentos negativos e o código da ficha',()=>{
  const x=fg.xml(flat({arcane:'Magia',edges:{'antecedente-arcano':'free'},selectedPowers:['raio']}),{wounds:2,fatigue:1,bennies:1});
  a.match(x,/<wounds type="number">-2</);a.match(x,/<fatigue type="number">-1</);a.match(x,/<ficha type="string">(ab){16}</);a.match(x,/<powerpoints type="number">10</);a.match(x,/Arcane Background \(Magic\)/);a.match(x,/arcanebackgrounds\.magic@SWADE Player Guide/);
+});
+test('abrir a ficha no FG refaz as contas e dá o mesmo número da Forja',lua,async t=>{
+ const m=await game(t),{w,id}=m,JACKET='inventory/armaduras-modernas-tecido-couro-casaco-grosso-jaqueta-de-couro-tronco-bracos',SWORD='armas-de-combate-corpo-a-corpo-medievais-espada-curta';
+ // O que o ruleset SavageWorlds faz ao abrir a ficha: conta do livro mais as linhas ligadas em "bonuslist".
+ w.run(`function abrir() local n=DB.getChild('charsheet.${id}')
+  local function sum(k) local t=0; for _,r in pairs(DB.getChildren(n,'bonuslist.'..k)) do if DB.getValue(r,'enabled',0)==1 then t=t+DB.getValue(r,'bonus',0) end end return t end
+  local function half(d) return tonumber(d:sub(2))//2 end
+  local fight=0; for _,s in pairs(DB.getChildren(n,'skills')) do if DB.getValue(s,'name')=='Fighting' then fight=half(DB.getValue(s,'skill')[1]) end end
+  DB.setValue(n,'armor','number',sum('armor')); DB.setValue(n,'pace','number',6+sum('pace')); DB.setValue(n,'size','number',sum('size'))
+  DB.setValue(n,'parry','number',2+fight+sum('parry')); DB.setValue(n,'toughness','number',2+half(DB.getValue(n,'vigor')[1])+sum('toughness')) end`);
+ const nums=()=>['armor','pace','size','parry','toughness'].map(k=>w.get(id,k)).join();
+ for(const [k,v] of [['skills/Lutar',8],['edges/bloquear','paid'],['edges/musculoso','paid'],['edges/ligeiro','paid'],[JACKET,1],[JACKET,null],[JACKET,1]]){await m.edit(k,v);await m.settle();const sent=nums();w.run('abrir()');a.equal(nums(),sent,k)}
+ a.equal(nums(),'1,8,1,7,6');
+ // Vigor mudado no FG com a ficha aberta: o ruleset ja refez a conta, e a volta da Forja nao soma de novo.
+ w.die(id,'vigor','d8');w.run('abrir()');await m.settle();a.equal(m.flat['attrs/Vigor'],8);a.equal(nums(),'1,8,1,7,8');
+ // Arma chega em uso, e guardar no FG nao e desfeito quando a quantidade muda na Forja.
+ await m.edit('inventory/'+SWORD,1);await m.settle();const sword=w.items(id,'weaponlist')['inventory/'+SWORD],at='weaponlist.'+sword+'.';a.equal(w.get(id,at+'carried'),2);
+ w.put(id,at+'carried',1);await m.edit('inventory/'+SWORD,2);await m.settle();a.equal(w.get(id,at+'count'),2);a.equal(w.get(id,at+'carried'),1);
 });

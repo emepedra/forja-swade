@@ -4,10 +4,10 @@ Como a ficha inteira fica igual no site do jogador, no site do mestre e no Fanta
 
 | Etapa | Estado |
 |---|---|
-| 1. Ficha na conta, com edição pelo jogador e pelo mestre | pronta (PR 7), só no emulador |
-| 2. Benes, fadiga, ferimentos e condições nas três vias | pronta, só no emulador e no FG simulado; falta testar no FG real |
-| 3. Exportar para o FG e importar personagens de jogadores | pronta, só no emulador e no FG simulado; falta testar no FG real |
-| 4. Resto da ficha nas três vias, com o FG | pronta, só no emulador e no FG simulado; falta testar no FG real |
+| 1. Ficha na conta, com edição pelo jogador e pelo mestre | pronta (PR 7), testada com a conta real em 28/12 |
+| 2. Benes, fadiga, ferimentos e condições nas três vias | pronta, testada no FG real em 28/12 |
+| 3. Exportar para o FG e importar personagens de jogadores | pronta, testada no FG real em 28/12 |
+| 4. Resto da ficha nas três vias, com o FG | pronta, testada no FG real em 28/12 |
 
 ## Etapa 1: ficha na conta
 
@@ -51,7 +51,22 @@ Só o mestre. `DB.import` funciona apenas no computador que hospeda a mesa ([DB]
 - Se o mestre der algo fora do orçamento da criação, a ficha aceita e continua editável. O quadro "Fora das regras" mostra o que foi ([regras-criacao.md](regras-criacao.md)).
 - **Para P2 (level up):** basta mudar a ficha. Para o número de progressos aparecer no FG, inclua `advances` nos campos de `naval/sheet.js`; a tradução já existe.
 
-**Ainda não provado no FG real:** se a ficha criada assim abre e rola normalmente, e se o endereço de 1.500 caracteres por pedaço passa.
+## Teste no FG real
+
+Em 28/12/2026, na campanha de teste, com a sala fictícia e a conta de Pedra:
+
+- **Importar:** o personagem nasceu com atributos, perícias, vantagens, complicações, itens, dinheiro e notas. A ficha abre e rola (Lutar com o dado selvagem e a penalidade dos ferimentos).
+- **Da Forja para o FG:** ferimentos, benes, fadiga, Abalado, Vulnerável, perícia, vantagem e arma nova.
+- **Do FG para a Forja:** ferimentos, fadiga, Abalado e Vulnerável tirados no rastreador, Vigor, história e perícia apagada.
+
+Corrigido por causa dele:
+
+- O FG escreve zero negativo como `-0`, e a ponte descartava a ficha.
+- Ao abrir a ficha, o ruleset refaz Resistência, Aparar, Movimentação, Armadura e Tamanho. A parte da Forja agora vai na lista de bônus do FG, e a extensão faz a mesma conta com a ficha fechada.
+- Arma chegava guardada e não aparecia na aba Combat.
+- Duas abas da Forja no mesmo navegador podiam apagar a ficha da conta.
+
+**Ainda não conferido no FG real:** personagem com Antecedente Arcano (poderes e Pontos de Poder), duas fichas de jogadores ao mesmo tempo e um jogador conectado de outro computador.
 
 ## Testes
 

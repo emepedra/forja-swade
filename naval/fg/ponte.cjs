@@ -10,7 +10,7 @@ const whole=(v,max=99)=>Number.isInteger(v)&&v>=0&&v<=max;
 
 // Cada ficha chega como id~totais~vinculo~n~base~nome. Os totais seguem a ordem de recursos.js, separados por ponto.
 // "-" e um recurso que esta extensao nao acompanha. "base" e o ultimo total que o FG confirmou; "x" quando nao ha.
-const vector=(text,blank)=>{const v=String(text||'').split('.').slice(0,COUNT).map(x=>/^\d{1,2}$/.test(x)?Number(x):x===blank?null:NaN);if(v.some(Number.isNaN))return null;while(v.length<COUNT)v.push(null);return v};
+const vector=(text,blank)=>{const v=String(text||'').split('.').slice(0,COUNT).map(x=>/^-0$|^\d{1,2}$/.test(x)?Math.abs(Number(x)):x===blank?null:NaN);if(v.some(Number.isNaN))return null;while(v.length<COUNT)v.push(null);return v};
 const write=v=>v.map(x=>x===null?'-':x).join('.');
 function readSheets(raw){
  return String(raw||'').split(',').filter(Boolean).slice(0,60).map(row=>{
@@ -23,7 +23,7 @@ function readSheets(raw){
 const describe=v=>R.LIST.map((r,i)=>v[i]?(r.flag?r.name:r.name+' '+v[i]):'').filter(Boolean).join(', ')||'Sem ferimentos';
 
 function createBridge({setup={},vendor=null,hold=1000,limit=8000}={}){
- let sheets=[],links=new Map(),values={},online=false,ready=false,panel=null,fgAt=0,waiters=new Set(),photos=new Map(),parts=new Map(),orders=new Map(),create=[],tags=[];
+ let sheets=[],links=new Map(),values={},online=false,ready=false,panel=null,fgAt=0,raw='',waiters=new Set(),photos=new Map(),parts=new Map(),orders=new Map(),create=[],tags=[];
  const memory=new Map(); // vinculo -> {done:{n,seen,total}, flight:{n,...}}
  const wake=()=>{for(const w of [...waiters])w()};
  const pause=ms=>new Promise(r=>{const end=()=>{clearTimeout(t);waiters.delete(end);r()},t=setTimeout(end,ms);waiters.add(end)});
@@ -120,7 +120,7 @@ function createBridge({setup={},vendor=null,hold=1000,limit=8000}={}){
   const port=server.address().port,url=new URL(req.url,'http://ponte');
   if(url.pathname==='/fg/sync'){
    if(req.method!=='GET'||req.headers.host!=='127.0.0.1:'+port||fromBrowser(req.headers))return reply(res,403,{});
-   fgAt=Date.now();const before=JSON.stringify(sheets);sheets=readSheets(url.searchParams.get('f'));if(JSON.stringify(sheets)!==before)showFG();tell('vivo',{});
+   fgAt=Date.now();const before=JSON.stringify(sheets);raw=url.searchParams.get('f')||'';sheets=readSheets(raw);if(JSON.stringify(sheets)!==before)showFG();tell('vivo',{});
    const text=await answer(sheets);fgAt=Date.now();return reply(res,200,text,'text/plain');
   }
   // Um pedaco do retrato de uma ficha.
@@ -147,6 +147,8 @@ function createBridge({setup={},vendor=null,hold=1000,limit=8000}={}){
    req.on('close',()=>{if(panel===res){panel=null;online=false;ready=false;for(const m of memory.values())m.flight=null;wake()}});return;
   }
   if(url.pathname==='/setup')return reply(res,200,setup);
+  // O que o FG mandou por ultimo e quantas fichas foram entendidas, para achar formato inesperado.
+  if(url.pathname==='/diagnostico')return reply(res,200,{recebido:raw,entendidas:sheets.length,conversa:fgAt});
   if(Object.hasOwn(files,url.pathname)){const [f,type]=files[url.pathname];return reply(res,200,fs.readFileSync(path.join(__dirname,f),'utf8'),type)}
   const lib=url.pathname.match(/^\/naval\/vendor\/(firebase-(?:app|auth|database|storage)-compat\.js)$/);
   if(lib&&vendor)return reply(res,200,fs.readFileSync(path.join(vendor,lib[1]),'utf8'),'text/javascript');
