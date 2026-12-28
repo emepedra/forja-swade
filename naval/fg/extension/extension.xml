@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<root version="3.0">
+	<properties>
+		<name>Mesa Pirata - Ponte com a Forja</name>
+		<version>0.2</version>
+		<author>Mesa Pirata</author>
+		<description>So mestre. Junta os ferimentos do FG e da Forja pela ponte aberta neste PC.</description>
+		<ruleset>
+			<name>SavageWorlds</name>
+		</ruleset>
+	</properties>
+	<base>
+		<script name="MesaPirataPonte" file="scripts/mesa_pirata_ponte.lua" />
+	</base>
+</root>
