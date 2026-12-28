@@ -90,7 +90,10 @@ function decide(){
  // Quem so vinculou nome e ferimentos ainda nao aceitou enviar a ficha inteira: espera o botao.
  if(!remote)return;
  if(info.meta?.active===false)return;
- if(remote.characterId===S.characterId){sync.start();const next=sync.pull(S);if(next)showSheet(wounds(next,S));hooks.saveLink(S.characterId);schedule();return}
+ if(remote.characterId===S.characterId){
+  // Sem ponto de partida guardado, o que difere aqui e antigo, nao novo. Vale a conta, e a daqui fica em Versoes.
+  if(!sync.base()){if(Object.keys(X.diff(X.flatten(sync.read({json:JSON.stringify(remote)})),X.flatten(S))).length&&!X.isBlank(S,blank()))keepHere(S,'Diferente da ficha da conta');return takeRemote()}
+  sync.start();const next=sync.pull(S);if(next)showSheet(wounds(next,S));hooks.saveLink(S.characterId);schedule();return}
  if(X.isBlank(S,blank())&&!parse(get(MAIN))?.name){takeRemote();return}
  const pair=remote.characterId+S.characterId;if(asked===pair)return;asked=pair;
  dialog('Qual ficha vale?',el('p',{textContent:'A ficha da conta é diferente da ficha deste aparelho. A que você não escolher fica guardada em Versões.'}),
@@ -142,6 +145,8 @@ async function versions(){
   const next=wounds(v.here?clean({...blank(),...v.sheet}):s.read(v),S);$f('fichaDialog').close();try{await s.replace(next,'Antes de restaurar');showSheet(next);if(!view)hooks.saveLink(S.characterId);hooks.publish();status()}catch(e){failed(e)}}}))));
  if(!all.length)box.replaceChildren(el('p',{textContent:'Ainda não há versões anteriores.'}));
 }
+// Outra aba deste navegador mudou a mesma ficha: esta acompanha, em vez de enviar a versao antiga.
+addEventListener('storage',e=>{if(e.key!==sheetKey||!e.newValue||e.newValue===JSON.stringify(S))return;const s=parse(e.newValue);if(s){showSheet({...initial(),...s});schedule()}});
 function init(h){
  hooks=h;const b=el('button',{id:'fichasDaMesa',textContent:'Fichas da mesa',hidden:true,onclick:openList});$f('tabNavios').after(b);
  for(const t of ['input','change','click'])$f('personagemWorkspace').addEventListener(t,schedule);

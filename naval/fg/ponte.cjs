@@ -131,7 +131,9 @@ function createBridge({setup={},vendor=null,hold=1000,limit=8000}={}){
    if(x.d.filter(v=>v!==undefined).length===t){parts.delete(id);photos.set(id,{hash,text:x.d.join('')});tell('ficha',{id,hash,text:x.d.join('')})}
    return reply(res,200,'mesapirata4;recebido','text/plain');
   }
-  if(req.headers.host!=='localhost:'+port||['cross-site','same-site'].includes(req.headers['sec-fetch-site']))return reply(res,403,{});
+  // Abrir o painel por um link ou por outro programa pode. Outro site ler ou embutir a ponte, nao.
+  const opening=url.pathname==='/'&&req.method==='GET'&&req.headers['sec-fetch-mode']==='navigate'&&req.headers['sec-fetch-dest']==='document';
+  if(req.headers.host!=='localhost:'+port||(!opening&&['cross-site','same-site'].includes(req.headers['sec-fetch-site'])))return reply(res,403,{});
   if(req.method==='POST'){
    if(!Object.hasOwn(posts,url.pathname)||req.headers.origin!=='http://localhost:'+port||req.headers['content-type']!=='application/json')return reply(res,403,{});
    let data='';for await(const c of req){data+=c;if(data.length>300000)return reply(res,413,{})}
