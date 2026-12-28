@@ -48,6 +48,7 @@ test('NPCs em massa nascem uma vez no FG, com o encontro da cena',lua,async t=>{
  const n=p=>w.eval(`(DB.getValue('npc.id-00001.${p}') or '')`);a.equal(n('name'),npc.name);a.deepEqual([n('parry'),n('toughness'),n('pace'),n('wildcard')],[6,6,6,0]);a.equal(w.eval("DB.getValue('npc.id-00001.vigor')[1]"),'d8');
  a.deepEqual([n('skills.id-00001.name'),n('skills.id-00001.skillmod'),n('skills.id-00003.name')],['Fighting',1,'Rezar alto']);a.equal(w.eval("DB.getValue('npc.id-00002.wildcard')"),1);
  const e=p=>w.eval(`(DB.getValue('combat.id-00001.${p}') or '')`);a.equal(e('name'),'Cais; "norte" ~1');a.deepEqual([e('actorlist.id-00001.count'),e('actorlist.id-00002.count')],[6,1]);a.equal(w.eval("select(2,DB.getValue('combat.id-00001.actorlist.id-00002.link'))"),'npc.id-00002');
+ a.equal(e('actorlist.id-00001.faction'),'foe');a.equal(e('actorlist.id-00002.link'),'npc');
  const all=()=>w.tree('npc')+w.tree('combat'),still=all();await m.panel();m.made.length=0;await m.post('/npcs',{lines});await turns(3);a.equal(all(),still,'painel recarregado antes de anotar');a.deepEqual(m.made.sort(),[K('a'),K('b')]);a.equal(w.chat.filter(x=>/NPCs importados/.test(x)).length,1);
  await m.post('/npcs',{lines:[line(K('d'),{count:3})]});await turns(3);a.equal(w.eval("DB.getValue('combat.id-00001.actorlist.id-00003.count')"),3,'a cena continua no mesmo encontro');a.deepEqual(m.stuck,[]);a.equal(w.wounds('id-1'),0);
 });

@@ -81,7 +81,7 @@ function world(port,sheets,saved){
  w.rolls=()=>get(`table.concat(rolls,'|')`);w.endFight=()=>run('order={}; ct={}');
  w.aims=id=>get(`(function() local r={} for _,x in ipairs(TargetingManager.getNodeCTTargets(ct[${q(id)}])) do r[#r+1]=DB.getValue(x,'name') end return table.concat(r,'+') end)()`);
  // Tudo o que ha em uma parte do banco, uma linha por valor.
- w.tree=p=>get(`(function() local n=DB.findNode(${q(p)}); return n and table.concat(dump(n,{}),'\n') or '' end)()`);
+ w.tree=p=>get(`(function() local n=DB.findNode(${q(p)}); return n and table.concat(dump(n,{}),'\\n') or '' end)()`);
  w.command=c=>run(`slash("ponte",${q(c)})`);
  // Uma ida e volta. before roda com a resposta ainda a caminho; drop simula a resposta perdida.
  w.turn=async({before,drop}={})=>{const url=calls.shift();if(!url)throw Error('o FG nao perguntou');
