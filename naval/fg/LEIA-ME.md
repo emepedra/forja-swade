@@ -1,6 +1,6 @@
 # Ponte com o Fantasy Grounds
 
-Junta a ficha inteira do Fantasy Grounds (FG) com a da Forja, nos dois sentidos, e cria no FG os personagens que os jogadores exportam. Extensão 0.5, ainda só para sala de teste. Testada no FG real (v5.1.19, SWADE v5.20.5) em 28/12/2026.
+Junta a ficha inteira do Fantasy Grounds (FG) com a da Forja, nos dois sentidos, e cria no FG os personagens que os jogadores exportam. Extensão 0.6, ainda só para sala de teste. A sincronização foi testada no FG real (v5.1.19, SWADE v5.20.5) em 28/12/2026; o modo ação, novo na 0.6, só no FG simulado.
 
 ## Como funciona
 
@@ -52,6 +52,21 @@ Nomes lidos no ruleset SavageWorlds e na campanha de teste, em 28/12/2026. A tab
 - Armaduras e escudos entram como itens comuns, porque a Forja já os soma em Armadura.
 - Se o FG não aceitar uma mudança em três tentativas, a ponte para de insistir e o painel avisa.
 
+## Modo ação
+
+1. A extensão (`mesa_pirata_acao.lua`) lê o rastreador e manda ao painel a ordem, os alvos marcados e as ações de cada personagem, só quando algo muda.
+2. O painel (`cena.js`) publica a ordem em `rooms/<sala>/scene`, que a mesa toda lê, e as ações de cada um em `actions/<sala>/<jogador>/state`, que só o jogador e o mestre leem. A tela é `../modo-acao.js`.
+3. O jogador grava um pedido em `actions/<sala>/<jogador>/ask`. O painel confere e passa à ponte, que o entrega ao FG e repete até a confirmação.
+4. A extensão marca o alvo com `TargetingManager` e rola com `TraitManager`, as funções que um clique na ficha usa. O número do último pedido fica em `mesapirata.acao`, então a repetição não rola de novo.
+
+- Combatente escondido não vai para o site. Quem não foi identificado vai com o nome que o mestre deu para isso.
+- Pedido com mais de 20 segundos é descartado, para nada rolar atrasado.
+- Os dados saem no FG do mestre, em nome do personagem. O resultado aparece no FG, não no site.
+- Um modificador que o mestre tenha deixado na caixa do FG entra na próxima rolagem, como em qualquer rolagem dele.
+- O site escolhe um alvo por vez e um dado por ataque. Vários alvos, cadência de tiro maior que 1 e penalidade de ações múltiplas continuam no FG.
+- Só aparece arma em uso (aba Combat).
+- Com as regras antigas do Firebase no ar, o painel avisa e o modo ação não aparece. O resto funciona.
+
 ## Usar com a sala de teste
 
 1. Compacte o conteúdo de `extension/` em um zip com `extension.xml` na raiz, renomeie para `.ext` e copie para a pasta `extensions` do FG. Para trocar uma versão, grave por cima do mesmo arquivo e use `/reload` no chat. Desligue as extensões das provas anteriores.
@@ -78,7 +93,7 @@ O painel recusa a sala da campanha de propósito. Ver "Antes de usar na campanha
 
 ## Antes de usar na campanha
 
-1. Publicar as regras novas de `players/$uid` (`wounds`, `play` e `fg`), em `../database.rules.json`, mesclando só `forjaNaval` nas regras vigentes. Sem ela o mestre só altera a própria ficha.
+1. Publicar as regras novas de `players/$uid` (`wounds`, `play` e `fg`), `scene` e `actions`, em `../database.rules.json`, mesclando só `forjaNaval` nas regras vigentes. Sem ela o mestre só altera a própria ficha.
 2. Publicar a Forja 0.9.0. A versão antiga envia o total do aparelho e pode apagar o que veio do FG. Todos precisam recarregar a página.
 3. Retirar a recusa da sala da campanha em `painel.js` (função `open`) e permitir que `ponte.cjs` leia `campaignRoom`.
 4. Testar no FG real um ataque com absorção, a incapacitação e uma condição aplicada pelo rastreador.

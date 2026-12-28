@@ -62,3 +62,13 @@ test('ficha inteira: dono e mestre editam, os outros nem leem',async()=>{
  await ref.child('fg/asked').set(stamp);await denied(ref.child('fg/go').set(stamp));await denied(ref.child('fg/made').set(stamp));const gmRef=at(master,ana.uid);await gmRef.child('fg/go').set(stamp);await gmRef.child('fg/made').set(stamp);await ref.child('fg/asked').set(stamp);await denied(ref.child('fg/outro').set(1));await denied(ref.child('fg/go').set(stamp));await ref.child('fields/extras/invlist-id-00001').set('["invlist","Mapa",1]');
  mine.sync.close();gm.sync.close();
 });
+test('modo ação: só o painel do mestre publica o combate, e cada um só pede pelo seu personagem',async()=>{
+ const stamp=firebase.database.ServerValue.TIMESTAMP,master=await login('mestre4'),ana=await login('ana4'),beto=await login('beto4'),out=await login('fora4');
+ await admin('forjaNaval',{ownerEmail:'dono@example.test',access:{[master.uid]:{role:'manager'},[ana.uid]:{role:'player'},[beto.uid]:{role:'player'}},rooms:{[ROOM]:{ship:M.initial('escuna')}}});
+ const scene=w=>w.db.ref('forjaNaval/rooms/'+ROOM+'/scene'),act=(w,uid,k)=>w.db.ref('forjaNaval/actions/'+ROOM+'/'+uid+(k?'/'+k:'')),id='combattracker.combatantgroups.id-00001.combatants.id-00001';
+ const now={at:stamp,round:1,list:[{id,name:'Ana',pc:true,side:'aliado',turn:true,uid:ana.uid}]},state={at:stamp,targets:[id],acts:[{kind:'w',item:'id-00001',name:'Sabre',key:'',note:'Str+d6'}],hits:[{item:id+'.pendingattacks.id-00001',name:'Sabre',target:id,raise:true}],done:{id:'0a0a0a0a',code:'ok'}},ask={id:'0a0a0a0a',at:stamp,target:id,kind:'w',item:'id-00001'};
+ await scene(master).set(now);await act(master,ana.uid,'state').set(state);a.equal((await scene(ana).once('value')).val().round,1);a.equal((await act(ana,ana.uid,'state').once('value')).val().acts.length,1);
+ await act(ana,ana.uid,'ask').set(ask);await act(master,ana.uid,'ask').set(ask);await master.db.ref('forjaNaval/actions/'+ROOM).once('value');
+ await denied(scene(ana).set(now));await denied(act(ana,ana.uid,'state').set(state));for(const w of [beto,out]){await denied(act(w,ana.uid,'ask').set(ask));await denied(act(w,ana.uid).once('value'))}await denied(scene(out).once('value'));await denied(beto.db.ref('forjaNaval/actions/'+ROOM).once('value'));
+ for(const bad of [{kind:'z'},{item:'a~b'},{target:'a b'},{id:'x'},{at:Date.now()+9e6},{intruso:1}])await denied(act(ana,ana.uid,'ask').set({...ask,...bad}));await denied(scene(master).set({...now,intruso:1}));await scene(master).remove();
+});

@@ -29,7 +29,8 @@ function error(e){notice=e?.message||String(e);render()}
 function announce(s){notice=s;render()}
 async function change(fn){try{if(await store.change(fn)===false)announce('Alteração não permitida pelos limites atuais.');else{notice='';render()}}catch(e){error(e)}}
 function syncRoute(){if(!campaignRoomId||store.mode!=='firebase')return;let u=new URL(location.href);u.searchParams.delete('navio');u.pathname=active?'/navios/'+N.shipSlug(data.ship.name):'/';u.hash='';if(u.href!==location.href)history.replaceState(null,'',u.href)}
-function subscribe(){unsub?.();unsub=store.subscribe((v,c)=>{let link=connected!==c,before=JSON.stringify(data.players[who()]?.play),after;data=v;connected=c;ForjaFicha.attach(store,c);after=JSON.stringify(data.players[who()]?.play);if(pullWounds()||link||before!==after)personalControls();syncRoute();if(active)render();if(c)syncPersonal()})}
+function subscribe(){unsub?.();unsub=store.subscribe((v,c)=>{let link=connected!==c,before=JSON.stringify(data.players[who()]?.play),after;data=v;connected=c;ForjaFicha.attach(store,c);acting();after=JSON.stringify(data.players[who()]?.play);if(pullWounds()||link||before!==after)personalControls();syncRoute();if(active)render();if(c)syncPersonal()})}
+const acting=()=>ForjaModoAcao.attach(store,who(),!ForjaFicha.viewing());
 function saveLink(v){writeKey(linkKey(),v)}
 async function publish(force=false){if(!linked()&&!force)return;let p=personalProjection();if(!p.name.trim())return;if(store.mode==='firebase'&&!connected)return;let shared=store.mode==='firebase',old=data.players[who()],text=x=>{let n=M.serializePlayer(x);if(shared&&old)n.wounds=0;return JSON.stringify(n)},serial=text(p);
  // Quem ganha magia depois de estar na mesa comeca com os Pontos de Poder cheios.
@@ -91,7 +92,7 @@ $n('tabPersonagem').onclick=()=>activate('personagens');$n('tabNavios').onclick=
 $n('name').addEventListener('input',syncPersonal);
 window.ForjaNaval={activate,personalControls,syncPersonal,model:M,read:()=>store.read(),getStore:()=>store};
 if(!S.characterId){S.characterId=N.roomId();writeKey(sheetKey,JSON.stringify(S))}
-ForjaFicha.init({saveLink,publish:()=>publish(),refresh:()=>{personalControls();if(active)render()},reset:()=>{dirty='';clearTimeout(timer)},link:()=>action('link')});
+ForjaFicha.init({saveLink,publish:()=>publish(),refresh:()=>{personalControls();if(active)render()},reset:()=>{dirty='';clearTimeout(timer);acting()},link:()=>action('link')});
 personalControls();subscribe();if(loc.hash==='#navios'||roomParam||navalRoute)activate('navios');
 let remoteBook=false;let manualHint=$('manualStorageDialog').querySelectorAll('p.muted')[1],manualHintLocal=manualHint?.textContent||'';
 function clearRemoteBook(){if(!remoteBook)return;remoteBook=false;if(manualHint)manualHint.textContent=manualHintLocal;restoreManualLocal();$('replaceManual').hidden=false;$('forgetManual').hidden=false;if(selected)show(selected,false)}

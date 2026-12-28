@@ -153,6 +153,17 @@ body.criando #personagemWorkspace{display:block!important}body.criando #personag
 @media(min-width:1000px) and (max-width:1199px){.trilhas{grid-template-columns:188px minmax(0,1fr) 226px;gap:10px}.trilhas-estagios,.trilhas-faixa{column-gap:4px}.criacao-corpo:has(.trilhas){padding-inline:10px}.trilhas-painel{padding-left:12px}.trilhas-ficha h3 span{font-size:12px}.trilhas button.trilha-no{gap:6px;padding-right:0}.trilha-medalha{width:36px;height:36px}.trilha-nome strong{font-size:12.5px}.trilha-nome small{font-size:12px}}
 @media(min-width:1600px){.trilhas{grid-template-columns:260px minmax(0,1fr) 350px;gap:30px}.trilhas-estagios,.trilhas-faixa{column-gap:34px}.trilha-nome strong{font-size:15px}}
 
+#abrirModoAcao{border-color:var(--gold);color:var(--gold)}#abrirModoAcao[hidden]{display:none}#abrirModoAcao.vez{background:var(--gold);color:#0d1822}
+#modoAcao{width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:#0a1118;color:var(--ink)}#modoAcao[open]{display:flex;flex-direction:column}
+#modoAcao h2{font:700 21px Georgia,serif;color:var(--gold);margin:0}#modoAcao h3{font-size:15px;margin:0 0 8px;color:var(--gold)}#modoAcao small{color:#b9c6cd;font-size:13px}
+.acao-topo{display:flex;align-items:center;gap:12px;flex:none;padding:10px 16px;border-bottom:1px solid var(--line);background:#0d1822}.acao-topo>div{flex:1;min-width:0}.acao-topo>strong{background:var(--gold);color:#0d1822;border-radius:5px;padding:5px 10px;white-space:nowrap}.acao-topo button{min-height:44px;flex:none}
+.acao-corpo{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:14px 16px;display:grid;grid-template-columns:minmax(240px,340px) minmax(0,900px);gap:22px;justify-content:center;align-content:start}
+.acao-ordem ol{list-style:none;margin:0;padding:0;display:grid;gap:7px}.acao-acoes{display:grid;gap:18px;align-content:start}.acao-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:7px}
+.acao-corpo button{width:100%;min-height:50px;padding:7px 11px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;text-align:left;overflow-wrap:anywhere;font-size:15px}.acao-corpo button[aria-pressed=true]{border-color:var(--gold);background:#2d271e;box-shadow:inset 0 0 0 1px var(--gold)}
+.acao-alvo.inimigo b{color:#f5a9ae}.acao-alvo.aliado b{color:var(--green)}.acao-acertos button{border-color:var(--green)}
+.acao-rodape{flex:none;padding:8px 16px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#0d1822;display:grid;justify-items:center;gap:6px}.acao-rodape p{margin:0;min-height:20px;font-size:14px;text-align:center}.acao-rodape button{width:100%;max-width:520px;min-height:52px;font-size:16px;font-weight:700}
+@media(max-width:720px){.acao-topo,.acao-corpo,.acao-rodape{padding-inline:12px}.acao-corpo{grid-template-columns:minmax(0,1fr);gap:18px}.acao-ordem ol{grid-template-columns:repeat(2,minmax(0,1fr))}.acao-grade{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 /* NAVAL:CSS:END */</style></head><body><nav class="app-tabs" role="tablist" aria-label="Área da Forja"><strong class="pirate-brand">🏴‍☠️ MESA PIRATA AGGHHHH</strong><button role="tab" id="tabPersonagem" aria-selected="true" aria-controls="personagemWorkspace">Personagens</button><button role="tab" id="tabNavios" aria-selected="false" aria-controls="navalPanel">Navios</button></nav><header><div><div class="title-row"><div class="forja-brand"><h1>FORJA DE PERSONAGENS</h1><small>Savage Worlds · Edição Aventura · protótipo v0.9.0</small></div><div class="header-character"><input id="name" aria-label="Nome do personagem" placeholder="Nome do personagem"><button id="race" class="race-button">Escolher raça</button></div><div class="header-rank"><label class="header-rank-label" title="A ficha começa em Novato. Estágios futuros são apenas prévia do mapa, sem conceder progressos.">Estágio (prévia)</label><select id="rank" hidden aria-hidden="true" tabindex="-1"><option>Novato</option><option>Experiente</option><option>Veterano</option><option>Heroico</option><option>Lendário</option></select><div class="rank-control"><button id="rankPrev" aria-label="Estágio anterior">‹</button><strong id="rankLabel" aria-live="polite">Novato</strong><button id="rankNext" aria-label="Próximo estágio">›</button></div><div id="rankSegments" class="rank-segments" aria-label="Estágios de progressão"></div></div></div><div id="raceSummary" hidden></div><dialog id="raceDialog" aria-labelledby="raceTitle"><div class="dialog-top"><h2 id="raceTitle">Escolha sua raça</h2><button id="closeRace" aria-label="Fechar">×</button></div><p class="muted">As raças são exemplos do livro-base. Confirme quais o mestre permite no cenário.</p><div class="race-grid" id="raceCards"></div><div id="racePreview"></div><div class="dialog-actions"><button id="applyRace" class="primary">Aplicar raça</button><button id="resetRace" hidden>Aplicar raça e reiniciar atributos, perícias, complicações e vantagens</button></div><div id="raceError" class="warning"></div></dialog></div><button id="toggleFiles" class="mobile-only" aria-expanded="false">Arquivos</button><div id="fileActions"><button id="glossaryButton">Glossário</button><button id="toggleGuide" aria-expanded="false" aria-controls="guideDrawer">Guia rápido</button><button id="importManual" title="Gerenciar o manual guardado neste navegador">Ler manual local</button><input type="file" id="manualFile" accept=".md,.markdown,text/plain" hidden style="display:none"><input type="file" id="sheetFile" accept=".json,application/json" hidden><button id="importSheet">Importar ficha</button><button id="pdfSheet">Salvar ficha em PDF</button><button id="export">Exportar ficha JSON</button> <button id="exportFG" title="Mandar a ficha para o mestre importar no Fantasy Grounds">Exportar para Fantasy Grounds</button> <button id="campaignRulesButton">Regras da mesa</button> <button id="finalizeSheet" class="primary">Finalizar criação</button> <button id="reset">Criar ficha nova</button></div></header><div id="guideShell"><section class="guide-drawer" id="guideDrawer" aria-label="Guia rápido" hidden><div class="right-panel" id="guidePanel"><ol class="steps"><li><strong>Nome e raça</strong><p>Identifique o personagem e escolha a raça. Os bônus e complicações raciais entram automaticamente.</p></li><li><strong>Complicações</strong><p>Menor +1, Maior +2. Máximo de 4 pontos para gastar na criação.</p><button class="guide-action" id="guideHinds">Ver complicações</button></li><li><strong>Atributos</strong><p>5 pontos-base; subir um dado custa 1. Cada aumento extra custa 2 pontos de complicação.</p></li><li><strong>Perícias</strong><p>12 pontos-base. Subir até o atributo custa 1; acima, 2. Perícias básicas iniciam em d4.</p></li><li><strong>Vantagens</strong><p>Escolha quando os requisitos forem atendidos. Custo de 2 pontos ou uma vantagem gratuita.</p><button class="guide-action" id="guideEdges">Ver disponíveis</button></li><li><strong>Recursos</strong><p>Confira os saldos. Um ponto de complicação compra fundos extras equivalentes ao dobro dos fundos iniciais.</p></li><li><strong>Finalize e salve</strong><p>Escolha poderes, se houver, compre equipamentos, confira estatísticas e exporte a ficha em JSON ou PDF.</p></li></ol><button id="closeGuide" class="guide-close" aria-label="Recolher guia">Recolher ▲</button></div></section></div>
 <dialog id="manualStorageDialog" aria-labelledby="manualStorageTitle"><div class="dialog-top"><h2 id="manualStorageTitle">Manual local</h2><button id="closeManualStorage" aria-label="Fechar">×</button></div><p id="manualStorageStatus" class="muted"></p><p class="muted">O conteúdo fica neste navegador. Não é enviado ao servidor. Se você limpar os dados do site ou trocar de navegador, importe de novo.</p><div class="dialog-actions"><button id="replaceManual" class="primary">Trocar manual</button><button id="forgetManual">Remover cópia salva</button></div></dialog><main id="personagemWorkspace"><aside class="left" id="sheetPanel"><button class="mobile-sheet-close" id="closeSheet">Fechar ficha ×</button><div class="sheet-heading"><h2>Ficha</h2><div class="sheet-sections"><button id="expandSheetAll" aria-label="Expandir todas as seções">Expandir todos</button><button id="collapseSheetAll" aria-label="Recolher todas as seções">Recolher todos</button></div></div><div class="budget" id="budget"></div><div id="warnings"></div><details open><summary><b>Atributos</b></summary><div id="attrs"></div></details><details><summary><b>Perícias</b></summary><div id="skills"></div></details><details open><summary><b>Complicações e vantagens</b></summary><div id="chosen" class="selected-list"></div></details><details id="gearSection"><summary><b>Equipamentos e recursos</b></summary><div id="gearBalance"></div><div class="gear-config"><div class="trait-card gear-field"><button class="trait-label" data-info-kind="derived" data-info-name="Recursos do cenário">Recursos do cenário</button><input type="number" id="baseFunds" min="0" value="500" aria-label="Recursos iniciais do cenário"></div><div class="trait-card gear-field"><button class="trait-label" data-info-kind="derived" data-info-name="Fundos extras">Fundos extras</button><b class="trait-die" id="moneyNum"></b><div class="trait-controls"><button id="moneyMinus" aria-label="Remover compra de fundos extras">−</button><button id="moneyPlus" aria-label="Comprar fundos extras">+</button></div></div><div class="trait-card gear-field"><button class="trait-label" data-info-kind="derived" data-info-name="Gastos manuais">Gastos manuais</button><input type="number" id="spentFunds" min="0" value="0" aria-label="Gastos extras manuais"></div><div class="trait-card gear-field"><button class="trait-label" data-info-kind="derived" data-info-name="Armadura do tronco">Armadura do tronco</button><input type="number" id="armor" min="0" max="20" value="0" aria-label="Armadura adicional do tronco"></div></div><button id="openGear" class="primary gear-open">Abrir catálogo de equipamentos</button><div id="gearList" class="gear-items"></div><details class="gear-notes"><summary>Observações</summary><textarea id="gear" rows="4" placeholder="Itens, armas e observações" aria-label="Observações de equipamentos"></textarea></details></details><div id="powerPanel"></div><dialog id="catalogDialog" aria-labelledby="catalogTitle"><div class="dialog-top catalog-top"><h2 id="catalogTitle"></h2><div id="catalogBalance"></div><button id="closeCatalog" aria-label="Fechar">×</button></div><div class="catalog-controls"><input id="catalogSearch" placeholder="Buscar por nome ou categoria" aria-label="Buscar no catálogo"><select id="catalogFilter" aria-label="Categoria"></select><select id="catalogSort" aria-label="Ordenar catálogo"><option value="default">Ordenar: padrão</option><option value="price-asc">Preço: menor → maior</option><option value="price-desc">Preço: maior → menor</option><option value="name-asc">Nome: A–Z</option><option value="name-desc">Nome: Z–A</option></select></div><div id="catalogList" class="catalog-grid"></div><div id="catalogTooltip" class="catalog-tooltip" role="tooltip" hidden></div></dialog><dialog id="budgetDialog"><div class="dialog-top"><h2 id="budgetTitle"></h2><button id="closeBudget" aria-label="Fechar">×</button></div><div id="budgetDetails"></div></dialog><details id="bioSection" hidden><summary><b>História do personagem</b></summary><label for="concept">Conceito</label><input id="concept" placeholder="Ex.: exploradora arcana"><label for="background">Histórico e objetivos</label><textarea id="background" rows="3" placeholder="Origem, relações, objetivos e motivações"></textarea></details><details id="statsSection" open><summary><b>Estatísticas</b></summary><div id="derived"></div></details></aside>
 <div id="sheetGrip" class="sheet-rail" role="separator" aria-label="Redimensionar ficha" aria-orientation="vertical" tabindex="0"><button id="toggleSheetPanel" aria-label="Recolher ficha" aria-expanded="true" aria-controls="sheetPanel" title="Recolher ficha">‹</button><span class="sheet-drag-handle" aria-hidden="true">⋮</span></div><section class="workspace"><div class="toolbar"><div class="map-search-controls"><div class="map-search-field"><input id="search" placeholder="Buscar nome ou requisito" aria-label="Buscar"><button id="clearSearch" aria-label="Limpar busca" title="Limpar busca" hidden>×</button></div><button id="toggleFilters" class="mobile-only" aria-expanded="false">Filtros</button><select id="category"><option value="all">Todos os grupos</option></select><select id="status"><option value="all">Todos os estados</option><option value="ready">Disponíveis / escolhidos</option><option value="future">Futuros</option></select></div><div id="stageFilter" class="stage-filter stage-boxes" role="group" aria-label="Estágios do mapa"><span id="stageSummary" class="sr-only">Estágios · todos</span><div id="stageChoices"></div><label class="stage-row"><input id="stageHinds" type="checkbox" checked> Complicações</label><div class="stage-actions"><button id="stageAll">Todos</button><button id="stageNone">Nenhum</button></div></div><div class="reach-filter-controls"><button id="hideUnavailable" aria-pressed="false" title="Oculta nós bloqueados e reorganiza o mapa">Ocultar indisponíveis</button><label class="simulate-hinds" title="Simular novas complicações até o limite de 4 pontos, sem editar a ficha"><input type="checkbox" id="simulateHinds" checked> Simular complicações</label></div><div class="map-zoom-controls"><button id="zoomOut" aria-label="Reduzir zoom">−</button><button id="zoomIn" aria-label="Ampliar zoom">+</button><button id="fit">Enquadrar mapa</button></div><div class="map-layout-switch" role="group" aria-label="Layout do mapa"><button data-map-mode="columns" aria-pressed="true">Colunas</button><button data-map-mode="islands" aria-pressed="false">Ilhas</button><button data-map-mode="trail" aria-pressed="false">Trilha</button><button data-map-mode="focus" aria-pressed="false">Foco</button></div><button id="mobileSheet" class="mobile-sheet-toggle" aria-expanded="false">Ficha</button></div><div id="searchResults" class="search-results" hidden><small id="count"></small><div class="list" id="list"></div></div><div id="pathDetails" class="path-details" hidden></div><div class="legend"><span style="--c:#7dd7ae">requisitos atendidos</span><span class="reach-legend" style="--c:#7dd7ae">alcançável</span><span style="--c:#efc27c">escolhido</span><span style="--c:#5a7181">bloqueado</span><span style="--c:#766a9d">estágio futuro</span><span style="--c:#e28b95">complicação</span></div><div class="graphwrap"><svg id="graph" role="img" aria-label="Fluxograma de vantagens e complicações"><g id="world"><g id="hubs"></g><g class="links" id="links"></g><g id="nodes"></g></g></svg></div><small>Arraste o mapa para mover · use a roda ou os botões para dar zoom · clique em um nó para ver as regras. Blocos = categorias; contornos internos = famílias de pré-requisitos. Setas douradas = dependências reais; tracejadas = entre categorias. Setas apagadas = requisito ainda não adquirido.</small></section>
@@ -361,6 +372,30 @@ async function change(ref,what){
  if(!tx.committed||!card)throw Error('A mudança não foi gravada.');return card;
 }
 return {LIST,byId,read,totals,limits,apply,change};
+});
+
+;
+(function(root,factory){const m=factory();if(typeof module==='object'&&module.exports)module.exports=m;else root.ForjaAcao=m})(globalThis,function(){
+'use strict';
+// Modo acao, sem tela e sem rede: le o combate que a extensao manda e confere os pedidos dos jogadores.
+const PATH=/^[\w.-]{1,120}$/,NODE=/^[\w-]{1,64}$/;
+const KINDS={w:'Ataques',p:'Poderes',s:'Perícias',a:'Atributos',d:'Dano'};
+const ANSWERS={fora:'Este personagem saiu do rastreador de combate.',alvo:'Este alvo não está mais no combate.',acao:'Esta ação não está mais disponível no Fantasy Grounds.',perdida:'O Fantasy Grounds não respondeu a tempo. Confira no computador antes de repetir.',erro:'O Fantasy Grounds deu erro nesta ação. Confira no computador antes de repetir.'};
+// target: caminho no rastreador, "x" para ficar sem alvo, "-" para nao mexer. kind "-" so troca o alvo.
+const valid=q=>!!q&&/^[a-f0-9]{8}$/.test(q.id)&&typeof q.target==='string'&&PATH.test(q.target)&&(q.kind==='-'?q.item==='-'&&q.target!=='-':q.kind==='d'?PATH.test(q.item):Object.hasOwn(KINDS,q.kind)&&NODE.test(q.item));
+// Linhas de mesa_pirata_acao.lua. dec desfaz o =XX do texto.
+function read(text,dec){
+ const scene={round:0,list:[]},sheets={},sheet=id=>sheets[id]??={targets:[],acts:[],hits:[]};
+ for(const row of String(text||'').split(',')){const c=row.split('~');
+  if(c[0]==='R')scene.round=Math.max(0,Math.min(999,parseInt(c[1])||0));
+  else if(c[0]==='C'&&PATH.test(c[1])&&scene.list.length<60)scene.list.push({id:c[1],name:dec(c[2]||'').slice(0,80)||'Desconhecido',pc:c[3]==='pc',side:{friend:'aliado',foe:'inimigo'}[c[4]]||'neutro',turn:c[5]==='1',sheet:c[6]||''});
+  else if(c[0]==='T'&&PATH.test(c[2]))sheet(c[1]).targets.push(c[2]);
+  else if(c[0]==='A'&&KINDS[c[2]]&&NODE.test(c[3])&&sheet(c[1]).acts.length<150)sheet(c[1]).acts.push({kind:c[2],item:c[3],name:dec(c[4]||'').slice(0,80)||'Sem nome',key:dec(c[5]||'').slice(0,120),note:dec(c[6]||'').slice(0,60)});
+  else if(c[0]==='D'&&PATH.test(c[2])&&sheet(c[1]).hits.length<20)sheet(c[1]).hits.push({item:c[2],name:dec(c[3]||'').slice(0,80)||'Ataque',target:c[4],raise:c[5]==='1'});
+ }
+ return {scene,sheets};
+}
+return {KINDS,ANSWERS,valid,read};
 });
 
 ;
@@ -1242,6 +1277,87 @@ return {refuse,refused,explain,why,render,beforeFinalize,master,blocked,line,che
 ForjaRegras.render();
 
 ;
+// Modo acao: em combate, o jogador escolhe um alvo e uma acao aqui, e o Fantasy Grounds marca e rola.
+const ForjaModoAcao=(function(){
+'use strict';
+const A=ForjaAcao,R=ForjaRecursos,SHUT='forja-modo-acao-fechado',WAIT=25000;
+const ATTRS={agility:'Agilidade',smarts:'Astúcia',spirit:'Espírito',strength:'Força',vigor:'Vigor'};
+let store=null,uid='',mine=true,scene=null,state=null,stops=[],pick=null,pending=null,note='',wasIn=false,drawn='',dlg=null,tab=null;
+const el=(tag,props={},...kids)=>{const n=Object.assign(document.createElement(tag),props);n.append(...kids);return n};
+const list=v=>Object.values(v||{}),me=()=>list(scene?.list).find(c=>c.uid===uid),inside=()=>!!me()&&!!state;
+const shut=v=>{try{if(v===undefined)return sessionStorage.getItem(SHUT)==='1';v?sessionStorage.setItem(SHUT,'1'):sessionStorage.removeItem(SHUT)}catch{return false}};
+const find=q=>q&&(q.kind==='d'?list(state?.hits).find(h=>h.item===q.item):list(state?.acts).find(a=>a.kind===q.kind&&a.item===q.item));
+const who=id=>list(scene?.list).find(c=>c.id===id)?.name||'alvo';
+function title(a){
+ if(a.kind==='a')return ATTRS[a.item]||a.name;const i=(a.key||'').indexOf('/'),group=a.key?.slice(0,i),id=a.key?.slice(i+1);
+ if(group==='skills')return id;if(group==='selectedPowers')return powerMap[id]?.name||a.name;if(group==='inventory')return gearMap[id]?.name||a.name;
+ return /^unskilled/i.test(a.name)?'Sem treino':a.name;
+}
+const detail=a=>a.kind==='p'?(a.note?a.note+' PP':''):a.note||'';
+// O alvo que vale: o que acabou de ser tocado ou, sem isso, o que esta marcado no Fantasy Grounds.
+const targets=()=>pending&&pending.target!=='-'?pending.target==='x'?[]:[pending.target]:list(state?.targets);
+
+function send(target,kind,item){
+ const id=ForjaNavalSync.roomId().slice(0,8),p={id,target,kind,item};clearTimeout(pending?.timer);
+ p.timer=setTimeout(()=>{if(pending===p)settle('perdida')},WAIT);pending=p;note=kind==='-'?'Marcando no Fantasy Grounds…':'Rolando no Fantasy Grounds…';render();
+ store.db.ref('forjaNaval/actions/'+store.id+'/'+uid+'/ask').set({id,at:store.stamp,target,kind,item}).catch(e=>{if(pending!==p)return;clearTimeout(p.timer);pending=null;note=/permission/i.test(e.code||e.message)?'Sua conta não pode agir por este personagem.':'O pedido não foi enviado: '+e.message;render()});
+}
+function settle(code){
+ const p=pending;clearTimeout(p.timer);pending=null;
+ note=code!=='ok'?A.ANSWERS[code]||A.ANSWERS.erro:p.kind==='-'?(p.target==='x'?'Sem alvo no Fantasy Grounds.':'Alvo marcado no Fantasy Grounds.'):'Rolagem feita. Veja o resultado no Fantasy Grounds.';
+ if(p.kind==='d')pick=null;render();
+}
+const rolling=()=>pending&&pending.kind!=='-';
+function aim(id){if(rolling())return;send(targets().length===1&&targets()[0]===id?'x':id,'-','-')}
+// Se o alvo ainda esta a caminho, ele vai junto com a rolagem.
+function roll(){const a=find(pick);if(a&&!rolling())send(pick.kind==='d'||!pending?'-':pending.target,pick.kind,pick.item)}
+
+function changed(){
+ const now=inside();if(pending&&state?.done?.id===pending.id)return settle(state.done.code);
+ if(now&&!wasIn){note='';const f=document.activeElement,typing=f&&['INPUT','TEXTAREA','SELECT'].includes(f.tagName);if(mine&&!shut()&&!typing&&!document.querySelector('dialog[open]'))open()}
+ // Some do rastreador, ou a ponte fechou: volta para a ficha.
+ if(!now&&wasIn){clearTimeout(pending?.timer);pending=pick=null;if(scene)shut(false);dlg?.close()}
+ wasIn=now;if(pick&&!find(pick))pick=null;render();
+}
+function build(){
+ dlg=el('dialog',{id:'modoAcao'});dlg.setAttribute('aria-labelledby','modoAcaoTitulo');document.body.append(dlg);dlg.addEventListener('cancel',()=>shut(true));
+}
+function open(){if(!inside())return;if(!dlg)build();drawn='';if(!dlg.open)dlg.showModal();render()}
+function close(){shut(true);dlg.close()}
+function choice(props,on,name,...notes){const b=el('button',{type:'button',...props},el('b',{textContent:name}),...notes.filter(Boolean).map(t=>el('small',{textContent:t})));b.setAttribute('aria-pressed',String(!!on));return b}
+function render(){
+ if(tab){tab.hidden=!inside();tab.classList.toggle('vez',!!me()?.turn)}
+ if(!dlg?.open||!inside())return;
+ const card=store.read().players[uid],key=JSON.stringify([scene,state,pick,pending?.id,note,card]);if(key===drawn)return;drawn=key;
+ const own=me(),aimed=targets(),chosen=find(pick),old=dlg.querySelector('.acao-corpo'),top=old?.scrollTop||0,focus=document.activeElement?.dataset?.foco;
+ const res=card?[['wounds','Ferimentos',card.maxWounds],['fatigue','Fadiga',2],['bennies','Benes'],['pp','PP']].filter(([id])=>R.read(card,id)!=null).map(([id,n,max])=>n+' '+R.read(card,id)+(max?'/'+max:'')).concat(R.LIST.filter(r=>r.flag&&R.read(card,r.id)).map(r=>r.name)):[];
+ const people=list(scene.list).map(c=>{const b=choice({className:'acao-alvo '+c.side,disabled:!!rolling(),onclick:()=>aim(c.id)},aimed.includes(c.id),c.name,[c.uid===uid?'você':c.side,c.turn?'vez agora':''].filter(Boolean).join(' · '));b.dataset.foco='alvo:'+c.id;return el('li',{},b)});
+ const groups=['d','w','p','s','a'].map(k=>{
+  const all=k==='d'?list(state.hits).map(h=>({kind:'d',item:h.item,name:h.name,target:h.target,raise:h.raise})):list(state.acts).filter(a=>a.kind===k);if(!all.length)return null;
+  const rows=all.map(a=>({a,name:k==='d'?a.name+' em '+who(a.target):title(a)}));if(k==='s')rows.sort((x,y)=>x.name.localeCompare(y.name,'pt-BR'));
+  return el('section',{className:k==='d'?'acao-acertos':''},el('h3',{textContent:k==='d'?'Acertou: role o dano':A.KINDS[k]}),el('div',{className:'acao-grade'},...rows.map(({a,name})=>{const b=choice({onclick:()=>{pick={kind:a.kind,item:a.item};note='';render()}},pick?.kind===a.kind&&pick.item===a.item,name,k==='d'?(a.raise?'com ampliação':''):detail(a));b.dataset.foco=a.kind+':'+a.item;return b})));
+ }).filter(Boolean);
+ const text=!chosen?'Escolha uma ação':pick.kind==='d'?'Rolar dano: '+chosen.name+' em '+who(chosen.target):'Rolar '+title(chosen)+(aimed.length?' em '+aimed.map(who).join(', '):' sem alvo');
+ const go=el('button',{type:'button',className:'primary',disabled:!chosen||!!rolling(),textContent:rolling()?'Rolando…':text,onclick:roll});go.dataset.foco='rolar';
+ const back=el('button',{type:'button',textContent:'Ver ficha',onclick:close});back.dataset.foco='ficha';
+ const body=el('div',{className:'acao-corpo'},el('section',{className:'acao-ordem'},el('h3',{textContent:'Alvo'}),el('ol',{},...people)),el('div',{className:'acao-acoes'},...groups));
+ dlg.replaceChildren(el('div',{className:'acao-topo'},el('div',{},el('h2',{id:'modoAcaoTitulo',textContent:'Modo ação'}),el('small',{textContent:[own.name,scene.round?'Rodada '+scene.round:'',...res].filter(Boolean).join(' · ')})),...(own.turn?[el('strong',{textContent:'Sua vez'})]:[]),back),
+  body,el('div',{className:'acao-rodape'},el('p',{role:'status',textContent:note}),go));
+ body.scrollTop=top;if(focus)[...dlg.querySelectorAll('[data-foco]')].find(n=>n.dataset.foco===focus)?.focus({preventScroll:true});
+}
+function detach(){for(const f of stops.splice(0))f();clearTimeout(pending?.timer);scene=state=pending=pick=null;note='';wasIn=false;dlg?.close();render()}
+return {
+ // own: a propria ficha. Quando o mestre abre a ficha de um jogador, a tela nao se abre sozinha.
+ attach(next,id,own=true){
+  if(!tab){tab=el('button',{id:'abrirModoAcao',type:'button',textContent:'Modo ação',hidden:true,onclick:()=>{shut(false);open()}});document.getElementById('tabNavios').after(tab)}
+  if(next?.mode!=='firebase')next=null;if(next===store&&id===uid){render();return}
+  detach();store=next;uid=id;mine=own;if(!store)return;
+  const on=(path,f)=>{const ref=store.db.ref(path),g=s=>{f(s.val());changed()};ref.on('value',g,()=>{});stops.push(()=>ref.off('value',g))};
+  on('forjaNaval/rooms/'+store.id+'/scene',v=>scene=v);on('forjaNaval/actions/'+store.id+'/'+uid+'/state',v=>state=v);
+ },open};
+})();
+
+;
 (function(){
 'use strict';
 const M=ForjaNavalModel.createModel(FORJA_NAVAL_CATALOG),N=ForjaNavalSync,$n=id=>document.getElementById(id),escN=x=>String(x??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
@@ -1273,7 +1389,8 @@ function error(e){notice=e?.message||String(e);render()}
 function announce(s){notice=s;render()}
 async function change(fn){try{if(await store.change(fn)===false)announce('Alteração não permitida pelos limites atuais.');else{notice='';render()}}catch(e){error(e)}}
 function syncRoute(){if(!campaignRoomId||store.mode!=='firebase')return;let u=new URL(location.href);u.searchParams.delete('navio');u.pathname=active?'/navios/'+N.shipSlug(data.ship.name):'/';u.hash='';if(u.href!==location.href)history.replaceState(null,'',u.href)}
-function subscribe(){unsub?.();unsub=store.subscribe((v,c)=>{let link=connected!==c,before=JSON.stringify(data.players[who()]?.play),after;data=v;connected=c;ForjaFicha.attach(store,c);after=JSON.stringify(data.players[who()]?.play);if(pullWounds()||link||before!==after)personalControls();syncRoute();if(active)render();if(c)syncPersonal()})}
+function subscribe(){unsub?.();unsub=store.subscribe((v,c)=>{let link=connected!==c,before=JSON.stringify(data.players[who()]?.play),after;data=v;connected=c;ForjaFicha.attach(store,c);acting();after=JSON.stringify(data.players[who()]?.play);if(pullWounds()||link||before!==after)personalControls();syncRoute();if(active)render();if(c)syncPersonal()})}
+const acting=()=>ForjaModoAcao.attach(store,who(),!ForjaFicha.viewing());
 function saveLink(v){writeKey(linkKey(),v)}
 async function publish(force=false){if(!linked()&&!force)return;let p=personalProjection();if(!p.name.trim())return;if(store.mode==='firebase'&&!connected)return;let shared=store.mode==='firebase',old=data.players[who()],text=x=>{let n=M.serializePlayer(x);if(shared&&old)n.wounds=0;return JSON.stringify(n)},serial=text(p);
  // Quem ganha magia depois de estar na mesa comeca com os Pontos de Poder cheios.
@@ -1335,7 +1452,7 @@ $n('tabPersonagem').onclick=()=>activate('personagens');$n('tabNavios').onclick=
 $n('name').addEventListener('input',syncPersonal);
 window.ForjaNaval={activate,personalControls,syncPersonal,model:M,read:()=>store.read(),getStore:()=>store};
 if(!S.characterId){S.characterId=N.roomId();writeKey(sheetKey,JSON.stringify(S))}
-ForjaFicha.init({saveLink,publish:()=>publish(),refresh:()=>{personalControls();if(active)render()},reset:()=>{dirty='';clearTimeout(timer)},link:()=>action('link')});
+ForjaFicha.init({saveLink,publish:()=>publish(),refresh:()=>{personalControls();if(active)render()},reset:()=>{dirty='';clearTimeout(timer);acting()},link:()=>action('link')});
 personalControls();subscribe();if(loc.hash==='#navios'||roomParam||navalRoute)activate('navios');
 let remoteBook=false;let manualHint=$('manualStorageDialog').querySelectorAll('p.muted')[1],manualHintLocal=manualHint?.textContent||'';
 function clearRemoteBook(){if(!remoteBook)return;remoteBook=false;if(manualHint)manualHint.textContent=manualHintLocal;restoreManualLocal();$('replaceManual').hidden=false;$('forgetManual').hidden=false;if(selected)show(selected,false)}

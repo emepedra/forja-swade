@@ -36,7 +36,7 @@ Estados: livre, em andamento, esperando, em revisão, pronto. Quem está com o i
 | **P6** | Export e importação no FG | P0, P1 | sim | 31/12 | pronto e testado no FG real em 28/12 |
 | **P7** ➕ | Pacote do mestre, publicação e contas | P0, P6 | não | 03 e 04/01 | livre |
 | **P8** ➕ | Ensaio geral | o que entrar até 02/01 | não | **05/01** | livre |
-| **P10** | Modo ação: alvo e rolagem pelo site, no FG | P1; regras do Firebase publicadas | só pelo build | 02/01 | em andamento |
+| **P10** | Modo ação: alvo e rolagem pelo site, no FG | P1 | só pelo build | 02/01 | pronto no FG simulado; falta publicar as regras e testar no FG real |
 | **P9** | Remodelagem visual | P1 a P6 | sim | depois | livre |
 
 ## O dia 5 ainda cabe?
@@ -205,6 +205,14 @@ Com o mestre no PC dele e pelo menos dois celulares reais, um iPhone e um Androi
 9. Restaurar uma ficha pela cópia de segurança.
 
 Anotar cada falha como item novo no quadro.
+
+### P10. Modo ação
+
+- **Pedido de Pedra em 28/12:** o "modo combate" passa a se chamar **modo ação**. O jogador escolhe o alvo no site, o alvo muda no FG, e depois faz a rolagem.
+- **Existe:** quando o personagem entra no rastreador do FG, a tela abre sozinha com a ordem, os alvos e as ações: ataques, poderes, perícias, atributos e o dano de um ataque que acertou. "Ver ficha" volta, e o botão "Modo ação" reabre. Funcionamento e limites em [naval/fg/LEIA-ME.md](../naval/fg/LEIA-ME.md#modo-ação).
+- **Leitura do Claude, a confirmar com o uso:** o jogador toca no site e os dados rolam no FG do mestre. O resultado aparece só no FG.
+- **Falta:** publicar as regras do Firebase, trocar a extensão pela 0.6 e testar no FG real.
+- **Pronto quando:** no FG real, alvo, ataque, dano e perícia saírem certos pelo celular, com dois jogadores.
 
 ### P9. Remodelagem visual
 
