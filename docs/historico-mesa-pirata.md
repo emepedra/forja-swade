@@ -6,7 +6,7 @@
 
 **27/12/2026 · Entrevista de direção de arte · Decisões 01 a 08 registradas**
 
-Pedra quer definir a experiência antes de alterar o site. A prova local passou. A entrevista está pausada para verificar o caminho até o celular. Leia a decisão 08 e o roteiro no fim. Faça uma pergunta por vez, em português, e espere a resposta. As decisões deste documento descrevem o que se pretende construir. A interface temática ainda não foi implementada.
+Pedra quer definir a experiência antes de alterar o site. As duas provas passaram, incluindo a leitura no iPhone. A integração definitiva ainda está em aberto. Leia a decisão 08 e o roteiro no fim. Faça uma pergunta por vez, em português, e espere a resposta. As decisões deste documento descrevem o que se pretende construir. A interface temática ainda não foi implementada.
 
 Para continuar em outra ferramenta, use a branch `mesa-pirata` de `emepedra/forja-swade`. Antes de editar, confira a versão mais recente deste arquivo e as mudanças de outras frentes. Acrescente as decisões com data e número, atualize o ponto de retomada e preserve a sequência das revisões. Quando uma escolha mudar, indique qual entrada ela substitui. Diferencie respostas de Pedra, sugestões das IAs e resultados testados.
 
@@ -117,6 +117,15 @@ A proposta aceita combina retrato em moldura de madeira, atributos em placas met
 - **Compatibilidade.** Com a declaração CoreRPG a extensão não aparecia. O pacote instalado passou a declarar `SavageWorlds`. Codex conferiu o XML e o Lua contra o pacote instalado e alinhou o fonte local. A extensão e a ponte ficam na cópia de testes separada. Este commit documenta o resultado.
 - **Teste independente do Codex.** Os cinco testes da ponte passaram. Com a API do FG simulada, o script Lua real enviou os cinco totais à ponte HTTP e a ficha da Forja exibiu 0, 1, 2, 1 e 0 ferimentos em Chromium a 390 × 844. Recarregar após o segundo ferimento preservou o valor. O teste não usou um iPhone.
 
+### Resultado da segunda prova · 27/12/2026
+
+**Confirmado por Pedra no iPhone e conferido no PC.** A ponte recebeu as mudanças no Fantasy Grounds. Um painel local, autenticado com Google, criou uma sala fictícia e escreveu o total absoluto no próprio jogador de teste. O painel leu o valor de volta do Firebase e disponibilizou somente esse número ao iPhone pela rede local. Com um leitor de rede detectado, a sequência confirmada foi **0 → 1 → 2 → 1**. Dano e cura chegaram ao telefone.
+
+- Os sete testes automatizados locais passaram. Dois deles usam o Firebase simulado e cobrem a atualização do próprio jogador e a recusa de uma sala já ocupada.
+- A prova usou as regras existentes, sem credenciais administrativas, sem implantação e sem usar a sala da campanha. A sala fictícia permanece no Firebase. A página temporária expira em 45 minutos.
+- O telefone leu uma página de teste servida pelo PC na mesma rede. O teste não demonstrou acesso pela internet ou login direto do telefone na ficha publicada. As alterações foram manuais no FG. O fluxo completo de ataque com absorção no rastreador de combate ainda merece teste.
+- O código ficou na cópia local de testes, pasta `fg-poc`. O histórico público documenta o ensaio. O caminho da cópia está no documento de projeto da Forja no Atlas.
+
 ### Ponto de retomada
 
-A segunda prova deve usar exclusivamente uma sala fictícia nova, autenticação Google e as permissões existentes. A função `permit` em [naval/panel.js](../naval/panel.js) prioriza a sala da campanha quando configurada, mesmo com outro convite na URL. Não usar o site da campanha como destino do teste. A ponte local deve comunicar apenas o total do próprio personagem fictício ao Firebase. Testar a leitura de volta e a exibição no iPhone. Sem alteração de regras, implantação, credenciais administrativas ou gravações na campanha.
+Definir com Pedra como levar a leitura autenticada à própria ficha, sem depender da rede do mestre para exibir o contador. Preservar o FG como fonte dos ferimentos e evitar o envio de valores antigos por `syncPersonal`. A função `permit` em [naval/panel.js](../naval/panel.js) prioriza a campanha sobre o convite. Não usar a campanha para testes. Antes de ampliar para outros recursos, validar vínculo entre ficha e jogador, reconexão, dano com absorção e incapacitação.
