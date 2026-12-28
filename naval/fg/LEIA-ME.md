@@ -1,6 +1,6 @@
 # Ponte com o Fantasy Grounds
 
-Junta a ficha inteira do Fantasy Grounds (FG) com a da Forja, nos dois sentidos, e cria no FG os personagens que os jogadores exportam. Extensão 0.6, ainda só para sala de teste. A sincronização foi testada no FG real (v5.1.19, SWADE v5.20.5) em 28/12/2026; o modo ação, novo na 0.6, só no FG simulado.
+Junta a ficha inteira do Fantasy Grounds (FG) com a da Forja, nos dois sentidos, e cria no FG os personagens que os jogadores exportam. Extensão 0.7, ainda só para sala de teste. A sincronização foi testada no FG real (v5.1.19, SWADE v5.20.5) em 28/12/2026. O modo ação (0.6) e a importação de NPCs (0.7) só passaram no FG simulado.
 
 ## Como funciona
 
@@ -67,6 +67,19 @@ Nomes lidos no ruleset SavageWorlds e na campanha de teste, em 28/12/2026. A tab
 - Só aparece arma em uso (aba Combat).
 - Com as regras antigas do Firebase no ar, o painel avisa e o modo ação não aparece. O resto funciona.
 
+## Importar NPCs por cena (0.7)
+
+Em **Mestre → Preparar**, o mestre ou dono prepara uma cena pelo celular ou computador. Cada tipo de NPC gera uma ficha no FG. A quantidade vale para o encontro. A ponte envia até 15 fichas por vez e a chave de cada ficha evita duplicatas em caso de reenvio. Depois da importação, edite no FG. Excluir a cena na Forja preserva os registros já importados.
+
+### Conferência no FG real, ainda pendente
+
+Só com autorização de Pedra e na campanha de teste indicada por ele. Use a sala fictícia, as regras de `forjaNaval/master`, a ponte deste PR e a extensão 0.7. A 0.6 serve para testar o modo ação, mas não recebe NPCs.
+
+1. Com a ponte desligada, na Forja de teste, toque em **Nova cena** e depois em **Novo NPC**. Crie um Extra com quantidade 3 e Lutar d8, e uma Carta Selvagem com quantidade 1.
+2. Selecione os dois e toque em **Enviar 4 ao Fantasy Grounds**. Confira **Na fila**. Ligue a ponte conforme a seção seguinte e use `/ponte on`.
+3. Espere **No FG** nas duas linhas. Abra os NPCs no FG e confira as duas fichas, o tipo e a perícia. Abra o encontro com o nome da cena. Confira se os atalhos abrem as fichas certas, as quantidades são 3 e 1 e ambos aparecem como inimigos. Isso valida os campos `link`, `count` e `faction` de `combat.actorlist` no ruleset real.
+4. Recarregue o painel da ponte e confira que continuam duas fichas e um encontro. Envie outro NPC da mesma cena e confira que entrou nesse encontro. Ao terminar, use `/ponte off`.
+
 ## Usar com a sala de teste
 
 1. Compacte o conteúdo de `extension/` em um zip com `extension.xml` na raiz, renomeie para `.ext` e copie para a pasta `extensions` do FG. Para trocar uma versão, grave por cima do mesmo arquivo e use `/reload` no chat. Desligue as extensões das provas anteriores.
@@ -93,7 +106,7 @@ O painel recusa a sala da campanha de propósito. Ver "Antes de usar na campanha
 
 ## Antes de usar na campanha
 
-1. Publicar as regras novas de `players/$uid` (`wounds`, `play` e `fg`), `scene` e `actions`, em `../database.rules.json`, mesclando só `forjaNaval` nas regras vigentes. Sem ela o mestre só altera a própria ficha.
+1. Publicar as regras novas de `players/$uid` (`wounds`, `play` e `fg`), `scene`, `actions`, `master` e `rooms/$room/unlocks`, em `../database.rules.json`, mesclando só `forjaNaval` nas regras vigentes.
 2. Publicar a Forja 0.9.0. A versão antiga envia o total do aparelho e pode apagar o que veio do FG. Todos precisam recarregar a página.
 3. Retirar a recusa da sala da campanha em `painel.js` (função `open`) e permitir que `ponte.cjs` leia `campaignRoom`.
 4. Testar no FG real um ataque com absorção, a incapacitação e uma condição aplicada pelo rastreador.

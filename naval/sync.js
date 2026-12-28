@@ -4,7 +4,7 @@ const shipSlug=n=>String(n||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').
 const validRoom=v=>typeof v==='string'&&/^[a-f0-9]{32}$/.test(v);
 function roomId(){return Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('')}
 const clone=v=>JSON.parse(JSON.stringify(v));
-const normalize=(M,v)=>({ship:{...M.initial(),...(v?.ship||{}),upgrades:v?.ship?.upgrades||{},npcs:v?.ship?.npcs||{}},players:v?.players||{}});
+const normalize=(M,v)=>({ship:{...M.initial(),...(v?.ship||{}),upgrades:v?.ship?.upgrades||{},npcs:v?.ship?.npcs||{}},players:v?.players||{},unlocks:v?.unlocks||{}});
 function localStore(M,storage,uid,key='forja-naval-local-v1'){
  const listeners=new Set();let current=normalize(M,null);
  function read(){try{let v=storage.getItem(key);if(v)current=normalize(M,JSON.parse(v))}catch{}return clone(current)}
@@ -47,6 +47,8 @@ async function firebaseStore(M,settings,id,{create=false,draft=null}={}){
  async publish(p){requireOnline();await playerRef.set(M.serializePlayer(p));return true},
  async publishProfile(p,who){requireOnline();return publishProfile(M,cardRef(who),p)},
  async changeResources(what,who){requireOnline();return recursos().change(cardRef(who),what)},
+ // Igual, mas devolve o cartao de antes e o de depois, para quem oferece desfazer.
+ async tradeResources(what,who){requireOnline();return recursos().trade(cardRef(who),what)},
  async unlink(){requireOnline();await playerRef.remove();return true},
  async upload(blob){requireOnline();let media=(await db.ref('forjaNaval/mediaKey').once('value')).val();if(!validRoom(media))throw Error('Imagens ainda não configuradas para a mesa.');let path='forjaNaval/'+media+'/'+roomId()+'.jpg';let ref=storage.ref(path);await ref.put(blob,{contentType:'image/jpeg',cacheControl:'private, max-age=3600'});return ref.getDownloadURL()}};
 }

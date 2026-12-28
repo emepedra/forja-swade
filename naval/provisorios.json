@@ -1,0 +1,11 @@
+{
+  "aviso": "Nenhum valor daqui é regra da mesa. São provisórios, até o mestre responder. Lista e dúvidas em docs/plano-mesa-pirata.md, item P5.",
+  "N1": { "duvida": "Valor base de cada modelo", "valor": 10000 },
+  "N2": { "duvida": "Espaços de Melhoria da Nau", "valor": { "nau": 6 } },
+  "N3": { "duvida": "Pontos de Tripulação abaixo do mínimo ideal", "valor": { "zeroAte": 0, "fracao": 0.5 } },
+  "N4": { "duvida": "Máximo de tripulantes, já no catálogo", "valor": { "brig": 25, "fragata": 50 } },
+  "N5": { "duvida": "Especialistas repetidos, já no catálogo", "valor": { "porFuncao": 1, "medico-de-bordo": 2 } },
+  "N6": { "duvida": "Ordem das categorias de Carga", "valor": ["Muito baixa", "Baixa", "Média", "Boa", "Grande", "Enorme"] },
+  "N7": { "duvida": "Navio capturado vira segundo navio", "valor": false },
+  "N8": { "duvida": "Cadência dos canhões frontais e traseiros", "valor": 1 }
+}

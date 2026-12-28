@@ -72,3 +72,22 @@ test('modo ação: só o painel do mestre publica o combate, e cada um só pede 
  await denied(scene(ana).set(now));await denied(act(ana,ana.uid,'state').set(state));for(const w of [beto,out]){await denied(act(w,ana.uid,'ask').set(ask));await denied(act(w,ana.uid).once('value'))}await denied(scene(out).once('value'));await denied(beto.db.ref('forjaNaval/actions/'+ROOM).once('value'));
  for(const bad of [{kind:'z'},{item:'a~b'},{target:'a b'},{id:'x'},{at:Date.now()+9e6},{intruso:1}])await denied(act(ana,ana.uid,'ask').set({...ask,...bad}));await denied(scene(master).set({...now,intruso:1}));await scene(master).remove();
 });
+test('área do mestre: cenas e NPCs só o mestre e o dono leem e mudam',async()=>{
+ const stamp=firebase.database.ServerValue.TIMESTAMP,owner=await login('dono'),master=await login('mestre5'),ana=await login('ana5'),out=await login('fora5');
+ await admin('forjaNaval',{ownerEmail:'dono@example.test',access:{[master.uid]:{role:'manager'},[ana.uid]:{role:'player'}},rooms:{[ROOM]:{ship:M.initial('escuna')}}});
+ const at=(w,p='')=>w.db.ref('forjaNaval/master/'+ROOM+p),scene='/scenes/'+'a'.repeat(32),npc=scene+'/npcs/'+'b'.repeat(32);
+ const attrs={agility:6,smarts:6,spirit:6,strength:6,vigor:8},one={name:'Guarda',wild:false,count:6,attrs,skills:'Lutar d6',at:stamp};
+ await at(master,scene).set({name:'Cais',notes:'',at:stamp});await at(master,npc).set(one);await at(owner,scene+'/notes').set('Foge se perder metade.');await at(master,npc+'/go').set(stamp);await at(master,npc+'/made').set(stamp);await at(master,'/ponte').set({at:stamp});
+ a.equal((await at(owner).once('value')).val().scenes['a'.repeat(32)].npcs['b'.repeat(32)].count,6);
+ for(const w of [ana,out])for(const p of ['',scene,npc+'/name','/ponte']){await denied(at(w,p).once('value'));await denied(at(w,p).set(p.endsWith('name')?'X':one));await denied(at(w,p).remove())}
+ await denied(ana.db.ref('forjaNaval/master').once('value'));await denied(master.db.ref('forjaNaval/master').once('value'));
+ for(const bad of [{count:0},{count:31},{count:1.5},{name:''},{name:'x'.repeat(81)},{wild:1},{skills:'x'.repeat(301)},{attrs:{...attrs,vigor:7}},{attrs:{vigor:6}},{attrs:{...attrs,sorte:6}},{go:Date.now()+9e6},{intruso:1}])await denied(at(master,npc).set({...one,...bad}));
+ await denied(at(master,scene+'/notes').set('x'.repeat(5001)));await denied(at(master,'/scenes/curta').set({name:'X',at:stamp}));await denied(at(master,'/intruso').set(1));await denied(master.db.ref('forjaNaval/master/'+'e'.repeat(32)+scene).set({name:'X',at:stamp}));
+ await at(master,npc).remove();await at(master,scene).remove();
+});
+test('liberações da criação: a mesa lê, só o mestre muda',async()=>{
+ const master=await login('mestre6'),ana=await login('ana6'),out=await login('fora6'),at=w=>w.db.ref('forjaNaval/rooms/'+ROOM+'/unlocks');
+ await admin('forjaNaval',{ownerEmail:'dono@example.test',access:{[master.uid]:{role:'manager'},[ana.uid]:{role:'player'}},rooms:{[ROOM]:{ship:M.initial('escuna')}}});
+ await denied(at(ana).child('arcane').set(true));await at(master).child('arcane').set(true);a.equal((await at(ana).once('value')).val().arcane,true);
+ await denied(at(ana).remove());await denied(at(out).once('value'));for(const bad of [{arcane:1},{arcane:false},{outro:true}])await denied(at(master).set(bad));await at(master).child('arcane').remove();
+});

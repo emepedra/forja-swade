@@ -7,6 +7,8 @@ const A=require('../acao.js'),SCENE='_cena';
 const PORT=47841,ID=/^[\w-]{1,64}$/,KEY=/^[a-f0-9]{8}$/,ROOM=/^[a-f0-9]{32}$/,CODE=ROOM;
 // Linhas que o painel pode mandar para a ficha do FG. A extensao ainda confere campos e listas.
 const LINE=/^(S~[\w.]+~\w+~[\w.\/=-]*|I~\w+~(#[\w-]+)?~[\w.\/=-]*~[\w.\/=:;!-]*|X~\w+\/[\w-]+|B~[\w.\/=~,-]*)$/;
+// NPC preparado no site: chave, cena, nome da cena, quantidade, campos e pericias. Ver ../mestre-regras.js.
+const NPC=/^P~([a-f0-9]{32})~[a-f0-9]{32}~[\w.\/=-]{1,400}~\d{1,2}~[\w.\/=:;-]{1,1500}~[\w.\/=:;-]{0,3000}$/;
 const whole=(v,max=99)=>Number.isInteger(v)&&v>=0&&v<=max;
 
 // Cada ficha chega como id~totais~vinculo~n~base~nome. Os totais seguem a ordem de recursos.js, separados por ponto.
@@ -24,7 +26,7 @@ function readSheets(raw){
 const describe=v=>R.LIST.map((r,i)=>v[i]?(r.flag?r.name:r.name+' '+v[i]):'').filter(Boolean).join(', ')||'Sem ferimentos';
 
 function createBridge({setup={},vendor=null,hold=1000,limit=8000,patience=20000}={}){
- let sheets=[],links=new Map(),values={},online=false,ready=false,panel=null,fgAt=0,raw='',waiters=new Set(),photos=new Map(),parts=new Map(),orders=new Map(),create=[],tags=[],sceneHash='',tries=new Map(); // tries: ficha -> pedidos do modo acao, em ordem
+ let sheets=[],links=new Map(),values={},online=false,ready=false,panel=null,fgAt=0,raw='',waiters=new Set(),photos=new Map(),parts=new Map(),orders=new Map(),create=[],tags=[],sceneHash='',tries=new Map(),npcs=new Map(); // tries: ficha -> pedidos do modo acao, em ordem
  const memory=new Map(); // vinculo -> {done:{n,seen,total}, flight:{n,...}}
  const wake=()=>{for(const w of [...waiters])w()};
  const pause=ms=>new Promise(r=>{const end=()=>{clearTimeout(t);waiters.delete(end);r()},t=setTimeout(end,ms);waiters.add(end)});
@@ -90,13 +92,17 @@ function createBridge({setup={},vendor=null,hold=1000,limit=8000,patience=20000}
   }
   return out;
  }
+ // NPCs na fila, em lotes. Repete ate o FG confirmar; tres entregas sem confirmacao param e avisam.
+ function npcStep(){
+  const out=[];for(const [id,x] of npcs){if(x.sent>=3||out.length>=15)continue;x.sent++;if(x.sent===3)tell('npcpreso',{id});out.push(x.line)}return out;
+ }
  async function answer(list){
   const end=Date.now()+limit;let quiet=Date.now()+hold;
   for(;;){
    if(!usable()){await pause(Math.max(1,quiet-Date.now()));if(!usable())return 'mesapirata4;espera'}
    const acts=actionStep(list),look=sceneHash&&photos.get(SCENE)?.hash!==sceneHash;
-   const r=step(list),f=r.busy?{out:[],news:false}:sheetStep(list);
-   if(acts.length||Date.now()>=end||(!r.busy&&(r.news||f.news||look||Date.now()>=quiet)))return ['mesapirata4;pronto',...[...links.values()].map(l=>'L~'+l.id+'~'+l.link),...r.out,...f.out,...(look?['Q~'+SCENE]:[]),...acts].join('\n');
+   const r=step(list),f=r.busy?{out:[],news:false}:sheetStep(list),folk=[...npcs.values()].some(x=>x.sent<3);
+   if(acts.length||Date.now()>=end||(!r.busy&&(r.news||f.news||look||folk||Date.now()>=quiet)))return ['mesapirata4;pronto',...[...links.values()].map(l=>'L~'+l.id+'~'+l.link),...r.out,...f.out,...(look?['Q~'+SCENE]:[]),...npcStep(),...acts].join('\n');
    await pause(Math.max(1,(r.busy?end:quiet)-Date.now()));
   }
  }
@@ -119,6 +125,9 @@ function createBridge({setup={},vendor=null,hold=1000,limit=8000,patience=20000}
    const old=orders.get(b.id);if(!b.lines.length)orders.delete(b.id);else if(old?.hash!==b.hash||old.lines.join()!==b.lines.join())orders.set(b.id,{hash:b.hash,lines:b.lines,sent:0});wake();return true},
   // Fichas a criar e o codigo de ficha de cada personagem vinculado a mao.
   '/fichas'(b){if(![b.create,b.tags].every(a=>Array.isArray(a)&&a.length<=60)||!b.create.every(c=>CODE.test(c))||!b.tags.every(t=>ID.test(t.id)&&CODE.test(t.ficha)))return false;create=b.create;tags=b.tags.map(({id,ficha})=>({id,ficha}));wake();return true},
+  // Todos os NPCs que ainda faltam no FG. O que ja foi tentado mantem a conta de entregas.
+  '/npcs'(b){if(!Array.isArray(b.lines)||b.lines.length>200||!b.lines.every(l=>typeof l==='string'&&NPC.test(l)))return false;
+   const old=new Map(npcs);npcs.clear();for(const line of b.lines){const id=line.match(NPC)[1],was=old.get(id);npcs.set(id,was?.line===line?was:{line,sent:0})}wake();return true},
   // Pedido de um jogador no modo acao: alvo, rolagem ou os dois.
   '/acao'(b){if(!ID.test(b.sheet)||!A.valid(b))return false;const line=tries.get(b.sheet)||[];if(line.length>=6||line.some(a=>a.id===b.id))return line.length<6;
    line.push({id:b.id,target:b.target,kind:b.kind,item:b.item,at:Date.now(),sent:0});tries.set(b.sheet,line);wake();return true},
@@ -132,13 +141,13 @@ function createBridge({setup={},vendor=null,hold=1000,limit=8000,patience=20000}
    }
    return true}
  };
- const files={'/':['painel.html','text/html'],'/painel.js':['painel.js','text/javascript'],'/sync.js':['../sync.js','text/javascript'],'/recursos.js':['../recursos.js','text/javascript'],'/acao.js':['../acao.js','text/javascript'],'/cena.js':['cena.js','text/javascript'],'/sheet.js':['../sheet.js','text/javascript'],'/ficha-fg.js':['../../personagem/ficha-fg.js','text/javascript'],'/fichas.js':['fichas.js','text/javascript'],'/catalogo.json':['../../catalogo.json','application/json'],'/racas.json':['../../racas.json','application/json'],'/poderes.json':['../../poderes.json','application/json'],'/equipamentos.json':['../../equipamentos.json','application/json']};
+ const files={'/':['painel.html','text/html'],'/painel.js':['painel.js','text/javascript'],'/sync.js':['../sync.js','text/javascript'],'/recursos.js':['../recursos.js','text/javascript'],'/acao.js':['../acao.js','text/javascript'],'/cena.js':['cena.js','text/javascript'],'/mestre-regras.js':['../mestre-regras.js','text/javascript'],'/npcs.js':['npcs.js','text/javascript'],'/sheet.js':['../sheet.js','text/javascript'],'/ficha-fg.js':['../../personagem/ficha-fg.js','text/javascript'],'/fichas.js':['fichas.js','text/javascript'],'/catalogo.json':['../../catalogo.json','application/json'],'/racas.json':['../../racas.json','application/json'],'/poderes.json':['../../poderes.json','application/json'],'/equipamentos.json':['../../equipamentos.json','application/json']};
 
  const server=http.createServer(async(req,res)=>{try{
   const port=server.address().port,url=new URL(req.url,'http://ponte');
   if(url.pathname==='/fg/sync'){
    if(req.method!=='GET'||req.headers.host!=='127.0.0.1:'+port||fromBrowser(req.headers))return reply(res,403,{});
-   fgAt=Date.now();const before=JSON.stringify(sheets);raw=url.searchParams.get('f')||'';sheets=readSheets(raw);const c=url.searchParams.get('c')||'';sceneHash=/^\d{1,10}$/.test(c)?c:'';if(!sceneHash&&photos.has(SCENE)){photos.delete(SCENE);tell('cena',{text:''})}
+   fgAt=Date.now();const before=JSON.stringify(sheets);raw=url.searchParams.get('f')||'';sheets=readSheets(raw);for(const id of (url.searchParams.get('p')||'').split(','))if(npcs.delete(id)||/^[a-f0-9]{32}$/.test(id))tell('npc',{id});const c=url.searchParams.get('c')||'';sceneHash=/^\d{1,10}$/.test(c)?c:'';if(!sceneHash&&photos.has(SCENE)){photos.delete(SCENE);tell('cena',{text:''})}
    if(JSON.stringify(sheets)!==before)showFG();tell('vivo',{});
    const text=await answer(sheets);fgAt=Date.now();return reply(res,200,text,'text/plain');
   }
@@ -162,7 +171,7 @@ function createBridge({setup={},vendor=null,hold=1000,limit=8000,patience=20000}
   if(url.pathname==='/eventos'){
    // Um painel por vez. O que estava em voo volta a ser perguntado pelo FG.
    panel?.end('event: trocado\ndata: {}\n\n');panel=res;ready=false;online=false;for(const m of memory.values())m.flight=null;
-   res.writeHead(200,{'Content-Type':'text/event-stream','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});res.write(': ok\n\n');showFG();photos.clear();orders.clear();tries.clear();create=[];tags=[];
+   res.writeHead(200,{'Content-Type':'text/event-stream','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});res.write(': ok\n\n');showFG();photos.clear();orders.clear();tries.clear();npcs.clear();create=[];tags=[];
    req.on('close',()=>{if(panel===res){panel=null;online=false;ready=false;for(const m of memory.values())m.flight=null;wake()}});return;
   }
   if(url.pathname==='/setup')return reply(res,200,setup);

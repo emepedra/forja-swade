@@ -4,7 +4,7 @@ const M=ForjaNavalModel.createModel(FORJA_NAVAL_CATALOG),N=ForjaNavalSync,$n=id=
 const moneyN=x=>x==null?'—':'$ '+Number(x).toLocaleString('pt-BR',{maximumFractionDigits:2}),loc=location,roomParam=new URLSearchParams(loc.search).get('navio'),navalRoute=/^\/navios(?:\/|$)/.test(loc.pathname);
 const readKey=k=>{try{return localStorage.getItem(k)||''}catch{return''}},writeKey=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
 let localUid=readKey('forja-naval-device-v1')||N.roomId();writeKey('forja-naval-device-v1',localUid);
-let store=N.localStore(M,localStorage,localUid),data=store.read(),connected=true,settings=null,unsub,notice='',timer,dirty='',active=false,pictureTarget=null,confirmAction=null,busy=false,campaignRoomId=null,woundsBusy=false;
+let store=N.localStore(M,localStorage,localUid),data=store.read(),connected=true,settings=null,unsub,notice='',timer,dirty='',active=false,page='personagens',wish=location.hash==='#mestre',pictureTarget=null,confirmAction=null,busy=false,campaignRoomId=null,woundsBusy=false;
 const linkKey=()=> 'forja-naval-linked-v1:'+ (store.id||'local')+':'+store.uid;
 const ownLinked=()=>readKey(linkKey())===S.characterId;
 // Quando o mestre abre a ficha de um jogador, os controles valem para esse jogador.
@@ -28,8 +28,10 @@ async function changeResource(id,what){
 function error(e){notice=e?.message||String(e);render()}
 function announce(s){notice=s;render()}
 async function change(fn){try{if(await store.change(fn)===false)announce('Alteração não permitida pelos limites atuais.');else{notice='';render()}}catch(e){error(e)}}
-function syncRoute(){if(!campaignRoomId||store.mode!=='firebase')return;let u=new URL(location.href);u.searchParams.delete('navio');u.pathname=active?'/navios/'+N.shipSlug(data.ship.name):'/';u.hash='';if(u.href!==location.href)history.replaceState(null,'',u.href)}
-function subscribe(){unsub?.();unsub=store.subscribe((v,c)=>{let link=connected!==c,before=JSON.stringify(data.players[who()]?.play),after;data=v;connected=c;ForjaFicha.attach(store,c);acting();after=JSON.stringify(data.players[who()]?.play);if(pullWounds()||link||before!==after)personalControls();syncRoute();if(active)render();if(c)syncPersonal()})}
+function syncRoute(){if(!campaignRoomId||store.mode!=='firebase')return;let u=new URL(location.href);u.searchParams.delete('navio');u.pathname=active?'/navios/'+N.shipSlug(data.ship.name):'/';u.hash=page==='mestre'||wish?'mestre':'';if(u.href!==location.href)history.replaceState(null,'',u.href)}
+function subscribe(){unsub?.();unsub=store.subscribe((v,c)=>{let link=connected!==c,before=JSON.stringify(data.players[who()]?.play),after;data=v;connected=c;ForjaFicha.attach(store,c);acting();mastering();after=JSON.stringify(data.players[who()]?.play);if(pullWounds()||link||before!==after)personalControls();syncRoute();if(active)render();if(c)syncPersonal()})}
+// O painel do mestre so existe para quem e mestre ou dono, com a mesa conectada.
+function mastering(){let ok=ForjaMestre.attach(store,connected);if(ok&&wish){wish=false;activate('mestre')}else if(!ok&&page==='mestre')activate('personagens')}
 const acting=()=>ForjaModoAcao.attach(store,who(),!ForjaFicha.viewing());
 function saveLink(v){writeKey(linkKey(),v)}
 async function publish(force=false){if(!linked()&&!force)return;let p=personalProjection();if(!p.name.trim())return;if(store.mode==='firebase'&&!connected)return;let shared=store.mode==='firebase',old=data.players[who()],text=x=>{let n=M.serializePlayer(x);if(shared&&old)n.wounds=0;return JSON.stringify(n)},serial=text(p);
@@ -45,7 +47,7 @@ function personalControls(){let d=$n('derived');if(!d)return;$n('navalPersonalWo
  if(maxPP()||resource('pp'))box.append(pair('pp','Pontos de Poder atuais',resource('pp'),Math.max(maxPP(),resource('pp')),'Gastar um Ponto de Poder','Recuperar um Ponto de Poder'));
  for(let r of ForjaRecursos.LIST.filter(r=>r.flag)){let on=!!resource(r.id),b=document.createElement('button');b.textContent=r.name;b.setAttribute('aria-pressed',String(on));b.disabled=off;b.onclick=()=>changeResource(r.id,{set:on?0:1});flags.append(b)}
  box.append(flags);d.append(box)}
-function activate(which){active=which==='navios';document.body.classList.toggle('naval-active',active);$n('navalPanel').hidden=!active;$n('tabPersonagem').setAttribute('aria-selected',String(!active));$n('tabNavios').setAttribute('aria-selected',String(active));syncRoute();if(active){render();syncPersonal()}else{requestAnimationFrame(()=>{try{transform()}catch{}})}}
+function activate(which){page=which==='mestre'&&ForjaMestre.allowed()?'mestre':which==='navios'?'navios':'personagens';active=page==='navios';let master=page==='mestre';document.body.classList.toggle('naval-active',active||master);$n('navalPanel').hidden=!active;$n('tabPersonagem').setAttribute('aria-selected',String(!active&&!master));$n('tabNavios').setAttribute('aria-selected',String(active));ForjaMestre.show(master);syncRoute();if(master)return;if(active){render();syncPersonal()}else{requestAnimationFrame(()=>{try{transform()}catch{}})}}
 function track(current,max,hurt=false){let n=Math.min(20,Math.max(1,max||1));return '<div class="naval-track" aria-label="'+current+' de '+max+'">'+Array.from({length:n},(_,i)=>'<i class="'+(i<current?(hurt?'hurt':'fill'):'')+'"></i>').join('')+'</div>'}
 function photo(url,kind,id=''){let safe=/^(https:\/\/|http:\/\/127\.0\.0\.1:9199\/|data:image\/jpeg;base64,)/.test(url||'')?url:'';return '<div class="naval-photo '+(kind==='ship'?'':'naval-avatar')+'">'+(safe?'<img alt="Retrato" src="'+escN(safe)+'">':'<span>'+(kind==='ship'?'Imagem do navio':'Retrato')+'</span>')+'</div>'+((kind!=='player'||id===store.uid)?'<button class="naval-photo-button" data-naval-picture="'+kind+'" data-id="'+escN(id)+'">'+(safe?'Trocar imagem':'Enviar imagem')+'</button>':'')}
 function input(k,label,value,type='text',hint=''){let val=value===-1?'':value;return '<label class="naval-label">'+escN(label)+'<input data-naval-field="'+k+'" aria-label="'+escN(label)+'" type="'+type+'" '+(type==='number'?'min="0" step="1"':'maxlength="80"')+' value="'+escN(val)+'" '+(hint?'placeholder="'+escN(hint)+'"':'')+'></label>'}
@@ -89,6 +91,7 @@ $n('navalPanel').addEventListener('change',e=>{let el=e.target,ds=el.dataset;if(
 $n('navalFile').onchange=async e=>{let file=e.target.files[0],target=pictureTarget;if(!file||!target)return;try{let blob=await N.imageBlob(file),url=await store.upload(blob);if(target.kind==='ship')await change(s=>{s.portrait=url});else if(target.kind==='npc')await change(s=>{if(!s.npcs?.[target.id])return false;s.npcs[target.id].portrait=url;return true});else if(target.kind==='player'&&target.id===store.uid&&!ForjaFicha.viewing()&&linked()){let p={...personalProjection(),portrait:url};await(store.mode==='firebase'?store.publishProfile(p):store.publish(p));dirty='';announce('Retrato atualizado.')}}catch(err){error(err)}finally{e.target.value='';pictureTarget=null}};
 $n('navalDialogCancel').onclick=()=>{$n('navalDialog').close();confirmAction=null};$n('navalDialogOK').onclick=()=>{let fn=confirmAction;confirmAction=null;$n('navalDialog').close();fn?.()};
 $n('tabPersonagem').onclick=()=>activate('personagens');$n('tabNavios').onclick=()=>activate('navios');
+ForjaMestre.init({model:M,escape:escN,activate});
 $n('name').addEventListener('input',syncPersonal);
 window.ForjaNaval={activate,personalControls,syncPersonal,model:M,read:()=>store.read(),getStore:()=>store};
 if(!S.characterId){S.characterId=N.roomId();writeKey(sheetKey,JSON.stringify(S))}
