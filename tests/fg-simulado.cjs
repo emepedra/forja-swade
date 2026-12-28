@@ -15,7 +15,8 @@ const DB=`
   for i,x in ipairs(parts) do local last=i==#parts; n=n.c[x] or new(n,x,last and t or 'node') end return n end
  DB={getPath=path,getName=function(n) return n.n end,getType=function(n) return n.t end,getChild=find,
  getChildren=function(n,p) local x=find(n,p); return x and x.c or {} end,
- getValue=function(n,p,d,d2) local x=find(n,p); if not x or x.v==nil then return d,d2 end if x.t=='windowreference' then return x.v,x.r end return x.v end,
+ findNode=function(p) return find(root,p) end,
+ getValue=function(n,p,d,d2) if type(n)=='string' and (p==nil or type(p)=='number') then d=p; p=nil end local x=find(n,p); if not x or x.v==nil then return d,d2 end if x.t=='windowreference' then return x.v,x.r end return x.v end,
  setValue=function(n,p,t,v,r) local x=make(n,p,t); if x.t~=t then error('tipo diferente em '..path(x)) end
   if t=='dice' and type(v)~='table' then error('dado precisa ser tabela') end x.v=v; x.r=r
   local q=path(x):gsub('^charsheet%.[^%.]+%.',''); if onW and (q:match('^main%.') or q=='shaken' or q=='inc') then onW() end end,
@@ -37,8 +38,23 @@ function world(port,sheets,saved){
  Comm={addChatMessage=function(m) js_chat(m.text) end, registerSlashHandler=function(n,f) slash=f end}
  Interface={getString=function(s) local w=s:match('^effect_(.+)$'); return w:sub(1,1):upper()..w:sub(2) end,openURL=function(u,cb) cbs[#cbs+1]=cb; js_url(u) end}`);
  if(saved)run(saved);else for(const [id,name,wounds] of sheets)run(`DB.setValue('charsheet.${id}','name','string',${q(name)});DB.setValue('charsheet.${id}','main.wounds','number',${-wounds})`);
+ // Modo acao: rastreador, alvo e rolagem do ruleset. rolls guarda cada rolagem que o FG faria.
+ run(`rolls={}; order={}; root.c.combattracker=nil
+ CombatManager.getSortedCombatantList=function() return order end
+ CombatManager2={isPCCombatant=function(n) return DB.getValue(n,'kind','')=='pc' end,isCombatantVisibleToClient=function(n) return DB.getValue(n,'kind','')=='pc' or DB.getValue(n,'tokenvis',0)==1 end,getIDState=function(n) return DB.getValue(n,'isidentified',1)==1 end}
+ AttackManager={attackResultFromPendingResult=function(n) local d=DB.getValue(n,'attackscore',0)-DB.getValue(n,'defensescore',0) return {bHit=d>=0 and d<4,bRaise=d>=4} end}
+ CharacterManager={getActorShortcut=function(c,n) return {class=c,recordname=DB.getPath(n)} end}
+ ModifierStack={applyTargeting=function() return false end}
+ TargetingManager={getNodeCTTargets=function(n) local r={} for _,x in pairs(DB.getChildren(n,'targets')) do r[#r+1]=DB.findNode(DB.getValue(x,'noderef')) end return r end,
+  notifyClearTargets=function(n) DB.createChild(n,'targets').c={} end,notifyAddTarget=function(n,t) DB.setValue(DB.createChild(DB.createChild(n,'targets')),'noderef','string',DB.getPath(t)) end}
+ local function throw(kind) return function(a,n,u) if n==boom then error('boom') end local t={} for _,x in ipairs(u.aTargets or {}) do t[#t+1]=DB.getValue(DB.findNode(x.recordname),'name') end
+  if not u.aTargets then for _,x in ipairs(TargetingManager.getNodeCTTargets(CombatManager.getCTFromNode(DB.findNode(a.recordname)))) do t[#t+1]=DB.getValue(x,'name') end end
+  if not ModifierStack.applyTargeting('attackdice') then t={} end
+  if u.sPendingResultNodeName then DB.setValue(DB.findNode(u.sPendingResultNodeName),'damageresult','number',1) end
+  rolls[#rolls+1]=kind..':'..DB.getPath(n):gsub('^charsheet%.','')..'>'..table.concat(t,'+') end end
+ TraitManager={rollAttack=throw('ataque'),rollTrait=throw('teste'),rollDamage=throw('dano')}`);
  // Cada script da extensao vira um pacote com o nome dado no extension.xml.
- for(const [file,name] of [['mesa_pirata_ficha.lua','MesaPirataFicha'],['mesa_pirata_ponte.lua','MesaPirataPonte']]){run(`${name}=setmetatable({},{__index=_G})`);if(lauxlib.luaL_loadstring(L,s(`local _ENV=${name}\n`+fs.readFileSync(dir+file,'utf8'))))throw Error(j(lua.lua_tostring(L,-1)));if(lua.lua_pcall(L,0,0,0))throw Error(j(lua.lua_tostring(L,-1)))}
+ for(const [file,name] of [['mesa_pirata_ficha.lua','MesaPirataFicha'],['mesa_pirata_acao.lua','MesaPirataAcao'],['mesa_pirata_ponte.lua','MesaPirataPonte']]){run(`${name}=setmetatable({},{__index=_G})`);if(lauxlib.luaL_loadstring(L,s(`local _ENV=${name}\n`+fs.readFileSync(dir+file,'utf8'))))throw Error(j(lua.lua_tostring(L,-1)));if(lua.lua_pcall(L,0,0,0))throw Error(j(lua.lua_tostring(L,-1)))}
  run('MesaPirataPonte.onInit()');
  const node=id=>q('charsheet.'+id);
  w.run=run;w.eval=get;
@@ -56,6 +72,14 @@ function world(port,sheets,saved){
  w.effect=(id,label)=>run(`ActionEffect.applyEffect(nil,ct[${q(id)}],${q(label)})`);w.clear=id=>run(`DB.createChild(ct[${q(id)}],'effects').c={}`);
  w.effects=id=>get(`(function() local r={} for _,e in pairs(DB.getChildren(ct[${q(id)}],'effects')) do r[#r+1]=DB.getValue(e,'label') end table.sort(r) return table.concat(r,'|') end)()`);
  w.arcane=(id,pp)=>w.put(id,'arcanebackgrounds.id-00001.powerpoints',pp);w.pp=id=>w.get(id,'arcanebackgrounds.id-00001.powerpoints');
+ // Combatente no rastreador, no caminho que o ruleset usa. sheet liga o combatente a uma ficha.
+ w.combatant=(id,name,{sheet,side='foe',vis=1,known=1,nick=''}={})=>run(`local n=DB.createChild(DB.createChild(DB.createChild(DB.createChild(DB.createChild(root,'combattracker'),'combatantgroups'),'id-00001'),'combatants'),${q(id)}); order[#order+1]=n; ${sheet?`ct[${q(sheet)}]=n`:''}
+  DB.setValue(n,'name','string',${q(name)}); DB.setValue(n,'nonid_name','string',${q(nick)}); DB.setValue(n,'kind','string',${q(sheet?'pc':'npc')}); DB.setValue(n,'friendfoe','string',${q(side)}); DB.setValue(n,'tokenvis','number',${vis}); DB.setValue(n,'isidentified','number',${known})`);
+ w.ctPath=id=>'combattracker.combatantgroups.id-00001.combatants.'+id;w.ctSet=(id,p,n)=>run(`DB.setValue(${q('combattracker.combatantgroups.id-00001.combatants.'+id)},${q(p)},'number',${n})`);
+ w.weapon=(id,item,name,carried=2)=>run(`DB.setValue(${node(id)},${q('weaponlist.'+item+'.name')},'string',${q(name)});DB.setValue(${node(id)},${q('weaponlist.'+item+'.carried')},'number',${carried})`);
+ w.hit=(target,sheet,weapon,score)=>run(`local n=DB.createChild(DB.createChild(DB.findNode(${q('combattracker.combatantgroups.id-00001.combatants.'+target)}),'pendingattacks')); DB.setValue(n,'attackernodename','string',${node(sheet)}); DB.setValue(n,'attacknodename','string',${q('charsheet.'+sheet+'.weaponlist.'+weapon)}); DB.setValue(n,'attackscore','number',${score}); DB.setValue(n,'defensescore','number',5); DB.setValue(n,'attackresult','number',1)`);
+ w.rolls=()=>get(`table.concat(rolls,'|')`);w.endFight=()=>run('order={}; ct={}');
+ w.aims=id=>get(`(function() local r={} for _,x in ipairs(TargetingManager.getNodeCTTargets(ct[${q(id)}])) do r[#r+1]=DB.getValue(x,'name') end return table.concat(r,'+') end)()`);
  w.command=c=>run(`slash("ponte",${q(c)})`);
  // Uma ida e volta. before roda com a resposta ainda a caminho; drop simula a resposta perdida.
  w.turn=async({before,drop}={})=>{const url=calls.shift();if(!url)throw Error('o FG nao perguntou');

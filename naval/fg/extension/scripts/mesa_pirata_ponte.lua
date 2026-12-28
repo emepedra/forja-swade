@@ -137,6 +137,7 @@ local function pack()
 			sID, totals(node), sLink, DB.getValue(node, "mesapirata.n", 0),
 			sBase ~= "" and sBase or "x", hex(DB.getValue(node, "name", "")),
 			sFicha, sFicha ~= "" and MesaPirataFicha.hash(MesaPirataFicha.snapshot(node)) or "",
+			DB.getValue(node, "mesapirata.acao", ""),
 		}, "~"));
 	end
 	table.sort(aRows);
@@ -188,8 +189,7 @@ local function merge(node, n, sSeen, sTotal, sMax)
 end
 
 -- Corta o retrato em pedacos, porque ele nao cabe em um endereco so.
-local function queueParts(sID, node)
-	local s = MesaPirataFicha.snapshot(node);
+local function queueParts(sID, s)
 	local sHash, nParts = MesaPirataFicha.hash(s), math.ceil(#s / PART);
 	for i = 1, nParts do
 		table.insert(aParts, table.concat({ "ficha?i=", sID, "&h=", sHash, "&p=", i, "&t=", nParts, "&d=", s:sub((i - 1) * PART + 1, i * PART) }));
@@ -238,7 +238,15 @@ local function receive(sText)
 	end
 	for sID in sText:gmatch("\nQ~([%w_%-]+)") do
 		if tNodes[sID] then
-			queueParts(sID, tNodes[sID]);
+			queueParts(sID, MesaPirataFicha.snapshot(tNodes[sID]));
+		elseif sID == "_cena" then
+			queueParts(sID, MesaPirataAcao.scene());
+		end
+	end
+	-- Pedidos do modo acao por ultimo, com a ficha ja atualizada.
+	for sID, sAction, sTarget, sKind, sItem in sText:gmatch("\nR~([%w_%-]+)~(%x+)~([%w%.%-]+)~([%a%-])~([%w%.%-]+)") do
+		if tNodes[sID] then
+			MesaPirataAcao.run(tNodes[sID], sAction, sTarget, sKind, sItem);
 		end
 	end
 end
@@ -246,7 +254,12 @@ end
 ask = function(nMine)
 	nAsked = os.time();
 	local sPart = table.remove(aParts, 1);
-	Interface.openURL(HOST .. (sPart or "sync?f=" .. pack()), function(...)
+	local sAsk = sPart;
+	if not sAsk then
+		local sScene = MesaPirataAcao.scene();
+		sAsk = "sync?c=" .. (sScene ~= "" and MesaPirataFicha.hash(sScene) or "") .. "&f=" .. pack();
+	end
+	Interface.openURL(HOST .. sAsk, function(...)
 		if not bOn or nMine ~= nRun then
 			return;
 		end

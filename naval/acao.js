@@ -1,0 +1,22 @@
+(function(root,factory){const m=factory();if(typeof module==='object'&&module.exports)module.exports=m;else root.ForjaAcao=m})(globalThis,function(){
+'use strict';
+// Modo acao, sem tela e sem rede: le o combate que a extensao manda e confere os pedidos dos jogadores.
+const PATH=/^[\w.-]{1,120}$/,NODE=/^[\w-]{1,64}$/;
+const KINDS={w:'Ataques',p:'Poderes',s:'Perícias',a:'Atributos',d:'Dano'};
+const ANSWERS={fora:'Este personagem saiu do rastreador de combate.',alvo:'Este alvo não está mais no combate.',acao:'Esta ação não está mais disponível no Fantasy Grounds.',perdida:'O Fantasy Grounds não respondeu a tempo. Confira no computador antes de repetir.',erro:'O Fantasy Grounds deu erro nesta ação. Confira no computador antes de repetir.'};
+// target: caminho no rastreador, "x" para ficar sem alvo, "-" para nao mexer. kind "-" so troca o alvo.
+const valid=q=>!!q&&/^[a-f0-9]{8}$/.test(q.id)&&typeof q.target==='string'&&PATH.test(q.target)&&(q.kind==='-'?q.item==='-'&&q.target!=='-':q.kind==='d'?PATH.test(q.item):Object.hasOwn(KINDS,q.kind)&&NODE.test(q.item));
+// Linhas de mesa_pirata_acao.lua. dec desfaz o =XX do texto.
+function read(text,dec){
+ const scene={round:0,list:[]},sheets={},sheet=id=>sheets[id]??={targets:[],acts:[],hits:[]};
+ for(const row of String(text||'').split(',')){const c=row.split('~');
+  if(c[0]==='R')scene.round=Math.max(0,Math.min(999,parseInt(c[1])||0));
+  else if(c[0]==='C'&&PATH.test(c[1])&&scene.list.length<60)scene.list.push({id:c[1],name:dec(c[2]||'').slice(0,80)||'Desconhecido',pc:c[3]==='pc',side:{friend:'aliado',foe:'inimigo'}[c[4]]||'neutro',turn:c[5]==='1',sheet:c[6]||''});
+  else if(c[0]==='T'&&PATH.test(c[2]))sheet(c[1]).targets.push(c[2]);
+  else if(c[0]==='A'&&KINDS[c[2]]&&NODE.test(c[3])&&sheet(c[1]).acts.length<150)sheet(c[1]).acts.push({kind:c[2],item:c[3],name:dec(c[4]||'').slice(0,80)||'Sem nome',key:dec(c[5]||'').slice(0,120),note:dec(c[6]||'').slice(0,60)});
+  else if(c[0]==='D'&&PATH.test(c[2])&&sheet(c[1]).hits.length<20)sheet(c[1]).hits.push({item:c[2],name:dec(c[3]||'').slice(0,80)||'Ataque',target:c[4],raise:c[5]==='1'});
+ }
+ return {scene,sheets};
+}
+return {KINDS,ANSWERS,valid,read};
+});

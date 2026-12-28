@@ -3,6 +3,7 @@
 // O FG pergunta; o painel, com o login do mestre, grava no Firebase; a ponte junta os dois lados.
 const http=require('node:http'),fs=require('node:fs'),path=require('node:path');
 const R=require('../recursos.js'),COUNT=R.LIST.length;
+const A=require('../acao.js'),SCENE='_cena';
 const PORT=47841,ID=/^[\w-]{1,64}$/,KEY=/^[a-f0-9]{8}$/,ROOM=/^[a-f0-9]{32}$/,CODE=ROOM;
 // Linhas que o painel pode mandar para a ficha do FG. A extensao ainda confere campos e listas.
 const LINE=/^(S~[\w.]+~\w+~[\w.\/=-]*|I~\w+~(#[\w-]+)?~[\w.\/=-]*~[\w.\/=:;!-]*|X~\w+\/[\w-]+|B~[\w.\/=~,-]*)$/;
@@ -14,16 +15,16 @@ const vector=(text,blank)=>{const v=String(text||'').split('.').slice(0,COUNT).m
 const write=v=>v.map(x=>x===null?'-':x).join('.');
 function readSheets(raw){
  return String(raw||'').split(',').filter(Boolean).slice(0,60).map(row=>{
-  const [id,cur,link,n,base,name='',ficha='',hash='']=row.split('~');
+  const [id,cur,link,n,base,name='',ficha='',hash='',acao='']=row.split('~');
   const bytes=Buffer.from(/^([0-9a-f]{2})*$/.test(name)?name:'','hex');let text=bytes.toString('utf8');if(text.includes('\ufffd'))text=bytes.toString('latin1');
-  return {id,cur:vector(cur,'-'),link,n:Number(n),base:base==='x'?false:vector(base,'-'),name:text,ficha:CODE.test(ficha)?ficha:'',hash:/^\d{1,10}$/.test(hash)?hash:''};
+  return {id,cur:vector(cur,'-'),link,n:Number(n),base:base==='x'?false:vector(base,'-'),name:text,ficha:CODE.test(ficha)?ficha:'',hash:/^\d{1,10}$/.test(hash)?hash:'',acao:/^[a-f0-9]{8}-[a-z]+$/.test(acao)?acao:''};
  }).filter(s=>ID.test(s.id)&&s.cur&&whole(s.n,1e9)&&s.base!==null);
 }
 
 const describe=v=>R.LIST.map((r,i)=>v[i]?(r.flag?r.name:r.name+' '+v[i]):'').filter(Boolean).join(', ')||'Sem ferimentos';
 
-function createBridge({setup={},vendor=null,hold=1000,limit=8000}={}){
- let sheets=[],links=new Map(),values={},online=false,ready=false,panel=null,fgAt=0,raw='',waiters=new Set(),photos=new Map(),parts=new Map(),orders=new Map(),create=[],tags=[];
+function createBridge({setup={},vendor=null,hold=1000,limit=8000,patience=20000}={}){
+ let sheets=[],links=new Map(),values={},online=false,ready=false,panel=null,fgAt=0,raw='',waiters=new Set(),photos=new Map(),parts=new Map(),orders=new Map(),create=[],tags=[],sceneHash='',tries=new Map(); // tries: ficha -> pedidos do modo acao, em ordem
  const memory=new Map(); // vinculo -> {done:{n,seen,total}, flight:{n,...}}
  const wake=()=>{for(const w of [...waiters])w()};
  const pause=ms=>new Promise(r=>{const end=()=>{clearTimeout(t);waiters.delete(end);r()},t=setTimeout(end,ms);waiters.add(end)});
@@ -76,12 +77,26 @@ function createBridge({setup={},vendor=null,hold=1000,limit=8000}={}){
   for(const code of create)if(!list.some(s=>s.ficha===code)){out.push('N~'+code);news=true}
   return {out,news};
  }
+ // Modo acao: entrega um pedido por vez a cada ficha e repete ate o FG confirmar. A extensao nao executa duas vezes o mesmo.
+ function actionStep(list){
+  const out=[];
+  for(const [id,line] of tries){
+   const s=list.find(x=>x.id===id),end=(a,code)=>{line.shift();tell('acao',{id,acao:a.id,code})};
+   while(line.length){const a=line[0];
+    if(s?.acao.startsWith(a.id)){end(a,s.acao.slice(9));continue}
+    if(Date.now()-a.at>patience||a.sent>=3){end(a,'perdida');continue}
+    if(s){a.sent++;out.push(['R',id,a.id,a.target,a.kind,a.item].join('~'))}break}
+   if(!line.length)tries.delete(id);
+  }
+  return out;
+ }
  async function answer(list){
   const end=Date.now()+limit;let quiet=Date.now()+hold;
   for(;;){
    if(!usable()){await pause(Math.max(1,quiet-Date.now()));if(!usable())return 'mesapirata4;espera'}
+   const acts=actionStep(list),look=sceneHash&&photos.get(SCENE)?.hash!==sceneHash;
    const r=step(list),f=r.busy?{out:[],news:false}:sheetStep(list);
-   if(Date.now()>=end||(!r.busy&&(r.news||f.news||Date.now()>=quiet)))return ['mesapirata4;pronto',...[...links.values()].map(l=>'L~'+l.id+'~'+l.link),...r.out,...f.out].join('\n');
+   if(acts.length||Date.now()>=end||(!r.busy&&(r.news||f.news||look||Date.now()>=quiet)))return ['mesapirata4;pronto',...[...links.values()].map(l=>'L~'+l.id+'~'+l.link),...r.out,...f.out,...(look?['Q~'+SCENE]:[]),...acts].join('\n');
    await pause(Math.max(1,(r.busy?end:quiet)-Date.now()));
   }
  }
@@ -104,6 +119,9 @@ function createBridge({setup={},vendor=null,hold=1000,limit=8000}={}){
    const old=orders.get(b.id);if(!b.lines.length)orders.delete(b.id);else if(old?.hash!==b.hash||old.lines.join()!==b.lines.join())orders.set(b.id,{hash:b.hash,lines:b.lines,sent:0});wake();return true},
   // Fichas a criar e o codigo de ficha de cada personagem vinculado a mao.
   '/fichas'(b){if(![b.create,b.tags].every(a=>Array.isArray(a)&&a.length<=60)||!b.create.every(c=>CODE.test(c))||!b.tags.every(t=>ID.test(t.id)&&CODE.test(t.ficha)))return false;create=b.create;tags=b.tags.map(({id,ficha})=>({id,ficha}));wake();return true},
+  // Pedido de um jogador no modo acao: alvo, rolagem ou os dois.
+  '/acao'(b){if(!ID.test(b.sheet)||!A.valid(b))return false;const line=tries.get(b.sheet)||[];if(line.length>=6||line.some(a=>a.id===b.id))return line.length<6;
+   line.push({id:b.id,target:b.target,kind:b.kind,item:b.item,at:Date.now(),sent:0});tries.set(b.sheet,line);wake();return true},
   '/resultado'(b){
    for(const [key,m] of memory)if(m.flight?.token===b.token){
     const f=m.flight,seen=vector(b.seen,'-');m.flight=null;
@@ -114,13 +132,14 @@ function createBridge({setup={},vendor=null,hold=1000,limit=8000}={}){
    }
    return true}
  };
- const files={'/':['painel.html','text/html'],'/painel.js':['painel.js','text/javascript'],'/sync.js':['../sync.js','text/javascript'],'/recursos.js':['../recursos.js','text/javascript'],'/sheet.js':['../sheet.js','text/javascript'],'/ficha-fg.js':['../../personagem/ficha-fg.js','text/javascript'],'/fichas.js':['fichas.js','text/javascript'],'/catalogo.json':['../../catalogo.json','application/json'],'/racas.json':['../../racas.json','application/json'],'/poderes.json':['../../poderes.json','application/json'],'/equipamentos.json':['../../equipamentos.json','application/json']};
+ const files={'/':['painel.html','text/html'],'/painel.js':['painel.js','text/javascript'],'/sync.js':['../sync.js','text/javascript'],'/recursos.js':['../recursos.js','text/javascript'],'/acao.js':['../acao.js','text/javascript'],'/cena.js':['cena.js','text/javascript'],'/sheet.js':['../sheet.js','text/javascript'],'/ficha-fg.js':['../../personagem/ficha-fg.js','text/javascript'],'/fichas.js':['fichas.js','text/javascript'],'/catalogo.json':['../../catalogo.json','application/json'],'/racas.json':['../../racas.json','application/json'],'/poderes.json':['../../poderes.json','application/json'],'/equipamentos.json':['../../equipamentos.json','application/json']};
 
  const server=http.createServer(async(req,res)=>{try{
   const port=server.address().port,url=new URL(req.url,'http://ponte');
   if(url.pathname==='/fg/sync'){
    if(req.method!=='GET'||req.headers.host!=='127.0.0.1:'+port||fromBrowser(req.headers))return reply(res,403,{});
-   fgAt=Date.now();const before=JSON.stringify(sheets);raw=url.searchParams.get('f')||'';sheets=readSheets(raw);if(JSON.stringify(sheets)!==before)showFG();tell('vivo',{});
+   fgAt=Date.now();const before=JSON.stringify(sheets);raw=url.searchParams.get('f')||'';sheets=readSheets(raw);const c=url.searchParams.get('c')||'';sceneHash=/^\d{1,10}$/.test(c)?c:'';if(!sceneHash&&photos.has(SCENE)){photos.delete(SCENE);tell('cena',{text:''})}
+   if(JSON.stringify(sheets)!==before)showFG();tell('vivo',{});
    const text=await answer(sheets);fgAt=Date.now();return reply(res,200,text,'text/plain');
   }
   // Um pedaco do retrato de uma ficha.
@@ -128,7 +147,7 @@ function createBridge({setup={},vendor=null,hold=1000,limit=8000}={}){
    if(req.method!=='GET'||req.headers.host!=='127.0.0.1:'+port||fromBrowser(req.headers))return reply(res,403,{});
    const q=k=>url.searchParams.get(k)||'',id=q('i'),hash=q('h'),p=Number(q('p')),t=Number(q('t'));if(!ID.test(id)||!/^\d{1,10}$/.test(hash)||!whole(p,200)||!whole(t,200)||p<1||p>t)return reply(res,400,{});
    let x=parts.get(id);if(x?.hash!==hash)parts.set(id,x={hash,d:[]});x.d[p-1]=q('d');fgAt=Date.now();
-   if(x.d.filter(v=>v!==undefined).length===t){parts.delete(id);photos.set(id,{hash,text:x.d.join('')});tell('ficha',{id,hash,text:x.d.join('')})}
+   if(x.d.filter(v=>v!==undefined).length===t){parts.delete(id);photos.set(id,{hash,text:x.d.join('')});tell(id===SCENE?'cena':'ficha',{id,hash,text:x.d.join('')})}
    return reply(res,200,'mesapirata4;recebido','text/plain');
   }
   // Abrir o painel por um link ou por outro programa pode. Outro site ler ou embutir a ponte, nao.
@@ -143,7 +162,7 @@ function createBridge({setup={},vendor=null,hold=1000,limit=8000}={}){
   if(url.pathname==='/eventos'){
    // Um painel por vez. O que estava em voo volta a ser perguntado pelo FG.
    panel?.end('event: trocado\ndata: {}\n\n');panel=res;ready=false;online=false;for(const m of memory.values())m.flight=null;
-   res.writeHead(200,{'Content-Type':'text/event-stream','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});res.write(': ok\n\n');showFG();photos.clear();orders.clear();create=[];tags=[];
+   res.writeHead(200,{'Content-Type':'text/event-stream','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});res.write(': ok\n\n');showFG();photos.clear();orders.clear();tries.clear();create=[];tags=[];
    req.on('close',()=>{if(panel===res){panel=null;online=false;ready=false;for(const m of memory.values())m.flight=null;wake()}});return;
   }
   if(url.pathname==='/setup')return reply(res,200,setup);
