@@ -20,7 +20,7 @@ async function run(br,name,size){
  await next();await fits();for(let i=0;i<4;i++)await k('mais-Lutar').click();a.equal(await p.evaluate(()=>S.skills.Lutar),10);await k('menos-Lutar').click();
  for(const [n,t] of [['Atirar',3],['Atletismo',2],['Furtividade',2],['Navegar',2]])for(let i=0;i<t;i++)await k('mais-'+n).click();a.match(await saldo(),/0 de 12/);ok('perícias');
 
- await next();await fits();await k('v-ambidestro').click();a.equal(await p.evaluate(()=>S.edges.ambidestro),'free');a.equal(await p.evaluate(()=>S.edges['antecedente-arcano']||''),'');
+ await next();await fits();await k('ver-lista').click();await fits();await k('v-ambidestro').click();a.equal(await p.evaluate(()=>S.edges.ambidestro),'free');a.equal(await p.evaluate(()=>S.edges['antecedente-arcano']||''),'');
  await p.locator('.criacao-bloqueadas summary').click();a.match(await p.locator('.criacao-bloqueadas').innerText(),/Carismático exige Espírito d8\+; a ficha tem Espírito d6/);
  // Tirar um requisito volta atras, com o motivo.
  await k('passo-attributes').click();await k('menos-Agilidade').click();await p.locator('#regrasAviso',{hasText:'Ambidestro exige Agilidade d8+'}).waitFor();a.equal(await p.evaluate(()=>S.attrs.Agilidade),8);await p.locator('#regrasAviso button').click();

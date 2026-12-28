@@ -83,12 +83,13 @@ No `index.html`, `edit`, `buy`, `choosePower`, `changeRace` e o botão de finali
 
 - **Quando aparece:** em toda ficha em criação, no aparelho do jogador. "Abrir ficha completa" mostra o mapa, e o botão "Criação guiada" volta. A escolha fica no aparelho. O mestre com a ficha de um jogador aberta vê sempre a ficha completa.
 - **Mesma ficha:** as etapas chamam `changeTrait`, `chooseH`, `buy`, `choosePower`, `changeRace` e `purchaseGear`. Não há regra nova nem dado novo na ficha; a etapa atual fica só no aparelho.
+- **Trilhas de Combate:** na etapa Vantagens, [personagem/trilhas.js](../personagem/trilhas.js) mostra as 45 vantagens de Combate em nós: em colunas por estágio no computador e em seções no celular. Os fios só ligam uma vantagem à que depende dela. Os outros grupos continuam em "Todas em lista". As metas ficam só no aparelho, fora da ficha. Para levar outro grupo, comece por `GROUP`, no começo do arquivo.
 - **Bloqueio:** `ForjaRegras.blocked(decisão)` diz antes do toque se a escolha seria recusada e por quê.
 - **Fim:** finalizar mostra o export para o Fantasy Grounds, a cópia em JSON e o PDF.
 - **Trocar de raça com conflito** oferece recomeçar os pontos e mantém nome, conceito e a mesma ficha na conta.
 - **Só na ficha completa:** recursos do cenário, gastos manuais, armadura fora do catálogo e observações.
 
-Testes: `npm run test:criacao` cria um personagem inteiro no celular e no computador. Os outros são `tests/creation-rules.test.cjs`, `tests/forja-browser-regression.js` e, com o mestre e o jogador juntos, `npm run test:ficha`.
+Testes: `npm run test:criacao` cria um personagem inteiro no celular e no computador. `npm run test:trilhas` confere as trilhas em seis tamanhos de tela. Os outros são `tests/creation-rules.test.cjs`, `tests/forja-browser-regression.js` e, com o mestre e o jogador juntos, `npm run test:ficha`.
 
 ## Limites conhecidos
 

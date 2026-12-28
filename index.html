@@ -117,6 +117,42 @@ body.criando #personagemWorkspace{display:block!important}body.criando #personag
 .criacao-rodape{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 16px calc(9px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#0d1822;flex:none}.criacao-rodape button{min-height:46px}.criacao-rodape small{white-space:nowrap}
 @media(max-width:720px){body.criando header .forja-brand small{display:none}.criacao-topo,.criacao-passos,.criacao-saldo,.criacao-corpo,.criacao-rodape{padding-inline:12px}.criacao-saldo strong{font-size:17px}}
 
+/* Trilhas: vantagens em nós, na etapa Vantagens da criação guiada */
+.trilhas-modo{display:flex;gap:7px;margin:0 0 12px}.trilhas-modo button{min-height:44px;flex:0 1 220px}.trilhas-modo [aria-pressed=true]{border-color:var(--gold);color:var(--gold);font-weight:700}
+.trilhas-busca{margin:0 0 8px}.trilhas-busca input{width:100%}
+.trilhas h4{font-size:15px;color:var(--gold);margin:14px 0 6px}.trilha-oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.trilhas button.trilha-no{display:flex;align-items:center;position:relative;border:0;background:none;color:var(--ink);min-width:0;font-weight:400}
+.trilha-medalha{position:relative;flex:none;display:grid;place-items:center;width:42px;height:42px;border:2px dashed #6f828e;border-radius:50%;background:#101b23}.trilha-medalha svg{width:22px;height:22px;fill:none;stroke:#b9c6cd;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.trilha-medalha i{position:absolute;right:-6px;top:-5px;width:19px;height:19px;border-radius:50%;background:#e9e5d6;color:#101b23;font:700 12px/19px system-ui,sans-serif;text-align:center}
+.trilha-nome{min-width:0}.trilha-nome strong{display:block;font-size:14px;line-height:1.18;font-weight:650}.trilha-nome small{display:block;font-size:12.5px;line-height:1.25;color:var(--muted)}
+.trilha-no.pode .trilha-medalha{border:3px solid var(--green);background:#173029}.trilha-no.pode small{color:var(--green)}.trilha-no.tem .trilha-medalha{border:3px solid var(--gold);background:var(--gold)}.trilha-no.tem svg{stroke:#101b23}.trilha-no.tem small{color:var(--gold)}.trilha-no.fut .trilha-medalha{border:2px solid #3d5565}
+.trilhas button.trilha-no:hover{background:#182b37}.trilhas button.trilha-no[aria-current=true]{background:#1d3341}.trilhas button.trilha-no.brilha{background:#7dd7ae2e;box-shadow:0 0 0 2px var(--green)}
+.trilha-requisitos{list-style:none;margin:0;padding:0}.trilha-requisitos li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:4px;padding:8px 0;border-top:1px solid var(--line)}.trilha-requisitos li>b{color:var(--red)}.trilha-requisitos li.ok>b{color:var(--green)}.trilha-requisitos small{display:block;color:var(--muted);font-size:13px}.trilha-requisitos li>button{grid-column:2}
+.trilhas-painel h3{margin:0;font:700 22px/1.2 Georgia,serif;color:var(--gold);text-transform:none;letter-spacing:0}.trilhas-painel p{line-height:1.45}.trilhas-painel button{min-height:44px;max-width:100%;white-space:normal}.trilhas-painel .criacao-busca{flex-direction:column}.trilha-efeito{font-size:15px}.trilhas-painel>p:not(.trilha-efeito){margin:12px 0 8px}.trilhas-painel>.criacao-linha+p.criacao-ajuda{margin-top:2px}
+.trilha-acoes{display:flex;gap:8px;position:sticky;bottom:0;background:inherit;padding:10px 0 0;margin-top:12px}.trilha-acoes button{flex:1}
+.trilha-dado{display:grid;grid-template-columns:minmax(0,1fr) 36px 40px 36px;align-items:center;min-height:42px;border-top:1px solid var(--line);text-align:center}.trilha-dado>span{text-align:left;font-size:14px;line-height:1.2}.trilha-dado small{display:block;color:var(--green);font-size:12.5px}.trilha-dado b{color:var(--gold);font-size:16px}.trilhas .trilha-dado button{min-height:34px;padding:0;font-size:18px}.trilha-dado.quer>span{color:var(--gold)}
+@media(max-width:999px){
+.trilhas-dados{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.trilhas-dados button{min-height:52px;padding:5px 2px;font-size:13px;color:var(--muted)}.trilhas-dados b{display:block;color:var(--gold);font-size:17px}.trilhas-dados .quer{border-color:var(--gold)}
+.trilhas-metas{display:grid;gap:6px;margin-top:8px}.trilhas-metas button{text-align:left;min-height:44px;color:var(--gold)}
+.trilhas-estagio{border-top:1px solid var(--line);margin-top:12px}.trilhas-estagio.vazio,.trilhas .apaga{display:none!important}.trilhas-estagio summary{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:48px;cursor:pointer}.trilhas-estagio summary strong{font:700 19px Georgia,serif;color:var(--gold)}.trilhas-estagio summary span{color:var(--muted);font-size:13px}
+.trilhas-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:12px 6px;align-items:start}.trilha-familia{display:grid;gap:18px}.trilhas button.trilha-no{flex-direction:column;justify-content:flex-start;text-align:center;gap:5px;padding:5px 2px;width:100%;min-height:92px}
+.trilha-familia .trilha-no+.trilha-no::before{content:"";position:absolute;left:50%;top:-18px;height:22px;border-left:3px solid #3d5565}.trilha-familia.on .trilha-no+.trilha-no::before{border-color:var(--gold)}.trilha-medalha{width:52px;height:52px}.trilha-medalha svg{width:27px;height:27px}
+.trilhas-veu{position:fixed;inset:0;background:#0009;z-index:50}.trilhas-painel{position:fixed;z-index:51;inset:auto 0 0;max-height:78dvh;overflow:auto;overscroll-behavior:contain;background:#14232d;border-top:2px solid var(--gold);border-radius:14px 14px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));outline:0}.trilhas-painel .trilha-fechar{width:46px;font-size:24px;padding:0;flex:none}
+.trilhas-painel .trilha-dado{grid-template-columns:minmax(0,1fr) 52px 54px 52px}.trilhas .trilhas-painel .trilha-dado button{min-height:48px}
+}
+@media(min-width:1000px){
+.criacao-corpo:has(.trilhas){container-type:size;padding-block:0;scroll-padding:70px 0 12px}body.criando:has(.trilhas) .foot{display:none}.criacao-largura:has(.trilhas){padding-top:9px;max-width:1700px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:18px;align-items:center}.criacao-largura:has(.trilhas)>*{grid-column:1/-1}.criacao-largura:has(.trilhas)>h2{grid-column:1}.criacao-largura:has(.trilhas)>.criacao-ajuda{grid-column:2;margin:0}.criacao-largura:has(.trilhas)>.trilhas-modo{grid-column:3;margin:0}.criacao-largura:has(.trilhas) .trilhas-modo button{flex:none}
+.trilhas{display:grid;grid-template-columns:230px minmax(0,1fr) 300px;gap:18px;align-items:start;margin-top:8px}.trilhas-ficha,.trilhas-painel{position:sticky;top:0;max-height:100cqh;overflow:auto;padding:4px 4px 14px;outline-offset:-2px}
+.trilhas-ficha h3{display:flex;justify-content:space-between;align-items:baseline;gap:6px;font:700 16px Georgia,serif;color:var(--gold);text-transform:none;letter-spacing:0;margin:16px 0 5px}.trilhas-ficha h3:first-child{margin-top:4px}.trilhas-ficha h3 span{font:12.5px system-ui,sans-serif;color:var(--muted);white-space:nowrap}.trilhas-ficha h3 b{color:var(--ink);font-size:15px}
+.trilha-item{display:block;width:100%;text-align:left;border:1px solid var(--line);border-radius:7px;padding:8px 10px;margin-top:5px;font-size:13px;color:var(--gold);background:none}
+.trilhas-painel{background:#101b23;border-left:1px solid var(--line);padding:4px 4px 14px 18px}.trilhas-painel .trilha-acoes{bottom:-14px;padding-bottom:12px}
+.trilhas-mapa{min-width:0;padding-bottom:24px}.trilhas-quadro{position:relative}.trilhas-fios{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.trilhas-fios path{fill:none;stroke:#3d5565;stroke-width:2.5}.trilhas-fios .foco{stroke:var(--ink)}.trilhas-fios .on{stroke:var(--gold)}
+.trilhas-estagios,.trilhas-faixa{display:grid;column-gap:14px}.trilhas-estagios{position:sticky;top:0;z-index:3;background:#101b23;border-bottom:1px solid var(--line);padding:6px 0}.trilhas-estagios h3{font:700 18px Georgia,serif;color:var(--gold);margin:0;text-transform:none;letter-spacing:0}.trilhas-estagios small{display:block;color:var(--muted);font-size:12.5px;line-height:1.25}
+.trilhas-faixa{grid-auto-rows:minmax(50px,auto);row-gap:4px;padding-bottom:12px;border-bottom:1px solid var(--line)}.trilhas button.trilha-no{text-align:left;gap:9px;padding:3px 5px 3px 3px;border-radius:26px 9px 9px 26px;z-index:1}.trilhas .apaga{opacity:.22}
+}
+@media(min-width:1000px) and (max-width:1199px){.trilhas{grid-template-columns:188px minmax(0,1fr) 226px;gap:10px}.trilhas-estagios,.trilhas-faixa{column-gap:4px}.criacao-corpo:has(.trilhas){padding-inline:10px}.trilhas-painel{padding-left:12px}.trilhas-ficha h3 span{font-size:12px}.trilhas button.trilha-no{gap:6px;padding-right:0}.trilha-medalha{width:36px;height:36px}.trilha-nome strong{font-size:12.5px}.trilha-nome small{font-size:12px}}
+@media(min-width:1600px){.trilhas{grid-template-columns:260px minmax(0,1fr) 350px;gap:30px}.trilhas-estagios,.trilhas-faixa{column-gap:34px}.trilha-nome strong{font-size:15px}}
+
 /* NAVAL:CSS:END */</style></head><body><nav class="app-tabs" role="tablist" aria-label="Área da Forja"><strong class="pirate-brand">🏴‍☠️ MESA PIRATA AGGHHHH</strong><button role="tab" id="tabPersonagem" aria-selected="true" aria-controls="personagemWorkspace">Personagens</button><button role="tab" id="tabNavios" aria-selected="false" aria-controls="navalPanel">Navios</button></nav><header><div><div class="title-row"><div class="forja-brand"><h1>FORJA DE PERSONAGENS</h1><small>Savage Worlds · Edição Aventura · protótipo v0.9.0</small></div><div class="header-character"><input id="name" aria-label="Nome do personagem" placeholder="Nome do personagem"><button id="race" class="race-button">Escolher raça</button></div><div class="header-rank"><label class="header-rank-label" title="A ficha começa em Novato. Estágios futuros são apenas prévia do mapa, sem conceder progressos.">Estágio (prévia)</label><select id="rank" hidden aria-hidden="true" tabindex="-1"><option>Novato</option><option>Experiente</option><option>Veterano</option><option>Heroico</option><option>Lendário</option></select><div class="rank-control"><button id="rankPrev" aria-label="Estágio anterior">‹</button><strong id="rankLabel" aria-live="polite">Novato</strong><button id="rankNext" aria-label="Próximo estágio">›</button></div><div id="rankSegments" class="rank-segments" aria-label="Estágios de progressão"></div></div></div><div id="raceSummary" hidden></div><dialog id="raceDialog" aria-labelledby="raceTitle"><div class="dialog-top"><h2 id="raceTitle">Escolha sua raça</h2><button id="closeRace" aria-label="Fechar">×</button></div><p class="muted">As raças são exemplos do livro-base. Confirme quais o mestre permite no cenário.</p><div class="race-grid" id="raceCards"></div><div id="racePreview"></div><div class="dialog-actions"><button id="applyRace" class="primary">Aplicar raça</button><button id="resetRace" hidden>Aplicar raça e reiniciar atributos, perícias, complicações e vantagens</button></div><div id="raceError" class="warning"></div></dialog></div><button id="toggleFiles" class="mobile-only" aria-expanded="false">Arquivos</button><div id="fileActions"><button id="glossaryButton">Glossário</button><button id="toggleGuide" aria-expanded="false" aria-controls="guideDrawer">Guia rápido</button><button id="importManual" title="Gerenciar o manual guardado neste navegador">Ler manual local</button><input type="file" id="manualFile" accept=".md,.markdown,text/plain" hidden style="display:none"><input type="file" id="sheetFile" accept=".json,application/json" hidden><button id="importSheet">Importar ficha</button><button id="pdfSheet">Salvar ficha em PDF</button><button id="export">Exportar ficha JSON</button> <button id="exportFG" title="Mandar a ficha para o mestre importar no Fantasy Grounds">Exportar para Fantasy Grounds</button> <button id="campaignRulesButton">Regras da mesa</button> <button id="finalizeSheet" class="primary">Finalizar criação</button> <button id="reset">Criar ficha nova</button></div></header><div id="guideShell"><section class="guide-drawer" id="guideDrawer" aria-label="Guia rápido" hidden><div class="right-panel" id="guidePanel"><ol class="steps"><li><strong>Nome e raça</strong><p>Identifique o personagem e escolha a raça. Os bônus e complicações raciais entram automaticamente.</p></li><li><strong>Complicações</strong><p>Menor +1, Maior +2. Máximo de 4 pontos para gastar na criação.</p><button class="guide-action" id="guideHinds">Ver complicações</button></li><li><strong>Atributos</strong><p>5 pontos-base; subir um dado custa 1. Cada aumento extra custa 2 pontos de complicação.</p></li><li><strong>Perícias</strong><p>12 pontos-base. Subir até o atributo custa 1; acima, 2. Perícias básicas iniciam em d4.</p></li><li><strong>Vantagens</strong><p>Escolha quando os requisitos forem atendidos. Custo de 2 pontos ou uma vantagem gratuita.</p><button class="guide-action" id="guideEdges">Ver disponíveis</button></li><li><strong>Recursos</strong><p>Confira os saldos. Um ponto de complicação compra fundos extras equivalentes ao dobro dos fundos iniciais.</p></li><li><strong>Finalize e salve</strong><p>Escolha poderes, se houver, compre equipamentos, confira estatísticas e exporte a ficha em JSON ou PDF.</p></li></ol><button id="closeGuide" class="guide-close" aria-label="Recolher guia">Recolher ▲</button></div></section></div>
 <dialog id="manualStorageDialog" aria-labelledby="manualStorageTitle"><div class="dialog-top"><h2 id="manualStorageTitle">Manual local</h2><button id="closeManualStorage" aria-label="Fechar">×</button></div><p id="manualStorageStatus" class="muted"></p><p class="muted">O conteúdo fica neste navegador. Não é enviado ao servidor. Se você limpar os dados do site ou trocar de navegador, importe de novo.</p><div class="dialog-actions"><button id="replaceManual" class="primary">Trocar manual</button><button id="forgetManual">Remover cópia salva</button></div></dialog><main id="personagemWorkspace"><aside class="left" id="sheetPanel"><button class="mobile-sheet-close" id="closeSheet">Fechar ficha ×</button><div class="sheet-heading"><h2>Ficha</h2><div class="sheet-sections"><button id="expandSheetAll" aria-label="Expandir todas as seções">Expandir todos</button><button id="collapseSheetAll" aria-label="Recolher todas as seções">Recolher todos</button></div></div><div class="budget" id="budget"></div><div id="warnings"></div><details open><summary><b>Atributos</b></summary><div id="attrs"></div></details><details><summary><b>Perícias</b></summary><div id="skills"></div></details><details open><summary><b>Complicações e vantagens</b></summary><div id="chosen" class="selected-list"></div></details><details id="gearSection"><summary><b>Equipamentos e recursos</b></summary><div id="gearBalance"></div><div class="gear-config"><div class="trait-card gear-field"><button class="trait-label" data-info-kind="derived" data-info-name="Recursos do cenário">Recursos do cenário</button><input type="number" id="baseFunds" min="0" value="500" aria-label="Recursos iniciais do cenário"></div><div class="trait-card gear-field"><button class="trait-label" data-info-kind="derived" data-info-name="Fundos extras">Fundos extras</button><b class="trait-die" id="moneyNum"></b><div class="trait-controls"><button id="moneyMinus" aria-label="Remover compra de fundos extras">−</button><button id="moneyPlus" aria-label="Comprar fundos extras">+</button></div></div><div class="trait-card gear-field"><button class="trait-label" data-info-kind="derived" data-info-name="Gastos manuais">Gastos manuais</button><input type="number" id="spentFunds" min="0" value="0" aria-label="Gastos extras manuais"></div><div class="trait-card gear-field"><button class="trait-label" data-info-kind="derived" data-info-name="Armadura do tronco">Armadura do tronco</button><input type="number" id="armor" min="0" max="20" value="0" aria-label="Armadura adicional do tronco"></div></div><button id="openGear" class="primary gear-open">Abrir catálogo de equipamentos</button><div id="gearList" class="gear-items"></div><details class="gear-notes"><summary>Observações</summary><textarea id="gear" rows="4" placeholder="Itens, armas e observações" aria-label="Observações de equipamentos"></textarea></details></details><div id="powerPanel"></div><dialog id="catalogDialog" aria-labelledby="catalogTitle"><div class="dialog-top catalog-top"><h2 id="catalogTitle"></h2><div id="catalogBalance"></div><button id="closeCatalog" aria-label="Fechar">×</button></div><div class="catalog-controls"><input id="catalogSearch" placeholder="Buscar por nome ou categoria" aria-label="Buscar no catálogo"><select id="catalogFilter" aria-label="Categoria"></select><select id="catalogSort" aria-label="Ordenar catálogo"><option value="default">Ordenar: padrão</option><option value="price-asc">Preço: menor → maior</option><option value="price-desc">Preço: maior → menor</option><option value="name-asc">Nome: A–Z</option><option value="name-desc">Nome: Z–A</option></select></div><div id="catalogList" class="catalog-grid"></div><div id="catalogTooltip" class="catalog-tooltip" role="tooltip" hidden></div></dialog><dialog id="budgetDialog"><div class="dialog-top"><h2 id="budgetTitle"></h2><button id="closeBudget" aria-label="Fechar">×</button></div><div id="budgetDetails"></div></dialog><details id="bioSection" hidden><summary><b>História do personagem</b></summary><label for="concept">Conceito</label><input id="concept" placeholder="Ex.: exploradora arcana"><label for="background">Histórico e objetivos</label><textarea id="background" rows="3" placeholder="Origem, relações, objetivos e motivações"></textarea></details><details id="statsSection" open><summary><b>Estatísticas</b></summary><div id="derived"></div></details></aside>
 <div id="sheetGrip" class="sheet-rail" role="separator" aria-label="Redimensionar ficha" aria-orientation="vertical" tabindex="0"><button id="toggleSheetPanel" aria-label="Recolher ficha" aria-expanded="true" aria-controls="sheetPanel" title="Recolher ficha">‹</button><span class="sheet-drag-handle" aria-hidden="true">⋮</span></div><section class="workspace"><div class="toolbar"><div class="map-search-controls"><div class="map-search-field"><input id="search" placeholder="Buscar nome ou requisito" aria-label="Buscar"><button id="clearSearch" aria-label="Limpar busca" title="Limpar busca" hidden>×</button></div><button id="toggleFilters" class="mobile-only" aria-expanded="false">Filtros</button><select id="category"><option value="all">Todos os grupos</option></select><select id="status"><option value="all">Todos os estados</option><option value="ready">Disponíveis / escolhidos</option><option value="future">Futuros</option></select></div><div id="stageFilter" class="stage-filter stage-boxes" role="group" aria-label="Estágios do mapa"><span id="stageSummary" class="sr-only">Estágios · todos</span><div id="stageChoices"></div><label class="stage-row"><input id="stageHinds" type="checkbox" checked> Complicações</label><div class="stage-actions"><button id="stageAll">Todos</button><button id="stageNone">Nenhum</button></div></div><div class="reach-filter-controls"><button id="hideUnavailable" aria-pressed="false" title="Oculta nós bloqueados e reorganiza o mapa">Ocultar indisponíveis</button><label class="simulate-hinds" title="Simular novas complicações até o limite de 4 pontos, sem editar a ficha"><input type="checkbox" id="simulateHinds" checked> Simular complicações</label></div><div class="map-zoom-controls"><button id="zoomOut" aria-label="Reduzir zoom">−</button><button id="zoomIn" aria-label="Ampliar zoom">+</button><button id="fit">Enquadrar mapa</button></div><div class="map-layout-switch" role="group" aria-label="Layout do mapa"><button data-map-mode="columns" aria-pressed="true">Colunas</button><button data-map-mode="islands" aria-pressed="false">Ilhas</button><button data-map-mode="trail" aria-pressed="false">Trilha</button><button data-map-mode="focus" aria-pressed="false">Foco</button></div><button id="mobileSheet" class="mobile-sheet-toggle" aria-expanded="false">Ficha</button></div><div id="searchResults" class="search-results" hidden><small id="count"></small><div class="list" id="list"></div></div><div id="pathDetails" class="path-details" hidden></div><div class="legend"><span style="--c:#7dd7ae">requisitos atendidos</span><span class="reach-legend" style="--c:#7dd7ae">alcançável</span><span style="--c:#efc27c">escolhido</span><span style="--c:#5a7181">bloqueado</span><span style="--c:#766a9d">estágio futuro</span><span style="--c:#e28b95">complicação</span></div><div class="graphwrap"><svg id="graph" role="img" aria-label="Fluxograma de vantagens e complicações"><g id="world"><g id="hubs"></g><g class="links" id="links"></g><g id="nodes"></g></g></svg></div><small>Arraste o mapa para mover · use a roda ou os botões para dar zoom · clique em um nó para ver as regras. Blocos = categorias; contornos internos = famílias de pré-requisitos. Setas douradas = dependências reais; tracejadas = entre categorias. Setas apagadas = requisito ainda não adquirido.</small></section>
@@ -540,19 +576,22 @@ function createFG({catalog,races,powers,gear}){
   const sizeRaw=(r.size||0)+(has('musculoso')?1:0)+(h.obeso?1:0)-(h.pequeno||h.jovem===2?1:0),armor=(r.armor||0)+Math.max(Number(s.armor||0),worn),rules=s.campaignRules!==false,play=rules&&s.phase==='play';
   const base=Number(s.baseFunds??500),funds=play?0:base*(h.pobreza?.5:1)*(has('podre-de-rico')?5:has('rico')?3:1)+2*base*(s.money||0)-Number(s.spentFunds||0)-Object.entries(s.inventory).reduce((n,[id,q])=>n+(G[id]?.price||0)*q,0);
   const wealth=play&&s.wealthDie!=null?s.wealthDie:hind('pobreza')?4:has('podre-de-rico')?10:has('rico')?8:6,origin=ORIGINS[s.arcane];
-  return {size:Math.max(-1,Math.min(3,sizeRaw)),armor,pace:6+(r.pace||0)+(has('ligeiro')?2:0)-(h.idoso?1:0)-(h.lento||0)-(h.obeso?1:0),
+  // extra: o que passa da conta que o FG faz sozinho ao abrir a ficha (Vigor, Lutar e Movimentacao 6).
+  const total={size:Math.max(-1,Math.min(3,sizeRaw)),armor,pace:6+(r.pace||0)+(has('ligeiro')?2:0)-(h.idoso?1:0)-(h.lento||0)-(h.obeso?1:0),
    parry:2+half(s.skills.Lutar||0)+(has('bloquear')?1:0)+(has('bloquear-aprimorado')?1:0),toughness:2+half(s.attrs.Vigor||4)+sizeRaw+(r.tough||0)+armor+(has('brigao')?1:0)+(has('pugilista')?1:0),
    run:6+2*(r.run||0)+(has('ligeiro')?2:0),bennies:3+(has('sorte-grande')?2:has('sorte')?1:0)+(h.jovem||0)-(hind('ma-sorte')?1:0),funds,rules,play,wealth:wealth<4?0:wealth,origin,pp:origin?ARCANE[s.arcane]+(has('pontos-de-poder')?5:0):0};
+  total.extra={size:total.size,armor,pace:total.pace-6,parry:total.parry-2-half(s.skills.Lutar||0),toughness:total.toughness-armor-2-half(s.attrs.Vigor||4)};return total;
  }
  const weaponKind=g=>/CORPO A CORPO/.test(g.group)?'Melee':/arremess/i.test(g.name)||/^(lanca|faca|adaga|funda|rede)/.test(plain(g.name))?'Thrown':'Ranged';
  const decimal=v=>parseFloat(String(v||0).replace(',','.'))||0,money=n=>'$'+Number(n).toLocaleString('pt-BR',{maximumFractionDigits:2});
  function gearFields(g,q){
   const st=g.stats,info=g.category+' · '+money(g.price)+' · '+Object.entries(st).map(([a,b])=>a+': '+b).join('; '),same=[['name','string',g.name],['count','number',q],['weight','number',decimal(st.PESO)],['carried','number',1],['isidentified','number',1]];
   if(!(g.category==='Armas (jogo)'&&st.DANO))return {list:'invlist',f:[...same,['description','string',info]]};
-  return {list:'weaponlist',f:[...same,['isequipment','number',1],['traittype','string',weaponKind(g)],['damage','string',st.DANO.replace(/^\d+–/,'').replace(/For/g,'Str')],['armorpiercing','number',parseInt(st.PA)||0],['range','string',st['DIST.']||''],['rof','string',st.CDT||''],['shots','number',parseInt(st.TIROS)||0],['minstr','string',st['FORÇA MIN.']||st['FOR. MIN.']||''],['cost','string',money(g.price)],['notes','string',info]]};
+  // Em uso (2): a aba Combat do FG so mostra arma em uso.
+  return {list:'weaponlist',f:[...same.map(x=>x[0]==='carried'?['carried','number',2]:x),['isequipment','number',1],['traittype','string',weaponKind(g)],['damage','string',st.DANO.replace(/^\d+–/,'').replace(/For/g,'Str')],['armorpiercing','number',parseInt(st.PA)||0],['range','string',st['DIST.']||''],['rof','string',st.CDT||''],['shots','number',parseInt(st.TIROS)||0],['minstr','string',st['FORÇA MIN.']||st['FOR. MIN.']||''],['cost','string',money(g.price)],['notes','string',info]]};
  }
 
- // O que o FG deve ter. way: both = os dois lados mudam; out = so a Forja manda; delta = numero calculado, que o FG tambem ajusta com bonus.
+ // O que o FG deve ter. way: both = os dois lados mudam; out = so a Forja manda; conta = numero que o FG calcula sozinho; so vai no arquivo XML.
  function wanted(flat){
   const s=sheet(flat),n=numbers(s),w={},put=(key,v,way,where)=>{w[key]={v,way,...where}};
   const scalar=(key,v,way,...set)=>put(key,v,way,{set}),item=(key,v,way,list,f)=>put(key,v,way,{list,f});
@@ -561,7 +600,7 @@ function createFG({catalog,races,powers,gear}){
   const notes=[s.concept,s.background].filter(Boolean).join('\n\n');scalar('notes',notes||null,'both',['notes','string',notes]);
   if(flat.advances!=null)scalar('advances',Number(flat.advances)||0,'out',['advances','number',Number(flat.advances)||0]);
   for(const [pt,en] of Object.entries(ATTRS)){const v=s.attrs[pt]||4;scalar('attrs/'+pt,v,'both',[en,'dice',die(v)],[en+'Mod','number',mod(v)])}
-  for(const k of ['size','armor','parry','toughness','pace'])scalar('calc/'+k,n[k],'delta',[k,'number',n[k]]);
+  for(const k of ['size','armor','parry','toughness','pace']){scalar('calc/'+k,n[k],'conta',[k,'number',n[k]]);scalar('bonus/'+k,n.extra[k],'out',['bonus.'+k,'number',n.extra[k]])}
   scalar('calc/run',n.run,'out',['rundie','dice',die(n.run)]);
   if(n.rules)scalar('wealth',n.wealth,n.play?'both':'out',['wealth.wealth','dice',die(n.wealth)],['wealth.wealthMod','number',mod(n.wealth)],['deadbroke','number',n.wealth?0:1]);
   if(!n.play)item('coins',n.funds,'out','coins',[['name','string','$'],['amount','number',n.funds]]);
@@ -572,7 +611,7 @@ function createFG({catalog,races,powers,gear}){
   for(const [id,v] of Object.entries(s.edges))if(v&&E[id]&&!s.r.edges?.includes(id))item('edges/'+id,1,'both','edges',edge(id));
   for(const [id,v] of Object.entries(s.r.hinds||{}))if(H[id]&&!s.hinds[id])item('raca/hinds-'+id,v,'out','hindrances',hindrance(id,v));
   for(const [id,v] of Object.entries(s.hinds))if(v&&H[id])item('hinds/'+id,v,'both','hindrances',hindrance(id,v));
-  (s.r.notes||[]).forEach((t,i)=>item('raca/nota-'+(i+1),s.race,'out','special',[['name','string',s.r.name+' '+(i+1)],['description','string',t]]));
+  (s.r.notes||[]).forEach((t,i)=>item('raca/nota-'+(i+1),s.race,'out','special',[['name','string',/^[^:]{2,40}:/.test(t)?t.split(':')[0]:s.r.name+' '+(i+1)],['description','string',t]]));
   if(n.origin)item('arcano',s.arcane+' '+n.pp,'out','arcanebackgrounds',[['name','string',NAMES.arcanebackgrounds[n.origin][1]],['powerpointsmax','number',n.pp],...link('arcanebackgrounds',n.origin,'arcanebackground')]);
   for(const id of s.powers){const q=P[id];if(!q)continue;const [rec,en]=name('powers',id,q.name);item('selectedPowers/'+id,1,'both','powerlist',[['name','string',en],['traittype','string',n.origin?NAMES.arcanebackgrounds[n.origin][1]:''],['powerpoints','string',q.pp],['range','string',q.range],['duration','string',q.duration],['notes','string',q.name],...link('powers',rec,'powerdesc')])}
   for(const [id,q] of Object.entries(s.inventory))if(q>0&&G[id]){const x=gearFields(G[id],q);item('inventory/'+id,q,'both',x.list,x.f)}
@@ -588,7 +627,6 @@ function createFG({catalog,races,powers,gear}){
   const at=(key,v)=>{got[key]={v}};
   at('name',raw.name||null);at('notes',raw.notes||null);at('race',raw.race||null);
   for(const [pt,en] of Object.entries(ATTRS))at('attrs/'+pt,!raw[en]?null:trait(raw[en],num(raw[en+'Mod'])));
-  for(const k of ['size','armor','parry','toughness','pace'])at('calc/'+k,num(raw[k]));
   if(raw['wealth.wealth'])at('wealth',num(raw.deadbroke)?0:trait(raw['wealth.wealth'],num(raw['wealth.wealthMod'])));
   for(const x of items){
    const gearList=['invlist','weaponlist','armorlist'].includes(x.list);let key=x.tag;
@@ -628,18 +666,19 @@ function createFG({catalog,races,powers,gear}){
   const cut=photo.indexOf('!'),text=cut<0?photo:photo.slice(0,cut),baseText=cut<0?'':photo.slice(cut+1);
   const base=readBase(baseText),want=wanted(flat),got=read(text,want,base),next={},lines=[],set={},wrote={};let conflict=false;
   const known=base?{...base}:null;if(known)for(const [k,v] of Object.entries(written))if(v===null)delete known[k];else known[k]=v;
-  const write=(key,w,g,only)=>{
+  const write=(key,w,g)=>{
    if(!w){if(g?.node)lines.push('X~'+g.node);return}
-   if(w.set){for(const x of only||w.set)lines.push('S~'+x[0]+'~'+x[1]+'~'+enc(x[2]));return}
-   const f=key==='arcano'&&!g?[...w.f,['powerpoints','number',w.f.find(x=>x[0]==='powerpointsmax')[2]]]:w.f;
+   if(w.set){for(const x of w.set)lines.push('S~'+x[0]+'~'+x[1]+'~'+enc(x[2]));return}
+   // Guardar ou empunhar e escolha feita no FG: so vai na criacao do item.
+   const f=key==='arcano'&&!g?[...w.f,['powerpoints','number',w.f.find(x=>x[0]==='powerpointsmax')[2]]]:g?.node?w.f.filter(x=>x[0]!=='carried'):w.f;
    lines.push('I~'+(g?.node?g.node.split('/')[0]:w.list)+'~'+(g?.node?'#'+g.node.split('/')[1]:'')+'~'+enc(key)+'~'+f.map(field).join(';'));
   };
   for(const key of new Set([...Object.keys(want),...Object.keys(got),...Object.keys(base||{})])){
    const w=want[key],g=got[key],way=w?.way||(/^(raca\/|calc\/|arcano$|coins$|race$|wildcard$|advances$)/.test(key)?'out':'both'),f=w?mark(w.v):null,b=known?known[key]??null:null;
+   if(way==='conta')continue;
    if(way!=='both'){
     if(w)next[key]=f;if(known&&f===b)continue;
-    if(way==='delta'){const v=w.set[0],now=g?.v||0,to=known&&b!==null?now+w.v-Number(b):key==='calc/pace'&&now>0&&!known?now:w.v;if(to!==now)write(key,w,g,[[v[0],v[1],to]])}
-    else if(w||b!==null)write(key,w,g);
+    if(w||b!==null)write(key,w,g);
     continue;
    }
    const now=mark(g?.v);
@@ -658,10 +697,13 @@ function createFG({catalog,races,powers,gear}){
   const one=([n,t,v])=>t==='link'?'<'+n+' type="windowreference"><class>'+x(v[0])+'</class><recordname>'+x(v[1])+'</recordname></'+n+'>':'<'+n+' type="'+t+'">'+x(v)+'</'+n+'>';
   const s=sheet(flat),n=numbers(s),nested={main:[['bennies','number',play.bennies??n.bennies],['wounds','number',-(play.wounds||0)||0],['fatigue','number',-(play.fatigue||0)||0]]},lists={};let out='';
   for(const [key,w] of Object.entries(wanted(flat))){
+   if(key.startsWith('bonus/'))continue;
    for(const f of w.set||[]){const i=f[0].indexOf('.');if(i<0)out+=one(f);else(nested[f[0].slice(0,i)]??=[]).push([f[0].slice(i+1),f[1],f[2]])}
    if(w.list)(lists[w.list]??=[]).push([['forja','string',key],...w.f,...(key==='arcano'?[['powerpoints','number',play.pp??n.pp]]:[])].map(one).join(''));
   }
   for(const [k,v] of Object.entries(nested))out+='<'+k+'>'+v.map(one).join('')+'</'+k+'>';
+  const row=(id,label,v)=>v?'<'+id+'>'+[['name','string',label],['bonus','number',v],['enabled','number',1],['readonly','number',1]].map(one).join('')+'</'+id+'>':'';
+  out+='<bonuslist>'+Object.entries(n.extra).map(([k,v])=>'<'+k+'>'+row('id-00001','Forja',v)+(k==='toughness'?row('id-00002','[Armor]',n.armor):'')+'</'+k+'>').join('')+'</bonuslist>';
   for(const [k,v] of Object.entries(lists))out+='<'+k+'>'+v.map((r,i)=>{const id='id-'+String(i+1).padStart(5,'0');return '<'+id+'>'+r+'</'+id+'>'}).join('')+'</'+k+'>';
   if(flat.characterId)out+='<mesapirata>'+one(['ficha','string',flat.characterId])+'</mesapirata>';
   return '<?xml version="1.0" encoding="utf-8"?>\n<root version="5.1" dataversion="20260124" release="5.20|CoreRPG:8"><character>'+out+'</character></root>';
@@ -1299,12 +1341,201 @@ const originalManualClick=$('importManual').onclick;$('importManual').onclick=()
 (async function(){if(loc.protocol==='file:')return;let hosted=['mesa-pirata-agghhhh.web.app','mesa-pirata.web.app','mesa-pirata-agghhhh.firebaseapp.com','mesa-pirata.firebaseapp.com'].includes(loc.hostname),emu=new URLSearchParams(loc.search).get('firebaseEmulator')==='1'&&['localhost','127.0.0.1'].includes(loc.hostname);if(hosted||emu)ForjaAccess.lock('Carregando','Verificando acesso à Mesa Pirata.');if(emu)settings={emulator:true,config:{apiKey:'demo-key',authDomain:'demo-forja-naval.firebaseapp.com',projectId:'demo-forja-naval',databaseURL:'https://demo-forja-naval-default-rtdb.firebaseio.com',storageBucket:'demo-forja-naval.appspot.com'}};else try{await new Promise((resolve,reject)=>{let s=document.createElement('script');s.src='/naval/firebase-config.js';s.onload=resolve;s.onerror=reject;document.head.append(s)});settings=window.FORJA_NAVAL_FIREBASE?.config?.projectId?window.FORJA_NAVAL_FIREBASE:null}catch{}if(settings){ForjaAccess.start(settings,permit,revokeAccess)}else if(hosted)ForjaAccess.lock('Configuração indisponível','Não foi possível carregar a configuração de acesso.');if(active)render()})();
 })();
 ;
+// Trilhas: as vantagens de um grupo como mapa de nos, dentro da etapa Vantagens da criacao guiada.
+// Nao decide regra nenhuma: pergunta ao verificador e muda a ficha pelas funcoes da ficha completa.
+globalThis.ForjaTrilhas=(function(){
+'use strict';
+const KEY='forja-trilhas-v1',wide=matchMedia('(min-width:1000px)');
+const WHEN=['na criação','a partir do 4º progresso','a partir do 8º progresso','a partir do 12º progresso','a partir do 16º progresso'];
+const ICONS={espada:'M20 3l1 1-1 5-9 8-4-4 8-9zM5 12l7 7M8 16l-5 5',mira:'M12 5a7 7 0 100 14 7 7 0 000-14zM12 2v6M12 16v6M2 12h6M16 12h6',escudo:'M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z',vida:'M12 20C5 15 3 12 3 8.500A4.500 4.500 0 0112 7a4.500 4.500 0 019 1.500C21 12 19 15 12 20z',pe:'M7 3v11l-3 3v3h16v-3l-7-3V3zM7 8h6',raio:'M13 2L5 14h6l-1 8 9-13h-7z',punho:'M6 11V7a2 2 0 014 0V5a2 2 0 014 0v2a2 2 0 014 0v7a6 6 0 01-6 6h-1a6 6 0 01-6-6v-1a2 2 0 013-2h4'};
+// So a raiz de cada familia entra aqui. Quem depende dela herda o tema e o desenho.
+const GROUP={cat:'combate',name:'Combate',skills:['Lutar','Atirar','Atletismo'],themes:[
+ ['Corpo a corpo',{espada:'arma-predileta atacar-primeiro finta frenesi golpe-poderoso lutar-com-duas-armas varredura contra-ataque matador-de-gigantes impiedoso lutador-improvisador',punho:'artista-marcial brigao'}],
+ ['Tiro',{mira:'atirador atirar-com-duas-armas disparo-rapido disparo-duplo rock-and-roll tiro-mortal'}],
+ ['Defesa e resistência',{escudo:'bloquear esquiva',vida:'duro-de-matar nervos-de-aco queixo-de-ferro reflexos-de-combate'}],
+ ['Movimento e reação',{pe:'corredor maos-firmes retirada',raio:'calculista focado instinto-assassino'}]]};
+const terms=e=>e.req.split(/,\s*/).filter(t=>key(t)!=='carta-selvagem');
+const all=D.edges.filter(e=>e.cat===GROUP.cat),parent={},child={};
+for(const e of all)for(const t of terms(e)){const p=edgeMap[key(t)];if(p&&p.cat===GROUP.cat){parent[e.id]=p.id;child[p.id]=e.id}}
+const root=id=>parent[id]?root(parent[id]):id,look={};
+GROUP.themes.forEach(([name,sets],theme)=>{for(const icon in sets)for(const id of sets[icon].split(' '))look[id]={theme,icon}});
+const styleOf=id=>look[root(id)]||{theme:GROUP.themes.length,icon:'raio'};
+
+// Cada familia ocupa uma linha. As avulsas preenchem as casas vazias, sem ficar no caminho de um fio.
+function arrange(list){
+ const busy=new Set(),out=[],free=(l,c)=>!busy.has(l+':'+c),put=(e,l,c)=>{busy.add(l+':'+c);out.push([e,l,c])},roots=list.filter(e=>!parent[e.id]);
+ for(const e of roots.filter(e=>child[e.id])){
+  const line=[e];while(child[line.at(-1).id])line.push(edgeMap[child[line.at(-1).id]]);
+  for(let l=1;;l++){
+   const cells=[];let row=l,ok=true;
+   line.forEach((n,i)=>{const c=rankOf(n);if(i){const before=rankOf(line[i-1]);if(before===c)row++;else for(let x=before+1;x<c;x++)cells.push([null,row,x])}cells.push([n,row,c])});
+   for(const [,r,c] of cells)ok&&=free(r,c);
+   if(ok){for(const [n,r,c] of cells)n?put(n,r,c):busy.add(r+':'+c);break}}}
+ for(const e of roots.filter(e=>!child[e.id]))for(let l=1;;l++)if(free(l,rankOf(e))){put(e,l,rankOf(e));break}
+ return out.sort((a,b)=>a[1]-b[1]||a[2]-b[2]);
+}
+const PLAN=[...GROUP.themes.map(t=>t[0]),'Outras'].map((name,i)=>[name,arrange(all.filter(e=>styleOf(e.id).theme===i))]).filter(([,l])=>l.length);
+const COLUMNS=Math.max(...all.map(rankOf))+1;
+
+// Metas ficam so neste aparelho: nao fazem parte da ficha.
+let memory=(()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch{return {}}})();
+let kit=null,sel=null,from=null,text='',open=new Set([0]),took=0,focusPanel=false;
+const remember=()=>{try{localStorage.setItem(KEY,JSON.stringify(memory))}catch{}};
+function goals(){if(memory.ficha!==S.characterId||!Array.isArray(memory.metas)){memory={ficha:S.characterId,metas:[]};sel=null}return memory.metas=memory.metas.filter((id,i,l)=>all.some(e=>e.id===id)&&l.indexOf(id)===i&&!hasEdge(id))}
+const isSkill=n=>D.skills.some(s=>s.name===n),kindOf=n=>isSkill(n)?'skills':'attrs',value=n=>S[kindOf(n)]?.[n]??0,nextDie=n=>value(n)?value(n)+2:4;
+const blocked=(n,v)=>ForjaRegras.blocked({type:isSkill(n)?'skill':'attribute',name:n,value:v});
+const needs=(e,s=S)=>prereqs(e,s).need,plural=(n,one,many)=>n+' '+(n===1?one:many);
+const withDie=(n,v)=>{const k=kindOf(n);return {...S,[k]:{...S[k],[n]:v}}};
+// Quanto a mudanca tira de cada saldo.
+function price(n,v){
+ const a=spend(),b=spend(withDie(n,v)),used=(x,k,cap)=>Math.min(x[k],x[cap]),parts=[[used(b,'as','ap')-used(a,'as','ap'),'de atributo'],[used(b,'sc','sp')-used(a,'sc','sp'),'de perícia'],[a.left-b.left,'de complicação']].filter(([c])=>c>0);
+ return parts.map(([c,t])=>plural(c,'ponto','pontos')+' '+t).join(' e ')||'sem custo';
+}
+// Vantagens de Novato que passam a ter todos os requisitos com mais um passo.
+function unlocks(n){
+ const v=nextDie(n);if(blocked(n,v))return [];const after=withDie(n,v);
+ return all.filter(e=>rankOf(e)===0&&!hasEdge(e.id)&&needs(e).length&&!needs(e,after).length).map(e=>e.id);
+}
+const BUDGET=['points-exceeded','free-edges-exceeded'],why=id=>ForjaRegras.blocked({type:'edge',id});
+function status(e){
+ if(raceRules().edges?.includes(e.id))return ['tem','Da raça','✓'];
+ if(S.edges[e.id])return ['tem','Escolhida','✓'];
+ if(rankOf(e)>0)return ['fut',ranks[rankOf(e)],''];
+ const need=needs(e),p=parent[e.id];
+ if(p&&!hasEdge(p))return ['','Depois de '+edgeMap[p].name,''];
+ const no=why(e.id);if(!no)return ['pode','Pode pegar','+'];
+ const clash=need.find(t=>t.startsWith('Incompatível'));if(clash)return ['',clash,''];
+ if(need.length>1)return ['','Falta '+need.length+' dados',''];
+ if(need.length){const t=need[0].replace(/\+$/,'');return ['',t.startsWith('Escolha a arma')?'Escolha a arma':/ ou /.test(t)?'Falta dado '+t.match(/d\d+$/)?.[0]:'Falta '+t,'']}
+ return ['',no.every(r=>BUDGET.includes(r.code))?'Faltam pontos':'Bloqueada',''];
+}
+
+function select(id,at){sel=id;from=at||null;focusPanel=!wide.matches;kit.render()}
+function close(){const back=from;sel=null;from=null;kit.render();if(back)document.querySelector('.trilhas [data-k="'+CSS.escape(back)+'"]')?.focus({preventScroll:true})}
+const set=(n,v)=>edit(()=>{S[kindOf(n)][n]=v});
+function icon(id){const s=document.createElementNS('http://www.w3.org/2000/svg','svg'),p=document.createElementNS(s.namespaceURI,'path');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');p.setAttribute('d',ICONS[styleOf(id).icon]);s.append(p);return s}
+
+function node(e,style){
+ const {make,button}=kit,[look,label,mark]=status(e),goal=memory.metas.includes(e.id),k='t-'+e.id;
+ const b=button(k,'',()=>select(e.id,k),{className:'trilha-no '+look,aria:{label:e.name+'. '+label+(goal?'. Meta':''),current:String(sel===e.id)}});
+ b.dataset.no=e.id;if(style)b.style.gridArea=style;
+ b.append(make('span',{className:'trilha-medalha'},icon(e.id),goal||mark?make('i',{textContent:goal?'★':mark,aria:{hidden:'true'}}):null),make('span',{className:'trilha-nome'},make('strong',{textContent:e.name}),make('small',{textContent:label})));
+ return b;
+}
+function stepper(n){
+ const {make,button}=kit,v=value(n),k=kindOf(n),up=nextDie(n),no=blocked(n,up),free=unlocks(n),wanted=memory.metas.some(id=>needs(edgeMap[id]).some(t=>t.includes(n+' ')));
+ const light=on=>()=>{for(const x of document.querySelectorAll('.trilha-no'))x.classList.toggle('brilha',on&&free.includes(x.dataset.no))};
+ const plus=button('mais-'+n,'+',()=>changeTrait(k,n,2),{disabled:!!no,title:no?ForjaRegras.line(no[0]):'Custa '+price(n,up),aria:{label:'Aumentar '+n},onmouseenter:light(true),onmouseleave:light(false),onfocus:light(true),onblur:light(false)});
+ return make('div',{className:'trilha-dado'+(wanted?' quer':'')},make('span',{},(wanted?'★ ':'')+n,free.length?make('small',{textContent:'+ libera '+free.length}):null),
+  button('menos-'+n,'−',()=>changeTrait(k,n,-2),{disabled:v<=baseTrait(k,n),aria:{label:'Diminuir '+n}}),make('b',{textContent:die(v),aria:{label:v?die(v):'sem treino'}}),plus);
+}
+function sheet(){
+ const {make,button}=kit,b=ForjaRegras.budget(),head=(t,left,of)=>make('h3',{},t,of==null?null:make('span',{},make('b',{textContent:left}),' de '+of+' pontos'));
+ const mine=[...(raceRules().edges||[]),...Object.keys(S.edges)].map(id=>edgeMap[id]).filter(Boolean),row=(e,mark)=>e.cat===GROUP.cat?button('ficha-'+e.id,mark+e.name,()=>select(e.id,'ficha-'+e.id),{className:'trilha-item'}):make('div',{className:'trilha-item',textContent:mark+e.name});
+ return make('section',{className:'trilhas-ficha',aria:{label:'Atributos, perícias e escolhas'}},
+  head('Atributos',b.attributes.left,b.attributes.points),D.attrs.map(stepper),head('Perícias',b.skills.left,b.skills.points),GROUP.skills.map(stepper),
+  head('Suas vantagens'),mine.length?mine.map(e=>row(e,'✓ ')):make('p',{className:'criacao-ajuda',textContent:'Nenhuma ainda.'}),
+  memory.metas.length?[head('Metas'),memory.metas.map(id=>row(edgeMap[id],'★ '))]:null);
+}
+function board(){
+ const {make}=kit,svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('class','trilhas-fios');svg.setAttribute('aria-hidden','true');
+ const cols=()=>'grid-template-columns:repeat('+COLUMNS+',minmax(0,1fr))',box=make('div',{className:'trilhas-quadro'},svg,
+  make('div',{className:'trilhas-estagios',style:cols()},ranks.slice(0,COLUMNS).map((r,i)=>make('div',{},make('h3',{textContent:r}),make('small',{textContent:WHEN[i]})))),
+  PLAN.map(([name,list])=>[make('h4',{textContent:name}),make('div',{className:'trilhas-faixa',style:cols()},list.map(([e,l,c])=>node(e,l+'/'+(c+1))))]));
+ watch.disconnect();watch.observe(box);return box;
+}
+// Os fios dependem do tamanho final na tela, entao sao tracados depois de cada mudanca de tamanho.
+function wires(){
+ const box=document.querySelector('.trilhas-quadro'),svg=box?.querySelector('.trilhas-fios');if(!svg)return;const o=svg.getBoundingClientRect(),range=document.createRange();
+ const at=id=>{const n=box.querySelector('[data-no="'+id+'"]'),m=n.querySelector('.trilha-medalha').getBoundingClientRect(),end=Math.max(...[...n.querySelectorAll('strong,small')].map(t=>{range.selectNodeContents(t);return range.getBoundingClientRect().right}));return {left:m.left-o.left,y:m.top+m.height/2-o.top,x:m.left+m.width/2-o.left,top:m.top-o.top,bottom:m.bottom-o.top,end:end-o.left+8}};
+ svg.replaceChildren(...Object.entries(parent).map(([id,p])=>{const a=at(p),b=at(id),w=document.createElementNS(svg.namespaceURI,'path');w.setAttribute('d',rankOf(edgeMap[id])===rankOf(edgeMap[p])?'M'+a.x+' '+a.bottom+'V'+b.top:'M'+a.end+' '+a.y+'H'+b.left);w.dataset.liga=p+' '+id;if(hasEdge(p))w.classList.add('on');if(sel===id||sel===p)w.classList.add('foco');return w}));
+}
+const watch=new ResizeObserver(wires);
+// No celular, os estagios viram secoes que abrem e fecham.
+function stack(){
+ const {make}=kit,used=[...new Set([...D.attrs,...GROUP.skills])];
+ return [make('div',{className:'trilhas-dados'},used.map(n=>{const k='d-'+n,wanted=memory.metas.some(id=>needs(edgeMap[id]).some(t=>t.includes(n+' ')));const b=kit.button(k,n,()=>select('#'+n,k),{className:wanted?'quer':'',aria:{label:n+' '+(value(n)?die(value(n)):'sem treino')+(wanted?', falta para uma meta':'')}});b.append(make('b',{textContent:die(value(n))}));return b})),
+  memory.metas.length?make('div',{className:'trilhas-metas'},memory.metas.map(id=>{const e=edgeMap[id],miss=[rankOf(e)?ranks[rankOf(e)]:'',...needs(e).map(t=>t.replace(/\+$/,''))].filter(Boolean);return kit.button('meta-'+id,'★ '+e.name+(miss.length?' · falta '+miss.join(', '):' · já pode pegar'),()=>select(id,'meta-'+id))})):null,
+  ranks.slice(0,COLUMNS).map((r,i)=>{
+   const here=all.filter(e=>rankOf(e)===i),families=here.filter(e=>!parent[e.id]&&child[e.id]),alone=here.filter(e=>!parent[e.id]&&!child[e.id]);
+   const box=make('details',{className:'trilhas-estagio',open:open.has(i)},make('summary',{data:{k:'estagio-'+i}},make('strong',{textContent:r}),make('span',{textContent:WHEN[i]})),
+    families.length?[make('h4',{textContent:'Trilhas'}),make('div',{className:'trilhas-grade'},families.map(e=>{const line=[e];while(child[line.at(-1).id])line.push(edgeMap[child[line.at(-1).id]]);return make('div',{className:'trilha-familia'+(hasEdge(e.id)?' on':'')},line.map(n=>node(n)))}))]:null,
+    alone.length?[make('h4',{textContent:'Avulsas'}),make('div',{className:'trilhas-grade'},alone.map(e=>node(e)))]:null);
+   box.ontoggle=()=>{if(!text&&box.isConnected)box.open?open.add(i):open.delete(i)};return box;
+  })];
+}
+
+function requirement(e,term){
+ const {make,button}=kit,rank=ranks.findIndex(r=>key(r)===key(term)),line=(ok,t,note,action)=>make('li',{className:ok?'ok':''},make('b',{textContent:ok?'✓':'✗',aria:{hidden:'true'}}),make('div',{},make('span',{textContent:t}),make('span',{className:'trilha-oculto',textContent:ok?' (cumprido)':' (falta)'}),note?make('small',{textContent:note}):null),action);
+ if(rank>=0)return line(rank===0,term,rank?WHEN[rank]:'');
+ const p=edgeMap[key(term)];if(p)return line(hasEdge(p.id),p.name,'',hasEdge(p.id)?null:button('ver-'+p.id,'Ver '+p.name,()=>select(p.id,'t-'+p.id)));
+ const missing=prereqs({id:e.id,req:term}).need.filter(t=>!t.startsWith('Incompatível')),shown=term.replace(/\+$/,'').replace(/^p/,'P');if(!missing.length)return line(true,shown);
+ const d=Number(term.match(/d(\d+)/)?.[1]),weapon=/arma escolhida/.test(term),names=weapon?[S.edgeOptions[e.id]?.weaponSkill].filter(Boolean):[...D.attrs,...D.skills.map(s=>s.name)].filter(n=>term.split(/\s+ou\s+/i).some(t=>key(t.replace(/\s*d\d+\+?$/,''))===key(n)));
+ if(!d||!names.length||!missing[0].match(/d\d/))return line(false,shown,weapon?'Escolha a arma e a perícia abaixo.':'');
+ const cost=n=>spend().left-spend(withDie(n,d)).left+spend(withDie(n,d)).as+spend(withDie(n,d)).sc,n=[...names].sort((a,b)=>!!blocked(a,d)-!!blocked(b,d)||cost(a)-cost(b))[0],no=blocked(n,d);
+ return line(false,shown,n+' agora: '+(value(n)?die(value(n)):'sem treino')+(no?'. '+(no.every(r=>BUDGET.includes(r.code))?'Faltam pontos: custa '+price(n,d)+'.':ForjaRegras.line(no[0])):''),button('sobe-'+n,'Subir '+n+' para '+die(d)+' ('+price(n,d)+')',()=>set(n,d),{disabled:!!no}));
+}
+function traitPanel(n){
+ const {make}=kit,uses=all.filter(e=>terms(e).some(t=>t.split(/\s+ou\s+/i).some(x=>key(x.replace(/\s*d\d+\+?$/,''))===key(n)))),up=nextDie(n),no=blocked(n,up);
+ return [make('p',{className:'criacao-ajuda',textContent:isSkill(n)?'Perícia ligada a '+effectiveAttr(D.skills.find(s=>s.name===n)):'Atributo'}),stepper(n),make('p',{textContent:no?no.every(r=>BUDGET.includes(r.code))?'Faltam pontos para o próximo dado.':ForjaRegras.line(no[0]):'Próximo dado: '+price(n,up)+'.'}),
+  uses.length?[make('h4',{textContent:'Vantagens que pedem '+n}),make('ul',{className:'trilha-requisitos'},uses.map(e=>{const ok=!prereqs(e).need.some(t=>t.includes(n));return make('li',{className:ok?'ok':''},make('b',{textContent:ok?'✓':'✗'}),make('div',{},make('span',{textContent:e.name}),make('small',{textContent:e.req.replace(/\+/g,'')})))}))]:null];
+}
+function edgePanel(e){
+ const {make,button}=kit,own=!!S.edges[e.id],racial=raceRules().edges?.includes(e.id),later=rankOf(e)>0,no=own||racial||later?null:why(e.id),poor=no?.length&&no.every(r=>BUDGET.includes(r.code)),goal=memory.metas.includes(e.id),b=spend(),clash=needs(e).filter(t=>t.startsWith('Incompatível')),next=child[e.id]&&edgeMap[child[e.id]],weapon=e.id==='arma-predileta'&&!racial;
+ return [make('p',{className:'criacao-ajuda',textContent:ranks[rankOf(e)]+(own?' · '+(S.edges[e.id]==='free'?'gratuita':'2 pontos de complicação'):racial?' · da raça':'')}),make('p',{className:'trilha-efeito',textContent:e.effect}),
+  make('h4',{textContent:'Requisitos'}),make('ul',{className:'trilha-requisitos'},terms(e).map(t=>requirement(e,t)),clash.map(t=>make('li',{},make('b',{textContent:'✗'}),make('div',{textContent:t})))),
+  weapon?kit.weapon(e):null,next?[make('h4',{textContent:'Abre caminho para'}),button('abre-'+next.id,next.name+' ('+ranks[rankOf(next)]+')',()=>select(next.id,'t-'+next.id))]:null,
+  own||racial?null:make('p',{className:poor?'criacao-motivo':'criacao-ajuda',textContent:later?'Não entra na criação. Marque como meta para lembrar dela quando a ficha evoluir.':poor?'Faltam pontos: uma vantagem custa 2 de complicação.':b.free>b.usedfree?'Usa a sua vantagem gratuita.':'Custa 2 pontos de complicação. '+(b.left===1?'Resta 1.':'Restam '+Math.max(0,b.left)+'.')}),
+  poor?button('complicacoes','Escolher complicações',()=>kit.go('hindrances')):null,kit.manual('e',e.id,e.name),
+  racial?null:make('div',{className:'trilha-acoes'},own?null:button('meta',goal?'Tirar da meta':'Marcar como meta',()=>{memory.metas=goal?memory.metas.filter(x=>x!==e.id):[...memory.metas,e.id];remember();kit.render()}),
+   later?null:button('escolher',own?'Tirar':'Escolher',()=>{
+    // Um toque duplo em Escolher nao pode desfazer a escolha.
+    if(own&&Date.now()-took<600)return;if(!own)took=Date.now();buy(e.id);remember();
+   },{className:own||no?'':'primary',disabled:!!no&&!weapon}))];
+}
+function panel(){
+ const {make,button}=kit;if(!sel)return wide.matches?make('aside',{className:'trilhas-painel',aria:{label:'Detalhes'}},make('p',{className:'criacao-ajuda',textContent:'Escolha uma vantagem no mapa para ver o que ela faz e o que falta para pegar.'})):null;
+ const trait=sel[0]==='#'?sel.slice(1):null,name=trait||edgeMap[sel].name,mobile=!wide.matches,shut=mobile?button('fechar','×',close,{className:'trilha-fechar',aria:{label:'Fechar detalhes'}}):null;
+ const body=make('aside',{className:'trilhas-painel',tabIndex:-1,aria:{label:name,...(mobile?{role:'dialog',modal:'true'}:{})}},make('div',{className:'criacao-linha'},make('h3',{textContent:name}),shut),trait?traitPanel(trait):edgePanel(edgeMap[sel]));
+ return mobile?[make('div',{className:'trilhas-veu',onclick:close}),body]:body;
+}
+
+function applySearch(box){
+ const q=key(text);for(const n of box.querySelectorAll('[data-no]')){const e=edgeMap[n.dataset.no];n.classList.toggle('apaga',!!q&&!key(e.name+' '+e.req).includes(q))}
+ let any=!q;for(const n of box.querySelectorAll('[data-no]'))any||=!n.classList.contains('apaga');box.querySelector('.trilhas-nada').hidden=any;
+ box.querySelectorAll('.trilhas-estagio').forEach((d,i)=>{d.open=q?!!d.querySelector('[data-no]:not(.apaga)'):open.has(i);d.classList.toggle('vazio',!!q&&!d.open)});
+}
+function draw(k){
+ kit=k;goals();const {make}=kit,scroll=document.querySelector('.trilhas-painel')?.dataset.de===sel?document.querySelector('.trilhas-painel').scrollTop:0,side=document.querySelector('.trilhas-ficha')?.scrollTop||0;
+ const box=make('div',{className:'trilhas'}),search=make('input',{type:'search',value:text,placeholder:'Buscar em '+GROUP.name,aria:{label:'Buscar vantagem ou requisito em '+GROUP.name},data:{k:'busca-t'},oninput:e=>{text=e.target.value;applySearch(box)}});
+ const map=make('div',{className:'trilhas-mapa'},make('div',{className:'trilhas-busca'},search),make('p',{className:'criacao-ajuda trilhas-nada',hidden:true,textContent:'Nada encontrado com essa busca.'}),wide.matches?board():stack());
+ box.append(...[wide.matches?sheet():null,map,panel()].flat().filter(Boolean));applySearch(box);
+ box.onkeydown=keys;const p=box.querySelector('.trilhas-painel');if(p)p.dataset.de=sel||'';
+ // A criacao guiada troca a tela inteira a cada mudanca. Isto devolve a rolagem dos paineis.
+ queueMicrotask(()=>{if(p)p.scrollTop=scroll;const s=box.querySelector('.trilhas-ficha');if(s)s.scrollTop=side;if(focusPanel){focusPanel=false;p?.querySelector('.trilha-fechar')?.focus({preventScroll:true})}});
+ return box;
+}
+function keys(ev){
+ if(ev.key==='Escape'){if(sel&&!wide.matches){ev.preventDefault();close()}return}
+ // Com o painel do celular aberto, o Tab nao sai dele.
+ if(ev.key==='Tab'&&sel&&!wide.matches){const l=[...document.querySelectorAll('.trilhas-painel :is(button,input,select):not(:disabled)')],i=l.indexOf(document.activeElement);if(ev.shiftKey?i<=0:i===l.length-1){ev.preventDefault();l.at(ev.shiftKey?-1:0)?.focus()}return}
+ const n=ev.target.closest?.('.trilhas-quadro [data-no]');if(!n||!/^Arrow/.test(ev.key))return;ev.preventDefault();
+ const r=n.getBoundingClientRect(),across=/Left|Right/.test(ev.key),sign=/Right|Down/.test(ev.key)?1:-1;
+ const best=[...document.querySelectorAll('.trilhas-quadro [data-no]')].map(x=>{const b=x.getBoundingClientRect(),dx=b.left-r.left,dy=b.top-r.top;return [x,(across?dx:dy)*sign,across?Math.abs(dy)*2:Math.abs(dx)*8]}).filter(x=>x[1]>8).sort((a,b)=>a[1]+a[2]-b[1]-b[2])[0]?.[0];
+ if(best){best.focus({preventScroll:true});select(best.dataset.no);document.querySelector('.trilhas-quadro [data-no="'+sel+'"]').scrollIntoView({block:'nearest'})}
+}
+wide.addEventListener('change',()=>{if(!kit)return;if(!wide.matches)sel=null;kit.render()});
+const leave=()=>{sel=null;text='';from=null};
+return {draw,leave,count:all.length,name:GROUP.name};
+})();
+
+;
 // Criacao guiada: uma etapa por vez, com os pontos que restam e o motivo de cada bloqueio.
 // As mudancas passam pelas mesmas funcoes da ficha completa. As regras ficam em creation-rules.js.
 globalThis.ForjaCriacao=(function(){
 'use strict';
 const KEY='forja-criacao-v1',$=id=>document.getElementById(id);
-const make=(tag,props={},...kids)=>{const {data,aria,...rest}=props,n=Object.assign(document.createElement(tag),rest);for(const k in data)n.dataset[k]=data[k];for(const k in aria)n.setAttribute(k==='role'?k:'aria-'+k,aria[k]);n.append(...kids.flat().filter(k=>k!=null&&k!==''));return n};
+const make=(tag,props={},...kids)=>{const {data,aria,...rest}=props,n=Object.assign(document.createElement(tag),rest);for(const k in data)n.dataset[k]=data[k];for(const k in aria)n.setAttribute(k==='role'?k:'aria-'+k,aria[k]);n.append(...kids.flat(Infinity).filter(k=>k!=null&&k!==''));return n};
 const button=(k,text,onclick,props={})=>make('button',{type:'button',textContent:text,onclick,...props,data:{k}});
 const memory=(()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch{return {}}})();
 const remember=()=>{try{localStorage.setItem(KEY,JSON.stringify(memory))}catch{}};
@@ -1326,7 +1557,7 @@ const STEPS=[
 const steps=()=>STEPS.filter(s=>!s.when||s.when());
 // A etapa fica guardada por personagem. Uma ficha nova comeca do inicio.
 function place(){if(memory.ficha!==S.characterId){memory.ficha=S.characterId;memory.etapa='race';memory.vistas=['race'];raceError=null}return steps().find(s=>s.id===memory.etapa)||steps()[0]}
-function go(id){memory.etapa=id;memory.vistas=[...new Set([...(memory.vistas||[]),id])];raceError=null;search={};moved=true;remember();render()}
+function go(id){memory.etapa=id;memory.vistas=[...new Set([...(memory.vistas||[]),id])];raceError=null;search={};ForjaTrilhas.leave();moved=true;remember();render()}
 
 const active=()=>!ForjaFicha.viewing()&&(ready===S.characterId||S.phase!=='play'&&memory.modo!=='ficha');
 function mode(guided){memory.modo=guided?'guiada':'ficha';ready=null;moved=true;remember();render();if(!guided){renderGraph();fit()}}
@@ -1370,7 +1601,7 @@ function render(){
  shell.querySelector('[data-k=completa]').hidden=!!ready;if(ready)drawReady();else draw();
  if(moved){moved=false;body.scrollTop=0;part('passos').querySelector('[aria-current]')?.scrollIntoView({block:'nearest',inline:'center'});if(focus)body.querySelector('h2')?.focus({preventScroll:true});return}
  body.scrollTop=top;
- if(focus){const n=[...shell.querySelectorAll('[data-k]')].find(n=>n.dataset.k===focus.k);if(n){n.focus({preventScroll:true});if(focus.at!=null)try{n.setSelectionRange(focus.at,focus.at)}catch{}}}
+ if(focus){const n=[...shell.querySelectorAll('[data-k]')].find(n=>n.dataset.k===focus.k);if(n){(n.disabled&&[...(n.parentNode?.querySelectorAll('button')||[])].find(b=>!b.disabled)||n).focus({preventScroll:true});if(focus.at!=null)try{n.setSelectionRange(focus.at,focus.at)}catch{}}}
 }
 
 function draw(){
@@ -1462,15 +1693,22 @@ function drawSkills(){
   return list.length?[make('h3',{textContent:a+' '+die(S.attrs[a])}),make('div',{className:'criacao-lista'},list.map(s=>trait('skills',s.name,s.effect,s.base?'básica':'',next=>'custa '+(next<=S.attrs[a]?1:2))))]:null}).filter(Boolean).flat();
 }
 
+// Combate aparece em trilhas. Os outros grupos continuam na lista.
 function drawEdges(){
+ const list=memory.vantagens==='lista',pick=v=>()=>{memory.vantagens=v;ForjaTrilhas.leave();remember();render()};
+ return [make('div',{className:'trilhas-modo',aria:{role:'group',label:'Como ver as vantagens'}},button('ver-trilhas','Trilhas de '+ForjaTrilhas.name,pick('trilhas'),{aria:{pressed:String(!list)}}),button('ver-lista','Todas em lista',pick('lista'),{aria:{pressed:String(list)}})),
+  ...(list?drawEdgeList():[ForjaTrilhas.draw({make,button,render,go,manual,weapon:weaponPicker})])];
+}
+const weaponPicker=e=>{const o=S.edgeOptions[e.id]||{};return make('div',{className:'criacao-busca'},make('input',{value:o.weaponName||'',placeholder:'Nome da arma',aria:{label:'Nome da arma predileta'},data:{k:'arma'},oninput:x=>{S.edgeOptions[e.id]={...(S.edgeOptions[e.id]||{}),weaponName:x.target.value};store()}}),
+ make('select',{aria:{label:'Perícia da arma'},data:{k:'arma-pericia'},onchange:x=>edit(()=>{S.edgeOptions[e.id]={...(S.edgeOptions[e.id]||{}),weaponSkill:x.target.value}})},make('option',{value:'',textContent:'Perícia da arma'}),['Atirar','Atletismo','Lutar'].map(n=>make('option',{value:n,textContent:n+' '+die(S.skills[n]),selected:o.weaponSkill===n}))))};
+function drawEdgeList(){
  const racial=raceRules().edges||[],open=D.edges.filter(e=>rankOf(e)===0||S.edges[e.id]),groups=[...new Set(open.map(e=>e.cat))];
  const card=e=>{
-  const on=!!S.edges[e.id],fixed=racial.includes(e.id),no=on||fixed?null:reasons({type:'edge',id:e.id}),other=no?.filter(r=>!BUDGET.includes(r.code))||[],weapon=e.id==='arma-predileta',o=S.edgeOptions[e.id]||{};
+  const on=!!S.edges[e.id],fixed=racial.includes(e.id),no=on||fixed?null:reasons({type:'edge',id:e.id}),other=no?.filter(r=>!BUDGET.includes(r.code))||[],weapon=e.id==='arma-predileta';
   const node=make('article',{className:'criacao-cartao'+(on||fixed?' escolhido':'')},make('div',{className:'criacao-linha'},make('strong',{textContent:e.name}),
     fixed?make('small',{textContent:'Da raça'}):button('v-'+e.id,on?'Tirar':'Escolher',()=>buy(e.id),{className:on||no?'':'primary',disabled:!!no&&!weapon,aria:{label:(on?'Tirar ':'Escolher ')+e.name}})),
    make('small',{textContent:e.req+(on?' · '+(S.edges[e.id]==='free'?'gratuita':'2 pontos'):'')}),make('p',{textContent:e.effect}),
-   weapon&&!fixed?make('div',{className:'criacao-busca'},make('input',{value:o.weaponName||'',placeholder:'Nome da arma',aria:{label:'Nome da arma predileta'},data:{k:'arma'},oninput:x=>{S.edgeOptions[e.id]={...(S.edgeOptions[e.id]||{}),weaponName:x.target.value};store()}}),
-    make('select',{aria:{label:'Perícia da arma'},data:{k:'arma-pericia'},onchange:x=>edit(()=>{S.edgeOptions[e.id]={...(S.edgeOptions[e.id]||{}),weaponSkill:x.target.value}})},make('option',{value:'',textContent:'Perícia da arma'}),['Atirar','Atletismo','Lutar'].map(n=>make('option',{value:n,textContent:n+' '+die(S.skills[n]),selected:o.weaponSkill===n})))):null,
+   weapon&&!fixed?weaponPicker(e):null,
    other.length?why(lines(other)):no?why('Faltam pontos: custa 2 de complicação.'):null,manual('e',e.id,e.name));
   return {node,blocked:!!other.length,on:on||fixed};
  };
@@ -1532,4 +1770,5 @@ return {render,go,mode,active};
 ForjaCriacao.render();
 
 /* NAVAL:JS:END */
+
 </script></body></html>
