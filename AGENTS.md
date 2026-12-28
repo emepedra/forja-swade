@@ -18,6 +18,13 @@ Instruções para Codex, Claude e Agy (Antigravity). Pedra alterna entre os trê
 - Antes de repetir um teste existente, compare artefato, ambiente e evidência; não repita por perda de contexto. Registre o motivo se for regressão, novo código, ambiente diferente, falha, evidência ausente ou pedido explícito. Jamais tratar resultado no emulador como teste físico.
 - Não inclua credenciais, dados de campanha ou fichas reais nos registros.
 
+## Roteamento pela Íris e saldo semanal
+
+- Antes de atribuir uma frente de trabalho, consulte os agentes/modelos realmente disponíveis na Íris, suas competências para a tarefa e o saldo da semana em relação à barra esperada.
+- Se um agente tiver saldo acima da barra esperada semanal, encaminhe frentes compatíveis a ele para aproveitar a capacidade disponível, **a menos que isso reduza a qualidade esperada**. Qualidade, adequação técnica e segurança prevalecem sobre consumo de cotas; nunca gastar saldo só por gastar.
+- Divida frentes independentes de forma clara, informe escopo/critério de aceite, reutilize resultados registrados e evite edições concorrentes nos mesmos arquivos. Não duplique tarefas em andamento. Se houver diferença material de qualidade, use o agente mais adequado e registre brevemente o motivo de roteamento.
+- Não considerar um agente disponível ou com saldo alto sem verificar o painel; se os dados estiverem ausentes, não inventar números e escolher pela competência/estado da tarefa.
+
 ## Como pegar e devolver um item
 
 1. Escolha o primeiro item livre do plano cujas dependências estejam prontas.

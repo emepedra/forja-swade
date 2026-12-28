@@ -63,3 +63,7 @@ Estado: **Decidida** (requisito aprovado, não necessariamente implementado); **
 - D-027 | Pedra: completar a operação da ficha do jogador pela Mesa Pirata, usando o Fantasy Grounds como motor e mapa. Ações que ainda exigem o mestre/não possuem operação nativa devem ser identificadas, não imitadas. Fonte: pedido direto 28/12; [auditoria](auditoria-paridade-jogador-fg.md).
 - D-028 | Solução da equipe: os adaptadores de Benes, defesa, equipamento, PP e turno são integrados por ações validadas, com estado/efeitos resolvidos no FG. A interface distingue pedido aceito e resultado. Estado: candidato integrado 3db6f45, simulação validada; ensaio físico pendente.
 - D-029 | Pedra: subir o trabalho pronto em PR e, após verificação, publicar Mesa Pirata. Estado: autorização explícita em 28/12; mudanças futuras seguem o fluxo de publicação da documentação do projeto.
+
+## D-031 — Roteamento de agentes por competência e saldo semanal (28/12/2026)
+
+Decisão de Pedra: avaliar e distribuir adequadamente as funções entre os agentes disponíveis na Íris. Se alguém estiver acima da barra esperada semanal de saldo, priorizar frentes adequadas para essa capacidade, a menos que a qualidade vá cair. Verificar o saldo real e a disponibilidade antes de decidir; não gastar por gastar nem sacrificar adequação, segurança ou qualidade. Evitar duplicidade e colisões de arquivos. Regra canônica em AGENTS.md.
