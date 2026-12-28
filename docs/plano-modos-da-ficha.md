@@ -23,6 +23,6 @@
 3. No level up, reaproveitar o mapa para escolher um progresso por vez, confirmar e permitir desfazer o último.
 4. Os diálogos de raça e do catálogo e o `nodeTooltip` ficam dentro do cabeçalho ou do `main`. Movê-los para o `body` antes de esconder essas áreas.
 
-## A conferir no livro
+## Conferido no livro
 
-A quantidade de progressos por estágio. Um wiki de fãs lista Veterano 8 a 12, Heroico 13 a 17 e Lendário a partir de 18, o que diverge da lembrança do Claude (8 a 11, 12 a 15 e 16). Conferir também se o quarto progresso já permite escolher vantagem de Experiente.
+Conferido em 27/12/2026: Novato 0 a 3 progressos, Experiente 4 a 7, Veterano 8 a 11, Heroico 12 a 15, Lendário 16 ou mais. Falta saber se o quarto progresso já permite escolher vantagem de Experiente.
