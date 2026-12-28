@@ -3,7 +3,7 @@
 const a=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http'),crypto=require('node:crypto');
 let chromium;for(const m of ['playwright','../design/node_modules/playwright'])try{({chromium}=require(m));break}catch{}
 if(!chromium)throw Error('Playwright não disponível');
-const root=path.resolve(__dirname,'..'),downloads=path.join(root,'firebase-public','downloads'),manifest=JSON.parse(fs.readFileSync(path.join(downloads,'manifesto-ponte-0.9.3.json'),'utf8'));
+const root=path.resolve(__dirname,'..'),downloads=fs.existsSync(path.join(root,'downloads','manifesto-ponte-0.9.4.json'))?path.join(root,'downloads'):path.join(root,'firebase-public','downloads'),manifest=JSON.parse(fs.readFileSync(path.join(downloads,'manifesto-ponte-0.9.4.json'),'utf8'));
 const ship=require('../naval/model.js').createModel(require('../naval/catalog.json')).initial('escuna');
 const files=new Set([manifest.zip.file,manifest.extension.file,manifest.guide.file,manifest.manifest]),sha=b=>crypto.createHash('sha256').update(b).digest('hex');
 const server=http.createServer((req,res)=>{

@@ -38,13 +38,15 @@ async function masterProfileLogin(body,setup){
  }catch{return {status:503,data:{error:'try_later'}}}
 }
 const PROFILE_ERRORS=new Set(['invalid_credentials','password_required','invalid_request','invalid_password','request_denied','try_later']);
-function createBridge({setup={},vendor=null,hold=1000,limit=8000,patience=20000,profileLogin=masterProfileLogin}={}){
+function createBridge({setup={},vendor=null,hold=1000,limit=8000,patience=20000,now=Date.now,profileLogin=masterProfileLogin}={}){
+ const campaign=setup.mode==='campaign'?require('./campanha.cjs').createCampaign(resetCampaign,now):null;
  let panelId='';
  const activePanel=id=>!!id&&id===panelId&&usable()&&Date.now()-fgAt<15000;
- const movement=createMovement({
+ const newMovement=()=>createMovement({
   delay:hold,cli:setup.mode!=='campaign',activePanel,
   publish:state=>{if(activePanel(panelId))tell('movimento',{...state,panelId})}
  });
+ let movement=newMovement();
  let sheets=[],links=new Map(),values={},online=false,ready=false,panel=null,fgAt=0,raw='',waiters=new Set(),photos=new Map(),parts=new Map(),orders=new Map(),create=[],tags=[],sceneHash='',tries=new Map(),npcs=new Map(); // tries: ficha -> pedidos do modo acao, em ordem
  const memory=new Map(); // vinculo -> {done:{n,seen,total}, flight:{n,...}}
  // Identidade local de cada concessao. Mesma lista em outra ordem conserva a geracao.
@@ -56,7 +58,13 @@ function createBridge({setup={},vendor=null,hold=1000,limit=8000,patience=20000,
  const pause=ms=>new Promise(r=>{const end=()=>{clearTimeout(t);waiters.delete(end);r()},t=setTimeout(end,ms);waiters.add(end)});
  const tell=(type,data)=>panel?.write('event: '+type+'\ndata: '+JSON.stringify(data)+'\n\n');
  const showFG=()=>tell('fg',{sheets:sheets.map(({id,name,cur,ficha})=>({id,name,wounds:cur[0]||0,text:describe(cur),ficha}))});
- const usable=()=>ready&&online&&!!panel;
+ const usable=()=>(!campaign||campaign.active())&&ready&&online&&!!panel;
+ function resetCampaign(){
+  const old=panel;panel=null;panelId='';ready=online=false;fgAt=0;
+  sheets=[];raw=sceneHash='';values={};create=[];tags=[];
+  clearQueues();for(const map of [links,memory,npcs])map.clear();
+  movement=newMovement();wake();old?.end('event: trocado\ndata: {}\n\n');
+ }
 
  function send(link,s,change){
   const m=memory.get(link.link),token=link.link+'-'+s.n;
@@ -127,10 +135,11 @@ function createBridge({setup={},vendor=null,hold=1000,limit=8000,patience=20000,
  function npcStep(){
   const out=[];for(const [id,x] of npcs){if(x.sent>=3||out.length>=15)continue;x.sent++;if(x.sent===3)tell('npcpreso',{id});out.push(x.line)}return out;
  }
- async function answer(list){
+ async function answer(list,epoch){
   const end=Date.now()+limit;let quiet=Date.now()+hold;
   for(;;){
-   if(!usable()){await pause(Math.max(1,quiet-Date.now()));if(!usable())return 'mesapirata4;espera'}
+   if(campaign&&campaign.current()!==epoch)return 'mesapirata4;espera';
+   if(!usable()){await pause(Math.max(1,quiet-Date.now()));if((campaign&&campaign.current()!==epoch)||!usable())return 'mesapirata4;espera'}
    const acts=actionStep(list),look=sceneHash&&photos.get(SCENE)?.hash!==sceneHash;
    const r=step(list),f=r.busy?{out:[],news:false}:sheetStep(list),folk=[...npcs.values()].some(x=>x.sent<3);
    if(acts.length||Date.now()>=end||(!r.busy&&(r.news||f.news||look||folk||Date.now()>=quiet)))return ['mesapirata4;pronto',...[...links.values()].map(l=>'L~'+l.id+'~'+l.link),...r.out,...f.out,...(look?['Q~'+SCENE]:[]),...npcStep(),...acts].join('\n');
@@ -198,16 +207,32 @@ function createBridge({setup={},vendor=null,hold=1000,limit=8000,patience=20000,
 
  const server=http.createServer(async(req,res)=>{try{
   const port=server.address().port,url=new URL(req.url,'http://ponte');
-  if(url.pathname.startsWith('/movimento/'))return movement.handle(req,res,port);
+  const q=url.searchParams,ticket=req.headers['x-mp-campaign'];
+  campaign?.check();
+  if(url.pathname.startsWith('/movimento/')){
+   if(campaign&&(!campaign.matches(q.get('sid'))||!campaign.active()||fromBrowser(req.headers)))return reply(res,403,{});
+   return movement.handle(req,res,port);
+  }
+  if(campaign&&url.pathname==='/fg/off'){
+   if(req.method!=='GET'||req.headers.host!=='127.0.0.1:'+port||fromBrowser(req.headers)||!campaign.matches(q.get('sid')))return reply(res,403,{});
+   campaign.clear(true);return reply(res,200,'mesapirata4;fim','text/plain');
+  }
   if(url.pathname==='/fg/sync'){
    if(req.method!=='GET'||req.headers.host!=='127.0.0.1:'+port||fromBrowser(req.headers))return reply(res,403,{});
+   if(!campaign&&q.get('hello')==='1')return reply(res,200,'mesapirata4;teste','text/plain');
+   const status=campaign?.sync(q),epoch=campaign?.current();
+   if(status){
+    if(status==='espera'||status==='fim')await pause(hold);
+    return reply(res,200,'mesapirata4;'+status,'text/plain');
+   }
    fgAt=Date.now();const before=JSON.stringify(sheets);raw=url.searchParams.get('f')||'';sheets=readSheets(raw);for(const id of (url.searchParams.get('p')||'').split(','))if(npcs.delete(id)||/^[a-f0-9]{32}$/.test(id))tell('npc',{id});const c=url.searchParams.get('c')||'';sceneHash=/^\d{1,10}$/.test(c)?c:'';if(!sceneHash&&photos.has(SCENE)){photos.delete(SCENE);tell('cena',{text:''})}
    if(JSON.stringify(sheets)!==before)showFG();tell('vivo',{});
-   const text=await answer(sheets);fgAt=Date.now();return reply(res,200,text,'text/plain');
+   const text=await answer(sheets,epoch);if(campaign&&campaign.current()!==epoch)return reply(res,200,'mesapirata4;espera','text/plain');fgAt=Date.now();return reply(res,200,text,'text/plain');
   }
   // Um pedaco do retrato de uma ficha.
   if(url.pathname==='/fg/ficha'){
    if(req.method!=='GET'||req.headers.host!=='127.0.0.1:'+port||fromBrowser(req.headers))return reply(res,403,{});
+   if(campaign&&(!campaign.matches(url.searchParams.get('sid'))||!campaign.active()))return reply(res,403,{});
    const q=k=>url.searchParams.get(k)||'',id=q('i'),hash=q('h'),p=Number(q('p')),t=Number(q('t'));if(!ID.test(id)||!/^\d{1,10}$/.test(hash)||!whole(p,200)||!whole(t,200)||p<1||p>t)return reply(res,400,{});
    let x=parts.get(id);if(x?.hash!==hash)parts.set(id,x={hash,d:[]});x.d[p-1]=q('d');fgAt=Date.now();
    if(x.d.filter(v=>v!==undefined).length===t){
@@ -236,19 +261,30 @@ function createBridge({setup={},vendor=null,hold=1000,limit=8000,patience=20000,
    return reply(res,code,{error});
   }
   if(req.method==='POST'){
-   if(!Object.hasOwn(posts,url.pathname)||req.headers.origin!=='http://localhost:'+port||req.headers['content-type']!=='application/json')return reply(res,403,{});
+   const control=campaign&&url.pathname.startsWith('/campanha/');
+   if((!control&&!Object.hasOwn(posts,url.pathname))||req.headers.origin!=='http://localhost:'+port||req.headers['content-type']!=='application/json')return reply(res,403,{});
    let data='';for await(const c of req){data+=c;if(data.length>300000)return reply(res,413,{})}
-   return posts[url.pathname](JSON.parse(data))?reply(res,200,{ok:true}):reply(res,400,{});
+   const body=JSON.parse(data);
+   if(control){
+    const result=campaign.control(url.pathname,body,ticket);
+    return result?reply(res,200,result):reply(res,403,{});
+   }
+   if(campaign&&(!campaign.allowed(ticket)||!panel))return reply(res,403,{});
+   if(campaign&&url.pathname==='/valores'&&body.online!==true){campaign.clear();return reply(res,403,{})}
+   return posts[url.pathname](body)?reply(res,200,{ok:true}):reply(res,400,{});
   }
   if(req.method!=='GET')return reply(res,405,{});
   if(url.pathname==='/eventos'){
+   if(campaign&&!campaign.open(q.get('once')))return reply(res,403,{});
    // Um painel por vez. O que estava em voo volta a ser perguntado pelo FG.
    panel?.end('event: trocado\ndata: {}\n\n');panel=res;panelId=require("node:crypto").randomUUID();ready=false;online=false;for(const m of memory.values())m.flight=null;
    res.writeHead(200,{'Content-Type':'text/event-stream','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});res.write(': ok\n\n');showFG();clearQueues();npcs.clear();create=[];tags=[];
-   req.on('close',()=>{if(panel===res){panel=null;online=false;ready=false;clearQueues();for(const m of memory.values())m.flight=null;wake()}});return;
+   req.on('close',()=>{if(panel===res){if(campaign)return campaign.clear();panel=null;online=false;ready=false;clearQueues();for(const m of memory.values())m.flight=null;wake()}});return;
   }
+  if(campaign&&url.pathname==='/')campaign.clear();
+  if(campaign&&url.pathname==='/diagnostico')return reply(res,403,{});
   if(url.pathname==='/setup')return reply(res,200,setup);
-  if(url.pathname==='/presenca')return reply(res,200,{fg:fgAt>0&&Date.now()-fgAt<15000});
+  if(url.pathname==='/presenca')return reply(res,200,{fg:campaign?campaign.present():fgAt>0&&Date.now()-fgAt<15000});
   // O que o FG mandou por ultimo e quantas fichas foram entendidas, para achar formato inesperado.
   if(url.pathname==='/diagnostico')return reply(res,200,{recebido:raw,entendidas:sheets.length,conversa:fgAt});
   if(Object.hasOwn(files,url.pathname)){const [f,type]=files[url.pathname];return reply(res,200,fs.readFileSync(path.join(__dirname,f),'utf8'),type)}
@@ -256,6 +292,7 @@ function createBridge({setup={},vendor=null,hold=1000,limit=8000,patience=20000,
   if(lib&&vendor)return reply(res,200,fs.readFileSync(path.join(vendor,lib[1]),'utf8'),'text/javascript');
   reply(res,404,{});
  }catch{reply(res,500,{})}});
+ if(campaign)server.on('close',()=>campaign.clear(true));
  return {server,state:()=>({sheets,links:[...links.values()],values,online,ready,fgAt})};
 }
 

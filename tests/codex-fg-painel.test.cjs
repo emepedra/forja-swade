@@ -15,7 +15,7 @@ async function panel({owner=true,mode='campaign'}={}){
  const status={room:'a'.repeat(32),fg:false,streams:0};
  const snap=v=>({val:()=>v});
  const db={ref:path=>({
-  once:async()=>snap(path.endsWith('ownerReady')?owner:status.room),
+  once:async()=>snap(path.endsWith('ownerReady')?owner:path==='.info/connected'?true:status.room),
   on:(_,fn)=>{if(path.includes('/access/'))fn(snap({role:'manager'}))},off(){}
  })};
  const auth={currentUser:{uid:'test'},onAuthStateChanged(fn){fn(this.currentUser)},signOut(){this.currentUser=null}};
@@ -25,7 +25,7 @@ async function panel({owner=true,mode='campaign'}={}){
  const ctx={document:{...document,getElementById:el},EventSource:Stream,ForjaNavalSync:sync,ForjaRecursos:{},
   window:{PonteFichas:unit,PonteNpcs:unit,PonteCena:unit,ForjaFGMovimento:{mount:()=>()=>{}}},
   ForjaRoomAccess:{createClient:()=>({})},setInterval:fn=>{status.poll=fn},clearInterval(){},clearTimeout,
-  fetch:async url=>({ok:true,json:async()=>url==='/setup'?{mode,room:mode==='test'?status.room:undefined}:{fg:status.fg}})};
+  fetch:async url=>({ok:true,json:async()=>url==='/setup'?{mode,room:mode==='test'?status.room:undefined}:url==='/campanha/iniciar'?{attempt:'sim'}:{fg:status.fg}})};
  vm.runInNewContext(script('fg/painel.js'),ctx);await tick();
  return {el,status};
 }
@@ -36,15 +36,13 @@ test('gerente recusado na campanha e sala real recusada no ensaio',async()=>{
   a.match(el('estado').textContent,/autorização|sala de teste/);
  }
 });
-test('confirmação exige FG presente, nome manual, sala estável e abre uma única vez',async()=>{
+test('campanha exige FG presente e recusa nome mesmo com presença',async()=>{
  const {status,el}=await panel();
  const go=el('conectarCampanha'),name=el('nomeCampanhaFG');
  a.equal(go.disabled,true);name.value='Teste';name.oninput();a.equal(go.disabled,true);
- status.fg=true;await status.poll();a.equal(go.disabled,false);a.equal(status.streams,0);
- status.room='b'.repeat(32);await go.onclick();a.equal(status.streams,0);a.match(el('aviso').textContent,/mudou/);
- status.room='a'.repeat(32);status.fg=false;await go.onclick();a.equal(status.streams,0);
- status.fg=true;await status.poll();await Promise.all([go.onclick(),go.onclick()]);
- a.equal(status.streams,1);a.equal(name.value,'');a.equal(el('confirmarCampanha').hidden,true);
+ status.fg=true;await status.poll();a.equal(go.disabled,true);a.equal(status.streams,0);
+ name.value='12345678';name.oninput();a.equal(go.disabled,false);
+ status.room='b'.repeat(32);await go.onclick();a.equal(status.streams,0);a.match(el('estado').textContent,/encerrada/);
 });
 test('DOM simulado exige conferência, aguarda o recibo e desliga sem posição recente',async()=>{
  const root=new Element('section'),source=new EventTarget(),calls=[],window={};

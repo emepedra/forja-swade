@@ -19,18 +19,20 @@ function unzip(buf){
  files[name]=method===8?zlib.inflateRawSync(data):data;pos=start+size}
  a.equal(buf.readUInt32LE(pos),0x02014b50);return files;
 }
-test('gera ZIP completo e extensão única 0.9.3, repetível e com SHA256 verificável',t=>{
- const d=fixture(t),m=stagePackage({root,out:d});a.equal(m.version,'0.9.3');
+test('gera ZIP completo e extensão única 0.9.4, repetível e com SHA256 verificável',t=>{
+ const d=fixture(t),m=stagePackage({root,out:d});a.equal(m.version,'0.9.4');
  const downloads=path.join(d,'downloads'),read=f=>fs.readFileSync(path.join(downloads,f));
  const bundle=read(m.zip.file),ext=read(m.extension.file);
  a.equal(hash(bundle),m.zip.sha256);a.equal(hash(ext),m.extension.sha256);
- const nested=unzip(bundle);a.deepEqual(nested['Mesa-Pirata-Ponte-0.9.3.ext'],ext);
- a.match(unzip(ext)['extension.xml'].toString(),/<version>0\.9\.3<\/version>/);
+ const nested=unzip(bundle);a.deepEqual(nested['Mesa-Pirata-Ponte-0.9.4.ext'],ext);
+ a.match(unzip(ext)['extension.xml'].toString(),/<version>0\.9\.4<\/version>/);
  a.ok(unzip(ext)['scripts/mesa_pirata_movimento.lua']);a.ok(unzip(ext)['scripts/mesa_pirata_ponte.lua']);
- for(const f of ['Abrir-Ponte-Mesa-Pirata.cmd','LEIA-ME.txt','naval/fg/ponte.cjs','naval/fg/movimento.cjs','naval/fg/painel.js','naval/fg/painel.html','naval/fg/npcs.js','naval/fg-movimento-ui.js','personagem/ficha-fg.js','firebase-public/naval/firebase-config.js','firebase-public/naval/vendor/firebase-auth-compat.js','catalogo.json'])a.ok(nested[f],f);
+ for(const f of ['Abrir-Ponte-Mesa-Pirata.cmd','LEIA-ME.txt','naval/fg/ponte.cjs','naval/fg/campanha.cjs','naval/fg/movimento.cjs','naval/fg/painel.js','naval/fg/painel.html','naval/fg/npcs.js','naval/fg-movimento-ui.js','personagem/ficha-fg.js','firebase-public/naval/firebase-config.js','firebase-public/naval/vendor/firebase-auth-compat.js','catalogo.json'])a.ok(nested[f],f);
  a.match(nested['LEIA-ME.txt'].toString(),/\/ponte on/);
  a.doesNotMatch(Object.keys(nested).join('\n'),/private|secret|\.env|node_modules|\.bak|database-rules|service-account/i);
  a.equal(Object.keys(nested).filter(x=>x.endsWith('.ext')).length,1);
+ a.doesNotMatch(Object.keys(nested).join('\n'),/fg-campaign-physical-demo|campaign-id-browser|link-auth-fixture/);
+ a.match(nested['LEIA-ME.txt'].toString(),/código do chat do mestre/);
  const m2=stagePackage({root,out:d});a.deepEqual(m2,m);
 });
 test('config privada ou inválida recusa pacote e não grava ZIP',t=>{
@@ -54,9 +56,9 @@ test('arquivos baixáveis respondem por HTTP local e SHA bate com manifesto',asy
 });
 test('painel Mestre expõe versão e downloads completos e avulso com guia',()=>{
  const s=fs.readFileSync(path.join(root,'naval/mestre.js'),'utf8');
- a.match(s,/\/downloads\/mesa-pirata-ponte-0\.9\.3\.zip/);
- a.match(s,/\/downloads\/mesa-pirata-ponte-0\.9\.3\.ext/);
- a.match(s,/\/downloads\/guia-ponte-0\.9\.3\.txt/);
- a.match(s,/download/);a.match(s,/0\.9\.3/);
+ a.match(s,/\/downloads\/mesa-pirata-ponte-0\.9\.4\.zip/);
+ a.match(s,/\/downloads\/mesa-pirata-ponte-0\.9\.4\.ext/);
+ a.match(s,/\/downloads\/guia-ponte-0\.9\.4\.txt/);
+ a.match(s,/download/);a.match(s,/0\.9\.4/);
 });
 

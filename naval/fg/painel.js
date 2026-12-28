@@ -2,9 +2,15 @@
 'use strict';
 const $=id=>document.getElementById(id),N=ForjaNavalSync,R=ForjaRecursos;
 let session,room,mode='test',confirmTimer=null,confirmGate=0,players={},sheets=[],links=[],online=false,alive=0,source=null,stops=[],choice={},queue=Promise.resolve();
-const post=(url,body)=>fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(r=>{if(!r.ok)throw Error('A ponte recusou os dados.')});
+let attempt='';
+async function post(url,body,id=attempt){
+ const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json',...(id?{'X-MP-Campaign':id}:{})},body:JSON.stringify(body),keepalive:url==='/campanha/sair'});
+ if(!r.ok)throw Error('A ponte recusou os dados.');
+ if(url.startsWith('/campanha/'))return r.json();
+}
+const release=id=>{if(id)post('/campanha/sair',{},id).catch(()=>{})};
 // Em fila, para a ponte receber os totais na ordem em que o Firebase os confirmou.
-const later=job=>queue=queue.then(job).catch(e=>warn(e.message));
+const later=job=>{const gate=confirmGate;return queue=queue.then(()=>gate===confirmGate&&job()).catch(e=>{if(gate===confirmGate)warn(e.message)})};
 const warn=t=>{$('aviso').textContent=t||''};
 const el=(tag,props={},...kids)=>{let n=Object.assign(document.createElement(tag),props);n.append(...kids);return n};
 const storeKey=()=>'mesa-pirata-fg-vinculos:'+room;
@@ -34,74 +40,102 @@ function draw(){
  if(!sheets.length)$('fichas').append(el('li',{textContent:'Nenhuma ficha recebida ainda.'}));
 }
 async function run(op){
- let result={token:op.token,ok:false};
+ const gate=confirmGate;let result={token:op.token,ok:false};
  try{let card=await R.change(session.db.ref('forjaNaval/rooms/'+room+'/players/'+op.uid),{add:op.add,set:op.set,mark:op.mark});result.total=R.totals(card);result.seen=card.fg.seen;result.ok=true;warn('')}
  catch(e){warn(/permission/i.test(e.code||e.message)?'Esta conta não pode alterar os recursos desse jogador.':'Não gravei a mudança: '+e.message)}
- later(()=>post('/resultado',result));
+ if(gate===confirmGate)later(()=>post('/resultado',result));
 }
 function stop(){
- confirmGate++;clearInterval(confirmTimer);confirmTimer=null;
+ confirmGate++;release(attempt);attempt='';clearInterval(confirmTimer);confirmTimer=null;
  $('nomeCampanhaFG').value='';$('confirmarCampanha').hidden=true;
  $('conectarCampanha').onclick=null;$('nomeCampanhaFG').oninput=null;
  for(const f of stops.splice(0))f();
  source?.close();source=null;online=false;alive=0;
  players={};sheets=[];links=[];choice={};draw();
 }
-async function askCampaign(expected,stillAllowed,confirmed){
- const gate=++confirmGate,name=$('nomeCampanhaFG'),go=$('conectarCampanha');
- let fg=false,busy=false,revision=0;
- $('acessoPonte').hidden=true;$('sairPonte').hidden=false;
- $('confirmarCampanha').hidden=false;name.value='';go.disabled=true;
- $('estado').textContent='Mestre autenticado. Confirme a campanha do Fantasy Grounds.';
+async function askCampaign(expected,stillAllowed,lock){
+ const gate=++confirmGate,input=$('nomeCampanhaFG'),go=$('conectarCampanha');
+ let busy=false,checking=false;
  const valid=()=>gate===confirmGate&&stillAllowed();
- const refreshButton=()=>{go.disabled=busy||!valid()||!fg||!name.value.trim()};
- name.oninput=refreshButton;
+ const fail=()=>{if(gate===confirmGate)lock('Sessão encerrada. Confira a conta e a sala. Recarregue o painel, use /ponte on e confirme com novo código.')};
+ const verify=async()=>{
+  const read=async path=>(await session.db.ref(path).once('value')).val();
+  const [owner,current,connected]=await Promise.all(['forjaNaval/ownerReady','forjaNaval/campaignRoom','.info/connected'].map(read));
+  if(!valid()||owner!==true||current!==expected||connected!==true)throw Error('Sessão indisponível.');
+ };
+ for(const [path,value] of [['forjaNaval/ownerReady',true],['forjaNaval/campaignRoom',expected],['.info/connected',true]]){
+  const ref=session.db.ref(path),watch=s=>{if(s.val()!==value)fail()};
+  stops.push(()=>ref.off('value',watch));ref.on('value',watch,fail);
+  if(!valid())return;
+ }
+ $('acessoPonte').hidden=true;$('sairPonte').hidden=false;
+ $('confirmarCampanha').hidden=false;input.value='';go.disabled=true;
+ $('estado').textContent='Mestre autenticado. Confirme a sessão do Fantasy Grounds.';
+ const refresh=()=>{go.disabled=busy||!valid()||!attempt||!/^\d{8}$/.test(input.value)};
+ input.oninput=refresh;
  async function presence(){
-  const mine=++revision;
-  let online=false;
+  if(checking||busy||!valid())return;
+  checking=true;
   try{
    const r=await fetch('/presenca',{cache:'no-store'});
-   online=r.ok&&(await r.json()).fg===true;
-  }catch{}
-  if(!valid()||mine!==revision)return;
-  fg=online;
-  $('presencaFG').textContent=fg?'Fantasy Grounds está respondendo. Confirme a campanha aberta.':'Aguardando Fantasy Grounds. Digite /ponte on no chat.';
-  refreshButton();
+   const live=r.ok&&(await r.json()).fg===true;
+   if(!valid()||busy)return;
+   if(!live&&attempt)return fail();
+   if(live&&!attempt){
+    await verify();
+    const {attempt:id}=await post('/campanha/iniciar',{});
+    if(!valid()){release(id);return}
+    if(!id)throw Error();
+    attempt=id;
+   }
+   $('presencaFG').textContent=attempt?'Digite o código do chat do host em até 60 segundos.':'Aguardando sessão. Use /ponte on com a extensão atualizada ou use o modo de teste.';
+  }catch{fail()}finally{checking=false;refresh()}
  }
  go.onclick=async()=>{
   if(!valid()||go.disabled||busy)return;
-  busy=true;refreshButton();await presence();
-  if(!valid())return;
-  if(!fg||!name.value.trim()){busy=false;refreshButton();return}
+  busy=true;refresh();clearInterval(confirmTimer);
+  const code=input.value;input.value='';
   try{
-   const now=(await session.db.ref('forjaNaval/campaignRoom').once('value')).val();
-   if(!valid()||now!==expected)throw Error('mudou');
-   room=expected;name.value='';await confirmed();
-  }catch{
-   if(valid()){busy=false;warn('A campanha publicada mudou ou a conexão falhou. Saia e entre novamente.');refreshButton()}
-  }
+   await verify();
+   const {once}=await post('/campanha/confirmar',{code});
+   if(!once||!valid())throw Error();
+   await verify();
+   room=expected;$('confirmarCampanha').hidden=true;
+   await open(valid,once,fail);
+  }catch{fail()}
  };
- await presence();if(valid())confirmTimer=setInterval(()=>{if(!busy)return presence()},1500);
+ await presence();if(valid()&&!busy)confirmTimer=setInterval(presence,1500);
 }
-async function open(stillAllowed=()=>true,confirmed=false){
- stop();warn('');$('acessoPonte').hidden=true;
- let campaign=(await session.db.ref('forjaNaval/campaignRoom').once('value')).val();
- if(!stillAllowed())return;
- if(mode==='campaign'){if(!confirmed||!room||campaign!==room)throw Object.assign(Error('Confirme a campanha publicada.'),{code:'campanha'})}else if(campaign===room)throw Object.assign(Error('A ponte só aceita sala de teste.'),{code:'campanha'});
+async function open(stillAllowed=()=>true,once='',fail){
+ if(!once){
+  stop();warn('');$('acessoPonte').hidden=true;
+  const campaign=(await session.db.ref('forjaNaval/campaignRoom').once('value')).val();
+  if(!stillAllowed())return;
+  if(mode==='campaign'||campaign===room)throw Object.assign(Error('A ponte só aceita sala de teste.'),{code:'campanha'});
+ }
  let base=session.db.ref('forjaNaval/rooms/'+room+'/players'),conn=session.db.ref('.info/connected');links=readLinks();
- let es=source=new EventSource('/eventos'),timer;
+ let es=source=new EventSource(once?'/eventos?once='+once:'/eventos'),timer;
+ if(once){
+  es.onerror=fail;
+  await new Promise(resolve=>{es.onopen=resolve;stops.push(resolve)});
+  if(es!==source||!stillAllowed())return;
+  online=true;warn('');
+  confirmTimer=setInterval(()=>post('/campanha/vivo',{}).catch(fail),5000);
+  $('estado').textContent='Sessão de campanha confirmada.';
+ }
  stops.push(()=>clearTimeout(timer));
  stops.push(window.ForjaFGMovimento.mount($('movimento'),es));
- es.onopen=()=>{later(()=>post('/vinculos',{links}));sendValues();draw()};
- es.addEventListener('op',e=>run(JSON.parse(e.data)));
+ const connected=()=>{later(()=>post('/vinculos',{links}));sendValues();draw()};
+ if(once)connected();else es.onopen=connected;
+ es.addEventListener('op',e=>{if(es===source&&stillAllowed())run(JSON.parse(e.data))});
  es.addEventListener('fg',e=>{sheets=JSON.parse(e.data).sheets;draw();fichas().refresh()});
  es.addEventListener('ficha',e=>fichas().photo(JSON.parse(e.data)));
  es.addEventListener('cena',e=>cena().show(JSON.parse(e.data).text));es.addEventListener('acao',e=>cena().answer(JSON.parse(e.data)));
  es.addEventListener('npc',e=>npcs().made(JSON.parse(e.data).id));es.addEventListener('npcpreso',e=>npcs().stuck(JSON.parse(e.data).id));
  es.addEventListener('teimosa',e=>{const s=sheets.find(x=>x.id===JSON.parse(e.data).id);warn('O Fantasy Grounds não aceitou uma mudança na ficha de '+(s?.name||'um personagem')+'. O resto continua sincronizado.')});
- es.addEventListener('vivo',()=>{clearTimeout(timer);timer=setTimeout(()=>{alive=0;draw();cena().refresh();npcs().refresh()},15000);if(!alive){alive=1;draw();cena().refresh();fichas().refresh()}npcs().refresh()});
- es.addEventListener('trocado',()=>{stop();$('estado').textContent='A ponte foi aberta em outra aba.'});
- let onPlayers=s=>{players=s.val()||{};sendValues();draw();fichas().refresh();cena().refresh()},onConn=s=>{online=s.val()===true;sendValues();draw();cena().refresh();npcs().refresh()};
+ es.addEventListener('vivo',()=>{clearTimeout(timer);timer=setTimeout(()=>{if(once)return fail();alive=0;draw();cena().refresh();npcs().refresh()},15000);if(!alive){alive=1;draw();cena().refresh();fichas().refresh()}npcs().refresh()});
+ es.addEventListener('trocado',()=>{if(once)return fail();stop();$('estado').textContent='A ponte foi aberta em outra aba.'});
+ let onPlayers=s=>{players=s.val()||{};sendValues();draw();fichas().refresh();cena().refresh()},onConn=s=>{if(once&&s.val()!==true)return fail();online=s.val()===true;sendValues();draw();cena().refresh();npcs().refresh()};
  stops.push(()=>base.off('value',onPlayers),()=>conn.off('value',onConn));
  base.on('value',onPlayers,()=>{stop();warn('O Firebase recusou a leitura da sala.')});conn.on('value',onConn);
  await fichas().open({db:session.db,uid:session.auth.currentUser.uid,stamp:session.sdk.database.ServerValue.TIMESTAMP,room,post:(u,b)=>later(()=>post(u,b)),warn,el,newId:N.roomId,sheets:()=>sheets,players:()=>players,links:()=>links,online:()=>online,alive:()=>!!alive,
@@ -126,11 +160,11 @@ async function start(){
    authorized=mode==='campaign'?owner:(owner||snap.val()?.role==='manager');
    if(!authorized){opened=false;lock('Este link não tem autorização de mestre.');return}
    if(opened)return;opened=true;
-   const stillAllowed=()=>mine===gen&&authorized;
+   const stillAllowed=()=>mine===gen&&authorized&&session.auth.currentUser?.uid===u.uid;
    try{if(mode==='campaign'){
      const campaign=(await session.db.ref('forjaNaval/campaignRoom').once('value')).val();if(!stillAllowed())return;
      if(!/^[a-f0-9]{32}$/.test(campaign))throw Error('campanha indisponível');
-     await askCampaign(campaign,stillAllowed,async ()=>{try{await open(stillAllowed,true);if(stillAllowed())$('sairPonte').hidden=false}catch{opened=false;if(stillAllowed())lock('A conexão publicada não foi concluída. Entre e confirme novamente.')}});
+     await askCampaign(campaign,stillAllowed,msg=>{authorized=false;lock(msg)});
     }else{await open(stillAllowed);if(stillAllowed())$('sairPonte').hidden=false}
    }catch(e){opened=false;lock(mode==='campaign'?'A campanha publicada não está disponível. Confira a conta Mestre.':e.code==='campanha'?'A ponte só aceita sala de teste.':'A ponte não abriu. Verifique a autorização e a sala de teste.')}
   };
@@ -139,7 +173,8 @@ async function start(){
  $('acessoPonte').onsubmit=async ev=>{ev.preventDefault();const input=$('linkPonte'),go=$('entrar');let senha=input.value;input.value='';
   if(!ForjaRoomAccess.validPassword(senha)){warn('Digite a senha do mestre.');return}go.disabled=true;warn('');
   try{await session.auth.signOut();const r=await profile.login('mestre',senha);if(!r.ok)warn(r.error==='invalid_credentials'||r.error==='password_required'?'Senha do mestre incorreta.':'Não foi possível entrar. Tente novamente.')}catch{warn('Não foi possível entrar. Tente novamente.')}finally{senha='';go.disabled=false}};
- $('sairPonte').onclick=()=>session.auth.signOut();
+ $('sairPonte').onclick=()=>{gen++;stop();return session.auth.signOut()};
+ window.addEventListener?.('pagehide',stop);
 }
 window.PonteFG={session:()=>session};
 start().catch(()=>{$('estado').textContent='A ponte não abriu.';warn('Não foi possível conectar.')});

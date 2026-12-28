@@ -1,7 +1,7 @@
 // A desconexão temporária de uma sala não transforma a ficha em ficha local.
 globalThis.ForjaNivel=(function(){
  'use strict';
- let mode='',released=false;
+ let mode='',released=false,races=false,offEraEquipment=false;
  const local=()=>mode==='local';
  const enabled=()=>released&&ForjaAccess.isAllowed()&&!ForjaFicha.viewing();
  const allowed=()=>local()||enabled();
@@ -22,8 +22,15 @@ globalThis.ForjaNivel=(function(){
  function update(store,data,online){
   mode=store.mode;
   released=mode==='firebase'&&online===true&&data?.unlocks?.levelUp===true;
+  const connected=mode==='firebase'&&online===true&&ForjaAccess.isAllowed();
+  const nextRaces=connected&&data?.unlocks?.races===true;
+  const nextEquipment=connected&&data?.unlocks?.offEraEquipment===true;
+  const changed=races!==nextRaces||offEraEquipment!==nextEquipment;
+  races=nextRaces;
+  offEraEquipment=nextEquipment;
+  if(changed)globalThis.ForjaCriacao?.refreshUnlocks?.();
   decorate(document.querySelector('#emJogo .ej-title h2'));
   for(const b of document.querySelectorAll('[data-level-local]'))b.hidden=!local()||S.phase!=='play';
  }
- return {local,allowed,decorate,update};
+ return {local,allowed,decorate,update,races:()=>races,offEraEquipment:()=>offEraEquipment};
 })();

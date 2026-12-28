@@ -106,19 +106,19 @@ function execute(cmd)
  local ax,ay=position(newToken);return done("ok",nil,nil,ax,ay,nil,distance(newToken,other));
 end
 local function urlEncode(s) return (s:gsub("[^%w%-_.~]",function(c) return string.format("%%%02X",string.byte(c));end));end
-local function poll(n)
+local function poll(n,session)
  if not active or n~=epoch then return;end
- Interface.openURL(HOST.."?s="..urlEncode(snapshot()).."&a="..urlEncode(lastReply),function(...)
+ Interface.openURL(HOST.."?s="..urlEncode(snapshot()).."&a="..urlEncode(lastReply)..(session and "&sid="..session or ""),function(...)
   if not active or n~=epoch then return;end
   local body=nil;for i=select("#",...),1,-1 do local v=select(i,...);if type(v)=="string" and v:sub(1,5)=="MPM1;" then body=v:sub(6);break;end;end
   if not body then active=false;say("Movimento indisponível nesta versão da ponte; a ficha continua sincronizando.");return;end
   if body~="" then local ok,r=pcall(execute,body);if ok then lastReply=r;else lastReply="";say("Erro nativo; confira o token antes de repetir.");end end
-  poll(n);
+  poll(n,session);
  end);
 end
-function start()
+function start(session)
  if not (Session.IsHost and CombatManager2 and CombatManager2.isCombatantVisibleToClient and ImageManager and ImageManager.getActiveImages and Token and Token.getDistanceBetween and CombatManager and CombatManager.getTokenFromCT) then return false;end
- epoch=epoch+1;active=true;poll(epoch);return true;
+ epoch=epoch+1;active=true;poll(epoch,session);return true;
 end
-function stop() epoch=epoch+1;active=false;end
+function stop() epoch=epoch+1;active=false;lastReply="";end
 function onClose() stop();end

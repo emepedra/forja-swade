@@ -44,7 +44,8 @@ function createMovement({delay=500,ttl=15000,cli=true,activePanel=()=>false,publ
    }
    publish({...snapshot,pending:pending?.id,last});
    const command=pending&&!pending.sent?pending.wire:'';if(command)pending.sent=true;
-   setTimeout(()=>respond(res,200,'MPM1;'+command,'text/plain'),command?5:delay);return;
+   const owner=pending?.panelId;
+   setTimeout(()=>respond(res,200,'MPM1;'+(command&&owner&&!activePanel(owner)?'':command),'text/plain'),command?5:delay);return;
   }
   if(!panelId&&(!cli||req.headers['x-mp-poc']!=='movimento-v1'))return respond(res,403,{error:'use o cliente local'});
   if(req.method==='GET'&&u.pathname==='/movimento/status')return respond(res,200,{capability:'movimento-v1',online:!stale(),...snapshot,pending:pending?{id:pending.id}:null,last});

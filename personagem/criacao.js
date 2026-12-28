@@ -13,9 +13,9 @@ const BUDGET=['points-exceeded','free-edges-exceeded'];
 let shell=null,shown=false,ready=null,last=null,raceError=null,search={},moved=false,blockedOpen=false,returnSpot=null;
 
 // Primeira versão da Mesa Pirata: raça humana automática; reabra esta configuração em uma atualização futura.
-const RACE_SELECTION_ENABLED=false;
+const raceSelection=()=>globalThis.ForjaNivel?.races?.()===true;
 const STEPS=[
- {id:'race',name:RACE_SELECTION_ENABLED?'Nome e raça':'Nome e conceito',help:RACE_SELECTION_ENABLED?'Dê um nome e escolha a raça. Os bônus dela entram sozinhos.':'Dê um nome e descreva em poucas palavras quem é o personagem.',draw:drawRace},
+ {id:'race',get name(){return raceSelection()?'Nome e raça':'Nome e conceito'},get help(){return raceSelection()?'Dê um nome e escolha a raça. Os bônus dela entram sozinhos.':'Dê um nome e descreva em poucas palavras quem é o personagem.'},draw:drawRace},
  {id:'hindrances',name:'Complicações',help:'São opcionais. Cada uma dá pontos para gastar nas próximas etapas: Menor dá 1, Maior dá 2. Até 4 pontos contam.',draw:drawHindrances},
  {id:'attributes',name:'Atributos',help:'Todos começam em d4. Cada passo custa 1 ponto. Eles também definem até onde as perícias sobem barato.',draw:drawAttributes},
  {id:'skills',name:'Perícias',help:'Cada passo custa 1 ponto até o dado do atributo ligado a ela, e 2 pontos acima dele. As básicas já começam em d4.',draw:drawSkills},
@@ -69,9 +69,10 @@ const part=k=>shell.querySelector('.criacao-'+k);
 
 function render(){
  if(!shell)build();
- // Também no modo de ficha completa, nenhum controle de seleção de raça.
- const raceButton=$('race');if(raceButton){raceButton.hidden=!RACE_SELECTION_ENABLED;raceButton.disabled=!RACE_SELECTION_ENABLED;}
- if(!RACE_SELECTION_ENABLED){const guide=$('guidePanel')?.querySelector('li');if(guide){guide.querySelector('strong').textContent='Nome e conceito';guide.querySelector('p').textContent='Identifique o personagem e descreva seu conceito.';}if($('raceDialog')?.open)$('raceDialog').close();}
+ const enabled=raceSelection(),raceButton=$('race'),guide=$('guidePanel')?.querySelector('li');
+ if(raceButton){raceButton.hidden=!enabled;raceButton.disabled=!enabled;}
+ if(guide){guide.querySelector('strong').textContent=STEPS[0].name;guide.querySelector('p').textContent=STEPS[0].help;}
+ if(!enabled&&$('raceDialog')?.open)$('raceDialog').close();
  // Finalizar pela criacao guiada mostra a tela de pronto, com o export.
  if(shown&&last?.phase==='creation'&&S.phase==='play'&&last.id===S.characterId)ready=S.characterId;
  if(ready&&(ready!==S.characterId||S.phase!=='play'))ready=null;
@@ -149,7 +150,7 @@ function balance(id,b){
 function drawRace(){
  const name=make('input',{id:'criacaoNome',value:S.name,placeholder:'Ex.: Ana Bonny',maxLength:80,data:{k:'nome'},oninput:e=>{S.name=e.target.value;$('name').value=S.name;store()}});
  const concept=make('input',{id:'criacaoConceito',value:S.concept,placeholder:'Ex.: navegadora endividada',data:{k:'conceito'},oninput:e=>{S.concept=e.target.value;$('concept').value=S.concept;store()}});
- if(!RACE_SELECTION_ENABLED)return [ForjaNaval.portraitControl(),make('label',{htmlFor:'criacaoNome',textContent:'Nome do personagem'}),name,make('label',{htmlFor:'criacaoConceito',textContent:'Conceito, em poucas palavras (opcional)'}),concept];
+ if(!raceSelection())return [ForjaNaval.portraitControl(),make('label',{htmlFor:'criacaoNome',textContent:'Nome do personagem'}),name,make('label',{htmlFor:'criacaoConceito',textContent:'Conceito, em poucas palavras (opcional)'}),concept];
  const pick=(race,heritage='human',reset=false)=>{
   const id=S.characterId,enemy=race==='rakashan'?S.enemyRace||'':'';
   if(changeRace(race,heritage,enemy,reset)){S.characterId=id;raceError=null}else raceError={race,heritage,text:lines(raceWhy||[])};
@@ -278,6 +279,13 @@ function drawReady(){
   button('exportar',ForjaFicha.exportLabel(),()=>ForjaFicha.exportFG(),{className:'primary criacao-inteiro'}),stats()));
  part('rodape').replaceChildren(make('span'),button('ficha','Abrir a ficha',()=>{ready=null;render();renderGraph();fit()}));
 }
-return {render,go,mode,active};
+function refreshUnlocks(){
+ render();
+ if($('catalogDialog')?.open&&catalogMode==='gear'){
+  hideCatalogTooltip();
+  openCatalog('gear');
+ }
+}
+return {render,go,mode,active,refreshUnlocks};
 })();
 ForjaCriacao.render();

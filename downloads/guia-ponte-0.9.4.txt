@@ -1,0 +1,15 @@
+MESA PIRATA AGGHHHH | Ponte 0.9.4
+
+1. No computador Windows do mestre, instale Node.js 24 de https://nodejs.org/ se ainda não tiver. O ZIP não instala programas.
+2. Extraia TODO o ZIP em uma pasta nova (não rode de dentro do ZIP). Mantenha os arquivos juntos.
+3. Feche o Fantasy Grounds. Abra a pasta de dados do FG pelo seu menu e entre em extensions. Faça backup FORA dessa pasta das extensões anteriores Mesa Pirata e Movimento POC. Não apague os backups nem mexa em outras extensões.
+4. Copie Mesa-Pirata-Ponte-0.9.4.ext da pasta extraída para extensions. Deixe somente esta versão da Mesa Pirata ativa. Confira o hash SHA-256 da extensão: f4ae146c9bc9ad2cd2ec5e007c8bb0de31fa0ce935b057d95dd50e341411276b
+5. Abra Abrir-Ponte-Mesa-Pirata.cmd na pasta extraída. Não feche o terminal. No navegador do mesmo PC, abra http://localhost:47841/ e informe a senha do mestre somente ali.
+6. Abra a campanha correta no Fantasy Grounds, marque Mesa Pirata - Ponte com a Forja 0.9.4 na lista de extensões e, no chat, digite /ponte on.
+7. Confira a campanha aberta no FG e digite no painel o código do chat do mestre. Ele confirma somente esta sessão.
+8. Deixe o terminal e painel abertos durante a sessão. Ao terminar, use /ponte off e feche a ponte. Desconecte antes de mudar de campanha.
+
+O painel local utiliza apenas 127.0.0.1; não publique essa porta nem envie senha. Os jogadores usam apenas o site normal.
+A extensão avulsa é para quem já possui o pacote da mesma versão. Para primeira instalação, use o ZIP completo.
+O movimento nativo não garante paredes/terreno/limite de deslocamento; o mestre confere sua legalidade. Teste primeiro uma campanha/fichas fictícias.
+Se necessário desfazer: feche o FG, retire esta extensão e restaure o backup anterior. A versão anterior exige a ponte correspondente.

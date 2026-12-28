@@ -5,7 +5,7 @@ const hash=b=>crypto.createHash('sha256').update(b).digest('hex');
 const WEB_KEYS=new Set(['apiKey','appId','authDomain','databaseURL','projectId','storageBucket','messagingSenderId','measurementId','projectNumber','version']);
 const VENDOR=['app','auth','database','storage'];
 const BRIDGE_FILES=[
- 'Abrir-Ponte-Mesa-Pirata.cmd','naval/fg/ponte.cjs','naval/fg/movimento.cjs','naval/fg/painel.html','naval/fg/painel.js',
+ 'Abrir-Ponte-Mesa-Pirata.cmd','naval/fg/ponte.cjs','naval/fg/campanha.cjs','naval/fg/movimento.cjs','naval/fg/painel.html','naval/fg/painel.js',
  'naval/fg/cena.js','naval/fg/fichas.js','naval/fg/npcs.js','naval/fg-movimento-ui.js',
  'naval/sync.js','naval/room-access.js','naval/recursos.js','naval/acao.js','naval/mestre-regras.js','naval/sheet.js',
  'personagem/ficha-fg.js','catalogo.json','racas.json','poderes.json','equipamentos.json'
@@ -48,7 +48,7 @@ function guide(version,extHash){
   '4. Copie Mesa-Pirata-Ponte-'+version+'.ext da pasta extraída para extensions. Deixe somente esta versão da Mesa Pirata ativa. Confira o hash SHA-256 da extensão: '+extHash,
   '5. Abra Abrir-Ponte-Mesa-Pirata.cmd na pasta extraída. Não feche o terminal. No navegador do mesmo PC, abra http://localhost:47841/ e informe a senha do mestre somente ali.',
   '6. Abra a campanha correta no Fantasy Grounds, marque Mesa Pirata - Ponte com a Forja '+version+' na lista de extensões e, no chat, digite /ponte on.',
-  '7. Verifique o nome da campanha no Fantasy Grounds, digite-o no painel local e confirme Conectar campanha publicada. O FG não informa esse nome automaticamente. A confirmação não vincula fichas por si só.',
+  '7. Confira a campanha aberta no FG e digite no painel o código do chat do mestre. Ele confirma somente esta sessão.',
   '8. Deixe o terminal e painel abertos durante a sessão. Ao terminar, use /ponte off e feche a ponte. Desconecte antes de mudar de campanha.',
   '', 'O painel local utiliza apenas 127.0.0.1; não publique essa porta nem envie senha. Os jogadores usam apenas o site normal.',
   'A extensão avulsa é para quem já possui o pacote da mesma versão. Para primeira instalação, use o ZIP completo.',
@@ -56,8 +56,8 @@ function guide(version,extHash){
   'Se necessário desfazer: feche o FG, retire esta extensão e restaure o backup anterior. A versão anterior exige a ponte correspondente.', ''
  ].join('\r\n'),'utf8');
 }
-function stagePackage({root=path.resolve(__dirname,'../..'),out=path.join(root,'firebase-public')}={}){
- const web=path.join(out,'naval'),file=path.join(web,'firebase-config.js');
+function stagePackage({root=path.resolve(__dirname,'../..'),out=path.join(root,'firebase-public'),web=path.join(out,'naval')}={}){
+ const file=path.join(web,'firebase-config.js');
  if(!fs.existsSync(file))return null;
  const cfg=publicConfig(file);if(!cfg)return null;
  const extRoot=path.join(root,'naval/fg/extension'),xml=fs.readFileSync(path.join(extRoot,'extension.xml')),txt=xml.toString('latin1');

@@ -55,19 +55,25 @@ function sceneCard([id,c]){
  return '<article class="ms-card ms-cena"><div class="ms-cab"><h2>'+esc(c.name)+'</h2><button data-ms="npc" data-id="'+id+'" '+off+'>Novo NPC</button><button data-ms="cena" data-id="'+id+'" '+off+'>Editar cena</button></div><label class="ms-campo">Anotações<textarea id="ms-nota-'+id+'" data-nota="'+id+'" maxlength="5000">'+esc(notes[id]??c.notes??'')+'</textarea></label><div>'+(rows||'<p class="ms-sub">Nenhum NPC nesta cena.</p>')+'</div><button class="ms-main" data-ms="enviar" data-id="'+id+'" '+(n&&online&&!busy?'':'disabled')+'>'+(n?'Enviar '+n+' ao Fantasy Grounds':'Nada para enviar')+'</button></article>';
 }
 // O que os jogadores ja podem escolher na criacao. Quem le e aplica e a tela de criacao.
-function levelCard(){
- const on=data().unlocks?.levelUp===true;
- return '<article class="ms-card ms-libera"><div><strong>Evolução da mesa</strong><small>'+(on?'Liberada para os jogadores':'Bloqueada para os jogadores')+'</small></div><button data-ms="nivel" '+(online&&!busy?'':'disabled')+'>'+(on?'Bloquear Level Up':'Liberar Level Up')+'</button></article>';
+const releases=[
+ ['nivel','levelUp','Liberar Level Up','Evolução dos personagens'],
+ ['libera','arcane','Liberar fontes arcanas / magia','Magia e poderes na criação'],
+ ['racas','races','Liberar outras raças','Por padrão, a criação começa como humano'],
+ ['equipamentos','offEraEquipment','Liberar equipamentos fora de época','Inclui itens modernos e futuristas']
+];
+function unlockCard(){
+ return '<section class="ms-unlocks" aria-label="Liberações da Mesa"><h2>Liberações da Mesa</h2>'+releases.map(([action,key,title,desc])=>{
+  const on=data().unlocks?.[key]===true;
+  return '<article class="ms-card ms-libera"><div><strong>'+title+'</strong><small>'+desc+'</small></div><button type="button" role="switch" aria-label="'+title+'" aria-checked="'+on+'" data-ms="'+action+'" '+(online&&!busy?'':'disabled')+'>'+(on?'Sim':'Não')+'</button></article>';
+ }).join('')+'</section>';
 }
-const freed=()=>data().unlocks?.arcane===true;
-function unlockCard(){const on=freed();return '<article class="ms-card ms-libera"><div><strong>Magia e poderes na criação</strong><small>'+(on?'Liberado para os jogadores':'Fechado para os jogadores')+'</small></div><button data-ms="libera" '+(online&&!busy?'':'disabled')+'>'+(on?'Fechar magia':'Liberar magia')+'</button></article>'}
 function body(){
- const nav='<header class="ms-cabeca"><h1>Painel do mestre</h1><button type="button" data-ms="fichas">Fichas da mesa</button><button type="button" data-ms="permissoes">Permissões</button><div class="ms-abas" role="tablist" aria-label="Área do painel">'+[['mesa','Mesa'],['prep','Preparar']].map(([k,t])=>'<button role="tab" data-ms="aba" data-v="'+k+'" aria-selected="'+(tab===k)+'">'+t+'</button>').join('')+'</div><span class="ms-fg'+(online&&fg==='on'?' on':'')+'" role="status">'+(!online?'Sem conexão com a mesa':fg==='on'?'Ponte Fantasy Grounds conectada':fg==='denied'?'Não foi possível verificar a ponte':fg===null?'Verificando ponte…':'Ponte não conectada nesta sala')+'</span>'+ '<details class="ms-sub ms-fg-ajuda" id="ms-fg-ajuda"><summary id="ms-fg-summary">Conectar Fantasy Grounds · versão 0.9.3</summary><p>No PC Windows do mestre, extraia o pacote ZIP e abra Abrir-Ponte-Mesa-Pirata.cmd. Entre como Mestre, confira a campanha aberta e conecte a ponte local na mesma sala deste site. No Fantasy Grounds, use /ponte on.</p><div class="ms-fg-downloads"><a id="ms-fg-zip" href="/downloads/mesa-pirata-ponte-0.9.3.zip" download>Baixar pacote completo (ZIP)</a><a id="ms-fg-ext" href="/downloads/mesa-pirata-ponte-0.9.3.ext" download>Baixar só extensão (.ext)</a><a id="ms-fg-guia" href="/downloads/guia-ponte-0.9.3.txt" download>Baixar guia de instalação</a><a id="ms-fg-hash" href="/downloads/manifesto-ponte-0.9.3.json" download>Conferir versão e SHA-256</a></div></details>'+'</header>';
+ const nav='<header class="ms-cabeca"><h1>Painel do mestre</h1><button type="button" data-ms="fichas">Fichas da mesa</button><button type="button" data-ms="permissoes">Permissões</button><div class="ms-abas" role="tablist" aria-label="Área do painel">'+[['mesa','Mesa'],['prep','Preparar']].map(([k,t])=>'<button role="tab" data-ms="aba" data-v="'+k+'" aria-selected="'+(tab===k)+'">'+t+'</button>').join('')+'</div><span class="ms-fg'+(online&&fg==='on'?' on':'')+'" role="status">'+(!online?'Sem conexão com a mesa':fg==='on'?'Ponte Fantasy Grounds conectada':fg==='denied'?'Não foi possível verificar a ponte':fg===null?'Verificando ponte…':'Ponte não conectada nesta sala')+'</span>'+ '<details class="ms-sub ms-fg-ajuda" id="ms-fg-ajuda"><summary id="ms-fg-summary">Conectar Fantasy Grounds · versão 0.9.4</summary><p>No PC Windows do mestre, extraia o pacote ZIP e abra Abrir-Ponte-Mesa-Pirata.cmd. Entre como Mestre, confira a campanha aberta e conecte a ponte local na mesma sala deste site. No Fantasy Grounds, use /ponte on e confira a identidade da campanha. Se solicitado, use o código temporário do chat do mestre.</p><div class="ms-fg-downloads"><a id="ms-fg-zip" href="/downloads/mesa-pirata-ponte-0.9.4.zip" download>Baixar pacote completo (ZIP)</a><a id="ms-fg-ext" href="/downloads/mesa-pirata-ponte-0.9.4.ext" download>Baixar só extensão (.ext)</a><a id="ms-fg-guia" href="/downloads/guia-ponte-0.9.4.txt" download>Baixar guia de instalação</a><a id="ms-fg-hash" href="/downloads/manifesto-ponte-0.9.4.json" download>Conferir versão e SHA-256</a></div></details>'+'</header>';
  const feedback=notice?'<div class="ms-feedback" role="alert"><p>'+esc(notice)+'</p><button data-ms="clearnotice">Dispensar</button></div>':'';
  if(tab==='mesa'){const list=people(),off=!online||busy||!list.length;
-  return nav+feedback+'<div class="ms-init-slot" hidden></div><div class="ms-acoes">'+QUICK.map(([k,t])=>'<button data-ms="'+(k==='volta'?'desfazer':'rapida')+'" data-v="'+k+'" '+((k==='volta'?!history.length||!online||busy:off)?'disabled':'')+'>'+icon(k)+'<span>'+t+'</span></button>').join('')+'</div>'+levelCard()+shipCard()+'<section class="ms-mesa" aria-label="Personagens">'+(list.map(playerCard).join('')||'<p class="ms-sub">Nenhum personagem na mesa ainda. Eles aparecem aqui quando o jogador guarda a ficha na conta.</p>')+'</section>'}
- if(refused)return nav+feedback+unlockCard()+'<p class="ms-sub">A área privada do mestre ainda não está liberada no Firebase. Falta publicar as regras novas.</p>';
- return nav+feedback+'<p class="ms-sub ms-nota">Só o mestre vê esta parte. Dá para preparar pelo celular; o que você enviar fica na fila até o Fantasy Grounds abrir no PC.</p>'+unlockCard()+'<div class="ms-prep">'+sorted(scenes).map(sceneCard).join('')+'</div><p><button data-ms="cena" '+(online&&scenes!==null?'':'disabled')+'>Nova cena</button></p>';
+  return nav+feedback+'<div class="ms-init-slot" hidden></div><div class="ms-acoes">'+QUICK.map(([k,t])=>'<button data-ms="'+(k==='volta'?'desfazer':'rapida')+'" data-v="'+k+'" '+((k==='volta'?!history.length||!online||busy:off)?'disabled':'')+'>'+icon(k)+'<span>'+t+'</span></button>').join('')+'</div>'+unlockCard()+shipCard()+'<section class="ms-mesa" aria-label="Personagens">'+(list.map(playerCard).join('')||'<p class="ms-sub">Nenhum personagem na mesa ainda. Eles aparecem aqui quando o jogador guarda a ficha na conta.</p>')+'</section>'}
+ if(refused)return nav+feedback+'<p class="ms-sub">A área privada do mestre ainda não está liberada no Firebase. Falta publicar as regras novas.</p>';
+ return nav+feedback+'<p class="ms-sub ms-nota">Só o mestre vê esta parte. Dá para preparar pelo celular; o que você enviar fica na fila até o Fantasy Grounds abrir no PC.</p><div class="ms-prep">'+sorted(scenes).map(sceneCard).join('')+'</div><p><button data-ms="cena" '+(online&&scenes!==null?'':'disabled')+'>Nova cena</button></p>';
 }
 // So troca a tela quando algo mudou, e devolve o foco e o cursor ao mesmo lugar.
 function drawInitiative(previous){
@@ -152,15 +158,16 @@ const ACT={
  dano(b){const p=players()[b.id],t=info(b.id)?.tough;ask('Dano em '+esc(p.name),'<p>Quanto o dano passou da Resistência'+(t?' ('+esc(t)+')':'')+'?</p>'+radios('n',[[0,'0 a 3: '+(R.read(p,'shaken')?'1 ferimento, porque já está Abalado':'fica Abalado')],[1,'4 a 7: 1 ferimento e Abalado'],[2,'8 a 11: 2 ferimentos e Abalado'],[3,'12 a 15: 3 ferimentos e Abalado']])+'<p class="ms-sub">Pelo ataque no Fantasy Grounds isso já acontece sozinho. Use aqui para queda, fogo e outros perigos.</p>','Aplicar dano',fd=>table('Dano aplicado em '+p.name+'.',[b.id],()=>G.damage(R,Number(fd.get('n')))))},
  viagem(){ask('Fim de viagem','<p>A moral da tripulação cai 1. Em zero, há motim.</p>','Baixar moral',()=>sail('Fim de viagem: moral −1.',s=>{if(!s.morale)return false;s.morale--}))},
  cpcheio(){sail('Pontos de Tripulação recuperados.',(s,all)=>{const x=G.ship(M,P,s,all);if(!x||s.cp>=x.cp)return false;s.cp=x.cp})},
- nivel(){
-  const on=data().unlocks?.levelUp===true,ref=store.db.ref('forjaNaval/rooms/'+store.id+'/unlocks/levelUp');
-  save(on?'Level Up bloqueado.':'Level Up liberado.',async()=>{
+ ...Object.fromEntries(releases.map(([action,key,title])=>[action,()=>{
+  const on=data().unlocks?.[key]===true;
+  const ref=store.db.ref('forjaNaval/rooms/'+store.id+'/unlocks/'+key);
+  const go=()=>save(title+' · '+(on?'Não':'Sim'),async()=>{
    await ref.set(on?null:true);
    return ()=>ref.set(on?true:null);
   });
- },
- libera(){const on=freed(),set=v=>store.db.ref('forjaNaval/rooms/'+store.id+'/unlocks/arcane').set(v||null),go=()=>save(on?'Magia e poderes fechados.':'Magia e poderes liberados.',async()=>{await set(!on);return ()=>set(on)});
-  if(on)return go();ask('Liberar magia e poderes','<p>Todos os jogadores passam a ver e escolher essas opções na criação.</p>','Liberar',go)},
+  if(key==='arcane'&&!on)return ask('Liberar magia e poderes','<p>Todos os jogadores passam a ver e escolher essas opções na criação.</p>','Liberar',go);
+  go();
+ }])),
  cena(b){sceneForm(b.id)},npc(b){npcForm(b.id,b.n)},
  retry(b){const n=scenes?.[b.id]?.npcs?.[b.n];if(!n||!delayed(n))return;const origin=store,attempt=n.go;ask('Tentar novamente','<p>Confira o encontro no Fantasy Grounds antes de repetir. O NPC será reenviado com sua chave original. Assim o Fantasy Grounds reconhece uma importação já concluída nesta campanha.</p>','Reenviar NPC',()=>run('Novo envio solicitado. Aguarde a confirmação.',async()=>{if(store!==origin||fg!=='on')return 'A ponte mudou ou está desconectada. Confira a conexão.';const ref=area('/scenes/'+b.id+'/npcs/'+b.n),result=await ref.transaction(current=>current?.go===attempt&&!current.made?{...current,go:store.stamp}:undefined,undefined,false);if(!result.committed)return 'A fila mudou. Confira o estado atual antes de tentar novamente.';return ''},{successWithoutUndo:true}))},
  apagacena(b){dlg.close();const old=scenes[b.id];clearTimeout(timers[b.id]);delete notes[b.id];save('Cena excluída: '+old.name+'.',async()=>{const ref=area('/scenes/'+b.id);await ref.remove();return ()=>ref.set(old)})},

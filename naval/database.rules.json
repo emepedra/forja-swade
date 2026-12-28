@@ -213,6 +213,12 @@
             "levelUp": {
               ".validate": "newData.val() === true"
             },
+            "races": {
+              ".validate": "newData.val() === true"
+            },
+            "offEraEquipment": {
+              ".validate": "newData.val() === true"
+            },
             "arcane": {
               ".validate": "newData.val() === true"
             },

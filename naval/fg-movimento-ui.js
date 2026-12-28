@@ -62,7 +62,7 @@ function mount(root,source){
  function draw(){
   check.checked=false;x.value=y.value='';
   controls.hidden=!state;
-  if(!state){info.textContent='Aguardando mapa e extensão 0.9.3. Use /ponte on.';buttons();return}
+  if(!state){info.textContent='Aguardando mapa e extensão 0.9.4. Use /ponte on.';buttons();return}
   const {tokens,maps}=state;
   const ctKey=t=>{const p=/combatantgroups\.([^.]+)\.combatants\.([^.]+)$/.exec(t.ct);return p?p[1]+'/'+p[2]:t.ct};
   const title=t=>(t.pc?'PJ ':'NPC ')+(t.name||'Combatente')+' · '+ctKey(t);

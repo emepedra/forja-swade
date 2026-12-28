@@ -92,14 +92,16 @@ async function test(br,width,height){
  await click('[data-ms=npc]:not([data-n])');
  await shot('npc');
  await click('#mestreJanela [data-ms=fecha]');
+ await click('[data-v=mesa]');
+ assert.equal(await loc('.ms-unlocks [role=switch]').count(),4);
  await click('[data-ms=libera]');
  await click('#mestreJanela [data-ms=fecha]');
  assert.deepEqual(await page.evaluate(()=>writes),[]);
  await click('[data-ms=libera]');
  await click('#mestreJanela .ms-main');
- await page.getByText('Liberado para os jogadores',{exact:true}).waitFor();
+ await loc('[data-ms=libera][aria-checked=true]').waitFor();
  await click('[data-ms=libera]');
- await page.getByText('Fechado para os jogadores',{exact:true}).waitFor();
+ await loc('[data-ms=libera][aria-checked=false]').waitFor();
  const key='forjaNaval/rooms/mock/unlocks/arcane';
  assert.deepEqual(await page.evaluate(()=>writes),[[key,true],[key,null]]);
  await page.evaluate(()=>ForjaMestre.attach(mock,false));

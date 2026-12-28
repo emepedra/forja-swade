@@ -19,8 +19,14 @@ async function bridge(t){
  const fg=p=>new Promise((ok,no)=>require('node:http').get(origin.replace('localhost','127.0.0.1')+p,r=>{
   let body='';r.on('data',d=>body+=d);r.on('end',()=>r.statusCode===200?ok(body):no(Error('FG HTTP '+r.statusCode)));
  }).on('error',no));
- const post=(p,q,id='',site=origin)=>fetch(origin+p,{method:'POST',headers:{Origin:site,'Content-Type':'application/json','X-MP-Painel':id},body:JSON.stringify(q)});
- const stream=await get('/eventos'),reader=stream.body.pipeThrough(new TextDecoderStream()).getReader();
+ let attempt='';
+ const post=(p,q,id='',site=origin)=>fetch(origin+p,{method:'POST',headers:{Origin:site,'Content-Type':'application/json','X-MP-Painel':id,'X-MP-Campaign':attempt},body:JSON.stringify(q)});
+ a.deepEqual(await get('/presenca').then(r=>r.json()),{fg:false});
+ const sid=(await fg('/fg/sync?hello=1')).split('~')[1];
+ attempt=(await (await post('/campanha/iniciar',{})).json()).attempt;
+ const code=(await fg('/fg/sync?sid='+sid)).split('~')[1];
+ const {once}=await (await post('/campanha/confirmar',{code})).json();
+ const stream=await get('/eventos?once='+once),reader=stream.body.pipeThrough(new TextDecoderStream()).getReader();
  t.after(()=>reader.cancel().catch(()=>{}));
  let buffer='';
  async function next(){
@@ -30,12 +36,11 @@ async function bridge(t){
    const {value,done}=await reader.read();a.ok(!done);buffer+=value;
   }
  }
- return {fg,get,post,next};
+ return {fg:p=>fg(p+'&sid='+sid),get,post,next};
 }
 test('painel e FG na mesma porta, movimento único, ACK correlacionado e origem', {timeout:5000},async t=>{
  const {fg,get,post,next}=await bridge(t);
  const presence=()=>get('/presenca').then(r=>r.json());
- a.deepEqual(await presence(),{fg:false});
  a.equal((await get('/fg-movimento-ui.js')).status,200);
  a.equal((await post('/painel-movimento',{})).status,403);
  a.equal((await get('/movimento/status')).status,403);

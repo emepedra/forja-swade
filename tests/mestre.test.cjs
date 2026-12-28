@@ -44,7 +44,8 @@ test('NPCs em massa nascem uma vez no FG, com o encontro da cena',lua,async t=>{
  const m=await table(t),w=FG.world(m.port,[['id-1','Ana',0]]);w.command('on');const turns=async n=>{for(let i=0;i<n;i++)await w.turn()};
  const lines=[line(K('a')),line(K('b'),{name:'Capitão',wild:true,count:1,skills:''})];a.equal(await m.post('/npcs',{lines}),200);
  // Resposta perdida e campanha recarregada: a mesma linha volta e nada duplica.
- await w.turn({drop:true});w.retry();await turns(2);a.deepEqual(m.made.sort(),[K('a'),K('b')]);
+ a.equal(await w.turn(),'mesapirata4;teste'); // negociação sem dados antes do primeiro lote
+ a.match(await w.turn({drop:true}),/P~/);w.retry();a.equal(await w.turn(),'mesapirata4;teste');await turns(2);a.deepEqual(m.made.sort(),[K('a'),K('b')]);
  const n=p=>w.eval(`(DB.getValue('npc.id-00001.${p}') or '')`);a.equal(n('name'),npc.name);a.deepEqual([n('parry'),n('toughness'),n('pace'),n('wildcard')],[6,6,6,0]);a.equal(w.eval("DB.getValue('npc.id-00001.vigor')[1]"),'d8');
  a.deepEqual([n('skills.id-00001.name'),n('skills.id-00001.skillmod'),n('skills.id-00003.name')],['Fighting',1,'Rezar alto']);a.equal(w.eval("DB.getValue('npc.id-00002.wildcard')"),1);
  const e=p=>w.eval(`(DB.getValue('combat.id-00001.${p}') or '')`);a.equal(e('name'),'Cais; "norte" ~1');a.deepEqual([e('actorlist.id-00001.count'),e('actorlist.id-00002.count')],[6,1]);a.equal(w.eval("select(2,DB.getValue('combat.id-00001.actorlist.id-00002.link'))"),'npc.id-00002');

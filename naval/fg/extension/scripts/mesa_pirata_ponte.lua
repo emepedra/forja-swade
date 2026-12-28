@@ -255,16 +255,41 @@ local function receive(sText)
 	end
 end
 
-ask = function(nMine)
+-- Somente nesta execucao de /ponte on. Nunca gravar na ficha nem no vinculo.
+local sSession, sShown, bMoving, bReleased;
+local function movement(enabled)
+	if enabled == bMoving then return; end
+	bMoving = enabled;
+	if not MesaPirataMovimento then return; end
+	if enabled then MesaPirataMovimento.start(sSession); else MesaPirataMovimento.stop(); end
+end
+
+local function disconnect()
+	local old = sSession;
+	bOn = false;
+	nRun = nRun + 1;
+	sSession, sShown, aParts, bReleased = nil, nil, {}, false;
+	movement(false);
+	if old then
+		MesaPirataNpc.confirmed();
+		-- Fechamento pode perder a chamada. A ponte tambem expira por inatividade.
+		pcall(Interface.openURL, HOST .. "off?sid=" .. old, function() end);
+	end
+end
+
+ask = function(nMine, bHello)
 	nAsked = os.time();
 	local sPart = table.remove(aParts, 1);
 	local sAsk = sPart;
-	if not sAsk then
+	if bHello then sAsk = "sync?hello=1";
+	elseif sSession and not bReleased then sAsk = "sync?aguarda=1";
+	elseif not sAsk then
 		local sScene = MesaPirataAcao.scene();
 		sAsk = "sync?c=" .. (sScene ~= "" and MesaPirataFicha.hash(sScene) or "") .. "&p=" .. MesaPirataNpc.done() .. "&f=" .. pack();
 	end
+	if sSession then sAsk = sAsk .. "&sid=" .. sSession; end
 	Interface.openURL(HOST .. sAsk, function(...)
-		if not bOn or nMine ~= nRun then
+		if not bOn or nMine ~= nRun or not Session.IsHost then
 			return;
 		end
 		local sText = nil;
@@ -275,12 +300,28 @@ ask = function(nMine)
 				break;
 			end
 		end
-		if not sText then
-			bOn = false;
-			say("A ponte respondeu num formato inesperado. Parei.");
+		local id = sText and sText:match("^mesapirata4;sessao~([0-9a-f]+)$");
+		local code = sText and sText:match("^mesapirata4;codigo~(%d+)$");
+		if bHello and id and #id == 32 then
+			sSession = id;
+		elseif bHello and sText == "mesapirata4;teste" then
+			movement(true);
+		elseif sSession and sText == "mesapirata4;liberado" then
+			bReleased = true;
+		elseif sSession and code and #code == 8 then
+			movement(false);
+			if code ~= sShown then
+				sShown = code;
+				say("Confira a campanha aberta. Codigo temporario para o painel do mestre: " .. code);
+			end
+		elseif not sText or sText == "mesapirata4;fim" or sText:match("^mesapirata4;sessao") or sText:match("^mesapirata4;codigo") then
+			disconnect();
+			say("Sessao encerrada. Confira a ponte e digite /ponte on novamente.");
 			return;
-		end
-		if not sPart then
+		elseif sSession and not bReleased then
+			if sText ~= "mesapirata4;espera" then disconnect(); return; end
+		elseif not sPart then
+			movement(not sSession or sText:match("^mesapirata4;pronto") ~= nil);
 			MesaPirataNpc.confirmed();
 			receive(sText);
 		end
@@ -289,12 +330,11 @@ ask = function(nMine)
 end
 
 local function start()
-	nRun = nRun + 1;
+	disconnect();
+	if not Session.IsHost then return; end
 	bOn = true;
 	bWaiting = false;
-	aParts = {};
-	ask(nRun);
-	if MesaPirataMovimento then MesaPirataMovimento.start(); end
+	ask(nRun, true);
 end
 
 -- Sem resposta o FG nao avisa. Uma mudanca de recurso retoma a conversa parada.
@@ -337,14 +377,13 @@ end
 
 -- /ponte on | off | campos
 function onCommand(sCommand, sParams)
+	if not Session.IsHost then return; end
 	local s = (sParams or ""):match("^%s*(.-)%s*$");
 	if s == "on" then
 		start();
 		say("Ponte ligada.");
 	elseif s == "off" then
-		bOn = false;
-		nRun = nRun + 1;
-		if MesaPirataMovimento then MesaPirataMovimento.stop(); end
+		disconnect();
 		say("Ponte desligada.");
 	elseif s == "campos" then
 		showFields();
@@ -354,6 +393,7 @@ function onCommand(sCommand, sParams)
 end
 
 function onInit()
+	if bOn then disconnect(); end
 	if Session.IsHost then
 		MesaPirataBenes.benesInit();
 		Comm.registerSlashHandler("ponte", onCommand);
@@ -366,8 +406,7 @@ function onInit()
 end
 
 function onClose()
-	bOn = false;
-	if MesaPirataMovimento then MesaPirataMovimento.stop(); end
+	disconnect();
 	if Session.IsHost then
 		for _, tField in ipairs(FIELDS) do
 			if tField.path then
