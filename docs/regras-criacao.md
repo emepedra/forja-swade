@@ -58,6 +58,10 @@ R.newErrors(antes, depois); // só os erros criados ou agravados
 - Pobreza é incompatível com Rico e Podre de Rico. A Forja já fazia assim; o livro não diz.
 
 
+### Raça na primeira versão (decisão de Pedra, 28/12/2026)
+
+**Requisito pendente de implementação da Mesa Pirata.** Na criação inicial, todos os personagens novos começam automaticamente como Humanos, com os benefícios normais da raça. Não exibir seletor, cartões, lista, busca, etapa de escolha ou botão de alteração de raça em nenhum modo de criação para o jogador; a primeira etapa contém nome e conceito. O verificador deve impedir novas seleções de outras raças nessa versão da mesa. Não eliminar dados ou opções já gravadas em fichas existentes nem alterar as regras padrão do livro fora dessa configuração. Uma futura abertura de outras raças será objeto de decisão separada.
+
 ### Disponibilidade de conteúdo por fase da mesa (decisão de Pedra)
 
 **Requisito pendente de implementação, específico da Mesa Pirata, não do livro-base.** Na fase inicial, Antecedente Arcano não está disponível para criação de personagem. O jogador não deve sequer encontrá-lo no catálogo, no mapa, na busca, nas recomendações ou na criação guiada; o mesmo vale para todo conteúdo que dependa direta ou transitivamente dele (origens arcanas, poderes, vantagens e perícias exclusivamente arcanas). Não basta desabilitar a compra ou marcar os nós como indisponíveis. Conteúdo independente, como a perícia Curar, continua normalmente acessível.
