@@ -8,6 +8,7 @@ Instruções para Codex, Claude e Agy (Antigravity). Pedra alterna entre os trê
 2. Leia [docs/plano-mesa-pirata.md](docs/plano-mesa-pirata.md): ordem, estado e próximo passo de cada item.
 3. Veja os [pull requests abertos](https://github.com/emepedra/forja-swade/pulls). Cada um reserva um item e os arquivos dele.
 4. Decisões de produto estão em [docs/historico-mesa-pirata.md](docs/historico-mesa-pirata.md). Leia o aviso no topo antes de citar qualquer trecho.
+5. Protótipos aprovados e referências de tela estão em [docs/prototipos/](docs/prototipos/LEIA-ME.md), com o que já virou código e o que ainda não.
 
 ## Como pegar e devolver um item
 
