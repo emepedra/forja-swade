@@ -42,12 +42,12 @@ function createDb({databaseURL,apiKey,mint,fetcher=globalThis.fetch,now=Date.now
  }
  const read=(path,etag=false)=>{
   const list=['ownerLinkUid','profileMasterPassword','profileAuth/directory'];
-  if(path==='profileAuth'&&etag)return call(path,{write:true,etag:true});
+  if((path==='profileAuth'||path==='profileMasterPassword')&&etag)return call(path,{write:true,etag:true});
   if(list.includes(path)||/^profileAuth\/records\/mp-link-[a-f0-9]{32}$/.test(path)||/^access\/mp-link-[a-f0-9]{32}$/.test(path))return call(path);
   throw Error('read path denied');
  };
  const cas=async(path,tag,value)=>{
-  if(path!=='profileAuth'||typeof tag!=='string'||!tag)throw Error('write path denied');
+  if(!['profileAuth','profileMasterPassword'].includes(path)||typeof tag!=='string'||!tag)throw Error('write path denied');
   const r=await call(path,{write:true,method:'PUT',body:value,ifMatch:tag});return !r.conflict;
  };
  const finalize=async id=>{

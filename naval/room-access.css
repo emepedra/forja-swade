@@ -4,7 +4,7 @@
 .room-access-profiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
 .room-access-master{display:grid;gap:5px;text-align:center;border:1px solid var(--line,#42505d);padding:9px;border-radius:8px;background:var(--panel2,#182a38)}
 .room-profile-master,.room-profile-button,.room-new-player{width:100%;min-height:44px;overflow-wrap:anywhere}.room-new-player{background:var(--panel2,#182a38)}
-.room-access-form{display:grid;gap:10px;min-width:0;text-align:left}.room-access-field{display:grid;gap:5px;min-width:0}.room-access-field input{min-width:0;width:100%;box-sizing:border-box;padding:10px;border:1px solid var(--line,#435267);border-radius:6px;background:var(--bg,#0a1118);color:var(--text,#ebf2f5)}
+.room-access-form{display:grid;gap:10px;min-width:0;text-align:left}.room-access-field{display:grid;gap:5px;min-width:0}.room-access-field input{min-width:0;width:100%;box-sizing:border-box;padding:10px;border:1px solid var(--line,#435267);border-radius:6px;background:var(--bg,#0a1118);color:var(--text,#ebf2f5)}.room-access-field input::placeholder{color:var(--muted,#aab5c0);opacity:1}.room-access-field input::placeholder{color:var(--muted,#aab5c0);opacity:1}
 .room-access-dialog{max-width:min(480px,94vw);width:94vw;padding:20px}.room-access-status{min-height:1.2em;font-size:14px}
 .room-secondary{min-height:40px}.room-access-caption,.room-access-master small{color:var(--muted,#aab5c0)}
 #pirateLoginActions .room-access-gate button:focus-visible,.room-access-dialog button:focus-visible,.room-access-field input:focus-visible{outline:2px solid var(--gold,#dfb963);outline-offset:2px}

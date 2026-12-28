@@ -88,6 +88,15 @@ async function protect(body,u,s){
  const changed=await s.setPasswordCAS(u.uid,row.passwordHash??null,next);
  return changed?{status:200,ok:true}:{status:409,error:'profile_changed'};
 }
+async function alterMasterPassword(body,u,s){
+ if(!validSession(u)||!ownerUid(u.uid)||u.uid!==await s.readOwner())return {status:403,error:'request_denied'};
+ if(!only(body,['senha','senhaAtual'])||!validPassword(body.senha)||!validPassword(body.senhaAtual))return {status:400,error:'invalid_password'};
+ const old=await s.readMasterHash();
+ if(!await verifyPassword(body.senhaAtual,old))return {status:401,error:'invalid_credentials'};
+ const next=await hashPassword(body.senha);
+ if(u.uid!==await s.readOwner())return {status:403,error:'request_denied'};
+ return await s.setMasterPasswordCAS(u.uid,old,next)?{status:200,ok:true}:{status:409,error:'profile_changed'};
+}
 async function rename(body,u,s){
  if(!validSession(u)||u.uid!==await s.readOwner()||!ownerUid(u.uid))return {status:403,error:'request_denied'};
  if(!only(body,['perfil','nome'])||!UID.test(body.perfil))return {status:400,error:'invalid_request'};
@@ -103,4 +112,4 @@ async function resetPassword(body,u,s){
  if(!obj(row)||row.uid!==body.perfil||row.role!=='player')return {status:404,error:'profile_missing'};
  return await s.setPasswordCAS(body.perfil,row.passwordHash??null,null)?{status:200,ok:true}:{status:409,error:'profile_changed'};
 }
-module.exports={UID,MASTER,nameInput,validPassword,hashPassword,verifyPassword,ownerUid,publicProfiles,allowedPlayer,login,createPlayer,validSession,protect,rename,resetPassword};
+module.exports={UID,MASTER,nameInput,validPassword,hashPassword,verifyPassword,ownerUid,publicProfiles,allowedPlayer,login,createPlayer,validSession,protect,alterMasterPassword,rename,resetPassword};

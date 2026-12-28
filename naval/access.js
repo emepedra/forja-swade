@@ -7,7 +7,7 @@ function ensureUI(){
  if($('pirateLogin'))return;
  const gate=document.createElement('section');gate.id='pirateLogin';gate.hidden=true;gate.innerHTML='<div class="pirate-login-card"><h1>🏴‍☠️ MESA PIRATA AGGHHHH</h1><h2 id="pirateLoginTitle">Acesso à mesa</h2><p id="pirateLoginText"></p><div id="pirateLoginActions"></div><p id="pirateLoginStatus" role="status"></p></div>';document.body.append(gate);
  let nav=$('tabNavios').parentElement,b=document.createElement('button');b.id='pirateAccessButton';b.hidden=true;b.textContent='Permissões';b.onclick=openAdmin;nav.append(b);
- const passwordButton=document.createElement('button');passwordButton.id='piratePasswordButton';passwordButton.hidden=true;passwordButton.textContent='Senha';passwordButton.onclick=()=>roomClient&&ForjaRoomAccess.openPassword({client:roomClient});nav.append(passwordButton);
+ const passwordButton=document.createElement('button');passwordButton.id='piratePasswordButton';passwordButton.hidden=true;passwordButton.textContent='Senha';passwordButton.onclick=()=>roomClient&&ForjaRoomAccess.openPassword({client:roomClient,owner});nav.append(passwordButton);
  const out=document.createElement('button');out.id='pirateSignOut';out.hidden=true;out.textContent='Sair';out.onclick=()=>session?.auth.signOut();nav.append(out);
  const d=document.createElement('dialog');d.id='pirateAdmin';d.innerHTML='<div class="dialog-top"><h2>Permissões da mesa</h2><button id="pirateAdminClose" aria-label="Fechar">×</button></div><p>Administre os perfis da mesa. Remover a senha de um jogador torna seu perfil aberto; nenhuma senha pode ser consultada. Revogar acesso bloqueia a ficha compartilhada.</p><div id="pirateAdminRows"></div><p id="pirateAdminStatus" role="status"></p>';
  document.body.append(d);$('pirateAdminClose').onclick=()=>d.close();d.addEventListener('close',()=>{modalOff?.();modalOff=null});
@@ -20,7 +20,7 @@ function gate(title='Acesso à mesa',text='Escolha seu perfil ou crie um novo jo
  lock(title,text,[...(session?.auth.currentUser?[['Sair',()=>session.auth.signOut()]]:[])],msg);
  if(roomClient){const mount=document.createElement('div');mount.className='room-access-mount';$('pirateLoginActions').prepend(mount);ForjaRoomAccess.mount(mount,{client:roomClient,status:$('pirateLoginStatus')})}
 }
-function unlock(){document.body.classList.remove('pirate-auth-locked');$('pirateLogin').hidden=true;$('pirateAccessButton').hidden=!(owner||role==='manager');$('pirateSignOut').hidden=false;$('piratePasswordButton').hidden=owner||role!=='player'}
+function unlock(){document.body.classList.remove('pirate-auth-locked');$('pirateLogin').hidden=true;$('pirateAccessButton').hidden=!(owner||role==='manager');$('pirateSignOut').hidden=false;$('piratePasswordButton').hidden=!owner&&role!=='player';$('piratePasswordButton').textContent=owner?'Alterar senha':'Senha'}
 async function evaluateAccess(u,snapshot,gen,serial){
  if(gen!==generation||serial!==grantSerial)return;const nextRole=snapshot?.val()?.role||null;let nextOwner=false;
  try{nextOwner=(await session.db.ref('forjaNaval/ownerReady').once('value')).val()===true}catch{}if(gen!==generation||serial!==grantSerial)return;role=nextRole;owner=nextOwner;

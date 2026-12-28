@@ -54,5 +54,94 @@ body[data-tema-mesa=true][data-tema=fantasia] .pirata-fullscreen-toolbar{backgro
 #criacao .forja-portrait-control{background:#f5e3be;border:2px solid #a98349;border-radius:9px;padding:10px;margin:8px 0;box-shadow:inset 0 0 0 2px #fff0cc}
 #criacao .forja-portrait-control .forja-portrait-avatar{border:3px solid #966a37;background:#dfc28c;color:#4e3520}
 #emJogo.ej-fiel .forja-portrait-button{min-height:44px;margin-top:6px}
-#emJogo.ej-fiel .forja-portrait-status{font:12px system-ui,sans-serif;margin:4px 0;color:#513d26;overflow-wrap:anywhere}
+#emJogo.ej-fiel .forja-portrait-status{font:12px system-ui,sans-serif;margin:4px 0;color:#473521;overflow-wrap:anywhere}
+
+/* Contraste pontual de rodapé, labels, placeholders e status no tema náutico. */
+body[data-tema-mesa=true] > .foot,
+body[data-tema-mesa=true] > footer { color:#3a2b1d; background:#eee1c5; border-top:1px solid #9e7d49; opacity:1; }
+body[data-tema-mesa=true] #criacao .criacao-passos button[aria-current],
+body[data-tema-mesa=true] #criacao button.primary { background-color:#15565a; color:#fff2d4; }
+body[data-tema-mesa=true] #criacao .criacao-passos button[aria-current] b { color:#fff2d4; border-color:#fff2d4; }
+body[data-tema-mesa=true] #criacao .trilha-ribbon { background-color:#0f454a; }
+body[data-tema-mesa=true] #criacao .trilha-ribbon span { color:#fff2ce; }
+body[data-tema-mesa=true] #criacaoConta { color:#463420; }
+body[data-tema-mesa=true] :is(#criacao,#navalPanel,#mestrePanel,#emJogo,dialog) :is(input,textarea)::placeholder { color:#5c4a36; opacity:1; }
+body[data-tema-mesa=true] :is(#criacao,#navalPanel,#mestrePanel) label { color:#352617; }
+body[data-tema-mesa=true] #criacao .ficha-conta,
+body[data-tema-mesa=true] #emJogo .ficha-conta { color:#4b3a27; }
+body[data-tema-mesa=true] #criacao .ficha-conta strong,
+body[data-tema-mesa=true] #emJogo .ficha-conta strong { color:#2f2214; }
+body[data-tema-mesa=true] #criacao .ficha-conta.alerta span,
+body[data-tema-mesa=true] #emJogo .ficha-conta.alerta span { color:#7c3a14; }
+
+/* Gate e diálogos de acesso: paleta opaca AA, sem efeitos de bottom-sheet em desktop. */
+body.pirate-auth-locked { height:100dvh; min-height:100dvh; overflow:hidden; }
+body.pirate-auth-locked > #pirateLogin:not([hidden]) {
+ position:fixed !important; inset:0 !important; width:100%; height:100dvh;
+ display:flex !important; flex-direction:column; align-items:center; justify-content:flex-start;
+ overflow-y:auto; overscroll-behavior:contain; padding:clamp(18px,4vw,44px);
+ transform:none !important; translate:none !important; animation:none !important; transition:none !important;
+ box-sizing:border-box; background:linear-gradient(180deg,#c9ad81b0,#4d3926b0),url("assets-gemini/H01-fundo-tabuas-horizontal.jpg") center/cover !important; background-color:#b29568; color-scheme:light;
+}
+body.pirate-auth-locked > #pirateLogin .pirate-login-card {
+ position:relative !important; inset:auto !important; flex:0 0 auto; min-width:0; min-height:0;
+ width:min(100%,560px); max-width:560px; height:auto; max-height:none; margin:auto;
+ padding:clamp(22px,3vw,34px); border:2px solid #8b6837;
+ background:#f5e6c7 !important; color:#302414;
+ transform:none !important; translate:none !important; animation:none !important; transition:none !important;
+ border-radius:13px; box-shadow:0 8px 34px #382b1a91; text-align:center;
+}
+#pirateLogin .pirate-login-card h1 { color:#302414; font-size:clamp(20px,3vw,27px); line-height:1.25; margin:0 0 16px; text-shadow:none; overflow-wrap:anywhere; }
+#pirateLogin .pirate-login-card h2, #pirateLogin .room-access-heading { color:#302414; font-size:20px; line-height:1.25; letter-spacing:0; text-transform:none; margin:0 0 4px; }
+#pirateLogin .pirate-login-card p, #pirateLogin .room-access-caption, #pirateLogin .room-access-master small { color:#4b3a27; line-height:1.45; font-size:15px; opacity:1; }
+#pirateLogin #pirateLoginText { margin:6px 0 12px; }
+#pirateLogin #pirateLoginActions { display:block; margin-top:12px; }
+#pirateLogin #pirateLoginActions > button { margin-top:10px; width:100%; }
+#pirateLogin .room-access-gate { gap:12px; text-align:left; }
+#pirateLogin .room-access-master { background:#e4cfa6; color:#302414; padding:12px; border:1px solid #98713b; }
+#pirateLogin .room-access-profiles { grid-template-columns:repeat(2,minmax(0,1fr)); }
+#pirateLogin #pirateLoginActions button, .room-access-dialog button {
+ color:#2e2213; background:#fef3d9; border:1px solid #76552b; font-size:15px; font-weight:700;
+ min-height:44px; padding:10px 14px; text-shadow:none; box-shadow:none; opacity:1; white-space:normal;
+}
+#pirateLogin #pirateLoginActions button.primary, #pirateLogin #pirateLoginActions .room-profile-master,
+.room-access-dialog button.primary { background:#164c4d; color:#fff5df; border:2px solid #153b3d; }
+#pirateLogin #pirateLoginActions button:not(:disabled):hover, .room-access-dialog button:not(:disabled):hover {
+ border-color:#3d2916; box-shadow:0 0 0 2px #806031;
+}
+#pirateLogin #pirateLoginActions button:disabled, .room-access-dialog button:disabled,
+#pirateLogin input:disabled, .room-access-dialog input:disabled { opacity:1; background:#d9c7aa; color:#493b2b; border-color:#8a7152; cursor:not-allowed; }
+#pirateLogin .room-access-field, .room-access-dialog .room-access-field { color:#302414; font-size:15px; font-weight:650; margin-top:0; }
+#pirateLogin .room-access-field input, .room-access-dialog .room-access-field input {
+ background:#fff9eb; color:#302414; border:1px solid #76552b; min-height:46px; font-size:16px;
+ padding:10px 12px; width:100%; color-scheme:light; caret-color:#302414;
+}
+#pirateLogin .room-access-field input::placeholder, .room-access-dialog .room-access-field input::placeholder { color:#5c4a36; opacity:1; }
+#pirateLogin #pirateLoginActions button:focus-visible, #pirateLogin input:focus-visible,
+.room-access-dialog button:focus-visible, .room-access-dialog input:focus-visible {
+ outline:3px solid #0b5356; outline-offset:3px; border-color:#0b5356; box-shadow:none;
+}
+#pirateLogin #pirateLoginStatus, .room-access-dialog .room-access-status {
+ color:#81231e; background:#fff1e1; border:1px solid #a66d63; border-radius:6px;
+ font-size:15px; line-height:1.5; font-weight:650; padding:9px 12px; margin:12px 0 0; overflow-wrap:anywhere;
+}
+#pirateLogin #pirateLoginStatus:empty, .room-access-dialog .room-access-status:empty { display:none; }
+dialog.room-access-dialog[open] {
+ position:fixed !important; inset:0 !important; width:min(500px,calc(100vw - 28px)); max-width:none;
+ max-height:calc(100dvh - 28px); height:max-content; margin:auto; overflow:auto; padding:22px;
+ color:#302414; background:#f5e6c7 !important; color-scheme:light; border:2px solid #8b6837; border-radius:13px;
+ transform:none !important; translate:none !important; animation:none !important; transition:none !important;
+}
+.room-access-dialog h2, .room-access-dialog p, .room-access-dialog .dialog-top h2 { color:#302414; text-shadow:none; }
+.room-access-dialog p { font-size:15px; line-height:1.5; }
+.room-access-dialog::backdrop { background:#201810bb; }
+@media(max-width:600px) {
+ body.pirate-auth-locked > #pirateLogin:not([hidden]) { padding:16px max(12px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left)); }
+ body.pirate-auth-locked > #pirateLogin .pirate-login-card { width:100%; padding:20px 17px; border-radius:11px; }
+ #pirateLogin .pirate-login-card h1 { font-size:21px; }
+ #pirateLogin .room-access-heading { font-size:18px; }
+ dialog.room-access-dialog[open] { max-height:calc(100dvh - 24px); padding:16px; }
+}
+@media(max-width:350px) { #pirateLogin .room-access-profiles { grid-template-columns:minmax(0,1fr); } }
+
 

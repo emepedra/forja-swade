@@ -103,3 +103,10 @@ Decisão de Pedra: avaliar e distribuir adequadamente as funções entre os agen
 ## D-041 - Visual náutico e retrato persistente (28/12/2026)
 
 Pedra solicitou publicar a identidade visual fiel às prévias, compactar cabeçalhos e adicionar/trocar retrato já na criação, com armazenamento no backend e recuperação ao entrar em outro aparelho. Fase histórica/fantástica controlada pela autorização real da mesa, não por botão de demonstração. Cordas ligam apenas pré-requisitos verdadeiros; o foco e as metas permanecem funcionais. A extensão única e a expansão ancorada dos cartões de Mestre permanecem em revisão separada. [Visual](visual-nautico-0.10.3.md) e [retrato](retrato-personagem.md).
+## D-042 — Acabamento visual 0.10.4 (28/12/2026)
+
+Autoridade: pedidos explícitos de Pedra para corrigir o login desktop, contraste e grade ancorada de Mestre; escopo de integração visual aprovado, preservando estética, funções e dados. Estado: publicado em 0.10.4, sem implantar novos achados da auditoria. Login centrado e AA, contrastes pontuais, grade Mestre inicialmente fechada em 3/2/1 colunas com ancoragem/FLIP 250 ms, modais legados com 100 ms e fechamento seguro. Fontes: [publicação 0.10.4](publicacao-0.10.4.md), [frente Agy](cli-agy-visual.md), T-033. A extensão FG 0.9.1 segue em outra frente.
+
+## D-043 — Alterar senha do Mestre no app (28/12/2026)
+
+Autoridade: pedido de Pedra para permitir troca da senha pelo próprio Mestre. Implementado/publicado em 0.10.4: autenticação owner, senha atual válida e confirmação da nova, backend com CAS e rate limit, alteração apenas do hash da própria conta Mestre pelo escritor técnico; nenhuma senha/UID real em logs ou Git. Sem reset de dados e sem ampliar permissões a jogadores ou outros apps. [Entrada por perfil](entrada-perfis-mesa-pirata.md), [publicação](publicacao-0.10.4.md), T-033.

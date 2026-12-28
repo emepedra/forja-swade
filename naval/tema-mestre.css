@@ -42,7 +42,7 @@
 :is(#mestrePanel,#mestreJanela,#pirateAdmin) :focus-visible{outline:3px solid #00626e;outline-offset:2px}
 :is(#mestrePanel,#mestreJanela,#pirateAdmin) button.ms-main,
 #mestrePanel .ms-abas [aria-selected=true]{
- color:#fff2cf;background:linear-gradient(#19717b,#074a55);border:2px solid #bd8a38;
+ color:#fff2cf;background-color:#074a55;background-image:linear-gradient(#19717b,#074a55);border:2px solid #bd8a38;
  box-shadow:0 2px 3px #1b110c77,inset 0 0 0 1px #e1b964;
 }
 #mestrePanel .ms-acoes{
@@ -107,6 +107,7 @@
 :is(#mestrePanel,#mestreJanela,#pirateAdmin) :is(input[type=text],input[type=number],select,textarea){
  background:#fff1d3;color:#372818;border-color:#9b7548;
 }
+:is(#mestrePanel,#mestreJanela,#pirateAdmin) :is(input,textarea)::placeholder{color:#5c4a36;opacity:1}
 :is(#mestrePanel,#mestreJanela) :is(input[type=checkbox],input[type=radio]){accent-color:#11626e}
 :is(#mestreJanela,#pirateAdmin){
  background-color:#f4e2ba;background-image:var(--ms-paper);background-size:398% 224%;background-position:4.7% 10%;
@@ -127,8 +128,7 @@
  #mestrePanel .ms-wrap:has(.ms-acoes) .ms-acoes{grid-column:2;grid-row:2;grid-template-columns:repeat(3,minmax(0,1fr));margin:0}
  #mestrePanel .ms-wrap:has(.ms-acoes) .ms-acoes button{flex-direction:column}
  #mestrePanel .ms-wrap:has(.ms-acoes) .ms-navio{grid-column:2;grid-row:3;margin:0}
- #mestrePanel .ms-wrap:has(.ms-acoes) .ms-mesa{grid-column:1;grid-row:2/4;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;align-self:start}
- #mestrePanel .ms-mesa .ms-pc.aberto{grid-column:1/-1}
+ #mestrePanel .ms-wrap:has(.ms-acoes) .ms-mesa{grid-column:1;grid-row:2/4;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;align-self:start}
  #mestrePanel .ms-navio .ms-meds{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:620px){
@@ -149,7 +149,7 @@
  #mestrePanel *,#mestreJanela *,#pirateAdmin *{scroll-behavior:auto!important}
 }
 
-@media(min-width:1100px){
+@media(min-width:521px){
  #mestrePanel .ms-pc.aberto .ms-topo{
   grid-template-columns:75px minmax(0,1fr) auto;grid-template-rows:auto auto auto;
   justify-items:start;text-align:left;align-items:center;column-gap:12px;row-gap:5px;
