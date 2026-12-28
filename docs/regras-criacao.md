@@ -1,6 +1,6 @@
 # Regras da criação de personagem
 
-Referência do verificador em [personagem/creation-rules.js](../personagem/creation-rules.js), primeira parte do P3. Ele recebe a ficha e devolve o que está fora das regras e por quê. Não usa a tela e **ainda não está ligado ao `index.html`**.
+Referência do verificador em [personagem/creation-rules.js](../personagem/creation-rules.js), primeira parte do P3. Ele recebe a ficha e devolve o que está fora das regras e por quê. Ele não usa a tela: quem mostra o resultado na ficha é [personagem/verificador.js](../personagem/verificador.js).
 
 Fonte: Savage Worlds Edição Aventura, edição brasileira. Os números são as páginas impressas. As regras da mesa valem sobre o livro.
 
@@ -10,6 +10,7 @@ Fonte: Savage Worlds Edição Aventura, edição brasileira. Os números são as
 const R = ForjaCreationRules.createRules({catalog, races, powers, gear});
 R.check(ficha);            // {legal, complete, phase, issues, budget}
 R.decide(ficha, decisão);  // {legal, reasons, sheet}
+R.newErrors(antes, depois); // só os erros criados ou agravados
 ```
 
 `check` avalia a ficha inteira. Cada item de `issues` traz `severity`, `code`, `step`, `target`, `message` em português e, quando há, `page`.
@@ -63,30 +64,20 @@ R.decide(ficha, decisão);  // {legal, reasons, sheet}
 - **Para o P2**, passe o estágio: `R.check(ficha, {rank: 1})`, de 0 (Novato) a 4 (Lendário). O custo de cada progresso ainda precisa ser escrito lá.
 - **Para mudanças vindas do Fantasy Grounds**, use `check` e mostre os erros como "fora das regras". Recusar ou aceitar é decisão de quem chama (D6 do plano). Item que não existe no catálogo vira aviso, nunca erro.
 
-## O que a ficha de hoje deixa passar
+## Na tela
 
-Comparei com `validState` do `index.html` em milhares de fichas sorteadas e em casos escolhidos. Os orçamentos deram sempre o mesmo resultado. O verificador recusa, e a ficha aceita:
+- **Recusa:** quando o jogador faz algo que cria ou piora um erro, a ficha volta ao que era e um aviso diz o motivo, com a página. Vale para atributos, perícias, complicações, vantagens, poderes e raça.
+- **Quadro da ficha:** "Fora das regras", "Confira com o mestre" e "Falta escolher" ficam abaixo dos pontos.
+- **Mestre com a ficha de um jogador aberta:** a mudança entra e só gera aviso. Os botões que o jogador vê desligados funcionam para ele. Características vão até d12+2.
+- **O que vem do Fantasy Grounds** entra sempre e aparece no quadro.
+- **Ficha com algo fora das regras** continua editável. O jogador não pode criar outro erro. Exceção: se os pontos já passavam do limite, ele ainda pode gastar, com aviso. O verificador não sabe quais pontos o mestre deu, e travar puniria o jogador.
+- **Finalizar:** mostra os erros e o que falta. Dá para finalizar mesmo assim, porque o erro pode ter sido permitido pelo mestre.
+- **Importar JSON:** uma ficha fora das regras agora abre, com os erros no quadro. Antes era recusada. Valores inválidos continuam barrados.
+- **Em jogo:** os pontos de criação não servem para crescer. O P2 precisa trocar essa trava, em `refuse`, pela conta dos progressos.
 
-- vantagem acima de Novato (a compra bloqueia, mas a importação não);
-- complicação em nível que não existe, como Cauteloso Maior;
-- Jovem (Maior) sem Pequeno;
-- poder acima de Novato ou repetido;
-- dado inválido, como d7, e fração de ponto em recursos;
-- origem arcana sem Antecedente Arcano.
+No `index.html`, `edit`, `buy`, `choosePower`, `changeRace` e o botão de finalizar chamam `ForjaRegras`. `validState` continua em uso no mapa, para calcular o que é alcançável.
 
-A importação já barra o dado inválido e os poderes, por fora de `validState`.
-
-## Ligar à tela
-
-Só depois que o PR que usa o `index.html` for concluído.
-
-1. Em `naval/build.cjs`, acrescente `../personagem/creation-rules.js` à lista de arquivos do bloco `NAVAL:JS` e rode `node naval/build.cjs`.
-2. Crie o verificador com os dados que já estão na página: `ForjaCreationRules.createRules({catalog: D, races: RACAS, powers: POWERS, gear: GEAR})`. O bloco fica no fim do script, então crie na primeira chamada, não no carregamento: a primeira renderização acontece antes.
-3. Em `edit`, troque o alerta genérico pelas mensagens de `reasons`.
-4. Em `finalizeCharacter` e `importSheetData`, use `check`. **Fichas antigas:** uma que hoje abre pode passar a ter erro. Na importação, mostre os erros em vez de recusar o arquivo.
-5. Na tela guiada, agrupe `issues` por `step`: `race`, `hindrances`, `attributes`, `skills`, `edges`, `powers`, `gear`.
-
-O passo 2 foi testado no Chromium, com o módulo injetado na página atual. Os outros não.
+Testes: `tests/creation-rules.test.cjs`, `tests/forja-browser-regression.js` e, com o mestre e o jogador juntos, `npm run test:ficha`.
 
 ## Limites conhecidos
 
