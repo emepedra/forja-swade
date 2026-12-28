@@ -76,7 +76,7 @@ Pedra solicitou retirar o login com Google da Mesa Pirata e usar links de autent
 ## D-035 - Exportação direta e arquivos avançados (28/12/2026)
 
 Pedra definiu os links de acesso como convites de confiança com papel/permissões; todos os convites de jogador desta versão autorizam enviar a própria ficha diretamente ao Fantasy Grounds conectado do mestre, sem aprovação manual intermediária. A ação principal da ficha deve ser **Exportar para Fantasy Grounds**. Importar ficha, salvar PDF e exportar JSON continuam disponíveis em **Opções avançadas**, recolhidas por padrão. Estado: decisão aprovada, implementação e verificação em andamento. Reutilizar o protocolo existente de importação, sem alegar sucesso antes da confirmação do FG; quando desconectado, informar como conectar. Não alterar a função de outros apps.
-## D-031 - Convites permanentes (28/12/2026; substituída por D-036)
+## D-040 - Convites permanentes (28/12/2026; substituída por D-036)
 
 Pedra aprovou o emissor persistente de links. A implantação chegou à criação privada de uma função, sem invocação pública, sem regras novas, sem rewrite e sem convites publicados; a decisão foi substituída pela entrada por perfil antes de produzir acesso persistente. A infraestrutura técnica mínima pode ser reaproveitada.
 
@@ -95,3 +95,6 @@ Pedra pediu remover o botão Abrir ficha completa da criação e compactar os ca
 ## D-039 - Movimento nativo do Fantasy Grounds e extensão única (28/12/2026)
 
 Pedra autorizou testar posicionamento e movimento pela API nativa do FG, sem simular cliques. O ensaio físico confirmado coloca tokens e mede distância, não valida ainda paredes/deslocamento máximo nas regras. Solicita unificar extensão da ficha/combate e a POC de movimento; não confundir POC física com controle já integrado ao frontend. Resultado e integração serão registrados em frente separada.
+## D-031 — Roteamento de agentes por competência e saldo semanal (28/12/2026)
+
+Decisão de Pedra: avaliar e distribuir adequadamente as funções entre os agentes disponíveis na Íris. Se alguém estiver acima da barra esperada semanal de saldo, priorizar frentes adequadas para essa capacidade, a menos que a qualidade vá cair. Verificar o saldo real e a disponibilidade antes de decidir; não gastar por gastar nem sacrificar adequação, segurança ou qualidade. Evitar duplicidade e colisões de arquivos. Regra canônica em AGENTS.md.
