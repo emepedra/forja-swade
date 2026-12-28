@@ -1,0 +1,30 @@
+# Mesa Pirata: por onde começar
+
+Instruções para Codex, Claude e Agy (Antigravity). Pedra alterna entre os três, então tudo o que o próximo precisa saber fica no repositório.
+
+## Antes de mexer
+
+1. Trabalhe a partir da branch `mesa-pirata`. A `main` é a edição pública antiga (v0.7.4), sem Navios nem login.
+2. Leia [docs/plano-mesa-pirata.md](docs/plano-mesa-pirata.md): ordem, estado e próximo passo de cada item.
+3. Veja os [pull requests abertos](https://github.com/emepedra/forja-swade/pulls). Cada um reserva um item e os arquivos dele.
+4. Decisões de produto estão em [docs/historico-mesa-pirata.md](docs/historico-mesa-pirata.md). Leia o aviso no topo antes de citar qualquer trecho.
+
+## Como pegar e devolver um item
+
+1. Escolha o primeiro item livre do plano cujas dependências estejam prontas.
+2. Crie uma branch a partir da `mesa-pirata` atualizada, faça um primeiro commit pequeno e abra um PR **em rascunho** para `mesa-pirata`, com o código do item no título, por exemplo `[P2] Regra de progresso`. O PR aberto é a reserva. Diga nele quais arquivos vai tocar.
+3. **Só um PR aberto por vez pode tocar `index.html`.** Quase todo o código dele está em poucas linhas gigantes, então duas edições em paralelo dão conflito mesmo em funções diferentes. Se já houver um, pegue um item que não toque esse arquivo.
+4. Se parar no meio, faça commit e push do que tem e escreva no PR: o que funciona, o que falta e o próximo comando. Quem retoma continua na mesma branch.
+5. Ao terminar, atualize a linha do item no plano dentro do mesmo PR. O merge é de Pedra.
+
+## Regras do código
+
+- Código novo vai em arquivo próprio, montado por `node naval/build.cjs`, como já é feito em `naval/`. No `index.html`, só o ponto de ligação.
+- Nunca edite à mão o que está entre os marcadores `NAVAL:CSS` e `NAVAL:JS` do `index.html`. Edite `naval/` e rode o build.
+- Rode `npm test` com Node 24. Mudança em `naval/database.rules.json` precisa de teste no emulador (`npm run emulators`).
+- Mudança de tela: confira em 390 × 844 e no computador.
+- Não troque o número da versão nos PRs. Ele muda uma vez, na publicação.
+
+## Só com o ok de Pedra
+
+Publicar o site ou as regras do Firebase, mexer na sala da campanha e abrir ou alterar uma campanha real no Fantasy Grounds. O repositório é público: nada de manual, fichas reais, convites, e-mails ou configuração de produção.
