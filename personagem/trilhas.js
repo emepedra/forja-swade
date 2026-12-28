@@ -190,6 +190,7 @@ function requirement(e,term){
  const missing=prereqs({id:e.id,req:term}).need.filter(t=>!t.startsWith('Incompatível')),p=edgeIn(term),shown=p&&edgeMap[key(term)]?p.name:(term[0].toUpperCase()+term.slice(1)).replace(/\+$/,'');if(!missing.length)return line(true,shown);
  if(p&&!hasEdge(p.id))return line(false,shown,'',button('ver-'+p.id,'Ver '+p.name,()=>select(p.id,'t-'+p.id)));
  if(p?.id==='antecedente-arcano')return line(false,shown,S.arcane?'A origem escolhida é '+S.arcane+'.':'Falta escolher a origem.',button('origem','Escolher a origem',()=>kit.go('powers')));
+ if(p&&/afetada/i.test(term))return line(false,shown,'Escolha a característica de '+p.name+' na ficha completa.');
  if(/^qualquer um dentre/i.test(term))return line(false,shown,'',button('complicacoes','Escolher complicações',()=>kit.go('hindrances')));
  const d=Number(term.match(/d(\d+)/)?.[1]),weapon=/arma escolhida/.test(term),names=weapon?[S.edgeOptions[e.id]?.weaponSkill].filter(Boolean):traitsIn(term);
  if(!d||!names.length||!missing[0].match(/d\d/))return line(false,shown,weapon?'Escolha a arma e a perícia abaixo.':'');

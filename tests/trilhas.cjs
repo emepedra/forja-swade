@@ -62,6 +62,12 @@ async function run(br,name,size){
  await k('grupo-poder').click();a.match(await no('novos-poderes').innerText(),/Depois de Antecedente Arcano/);await no('novos-poderes').click();await k('ver-antecedente-arcano').click();a.equal(await k('grupo-poder').getAttribute('aria-pressed'),'true');await k('escolher').click();await k('origem').click();await k('origem-Dom').click();await k('passo-edges').click();a.match(await no('novos-poderes').innerText(),/Pode pegar/);await no('novos-poderes').click();await k('escolher').click();a.equal(await S(()=>S.edges['novos-poderes']),'paid');await shut();
  // Ameaçador pede uma de várias complicações.
  await k('grupo-sociais').click();a.match(await no('ameacador').innerText(),/Falta complicação/);await no('ameacador').click();a.equal(await k('complicacoes').count(),1);await shut();await p.evaluate(()=>{S.hinds={feio:1,curioso:2,leal:1};S.edges={};S.arcane='';S.selectedPowers=[];render()});a.match(await no('ameacador').innerText(),/Pode pegar/);
+ // Brutamontes passa Atletismo para Força e devolve pontos: se o nó diz que pode, a compra acontece.
+ await p.evaluate(()=>{S={...initial(),name:'Teste',characterId:S.characterId,race:'aquarian',hinds:{curioso:2},attrs:{Agilidade:4,'Astúcia':6,'Espírito':6,'Força':8,Vigor:6}};S.skills={...S.skills,Atletismo:10,Lutar:6,Perceber:6,Persuadir:6,Furtividade:6};const extra=D.skills.map(s=>s.name).filter(n=>!S.skills[n]);while(spend().left>0&&extra.length)S.skills[extra.shift()]=4;render()});
+ a.deepEqual(await S(()=>[spend().left,canBuy(edgeMap.brutamontes),ForjaRegras.check().legal]),[0,false,true],'ficha sem pontos e sem erro antes da compra');
+ await k('grupo-antecedente').click();a.match(await no('brutamontes').innerText(),/Pode pegar/);await no('brutamontes').click();await k('escolher').click();a.equal(await S(()=>!!S.edges.brutamontes),true);a.equal(await S(()=>spend().left>=0),true);await shut();
+ // Nenhuma vantagem acima de Novato entra pela compra na criação.
+ a.deepEqual(await p.evaluate(()=>D.edges.filter(e=>rankOf(e)>0&&!ForjaRegras.blocked({type:'edge',id:e.id})).map(e=>e.id)),[]);
  await k('grupo-combate').click();
  // Vantagem que vem da raça aparece marcada e não sai.
  await p.evaluate(()=>{RACAS.teste={name:'Teste',notes:[],edges:['finta']};S.race='teste';S.edges={};S.edgeOptions={};render()});a.match(await no('finta').innerText(),/Da raça/);await no('finta').click();a.equal(await k('escolher').count(),0);
