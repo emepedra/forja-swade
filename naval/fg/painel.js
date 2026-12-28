@@ -56,7 +56,7 @@ async function open(){
  let onPlayers=s=>{players=s.val()||{};sendValues();draw();fichas().refresh()},onConn=s=>{online=s.val()===true;sendValues();draw()};
  base.on('value',onPlayers,()=>{stop();warn('O Firebase recusou a leitura da sala.')});conn.on('value',onConn);
  await fichas().open({db:session.db,uid:session.auth.currentUser.uid,stamp:session.sdk.database.ServerValue.TIMESTAMP,room,post:(u,b)=>later(()=>post(u,b)),warn,el,newId:N.roomId,sheets:()=>sheets,players:()=>players,links:()=>links,online:()=>online,
-  link:(id,uid)=>saveLinks([...links,{id,uid,link:key(),from:'forja'}]),draw});stops.push(()=>fichas().close());
+  link:(id,uid)=>saveLinks([...links,{id,uid,link:key(),from:'forja'}]),unlink:id=>saveLinks(links.filter(l=>l.id!==id)),draw});stops.push(()=>fichas().close());
  stops.push(()=>base.off('value',onPlayers),()=>conn.off('value',onConn),()=>clearTimeout(timer));
 }
 async function start(){

@@ -22,6 +22,8 @@ function refresh(){
  const create=[],tags=[];
  for(const uid of Object.keys(docs)){
   if(!active(uid))continue;const s=sheetOf(uid),link=t.links().find(l=>l.uid===uid);
+  // O jogador trocou de ficha: o personagem antigo fica no FG, solto, e o novo pode ser importado.
+  if(!s&&link){const x=t.sheets().find(y=>y.id===link.id);if(x?.ficha)return t.unlink(link.id)}
   if(!s){if(link){const x=t.sheets().find(y=>y.id===link.id);if(x&&!x.ficha)tags.push({id:x.id,ficha:cid(uid)})}else if(wants(uid))create.push(cid(uid));continue}
   if(wants(uid)||!docs[uid].fg?.made)ref(uid).child('fg/made').set(t.stamp).catch(failed);
   if(!link&&!t.links().some(l=>l.id===s.id)&&t.players()[uid]&&!loose().includes(s.id))return t.link(s.id,uid);
@@ -30,7 +32,10 @@ function refresh(){
  const now=JSON.stringify([create,tags]);if(now!==sentFichas){sentFichas=now;t.post('/fichas',{create,tags})}
  draw();
 }
-function soon(id){clearTimeout(timers[id]);timers[id]=setTimeout(()=>work(id),GAP)}
+// Com a aba escondida atras do FG, o navegador segura os timers por ate um minuto. Mensagens nao sao seguradas.
+const tick=new MessageChannel(),queue=new Set();tick.port1.onmessage=()=>{const ids=[...queue];queue.clear();ids.forEach(work)};
+function soon(id){clearTimeout(timers[id]);if(document.hidden){queue.add(id);tick.port2.postMessage(0)}else timers[id]=setTimeout(()=>work(id),GAP)}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)for(const id of Object.keys(photos))soon(id)});
 async function work(id){
  const uid=t&&uidOf(id),p=photos[id],s=t?.sheets().find(x=>x.id===id);if(!uid||!p||!t.online()||!s)return;
  if(busy[id]){busy[id]='again';return}busy[id]=true;
