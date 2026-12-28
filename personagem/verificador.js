@@ -23,15 +23,18 @@ function show(title,items){
 }
 const clear=()=>{clearTimeout(timer);document.getElementById('regrasAviso')?.remove()};
 
+const creation=s=>({...s,phase:'creation'});
+// Pontos que ja passavam do limite antes da mudanca, e que sao o unico problema dela.
+function alreadyOver(before,items){const over=R().check(creation(before)).issues.filter(i=>i.severity==='error'&&BUDGETS.includes(i.code)).map(i=>i.code);return items.every(i=>over.includes(i.code))}
+
 // Compara antes e depois. Devolve os motivos da recusa, ou null se a mudanca pode ficar.
 function refuse(before,after){
- const creation=s=>({...s,phase:'creation'}),limit=i=>BUDGETS.includes(i.code),errors=s=>R().check(s).issues.filter(i=>i.severity==='error');
+ const limit=i=>BUDGETS.includes(i.code);
  let items=R().newErrors(before,after);
  // Em jogo os pontos nao contam para a ficha existente, mas tambem nao servem para crescer.
  if(!items.length&&after.phase==='play'&&!master()){const over=R().newErrors(creation(before),creation(after)).filter(limit);if(over.length)items=[{message:PLAY_LIMIT,code:over[0].code}]}
  // Pontos que ja passavam do limite podem ter vindo do mestre: gastar mais avisa, mas nao trava.
- const already=errors(creation(before)).filter(limit).map(i=>i.code);
- if(!master()&&items.length&&items.every(i=>already.includes(i.code))){show('A ficha já passava dos pontos. Confira com o mestre:',items);return null}
+ if(!master()&&items.length&&alreadyOver(before,items)){show('A ficha já passava dos pontos. Confira com o mestre:',items);return null}
  if(!items.length){clear();return null}
  if(master()){show('Mudança fora das regras. A ficha aceitou porque você é o mestre.',items);return null}
  return items;
@@ -39,6 +42,8 @@ function refuse(before,after){
 const refused=items=>show('Não dá para fazer isso. Com essa mudança:',items);
 // Para botoes que a ficha ja barrava em silencio.
 function explain(decision){const r=R().decide(S,decision,{rank:0});refused(r.reasons.length?r.reasons:[{message:PLAY_LIMIT}])}
+// Para desenhar um botao: os motivos se a escolha seria recusada, ou null se ela entra.
+function blocked(decision){const r=R().decide(S,decision,{rank:0});return r.legal||master()||!['edge','power'].includes(decision.type)&&alreadyOver(S,r.reasons)?null:r.reasons}
 // Motivo ao lado de um botao desligado, sem repetir os requisitos que o cartao ja lista.
 function why(decision){
  if(master())return '';
@@ -62,6 +67,6 @@ function beforeFinalize(box,button){
  box.replaceChildren(...(errors.length?[make('strong',{textContent:'Fora das regras. Finalize só se o mestre permitiu:'}),list(errors)]:[]),...(pending.length?[make('strong',{textContent:'Ainda falta escolher:'}),list(pending)]:[]));
  button.textContent=errors.length||pending.length?'Finalizar mesmo assim':'Finalizar criação';
 }
-return {refuse,refused,explain,why,render,beforeFinalize,master};
+return {refuse,refused,explain,why,render,beforeFinalize,master,blocked,line,check:()=>R().check(S),budget:()=>R().budget(S)};
 })();
 ForjaRegras.render();

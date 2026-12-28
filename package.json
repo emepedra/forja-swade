@@ -6,6 +6,7 @@
     "test": "node --test tests/*.test.cjs",
     "stage": "node naval/stage.cjs",
     "emulators": "firebase emulators:start --config firebase.local.json --project demo-forja-naval --only auth,database,storage,hosting",
+    "test:criacao": "node tests/criacao-guiada.cjs",
     "test:browser": "node tests/naval-access-browser.cjs",
     "test:emulator": "firebase emulators:exec --config firebase.local.json --project demo-forja-naval --only auth,database \"node --test --test-force-exit tests/naval-wounds.emulator.cjs\"",
     "test:e2e": "npm run stage && firebase emulators:exec --config firebase.local.json --project demo-forja-naval --only auth,database \"node tests/naval-fg-e2e.cjs\"",
