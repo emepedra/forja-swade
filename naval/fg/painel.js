@@ -1,6 +1,6 @@
 (function(){
 'use strict';
-const $=id=>document.getElementById(id),N=ForjaNavalSync;
+const $=id=>document.getElementById(id),N=ForjaNavalSync,R=ForjaRecursos;
 let session,room,players={},sheets=[],links=[],online=false,alive=0,source=null,stops=[],choice={},queue=Promise.resolve();
 const post=(url,body)=>fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(r=>{if(!r.ok)throw Error('A ponte recusou os dados.')});
 // Em fila, para a ponte receber os totais na ordem em que o Firebase os confirmou.
@@ -10,7 +10,7 @@ const el=(tag,props={},...kids)=>{let n=Object.assign(document.createElement(tag
 const storeKey=()=>'mesa-pirata-fg-vinculos:'+room;
 const readLinks=()=>{try{let v=JSON.parse(localStorage.getItem(storeKey()));return Array.isArray(v)?v:[]}catch{return []}};
 function saveLinks(next){links=next;localStorage.setItem(storeKey(),JSON.stringify(links));later(()=>post('/vinculos',{links}));draw()}
-const sendValues=()=>{let body={online,players:Object.fromEntries(Object.entries(players).map(([u,p])=>[u,{wounds:p.wounds,maxWounds:p.maxWounds}]))};later(()=>post('/valores',body))};
+const sendValues=()=>{let body={online,players:Object.fromEntries(Object.entries(players).map(([u,p])=>[u,{total:R.totals(p),max:R.limits(p)}]))};later(()=>post('/valores',body))};
 const key=()=>Array.from(crypto.getRandomValues(new Uint8Array(4)),n=>n.toString(16).padStart(2,'0')).join('');
 
 function draw(){
@@ -20,13 +20,12 @@ function draw(){
  $('fichas').replaceChildren(...sheets.map(s=>{
   let l=links.find(x=>x.id===s.id),row=el('div',{className:'linha'},el('strong',{textContent:s.name||'(sem nome)'}));
   if(l){
-   let p=players[l.uid];row.append(p?p.name+' · '+p.wounds+' / '+p.maxWounds:'Jogador fora da mesa',el('button',{className:'leve',textContent:'Desvincular',onclick:()=>saveLinks(links.filter(x=>x!==l))}));
+   let p=players[l.uid];row.append(p?p.name+' · Ferimentos '+p.wounds+' / '+p.maxWounds+R.LIST.slice(1).filter(x=>R.read(p,x.id)).map(x=>' · '+x.name+(x.flag?'':' '+R.read(p,x.id))).join(''):'Jogador fora da mesa',el('button',{className:'leve',textContent:'Desvincular',onclick:()=>saveLinks(links.filter(x=>x!==l))}));
   }else{
    let free=Object.entries(players).filter(([u])=>!links.some(x=>x.uid===u)),pick=el('select',{ariaLabel:'Jogador de '+s.name,onchange:e=>{choice[s.id]=e.target.value;draw()}},el('option',{value:'',textContent:'Escolha o jogador'}),...free.map(([u,p])=>el('option',{value:u,textContent:p.name})));
    let uid=free.some(([u])=>u===choice[s.id])?choice[s.id]:'';pick.value=uid;row.append(pick);
    if(uid){let p=players[uid],join=from=>{delete choice[s.id];saveLinks([...links,{id:s.id,uid,link:key(),from}])};
-    if(p.wounds===Math.min(s.wounds,p.maxWounds))row.append(el('button',{textContent:'Vincular',onclick:()=>join('forja')}));
-    else row.append(el('button',{textContent:'Começar com '+s.wounds+' do Fantasy Grounds',onclick:()=>join('fg')}),el('button',{textContent:'Começar com '+p.wounds+' da Forja',onclick:()=>join('forja')}));}
+    row.append(el('small',{textContent:'No Fantasy Grounds: '+s.text}),el('button',{textContent:'Começar com os valores do Fantasy Grounds',onclick:()=>join('fg')}),el('button',{textContent:'Começar com os valores da Forja',onclick:()=>join('forja')}));}
   }
   return el('li',{},row);
  }));
@@ -34,8 +33,8 @@ function draw(){
 }
 async function run(op){
  let result={token:op.token,ok:false};
- try{let ref=session.db.ref('forjaNaval/rooms/'+room+'/players/'+op.uid);result.wounds=op.kind==='set'?await N.setWounds(ref,op.amount):await N.adjustWounds(ref,op.amount);result.ok=true;warn('')}
- catch(e){warn(/permission/i.test(e.code||e.message)?'Esta conta não pode alterar os ferimentos desse jogador.':'Não gravei os ferimentos: '+e.message)}
+ try{let card=await R.change(session.db.ref('forjaNaval/rooms/'+room+'/players/'+op.uid),{add:op.add,set:op.set,mark:op.mark});result.total=R.totals(card);result.seen=card.fg.seen;result.ok=true;warn('')}
+ catch(e){warn(/permission/i.test(e.code||e.message)?'Esta conta não pode alterar os recursos desse jogador.':'Não gravei a mudança: '+e.message)}
  later(()=>post('/resultado',result));
 }
 function stop(){for(let f of stops.splice(0))f();source?.close();source=null;online=false;alive=0;draw()}

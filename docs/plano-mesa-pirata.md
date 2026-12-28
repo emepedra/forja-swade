@@ -27,7 +27,7 @@ Estados: livre, em andamento, esperando, em revisão, pronto. Quem está com o i
 | Item | O que entrega | Depende de | Toca `index.html`? | Prazo | Estado |
 |---|---|---|---|---|---|
 | **P0** | Ferimentos entre FG e ficha | nada | sim | 28/12 | na `mesa-pirata`; falta testar no FG real |
-| **P1** | Ficha inteira na conta e nas três vias | P0 | sim | 31/12 | em andamento |
+| **P1** | Ficha inteira na conta e nas três vias | P0 | sim | 31/12 | em andamento: ficha na conta e recursos de jogo prontos; falta o resto da ficha com o FG e o teste no FG real |
 | **P2** | Mecânica de level up | nada para a regra; P1 para ligar | só para ligar | regra 30/12, ligada 02/01 | livre |
 | **P3** | Verificador da criação e tela guiada | nada para o verificador; P1 para a tela | só para a tela | verificador 29/12, tela 01/01 | verificador na `mesa-pirata`; falta ligar e a tela |
 | **P4** | Tela em jogo, tela do mestre e tela de level up | P1, P2 | sim | 02/01 | livre |

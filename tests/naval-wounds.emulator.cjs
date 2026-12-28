@@ -34,6 +34,14 @@ test('mestre e jogador mexem nos ferimentos sem um apagar o outro',async()=>{
  a.equal(await total(),3);
 });
 
+test('benes e condições: mestre e jogador mudam, os outros não',async()=>{
+ const R=require('../naval/recursos.js'),master=await login('mestre3'),ana=await login('ana3'),beto=await login('beto3');
+ await admin('forjaNaval',{ownerEmail:'dono@example.test',access:{[master.uid]:{role:'manager'},[ana.uid]:{role:'player'},[beto.uid]:{role:'player'}},rooms:{[ROOM]:{ship:M.initial('escuna'),players:{[ana.uid]:sheet(1)}}}});
+ const gm=master.player(ana.uid),me=ana.player(ana.uid);await R.change(gm,{set:{bennies:3,shaken:1}});
+ await Promise.all([R.change(gm,{add:{bennies:1}}),R.change(me,{add:{bennies:-2},set:{shaken:0}})]);const c=(await gm.once('value')).val();a.deepEqual([c.play.bennies,c.play.shaken,c.wounds],[2,0,1]);
+ const mark={link:'aaaaaaaa',n:1,seen:'2.0.0'};await R.change(gm,{add:{wounds:1},mark});await R.change(gm,{add:{wounds:1},mark});a.equal((await gm.once('value')).val().wounds,2,'a mesma mudança do FG conta uma vez');
+ await denied(R.change(beto.player(ana.uid),{add:{bennies:1}}));for(const [k,v] of [['bennies',21],['fatigue',3],['shaken',2],['pp',-1],['intruso',1]])await denied(gm.child('play/'+k).set(v));await denied(gm.child('fg/link').set('x'));
+});
 test('ficha inteira: dono e mestre editam, os outros nem leem',async()=>{
  const X=require('../naval/sheet.js'),stamp=firebase.database.ServerValue.TIMESTAMP,master=await login('mestre2'),ana=await login('ana2'),beto=await login('beto2'),out=await login('fora2');
  await admin('forjaNaval',{ownerEmail:'dono@example.test',access:{[master.uid]:{role:'manager'},[ana.uid]:{role:'player'},[beto.uid]:{role:'player'}},rooms:{[ROOM]:{ship:M.initial('escuna')}}});
