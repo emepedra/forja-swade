@@ -123,7 +123,7 @@ function balance(id,b){
 function drawRace(){
  const name=make('input',{id:'criacaoNome',value:S.name,placeholder:'Ex.: Ana Bonny',maxLength:80,data:{k:'nome'},oninput:e=>{S.name=e.target.value;$('name').value=S.name;store()}});
  const concept=make('input',{id:'criacaoConceito',value:S.concept,placeholder:'Ex.: navegadora endividada',data:{k:'conceito'},oninput:e=>{S.concept=e.target.value;$('concept').value=S.concept;store()}});
- if(!RACE_SELECTION_ENABLED)return [make('label',{htmlFor:'criacaoNome',textContent:'Nome do personagem'}),name,make('label',{htmlFor:'criacaoConceito',textContent:'Conceito, em poucas palavras (opcional)'}),concept];
+ if(!RACE_SELECTION_ENABLED)return [ForjaNaval.portraitControl(),make('label',{htmlFor:'criacaoNome',textContent:'Nome do personagem'}),name,make('label',{htmlFor:'criacaoConceito',textContent:'Conceito, em poucas palavras (opcional)'}),concept];
  const pick=(race,heritage='human',reset=false)=>{
   const id=S.characterId,enemy=race==='rakashan'?S.enemyRace||'':'';
   if(changeRace(race,heritage,enemy,reset)){S.characterId=id;raceError=null}else raceError={race,heritage,text:lines(raceWhy||[])};

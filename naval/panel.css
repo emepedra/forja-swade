@@ -89,3 +89,5 @@ body.criando #personagemWorkspace{display:block!important}body.criando #personag
 .criacao-topo{flex-wrap:wrap}.criacao-topo>.ficha-arquivos-avancados{flex-basis:100%;margin:0}.criacao-topo>.ficha-arquivos-avancados summary{min-height:36px}
 
 body.criando header #exportFG,body.forja-em-jogo header #exportFG{display:none!important}
+
+.forja-portrait-control{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;margin-bottom:1rem}.forja-portrait-avatar{width:76px;height:76px;flex:none;display:grid;place-items:center;border:1px solid currentColor;border-radius:50%;overflow:hidden;font-weight:bold;font-size:1.7rem}.forja-portrait-avatar img{width:100%;height:100%;object-fit:cover}.forja-portrait-button{min-height:44px}.forja-portrait-status{margin:0;font-size:.85rem;overflow-wrap:anywhere;max-width:100%}

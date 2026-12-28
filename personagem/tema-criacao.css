@@ -1,0 +1,94 @@
+
+/* MESA PIRATA - ensaio de assets Gemini: tema Criacao/Trilhas/Level Up, somente CSS; imagens recortadas por background-position. */
+#criacao,.forja-level-up{--ink:#34271a;--muted:#5b4835;--gold:#15565a;--line:#a4804d;--panel:#f2dfb8;--bg:#f7e7c7;--green:#27663e;--red:#9b3127;color:var(--ink);color-scheme:light}
+#criacao{background:#bf9360 url("assets-gemini/H01-fundo-tabuas-horizontal.jpg") center top/cover fixed}
+#criacao .criacao-topo,#criacao .criacao-passos,#criacao .criacao-saldo,#criacao .criacao-rodape{background:#edd6ae;background-image:url("assets-gemini/H02-papel-caderno-couro-kit.png");background-size:448.000% 257.143%;background-position:6.226% 13.853%;background-repeat:no-repeat;border-color:#9d7441;box-shadow:inset 0 1px 0 #fff2d4}
+#criacao .criacao-corpo{padding-top:12px}
+#criacao .criacao-largura{background:#f3dfb7;background-image:url("assets-gemini/H02-papel-caderno-couro-kit.png");background-size:448.000% 257.143%;background-position:6.226% 13.853%;background-repeat:no-repeat;box-shadow:0 3px 10px #43290f88,inset 0 0 0 2px #f9ecce;border:2px solid #9a733d;border-radius:12px;padding:clamp(12px,2.2vw,24px);max-width:1220px}
+#criacao .criacao-largura>h2{display:table;font:700 24px/1.2 Georgia,serif;padding:5px 20px 8px;background-image:url("assets-gemini/H02-papel-caderno-couro-kit.png");background-size:234.146% 956.962%;background-position:93.117% 40.620%;background-repeat:no-repeat;color:#392919;margin-bottom:6px}
+#criacao h3,#criacao h4,#criacao .trilha-nome strong{font-family:Georgia,serif}
+#criacao .criacao-cartao,#criacao .criacao-numeros div{background:#f6e8c8;border-color:#b28b50;box-shadow:inset 0 0 0 1px #fff2ce,0 2px 3px #60401f24}
+#criacao .criacao-cartao.escolhido{background:#d3d9b3;border-color:#33736d}
+#criacao .criacao-cartao p,#criacao .criacao-cartao ul{color:var(--ink)}
+#criacao button,.forja-level-up button{color:var(--ink);background:#f7e7c3;border-color:#a5844d;box-shadow:inset 0 1px 0 #fff3d4}
+#criacao button.primary,#criacao .criacao-passos [aria-current],#criacao [aria-pressed=true],.forja-level-up .primary{color:#fff2d4;background:linear-gradient(#2c777a,#124c50);border-color:#ae8245;box-shadow:inset 0 0 0 2px #d2af65;font-weight:bold}
+#criacao input,#criacao select,.forja-level-up select{color:var(--ink);background:#fff0d0;border-color:#b28d50}
+#criacao .criacao-passos button{font-family:Georgia,serif;font-weight:bold}
+#criacao .criacao-motivo,#criacao .criacao-cartao .criacao-motivo{color:var(--red)}
+#criacao button:focus-visible,.forja-level-up :focus-visible{outline:3px solid #177b82!important;outline-offset:2px}
+#criacao .trilhas-grupos{gap:8px;padding-bottom:2px}
+#criacao .trilhas-grupos button{display:flex;align-items:center;gap:5px;font-weight:700;position:relative;color:#3a2d1b}
+#criacao .trilhas-grupos [aria-pressed=true]{color:#fff0c7}
+#criacao .trilhas-grupos button::before{content:"";display:block;flex:0 0 25px;width:25px;height:25px;border-radius:50%}
+#criacao .trilhas-grupos [data-grupo="antecedente"]::before{background-image:url("assets-gemini/H05-gravuras-medalhoes-categorias.png");background-size:445.217% 445.217%;background-position:3.149% 9.572%;background-repeat:no-repeat;}
+#criacao .trilhas-grupos [data-grupo="combate"]::before{background-image:url("assets-gemini/H05-gravuras-medalhoes-categorias.png");background-size:445.217% 445.217%;background-position:34.635% 9.572%;background-repeat:no-repeat;}
+#criacao .trilhas-grupos [data-grupo="liderança"]::before{background-image:url("assets-gemini/H05-gravuras-medalhoes-categorias.png");background-size:445.217% 445.217%;background-position:65.869% 9.572%;background-repeat:no-repeat;}
+#criacao .trilhas-grupos [data-grupo="profissionais"]::before{background-image:url("assets-gemini/H05-gravuras-medalhoes-categorias.png");background-size:445.217% 445.217%;background-position:97.355% 9.572%;background-repeat:no-repeat;}
+#criacao .trilhas-grupos [data-grupo="sociais"]::before{background-image:url("assets-gemini/H05-gravuras-medalhoes-categorias.png");background-size:445.217% 445.217%;background-position:3.149% 50.126%;background-repeat:no-repeat;}
+#criacao .trilhas-grupos [data-grupo="estranhas"]::before{background-image:url("assets-gemini/H05-gravuras-medalhoes-categorias.png");background-size:445.217% 445.217%;background-position:34.635% 50.126%;background-repeat:no-repeat;}
+#criacao .trilhas-grupos [data-grupo="lendárias"]::before{background-image:url("assets-gemini/H05-gravuras-medalhoes-categorias.png");background-size:445.217% 445.217%;background-position:65.869% 50.126%;background-repeat:no-repeat;}
+#criacao .trilhas-grupos [data-grupo="poder"]::before{background-image:url("assets-gemini/H05-gravuras-medalhoes-categorias.png");background-size:445.217% 445.217%;background-position:97.355% 50.126%;background-repeat:no-repeat;}
+#criacao .trilhas-estagio{border:1px solid #ae8750;border-radius:10px;background:#dcbf8d99;padding:8px 9px 12px;box-shadow:inset 0 0 0 2px #fff0c644}
+#criacao .trilhas-estagio summary{padding:7px 12px;color:#3e2f20;background-image:url("assets-gemini/H02-papel-caderno-couro-kit.png");background-size:234.146% 956.962%;background-position:93.117% 40.620%;background-repeat:no-repeat;min-height:44px;gap:6px}
+#criacao .trilhas-estagio summary strong{color:#442e1b;font-size:19px}
+#criacao .trilhas-estagio summary span{color:#5e4931;font-size:12px}
+#criacao .trilhas-grade{gap:13px 9px}
+#criacao .trilha-familia{gap:25px}
+#criacao .trilhas button.trilha-no{background-image:url("assets-gemini/H04-cartas-medalhoes-trilha-kit.png");background-size:471.579% 264.336%;background-position:4.721% 8.085%;background-repeat:no-repeat;background-color:transparent;box-shadow:none;border:0;border-radius:7px;min-height:120px;padding:13px 8px 11px;gap:5px;color:#352514;justify-content:center}
+#criacao .trilhas button.trilha-no:is([aria-current=true],:hover){background-image:url("assets-gemini/H04-cartas-medalhoes-trilha-kit.png");background-size:471.579% 264.336%;background-position:4.721% 8.085%;background-repeat:no-repeat;box-shadow:0 0 0 2px #287f80;background-color:#e6cf9b}
+#criacao .trilhas button.trilha-no.fut{filter:saturate(.7)}
+#criacao .trilha-medalha{width:56px;height:56px;background-image:url("assets-gemini/H04-cartas-medalhoes-trilha-kit.png");background-size:640.000% 360.000%;background-position:33.510% 24.176%;background-repeat:no-repeat;border:0;border-radius:50%;box-shadow:none;color:#3e2c13}
+#criacao .trilha-medalha svg{stroke:#2b2112;fill:none;filter:drop-shadow(0 1px 0 #e2c575);width:25px;height:25px}
+#criacao .trilha-no.pode .trilha-medalha{background-image:url("assets-gemini/H04-cartas-medalhoes-trilha-kit.png");background-size:630.986% 354.930%;background-position:54.200% 24.125%;background-repeat:no-repeat;border:0}
+#criacao .trilha-no.tem .trilha-medalha{background-image:url("assets-gemini/H04-cartas-medalhoes-trilha-kit.png");background-size:630.986% 354.930%;background-position:54.200% 24.125%;background-repeat:no-repeat;border:0;outline:2px solid #206c60}
+#criacao .trilha-no.fut .trilha-medalha{background-image:url("assets-gemini/H04-cartas-medalhoes-trilha-kit.png");background-size:640.000% 360.000%;background-position:95.591% 23.993%;background-repeat:no-repeat;border:0}
+#criacao .trilha-no:not(.pode,.tem,.fut) .trilha-medalha{background-image:url("assets-gemini/H04-cartas-medalhoes-trilha-kit.png");background-size:646.154% 363.462%;background-position:75.000% 23.905%;background-repeat:no-repeat;border:0}
+#criacao .trilha-no.trilha-meta .trilha-medalha{background-image:url("assets-gemini/H04-cartas-medalhoes-trilha-kit.png");background-size:584.348% 328.696%;background-position:42.460% 77.947%;background-repeat:no-repeat;border:0;box-shadow:0 0 12px 3px #e5aa3a;text-shadow:none}
+#criacao .trilha-no.trilha-meta-requisito .trilha-medalha{background-image:url("assets-gemini/H04-cartas-medalhoes-trilha-kit.png");background-size:608.145% 342.081%;background-position:64.737% 76.636%;background-repeat:no-repeat;border:0;box-shadow:0 0 10px 3px #57bcb1}
+#criacao .trilha-no.trilha-meta{outline:3px solid #c68e1b!important;filter:none}
+#criacao .trilha-no.trilha-meta-requisito{outline:3px solid #167a77!important;filter:none}
+#criacao .trilha-no[aria-current=true]{outline:2px solid #236965}
+#criacao .trilha-medalha i{background:#fff1bf;border:1px solid #825c2b;color:#3f2a10}
+#criacao .trilha-nome strong{font-size:14px;line-height:1.15;overflow-wrap:anywhere}
+#criacao .trilha-nome small{color:#55432d;font-size:12px}
+#criacao .trilha-no.pode small,#criacao .trilha-no.tem small{color:#245738;font-weight:650}
+#criacao .trilhas .trilha-origem{color:#15565a;text-decoration:underline}
+#criacao .trilha-familia .trilha-no+.trilha-no::before{content:"";position:absolute;left:calc(50% - 5px);top:-28px;width:10px;height:29px;border:0;background-image:url("assets-gemini/C04-corda-canhamo-modular.png");background-size:1678.689% 360.563%;background-position:49.637% 4.730%;background-repeat:no-repeat;filter:drop-shadow(0 1px 1px #523313)}
+#criacao .trilha-familia .trilha-no+.trilha-no::after{content:"";width:16px;height:16px;position:absolute;top:-12px;left:calc(50% - 8px);background-image:url("assets-gemini/C04-corda-canhamo-modular.png");background-size:527.835% 525.128%;background-position:50.120% 73.462%;background-repeat:no-repeat;;pointer-events:none}
+#criacao .trilha-familia.on .trilha-no+.trilha-no::before,#criacao .trilha-familia .trilha-no.trilha-meta+.trilha-no::before{filter:sepia(.2) brightness(1.25) drop-shadow(0 0 3px #eac56e)}
+#criacao .trilha-ramos{border:0;position:relative;padding-left:7px;margin-left:22px}
+#criacao .trilha-ramos::before{content:"";position:absolute;left:0;top:0;bottom:25px;width:7px;background-image:url("assets-gemini/C04-corda-canhamo-modular.png");background-size:1678.689% 360.563%;background-position:49.637% 4.730%;background-repeat:no-repeat;;filter:drop-shadow(0 1px 1px #634521)}
+#criacao .trilha-ramo::before{height:10px;width:15px;top:36px;left:-7px;border:0;background-image:url("assets-gemini/C04-corda-canhamo-modular.png");background-size:373.723% 1735.593%;background-position:6.533% 15.440%;background-repeat:no-repeat;}
+#criacao .leque.on .trilha-ramo::before{background-image:url("assets-gemini/C04-corda-canhamo-modular.png");background-size:364.413% 1651.613%;background-position:50.336% 92.931%;background-repeat:no-repeat;}
+#criacao .trilha-ramo:has(>.trilha-meta)::before,#criacao .trilha-ramo:has(>.trilha-meta-requisito)::before{background-image:url("assets-gemini/C04-corda-canhamo-modular.png");background-size:365.714% 1651.613%;background-position:94.355% 92.931%;background-repeat:no-repeat;}
+#criacao .leque>button.trilha-no,#criacao .trilha-ramo>button.trilha-no,#criacao .trilhas-porta>button.trilha-no{min-height:76px;padding:10px 12px;background-image:url("assets-gemini/H04-cartas-medalhoes-trilha-kit.png");background-size:471.579% 264.336%;background-position:4.721% 8.085%;background-repeat:no-repeat;;background-color:#ead3a5}
+#criacao .leque .trilha-ramo>button.trilha-no{min-width:0;max-width:100%;width:auto}
+#criacao .trilhas-dados .quer{border-color:#187f7a;outline:2px solid #77bfb0}
+#criacao .trilhas-veu{background:#422a15a6}
+#criacao .trilhas-painel{background:#f3dfb9;background-image:url("assets-gemini/H02-papel-caderno-couro-kit.png");background-size:448.000% 257.143%;background-position:6.226% 13.853%;background-repeat:no-repeat;;border:2px solid #9b7337;color:#322618;box-shadow:0 16px 45px #4a301b88}
+#criacao .trilha-acoes{background:#e8d0a5}
+#criacao .trilha-requisitos li{border-color:#b99a63}
+#criacao .trilha-requisitos li.trilha-requisito-meta{border-left-color:#287c79;background:#d9e0b680}
+#criacao .trilhas .trilha-dado button{box-shadow:none}
+.forja-level-up{background:#f2deb5;background-image:url("assets-gemini/H02-papel-caderno-couro-kit.png");background-size:448.000% 257.143%;background-position:6.226% 13.853%;background-repeat:no-repeat;;border:3px double #b28c4f;color:#362719;box-shadow:0 20px 55px #422910ba,inset 0 0 0 2px #ffedcc}
+.forja-level-up h2,.forja-level-up h3{font-family:Georgia,serif;color:#3f2d1b}
+.forja-level-up .lu-head small{color:#15565a}
+.forja-level-up .lu-grid button{background:#f7e6c3;padding:12px 10px 12px 64px;min-height:82px;position:relative;color:#3d2e1b}
+.forja-level-up .lu-grid button::before{content:"";position:absolute;width:46px;height:46px;top:50%;left:10px;transform:translateY(-50%);border-radius:50%}
+.forja-level-up .lu-grid button:nth-child(1)::before{background-image:url("assets-gemini/H05-gravuras-medalhoes-categorias.png");background-size:445.217% 445.217%;background-position:3.149% 90.932%;background-repeat:no-repeat;}
+.forja-level-up .lu-grid button:nth-child(2)::before{background-image:url("assets-gemini/H05-gravuras-medalhoes-categorias.png");background-size:445.217% 445.217%;background-position:34.635% 90.932%;background-repeat:no-repeat;}
+.forja-level-up .lu-grid button:nth-child(3)::before{background-image:url("assets-gemini/H05-gravuras-medalhoes-categorias.png");background-size:445.217% 445.217%;background-position:34.635% 9.572%;background-repeat:no-repeat;}
+.forja-level-up .lu-grid button:nth-child(4)::before{background-image:url("assets-gemini/H05-gravuras-medalhoes-categorias.png");background-size:445.217% 445.217%;background-position:97.355% 50.126%;background-repeat:no-repeat;}
+.forja-level-up .lu-grid button:nth-child(5)::before{background-image:url("assets-gemini/H05-gravuras-medalhoes-categorias.png");background-size:445.217% 445.217%;background-position:97.355% 90.932%;background-repeat:no-repeat;}
+.forja-level-up .lu-grid button:hover{background:#e8d2a7;border-color:#1b6768}
+.forja-level-up .lu-grid small{color:#5b4831}
+.forja-level-up [aria-current=step]{border-color:#206a66;color:#15565a}
+.forja-level-up .lu-status{color:#16574e}
+@media(max-width:720px){#criacao .criacao-largura{padding:10px;border-radius:8px}#criacao .criacao-corpo{padding:8px}#criacao .criacao-largura>h2{font-size:21px}#criacao .trilhas-estagio{padding:7px 4px 10px}#criacao .trilhas-estagio summary{padding:5px 10px}#criacao .trilhas-estagio summary strong{font-size:17px}#criacao .trilhas-grade{grid-template-columns:repeat(auto-fill,minmax(94px,1fr));gap:14px 7px}#criacao .trilhas button.trilha-no{min-height:121px;padding:10px 6px}#criacao .trilhas button.trilha-no .trilha-medalha{width:49px;height:49px}#criacao .trilhas button.trilha-no .trilha-nome strong{font-size:13px}#criacao .trilhas-painel{inset:auto 0 0}#criacao .trilha-ramo>button.trilha-no,#criacao .leque>button.trilha-no{min-height:74px;padding:9px 12px}}
+
+/* Insets: conteúdo fica dentro da janela do pergaminho, não sobre o aro físico. */
+#criacao .trilhas button.trilha-no{padding:15px 16px 17px;min-height:142px}
+#criacao .trilha-nome{width:100%;min-width:0}
+#criacao .trilha-nome small{overflow-wrap:anywhere}
+#criacao .trilhas .leque>button.trilha-no,#criacao .trilhas .trilha-ramo>button.trilha-no,#criacao .trilhas .trilhas-porta>button.trilha-no{width:auto;min-height:90px;padding:14px 27px}
+@media(max-width:720px){#criacao .trilhas button.trilha-no{padding:15px 13px 17px;min-height:145px}#criacao .trilhas button.trilha-no .trilha-medalha{width:45px;height:45px}#criacao .trilhas .leque>button.trilha-no,#criacao .trilhas .trilha-ramo>button.trilha-no,#criacao .trilhas .trilhas-porta>button.trilha-no{min-height:86px;padding:13px 20px}#criacao .trilha-nome small{font-size:11.5px}}

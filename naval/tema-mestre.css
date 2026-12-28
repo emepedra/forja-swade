@@ -1,0 +1,166 @@
+/* Mestre: mesa de capitão existente, sem acrescentar controles.
+   URLs relativas ao index.html (esta folha é concatenada por build.cjs).
+   H02/H03/H09 são pranchas originais de 1344x756: recortes CSS, sem alterar originais. */
+:is(#mestrePanel,#mestreJanela,#pirateAdmin,#mestreAviso){
+ --ink:#302216;--muted:#664f37;--gold:#895817;--line:#ab8659;
+ --green:#175e47;--red:#a52c29;--ms-deep:#ebd6ac;--ms-panel:#f3e2bd;
+ --ms-paper:url("assets-gemini/H02-papel-caderno-couro-kit.png");
+ --ms-metal:url("assets-gemini/H03-molduras-placas-metal-kit.png");
+ --ms-station:url("assets-gemini/H09-painel-mestre-estacao.png");
+ --ms-teal:#075461;--ms-copper:#a96d27;
+ color:var(--ink);
+}
+#mestrePanel{
+ background:#71543a url("assets-gemini/H01-fundo-tabuas-horizontal.jpg") center/cover fixed;
+}
+#mestrePanel .ms-wrap{
+ max-width:1500px;padding:10px 14px max(70px,env(safe-area-inset-bottom));
+}
+#mestrePanel .ms-cabeca{
+ margin-bottom:14px;padding:9px 12px;border:2px solid #ad793b;border-radius:10px;
+ background-color:#efd9aa;background-image:var(--ms-paper);background-size:398% 224%;background-position:4.7% 10%;
+ box-shadow:0 3px 8px #1e100a99,inset 0 0 0 2px #d2a766;
+}
+#mestrePanel .ms-cabeca h1{
+ color:#352513;font:700 clamp(21px,2.3vw,29px)/1.1 Georgia,serif;
+ padding:10px 18px;text-shadow:0 1px #fff0ce;
+ background-color:#eacb94;background-image:var(--ms-station);background-size:194.5% 215.3%;background-position:7.5% 7.65%;
+ border-radius:6px;box-shadow:0 2px 3px #39271644;
+}
+#mestrePanel .ms-fg{
+ border:1px solid #805323;border-radius:99px;background:#f0d4a3;color:#633d19;
+ padding:5px 10px;font-weight:700;box-shadow:inset 0 0 0 1px #fff0d1;
+}
+#mestrePanel .ms-fg.on{background:#166349;color:#f1e7cc;border-color:#d3a04e;box-shadow:inset 0 0 0 1px #f0bc6d}
+#mestrePanel .ms-fg.on:before{background:#b6ef8b;box-shadow:0 0 6px #e6fba2}
+:is(#mestrePanel,#mestreJanela,#pirateAdmin) button{
+ color:#352516;border:1px solid #91612c;border-radius:7px;
+ background:linear-gradient(#fbecc9,#e3be7e);font-weight:700;
+ box-shadow:0 1px 3px #432b1840,inset 0 0 0 1px #f5dfb588;
+}
+:is(#mestrePanel,#mestreJanela,#pirateAdmin) button:hover:enabled{border-color:#75470f;filter:brightness(1.04)}
+:is(#mestrePanel,#mestreJanela,#pirateAdmin) :focus-visible{outline:3px solid #00626e;outline-offset:2px}
+:is(#mestrePanel,#mestreJanela,#pirateAdmin) button.ms-main,
+#mestrePanel .ms-abas [aria-selected=true]{
+ color:#fff2cf;background:linear-gradient(#19717b,#074a55);border:2px solid #bd8a38;
+ box-shadow:0 2px 3px #1b110c77,inset 0 0 0 1px #e1b964;
+}
+#mestrePanel .ms-acoes{
+ background-color:#efd9a9;background-image:var(--ms-paper);background-size:398% 224%;background-position:4.7% 10%;
+ border:2px solid #9a642c;border-radius:10px;padding:10px;gap:9px;
+ box-shadow:0 4px 7px #2b180e99,inset 0 0 0 2px #f8dfab;
+}
+#mestrePanel .ms-acoes button{
+ color:#321e0a;border:1px solid #87521e;border-radius:8px;min-height:64px;padding:7px 7px;gap:6px;
+ background-color:#d89e46;background-image:var(--ms-station);background-size:790% 933%;background-position:58.5% 95%;
+ text-shadow:0 1px #f4da9d;box-shadow:0 2px 4px #43271944;
+}
+#mestrePanel .ms-acoes button:disabled{filter:saturate(.45);opacity:.56}
+#mestrePanel .ms-acoes svg{color:#4a2a12;stroke-width:2}
+#mestrePanel .ms-card,#pirateAdmin .pirate-access-row{
+ border:1px solid #9b703e;border-radius:9px;
+ background-color:#f7e7c4;background-image:var(--ms-paper);background-size:398% 224%;background-position:4.7% 10%;
+ box-shadow:0 3px 6px #1d100a44,inset 0 0 0 2px #e8c88d;
+}
+#mestrePanel .ms-card.aberto{
+ border-color:#0b6370;box-shadow:0 2px 6px #1d100a66,inset 0 0 0 2px #167b80;
+}
+#mestrePanel button.ms-topo{border:0;background:none;box-shadow:none;color:var(--ink)}
+#mestrePanel .ms-nome strong,#mestrePanel .ms-med b,#mestrePanel .ms-rec b,#mestrePanel h3,#mestrePanel .ms-npc strong{color:#322314}
+#mestrePanel .ms-rec .ms-bene,#mestrePanel .ms-navio .ms-nome svg{color:#855017}
+#mestrePanel .ms-mesa{
+ padding:10px;border:5px solid #744523;border-radius:12px;
+ background-color:#ecd3a3;background-image:var(--ms-paper);background-size:398% 224%;background-position:4.7% 10%;
+ box-shadow:0 5px 10px #20140a99,inset 0 0 0 3px #cfa568,inset 0 0 0 5px #ae7f46;
+}
+#mestrePanel .ms-mesa::before{
+ content:"Tripulação";grid-column:1/-1;padding:4px 6px 9px;
+ border-bottom:1px solid #9c7248;font:700 23px/1.2 Georgia,serif;color:#322314;
+}
+#mestrePanel .ms-pc .ms-topo{gap:7px;padding:10px 7px}
+#mestrePanel .ms-av{
+ width:66px;height:76px;border-radius:6px;padding:9px;border:2px solid #8a5d2b;
+ background-color:#6f452c;background-image:var(--ms-metal);background-size:430.7% 192.4%;background-position:4.9% 12.7%;
+ color:#f8e3ba;box-shadow:0 2px 4px #452c1d66;
+}
+#mestrePanel .ms-av img{border-radius:2px;object-fit:cover}
+#mestrePanel .ruim .ms-av{border-color:#a52c29}
+#mestrePanel .alerta .ms-av{border-color:#bc781b}
+#mestrePanel .fora .ms-av{border-color:#77716a;color:#f6dfb9}
+#mestrePanel .ms-selo{background:#d2e5c1;color:#184c32;border:1px solid #749b65}
+#mestrePanel .ruim .ms-selo{background:#f4c9b6;color:#7a251e;border-color:#c17a64}
+#mestrePanel .alerta .ms-selo{background:#f4dfae;color:#714717;border-color:#bc924f}
+#mestrePanel .fora .ms-selo{background:#e0d3bd;color:#665540;border-color:#af9874}
+#mestrePanel .ms-pips i{background:#f9e8c1;border:1px solid #997243;box-shadow:inset 0 1px 2px #e0b779}
+#mestrePanel .ms-pips i.on{background:#ad352b;border-color:#742219}
+#mestrePanel .ms-pips i.bom{background:#10727a;border-color:#074c54}
+:is(#mestrePanel,#mestreJanela) .ms-conds{color:#8f2821;font-weight:600}
+#mestrePanel .ms-prov{color:#73440e;border-color:#8d5a22;background:#ffe8b3}
+#mestrePanel .ms-chips [aria-pressed=true]{background:#943a2e;color:#fff0ce;border-color:#74291b}
+#mestrePanel .ms-passo,#mestrePanel .ms-npc,#mestrePanel .ms-duas li{border-color:#b68b56}
+#mestrePanel .ms-libera{border-inline-start:5px solid #af772e}
+#mestrePanel .ms-npc .ms-tag.fila{color:#75480c;font-weight:700}
+#mestrePanel .ms-prep .ms-cena{padding:14px;gap:12px}
+#mestrePanel .ms-nota{
+ padding:10px 14px;background:#f4e0b5;border:1px solid #b88c55;border-radius:7px;color:#5d4428;
+}
+:is(#mestrePanel,#mestreJanela,#pirateAdmin) :is(input[type=text],input[type=number],select,textarea){
+ background:#fff1d3;color:#372818;border-color:#9b7548;
+}
+:is(#mestrePanel,#mestreJanela) :is(input[type=checkbox],input[type=radio]){accent-color:#11626e}
+:is(#mestreJanela,#pirateAdmin){
+ background-color:#f4e2ba;background-image:var(--ms-paper);background-size:398% 224%;background-position:4.7% 10%;
+ border:4px solid #9d6a34;color:#352516;box-shadow:0 8px 25px #130b08aa;
+}
+:is(#mestreJanela,#pirateAdmin) h2{color:#533711;font-family:Georgia,serif}
+#mestreJanela .ms-opc label{background:#fff0d0;border-color:#ba8d57}
+#mestreJanela .ms-opc label:has(:checked){background:#dbede0;border-color:#0d7176}
+#pirateAdmin .naval-muted{color:#64492c}
+#pirateAdmin .naval-pill{color:#1a5558;background:#dbebdd;border-color:#729f96}
+#mestreAviso{background:#f1dab0;color:#3f2b15;border:2px solid #93622a;box-shadow:0 4px 8px #35231388}
+#mestreAviso button{background:#07505b;color:#fff0ce;border-color:#be843b}
+@media(min-width:1100px){
+ #mestrePanel .ms-wrap:has(.ms-acoes){
+  display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1.5fr);grid-template-rows:max-content max-content 1fr;gap:12px;align-items:start;
+ }
+ #mestrePanel .ms-wrap:has(.ms-acoes) .ms-cabeca{grid-column:1/-1;margin:0}
+ #mestrePanel .ms-wrap:has(.ms-acoes) .ms-acoes{grid-column:2;grid-row:2;grid-template-columns:repeat(3,minmax(0,1fr));margin:0}
+ #mestrePanel .ms-wrap:has(.ms-acoes) .ms-acoes button{flex-direction:column}
+ #mestrePanel .ms-wrap:has(.ms-acoes) .ms-navio{grid-column:2;grid-row:3;margin:0}
+ #mestrePanel .ms-wrap:has(.ms-acoes) .ms-mesa{grid-column:1;grid-row:2/4;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;align-self:start}
+ #mestrePanel .ms-mesa .ms-pc.aberto{grid-column:1/-1}
+ #mestrePanel .ms-navio .ms-meds{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:620px){
+ #mestrePanel .ms-wrap{padding:7px 9px 72px}
+ #mestrePanel .ms-cabeca{padding:8px;gap:8px;margin-bottom:9px}
+ #mestrePanel .ms-cabeca h1{font-size:21px;padding:10px 14px}
+ #mestrePanel .ms-fg{font-size:12px;margin-left:0;padding:4px 7px}
+ #mestrePanel .ms-acoes{padding:6px;gap:6px}
+ #mestrePanel .ms-acoes button{font-size:13px;min-height:62px;background-size:790% 933%;padding:8px 4px}
+ #mestrePanel .ms-mesa{padding:6px;gap:7px;border-width:3px}
+ #mestrePanel .ms-mesa::before{font-size:19px;padding:4px}
+ #mestrePanel .ms-av{width:59px;height:67px}
+ #mestrePanel .ms-rec{font-size:13px;gap:3px 6px}
+ #mestrePanel .ms-mais{padding:0 8px 10px}
+ #mestrePanel .ms-passo{grid-template-columns:minmax(0,1fr) 42px 42px 42px;gap:3px}
+}
+@media(prefers-reduced-motion:reduce){
+ #mestrePanel *,#mestreJanela *,#pirateAdmin *{scroll-behavior:auto!important}
+}
+
+@media(min-width:1100px){
+ #mestrePanel .ms-pc.aberto .ms-topo{
+  grid-template-columns:75px minmax(0,1fr) auto;grid-template-rows:auto auto auto;
+  justify-items:start;text-align:left;align-items:center;column-gap:12px;row-gap:5px;
+ }
+ #mestrePanel .ms-pc.aberto .ms-topo .ms-av{grid-column:1;grid-row:1/4}
+ #mestrePanel .ms-pc.aberto .ms-topo .ms-nome{grid-column:2;grid-row:1}
+ #mestrePanel .ms-pc.aberto .ms-topo .ms-selo{grid-column:3;grid-row:1;justify-self:end}
+ #mestrePanel .ms-pc.aberto .ms-topo .ms-pips{grid-column:2/4;grid-row:2}
+ #mestrePanel .ms-pc.aberto .ms-topo .ms-rec{grid-column:2/4;grid-row:3;justify-content:flex-start}
+ #mestrePanel .ms-pc.aberto .ms-topo .ms-conds{grid-column:2/4}
+}
+@media(min-width:1380px){
+ #mestrePanel .ms-wrap:has(.ms-acoes) .ms-mesa{grid-template-columns:repeat(3,minmax(0,1fr))}
+}

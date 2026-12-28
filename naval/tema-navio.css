@@ -1,0 +1,106 @@
+/* Mesa Pirata – tema histórico da área naval. Somente #navalPanel e corpo naval ativo.
+   Originais Gemini são usados inteiros por sprites, sem recompressão ou rasterização da UI. */
+body.naval-active #navalPanel{
+  --naval-paper:#f1e7ce;--naval-ink:#2c2116;--naval-teal:#06464d;--naval-metal:#8d6635;--naval-shadow:#442e1c;
+  --ink:var(--naval-ink);--muted:#5a432d;--line:#947448;--green:#236746;--gold:#72501f;--red:#a12e22;
+  background:linear-gradient(100deg,rgba(55,35,19,.3),rgba(55,35,19,.12)),url("assets-gemini/H01-fundo-tabuas-horizontal.jpg") center/cover fixed;
+  color:var(--naval-ink);padding:20px;font-size:15px;
+}
+body.naval-active #navalPanel .naval-wrap{max-width:1320px;grid-template-columns:minmax(0,1.02fr) minmax(0,1.15fr);gap:18px}
+body.naval-active #navalPanel .naval-stack{gap:18px}
+body.naval-active #navalPanel .naval-banner{
+  border:2px solid #967348;border-radius:11px;padding:12px 18px;background:linear-gradient(110deg,rgba(4,34,40,.92),rgba(8,49,54,.78)),url("assets-gemini/H08-mar-horizonte-16x9.jpg") center 42%/cover;
+  box-shadow:0 4px 9px #3a2b1d88,inset 0 0 0 1px #d3ae6e;color:#fff1cf;
+}
+body.naval-active #navalPanel .naval-banner h2{color:#fff1cf;font:700 clamp(23px,2vw,30px)/1.2 Georgia,serif;text-shadow:0 2px #24180d;margin-bottom:4px}
+body.naval-active #navalPanel .naval-banner .naval-notice{color:#ffdf9b}
+body.naval-active #navalPanel .naval-status{background:#123f41;color:#f5ebc9;border-color:#c9a86c}
+body.naval-active #navalPanel .naval-status.online{color:#b4f5ca}
+body.naval-active #navalPanel .naval-card{
+  position:relative;padding:16px;border:2px solid #765334;border-radius:12px;background-color:var(--naval-paper);
+  background-image:linear-gradient(90deg,#f5e7cb28,#fff9e52f,#9d713614),url("assets-gemini/H02-papel-caderno-couro-kit.png");
+  background-size:100% 100%,425% 240%;background-position:center,5.8% 12.2%;background-repeat:no-repeat;
+  box-shadow:0 5px 11px #3b291f88,inset 0 0 0 1px #f8ead0;
+}
+body.naval-active #navalPanel .naval-card h3{display:flex;align-items:center;gap:10px;color:#35271a;border-bottom:1px solid #9e794e;font:700 21px/1.25 Georgia,serif;padding:0 0 9px;margin:0 0 12px}
+body.naval-active #navalPanel .naval-card h3::before{
+  content:"";flex:none;width:30px;height:30px;background:url("assets-gemini/H08-navio-1710-modulos-kit.png") no-repeat;
+  background-size:747% 420%;background-position:61% 6%;
+}
+body.naval-active #navalPanel .naval-stack:nth-child(2) .naval-card:nth-child(3) h3::before{background-position:94% 70%}
+body.naval-active #navalPanel .naval-stack:nth-child(3) .naval-card:nth-child(1) h3::before{background-position:78% 34%}
+body.naval-active #navalPanel .naval-card h4{color:#63461d;font-family:Georgia,serif;font-size:15px}
+body.naval-active #navalPanel .naval-hero{grid-template-columns:minmax(0,1fr);gap:10px}
+body.naval-active #navalPanel .naval-hero > div:first-child{min-width:0}
+body.naval-active #navalPanel .naval-hero .naval-photo{
+  aspect-ratio:16/10;min-height:150px;background:url("assets-gemini/H08-mar-horizonte-16x9.jpg") center/cover no-repeat;
+  border:4px solid #a87c3b;outline:2px solid #5f4228;outline-offset:-5px;border-radius:15% 15% 12% 12%;
+  box-shadow:0 2px 5px #52402b88,inset 0 0 0 1px #eedba0;overflow:hidden;
+}
+body.naval-active #navalPanel .naval-hero .naval-photo:not(:has(img))::before{
+  content:"";position:absolute;bottom:2%;left:50%;height:96%;aspect-ratio:650/690;transform:translateX(-50%);pointer-events:none;
+  background-image:url("assets-gemini/H08-navio-1710-modulos-kit.png");background-repeat:no-repeat;
+  background-size:206.77% 109.57%;background-position:5.76% 53%;clip-path:polygon(0 0,100% 0,100% 77%,77% 77%,77% 100%,0 100%);
+  filter:drop-shadow(2px 5px 2px #172b35aa);
+}
+body.naval-active #navalPanel .naval-hero .naval-photo span{position:absolute;bottom:6px;right:10px;color:#f9edda;background:#2b271dc9;border-radius:4px;padding:3px 7px;font-size:11px}
+body.naval-active #navalPanel .naval-hero .naval-photo img{object-fit:cover;z-index:1}
+body.naval-active #navalPanel .naval-hero input[data-naval-field="name"]{font:700 20px/1.3 Georgia,serif;width:100%;max-width:none}
+body.naval-active #navalPanel input,body.naval-active #navalPanel textarea,body.naval-active #navalPanel select{
+  color:#2c2116;background:#fff9e9;border:1px solid #9e8158;border-radius:6px;box-shadow:inset 0 1px 2px #946b3022;max-width:100%;box-sizing:border-box;
+}
+body.naval-active #navalPanel input::placeholder,body.naval-active #navalPanel textarea::placeholder{color:#79674d}
+body.naval-active #navalPanel button{
+  color:#332411;font-weight:700;background:linear-gradient(#fff0d5,#e4cda2);border:1px solid #927245;border-radius:7px;box-shadow:0 1px 2px #6b4b2e55;
+}
+body.naval-active #navalPanel button:not(:disabled):is(:hover,:focus-visible){background:linear-gradient(#ffefd1,#d9b680);outline:2px solid #32606a;outline-offset:1px}
+body.naval-active #navalPanel button.primary,body.naval-active #navalPanel button[aria-pressed=true]{
+  color:#fff5dc;background:linear-gradient(#15515a,#07353c);border-color:#ae8246;box-shadow:inset 0 0 0 1px #e0ac60,0 1px 2px #50412688
+}
+body.naval-active #navalPanel button:disabled{opacity:.56;box-shadow:none}
+body.naval-active #navalPanel .naval-grid{gap:8px}
+body.naval-active #navalPanel .naval-stat{
+  color:#46321b;background:linear-gradient(160deg,#fdf5e5,#edd6ab);border:1px solid #ae8b58;border-radius:8px;padding:9px;box-shadow:inset 0 0 0 1px #fff8e3;
+}
+body.naval-active #navalPanel .naval-stat strong{font:700 22px/1.1 Georgia,serif;color:#302219}
+body.naval-active #navalPanel .naval-stat span{font-weight:600;color:#594426}
+body.naval-active #navalPanel .naval-track i,body.naval-active #navalPanel .naval-ship-track i{border:1px solid #96744b;background:#e0cda7}
+body.naval-active #navalPanel .naval-track i.fill{background:#084751;border-color:#073c44}
+body.naval-active #navalPanel .naval-track i.hurt,body.naval-active #navalPanel .naval-ship-track i.hurt{background:#9c342a;border-color:#6e2118}
+body.naval-active #navalPanel .naval-person,body.naval-active #navalPanel .naval-upgrade{
+  color:#302219;background:linear-gradient(120deg,#fffaec,#eedcba);border:1px solid #a38450;border-radius:7px;box-shadow:inset 0 0 0 1px #fff8e8;
+}
+body.naval-active #navalPanel .naval-upgrade.active{border:2px solid #225c4a}
+body.naval-active #navalPanel .naval-photo.naval-avatar{border:3px double #956637;border-radius:7px;color:#5d4427;background:#e9d8b6;}
+body.naval-active #navalPanel .naval-pill{color:#1d543c;background:#e8ead0}
+body.naval-active #navalPanel .naval-crew-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr))}
+body.naval-active #navalPanel .naval-warning{color:#8f2418}
+body.naval-active #navalPanel .naval-stack:nth-child(3) .naval-card:first-child{border-left:8px double #8b6038}
+body.naval-active #navalPanel .naval-stack:nth-child(2) .naval-card:nth-child(3){border-left:8px double #8b6038}
+body.naval-active #navalPanel .naval-card h3:focus-visible{outline:2px solid #0d4f59}
+@media(max-width:780px){
+ body.naval-active #navalPanel{padding:11px;background-size:auto,auto 100%;background-attachment:scroll}
+ body.naval-active #navalPanel .naval-wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+ body.naval-active #navalPanel .naval-stack{gap:12px}
+ body.naval-active #navalPanel .naval-banner{padding:9px 12px}
+ body.naval-active #navalPanel .naval-card{padding:11px}
+ body.naval-active #navalPanel .naval-card h3{font-size:19px}
+ body.naval-active #navalPanel .naval-hero .naval-photo{aspect-ratio:4/3;background-image:url("assets-gemini/H08-mar-horizonte-9x16.jpg");background-position:center 55%}
+ body.naval-active #navalPanel .naval-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,110px),1fr))}
+ body.naval-active #navalPanel .naval-pair button{min-height:44px;min-width:44px;padding:4px 7px}
+ body.naval-active #navalPanel .naval-photo-button,body.naval-active #navalPanel .naval-roomrow button,body.naval-active #navalPanel .naval-type{min-height:44px}
+ body.naval-active #navalPanel .naval-type-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body.naval-active #navalPanel .naval-crew-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr))}
+}
+/* Variante só quando a futura decisão de tema explicitar a fase fantástica. */
+body.naval-active[data-tema="fantasia"] #navalPanel .naval-hero .naval-photo:not(:has(img)){background:url("assets-gemini/F10-fantasia-navio-mar-16x9.jpg") center/cover}
+body.naval-active[data-tema="fantasia"] #navalPanel .naval-hero .naval-photo:not(:has(img))::before{content:none}
+
+/* Moldura do retrato, recorte visual sobre o original H03. Retratos continuam livres de escolha. */
+body.naval-active #navalPanel .naval-avatar{overflow:hidden;border:0;background-color:#dfcea6}
+body.naval-active #navalPanel .naval-avatar::after{content:"";position:absolute;inset:0;background:url("assets-gemini/H03-molduras-placas-metal-kit.png") no-repeat;background-size:420% 189%;background-position:4.4% 11.8%;pointer-events:none;z-index:2}
+body.naval-active #navalPanel .naval-banner :is(.naval-muted,.naval-warning){color:#f6e4b5}
+body.naval-active #navalPanel .naval-stack:nth-child(2) .naval-card:nth-child(3) h3::before{
+  background-image:url("assets-gemini/H02-papel-caderno-couro-kit.png");background-size:520% 223%;background-position:50.6% 96%;
+}
+body.naval-active #navalPanel button[aria-pressed=true] :is(small,span),body.naval-active #navalPanel button.primary :is(small,span){color:#fff0c8}
