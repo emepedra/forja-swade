@@ -207,6 +207,15 @@
             "$other": {
               ".validate": false
             }
+          },
+          "unlocks": {
+            ".write": "((auth != null && auth.token.email_verified === true && auth.token.firebase.sign_in_provider === 'google.com' && (auth.token.email === root.child('forjaNaval/ownerEmail').val() || auth.token.email === root.child('forjaNaval/ownerAlias').val())) || (auth != null && auth.token.email_verified === true && auth.token.firebase.sign_in_provider === 'google.com' && root.child('forjaNaval/access').child(auth.uid).child('role').val() === 'manager')) && $room.matches(/^[a-f0-9]{32}$/)",
+            "arcane": {
+              ".validate": "newData.val() === true"
+            },
+            "$other": {
+              ".validate": false
+            }
           }
         }
       },

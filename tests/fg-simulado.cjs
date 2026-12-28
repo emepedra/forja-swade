@@ -15,7 +15,7 @@ const DB=`
   for i,x in ipairs(parts) do local last=i==#parts; n=n.c[x] or new(n,x,last and t or 'node') end return n end
  DB={getPath=path,getName=function(n) return n.n end,getType=function(n) return n.t end,getChild=find,
  getChildren=function(n,p) local x=find(n,p); return x and x.c or {} end,
- findNode=function(p) return find(root,p) end,
+ findNode=function(p) return find(root,p) end,createNode=function(p) return find(root,p) or make(root,p,'node') end,
  getValue=function(n,p,d,d2) if type(n)=='string' and (p==nil or type(p)=='number') then d=p; p=nil end local x=find(n,p); if not x or x.v==nil then return d,d2 end if x.t=='windowreference' then return x.v,x.r end return x.v end,
  setValue=function(n,p,t,v,r) local x=make(n,p,t); if x.t~=t then error('tipo diferente em '..path(x)) end
   if t=='dice' and type(v)~='table' then error('dado precisa ser tabela') end x.v=v; x.r=r
@@ -54,7 +54,7 @@ function world(port,sheets,saved){
   rolls[#rolls+1]=kind..':'..DB.getPath(n):gsub('^charsheet%.','')..'>'..table.concat(t,'+') end end
  TraitManager={rollAttack=throw('ataque'),rollTrait=throw('teste'),rollDamage=throw('dano')}`);
  // Cada script da extensao vira um pacote com o nome dado no extension.xml.
- for(const [file,name] of [['mesa_pirata_ficha.lua','MesaPirataFicha'],['mesa_pirata_acao.lua','MesaPirataAcao'],['mesa_pirata_ponte.lua','MesaPirataPonte']]){run(`${name}=setmetatable({},{__index=_G})`);if(lauxlib.luaL_loadstring(L,s(`local _ENV=${name}\n`+fs.readFileSync(dir+file,'utf8'))))throw Error(j(lua.lua_tostring(L,-1)));if(lua.lua_pcall(L,0,0,0))throw Error(j(lua.lua_tostring(L,-1)))}
+ for(const [file,name] of [['mesa_pirata_ficha.lua','MesaPirataFicha'],['mesa_pirata_acao.lua','MesaPirataAcao'],['mesa_pirata_npc.lua','MesaPirataNpc'],['mesa_pirata_ponte.lua','MesaPirataPonte']]){run(`${name}=setmetatable({},{__index=_G})`);if(lauxlib.luaL_loadstring(L,s(`local _ENV=${name}\n`+fs.readFileSync(dir+file,'utf8'))))throw Error(j(lua.lua_tostring(L,-1)));if(lua.lua_pcall(L,0,0,0))throw Error(j(lua.lua_tostring(L,-1)))}
  run('MesaPirataPonte.onInit()');
  const node=id=>q('charsheet.'+id);
  w.run=run;w.eval=get;
@@ -80,6 +80,8 @@ function world(port,sheets,saved){
  w.hit=(target,sheet,weapon,score)=>run(`local n=DB.createChild(DB.createChild(DB.findNode(${q('combattracker.combatantgroups.id-00001.combatants.'+target)}),'pendingattacks')); DB.setValue(n,'attackernodename','string',${node(sheet)}); DB.setValue(n,'attacknodename','string',${q('charsheet.'+sheet+'.weaponlist.'+weapon)}); DB.setValue(n,'attackscore','number',${score}); DB.setValue(n,'defensescore','number',5); DB.setValue(n,'attackresult','number',1)`);
  w.rolls=()=>get(`table.concat(rolls,'|')`);w.endFight=()=>run('order={}; ct={}');
  w.aims=id=>get(`(function() local r={} for _,x in ipairs(TargetingManager.getNodeCTTargets(ct[${q(id)}])) do r[#r+1]=DB.getValue(x,'name') end return table.concat(r,'+') end)()`);
+ // Tudo o que ha em uma parte do banco, uma linha por valor.
+ w.tree=p=>get(`(function() local n=DB.findNode(${q(p)}); return n and table.concat(dump(n,{}),'\n') or '' end)()`);
  w.command=c=>run(`slash("ponte",${q(c)})`);
  // Uma ida e volta. before roda com a resposta ainda a caminho; drop simula a resposta perdida.
  w.turn=async({before,drop}={})=>{const url=calls.shift();if(!url)throw Error('o FG nao perguntou');

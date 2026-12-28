@@ -85,3 +85,9 @@ test('área do mestre: cenas e NPCs só o mestre e o dono leem e mudam',async()=
  await denied(at(master,scene+'/notes').set('x'.repeat(5001)));await denied(at(master,'/scenes/curta').set({name:'X',at:stamp}));await denied(at(master,'/intruso').set(1));await denied(master.db.ref('forjaNaval/master/'+'e'.repeat(32)+scene).set({name:'X',at:stamp}));
  await at(master,npc).remove();await at(master,scene).remove();
 });
+test('liberações da criação: a mesa lê, só o mestre muda',async()=>{
+ const master=await login('mestre6'),ana=await login('ana6'),out=await login('fora6'),at=w=>w.db.ref('forjaNaval/rooms/'+ROOM+'/unlocks');
+ await admin('forjaNaval',{ownerEmail:'dono@example.test',access:{[master.uid]:{role:'manager'},[ana.uid]:{role:'player'}},rooms:{[ROOM]:{ship:M.initial('escuna')}}});
+ await denied(at(ana).child('arcane').set(true));await at(master).child('arcane').set(true);a.equal((await at(ana).once('value')).val().arcane,true);
+ await denied(at(ana).remove());await denied(at(out).once('value'));for(const bad of [{arcane:1},{arcane:false},{outro:true}])await denied(at(master).set(bad));await at(master).child('arcane').remove();
+});

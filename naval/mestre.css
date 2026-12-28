@@ -37,6 +37,7 @@
 .ms-prov{display:inline-block;font-size:13px;font-weight:600;color:#ffdca4;border:1px dashed #a98545;border-radius:5px;padding:0 6px;white-space:nowrap}
 #mestrePanel h3{font-size:16px;color:var(--gold);margin-bottom:6px;text-transform:none;letter-spacing:0}.ms-duas{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px 24px}.ms-duas li{padding:7px 0;border-top:1px solid var(--line);font-size:15px;color:var(--ink)}
 .ms-prep{display:grid;gap:12px;margin-bottom:12px}.ms-cena{padding:14px;gap:12px}.ms-cena h2{font:700 21px Georgia,serif;color:var(--ink);overflow-wrap:anywhere}.ms-cab{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.ms-cab h2{flex:1 1 200px}
+.ms-libera{flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:12px 14px;margin-bottom:12px}.ms-libera>div{flex:1 1 200px}.ms-libera :is(strong,small){display:block}.ms-libera strong{color:var(--ink)}
 .ms-npc{display:grid;grid-template-columns:28px minmax(0,1fr) auto auto;gap:4px 10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}.ms-npc label{display:contents;cursor:pointer}.ms-npc>:last-child{grid-column:4}
 :is(#mestrePanel,#mestreJanela) :is(input[type=checkbox],input[type=radio]){width:22px;height:22px;min-height:0;accent-color:var(--gold);margin:0;padding:0}
 .ms-npc strong{font-size:16px;color:var(--ink);overflow-wrap:anywhere}.ms-npc small{display:block;overflow-wrap:anywhere}.ms-tag{font-size:14px;color:var(--muted);text-align:right}.ms-tag.fila{color:var(--gold)}
