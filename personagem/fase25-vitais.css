@@ -1,0 +1,103 @@
+/* Vitais. A gravação é menor que o alvo de toque de 44 px. */
+#emJogo.ej-fiel .ej-resources {
+  display:flex;
+  flex-wrap:wrap;
+  gap:3px;
+  container-type:inline-size;
+}
+#emJogo.ej-fiel .ej-resources .ej-resource {
+  flex:1 0 88px;
+  padding:5px 0 0;
+  gap:1px;
+  min-height:0;
+  border:0;
+  border-radius:6px;
+  box-shadow:inset 0 0 0 1px #906537,inset 0 0 0 3px #fff1cf,
+             inset 0 0 12px #88491068,0 2px 3px rgba(32,18,6,.28);
+}
+#emJogo.ej-fiel .ej-resources .ej-shaken {flex:.8 0 49px}
+#emJogo.ej-fiel .ej-resources h3 {font-size:clamp(12px,3.6cqi,16px)}
+#emJogo.ej-fiel .ej-resources strong {line-height:1;text-shadow:0 1px #fff9e2}
+#emJogo.ej-fiel .ej-slots {gap:4px;padding:2px 0 0}
+#emJogo.ej-fiel .ej-slots i {
+  width:14px;height:14px;
+  border-color:#765332;
+  box-shadow:inset 0 1px 2px #8d632e80,0 1px #fff8e2;
+}
+#emJogo.ej-fiel .ej-slots i.filled {
+  background-image:linear-gradient(#ffffff30,transparent 50%,#180e063b);
+}
+#emJogo.ej-fiel .ej-resources .ej-resource-controls {gap:0}
+#emJogo.ej-fiel .ej-resources .ej-resource-controls button {
+  flex:none;
+  min-width:44px;max-width:44px;min-height:44px;
+  border:none;
+  box-shadow:none;
+  background:radial-gradient(circle,#fff6db,#ebd2a8 13px,#ac8048 14px,#ffefd3 15px,transparent 16px);
+  color:#382210;
+  font:700 20px/1 Georgia,serif;
+}
+#emJogo.ej-fiel .ej-resources .ej-resource-controls button:disabled {opacity:.58}
+#emJogo.ej-fiel .ej-resources .ej-shaken-box {
+  width:44px;height:44px;
+  border:1px solid #8b6233;
+  border-radius:5px;
+  box-shadow:inset 0 0 0 2px #ffeec9,inset 0 0 7px #66421a70,0 1px 2px #62381355;
+}
+@container (width < 322px) {
+  #emJogo.ej-fiel .ej-resources .ej-shaken {
+    flex-basis:100%;flex-direction:row;justify-content:center;padding:2px;gap:10px;
+  }
+  #emJogo.ej-fiel .ej-shaken .ej-shaken-box {margin:0}
+}
+@container (width < 270px) {
+  #emJogo.ej-fiel .ej-resources .ej-shaken {flex-basis:88px;flex-direction:column}
+}
+
+/* O valor ocupa o centro da grade sem trocar a ordem dos botões no DOM. */
+#emJogo.ej-fiel .ej-hero.ej-with-pp .ej-pp {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 44px auto 44px;
+  gap:3px;
+  padding:1px 5px;
+  min-height:0;
+  background-image:radial-gradient(ellipse at 60% 110%,#2aadaaa1,transparent 75%),var(--mp-paper)!important;
+  background-blend-mode:normal,multiply;
+  background-size:100% 100%,313px 310px;
+  box-shadow:inset 0 0 12px #00282e,0 2px 5px rgba(32,18,6,.28),0 0 8px #3acacc6b;
+  text-shadow:0 1px 2px #02272e;
+}
+#emJogo.ej-fiel .ej-pp h3 {grid-column:1;font-size:15px;text-wrap:balance}
+#emJogo.ej-fiel .ej-pp>strong {grid-column:3;grid-row:1;white-space:nowrap}
+#emJogo.ej-fiel .ej-pp .ej-resource-controls {display:contents}
+#emJogo.ej-fiel .ej-pp .ej-resource-controls button {
+  grid-column:2;grid-row:1;
+  width:44px;height:44px;border-radius:50%;
+  border:1px solid #f5d896;
+  color:#ffebaf;
+  background:linear-gradient(155deg,#26777a,#08383f 75%);
+  box-shadow:inset 0 0 0 2px #0e393b,inset 0 0 0 3px #bc9047,0 2px 3px #001c21a6;
+}
+#emJogo.ej-fiel .ej-pp .ej-resource-controls button:last-child {grid-column:4}
+#emJogo.ej-fiel .ej-pp .ej-resource-controls button:disabled {
+  background:#1a494d;color:#dfcfac;border:1px solid #bdab80;
+  box-shadow:inset 0 2px 5px #00282e;
+}
+#emJogo.ej-fiel .ej-resource button:enabled:hover {filter:brightness(1.12)}
+#emJogo.ej-fiel .ej-resource button:focus-visible {outline:3px solid #075964;outline-offset:-3px}
+#emJogo.ej-fiel .ej-pp button:focus-visible {outline-color:#fff7d7}
+@media (min-width:1101px) {
+  #emJogo.ej-fiel .ej-hero.ej-with-pp {
+    grid-template-columns:minmax(240px,1.08fr) minmax(328px,1.21fr) minmax(170px,.56fr) minmax(240px,1fr);
+    gap:8px;
+  }
+  #emJogo.ej-fiel .ej-hero.ej-with-pp .ej-pp {
+    grid-template-columns:44px 1fr 44px;
+    padding:5px 2px;
+    min-height:110px;
+  }
+  #emJogo.ej-fiel .ej-pp h3 {grid-column:1/-1}
+  #emJogo.ej-fiel .ej-pp>strong {grid-column:2;grid-row:2;font-size:21px}
+  #emJogo.ej-fiel .ej-pp .ej-resource-controls button {grid-column:1;grid-row:2}
+  #emJogo.ej-fiel .ej-pp .ej-resource-controls button:last-child {grid-column:3}
+}

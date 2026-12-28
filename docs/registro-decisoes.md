@@ -85,3 +85,11 @@ Pedido de Pedra via agy, implementação local por Codex em 28/12/2026. Integrar
 
 - **F2-1** · 28/12 · Pedra: decisões C1–C10 aprovadas (ficha, criação, menu e Level Up). Estado: Candidato, integrado localmente e não publicado. Fonte: plano de revisão visual e [handoff](fase2-visual-codex-claude-20261228.md).
 - **F2-2** · 28/12 · Proposta do implementador (Codex), aguarda Pedra: Mestre no computador usa o mesmo Menu dos jogadores.
+
+
+## Fase 2.5 | 28/12/2026 | D-CRAFT-25
+
+Pedido de Pedra via agy nesta sessão. Implementação local de Codex em ficha, menu e trilhas conforme C1–C10. Consulta no menu e entrada de rolagens compacta. Aceite visual pendente. Ver [handoff](fase25-craft-codex-20261228.md).
+
+
+28/12/2026 · D26-01 · Pedra via agy · Exclusão de perfil revogado e fichas implementada localmente. [Escopo, SHA256, evidências e condições de repetição](fase26-apagar-codex-20261228.md)

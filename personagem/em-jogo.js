@@ -14,6 +14,13 @@ function mount(){
  surface=node('div');account=node('div',null,'ej-account ej-account-inline');extras=node('div',null,'ej-account ej-account-extras');shell.append(surface,account,extras);main.prepend(shell);
  observer=new MutationObserver(schedule);observer.observe(d,{childList:true,subtree:true,characterData:true,attributes:true});
  observer.observe(document.body,{attributes:true,attributeFilter:['class','data-tema']});
+ observer.observe(account,{childList:true,subtree:true});
+ const consult=button('Consultar ficha',()=>{
+  consulta=true;render();
+  shell.querySelector('[data-p4="consulta"]')?.focus();
+ });
+ consult.id='consultarFicha';consult.hidden=true;
+ $('fileActions')?.append(consult);
  const media=matchMedia('(max-width:790px)');media.addEventListener?.('change',ev=>{mobile=ev.matches;tab=chooseDefault();signature='';schedule()});return true;
 }
 function catalog(ids,map){return [...new Set(ids)].map(id=>map[id]?.name||id)}
@@ -116,17 +123,27 @@ function draw(s){
  title.append(node('h2',s.name),node('p',[s.rank,s.race].filter(Boolean).join(' · '),'ej-rank'));
  globalThis.ForjaNivel?.decorate(title.querySelector('h2'));
  if(s.concept)title.append(node('small',s.concept,'ej-concept'));
- title.append(account);if(s.photoStatus){const status=node('p',s.photoStatus,'forja-portrait-status');status.setAttribute('role','status');title.append(status)}const rollEntry=node('div',null,'ej-roll-entry');const rollButton=button('Rolagens',()=>ForjaModoAcao.open(),'rolagens');rollButton.setAttribute('aria-haspopup','dialog');rollEntry.append(rollButton,node('small',s.rollStatus,'ej-roll-status'));title.append(rollEntry);identityBox.append(avatar,title);
+ const rollEntry=node('div',null,'ej-roll-entry'),rollButton=button('Rolagens',()=>ForjaModoAcao.open(),'rolagens');
+ const help=node('span',s.rollStatus,'ej-roll-status');
+ help.id='ejRollHelp';
+ rollButton.setAttribute('aria-haspopup','dialog');
+ rollButton.setAttribute('aria-label','Rolagens');
+ rollButton.setAttribute('aria-describedby',help.id);
+ rollButton.dataset.status=s.sheetStatus;
+ rollButton.prepend(node('span',s.sheetStatus+' · ','ej-sync'));
+ rollEntry.append(rollButton,help);
+ title.append(rollEntry,account);
+ if(s.photoStatus){const status=node('p',s.photoStatus,'forja-portrait-status');status.setAttribute('role','status');title.append(status)}
+ identityBox.append(avatar,title);
  const resources=node('div',null,'ej-resources'),flags=s.resources.find(g=>g.buttons.some(b=>b.p!==null))?.buttons||[],rows=s.resources.filter(g=>!g.buttons.some(b=>b.p!==null)),power=rows.find(g=>g.name.startsWith('Pontos de Poder'));
  for(const row of rows.filter(g=>g!==power))resources.append(resourceCard(row,s));resources.append(flagsCard(flags));
  const metrics=node('div',null,'ej-metrics');metrics.append(headingMetric(s,'Movimentação','Deslocamento'),headingMetric(s,'Aparar','Aparar'),headingMetric(s,'Resistência','Resistência'));
  hero.append(identityBox,resources,metrics);if(power)hero.classList.add('ej-with-pp'),hero.append(resourceCard(power,s));
  const body=node('div',null,'ej-layout'),left=node('div',null,'ej-left'),middle=node('div',null,'ej-middle'),right=node('div',null,'ej-right');
- rollEntry.insertBefore(button(consulta?'Voltar ao resumo':'Consultar ficha',()=>{consulta=!consulta;render()},'consulta'),rollEntry.lastChild);
  const extraFlags=node('details',null,'ej-card ej-other-conditions');extraFlags.dataset.group='condicoes';extraFlags.open=opened.has('condicoes');const sum=node('summary','Outras condições');extraFlags.append(sum);const flagRow=node('div',null,'ej-flags');for(const d of flags.filter(f=>f.t!=='Abalado'))flagRow.append(nativeButton(d));extraFlags.append(flagRow);
  const additional=listDetails('Outras estatísticas',s.metrics.filter(([n])=>!['Movimentação','Aparar','Resistência'].includes(n)).map(([k,v])=>k+': '+v),opened,'stats');
  if(consulta){const c=card('Consulta da ficha','ej-consulta'),groups=[['Vantagens',s.edges],['Complicações',s.hinds],['Equipamentos',s.gear.map(g=>g.name+' × '+g.qty)]];
- c.append(traits('Atributos',s.attributes,'ej-attributes'),traits('Perícias',s.skills,'ej-skills'),attackTable(s));
+ c.append(button('Voltar ao resumo',()=>{consulta=false;render();shell.querySelector('[data-p4="rolagens"]')?.focus()},'consulta'),traits('Atributos',s.attributes,'ej-attributes'),traits('Perícias',s.skills,'ej-skills'),attackTable(s));
  if(s.powers.length)groups.push(['Poderes',s.powers.map(p=>p.name)]);for(const [k,items] of groups)c.append(listDetails(k,items,opened,k));body.append(c);
  }else{
  left.append(traits('Atributos',s.attributes,'ej-attributes'));if(!mobile)left.append(listDetails('Vantagens',s.edges,opened,'van'),listDetails('Complicações',s.hinds,opened,'comp'));
@@ -147,10 +164,13 @@ function draw(s){
 function render(){
  if(!mount())return;const on=S.phase==='play'&&!window.ForjaCriacao?.active()&&!ForjaFicha.viewing();
  const b=document.body;if(b.classList.contains('forja-em-jogo')!==on)b.classList.toggle('forja-em-jogo',on);shell.hidden=!on;
+ const consult=$('consultarFicha');if(consult)consult.hidden=!on||b.classList.contains('naval-active');
  if(!on){consulta=false;signature='';identity=null;tab=chooseDefault();if(account.children.length||extras.children.length)document.querySelector('#sheetPanel .sheet-heading')?.after(...account.children,...extras.children);return}
  if(identity!==S.characterId){identity=S.characterId;consulta=false;signature='';tab=chooseDefault();surface.replaceChildren()}
  const info=$('fichaConta'),extra=$('fichaExtras');if(info&&info.parentElement!==account)account.append(info);if(extra&&extra.parentElement!==extras)extras.append(extra);
- const s=projection(),sig=JSON.stringify([consulta,tab,mobile,document.body.dataset.tema,s]);if(sig!==signature){draw(s);signature=sig}
+ const s=projection();
+ s.sheetStatus=info?.querySelector('[role=status]')?.dataset.sheetStatus||'Ver conta';
+ const sig=JSON.stringify([consulta,tab,mobile,document.body.dataset.tema,s]);if(sig!==signature){draw(s);signature=sig}
 }
 render();return {render};
 })();

@@ -51,4 +51,16 @@ test('profiles rules: private hashes, exact issuer/writer, atomic player-only gr
  await deny(db('forjaNaval/rooms/'+room,{token:wt,method:'DELETE'}));
  // Public player identity cannot modify another profile or create arbitrary grant.
  await deny(db('forjaNaval/access/mp-link-'+'f'.repeat(32),{token:pt,method:'PUT',body:{role:'player',name:'Other',email:''}}));
+ const path='forjaNaval/sheets/'+room+'/',profile='forjaNaval/profileAuth/directory/'+uid;
+ const del=(p,token)=>db(p,{token,method:'DELETE'});
+ await deny(del(profile,ot));
+ await deny(del(profile,pt));
+ await deny(del(path+owner,pt));
+ a.equal((await del(path+uid,pt)).status,200);
+ a.equal((await db(path+uid,{admin:true,method:'PUT',body:sheet})).status,200);
+ a.equal((await del(path+uid,ot)).status,200);
+ a.equal((await del('forjaNaval/access/'+uid,ot)).status,200);
+ await deny(del(profile,pt));
+ a.equal((await del(profile,ot)).status,200);
+ a.equal((await (await db('forjaNaval/profileAuth/records/'+uid,{token:rt})).json()).uid,uid);
 });

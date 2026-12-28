@@ -191,7 +191,7 @@ ForjaMestre.init({model:M,escape:escN,activate});
 $n('name').addEventListener('input',syncPersonal);
 window.ForjaNaval={activate,personalControls,syncPersonal,model:M,read:()=>store.read(),getStore:()=>store,portrait,portraitRef,portraitStatus,pickPortrait,portraitControl,imageURL};
 if(!S.characterId){S.characterId=N.roomId();writeKey(sheetKey,JSON.stringify(S))}
-ForjaFicha.init({saveLink,publish:()=>publish(),refresh:()=>{personalControls();if(active)render()},reset:()=>{dirty='';clearTimeout(timer);acting()},link:()=>action('link'),linkForExport});
+ForjaFicha.init({saveLink,ownLinked,publish:()=>publish(),refresh:()=>{personalControls();if(active)render()},reset:()=>{dirty='';clearTimeout(timer);acting()},link:()=>action('link'),linkForExport});
 personalControls();subscribe();if(loc.hash==='#navios'||roomParam||navalRoute)activate('navios');
 let remoteBook=false,manualWatch=null,manualState=undefined,manualEpoch=0,manualUid=null,manualBusy=false,manualCanShare=false;
 let manualHint=$('manualStorageDialog').querySelectorAll('p.muted')[1],manualHintLocal=manualHint?.textContent||'';

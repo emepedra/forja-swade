@@ -14,8 +14,8 @@ body[data-tema-mesa=true] .pirata-fullscreen-toolbar>#fileActions.mobile-visible
   grid-column:1/-1;background:#143e45;color:#fff0d2;border:2px solid #bd8e4e;font-weight:700
 }
 /* Ações destrutivas: separadas e em alerta suave. */
-body[data-tema-mesa=true] .pirata-fullscreen-toolbar>#fileActions.mobile-visible[aria-label=Menu]>button:is(#reset,#pirateSignOut){
-  grid-column:1/-1;background:#f6dccd;color:#7a2418;border:2px solid #a8503c
+body[data-tema-mesa=true] .pirata-fullscreen-toolbar>#fileActions.mobile-visible[aria-label=Menu]>button:is(#reset,#apagarFicha,#pirateSignOut){
+  grid-column:1/-1;min-height:44px;background:#f6dccd;color:#7a2418;border:2px solid #a8503c
 }
 body[data-tema-mesa=true] .pirata-fullscreen-toolbar>#fileActions.mobile-visible[aria-label=Menu]>button#reset{margin-top:14px}
 

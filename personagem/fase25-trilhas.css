@@ -1,0 +1,54 @@
+/* A etapa continua com título e destino de foco, mesmo sem a faixa acima do mapa. */
+@media (min-width:801px){
+ body[data-tema-mesa=true] #criacao .criacao-largura:has(.trilhas-naval-layout)>h2{
+  position:absolute;clip-path:inset(50%);width:1px;height:1px;margin:0;padding:0;border:none
+ }
+ #criacao .trilhas-centro-naval .trilhas-busca{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px
+ }
+ #criacao .trilhas-centro-naval .trilhas-busca input{min-width:0;min-height:44px}
+ #criacao .trilhas-busca .trilhas-modo{margin:0;gap:4px;position:static}
+ #criacao .trilhas-busca .trilhas-modo button{flex:auto;min-height:44px;min-width:44px;padding-inline:8px}
+ #criacao .trilhas-painel-fixo>.criacao-ajuda:nth-child(2){
+  margin:4px 0 10px;padding:0 0 8px;border-bottom:1px solid #ac864b;
+  font-size:14px;line-height:1.35;color:#533919
+ }
+}
+
+/* A dobra fica atrás da placa central. O título pode quebrar nas categorias longas. */
+body[data-tema-mesa=true] #criacao .trilhas-naval-layout .trilha-ribbon{
+ display:flex;width:fit-content;max-width:calc(100% - 44px);margin:3px auto 6px;padding:4px 18px;
+ border:1px solid #774d20;border-radius:6px;
+ background:linear-gradient(100deg,#103a3b,#226262 48%,#103a3b);
+ box-shadow:inset 0 0 0 1px #f5d896,inset 0 0 0 3px #103b40,inset 0 0 0 4px #b78944,0 3px 4px #20120647
+}
+#criacao .trilhas-naval-layout .trilha-ribbon h3{
+ font:700 clamp(16px,2vw,20px)/1.35 Georgia,serif;text-transform:none;letter-spacing:.02em;
+ text-align:center;text-shadow:0 1px 2px #082828;overflow-wrap:anywhere
+}
+#criacao .trilha-ribbon::before,#criacao .trilha-ribbon::after{
+ content:"";position:absolute;right:100%;top:24%;width:20px;height:83%;
+ background:linear-gradient(#ac7935,#f5d896 7%,#175253 10%,#0a3537 88%,#c89d54 92%,#70401b);
+ clip-path:polygon(0 0,100% 0,100% 100%,0 100%,28% 50%)
+}
+#criacao .trilha-ribbon::after{left:100%;right:auto;transform:scaleX(-1)}
+#criacao .trilhas-quadro-naval .trilha-mapa-barra{margin:3px 0 5px}
+
+/* A gravura original continua visível por baixo da cor de cada carta. */
+#criacao .trilhas-naval-layout .trilha-patamar-grade button.trilha-no[data-estado="disponivel"]{
+ background-color:#14595a;background-blend-mode:luminosity;
+ box-shadow:inset 0 0 0 2px #f6d58b,inset 0 0 0 5px #155657,0 0 0 1px #714619,0 3px 5px #20120647
+}
+#criacao .trilhas-naval-layout .trilha-no[data-estado="disponivel"] .trilha-nome{
+ background:#124d4e;box-shadow:0 0 0 1px #d5aa5b;padding-block:4px
+}
+#criacao .trilhas-naval-layout .trilha-no[data-estado="disponivel"] .trilha-nome :is(strong,.trilha-estado,.trilha-origem){
+ color:#ffefca
+}
+#criacao .trilhas-naval-layout .trilha-no[data-estado="disponivel"] .trilha-sinal{
+ color:#fff4c9;background:#124d4e;border-color:#f5d896
+}
+#criacao .trilhas-naval-layout .trilha-patamar-grade button.trilha-no[data-estado="bloqueada"]{
+ background-color:#b3a08b;background-blend-mode:luminosity
+}
+#criacao .trilhas-naval-layout .trilha-no[data-estado="bloqueada"] .trilha-nome{background:#e2cfb2}

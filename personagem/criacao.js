@@ -98,6 +98,12 @@ function render(){
   const busca=trilhas.querySelector('.trilhas-busca'),modo=body.querySelector('.trilhas-modo');
   busca.querySelector('input').placeholder='Buscar';
   resumo.before(busca,modo);
+ }else if(trilhas){
+  const busca=trilhas.querySelector('.trilhas-busca');
+  busca.append(body.querySelector('.trilhas-modo'));
+  const ajuda=body.querySelector('.criacao-largura > .criacao-ajuda');
+  ajuda.textContent='Vantagens opcionais · 2 pontos de complicação por escolha, salvo as gratuitas.';
+  trilhas.querySelector('.trilhas-painel-fixo').firstElementChild.after(ajuda);
  }
  if(moved){moved=false;body.scrollTop=0;centrarEtapa();if(focus)body.querySelector('h2')?.focus({preventScroll:true});return}
  centrarEtapa(); body.scrollTop=top;

@@ -20,7 +20,8 @@ const url=pathToFileURL(path.resolve(__dirname,'../index.html')).href;
  await back.click();a.equal(await title().textContent(),'Atributos');a.equal(await p.evaluate(()=>S.attrs.Vigor),6);
  // Uma ficha finalizada em jogo jamais é levada de volta ao modo de criação.
  await p.evaluate(()=>{S.phase='play';renderContent()});const ready=k('ficha');if(await ready.isVisible())await ready.click();await p.locator('#emJogo').waitFor();a.equal(await back.isVisible(),false);a.equal(await p.evaluate(()=>S.characterId),original.id);
- await p.getByRole('button',{name:'Consultar ficha'}).click();await p.getByRole('button',{name:'Voltar ao resumo'}).click();a.equal(await p.locator('.ej-consulta').count(),0);a.deepEqual(errors,[]);
+ await p.locator('#toggleFiles').click();
+ await p.locator('#fileActions').getByRole('button',{name:'Consultar ficha'}).click();await p.getByRole('button',{name:'Voltar ao resumo'}).click();a.equal(await p.locator('.ej-consulta').count(),0);a.deepEqual(errors,[]);
  console.log('PASS '+name+': volta visível, edição compartilhada, etapa e id preservados, reload, navios e fase em jogo protegidos.');await p.close();
  }
  }finally{await br.close()}})().catch(e=>{console.error(e);process.exitCode=1});

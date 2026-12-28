@@ -134,3 +134,14 @@ Codex, PC Windows, 0.10.5 integrada, 28/12/2026. Evidências, falhas, retestes, 
 ## T-F2-20261228
 
 Claude Code, PC Windows, Node 26.15.1 (projeto pede 24), Chromium local, sem FG nem emulador. **SIM.** `index.html` SHA256 `a68c352a…7637fe`. Build/check PASS; Node 345/345; ficha-fg 12/12; navegador 24/26 sem emulador (`fullscreen-browser` falha igual na base; `mestre-ux-browser` exige emulador). Com emulador (JRE 17, firebase-tools de `forja-p4`): regras 8/8, `test:ficha` 14 PASS, `mestre-ux-browser` e `tema-mesa-browser` PASS, `test:e2e` FAIL após 13 PASS em `naval-fg-e2e.cjs:66`, igual na base. iPhone e FG real PENDENTES. Repetir ao mudar regras, `naval/` ou `personagem/`. Detalhe: [fase2-visual-codex-claude-20261228.md](fase2-visual-codex-claude-20261228.md).
+
+
+## Fase 2.5 | 28/12/2026 | T-CRAFT-25
+
+Codex, PC Windows, Node 26.15.1, versão local 0.10.5. Regressão por mudança de UI. SHA256 final no [handoff](fase25-craft-codex-20261228.md).
+
+- T-CRAFT-25-A. Build e --check passaram. NODE_OPTIONS=--test-isolation=none node --test tests/*.test.cjs passou 345/345 antes e depois do ajuste de cabeçalho móvel. Evidências em .fase25/unit.log e final.log. Repetir se o HTML mudar ou em Node 24.
+- T-CRAFT-25-B. Playwright e npm run test:criacao e test:trilhas bloqueados por spawn EPERM. Chromium direto falhou no canal Mojo, acesso negado. npm run test:ficha e test:e2e pararam na preparação por ausência de firebase-app-compat.js em node_modules/firebase. Logs locais em .fase25/{chrome,criacao,trilhas,ficha,e2e}.log. Repetir com navegador e dependências disponíveis. Sem evidência visual final, celular físico ou FG real.
+
+
+28/12/2026 · T26-01 e T26-02 · Codex · Windows, Node 26.15.1 · 355/355, emulador e navegador bloqueados. [Escopo, SHA256, evidências e condições de repetição](fase26-apagar-codex-20261228.md)

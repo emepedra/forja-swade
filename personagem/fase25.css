@@ -1,0 +1,71 @@
+/* A faixa acompanha a largura da mesa. As tachas ficam fora dos controles. */
+body[data-tema-mesa=true]:is([data-player-header=true],[data-mobile-header=true]) .pirata-fullscreen-toolbar {
+  --tacha:radial-gradient(circle at 42% 35%,#ffebae 5%,#b88b48 30%,#69411e 49%,transparent 60%);
+  margin:clamp(4px,.75vw,11px) clamp(5px,1.3vw,20px) 4px;
+  border:3px double #95602e;
+  border-image:none;
+  border-radius:9px;
+  padding:4px 13px!important;
+  background:
+    var(--tacha) left 1px top 1px/9px 9px no-repeat,
+    var(--tacha) right 1px top 1px/9px 9px no-repeat,
+    var(--tacha) left 1px bottom 1px/9px 9px no-repeat,
+    var(--tacha) right 1px bottom 1px/9px 9px no-repeat,
+    linear-gradient(#fff5d333,#88521b19),#f3e3c1 var(--mp-paper) 0 0/313px 310px!important;
+  box-shadow:inset 0 0 0 1px #ffe7af,inset 0 0 9px #79441955,0 3px 6px rgba(32,18,6,.28);
+}
+body[data-tema-mesa=true]:is([data-player-header=true],[data-mobile-header=true]) .pirata-fullscreen-toolbar>.app-tabs {
+  padding-block:3px 8px;
+  margin-block:-3px -6px;
+}
+#emJogo.ej-fiel .ej-tabs button {min-height:44px}
+body[data-tema-mesa=true] .pirata-fullscreen-toolbar .app-tabs>button[role=tab][aria-selected=true],
+#emJogo.ej-fiel .ej-tabs button[aria-pressed=true] {
+  position:relative;
+  overflow:visible;
+  border:2px solid #c89d54!important;
+  border-image:none!important;
+  border-radius:7px;
+  background:linear-gradient(#1b5c60,#103b40) 0 0/100% 100% no-repeat!important;
+  box-shadow:inset 0 0 0 1px #f5d896,inset 0 2px 7px #00191e99,0 2px 3px #46290966!important;
+  text-shadow:0 1px 2px #001e20;
+}
+body[data-tema-mesa=true] .pirata-fullscreen-toolbar .app-tabs>button[role=tab][aria-selected=true]::after,
+#emJogo.ej-fiel .ej-tabs button[aria-pressed=true]::after {
+  content:"";
+  position:absolute;
+  pointer-events:none;
+  width:22px;height:10px;
+  left:50%;bottom:-9px;
+  transform:translateX(-50%);
+  clip-path:polygon(0 0,100% 0,50% 100%);
+  background:linear-gradient(138deg,transparent 47%,#f5d896 48% 57%,#aa7836 58%) right/50% 100% no-repeat,
+             linear-gradient(222deg,transparent 47%,#f5d896 48% 57%,#aa7836 58%) left/50% 100% no-repeat,#103b40;
+}
+#emJogo.ej-fiel .ej-title h2,#emJogo.ej-fiel .ej-stat strong {
+  font-family:Georgia,"Times New Roman",serif;
+  font-weight:700;
+  color:#2d190f;
+  letter-spacing:-.025em;
+  text-shadow:0 1px #fff6db,0 2px 3px #67360729;
+}
+#emJogo.ej-fiel .ej-stat strong {font-size:clamp(29px,2.85vw,41px);font-variant-numeric:lining-nums}
+#emJogo.ej-fiel .ej-title h2 {margin-bottom:5px;overflow-wrap:anywhere}
+#emJogo.ej-fiel :is(.ej-hero,.ej-card,.ej-stat) {
+  box-shadow:inset 0 0 10px #93582236,0 3px 6px rgba(32,18,6,.28);
+}
+@media(max-width:790px){
+  body[data-tema-mesa=true]:is([data-player-header=true],[data-mobile-header=true]) .pirata-fullscreen-toolbar {
+    padding:3px max(7px,env(safe-area-inset-right)) 3px max(7px,env(safe-area-inset-left))!important;
+  }
+}
+body[data-tema-mesa=true] .pirata-fullscreen-toolbar .app-tabs>button:focus-visible,
+#emJogo.ej-fiel .ej-tabs button:focus-visible {
+  outline:3px solid #15565a;
+  outline-offset:1px;
+}
+body[data-tema-mesa=true] .pirata-fullscreen-toolbar .app-tabs>button[aria-selected=true]:focus-visible,
+#emJogo.ej-fiel .ej-tabs button[aria-pressed=true]:focus-visible {
+  outline:2px solid #fff4c9;
+  outline-offset:-6px;
+}

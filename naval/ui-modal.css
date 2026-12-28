@@ -103,3 +103,10 @@ body[data-tema-mesa=true] dialog.ui-modal-blocked{
   transform:none!important;
  }
 }
+
+dialog.forja-confirmar-exclusao{width:min(92vw,28rem);overflow-wrap:anywhere;padding:1.25rem}
+dialog.forja-confirmar-exclusao button,dialog button.forja-apagar{min-height:44px}
+dialog.forja-confirmar-exclusao button+button{margin-inline-start:8px}
+body dialog button.forja-apagar{color:#ffb7af;border-color:#b96d67;background:#422528}
+#fichaDialog .ficha-linha:has(.forja-apagar){flex-wrap:wrap}
+#fichaDialog .ficha-linha:has(.forja-apagar)>div{flex:1 1 12rem;min-width:0;overflow-wrap:anywhere}
