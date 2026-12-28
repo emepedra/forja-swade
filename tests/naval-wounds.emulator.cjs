@@ -42,7 +42,8 @@ test('ficha inteira: dono e mestre editam, os outros nem leem',async()=>{
  const mine=sync(ana);await mine.ready;await mine.sync.replace(mine.s,'');
  const gm=sync(master);await gm.ready;gm.sync.start(gm.sync.remote());a.equal(gm.s.name,'Ana');
  gm.s={...gm.s,attrs:{Vigor:10}};mine.s={...mine.s,concept:'Capitã',edges:{sorte:'free'}};await Promise.all([gm.sync.push(()=>gm.s),mine.sync.push(()=>mine.s)]);
- const f=(await at(ana,ana.uid).child('fields').once('value')).val();a.equal(f.attrs.Vigor,10);a.equal(f.concept,'Capitã');a.equal(f.edges.sorte,'free');
+ // Direto no banco: o aparelho da Ana responderia com o que tem em memoria, talvez antes de receber a mudanca do mestre.
+ const f=await fetch('http://127.0.0.1:9000/forjaNaval/sheets/'+ROOM+'/'+ana.uid+'/fields.json?ns='+NS,{headers:{Authorization:'Bearer owner'}}).then(r=>r.json());a.equal(f.attrs.Vigor,10);a.equal(f.concept,'Capitã');a.equal(f.edges.sorte,'free');
  for(let i=0;i<50&&(mine.s.attrs.Vigor!==10||gm.s.concept!=='Capitã');i++)await new Promise(r=>setTimeout(r,50));a.equal(mine.s.attrs.Vigor,10);a.equal(gm.s.concept,'Capitã');
  await mine.sync.replace({...mine.s,name:'Outra'});a.equal((await mine.sync.versions()).at(-1).name,'Ana');
  await master.db.ref('forjaNaval/sheets/'+ROOM).once('value');
