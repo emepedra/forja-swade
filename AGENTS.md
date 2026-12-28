@@ -18,6 +18,11 @@ Instruções para Codex, Claude e Agy (Antigravity). Pedra alterna entre os trê
 - Antes de repetir um teste existente, compare artefato, ambiente e evidência; não repita por perda de contexto. Registre o motivo se for regressão, novo código, ambiente diferente, falha, evidência ausente ou pedido explícito. Jamais tratar resultado no emulador como teste físico.
 - Não inclua credenciais, dados de campanha ou fichas reais nos registros.
 
+## Aceite visual obrigatório da ficha
+
+- Qualquer candidato que altere ou publique a ficha da Mesa Pirata deve cumprir [critérios obrigatórios de aceite visual](docs/criterios-aceite-visual.md), incluindo comparação antes/depois com as referências aprovadas, 390/430/686/1440, assets, legibilidade, controles e funções preservados. Registrar evidência visual estabilizada e o resultado de cada critério antes de merge/deploy.
+- Falha ou critério obrigatório não testado bloqueia aceite; só Pedra pode autorizar explicitamente uma exceção pontual, registrada com escopo/versão e motivo. Não confundir teste funcional ou mockup com aceite visual, nem aceite com autorização de deploy.
+
 ## Roteamento pela Íris e saldo semanal
 
 - Antes de atribuir uma frente de trabalho, consulte os agentes/modelos realmente disponíveis na Íris, suas competências para a tarefa e o saldo da semana em relação à barra esperada.
