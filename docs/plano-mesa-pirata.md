@@ -16,9 +16,9 @@ A lista de itens é de Pedra. Os marcados com ➕ são sugestões do Claude, ain
 ## Retomar aqui
 
 1. **P1 e P6** estão em andamento na mesma conversa do Claude. Ela usa o `index.html`; não abra outro PR que toque nele.
-2. **P3** (só o verificador) está em andamento em outra conversa, sem tocar o `index.html`.
+2. **P3**: o verificador está pronto no [PR 4](https://github.com/emepedra/forja-swade/pull/4), esperando o merge de Pedra. Depois falta ligá-lo ao `index.html` e fazer a tela guiada.
 3. **P2** (regra de progresso) é o próximo item livre. Também não precisa do `index.html`.
-4. **P5a** (regras do navio) também está livre e começa em arquivo novo. **P5b** espera P1 e as respostas da Stella.
+4. **P5a** (regras do navio) também está livre e começa em arquivo novo. **P5b** espera P1, um teste com navio fictício no FG e as dúvidas que sobraram em P5.
 
 ## Quadro
 
@@ -29,7 +29,7 @@ Estados: livre, em andamento, esperando, em revisão, pronto. Quem está com o i
 | **P0** | Ferimentos entre FG e ficha | nada | sim | 28/12 | na `mesa-pirata`; falta testar no FG real |
 | **P1** | Ficha inteira na conta e nas três vias | P0 | sim | 31/12 | em andamento |
 | **P2** | Mecânica de level up | nada para a regra; P1 para ligar | só para ligar | regra 30/12, ligada 02/01 | livre |
-| **P3** | Verificador da criação e tela guiada | nada para o verificador; P1 para a tela | só para a tela | verificador 29/12, tela 01/01 | verificador em andamento |
+| **P3** | Verificador da criação e tela guiada | nada para o verificador; P1 para a tela | só para a tela | verificador 29/12, tela 01/01 | verificador em revisão ([PR 4](https://github.com/emepedra/forja-swade/pull/4)) |
 | **P4** | Tela em jogo, tela do mestre e tela de level up | P1, P2 | sim | 02/01 | livre |
 | **P5a** | Navio: regras do documento no site | nada para as regras; P1 para o painel | só pelo build | regras 31/12, painel 02/01 | livre |
 | **P5b** | Navio nas três vias, com o FG | P1, P5a, `docs/ficha-navio.md` | só pelo build | depois do ensaio | esperando |
@@ -98,7 +98,8 @@ Conferido na v0.8.3 (`0e78725`) e, quando indicado, no Chromium. P0 já está na
 ### P3. Criação de personagem
 
 - **Existe:** guia de sete passos, mapa de vantagens, validação parcial e botão Finalizar.
-- **Falta, primeira parte:** o verificador, em arquivo próprio com testes. Ele recebe a ficha e devolve o que está fora das regras e por quê. As regras saem do documento do sistema indicado por Pedra, que é privado: não copiar o texto para o repositório.
+- **Em revisão no [PR 4](https://github.com/emepedra/forja-swade/pull/4):** o verificador, em `personagem/creation-rules.js`, com testes e a referência em `docs/regras-criacao.md`. Ele recebe a ficha e devolve erros, pendências e avisos, com o motivo. As regras saem do documento do sistema indicado por Pedra, que é privado: não copiar o texto para o repositório.
+- **Falta, primeira parte:** ligar o verificador ao `index.html`, com os passos que estão na referência. O custo de cada progresso fica em P2.
 - **Falta, segunda parte:** a tela que mostra só a etapa atual, com pontos restantes e o motivo de cada bloqueio, sem depender do mapa no celular.
 - **Atenção:** com as regras padrão (`campaignRules` falso) não há como finalizar.
 - **Reaproveitar:** o verificador também serve ao level up e às mudanças vindas do FG. Ver D6.
@@ -144,17 +145,22 @@ As rolagens continuam no FG. O site recebe o resultado e aplica o efeito, com de
 - **Segundo passo, depois de P1:** ligar ao painel e gravar o diário. Gere o `index.html` com o build só na hora do merge.
 - **Fora de P5a:** posições, abordagem e combate naval completo ficam na mesa do FG.
 
-**P5b. Espera P1 e a Stella:** tabela de campos do navio e as três vias, no mesmo modelo da ficha.
+**P5b. Espera P1:** tabela de campos do navio e as três vias, no mesmo modelo da ficha. A Stella descreveu os campos do site e os possíveis destinos no FG no [PR 5](https://github.com/emepedra/forja-swade/pull/5), em `docs/ficha-navio.md`, que espera o merge de Pedra. Antes de codificar, teste a correspondência com um veículo fictício em campanha de teste.
 
-**Dúvidas para a Stella**, que o documento não responde:
+**Dúvidas do navio.** Conferidas em 27/12 com o documento de regras e o PR 5.
 
-1. Como o navio aparece no FG: veículo, NPC ou ficha própria? E quais campos o mestre altera durante a sessão?
-2. Qual é o valor base de cada modelo? Sem ele, o preço das melhorias não sai.
-3. A Nau aceita melhorias? Ela não aparece na tabela de EM.
-4. A partir de quantos tripulantes o navio fica com zero CP?
-5. Brig é 10 a 20 ou 10 a 25? Fragata é 25 a 40 ou 25 a 50? O documento traz os dois.
-6. Os canhões frontais e traseiros citados em cada modelo já vêm instalados ou são só o espaço para a melhoria? E como de 2 a 16 canhões viram CdT 1?
-7. Dá para contratar dois especialistas da mesma função, cada um com sua parte do saque? O documento diz só que o bônus não soma; o catálogo do site marca um de cada, mas a tela aceita dois.
+Respondidas em parte:
+
+1. **Como o navio aparece no FG?** A Stella aponta a ficha de veículo, que tem campos para resistência, tripulação, armas e modificações. CP e moral não têm campo confirmado. Falta o teste com navio fictício e escolher quais campos o mestre altera na sessão.
+2. **Canhões frontais e traseiros.** São espaço para instalar por melhoria, com CdT 1 cada, segundo o documento de regras. Falta dizer o que muda entre 2 e 16 canhões.
+
+Sem resposta, para Pedra ou o mestre:
+
+3. Qual é o valor base de cada modelo? Sem ele, o preço das melhorias não sai. O mestre já pode preencher no site.
+4. Quantos Espaços de Melhoria a Nau tem? Ela não aparece na tabela. O mestre já pode preencher no site.
+5. Com quantos tripulantes o navio fica com zero CP? O mestre já pode preencher no site.
+6. O máximo é 20 ou 25 no Brig, e 40 ou 50 na Fragata? O documento traz os dois. O site usa 25 e 50; o Claude sugere manter.
+7. Pode haver dois especialistas da mesma função, cada um com sua parte do saque? O bônus não soma. O catálogo marca um de cada, menos o Médico, com dois; a tela só limita o Médico.
 8. Qual é a ordem das categorias de Carga?
 9. Um navio capturado vira um segundo navio da tripulação? Hoje o site só guarda um.
 
