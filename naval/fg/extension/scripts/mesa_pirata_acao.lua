@@ -63,18 +63,18 @@ local function hits(node, aCT)
 	return a;
 end
 
-local function actions(node, sSheet, aRows)
+local function actions(node, sSheet, aRows, bCombat)
 	local function add(sKind, sID, sName, sKey, sNote)
 		table.insert(aRows, table.concat({ "A", sSheet, sKind, sID, enc(sName), enc(sKey), enc(sNote) }, "~"));
 	end
-	local tWeapons = DB.getChildren(node, "weaponlist") or {};
+	local tWeapons = bCombat and DB.getChildren(node, "weaponlist") or {};
 	for _, sID in ipairs(sorted(tWeapons)) do
 		local x = tWeapons[sID];
 		if DB.getValue(x, "carried", 0) == 2 then
 			add("w", sID, DB.getValue(x, "name", ""), DB.getValue(x, "forja", ""), DB.getValue(x, "damage", ""));
 		end
 	end
-	local tPowers = DB.getChildren(node, "powerlist") or {};
+	local tPowers = bCombat and DB.getChildren(node, "powerlist") or {};
 	for _, sID in ipairs(sorted(tPowers)) do
 		local x = tPowers[sID];
 		add("p", sID, DB.getValue(x, "name", ""), DB.getValue(x, "forja", ""), tostring(DB.getValue(x, "powerpoints", "")));
@@ -93,17 +93,14 @@ local function actions(node, sSheet, aRows)
 		end
 	end
 	for _, s in ipairs(ATTRIBUTES) do
-		add("a", s, s, "", dice(node, s, s .. "Mod"));
+		if bCombat or dice(node, s, s .. "Mod") ~= "" then add("a", s, s, "", dice(node, s, s .. "Mod")); end
 	end
 end
 
 -- "R~rodada", "C~no~nome~tipo~lado~vez~ficha", "T~ficha~alvo", "A~ficha~tipo~no~nome~chave~nota" e "D~ficha~no~arma~alvo~ampliacao".
--- Vazio quando ninguem esta no rastreador.
+-- Sem rastreador, exporta somente catalogos de atributos/pericias, sem alvos.
 function scene()
 	local aCT, tSheets, aRows = CombatManager.getSortedCombatantList() or {}, {}, {};
-	if #aCT == 0 then
-		return "";
-	end
 	table.insert(aRows, "R~" .. string.format("%d", DB.getValue("combattracker.round", 0)));
 	local tChars = DB.getChildren("charsheet") or {};
 	for _, sID in ipairs(sorted(tChars)) do
@@ -119,8 +116,8 @@ function scene()
 			for _, x in ipairs(hits(node, aCT)) do
 				table.insert(aRows, table.concat({ "D", sID, DB.getPath(x.node), enc(DB.getValue(x.attack, "name", "")), DB.getPath(x.target), x.raise and 1 or 0 }, "~"));
 			end
-			actions(node, sID, aRows);
 		end
+		actions(node, sID, aRows, nodeCT ~= nil);
 	end
 	for _, nodeCT in ipairs(aCT) do
 		if visible(nodeCT) then
@@ -129,6 +126,7 @@ function scene()
 				enc(DB.getValue(nodeCT, "friendfoe", "")), DB.getValue(nodeCT, "active", 0) == 1 and 1 or 0, tSheets[sPath] or "" }, "~"));
 		end
 	end
+	if #aRows <= 1 then return ""; end
 	return table.concat(aRows, ",");
 end
 
@@ -159,7 +157,7 @@ end
 -- Devolve "ok" ou o motivo de nao ter feito. sTarget: caminho no rastreador, "x" para limpar, "-" para deixar como esta.
 local function perform(node, sTarget, sKind, sItem)
 	local nodeCT = CombatManager.getCTFromNode(node);
-	if not nodeCT then
+	if not nodeCT and (sTarget ~= "x" or (sKind ~= "s" and sKind ~= "a")) then
 		return "fora";
 	end
 	local nodeTarget = nil;
@@ -195,7 +193,7 @@ local function perform(node, sTarget, sKind, sItem)
 		end
 	end
 
-	if sTarget == "x" or nodeTarget then
+	if nodeCT and (sTarget == "x" or nodeTarget) then
 		TargetingManager.notifyClearTargets(nodeCT);
 	end
 	if nodeTarget then
@@ -215,8 +213,7 @@ local function perform(node, sTarget, sKind, sItem)
 	elseif sTarget == "x" then
 		rData.aTargets = {};
 	end
-	wrapTargeting();
-	bAim = true;
+	if nodeCT then wrapTargeting(); bAim = true; else rData.bNoTargeting = true; end
 	if rHit then
 		TraitManager.rollDamage(rActor, rHit.attack, rData);
 	elseif sKind == "s" then

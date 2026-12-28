@@ -14,5 +14,6 @@ O campo de descrição/contexto de um teste específico ficou fora desta entrega
 ## Validação
 `node --test tests/modo-acao.test.cjs`: FG simulado executa a extensão Lua real; verifica identificar a entrada oficial, delegar uma rolagem, preservar os dados da perícia e recusar uma entrada inexistente. `node naval/build.cjs` e `node tests/sem-pericia-browser.cjs` verificam o fluxo na interface com Chromium em 390 e 1440 px, com FG simulado. Não validam o dado aleatório e os modificadores no Fantasy Grounds ao vivo; é necessário ensaio real com uma ficha fictícia antes de anunciar esse comportamento integralmente confirmado.
 
-## Próxima etapa — paridade fora de combate (P0)
-A ponte atual só publica ações para fichas presentes no Combat Tracker. Portanto testes de atributo, perícia treinada ou não treinada ainda não funcionam fora dele. Ampliar esse caminho em etapa própria, sem simular rolagens no navegador.
+## Paridade fora de combate (P0)
+
+A primeira fatia agora usa o mesmo motor de testes na ficha, sem entrar no Combat Tracker. Veja [Rolagens livres](rolagens-fora-combate.md).

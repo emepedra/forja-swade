@@ -170,6 +170,8 @@ body.criando header>#fileActions.mobile-visible{display:flex;flex-wrap:wrap;gap:
 .acao-rodape{flex:none;padding:8px 16px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#0d1822;display:grid;justify-items:center;gap:6px}.acao-rodape p{margin:0;min-height:20px;font-size:14px;text-align:center}.acao-rodape button{width:100%;max-width:520px;min-height:52px;font-size:16px;font-weight:700}
 @media(max-width:720px){.acao-topo,.acao-corpo,.acao-rodape{padding-inline:12px}.acao-corpo{grid-template-columns:minmax(0,1fr);gap:18px}.acao-ordem ol{grid-template-columns:repeat(2,minmax(0,1fr))}.acao-grade{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
+#modoAcao.acao-fora-combate .acao-corpo{grid-template-columns:minmax(0,1fr)}
+
 .forja-level-up{box-sizing:border-box;width:min(48rem,calc(100vw - 2rem));max-width:100%;max-height:90dvh;overflow:auto;border:1px solid var(--line,#283e4b);border-radius:15px;padding:clamp(1rem,3vw,2rem);background:var(--panel,#111e29);color:var(--ink,#e9e5d6);font:1rem/1.48 system-ui,sans-serif;box-shadow:0 20px 70px #0005}.forja-level-up::backdrop{background:#02070ebd}.forja-level-up button,.forja-level-up select{font:inherit;color:inherit}.forja-level-up button{line-height:1.25;cursor:pointer;border:1px solid var(--line,#283e4b);background:var(--bg,#0a1118);border-radius:8px;padding:.7rem 1rem;min-height:44px}.forja-level-up button:disabled{opacity:.55;cursor:not-allowed}.forja-level-up button:focus-visible,.forja-level-up select:focus-visible{outline:3px solid var(--gold,#efc27c);outline-offset:2px}.forja-level-up .primary{color:#101821;background:var(--gold,#efc27c);margin-inline-start:.5rem}.forja-level-up .lu-head{display:flex;justify-content:space-between;align-items:center;gap:.5rem}.forja-level-up .lu-head small{letter-spacing:.15em;font-weight:700}.forja-level-up h2,.forja-level-up h3{line-height:1.2;margin:.6rem 0}.forja-level-up ol{display:flex;gap:.4rem;list-style:none;padding:0}.forja-level-up li{flex:1;padding:.55rem .35rem;border-bottom:3px solid var(--line,#283e4b)}.forja-level-up [aria-current=step]{border-color:var(--gold,#efc27c);font-weight:700}.forja-level-up .lu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;margin:1rem 0}.forja-level-up .lu-grid button{text-align:left;font-weight:700}.forja-level-up .lu-grid small{display:block;font-weight:400;line-height:1.35;margin-top:.3rem}.forja-level-up label{display:block;margin:.6rem 0}.forja-level-up select{display:block;width:100%;max-width:100%;margin-top:.25rem;min-height:44px;background:var(--bg,#0a1118);border-radius:7px;padding:.45rem}.forja-level-up .lu-status:empty{display:none}.forja-level-up .lu-status{color:var(--gold,#efc27c);font-weight:650}.forja-level-up h3:focus{outline:none}@media(max-width:580px){.forja-level-up{margin:auto auto 0;width:100%;border-radius:14px 14px 0 0;max-height:95dvh}.forja-level-up .lu-grid{grid-template-columns:1fr}}
 /* Painel do mestre */
 /* A criação guiada força o workspace a ficar visível. Nas outras abas ele precisa sair. */
@@ -1603,6 +1605,7 @@ let store=null,uid='',mine=true,scene=null,state=null,stops=[],pick=null,pending
 const el=(tag,props={},...kids)=>{const n=Object.assign(document.createElement(tag),props);n.append(...kids);return n};
 const list=v=>Object.values(v||{}),me=()=>list(scene?.list).find(c=>c.uid===uid),inside=()=>!!me()&&!!state;
 const shut=v=>{try{if(v===undefined)return sessionStorage.getItem(SHUT)==='1';v?sessionStorage.setItem(SHUT,'1'):sessionStorage.removeItem(SHUT)}catch{return false}};
+const canRoll=()=>!!state&&!!store&&typeof S!=='undefined'&&S.phase==='play'&&!inside()&&list(state.acts).some(a=>a.kind==='a'||a.kind==='s');
 const find=q=>q&&(q.kind==='d'?list(state?.hits).find(h=>h.item===q.item):list(state?.acts).find(a=>a.kind===q.kind&&a.item===q.item));
 const who=id=>list(scene?.list).find(c=>c.id===id)?.name||'alvo';
 const unskilled=a=>a.kind==='s'&&(a.key==='unskilled'||/^\(?unskilled\)?$/i.test(a.name));
@@ -1614,7 +1617,7 @@ function title(a){
 }
 const detail=a=>unskilled(a)?'Base d4−2; Dado Selvagem d6−2 se aplicável. Só para tarefas permitidas pelo mestre.':a.kind==='p'?(a.note?a.note+' PP':''):a.note||'';
 // O alvo que vale: o que acabou de ser tocado ou, sem isso, o que esta marcado no Fantasy Grounds.
-const targets=()=>pending&&pending.target!=='-'?pending.target==='x'?[]:[pending.target]:list(state?.targets);
+const targets=()=>!inside()?[]:pending&&pending.target!=='-'?pending.target==='x'?[]:[pending.target]:list(state?.targets);
 
 function send(target,kind,item){
  const id=ForjaNavalSync.roomId().slice(0,8),p={id,target,kind,item};clearTimeout(pending?.timer);
@@ -1629,29 +1632,31 @@ function settle(code){
 const rolling=()=>pending&&pending.kind!=='-';
 function aim(id){if(rolling())return;send(targets().length===1&&targets()[0]===id?'x':id,'-','-')}
 // Se o alvo ainda esta a caminho, ele vai junto com a rolagem.
-function roll(){const a=find(pick);if(a&&!rolling())send(pick.kind==='d'||!pending?'-':pending.target,pick.kind,pick.item)}
+function roll(){const a=find(pick);if(a&&!rolling()&&(inside()||canRoll()&&['a','s'].includes(a.kind)))send(inside()?(pick.kind==='d'||!pending?'-':pending.target):'x',pick.kind,pick.item)}
 
 function changed(){
  const now=inside();if(pending&&state?.done?.id===pending.id)return settle(state.done.code);
  if(now&&!wasIn){note='';const f=document.activeElement,typing=f&&['INPUT','TEXTAREA','SELECT'].includes(f.tagName);if(mine&&!shut()&&!typing&&!document.querySelector('dialog[open]'))open()}
  // Some do rastreador, ou a ponte fechou: volta para a ficha.
- if(!now&&wasIn){clearTimeout(pending?.timer);pending=pick=null;if(scene)shut(false);dlg?.close()}
+ if(!now&&wasIn){clearTimeout(pending?.timer);pending=pick=null;shut(false);dlg?.close()}
+ if(!now&&!canRoll()&&dlg?.open)dlg.close();
  wasIn=now;if(pick&&!find(pick))pick=null;render();
 }
 function build(){
  dlg=el('dialog',{id:'modoAcao'});dlg.setAttribute('aria-labelledby','modoAcaoTitulo');document.body.append(dlg);dlg.addEventListener('cancel',()=>shut(true));
 }
-function open(){if(!inside())return;if(!dlg)build();drawn='';if(!dlg.open)dlg.showModal();render()}
-function close(){shut(true);dlg.close()}
+function open(){if(!inside()&&!canRoll())return;if(!dlg)build();drawn='';if(!dlg.open)dlg.showModal();render()}
+function close(){if(inside())shut(true);dlg.close()}
 function choice(props,on,name,...notes){const b=el('button',{type:'button',...props},el('b',{textContent:name}),...notes.filter(Boolean).map(t=>el('small',{textContent:t})));b.setAttribute('aria-pressed',String(!!on));return b}
 function render(){
  if(tab){tab.hidden=!inside();tab.classList.toggle('vez',!!me()?.turn)}
- if(!dlg?.open||!inside())return;
+ window.ForjaEmJogo?.render();
+ if(!dlg?.open||(!inside()&&!canRoll()))return;
  const card=store.read().players[uid],key=JSON.stringify([scene,state,pick,pending?.id,note,card]);if(key===drawn)return;drawn=key;
- const own=me(),aimed=targets(),chosen=find(pick),old=dlg.querySelector('.acao-corpo'),top=old?.scrollTop||0,focus=document.activeElement?.dataset?.foco;
+ const fight=inside(),own=me(),aimed=targets(),chosen=find(pick),old=dlg.querySelector('.acao-corpo'),top=old?.scrollTop||0,focus=document.activeElement?.dataset?.foco;
  const res=card?[['wounds','Ferimentos',card.maxWounds],['fatigue','Fadiga',2],['bennies','Benes'],['pp','PP']].filter(([id])=>R.read(card,id)!=null).map(([id,n,max])=>n+' '+R.read(card,id)+(max?'/'+max:'')).concat(R.LIST.filter(r=>r.flag&&R.read(card,r.id)).map(r=>r.name)):[];
- const people=list(scene.list).map(c=>{const b=choice({className:'acao-alvo '+c.side,disabled:!!rolling(),onclick:()=>aim(c.id)},aimed.includes(c.id),c.name,[c.uid===uid?'você':c.side,c.turn?'vez agora':''].filter(Boolean).join(' · '));b.dataset.foco='alvo:'+c.id;return el('li',{},b)});
- const groups=['d','w','p','s','a'].map(k=>{
+ const people=(fight?list(scene?.list):[]).map(c=>{const b=choice({className:'acao-alvo '+c.side,disabled:!!rolling(),onclick:()=>aim(c.id)},aimed.includes(c.id),c.name,[c.uid===uid?'você':c.side,c.turn?'vez agora':''].filter(Boolean).join(' · '));b.dataset.foco='alvo:'+c.id;return el('li',{},b)});
+ const groups=(fight?['d','w','p','s','a']:['s','a']).map(k=>{
   const all=k==='d'?list(state.hits).map(h=>({kind:'d',item:h.item,name:h.name,target:h.target,raise:h.raise})):list(state.acts).filter(a=>a.kind===k);if(!all.length)return null;
   const rows=all.map(a=>({a,name:k==='d'?a.name+' em '+who(a.target):title(a)}));if(k==='s')rows.sort((x,y)=>Number(unskilled(y.a))-Number(unskilled(x.a))||x.name.localeCompare(y.name,'pt-BR'));
   return el('section',{className:k==='d'?'acao-acertos':''},el('h3',{textContent:k==='d'?'Acertou: role o dano':A.KINDS[k]}),el('div',{className:'acao-grade'},...rows.map(({a,name})=>{const b=choice({onclick:()=>{pick={kind:a.kind,item:a.item};note='';render()}},pick?.kind===a.kind&&pick.item===a.item,name,k==='d'?(a.raise?'com ampliação':''):detail(a));b.dataset.foco=a.kind+':'+a.item;return b})));
@@ -1659,8 +1664,8 @@ function render(){
  const text=!chosen?'Escolha uma ação':pick.kind==='d'?'Rolar dano: '+chosen.name+' em '+who(chosen.target):'Rolar '+title(chosen)+(aimed.length?' em '+aimed.map(who).join(', '):' sem alvo');
  const go=el('button',{type:'button',className:'primary',disabled:!chosen||!!rolling(),textContent:rolling()?'Rolando…':text,onclick:roll});go.dataset.foco='rolar';
  const back=el('button',{type:'button',textContent:'Ver ficha',onclick:close});back.dataset.foco='ficha';
- const body=el('div',{className:'acao-corpo'},el('section',{className:'acao-ordem'},el('h3',{textContent:'Alvo'}),el('ol',{},...people)),el('div',{className:'acao-acoes'},...groups));
- dlg.replaceChildren(el('div',{className:'acao-topo'},el('div',{},el('h2',{id:'modoAcaoTitulo',textContent:'Modo ação'}),el('small',{textContent:[own.name,scene.round?'Rodada '+scene.round:'',...res].filter(Boolean).join(' · ')})),...(own.turn?[el('strong',{textContent:'Sua vez'})]:[]),back),
+ const body=el('div',{className:'acao-corpo'},...(fight?[el('section',{className:'acao-ordem'},el('h3',{textContent:'Alvo'}),el('ol',{},...people))]:[]),el('div',{className:'acao-acoes'},...groups));
+ dlg.classList.toggle('acao-fora-combate',!fight);dlg.replaceChildren(el('div',{className:'acao-topo'},el('div',{},el('h2',{id:'modoAcaoTitulo',textContent:fight?'Modo ação':'Rolagens'}),el('small',{textContent:[own?.name||card?.name||(typeof S!=='undefined'&&S.name)||'Personagem',fight&&scene?.round?'Rodada '+scene.round:'',...res].filter(Boolean).join(' · ')})),...(own?.turn?[el('strong',{textContent:'Sua vez'})]:[]),back),
   body,el('div',{className:'acao-rodape'},el('p',{role:'status',textContent:note}),go));
  body.scrollTop=top;if(focus)[...dlg.querySelectorAll('[data-foco]')].find(n=>n.dataset.foco===focus)?.focus({preventScroll:true});
 }
@@ -1673,7 +1678,7 @@ return {
   detach();store=next;uid=id;mine=own;if(!store)return;
   const on=(path,f)=>{const ref=store.db.ref(path),g=s=>{f(s.val());changed()};ref.on('value',g,()=>{});stops.push(()=>ref.off('value',g))};
   on('forjaNaval/rooms/'+store.id+'/scene',v=>scene=v);on('forjaNaval/actions/'+store.id+'/'+uid+'/state',v=>state=v);
- },open};
+ },open,canRoll};
 })();
 
 ;
@@ -2719,7 +2724,7 @@ globalThis.ForjaEmJogo = (function () {
    skills:D.skills.filter(sk=>S.skills[sk.name]).map(sk=>sk.name+' '+die(S.skills[sk.name])),
    edges:catalog([...(rr.edges||[]),...Object.keys(S.edges||{}).filter(k=>S.edges[k])],edgeMap),
    gear:[...Object.entries(S.inventory||{}).filter(([,q])=>q>0).map(([id,q])=>(gearMap[id]?.name||id)+' × '+q),...(S.gear?[S.gear]:[])],
-   powers:catalog(S.selectedPowers||[],powerMap),hasLevel:!!window.ForjaLevelUpHost?.open};
+   powers:catalog(S.selectedPowers||[],powerMap),hasLevel:!!window.ForjaLevelUpHost?.open,canRoll:typeof ForjaModoAcao!=='undefined'&&ForjaModoAcao.canRoll?.()};
  }
  function applyNative(data){
   const src=resourceNodes().flatMap(n=>[...n.querySelectorAll('button')]).find(b=>data.a?b.getAttribute('aria-label')===data.a:b.textContent===data.t);
@@ -2732,6 +2737,7 @@ globalThis.ForjaEmJogo = (function () {
   if(s.photo){const im=node('img');im.alt='';im.src=s.photo;avatar.append(im)}else{avatar.textContent=s.name.trim().slice(0,1).toUpperCase();avatar.setAttribute('aria-hidden','true')}
   title.append(node('small',consulta?'Ficha de consulta':'Personagem · Em jogo'),node('h2',s.name));if(s.concept)title.append(node('p',s.concept));
   const actions=node('div',null,'ej-actions');actions.append(button(consulta?'Voltar ao resumo':'Consultar ficha',()=>{consulta=!consulta;render()},'consulta'));
+  if(s.canRoll)actions.append(button('Rolagens',()=>ForjaModoAcao.open(),'rolagens'));
   if(s.hasLevel){const lvl=button('Level up',()=>window.ForjaLevelUpHost.open(),'level');lvl.setAttribute('aria-haspopup','dialog');actions.append(lvl)}
   hero.append(avatar,title,actions);
   const grid=node('div',null,'ej-grid'),resources=box('Recursos'),conditions=box('Condições'),metrics=box('Estatísticas');

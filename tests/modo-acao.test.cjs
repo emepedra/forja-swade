@@ -20,7 +20,7 @@ test('o site recebe a ordem, sem quem está escondido nem o nome de quem não fo
  a.deepEqual(scene.list.map(c=>[c.name,c.side,c.sheet]),[['Ana','aliado','id-1'],['Goblin','inimigo',''],['Marujo','inimigo','']]);a.doesNotMatch(m.texts.join(),/Kraken|Bar=/);
  a.deepEqual(Object.keys(sheets),['id-1']);a.deepEqual(sheets['id-1'].acts.map(x=>[x.kind,x.name,x.note]),[['w','Sabre, "o velho"',''],['s','Fighting','d8'],['a','agility','d6'],['a','smarts',''],['a','spirit',''],['a','strength',''],['a','vigor','']]);
  const sent=m.texts.length;await m.turns(3);a.equal(m.texts.length,sent,'sem mudança, nada é enviado de novo');
- w.endFight();await m.turns(3);a.equal(m.texts.at(-1),'','fim do combate');
+ w.endFight();await m.turns(10);a.equal(m.scene().scene.list.length,0,'fim do combate');a.ok(m.scene().sheets['id-1'].acts.every(v=>v.kind==='a'||v.kind==='s'));
 });
 test('alvo do site muda no FG, e o alvo do FG chega ao site',lua,async t=>{
  const {m,w}=await fight(t);await m.ask(w.ctPath('id-00002'));await m.turns(4);a.equal(w.aims('id-1'),'Goblin');a.deepEqual(m.answers,['ok']);a.deepEqual(m.scene().sheets['id-1'].targets,[w.ctPath('id-00002')]);a.equal(w.rolls(),'');
@@ -63,4 +63,20 @@ test('teste sem pericia anuncia e usa o no nativo, sem criar uma pericia nem inv
  await m.ask('-','s','spellcasting');await m.turns(3);a.equal(m.answers.at(-1),'acao');a.equal(w.rolls().split('|').length,1);
  w.remove('id-1','skills',id);await m.turns(8);a.equal(A.read(w.eval('MesaPirataAcao.scene()'),dec).sheets['id-1'].acts.filter(v=>v.key==='unskilled').length,0);
  await m.ask('-','s',id);await m.turns(3);a.equal(m.answers.at(-1),'acao');
+});
+test('sem rastreador, so atributos e pericias reais, sem alvo ou ataques',lua,async t=>{
+ const {m,w}=await fight(t,{unskilled:true});w.endFight();await m.turns(10);
+ const raw=w.eval('MesaPirataAcao.scene()'),state=A.read(raw,dec);
+ a.equal(state.scene.list.length,0);
+ const items=state.sheets['id-1'].acts;
+ a.ok(items.some(v=>v.item==='agility'&&v.kind==='a'));
+ a.ok(items.some(v=>v.item==='id-00001'&&v.kind==='s'));
+ a.ok(items.some(v=>v.key==='unskilled'));
+ a.ok(items.every(v=>['a','s'].includes(v.kind)));
+ const before=w.tree('charsheet.id-1.skills').split('\n').sort();
+ await m.ask('x','a','agility');await m.ask('x','s','id-00001');await m.ask('x','s','id-00015');await m.turns(9);
+ a.deepEqual(m.answers,['ok','ok','ok']);a.equal(w.rolls(),'teste:id-1.agility>|teste:id-1.skills.id-00001.skill>|teste:id-1.skills.id-00015.skill>');
+ a.deepEqual(w.tree('charsheet.id-1.skills').split('\n').sort(),before);
+ await m.ask('x','w','id-00001');await m.ask('-','s','id-00001');await m.ask(w.ctPath('id-00002'),'s','id-00001');await m.turns(9);
+ a.deepEqual(m.answers.slice(3),['fora','fora','fora']);a.equal(w.rolls().split('|').length,3);
 });

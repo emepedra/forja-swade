@@ -24,7 +24,7 @@ globalThis.ForjaEmJogo = (function () {
    skills:D.skills.filter(sk=>S.skills[sk.name]).map(sk=>sk.name+' '+die(S.skills[sk.name])),
    edges:catalog([...(rr.edges||[]),...Object.keys(S.edges||{}).filter(k=>S.edges[k])],edgeMap),
    gear:[...Object.entries(S.inventory||{}).filter(([,q])=>q>0).map(([id,q])=>(gearMap[id]?.name||id)+' × '+q),...(S.gear?[S.gear]:[])],
-   powers:catalog(S.selectedPowers||[],powerMap),hasLevel:!!window.ForjaLevelUpHost?.open};
+   powers:catalog(S.selectedPowers||[],powerMap),hasLevel:!!window.ForjaLevelUpHost?.open,canRoll:typeof ForjaModoAcao!=='undefined'&&ForjaModoAcao.canRoll?.()};
  }
  function applyNative(data){
   const src=resourceNodes().flatMap(n=>[...n.querySelectorAll('button')]).find(b=>data.a?b.getAttribute('aria-label')===data.a:b.textContent===data.t);
@@ -37,6 +37,7 @@ globalThis.ForjaEmJogo = (function () {
   if(s.photo){const im=node('img');im.alt='';im.src=s.photo;avatar.append(im)}else{avatar.textContent=s.name.trim().slice(0,1).toUpperCase();avatar.setAttribute('aria-hidden','true')}
   title.append(node('small',consulta?'Ficha de consulta':'Personagem · Em jogo'),node('h2',s.name));if(s.concept)title.append(node('p',s.concept));
   const actions=node('div',null,'ej-actions');actions.append(button(consulta?'Voltar ao resumo':'Consultar ficha',()=>{consulta=!consulta;render()},'consulta'));
+  if(s.canRoll)actions.append(button('Rolagens',()=>ForjaModoAcao.open(),'rolagens'));
   if(s.hasLevel){const lvl=button('Level up',()=>window.ForjaLevelUpHost.open(),'level');lvl.setAttribute('aria-haspopup','dialog');actions.append(lvl)}
   hero.append(avatar,title,actions);
   const grid=node('div',null,'ej-grid'),resources=box('Recursos'),conditions=box('Condições'),metrics=box('Estatísticas');
