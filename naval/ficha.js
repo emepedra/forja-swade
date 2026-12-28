@@ -5,7 +5,7 @@ const X=ForjaSheet,$f=id=>document.getElementById(id),KEEP='forja-fichas-guardad
 const get=k=>{try{return localStorage.getItem(k)}catch{return null}},put=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v);return true}catch{return false}};
 const parse=t=>{try{return JSON.parse(t)}catch{return null}};
 const el=(tag,props={},...kids)=>{const n=Object.assign(document.createElement(tag),props);n.append(...kids);return n};
-let stopFG=null,hooks={},table=null,sync=null,view=null,mine=null,info={},timer,asked='',exporting=false,fgInfo={},FG=null,lists=null,problem='',online=false;
+let stopFG=null,hooks={},table=null,sync=null,view=null,mine=null,info={},timer,asked='',fgInfo={},exportNote='',exportBusy=false,FG=null,lists=null,problem='',online=false;
 const uid=()=>table?.uid,base=()=>'forja-ficha-conta-v1:'+table.id+':'+(view||uid());
 const blank=()=>initial();
 // Uma ficha de outra versao pode trazer algo que este catalogo nao conhece. Fica no banco, mas fora da tela.
@@ -37,7 +37,7 @@ function status(){
  if(view)bits.push(el('button',{textContent:'Voltar para a minha',onclick:closeView}));
  else if(table&&info.ready&&!on&&S.name.trim())bits.push(el('button',{textContent:'Guardar na conta',onclick:()=>hooks.link()}));
  if(on)bits.push(el('button',{textContent:'Versões',onclick:versions}));
- drawExtras();if(on&&exporting&&!info.sending){exporting=false;sendExport()}
+ drawExtras();if($f('fgExportStatus')&&$f('fichaDialog')?.open)updateExportStatus();
  const key=JSON.stringify([text,view,bits.length,S.name]);if(box.dataset.key===key)return;box.dataset.key=key;box.classList.toggle('alerta',!!problem||(on&&!online));box.replaceChildren(...bits);
  const b=$f('fichasDaMesa');if(b)b.hidden=!(table&&ForjaAccess.isAdmin());
 }
@@ -51,18 +51,45 @@ function drawExtras(){
 // Exportar: o jogador manda, o mestre importa, e a ponte cria o personagem no Fantasy Grounds.
 function xmlFile(){
  FG??=ForjaFichaFG.createFG({catalog:D,races:RACAS,powers:POWERS,gear:GEAR});const p=table?.read().players[view||uid()]?.play||S.recursos||{};
- const a=el('a',{href:URL.createObjectURL(new Blob([FG.xml(X.flatten(S),{...p,wounds:S.currentWounds||0})],{type:'application/xml;charset=utf-8'})),download:(S.name||'personagem').replace(/[<>:"/\\|?*]/g,'-')+'-Fantasy-Grounds.xml'});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+ const xml=FG.xml(X.flatten(S),{...p,wounds:S.currentWounds||0});if(new TextEncoder().encode(xml).length>1024*1024){say('O XML ultrapassa 1 MB. Revise os campos antes de baixar.');return}const a=el('a',{href:URL.createObjectURL(new Blob([xml],{type:'application/xml;charset=utf-8'})),download:(S.name||'personagem').replace(/[<>:"/\\|?*]/g,'-')+'-Fantasy-Grounds.xml'});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 }
-async function sendExport(){try{await table.db.ref('forjaNaval/sheets/'+table.id+'/'+(view||uid())+'/fg/asked').set(table.stamp);exportFG()}catch(e){failed(e)}}
+// A exportação usa a ficha já estruturada na conta; um pedido não é confirmação de importação.
+function exportRecord(){const f=fgInfo||{};if(sync?.remote()?.characterId!==S.characterId)return {};return f.requestedCharacterId&&f.requestedCharacterId!==S.characterId?{}:f}
+function updateExportStatus(){
+ const n=$f('fgExportStatus');if(!n)return;const f=exportRecord();
+ n.textContent=exportNote||(exportBusy?'Guardando e enviando a ficha…':!table?'Entre na mesa com seu link individual.':!online?'Sem conexão com a mesa. Conecte-se e tente novamente.':f.error==='identidade'?'O código desta ficha está em uso. O mestre precisa verificar a identidade do personagem.':f.made&&(!f.asked||f.made>=f.asked)?'Personagem confirmado pelo Fantasy Grounds. Os campos continuam sincronizando pela ponte.':f.go?'O pedido está em processamento. Aguarde a confirmação do Fantasy Grounds.':f.asked?'Pedido registrado. Aguardando a ponte do mestre nesta sala. Não é necessário enviar de novo.':'Envie sua ficha para o Fantasy Grounds pela ponte do mestre.');
+}
+async function sendExport(){
+ if(exportBusy||view||!table||!online||!S.name.trim())return;
+ const t=table,s=sync,cid=S.characterId,f=exportRecord();
+ if(!/^[a-f0-9]{32}$/.test(cid)||!s||!info.ready){exportNote='Aguarde a ficha da conta carregar e tente novamente.';updateExportStatus();return}
+ if(s.remote()?.characterId&&s.remote().characterId!==cid){exportNote='Guarde a ficha atual na conta antes de enviá-la. Nenhum personagem foi substituído.';updateExportStatus();return}
+ if(f.made&&(!f.asked||f.made>=f.asked)||f.asked&&!f.error)return;
+ exportBusy=true;exportNote='';updateExportStatus();
+ try{
+  clearTimeout(timer);
+  if(!s.isActive())await hooks.linkForExport();
+  if(table!==t||sync!==s||view||S.characterId!==cid||!s.isActive())throw Error('A ficha mudou.');
+  await s.push(()=>S);
+  if(table!==t||sync!==s||view||S.characterId!==cid||s.remote()?.characterId!==cid)throw Error('A ficha mudou.');
+  await t.db.ref('forjaNaval/sheets/'+t.id+'/'+uid()+'/fg').update({requestedCharacterId:cid,asked:t.stamp,error:null});
+ }catch(e){exportNote='Não foi possível registrar o pedido. Guarde a ficha na conta e tente novamente.'}
+ finally{exportBusy=false;updateExportStatus()}
+}
 function exportFG(){
- const on=!!sync?.isActive(),f=fgInfo,xml=el('button',{textContent:'Baixar arquivo XML',onclick:xmlFile});let text,go=null;
- if(!table)text='Entre na mesa para mandar a ficha ao mestre. Fora dela, dá para baixar o arquivo, e o mestre importa à mão.';
- else if(!S.name.trim())text='Dê um nome ao personagem antes de exportar.';
- else if(on&&f.made)text='Este personagem está no Fantasy Grounds desde '+when(f.made)+'. As mudanças seguem sozinhas enquanto o mestre estiver com a ponte aberta, inclusive depois de subir de nível.';
- else if(on&&f.asked)text='Ficha enviada em '+when(f.asked)+'. Falta o mestre importar.';
- else{text='O mestre recebe a ficha e importa no Fantasy Grounds. Depois disso, as mudanças vão e voltam sozinhas.';
-  go=el('button',{className:'primary',textContent:'Enviar para o mestre',onclick:()=>{if(on)return sendExport();exporting=true;$f('fichaDialog').close();hooks.link()}})}
- dialog('Exportar para Fantasy Grounds',el('p',{textContent:text}),el('div',{className:'ficha-escolha'},...(go?[go]:[]),xml));
+ exportNote=view?'Volte à sua própria ficha para exportar.':!S.name.trim()?'Dê um nome ao personagem antes de exportar.':'';
+ const n=el('p',{id:'fgExportStatus',role:'status'});dialog('Exportar para Fantasy Grounds',n,el('p',{textContent:'Para importar, o mestre precisa deixar a ponte conectada na mesma sala. Você pode fechar esta janela e consultar o andamento pelo mesmo botão.'}));
+ updateExportStatus();if(!exportNote)sendExport();
+}
+function advancedFiles(){
+ const d=el('details',{className:'ficha-arquivos-avancados'});d.append(el('summary',{textContent:'Opções avançadas'}));
+ for(const [id,label] of [['importSheet','Importar ficha'],['pdfSheet','Salvar ficha em PDF'],['export','Exportar ficha JSON']])d.append(el('button',{textContent:label,onclick:()=>$f(id).click()}));
+ d.append(el('button',{textContent:'Baixar XML manual',onclick:xmlFile}));return d
+}
+function installAdvanced(){
+ const box=$f('fileActions'),d=el('details',{id:'advancedFileActions',className:'ficha-arquivos-avancados'});d.append(el('summary',{textContent:'Opções avançadas'}));
+ for(const id of ['importSheet','pdfSheet','export'])if($f(id))d.append($f(id));
+ d.append(el('button',{textContent:'Baixar XML manual',onclick:xmlFile}));box.append(d);const primary=$f('exportFG');if(primary){primary.classList.add('primary');box.before(primary)}
 }
 function dialog(title,...kids){let d=$f('fichaDialog');if(!d){d=el('dialog',{id:'fichaDialog'});d.setAttribute('aria-labelledby','fichaDialogTitle');document.body.append(d)}
  const x=el('button',{textContent:'×',onclick:()=>d.close()});x.setAttribute('aria-label','Fechar');d.replaceChildren(el('div',{className:'dialog-top'},el('h2',{id:'fichaDialogTitle',textContent:title}),x),...kids);if(!d.open)d.showModal();return d}
@@ -108,7 +135,7 @@ function open(){
  sync?.close();problem='';info={};asked='';
  const k=base(),s=X.createSync({ref:table.db.ref('forjaNaval/sheets/'+table.id+'/'+(view||uid())),me:uid(),stamp:table.stamp,newId:ForjaNavalSync.roomId,load:()=>parse(get(k)),save:v=>put(k,v&&JSON.stringify(v)),clean,initial:blank,
   onRemote:(r,meta)=>{if(s!==sync)return;info.meta=meta;arrived(r)},onState:v=>{info={...info,...v};status()},onError:e=>{if(s===sync)failed(e)}});
- sync=s;s.listen();fgInfo={};stopFG?.();const r=table.db.ref('forjaNaval/sheets/'+table.id+'/'+(view||uid())+'/fg'),f=v=>{fgInfo=v.val()||{}};r.on('value',f,()=>{});stopFG=()=>r.off('value',f);
+ sync=s;s.listen();fgInfo={};stopFG?.();const r=table.db.ref('forjaNaval/sheets/'+table.id+'/'+(view||uid())+'/fg'),f=v=>{fgInfo=v.val()||{};updateExportStatus()};r.on('value',f,()=>{});stopFG=()=>r.off('value',f);
 }
 function attach(next,connected){
  online=connected;
@@ -130,8 +157,8 @@ function stopList(){lists?.();lists=null}
 async function openList(){
  const rows=el('div',{className:'ficha-lista'},el('p',{textContent:'Carregando…'})),bring=el('button',{className:'primary',textContent:'Importar personagens de jogadores',disabled:true}),note=el('p',{role:'status'}),d=dialog('Fichas da mesa',el('div',{className:'ficha-escolha'},bring),note,rows);stopList();
  const t=table,ref=t.db.ref('forjaNaval/sheets/'+t.id),cards=()=>t.read().players;
- const place=v=>{const f=v.fg||{};return (f.go||0)>(f.made||0)?'Importação pedida':f.made?'No Fantasy Grounds':f.asked?'Exportada pelo jogador':''};
- const draw=s=>{const all=Object.entries(s.val()||{}).filter(([,v])=>v.meta?.active!==false),ready=all.filter(([,v])=>place(v)==='Exportada pelo jogador'),going=all.some(([,v])=>place(v)==='Importação pedida');
+ const place=v=>{const f=v.fg||{};return (f.go||0)>(f.made||0)?'Importação pedida':f.made?'No Fantasy Grounds':f.asked?(f.requestedCharacterId?'Aguardando ponte do mestre':'Exportada pelo jogador'):''};
+ const draw=s=>{const all=Object.entries(s.val()||{}).filter(([,v])=>v.meta?.active!==false),ready=all.filter(([,v])=>place(v)==='Exportada pelo jogador'&&!v.fg?.requestedCharacterId),going=all.some(([,v])=>place(v)==='Importação pedida');
   bring.disabled=!ready.length;note.textContent=going?'O personagem nasce no Fantasy Grounds quando a ponte e a campanha estiverem abertas.':ready.length?'':'Nenhuma ficha exportada esperando importação.';
   bring.onclick=()=>Promise.all(ready.map(([who])=>ref.child(who+'/fg/go').set(t.stamp))).catch(e=>{note.textContent=/permission/i.test(e.code||e.message)?'Sua conta não pode importar.':e.message});
   rows.replaceChildren(...all.map(([who,v])=>el('div',{className:'ficha-linha'},el('div',{},el('strong',{textContent:v.fields?.name||'Sem nome'}),el('small',{textContent:[v.fields?.concept,cards()[who]?'Ferimentos '+cards()[who].wounds+' / '+cards()[who].maxWounds:'',place(v),'Alterada em '+when(v.meta?.at)].filter(Boolean).join(' · ')})),el('button',{textContent:who===uid()?'Minha ficha':'Abrir',onclick:()=>{d.close();openView(who)}}))));
@@ -148,7 +175,7 @@ async function versions(){
 // Outra aba deste navegador mudou a mesma ficha: esta acompanha, em vez de enviar a versao antiga.
 addEventListener('storage',e=>{if(e.key!==sheetKey||!e.newValue||e.newValue===JSON.stringify(S))return;const s=parse(e.newValue);if(s){showSheet({...initial(),...s});schedule()}});
 function init(h){
- hooks=h;const b=el('button',{id:'fichasDaMesa',textContent:'Fichas da mesa',hidden:true,onclick:openList});$f('tabNavios').after(b);
+ hooks=h;installAdvanced();const b=el('button',{id:'fichasDaMesa',textContent:'Fichas da mesa',hidden:true,onclick:openList});$f('tabNavios').after(b);
  for(const t of ['input','change','click'])$f('personagemWorkspace').addEventListener(t,schedule);
  for(const id of ['name','concept'])$f(id).addEventListener('input',schedule);
  addEventListener('pagehide',()=>{if(sync?.isActive())send()});status();
@@ -156,5 +183,5 @@ function init(h){
 return {init,attach,schedule,status,viewing:()=>view,
  // Chamado ao vincular: a ficha deste aparelho passa a ser a da conta.
  async link(){if(sync&&!view){asked='';await sync.replace(S)}},
- async unlink(){if(sync&&!view)await sync.retire()},openView,closeView,exportFG};
+ async unlink(){if(sync&&!view)await sync.retire()},openView,closeView,exportFG,advancedFiles};
 })();

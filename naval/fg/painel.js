@@ -54,11 +54,11 @@ async function open(stillAllowed=()=>true){
  es.addEventListener('cena',e=>cena().show(JSON.parse(e.data).text));es.addEventListener('acao',e=>cena().answer(JSON.parse(e.data)));
  es.addEventListener('npc',e=>npcs().made(JSON.parse(e.data).id));es.addEventListener('npcpreso',e=>npcs().stuck(JSON.parse(e.data).id));
  es.addEventListener('teimosa',e=>{const s=sheets.find(x=>x.id===JSON.parse(e.data).id);warn('O Fantasy Grounds não aceitou uma mudança na ficha de '+(s?.name||'um personagem')+'. O resto continua sincronizado.')});
- es.addEventListener('vivo',()=>{clearTimeout(timer);timer=setTimeout(()=>{alive=0;draw();cena().refresh();npcs().refresh()},15000);if(!alive){alive=1;draw();cena().refresh();npcs().refresh()}});
+ es.addEventListener('vivo',()=>{clearTimeout(timer);timer=setTimeout(()=>{alive=0;draw();cena().refresh();npcs().refresh()},15000);if(!alive){alive=1;draw();cena().refresh();fichas().refresh()}npcs().refresh()});
  es.addEventListener('trocado',()=>{stop();$('estado').textContent='A ponte foi aberta em outra aba.'});
  let onPlayers=s=>{players=s.val()||{};sendValues();draw();fichas().refresh();cena().refresh()},onConn=s=>{online=s.val()===true;sendValues();draw();cena().refresh();npcs().refresh()};
  base.on('value',onPlayers,()=>{stop();warn('O Firebase recusou a leitura da sala.')});conn.on('value',onConn);
- await fichas().open({db:session.db,uid:session.auth.currentUser.uid,stamp:session.sdk.database.ServerValue.TIMESTAMP,room,post:(u,b)=>later(()=>post(u,b)),warn,el,newId:N.roomId,sheets:()=>sheets,players:()=>players,links:()=>links,online:()=>online,
+ await fichas().open({db:session.db,uid:session.auth.currentUser.uid,stamp:session.sdk.database.ServerValue.TIMESTAMP,room,post:(u,b)=>later(()=>post(u,b)),warn,el,newId:N.roomId,sheets:()=>sheets,players:()=>players,links:()=>links,online:()=>online,alive:()=>!!alive,
   link:(id,uid)=>saveLinks([...links,{id,uid,link:key(),from:'forja'}]),unlink:id=>saveLinks(links.filter(l=>l.id!==id)),draw});stops.push(()=>fichas().close());
  cena().open({db:session.db,stamp:session.sdk.database.ServerValue.TIMESTAMP,room,post,warn,players:()=>players,links:()=>links,online:()=>online,alive:()=>!!alive});stops.push(()=>cena().close());
  npcs().open({db:session.db,stamp:session.sdk.database.ServerValue.TIMESTAMP,room,post,warn,online:()=>online,alive:()=>!!alive});stops.push(()=>npcs().close());
@@ -66,12 +66,12 @@ async function open(stillAllowed=()=>true){
 }
 async function start(){
  let s=await (await fetch('/setup')).json();room=s.room;session=await N.connectAuth(s);
- let gen=0,offAccess=null;const incoming=N.takeAccessLink();
+ let gen=0,offAccess=null;const incoming=N.takeAccessLink(),profile=ForjaRoomAccess.createClient({endpoint:'/api/mesa-pirata/acesso',session});
  if(incoming){try{await session.auth.signOut();await N.signInLink(session.auth,incoming,s.accessEndpoint)}catch{warn('O link não funcionou. Confira se ainda está válido.')}}
  const lock=msg=>{stop();$('estado').textContent=msg;$('acessoPonte').hidden=false;$('sairPonte').hidden=!session.auth.currentUser};
  session.auth.onAuthStateChanged(async u=>{
   const mine=++gen;offAccess?.();offAccess=null;stop();
-  if(!await N.isLinkUser(u)){if(mine===gen)lock('Abra ou cole o link individual de mestre.');return}
+  if(!await N.isLinkUser(u)){if(mine===gen)lock('Entre com a senha do mestre.');return}
   if(mine!==gen)return;const ref=session.db.ref('forjaNaval/access/'+u.uid);
   let opened=false,serial=0,authorized=false;const cb=async snap=>{const revision=++serial;
    let owner=false;try{owner=(await session.db.ref('forjaNaval/ownerReady').once('value')).val()===true}catch{}
@@ -82,7 +82,9 @@ async function start(){
   };
   ref.on('value',cb,()=>lock('A autorização de mestre não pôde ser verificada.'));offAccess=()=>ref.off('value',cb);
  });
- $('acessoPonte').onsubmit=async ev=>{ev.preventDefault();const input=$('linkPonte'),link=N.parseAccessLink(input.value);input.value='';if(!link){warn('Link de acesso inválido.');return}try{await session.auth.signOut();await N.signInLink(session.auth,link,s.accessEndpoint)}catch{warn('O link não funcionou. Confira se ainda está válido.')}};
+ $('acessoPonte').onsubmit=async ev=>{ev.preventDefault();const input=$('linkPonte'),go=$('entrar');let senha=input.value;input.value='';
+  if(!ForjaRoomAccess.validPassword(senha)){warn('Digite a senha do mestre.');return}go.disabled=true;warn('');
+  try{await session.auth.signOut();const r=await profile.login('mestre',senha);if(!r.ok)warn(r.error==='invalid_credentials'||r.error==='password_required'?'Senha do mestre incorreta.':'Não foi possível entrar. Tente novamente.')}catch{warn('Não foi possível entrar. Tente novamente.')}finally{senha='';go.disabled=false}};
  $('sairPonte').onclick=()=>session.auth.signOut();
 }
 window.PonteFG={session:()=>session};

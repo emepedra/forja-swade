@@ -65,8 +65,8 @@ function createSync({ref,me,stamp,now=Date.now,newId,load,save,clean=x=>x,initia
  async function snapshot(reason){
   if(!remote)return;last=now();await keepVersion({ref,remote,reason,me,stamp,newId,now});
  }
- async function send(changes,reason,own){
-  const update={'meta/at':stamp,'meta/by':me};if(own)update['meta/active']=true;for(const [k,v] of Object.entries(changes))update['fields/'+k]=v;
+ async function send(changes,reason,own,clearFG=false){
+  const update={'meta/at':stamp,'meta/by':me};if(own)update['meta/active']=true;if(clearFG)update.fg=null;for(const [k,v] of Object.entries(changes))update['fields/'+k]=v;
   const mine=++tick;sending++;state();
   try{
    const copy=reason||(Object.keys(changes).length>HISTORY_KEYS?'Muitas mudanças':now()-last>HISTORY_GAP?'Automática':'');
@@ -88,7 +88,7 @@ function createSync({ref,me,stamp,now=Date.now,newId,load,save,clean=x=>x,initia
   // Recebe o que mudou la, sem perder o que ainda nao foi enviado daqui. Devolve a ficha nova, ou null se nada mudou.
   pull(s){if(!active||!remote)return null;const there=norm(remote),mine=flatten(s),next=merge(base||there,mine,there);base=there;if(!sending&&!Object.keys(diff(there,mine)).length)save(base);return Object.keys(diff(mine,next)).length?clean(unflatten(next,initial())):null},
   // Troca a ficha da conta pela daqui. A anterior fica nas versoes.
-  replace:(s,reason='Ficha trocada')=>queue(async()=>{const mine=flatten(s);active=true;base=remote||{};const other=remote&&remote.characterId!==mine.characterId;await send(diff(base,mine),remote?reason:'',true);if(other)await ref.child('fg').remove()}),
+  replace:(s,reason='Ficha trocada')=>queue(async()=>{const mine=flatten(s);active=true;base=remote||{};const other=remote&&remote.characterId!==mine.characterId;await send(diff(base,mine),remote?reason:'',true,!!other)}),
   async versions(){return Object.entries((await ref.child('history').once('value')).val()||{}).map(([id,v])=>({id,...v})).sort((a,b)=>b.at-a.at)},
   read:v=>clean(unflatten(JSON.parse(v.json),initial())),
   async retire(){active=false;save(null);base=null;if(remote)await metaRef.update({at:stamp,by:me,active:false});state()},

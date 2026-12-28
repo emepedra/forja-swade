@@ -1,0 +1,16 @@
+{
+  "name": "mesa-pirata-profiles",
+  "private": true,
+  "version": "0.0.1",
+  "main": "index.cjs",
+  "engines": {
+    "node": "22"
+  },
+  "scripts": {
+    "test": "node --test *.test.cjs"
+  },
+  "dependencies": {
+    "firebase-admin": "^13.4.0",
+    "firebase-functions": "^6.4.0"
+  }
+}

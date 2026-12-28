@@ -2,21 +2,34 @@
 window.PonteNpcs=(function(){
 'use strict';
 const G=ForjaMestreRegras,F=ForjaFichaFG;
-let t=null,scenes={},stops=[],sent='',here=false,blocked=false,tried=new Set();
+let t=null,scenes={},stops=[],sent='',here=false,blocked=false,tried=new Set(),beatWriting=false,beatBlocked=false,beatRev=0,beatWarned=false;
 const area=(p='')=>t.db.ref('forjaNaval/master/'+t.room+p);
 function failed(e){if(!t||blocked)return;if(/permission/i.test(e.code||e.message)){blocked=true;t.warn('Os NPCs do painel do mestre ainda não funcionam nesta mesa: faltam as regras novas do Firebase. O resto continua sincronizado.')}else t.warn('Não importei os NPCs: '+e.message)}
 const all=()=>Object.entries(scenes||{}).flatMap(([sid,c])=>Object.entries(c.npcs||{}).map(([id,n])=>({sid,c,id,n})));
+// Marca somente a sala desta ponte após Firebase + FG vivos. Uma falha de rede não vira falso conectado.
+function markBridge(on){
+ if(!t)return;
+ if(!t.online()){here=beatWriting=false;beatRev++;return}
+ if(!on){if(here||beatWriting){here=beatWriting=false;beatRev++;area('/ponte').remove().catch(()=>{})}return}
+ if(here||beatWriting||beatBlocked)return;
+ const ctx=t,ref=area('/ponte'),rev=++beatRev,current=()=>ctx===t&&rev===beatRev&&t.online()&&t.alive();beatWriting=true;
+ ref.onDisconnect().remove().then(()=>current()?ref.set({at:ctx.stamp}):null).then(()=>{
+  if(current()){here=true;beatWriting=false;beatWarned=false}
+ }).catch(e=>{
+  if(ctx!==t||rev!==beatRev)return;
+  beatWriting=here=false;beatBlocked=/permission/i.test(e.code||e.message);
+  if(!beatWarned){beatWarned=true;ctx.warn(beatBlocked?'O Firebase recusou a marca desta ponte. Confira a autorização do mestre.':'A marca da ponte não foi gravada. Tentarei novamente.')}
+ });
+}
 function refresh(){
- if(!t||blocked)return;const on=t.online()&&t.alive();
- // O site mostra "Fantasy Grounds conectado" enquanto esta marca existir. O Firebase a apaga se este painel sumir.
- if(!t.online())here=false;
- else if(on!==here){here=on;if(on)area('/ponte').onDisconnect().remove().then(()=>t&&here&&area('/ponte').set({at:t.stamp})).catch(failed);else area('/ponte').remove().catch(failed)}
+ if(!t)return;const on=t.online()&&t.alive();
+ markBridge(on);if(blocked)return;
  const lines=all().filter(x=>x.n.go&&!x.n.made&&!tried.has(x.id)).slice(0,200).map(x=>G.line(x.id,x.n,x.sid,x.c,F)),key=lines.join('\n');
  if(key!==sent){sent=key;t.post('/npcs',{lines}).catch(e=>{sent='';failed(e)})}
 }
 return {refresh,
  made(id){const x=all().find(y=>y.id===id);if(!t||!x||x.n.made)return;tried.add(id);area('/scenes/'+x.sid+'/npcs/'+id+'/made').set(t.stamp).catch(e=>{tried.delete(id);failed(e)})},
  stuck(id){const x=all().find(y=>y.id===id);if(x)t.warn('O Fantasy Grounds não criou '+x.n.name+'. Confira se a extensão é a 0.7 ou mais nova.')},
- open(ctx){t=ctx;blocked=here=false;sent='';tried=new Set();const ref=area('/scenes'),f=s=>{scenes=s.val()||{};refresh()};ref.on('value',f,failed);stops=[()=>ref.off('value',f)];refresh()},
- close(){for(const f of stops.splice(0))f();if(t&&here&&!blocked)area('/ponte').remove().catch(()=>{});t=null;scenes={}}};
+ open(ctx){t=ctx;blocked=here=beatWriting=beatBlocked=beatWarned=false;beatRev++;sent='';tried=new Set();const ref=area('/scenes'),f=s=>{scenes=s.val()||{};refresh()};ref.on('value',f,failed);stops=[()=>ref.off('value',f)];refresh()},
+ close(){for(const f of stops.splice(0))f();if(t&&(here||beatWriting)&&!beatBlocked)area('/ponte').remove().catch(()=>{});beatRev++;here=beatWriting=false;t=null;scenes={}}};
 })();

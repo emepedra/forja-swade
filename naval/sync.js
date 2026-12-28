@@ -67,7 +67,7 @@ async function connectAuth(settings){
 }
 async function firebaseStore(M,settings,id,{create=false,draft=null}={}){
  if(!validRoom(id))throw Error('Convite inválido.');
- const {auth,db,storage}=await connectAuth(settings);let user=auth.currentUser;if(!await isLinkUser(user))throw Error('Use seu link individual de acesso.');
+ const {auth,db,storage}=await connectAuth(settings);let user=auth.currentUser;if(!await isLinkUser(user))throw Error('Entre com seu perfil da mesa.');
  let uid=user.uid;
  const base=db.ref('forjaNaval/rooms/'+id),shipRef=base.child('ship'),playerRef=base.child('players/'+uid);
  if(create){let init=normalize(M,{ship:draft}).ship;init.portrait='';for(let v of Object.values(init.npcs))v.portrait='';let tx=await shipRef.transaction(old=>old===null?init:undefined);if(!tx.committed)throw Error('Sala já existe; gere outro convite.')}

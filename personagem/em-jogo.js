@@ -39,7 +39,7 @@ globalThis.ForjaEmJogo = (function () {
   const actions=node('div',null,'ej-actions');actions.append(button(consulta?'Voltar ao resumo':'Consultar ficha',()=>{consulta=!consulta;render()},'consulta'));
   if(s.canRoll)actions.append(button('Rolagens',()=>ForjaModoAcao.open(),'rolagens'));
   if(s.hasLevel){const lvl=button('Level up',()=>window.ForjaLevelUpHost.open(),'level');lvl.setAttribute('aria-haspopup','dialog');actions.append(lvl)}
-  hero.append(avatar,title,actions);
+  const send=button('Exportar para Fantasy Grounds',()=>ForjaFicha.exportFG(),'fg-export');send.classList.add('primary');actions.append(send);hero.append(avatar,title,actions);
   const grid=node('div',null,'ej-grid'),resources=box('Recursos'),conditions=box('Condições'),metrics=box('Estatísticas');
   const dl=node('dl');s.metrics.forEach(([k,v])=>{const pair=node('div');pair.append(node('dt',k),node('dd',v));dl.append(pair)});metrics.append(dl);
   for(const g of s.resources){const isFlag=g.buttons.some(b=>b.p!==null),row=node('div',null,isFlag?'ej-flags':'ej-row');if(!isFlag)row.append(node('span',g.name));
@@ -48,7 +48,7 @@ globalThis.ForjaEmJogo = (function () {
   grid.append(resources,conditions,metrics);
   if(consulta){const c=box('Consulta da ficha','ej-consulta'),groups=[['Atributos',s.attributes],['Perícias',s.skills],['Vantagens',s.edges],['Equipamentos',s.gear]];if(s.powers.length)groups.push(['Poderes',s.powers]);for(const [k,items] of groups){const d=node('details'),sum=node('summary',k);sum.dataset.p4='details-'+k;d.dataset.group=k;d.open=opened.has(k);d.append(sum);
    if(items.length){const ul=node('ul');for(const it of items)ul.append(node('li',it));d.append(ul)}else d.append(node('p','Nenhum item registrado.'));c.append(d)}grid.append(c)}
-  surface.replaceChildren(hero,grid);if(focused){const next=[...shell.querySelectorAll('[data-p4]')].find(b=>b.dataset.p4===focused);if(next&&!next.disabled)next.focus({preventScroll:true})}
+  const advanced=ForjaFicha.advancedFiles();advanced.dataset.group='files';advanced.open=opened.has('files');surface.replaceChildren(hero,grid,advanced);if(focused){const next=[...shell.querySelectorAll('[data-p4]')].find(b=>b.dataset.p4===focused);if(next&&!next.disabled)next.focus({preventScroll:true})}
  }
  function render(){
   if(!mount())return;const on=S.phase==='play'&&!window.ForjaCriacao?.active()&&!ForjaFicha.viewing();

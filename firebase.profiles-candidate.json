@@ -1,0 +1,28 @@
+{
+  "functions": [
+    {
+      "source": "functions/mesa-pirata-profiles",
+      "codebase": "mesa-pirata-profiles",
+      "runtime": "nodejs22",
+      "ignore": [
+        "node_modules",
+        ".git",
+        "*.test.cjs", "patch-rules.cjs", "provision-master.cjs",
+        "firebase-debug.log"
+      ]
+    }
+  ],
+  "hosting": {
+    "target": "forja",
+    "public": "firebase-public",
+    "rewrites": [
+      {
+        "source": "/api/mesa-pirata/acesso",
+        "function": {
+          "functionId": "mesaPirataProfiles",
+          "region": "us-central1"
+        }
+      }
+    ]
+  }
+}

@@ -234,9 +234,9 @@
       "access": {
         ".read": "((auth != null && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataLink === true && (auth.uid === root.child('forjaNaval/ownerLinkUid').val())) || (auth != null && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataLink === true && root.child('forjaNaval/access').child(auth.uid).child('role').val() === 'manager'))",
         "$uid": {
-          ".read": "auth != null && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataLink === true && auth.uid === $uid",
-          ".write": "(((auth != null && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataLink === true && (auth.uid === root.child('forjaNaval/ownerLinkUid').val())) || (auth != null && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataLink === true && root.child('forjaNaval/access').child(auth.uid).child('role').val() === 'manager')) && ((auth != null && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataLink === true && (auth.uid === root.child('forjaNaval/ownerLinkUid').val())) || ((!data.exists() || data.child('role').val() === 'player') && (!newData.exists() || newData.child('role').val() === 'player')))) && data.exists()",
-          ".validate": "newData.hasChildren(['email','name','role']) && data.exists() && newData.child('email').val() === data.child('email').val() && newData.child('name').val() === data.child('name').val()",
+          ".read": "(auth != null && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataLink === true && auth.uid === $uid) || ((auth != null && auth.uid === '__mesa_pirata_link_issuer' && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataIssuer === true && auth.token.mesaPirataLink !== true && auth.token.mesaPirataProfileWriter !== true || auth != null && auth.uid === '__mesa_pirata_profile_writer' && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataProfileWriter === true && auth.token.mesaPirataLink !== true && auth.token.mesaPirataIssuer !== true) && $uid.matches(/^mp-link-[a-f0-9]{32}$/))",
+          ".write": "((((auth != null && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataLink === true && (auth.uid === root.child('forjaNaval/ownerLinkUid').val())) || (auth != null && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataLink === true && root.child('forjaNaval/access').child(auth.uid).child('role').val() === 'manager')) && ((auth != null && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataLink === true && (auth.uid === root.child('forjaNaval/ownerLinkUid').val())) || ((!data.exists() || data.child('role').val() === 'player') && (!newData.exists() || newData.child('role').val() === 'player')))) && data.exists()) || ((auth != null && auth.uid === '__mesa_pirata_profile_writer' && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataProfileWriter === true && auth.token.mesaPirataLink !== true && auth.token.mesaPirataIssuer !== true) && $uid.matches(/^mp-link-[a-f0-9]{32}$/) && ((!data.exists() && (newData.exists() && newData.child('role').val() === 'player' && newData.child('email').val() === '' && newData.child('name').val() === root.child('forjaNaval/profileAuth/directory').child($uid).child('name').val()) && root.child('forjaNaval/profileAuth/records').child($uid).child('uid').val() === $uid && root.child('forjaNaval/profileAuth/records').child($uid).child('role').val() === 'player' && root.child('forjaNaval/profileAuth/records').child($uid).child('active').val() === false && root.child('forjaNaval/profileAuth/records').child($uid).child('pendingGrant').val() === true) || (data.exists() && data.child('role').val() === 'player' && data.child('email').val() === '' && (newData.exists() && newData.child('role').val() === 'player' && newData.child('email').val() === '' && newData.child('name').val() === root.child('forjaNaval/profileAuth/directory').child($uid).child('name').val()) && root.child('forjaNaval/profileAuth/records').child($uid).child('active').val() === true)))",
+          ".validate": "(newData.hasChildren(['email','name','role']) && data.exists() && newData.child('email').val() === data.child('email').val() && newData.child('name').val() === data.child('name').val()) || (((auth != null && auth.uid === '__mesa_pirata_profile_writer' && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataProfileWriter === true && auth.token.mesaPirataLink !== true && auth.token.mesaPirataIssuer !== true) && $uid.matches(/^mp-link-[a-f0-9]{32}$/) && ((!data.exists() && (newData.exists() && newData.child('role').val() === 'player' && newData.child('email').val() === '' && newData.child('name').val() === root.child('forjaNaval/profileAuth/directory').child($uid).child('name').val()) && root.child('forjaNaval/profileAuth/records').child($uid).child('uid').val() === $uid && root.child('forjaNaval/profileAuth/records').child($uid).child('role').val() === 'player' && root.child('forjaNaval/profileAuth/records').child($uid).child('active').val() === false && root.child('forjaNaval/profileAuth/records').child($uid).child('pendingGrant').val() === true) || (data.exists() && data.child('role').val() === 'player' && data.child('email').val() === '' && (newData.exists() && newData.child('role').val() === 'player' && newData.child('email').val() === '' && newData.child('name').val() === root.child('forjaNaval/profileAuth/directory').child($uid).child('name').val()) && root.child('forjaNaval/profileAuth/records').child($uid).child('active').val() === true))) && newData.hasChildren([\"name\",\"email\",\"role\"]))",
           "email": {
             ".validate": "newData.isString() && newData.val().length <= 320"
           },
@@ -256,8 +256,27 @@
         ".write": false
       },
       "manual": {
-        ".read": "(((auth != null && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataLink === true && (auth.uid === root.child('forjaNaval/ownerLinkUid').val())) || (auth != null && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataLink === true && root.child('forjaNaval/access').child(auth.uid).child('role').val() === 'manager')) || (auth != null && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataLink === true && root.child('forjaNaval/access').child(auth.uid).child('role').val() === 'player'))",
-        ".write": false
+        ".read": "((((auth != null && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataLink === true && (auth.uid === root.child('forjaNaval/ownerLinkUid').val())) || (auth != null && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataLink === true && root.child('forjaNaval/access').child(auth.uid).child('role').val() === 'manager')) || (auth != null && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataLink === true && root.child('forjaNaval/access').child(auth.uid).child('role').val() === 'player'))) && (!data.hasChild(\"schema\") || data.child(\"room\").val() === root.child(\"forjaNaval/campaignRoom\").val())",
+        ".write": "((((auth != null && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataLink === true && (auth.uid === root.child('forjaNaval/ownerLinkUid').val())) || (auth != null && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataLink === true && root.child('forjaNaval/access').child(auth.uid).child('role').val() === 'manager')) || (auth != null && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataLink === true && root.child('forjaNaval/access').child(auth.uid).child('role').val() === 'player'))) && ((!data.exists() && newData.exists() && newData.child(\"room\").val() === root.child(\"forjaNaval/campaignRoom\").val() && root.child(\"forjaNaval/rooms\").child(newData.child(\"room\").val()).child(\"ship\").exists() && newData.child(\"by\").val() === auth.uid) || (data.exists() && !newData.exists() && ((((auth != null && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataLink === true && (auth.uid === root.child('forjaNaval/ownerLinkUid').val())) || (auth != null && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataLink === true && root.child('forjaNaval/access').child(auth.uid).child('role').val() === 'manager'))) || (data.child(\"schema\").val() === 1 && data.child(\"room\").val() === root.child(\"forjaNaval/campaignRoom\").val() && data.child(\"by\").val() === auth.uid))))",
+        ".validate": "newData.hasChildren(['schema','room','by','at','book'])",
+        "schema": {
+          ".validate": "newData.val() === 1"
+        },
+        "room": {
+          ".validate": "newData.isString() && newData.val().matches(/^[a-f0-9]{32}$/) && newData.val() === root.child('forjaNaval/campaignRoom').val()"
+        },
+        "by": {
+          ".validate": "newData.isString() && newData.val() === auth.uid && newData.val().length <= 128"
+        },
+        "at": {
+          ".validate": "newData.isNumber() && newData.val() <= now + 60000 && newData.val() >= now - 300000"
+        },
+        "book": {
+          ".validate": "newData.isString() && newData.val().length > 2 && newData.val().length <= 1500000 && newData.val().beginsWith('{') && newData.val().endsWith('}')"
+        },
+        "$other": {
+          ".validate": false
+        }
       },
       "campaignRoom": {
         ".read": "(((auth != null && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataLink === true && (auth.uid === root.child('forjaNaval/ownerLinkUid').val())) || (auth != null && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataLink === true && root.child('forjaNaval/access').child(auth.uid).child('role').val() === 'manager')) || (auth != null && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataLink === true && root.child('forjaNaval/access').child(auth.uid).child('role').val() === 'player'))",
@@ -339,6 +358,12 @@
               },
               "made": {
                 ".validate": "(newData.isNumber() && newData.val() <= now) && ((newData.val() === data.val()) || ((auth != null && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataLink === true && (auth.uid === root.child('forjaNaval/ownerLinkUid').val())) || (auth != null && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataLink === true && root.child('forjaNaval/access').child(auth.uid).child('role').val() === 'manager')) && $room.matches(/^[a-f0-9]{32}$/))"
+              },
+              "requestedCharacterId": {
+                ".validate": "newData.isString() && newData.val().matches(/^[a-f0-9]{32}$/) && newData.val() === root.child('forjaNaval/sheets').child($room).child($uid).child('fields/characterId').val()"
+              },
+              "error": {
+                ".validate": "(newData.isString() && newData.val() === 'identidade') && ((newData.val() === data.val()) || ((auth != null && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataLink === true && (auth.uid === root.child('forjaNaval/ownerLinkUid').val())) || (auth != null && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataLink === true && root.child('forjaNaval/access').child(auth.uid).child('role').val() === 'manager')) && $room.matches(/^[a-f0-9]{32}$/))"
               }
             }
           }
@@ -533,8 +558,63 @@
         }
       },
       "ownerLinkUid": {
-        ".read": false,
+        ".read": "auth != null && auth.uid === '__mesa_pirata_link_issuer' && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataIssuer === true && auth.token.mesaPirataLink !== true && auth.token.mesaPirataProfileWriter !== true",
         ".write": false
+      },
+      "profileMasterPassword": {
+        ".read": "auth != null && auth.uid === '__mesa_pirata_link_issuer' && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataIssuer === true && auth.token.mesaPirataLink !== true && auth.token.mesaPirataProfileWriter !== true",
+        ".write": false
+      },
+      "profileAuth": {
+        ".read": "auth != null && auth.uid === '__mesa_pirata_profile_writer' && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataProfileWriter === true && auth.token.mesaPirataLink !== true && auth.token.mesaPirataIssuer !== true",
+        ".write": "auth != null && auth.uid === '__mesa_pirata_profile_writer' && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataProfileWriter === true && auth.token.mesaPirataLink !== true && auth.token.mesaPirataIssuer !== true",
+        "directory": {
+          ".read": "auth != null && auth.uid === '__mesa_pirata_link_issuer' && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataIssuer === true && auth.token.mesaPirataLink !== true && auth.token.mesaPirataProfileWriter !== true",
+          "$uid": {
+            ".validate": "$uid.matches(/^mp-link-[a-f0-9]{32}$/) && newData.hasChildren(['name','active'])",
+            "name": {
+              ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 120"
+            },
+            "active": {
+              ".validate": "newData.isBoolean()"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        },
+        "records": {
+          "$uid": {
+            ".read": "(auth != null && auth.uid === '__mesa_pirata_link_issuer' && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataIssuer === true && auth.token.mesaPirataLink !== true && auth.token.mesaPirataProfileWriter !== true) && $uid.matches(/^mp-link-[a-f0-9]{32}$/)",
+            ".validate": "$uid.matches(/^mp-link-[a-f0-9]{32}$/) && newData.hasChildren(['uid','role','active'])",
+            "uid": {
+              ".validate": "newData.val() === $uid"
+            },
+            "role": {
+              ".validate": "newData.val() === 'player'"
+            },
+            "active": {
+              ".validate": "newData.isBoolean()"
+            },
+            "pendingGrant": {
+              ".validate": "newData.val() === true"
+            },
+            "passwordHash": {
+              ".validate": "newData.isString() && newData.val().length <= 110"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        },
+        "names": {
+          "$key": {
+            ".validate": "$key.matches(/^[a-f0-9]{64}$/) && newData.isString() && newData.val().matches(/^mp-link-[a-f0-9]{32}$/)"
+          }
+        },
+        "$other": {
+          ".validate": false
+        }
       }
     }
   }
