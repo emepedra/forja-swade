@@ -11,19 +11,19 @@ const ownLinked=()=>readKey(linkKey())===S.characterId;
 const who=()=>ForjaFicha.viewing()||store.uid,linked=()=>ForjaFicha.viewing()?!!data.players[who()]:ownLinked();
 const maxPC=()=>hasEdge('muito-duro-na-queda')?5:hasEdge('duro-na-queda')?4:3;
 // Valores de uma sessao nova. Valem so para o que a mesa ainda nao tem.
-function freshPlay(){let play=Object.fromEntries(ForjaRecursos.LIST.filter(r=>r.id!=='wounds').map(r=>[r.id,0]));play.bennies=Math.max(0,3+(hasEdge('sorte-grande')?2:hasEdge('sorte')?1:0)+(S.hinds.jovem||0)-(hasHind('ma-sorte')?1:0));play.pp=maxPP();return play}
+function freshPlay(){let play=Object.fromEntries(ForjaRecursos.LIST.filter(r=>r.id!=='wounds').map(r=>[r.id,0]));play.bennies=Math.max(0,3+(hasEdge('sorte-grande')?2:hasEdge('sorte')?1:0)+(S.hinds.jovem||0)-(hasHind('ma-sorte')?1:0));if(maxPP())play.pp=maxPP();else delete play.pp;return play}
 const maxPP=()=>hasEdge('antecedente-arcano')&&arcaneCounts[S.arcane]?arcaneCounts[S.arcane][1]+(hasEdge('pontos-de-poder')?5:0):0;
 function personalProjection(){return M.serializePlayer({name:S.name,wealth:wealthValue(S),wounds:Math.min(maxPC(),Math.max(0,Number(S.currentWounds)||0)),maxWounds:maxPC(),portrait:data.players[who()]?.portrait||''})}
 // Com a ficha vinculada na mesa, os ferimentos do banco valem mais que a copia deste aparelho.
 const tablePlayer=()=>linked()&&store.mode==='firebase'?data.players[who()]:null;
 function pullWounds(){let p=tablePlayer();if(!p||S.currentWounds===p.wounds)return false;S.currentWounds=p.wounds;writeKey(sheetKey,JSON.stringify(S));return true}
-const resource=id=>{let card=tablePlayer();return id==='wounds'?Number(S.currentWounds)||0:(card?ForjaRecursos.read(card,id):S.recursos?.[id])??freshPlay()[id]};
+const resource=id=>{let card=tablePlayer();return id==='wounds'?Number(S.currentWounds)||0:(card?ForjaRecursos.read(card,id):S.recursos?.[id])??freshPlay()[id]??0};
 async function changeResource(id,what){
  let r=ForjaRecursos.byId[id],card=tablePlayer();
  if(!card){let top=id==='wounds'?maxPC():r.max,v=Math.min(top,Math.max(0,what.set??resource(id)+what.add));if(id==='wounds')S.currentWounds=v;else S.recursos={...S.recursos,[id]:v};renderContent();syncPersonal();return}
  if(woundsBusy)return;woundsBusy=true;personalControls();
  // Um recurso que a mesa ainda nao tem parte do valor inicial da ficha.
- let start=ForjaRecursos.read(card,id)??freshPlay()[id],known=ForjaRecursos.read(card,id)!=null;
+ let start=ForjaRecursos.read(card,id)??freshPlay()[id]??0,known=ForjaRecursos.read(card,id)!=null;
  try{await store.changeResources(what.set!=null?{set:{[id]:what.set}}:known?{add:{[id]:what.add}}:{set:{[id]:start+what.add}},who())}catch(e){error(e)}finally{woundsBusy=false;personalControls()}}
 function error(e){notice=e?.message||String(e);render()}
 function announce(s){notice=s;render()}
@@ -31,7 +31,9 @@ async function change(fn){try{if(await store.change(fn)===false)announce('Altera
 function syncRoute(){if(!campaignRoomId||store.mode!=='firebase')return;let u=new URL(location.href);u.searchParams.delete('navio');u.pathname=active?'/navios/'+N.shipSlug(data.ship.name):'/';u.hash='';if(u.href!==location.href)history.replaceState(null,'',u.href)}
 function subscribe(){unsub?.();unsub=store.subscribe((v,c)=>{let link=connected!==c,before=JSON.stringify(data.players[who()]?.play),after;data=v;connected=c;ForjaFicha.attach(store,c);after=JSON.stringify(data.players[who()]?.play);if(pullWounds()||link||before!==after)personalControls();syncRoute();if(active)render();if(c)syncPersonal()})}
 function saveLink(v){writeKey(linkKey(),v)}
-async function publish(force=false){if(!linked()&&!force)return;let p=personalProjection();if(!p.name.trim())return;if(store.mode==='firebase'&&!connected)return;let shared=store.mode==='firebase',old=data.players[who()],text=x=>{let n=M.serializePlayer(x);if(shared&&old)n.wounds=0;return JSON.stringify(n)},serial=text(p);if(old&&serial===text(old)&&(!shared||old.play)||serial===dirty)return;p.play=freshPlay();dirty=serial;try{await(shared?store.publishProfile(p,who()):store.publish(p))}catch(e){dirty='';error(e)}}
+async function publish(force=false){if(!linked()&&!force)return;let p=personalProjection();if(!p.name.trim())return;if(store.mode==='firebase'&&!connected)return;let shared=store.mode==='firebase',old=data.players[who()],text=x=>{let n=M.serializePlayer(x);if(shared&&old)n.wounds=0;return JSON.stringify(n)},serial=text(p);
+ // Quem ganha magia depois de estar na mesa comeca com os Pontos de Poder cheios.
+ let magic=shared&&!!old?.play&&maxPP()>0&&old.play.pp==null;if(!magic&&(old&&serial===text(old)&&(!shared||old.play)||serial===dirty))return;p.play=freshPlay();dirty=serial;try{await(shared?store.publishProfile(p,who()):store.publish(p))}catch(e){dirty='';error(e)}}
 function syncPersonal(){ForjaFicha.schedule();if(!linked())return;clearTimeout(timer);timer=setTimeout(()=>publish(),180)}
 function personalControls(){let d=$n('derived');if(!d)return;$n('navalPersonalWounds')?.remove();$n('navalRecursos')?.remove();pullWounds();
  let off=!!tablePlayer()&&(!connected||woundsBusy),v=Math.min(maxPC(),Math.max(0,Number(S.currentWounds)||0));if(S.currentWounds!==v)S.currentWounds=v;
