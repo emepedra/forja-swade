@@ -20,7 +20,7 @@ async function run(br,name,size){
  await p.goto(url);await k('passo-edges').click();a.equal(await p.locator('[data-no]').count(),45);if(!mobile)a.equal(await p.locator('.trilhas-fios path').count(),14);await fits();await shot(1);
 
  // Subir o dado pelo requisito, escolher, e toque duplo sem desfazer.
- await no('retirada').click();a.equal(await k('escolher').isDisabled(),true);await fits();await shot(2);await k('sobe-Agilidade').click();a.equal(await S(()=>S.attrs.Agilidade),8);await k('escolher').click();await k('escolher').click();a.equal(await S(()=>S.edges.retirada),'free');await shut();a.match(await no('retirada').innerText(),/Escolhida/);
+ await no('retirada').click();a.equal(await k('escolher').isDisabled(),true);await fits();await shot(2);await k('sobe-Agilidade').focus();await p.keyboard.press('Enter');a.equal(await p.evaluate(()=>!!document.activeElement.closest('.trilhas-painel')),true);a.equal(await S(()=>S.attrs.Agilidade),8);await k('escolher').click();await k('escolher').click();a.equal(await S(()=>S.edges.retirada),'free');await shut();a.match(await no('retirada').innerText(),/Escolhida/);
  // Baixar o dado que a vantagem exige é recusado pelo verificador da Forja.
  if(mobile)await k('d-Agilidade').click();await k('menos-Agilidade').click();await p.locator('#regrasAviso',{hasText:'Retirada exige Agilidade'}).waitFor();a.equal(await S(()=>S.attrs.Agilidade),8);await p.locator('#regrasAviso button').click();await shut();
  // Sem pontos: explica e leva às complicações.
@@ -45,6 +45,12 @@ async function run(br,name,size){
   await no('retirada').focus();await p.keyboard.press('ArrowRight');a.equal(await focus(),'t-retirada-aprimorada');a.equal(await pan.locator('h3').first().innerText(),'Retirada Aprimorada');
   for(const key of ['ArrowDown','ArrowUp'])for(let i=0;i<26;i++){await p.keyboard.press(key);a.equal(await p.evaluate(()=>{const r=document.activeElement.getBoundingClientRect(),h=document.querySelector('.trilhas-estagios').getBoundingClientRect(),c=document.querySelector('.criacao-corpo').getBoundingClientRect();return r.top>=h.bottom-1&&r.bottom<=c.bottom+1}),true,name+' nó escondido')}
   await p.setViewportSize({width:390,height:844});await p.locator('.trilhas-estagio').first().waitFor();a.equal(await pan.count(),0);await p.setViewportSize(size.viewport);await p.locator('.trilhas-quadro').waitFor();await fits()}
+ // Subir Agilidade pode devolver pontos de perícia, e o botão diz isso.
+ await p.evaluate(()=>{S={...initial(),name:'Teste',characterId:S.characterId};S.skills.Lutar=8;render()});await no('retirada').click();a.match(await k('sobe-Agilidade').innerText(),/2 pontos de atributo; devolve 2 pontos de perícia/);await shut();
+ // Vantagem de estágio maior que já veio na ficha pode sair por aqui.
+ await p.evaluate(()=>{S.edges={frenesi:'paid'};render()});if(mobile&&!await no('frenesi').isVisible())await p.locator('.trilhas-estagio summary').nth(1).click();await no('frenesi').click();await k('escolher').click();a.equal(await S(()=>Object.keys(S.edges).length),0);await shut();
+ // Fechar quando o botão de origem sumiu, e alargar com um dado aberto.
+ if(mobile){await no('finta').click();await k('meta').click();await shut();await k('meta-finta').click();await k('meta').click();await k('fechar').click();a.equal(await focus(),'t-finta');await k('d-Vigor').click();await p.setViewportSize({width:1280,height:720});await p.locator('.trilhas-quadro').waitFor();a.equal(await k('mais-Vigor').count(),1);await p.setViewportSize(size.viewport);await p.locator('.trilhas-dados').waitFor()}
  // Vantagem que vem da raça aparece marcada e não sai.
  await p.evaluate(()=>{RACAS.teste={name:'Teste',notes:[],edges:['finta']};S.race='teste';S.edges={};S.edgeOptions={};render()});a.match(await no('finta').innerText(),/Da raça/);await no('finta').click();a.equal(await k('escolher').count(),0);
  a.deepEqual(errors,[]);await ctx.close();console.log('PASS '+name);

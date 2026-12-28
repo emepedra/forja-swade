@@ -45,8 +45,8 @@ const needs=(e,s=S)=>prereqs(e,s).need,plural=(n,one,many)=>n+' '+(n===1?one:man
 const withDie=(n,v)=>{const k=kindOf(n);return {...S,[k]:{...S[k],[n]:v}}};
 // Quanto a mudanca tira de cada saldo.
 function price(n,v){
- const a=spend(),b=spend(withDie(n,v)),used=(x,k,cap)=>Math.min(x[k],x[cap]),parts=[[used(b,'as','ap')-used(a,'as','ap'),'de atributo'],[used(b,'sc','sp')-used(a,'sc','sp'),'de perícia'],[a.left-b.left,'de complicação']].filter(([c])=>c>0);
- return parts.map(([c,t])=>plural(c,'ponto','pontos')+' '+t).join(' e ')||'sem custo';
+ const a=spend(),b=spend(withDie(n,v)),used=(x,k,cap)=>Math.min(x[k],x[cap]),parts=[[used(b,'as','ap')-used(a,'as','ap'),'de atributo'],[used(b,'sc','sp')-used(a,'sc','sp'),'de perícia'],[a.left-b.left,'de complicação']],say=l=>l.map(([c,t])=>plural(Math.abs(c),'ponto','pontos')+' '+t).join(' e '),back=say(parts.filter(([c])=>c<0));
+ return (say(parts.filter(([c])=>c>0))||'sem custo')+(back?'; devolve '+back:'');
 }
 // Vantagens de Novato que passam a ter todos os requisitos com mais um passo.
 function unlocks(n){
@@ -68,7 +68,7 @@ function status(e){
 }
 
 function select(id,at){sel=id;from=at||null;focusPanel=!wide.matches;kit.render()}
-function close(){const back=from;sel=null;from=null;kit.render();if(back)document.querySelector('.trilhas [data-k="'+CSS.escape(back)+'"]')?.focus({preventScroll:true})}
+function close(){const back=[from,'t-'+sel,'estagio-0'].filter(Boolean);sel=null;from=null;kit.render();for(const k of back){const n=document.querySelector('.trilhas [data-k="'+CSS.escape(k)+'"]');if(n?.checkVisibility()){n.focus({preventScroll:true});return}}}
 const set=(n,v)=>edit(()=>{S[kindOf(n)][n]=v});
 function icon(id){const s=document.createElementNS('http://www.w3.org/2000/svg','svg'),p=document.createElementNS(s.namespaceURI,'path');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');p.setAttribute('d',ICONS[styleOf(id).icon]);s.append(p);return s}
 
@@ -145,7 +145,7 @@ function edgePanel(e){
   own||racial?null:make('p',{className:poor?'criacao-motivo':'criacao-ajuda',textContent:later?'Não entra na criação. Marque como meta para lembrar dela quando a ficha evoluir.':poor?'Faltam pontos: uma vantagem custa 2 de complicação.':b.free>b.usedfree?'Usa a sua vantagem gratuita.':'Custa 2 pontos de complicação. '+(b.left===1?'Resta 1.':'Restam '+Math.max(0,b.left)+'.')}),
   poor?button('complicacoes','Escolher complicações',()=>kit.go('hindrances')):null,kit.manual('e',e.id,e.name),
   racial?null:make('div',{className:'trilha-acoes'},own?null:button('meta',goal?'Tirar da meta':'Marcar como meta',()=>{memory.metas=goal?memory.metas.filter(x=>x!==e.id):[...memory.metas,e.id];remember();kit.render()}),
-   later?null:button('escolher',own?'Tirar':'Escolher',()=>{
+   later&&!own?null:button('escolher',own?'Tirar':'Escolher',()=>{
     // Um toque duplo em Escolher nao pode desfazer a escolha.
     if(own&&Date.now()-took<600)return;if(!own)took=Date.now();buy(e.id);remember();
    },{className:own||no?'':'primary',disabled:!!no&&!weapon}))];
@@ -163,13 +163,15 @@ function applySearch(box){
  box.querySelectorAll('.trilhas-estagio').forEach((d,i)=>{d.open=q?!!d.querySelector('[data-no]:not(.apaga)'):open.has(i);d.classList.toggle('vazio',!!q&&!d.open)});
 }
 function draw(k){
- kit=k;goals();const {make}=kit,scroll=document.querySelector('.trilhas-painel')?.dataset.de===sel?document.querySelector('.trilhas-painel').scrollTop:0,side=document.querySelector('.trilhas-ficha')?.scrollTop||0;
+ const held=!!document.querySelector('.trilhas')?.contains(document.activeElement);kit=k;goals();const {make}=kit,scroll=document.querySelector('.trilhas-painel')?.dataset.de===sel?document.querySelector('.trilhas-painel').scrollTop:0,side=document.querySelector('.trilhas-ficha')?.scrollTop||0;
  const box=make('div',{className:'trilhas'}),search=make('input',{type:'search',value:text,placeholder:'Buscar em '+GROUP.name,aria:{label:'Buscar vantagem ou requisito em '+GROUP.name},data:{k:'busca-t'},oninput:e=>{text=e.target.value;applySearch(box)}});
  const map=make('div',{className:'trilhas-mapa'},make('div',{className:'trilhas-busca'},search),make('p',{className:'criacao-ajuda trilhas-nada',hidden:true,textContent:'Nada encontrado com essa busca.'}),wide.matches?board():stack());
  box.append(...[wide.matches?sheet():null,map,panel()].flat().filter(Boolean));applySearch(box);
  box.onkeydown=keys;const p=box.querySelector('.trilhas-painel');if(p)p.dataset.de=sel||'';
  // A criacao guiada troca a tela inteira a cada mudanca. Isto devolve a rolagem dos paineis.
- queueMicrotask(()=>{if(p)p.scrollTop=scroll;const s=box.querySelector('.trilhas-ficha');if(s)s.scrollTop=side;if(focusPanel){focusPanel=false;p?.querySelector('.trilha-fechar')?.focus({preventScroll:true})}});
+ queueMicrotask(()=>{if(p)p.scrollTop=scroll;const s=box.querySelector('.trilhas-ficha');if(s)s.scrollTop=side;if(focusPanel){focusPanel=false;p?.querySelector('.trilha-fechar')?.focus({preventScroll:true})}
+  // O botao usado pode ter sumido, como "Subir" depois de cumprir o requisito.
+  else if(held&&document.activeElement===document.body)p?.focus({preventScroll:true})});
  return box;
 }
 function keys(ev){
@@ -181,7 +183,7 @@ function keys(ev){
  const best=[...document.querySelectorAll('.trilhas-quadro [data-no]')].map(x=>{const b=x.getBoundingClientRect(),dx=b.left-r.left,dy=b.top-r.top;return [x,(across?dx:dy)*sign,across?Math.abs(dy)*2:Math.abs(dx)*8]}).filter(x=>x[1]>8).sort((a,b)=>a[1]+a[2]-b[1]-b[2])[0]?.[0];
  if(best){best.focus({preventScroll:true});select(best.dataset.no);document.querySelector('.trilhas-quadro [data-no="'+sel+'"]').scrollIntoView({block:'nearest'})}
 }
-wide.addEventListener('change',()=>{if(!kit)return;if(!wide.matches)sel=null;kit.render()});
+wide.addEventListener('change',()=>{if(!kit)return;if(!wide.matches||sel?.[0]==='#')sel=null;kit.render()});
 const leave=()=>{sel=null;text='';from=null};
 return {draw,leave,count:all.length,name:GROUP.name};
 })();
