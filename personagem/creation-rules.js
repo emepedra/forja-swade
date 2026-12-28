@@ -103,7 +103,7 @@ function createRules({catalog,races,powers=[],gear=[]}){
 
  // Devolve os motivos que faltam para uma condição. Lista vazia: cumprida.
  function missing(id,req,s){
-  const options=s.edgeOptions[id]||{},have=n=>n+' '+die(traitValue(n,s));
+  const options=s.edgeOptions[id]||{},have=n=>traitValue(n,s)?n+' '+die(traitValue(n,s)):'nenhum dado em '+n;
   switch(req.type){
    case 'trait':return req.options.some(o=>traitValue(o.name,s)>=o.die)?null:'exige '+req.options.map(o=>o.name+' d'+o.die+'+').join(' ou ')+'; a ficha tem '+req.options.map(o=>have(o.name)).join(' e ');
    case 'edge':return hasEdge(req.id,s)?null:'exige a vantagem '+edgeName(req.id);
@@ -238,15 +238,19 @@ function createRules({catalog,races,powers=[],gear=[]}){
    default:return refuse('Decisão desconhecida.');
   }
  }
+ // Erros que a ficha nova tem e a anterior não tinha, ou que pioraram.
+ function newErrors(before,after,options={}){
+  const id=i=>i.code+'|'+i.target,errors=s=>check(s,options).issues.filter(i=>i.severity==='error'),old=new Map(errors(before).map(i=>[id(i),i.amount||0]));
+  return errors(after).filter(i=>!old.has(id(i))||(i.amount||0)>old.get(id(i)));
+ }
  // Uma decisão é legal quando não cria nem piora um erro. Assim dá para consertar uma ficha inválida aos poucos.
  function decide(sheet,decision,options={}){
   const s=normalize(sheet),next=apply(s,decision);
   if(own(next,'refused'))return {legal:false,reasons:[{severity:'error',code:'refused',step:null,target:null,message:next.refused}],sheet:null};
-  const id=i=>i.code+'|'+i.target,before=new Map(check(s,options).issues.filter(i=>i.severity==='error').map(i=>[id(i),i.amount||0]));
-  const reasons=check(next,options).issues.filter(i=>i.severity==='error'&&(!before.has(id(i))||(i.amount||0)>before.get(id(i))));
+  const reasons=newErrors(s,next,options);
   return {legal:!reasons.length,reasons,sheet:reasons.length?null:next};
  }
- return {check,decide,budget,funds,requirements:id=>requirements.get(id)||null,initialSheet};
+ return {check,decide,newErrors,budget,funds,requirements:id=>requirements.get(id)||null,initialSheet};
 }
 return {createRules,RANKS};
 });

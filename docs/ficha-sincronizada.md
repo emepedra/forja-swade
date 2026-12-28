@@ -48,7 +48,7 @@ Só o mestre. `DB.import` funciona apenas no computador que hospeda a mesa ([DB]
 
 - A tabela de campos e quem pode mudar cada um ficam em [naval/fg/LEIA-ME.md](../naval/fg/LEIA-ME.md).
 - O arquivo XML continua disponível como plano B, agora com ferimentos e fadiga negativos, como o FG usa.
-- Se o mestre der algo fora do orçamento da criação, a ficha aceita e continua editável. O aviso "fora das regras" depende de ligar o verificador (P3).
+- Se o mestre der algo fora do orçamento da criação, a ficha aceita e continua editável. O quadro "Fora das regras" mostra o que foi ([regras-criacao.md](regras-criacao.md)).
 - **Para P2 (level up):** basta mudar a ficha. Para o número de progressos aparecer no FG, inclua `advances` nos campos de `naval/sheet.js`; a tradução já existe.
 
 **Ainda não provado no FG real:** se a ficha criada assim abre e rola normalmente, e se o endereço de 1.500 caracteres por pedaço passa.
