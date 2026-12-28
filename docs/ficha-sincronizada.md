@@ -66,7 +66,22 @@ Corrigido por causa dele:
 - Arma chegava guardada e não aparecia na aba Combat.
 - Duas abas da Forja no mesmo navegador podiam apagar a ficha da conta.
 
-**Ainda não conferido no FG real:** personagem com Antecedente Arcano (poderes e Pontos de Poder), duas fichas de jogadores ao mesmo tempo e um jogador conectado de outro computador.
+### Personagem com magia
+
+Pedra fez os cinco passos no PC e todos passaram: a maga nasceu no FG com origem, poderes e 10 Pontos de Poder; pontos e poderes mudaram nos dois sentidos; o Bolt rolou com Spellcasting. Mudanças na ficha também chegaram rápido à tela do mestre.
+
+Da Forja para o FG, com a aba da ponte à vista, um poder leva cerca de 1 segundo e um ponto gasto, 0,3. Pedra decidiu não baixar mais esse tempo. O PC do mestre é lento, então evite aumentar a frequência das consultas do FG.
+
+Corrigido por causa dele:
+
+- Quem ganhava magia depois de estar na mesa começava com 0 Pontos de Poder. Agora começa com o máximo.
+- A origem arcana ia ao FG sem a perícia (`arcaneskill`), que o ruleset usa para rolar os poderes.
+- Com a aba da ponte escondida atrás do FG, o navegador segurava os timers e a ficha podia esperar até um minuto. Ferimentos e outros recursos não passam por essa espera.
+- Trocar de ficha com o personagem antigo ainda vinculado impedia importar o novo. O antigo agora fica solto no FG.
+
+**Limite conhecido:** a ficha nova herda ferimentos, fadiga e Pontos de Poder da anterior, porque eles ficam no cartão do jogador.
+
+**Ainda não conferido no FG real:** duas fichas de jogadores ao mesmo tempo e um jogador conectado de outro computador.
 
 ## Testes
 
