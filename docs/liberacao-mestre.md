@@ -1,6 +1,6 @@
 # Conteúdo que depende da liberação do mestre
 
-**Estado em 28/12/2026: só levantamento, nenhum código escrito.** Pedra decidiu esconder antes de publicar o site. O que esconder está no [PR 15](https://github.com/emepedra/forja-swade/pull/15).
+**Estado em 28/12/2026: regra isolada em teste no PR 23, ainda sem efeito nas telas.** Pedra decidiu esconder antes de publicar o site. O que esconder está no [PR 15](https://github.com/emepedra/forja-swade/pull/15).
 
 ## Combinado
 
@@ -41,4 +41,4 @@ Fechado, liberado, sem conexão, ficha com magia aberta com tudo fechado, import
 
 ## Implementação em andamento
 
-A primeira parte isola a decisão de visibilidade e seus testes. A ligação com as telas e o build espera o merge do PR 21.
+Em personagem/liberacao.js, createVisibility(catalog, rules) calcula as dependências uma vez. Use view(ficha, {online, unlocks}) a cada mudança de ficha, sala ou conexão. A consulta só determina visibilidade. Nunca use o resultado para limpar dados na importação, na sincronização ou ao salvar. Quatro testes isolados em tests/liberacao.test.cjs cobrem a regra. A ligação com as telas e o build espera o merge do PR 21.
