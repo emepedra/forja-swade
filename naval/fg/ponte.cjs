@@ -190,8 +190,8 @@ function load(args){
  const web=get('web')||path.join(__dirname,'..','..','firebase-public','naval'),file=get('sala');
  if(!file)throw Error('Indique o arquivo da sala de teste: --sala=caminho');
  const room=fs.readFileSync(file,'utf8').trim();if(!ROOM.test(room))throw Error('O arquivo da sala não tem um código válido.');
- const text=fs.readFileSync(path.join(web,'firebase-config.js'),'utf8'),{config}=JSON.parse(text.slice(text.indexOf('{'),text.lastIndexOf('}')+1));
- return {setup:{config,room},vendor:path.join(web,'vendor')};
+ const text=fs.readFileSync(path.join(web,'firebase-config.js'),'utf8'),{config,accessEndpoint}=JSON.parse(text.slice(text.indexOf('{'),text.lastIndexOf('}')+1));
+ return {setup:{config,room,accessEndpoint},vendor:path.join(web,'vendor')};
 }
 module.exports={createBridge,readSheets,load,PORT};
 if(require.main===module){try{

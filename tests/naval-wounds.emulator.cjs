@@ -3,12 +3,13 @@
 const {test,after}=require('node:test'),a=require('node:assert/strict');
 const firebase=require('firebase/compat/app').default||require('firebase/compat/app');require('firebase/compat/auth');require('firebase/compat/database');
 const N=require('../naval/sync.js'),M=require('../naval/model.js').createModel(require('../naval/catalog.json'));
+const {customToken}=require('./link-auth-fixture.cjs');
 const NS='demo-forja-naval-default-rtdb',ROOM='c'.repeat(32),apps=[];
 const admin=(path,body)=>fetch('http://127.0.0.1:9000/'+path+'.json?ns='+NS,{method:'PUT',headers:{Authorization:'Bearer owner'},body:JSON.stringify(body)}).then(r=>{if(!r.ok)throw Error(path+' '+r.status)});
 async function login(name){
  const app=firebase.initializeApp({apiKey:'demo-key',projectId:'demo-forja-naval',databaseURL:'http://127.0.0.1:9000?ns='+NS},name+Math.random());apps.push(app);
  app.auth().useEmulator('http://127.0.0.1:9099',{disableWarnings:true});const db=app.database();
- const {user}=await app.auth().signInWithCredential(firebase.auth.GoogleAuthProvider.credential(JSON.stringify({sub:name,email:name+'@example.test',email_verified:true})));
+ const {user}=await app.auth().signInWithCustomToken(customToken(name));
  return {uid:user.uid,db,player:uid=>db.ref('forjaNaval/rooms/'+ROOM+'/players/'+uid)};
 }
 const denied=p=>a.rejects(p,e=>/permission/i.test(e.code||e.message));
@@ -17,7 +18,7 @@ after(()=>Promise.all(apps.map(x=>x.delete())));
 
 test('mestre e jogador mexem nos ferimentos sem um apagar o outro',async()=>{
  const owner=await login('dono'),master=await login('mestre'),ana=await login('ana'),beto=await login('beto'),out=await login('fora');
- await admin('forjaNaval',{ownerEmail:'dono@example.test',access:{[master.uid]:{role:'manager'},[ana.uid]:{role:'player'},[beto.uid]:{role:'player'}},rooms:{[ROOM]:{ship:M.initial('escuna'),players:{[ana.uid]:sheet(1)}}}});
+ await admin('forjaNaval',{ownerLinkUid:'dono',ownerReady:true,access:{[master.uid]:{role:'manager'},[ana.uid]:{role:'player'},[beto.uid]:{role:'player'}},rooms:{[ROOM]:{ship:M.initial('escuna'),players:{[ana.uid]:sheet(1)}}}});
  const total=async()=>(await master.player(ana.uid).once('value')).val().wounds;
  a.equal(await N.adjustWounds(master.player(ana.uid),1),2,'mestre altera o jogador');
  a.equal(await N.adjustWounds(owner.player(ana.uid),-1),1,'dono da mesa altera o jogador');
@@ -36,7 +37,7 @@ test('mestre e jogador mexem nos ferimentos sem um apagar o outro',async()=>{
 
 test('benes e condições: mestre e jogador mudam, os outros não',async()=>{
  const R=require('../naval/recursos.js'),master=await login('mestre3'),ana=await login('ana3'),beto=await login('beto3');
- await admin('forjaNaval',{ownerEmail:'dono@example.test',access:{[master.uid]:{role:'manager'},[ana.uid]:{role:'player'},[beto.uid]:{role:'player'}},rooms:{[ROOM]:{ship:M.initial('escuna'),players:{[ana.uid]:sheet(1)}}}});
+ await admin('forjaNaval',{ownerLinkUid:'dono',ownerReady:true,access:{[master.uid]:{role:'manager'},[ana.uid]:{role:'player'},[beto.uid]:{role:'player'}},rooms:{[ROOM]:{ship:M.initial('escuna'),players:{[ana.uid]:sheet(1)}}}});
  const gm=master.player(ana.uid),me=ana.player(ana.uid);await R.change(gm,{set:{bennies:3,shaken:1}});
  await Promise.all([R.change(gm,{add:{bennies:1}}),R.change(me,{add:{bennies:-2},set:{shaken:0}})]);const c=(await gm.once('value')).val();a.deepEqual([c.play.bennies,c.play.shaken,c.wounds],[2,0,1]);
  const mark={link:'aaaaaaaa',n:1,seen:'2.0.0'};await R.change(gm,{add:{wounds:1},mark});await R.change(gm,{add:{wounds:1},mark});a.equal((await gm.once('value')).val().wounds,2,'a mesma mudança do FG conta uma vez');
@@ -44,7 +45,7 @@ test('benes e condições: mestre e jogador mudam, os outros não',async()=>{
 });
 test('ficha inteira: dono e mestre editam, os outros nem leem',async()=>{
  const X=require('../naval/sheet.js'),stamp=firebase.database.ServerValue.TIMESTAMP,master=await login('mestre2'),ana=await login('ana2'),beto=await login('beto2'),out=await login('fora2');
- await admin('forjaNaval',{ownerEmail:'dono@example.test',access:{[master.uid]:{role:'manager'},[ana.uid]:{role:'player'},[beto.uid]:{role:'player'}},rooms:{[ROOM]:{ship:M.initial('escuna')}}});
+ await admin('forjaNaval',{ownerLinkUid:'dono',ownerReady:true,access:{[master.uid]:{role:'manager'},[ana.uid]:{role:'player'},[beto.uid]:{role:'player'}},rooms:{[ROOM]:{ship:M.initial('escuna')}}});
  const at=(who,uid)=>who.db.ref('forjaNaval/sheets/'+ROOM+'/'+uid),initial=()=>({characterId:'a'.repeat(32),name:'',concept:'',attrs:{Vigor:4},skills:{Lutar:0},hinds:{},edges:{},inventory:{},selectedPowers:[]});
  const sync=who=>{let s={...initial(),name:'Ana',attrs:{Vigor:8}},x;const o={get s(){return s},set s(v){s=v},ready:null};o.ready=new Promise(ok=>{x=o.sync=X.createSync({ref:at(who,ana.uid),me:who.uid,stamp,newId:N.roomId,load:()=>null,save(){},initial,onRemote:()=>{ok();if(x?.isActive()){const n=x.pull(s);if(n)s=n}}});x.listen()});return o};
  const mine=sync(ana);await mine.ready;await mine.sync.replace(mine.s,'');
@@ -64,7 +65,7 @@ test('ficha inteira: dono e mestre editam, os outros nem leem',async()=>{
 });
 test('modo ação: só o painel do mestre publica o combate, e cada um só pede pelo seu personagem',async()=>{
  const stamp=firebase.database.ServerValue.TIMESTAMP,master=await login('mestre4'),ana=await login('ana4'),beto=await login('beto4'),out=await login('fora4');
- await admin('forjaNaval',{ownerEmail:'dono@example.test',access:{[master.uid]:{role:'manager'},[ana.uid]:{role:'player'},[beto.uid]:{role:'player'}},rooms:{[ROOM]:{ship:M.initial('escuna')}}});
+ await admin('forjaNaval',{ownerLinkUid:'dono',ownerReady:true,access:{[master.uid]:{role:'manager'},[ana.uid]:{role:'player'},[beto.uid]:{role:'player'}},rooms:{[ROOM]:{ship:M.initial('escuna')}}});
  const scene=w=>w.db.ref('forjaNaval/rooms/'+ROOM+'/scene'),act=(w,uid,k)=>w.db.ref('forjaNaval/actions/'+ROOM+'/'+uid+(k?'/'+k:'')),id='combattracker.combatantgroups.id-00001.combatants.id-00001';
  const now={at:stamp,round:1,list:[{id,name:'Ana',pc:true,side:'aliado',turn:true,uid:ana.uid}]},state={at:stamp,targets:[id],acts:[{kind:'w',item:'id-00001',name:'Sabre',key:'',note:'Str+d6'}],hits:[{item:id+'.pendingattacks.id-00001',name:'Sabre',target:id,raise:true}],done:{id:'0a0a0a0a',code:'ok'}},ask={id:'0a0a0a0a',at:stamp,target:id,kind:'w',item:'id-00001'};
  await scene(master).set(now);await act(master,ana.uid,'state').set(state);a.equal((await scene(ana).once('value')).val().round,1);a.equal((await act(ana,ana.uid,'state').once('value')).val().acts.length,1);
@@ -74,7 +75,7 @@ test('modo ação: só o painel do mestre publica o combate, e cada um só pede 
 });
 test('área do mestre: cenas e NPCs só o mestre e o dono leem e mudam',async()=>{
  const stamp=firebase.database.ServerValue.TIMESTAMP,owner=await login('dono'),master=await login('mestre5'),ana=await login('ana5'),out=await login('fora5');
- await admin('forjaNaval',{ownerEmail:'dono@example.test',access:{[master.uid]:{role:'manager'},[ana.uid]:{role:'player'}},rooms:{[ROOM]:{ship:M.initial('escuna')}}});
+ await admin('forjaNaval',{ownerLinkUid:'dono',ownerReady:true,access:{[master.uid]:{role:'manager'},[ana.uid]:{role:'player'}},rooms:{[ROOM]:{ship:M.initial('escuna')}}});
  const at=(w,p='')=>w.db.ref('forjaNaval/master/'+ROOM+p),scene='/scenes/'+'a'.repeat(32),npc=scene+'/npcs/'+'b'.repeat(32);
  const attrs={agility:6,smarts:6,spirit:6,strength:6,vigor:8},one={name:'Guarda',wild:false,count:6,attrs,skills:'Lutar d6',at:stamp};
  await at(master,scene).set({name:'Cais',notes:'',at:stamp});await at(master,npc).set(one);await at(owner,scene+'/notes').set('Foge se perder metade.');await at(master,npc+'/go').set(stamp);await at(master,npc+'/made').set(stamp);await at(master,'/ponte').set({at:stamp});
@@ -87,14 +88,14 @@ test('área do mestre: cenas e NPCs só o mestre e o dono leem e mudam',async()=
 });
 test('liberações da criação: a mesa lê, só o mestre muda',async()=>{
  const master=await login('mestre6'),ana=await login('ana6'),out=await login('fora6'),at=w=>w.db.ref('forjaNaval/rooms/'+ROOM+'/unlocks');
- await admin('forjaNaval',{ownerEmail:'dono@example.test',access:{[master.uid]:{role:'manager'},[ana.uid]:{role:'player'}},rooms:{[ROOM]:{ship:M.initial('escuna')}}});
+ await admin('forjaNaval',{ownerLinkUid:'dono',ownerReady:true,access:{[master.uid]:{role:'manager'},[ana.uid]:{role:'player'}},rooms:{[ROOM]:{ship:M.initial('escuna')}}});
  await denied(at(ana).child('arcane').set(true));await at(master).child('arcane').set(true);a.equal((await at(ana).once('value')).val().arcane,true);
  await denied(at(ana).remove());await denied(at(out).once('value'));for(const bad of [{arcane:1},{arcane:false},{outro:true}])await denied(at(master).set(bad));await at(master).child('arcane').remove();
 });
 
 test('adapters de ação: UID, alvo preservado e item estritamente validado',async()=>{
  const stamp=firebase.database.ServerValue.TIMESTAMP,master=await login('mestre-adapt'),ana=await login('ana-adapt'),beto=await login('beto-adapt'),out=await login('fora-adapt');
- await admin('forjaNaval',{ownerEmail:'dono@example.test',access:{[master.uid]:{role:'manager'},[ana.uid]:{role:'player'},[beto.uid]:{role:'player'}},rooms:{[ROOM]:{ship:M.initial('escuna')}}});
+ await admin('forjaNaval',{ownerLinkUid:'dono',ownerReady:true,access:{[master.uid]:{role:'manager'},[ana.uid]:{role:'player'},[beto.uid]:{role:'player'}},rooms:{[ROOM]:{ship:M.initial('escuna')}}});
  const req=(w,uid)=>w.db.ref('forjaNaval/actions/'+ROOM+'/'+uid+'/ask');
  const own=req(ana,ana.uid),mk=(kind,item,target='-')=>({id:'deadbeef',at:stamp,target,kind,item});
  for(const [kind,item] of [['e','id-1'],['g','id-1'],['b','spend'],['b','r0123abcd'],['o','ct.a.pendingattacks.b'],['k','self'],['h','self'],['i','self'],['t','pass-12'],['t','hold-999'],['j','s-id-1'],['j','r-id-2']]){

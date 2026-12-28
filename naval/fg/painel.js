@@ -40,10 +40,11 @@ async function run(op){
  later(()=>post('/resultado',result));
 }
 function stop(){for(let f of stops.splice(0))f();source?.close();source=null;online=false;alive=0;draw()}
-async function open(){
- stop();warn('');$('entrar').hidden=true;
+async function open(stillAllowed=()=>true){
+ stop();warn('');$('acessoPonte').hidden=true;
  let campaign=(await session.db.ref('forjaNaval/campaignRoom').once('value')).val();
- if(campaign===room)throw Error('Esta sala é a da campanha. A ponte ainda só aceita sala de teste.');
+ if(!stillAllowed())return;
+ if(campaign===room)throw Object.assign(Error('A ponte só aceita sala de teste.'),{code:'campanha'});
  let base=session.db.ref('forjaNaval/rooms/'+room+'/players'),conn=session.db.ref('.info/connected');links=readLinks();
  let es=source=new EventSource('/eventos'),timer;
  es.onopen=()=>{later(()=>post('/vinculos',{links}));sendValues();draw()};
@@ -65,12 +66,25 @@ async function open(){
 }
 async function start(){
  let s=await (await fetch('/setup')).json();room=s.room;session=await N.connectAuth(s);
+ let gen=0,offAccess=null;const incoming=N.takeAccessLink();
+ if(incoming){try{await session.auth.signOut();await N.signInLink(session.auth,incoming,s.accessEndpoint)}catch{warn('O link não funcionou. Confira se ainda está válido.')}}
+ const lock=msg=>{stop();$('estado').textContent=msg;$('acessoPonte').hidden=false;$('sairPonte').hidden=!session.auth.currentUser};
  session.auth.onAuthStateChanged(async u=>{
-  if(!u){stop();$('estado').textContent='Entre com a conta do mestre.';$('entrar').hidden=false;return}
-  try{await open()}catch(e){stop();$('estado').textContent='A ponte não abriu.';warn(/permission/i.test(e.code||e.message)?'Esta conta não tem acesso à mesa.':e.message);$('entrar').hidden=false}
+  const mine=++gen;offAccess?.();offAccess=null;stop();
+  if(!await N.isLinkUser(u)){if(mine===gen)lock('Abra ou cole o link individual de mestre.');return}
+  if(mine!==gen)return;const ref=session.db.ref('forjaNaval/access/'+u.uid);
+  let opened=false,serial=0,authorized=false;const cb=async snap=>{const revision=++serial;
+   let owner=false;try{owner=(await session.db.ref('forjaNaval/ownerReady').once('value')).val()===true}catch{}
+   if(mine!==gen||revision!==serial)return;
+   authorized=owner||snap.val()?.role==='manager';
+   if(!authorized){opened=false;lock('Este link não tem autorização de mestre.');return}
+   if(opened)return;opened=true;try{await open(()=>mine===gen&&authorized);if(mine===gen&&authorized)$('sairPonte').hidden=false}catch(e){opened=false;lock(e.code==='campanha'?'A ponte só aceita sala de teste.':'A ponte não abriu. Verifique a autorização e a sala de teste.')}
+  };
+  ref.on('value',cb,()=>lock('A autorização de mestre não pôde ser verificada.'));offAccess=()=>ref.off('value',cb);
  });
- $('entrar').onclick=async()=>{let p=new session.sdk.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});try{await session.auth.signInWithPopup(p)}catch(e){warn('O login não terminou ('+(e.code||e.message)+').')}};
+ $('acessoPonte').onsubmit=async ev=>{ev.preventDefault();const input=$('linkPonte'),link=N.parseAccessLink(input.value);input.value='';if(!link){warn('Link de acesso inválido.');return}try{await session.auth.signOut();await N.signInLink(session.auth,link,s.accessEndpoint)}catch{warn('O link não funcionou. Confira se ainda está válido.')}};
+ $('sairPonte').onclick=()=>session.auth.signOut();
 }
 window.PonteFG={session:()=>session};
-start().catch(e=>{$('estado').textContent='A ponte não abriu.';warn(e.message)});
+start().catch(()=>{$('estado').textContent='A ponte não abriu.';warn('Não foi possível conectar.')});
 })();

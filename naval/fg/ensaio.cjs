@@ -7,7 +7,7 @@ const READ="(await session.db.ref('forjaNaval/campaignRoom').once('value')).val(
 function page(html,room){const cut=html.split(READ);if(cut.length!==2)throw Error('O index.html mudou e não sei apontar para a sala de teste. Não abra.');return cut.join(JSON.stringify(room))}
 function createSite({setup,vendor}){
  const html=page(fs.readFileSync(path.join(ROOT,'index.html'),'utf8'),setup.room);
- const config='window.FORJA_NAVAL_FIREBASE='+JSON.stringify({config:setup.config})+';';
+ const config='window.FORJA_NAVAL_FIREBASE='+JSON.stringify({config:setup.config,accessEndpoint:setup.accessEndpoint})+';';
  return http.createServer((req,res)=>{
   const reply=(code,type,body)=>{res.writeHead(code,{'Content-Type':type+'; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});res.end(body)};
   const p=new URL(req.url,'http://x').pathname,lib=p.match(/^\/naval\/vendor\/(firebase-(app|auth|database|storage)-compat\.js)$/);
