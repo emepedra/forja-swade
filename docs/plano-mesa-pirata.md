@@ -19,7 +19,7 @@ Estados: livre, em andamento, em revisão, pronto. Quem está com o item aparece
 | **P0** | Ferimentos entre FG e ficha, nos dois sentidos | nada | sim | 28/12 | em revisão, falta o FG real |
 | **P1** | Ficha guardada na conta, com cópia de segurança | P0 | sim | 29/12 | livre |
 | **P2** | Mecânica de level up | nada para a regra | só para ligar | 30/12 | livre |
-| **P3** | Criação de personagem guiada | P1 | sim | 01/01 | livre |
+| **P3** | Criação de personagem guiada | P1 | sim | 01/01 | regras em andamento; tela livre |
 | **P4** | Tela em jogo e tela de level up | P1, P2 | sim | 02/01 | livre |
 | **P5** | Navio: melhorias, tripulação e ligação com as fichas | P1 para a ligação | só pelo build | 31/12 | livre |
 | **P6** | Export direto para o Fantasy Grounds | P0; P1 para o envio | só para ligar | 31/12 | livre |
