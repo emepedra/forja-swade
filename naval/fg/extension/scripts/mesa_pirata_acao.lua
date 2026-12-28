@@ -63,6 +63,40 @@ local function hits(node, aCT)
 	return a;
 end
 
+-- Desarmado basico. Nao e um item de inventario: a extensao usa um no proprio
+-- persistente APENAS quando o jogador pede ataque, para o FG resolver acerto e dano.
+local UNARMED_ITEM = "mp-unarmed";
+local function unarmedType(node)
+	if not (DB.getChild(node,"strength") and AttackManager and AttackManager.MELEE and WeaponManager and WeaponManager.getWeaponTypeByTitle) then return nil; end
+	local sType=AttackManager.MELEE;
+	local rType=WeaponManager.getWeaponTypeByTitle(sType);
+	if not rType or not rType.sSkill then return nil; end
+	for _,x in pairs(DB.getChildren(node,"weaponlist") or {}) do
+		if DB.getValue(x,"carried",0)==2 then return nil; end
+	end
+	local existing=DB.getChild(node,"mesapirata.unarmedattack");
+	if existing and DB.getValue(existing,"managed",0)~=1 then return nil; end
+	return sType;
+end
+local function basicUnarmed(node)
+	local sType=unarmedType(node);
+	if not sType then return nil; end
+	local x=DB.getChild(node,"mesapirata.unarmedattack");
+	if not x then
+		x=DB.createChild(DB.createChild(node,"mesapirata"),"unarmedattack");
+		if not x then return nil; end
+		DB.setValue(x,"managed","number",1);
+	end
+	-- Melee seleciona Lutar; o ruleset usa Sem Pericia se necessario e calcula Str no dano.
+	-- Unarmed permite os efeitos/caracteristicas nativos configurados no FG. Sem arma equipada ficticia.
+	DB.setValue(x,"name","string","Ataque desarmado");
+	DB.setValue(x,"traittype","string",sType);
+	DB.setValue(x,"damage","string","Str");
+	DB.setValue(x,"keywords","string","unarmed");
+	DB.setValue(x,"damagetype","string","unarmed");
+	return x;
+end
+
 local function actions(node, sSheet, aRows, bCombat)
 	local function add(sKind, sID, sName, sKey, sNote)
 		table.insert(aRows, table.concat({ "A", sSheet, sKind, sID, enc(sName), enc(sKey), enc(sNote) }, "~"));
@@ -79,6 +113,9 @@ local function actions(node, sSheet, aRows, bCombat)
 		if DB.getValue(x, "carried", 0) == 2 then
 			add("w", sID, DB.getValue(x, "name", ""), DB.getValue(x, "forja", ""), DB.getValue(x, "damage", ""));
 		end
+	end
+	if bCombat and unarmedType(node) then
+		add("w",UNARMED_ITEM,"Ataque desarmado","unarmed","Forca (modificadores do FG)");
 	end
 	local tPowers = bCombat and DB.getChildren(node, "powerlist") or {};
 	for _, sID in ipairs(sorted(tPowers)) do
@@ -182,7 +219,10 @@ local function perform(node,sTarget,sKind,sItem,sID)
 
 	-- Confere a acao antes de mexer no alvo.
 	local nodeItem, rHit = nil, nil;
-	if sKind == "w" or sKind == "p" or sKind == "s" then
+	if sKind == "w" and sItem == UNARMED_ITEM then
+		nodeItem=basicUnarmed(node);
+		if not nodeItem then return "acao"; end
+	elseif sKind == "w" or sKind == "p" or sKind == "s" then
 		nodeItem = (DB.getChildren(node, sKind == "w" and "weaponlist" or sKind == "p" and "powerlist" or "skills") or {})[sItem];
 		if not nodeItem or (sKind == "w" and DB.getValue(nodeItem,"carried",0)~=2) or (sKind == "s" and dice(nodeItem, "skill", "skillmod") == "") then
 			return "acao";

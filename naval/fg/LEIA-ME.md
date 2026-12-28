@@ -1,6 +1,23 @@
 # Ponte com o Fantasy Grounds
 
-Junta a ficha inteira do Fantasy Grounds (FG) com a da Forja, nos dois sentidos, e cria no FG os personagens que os jogadores exportam. Extensão 0.7, ainda só para sala de teste. A sincronização foi testada no FG real (v5.1.19, SWADE v5.20.5) em 28/12/2026. O modo ação (0.6) e a importação de NPCs (0.7) só passaram no FG simulado.
+## Luiz, como ligar a ponte
+
+Use o pacote preparado pela Stella com Node 24, a configuração web, o SDK e a extensão **Mesa Pirata - Ponte com a Forja 0.9.3** desta entrega. A versão 0.9 anterior não é a mesma build. Para primeira instalação, prefira o ZIP completo disponibilizado em Mestre; a extensão avulsa é apenas atualização com a ponte correspondente.
+
+1. Com o FG fechado, guarde a extensão antiga fora da pasta de extensões. Copie o arquivo `.ext` novo para `extensions` na pasta de dados do FG. Ative só esta extensão da Mesa Pirata na campanha Savage Worlds. Deixe a prova de movimento separada desligada.
+2. **Para ensaiar**, use a sala fictícia e o [procedimento de teste](#usar-com-a-sala-de-teste). O atalho abaixo conecta à mesa publicada e pode processar exportações pendentes.
+3. **Só para jogar na campanha autorizada**, feche a ponte de ensaio. Dê dois cliques em `Abrir-Ponte-Mesa-Pirata.cmd`. Se o navegador não abrir, entre em http://localhost:47841/ no mesmo PC. Digite a senha do mestre apenas no painel.
+4. Confira a campanha aberta no FG e digite `/ponte on` no chat. Quando o painel avisar que o FG responde, digite o nome que você conferiu e clique em **Conectar campanha publicada**. Essa conferência é sua. O FG não envia o nome para comparação.
+5. Deixe o painel e a janela da ponte abertos. Confira as indicações de Firebase e FG conectados. Antes de vincular fichas antigas, confira o personagem, o jogador e de qual lado copiar os valores. Os pedidos de exportação dos jogadores entram automaticamente.
+6. Antes de trocar de campanha ou encerrar, digite `/ponte off`, clique em **Sair** e feche a janela da ponte. Se faltar configuração ou a porta estiver ocupada, peça à Stella para conferir o pacote e se outra ponte está aberta.
+
+### Mover ou medir no painel local
+
+Abra uma imagem simples e o rastreador de combate. Escolha o personagem e, se ele estiver sem token, o mapa. Para medir, escolha um alvo visível no mesmo mapa e clique em **Medir até o alvo**. O alvo de medição é independente do alvo de ataque do modo ação.
+
+Para colocar ou mover o token, informe o destino X e Y em pixels. Use a posição atual e o tamanho da grade como referência. Confira no FG turno, deslocamento restante, paredes e caminho antes de marcar a caixa e clicar. A ponte confere o mapa, o token e os limites da imagem. Ela não calcula o caminho nem aplica todas as regras de movimento. Em dúvida, mova no FG.
+
+Aguarde a confirmação do FG e confira a posição final. Se faltar resposta, olhe o mapa antes de repetir. A distância é a devolvida pelo FG. Visibilidade aqui é a do rastreador, sem garantia de linha de visão individual.
 
 ## Como funciona
 
@@ -73,7 +90,7 @@ Em **Mestre → Preparar**, o mestre ou dono prepara uma cena pelo celular ou co
 
 ### Conferência no FG real, ainda pendente
 
-Só com autorização de Pedra e na campanha de teste indicada por ele. Use a sala fictícia, as regras de `forjaNaval/master`, a ponte deste PR e a extensão 0.7. A 0.6 serve para testar o modo ação, mas não recebe NPCs.
+Só com autorização de Pedra e na campanha de teste indicada por ele. Use a sala fictícia, as regras de `forjaNaval/master`, a ponte deste PR e a extensão 0.9 desta entrega.
 
 1. Com a ponte desligada, na Forja de teste, toque em **Nova cena** e depois em **Novo NPC**. Crie um Extra com quantidade 3 e Lutar d8, e uma Carta Selvagem com quantidade 1.
 2. Selecione os dois e toque em **Enviar 4 ao Fantasy Grounds**. Confira **Na fila**. Ligue a ponte conforme a seção seguinte e use `/ponte on`.
@@ -82,15 +99,15 @@ Só com autorização de Pedra e na campanha de teste indicada por ele. Use a sa
 
 ## Usar com a sala de teste
 
-1. Compacte o conteúdo de `extension/` em um zip com `extension.xml` na raiz, renomeie para `.ext` e copie para a pasta `extensions` do FG. Para trocar uma versão, grave por cima do mesmo arquivo e use `/reload` no chat. Desligue as extensões das provas anteriores.
+1. Compacte o conteúdo de `extension/` em um zip com `extension.xml` na raiz, renomeie para `.ext` e copie para a pasta `extensions` do FG. Faça a troca com o FG fechado e preserve a versão anterior fora de `extensions`. Desligue as extensões das provas anteriores.
 2. Tenha `firebase-public/naval` com a configuração web e o SDK (`npm run stage`).
 3. Rode `node naval/fg/ponte.cjs --sala=caminho/do/arquivo` com o arquivo que guarda o código da sala fictícia. `--web=` indica outra pasta de configuração.
-4. Abra `http://localhost:47841/`, entre com Google e deixe a aba aberta.
+4. Abra `http://localhost:47841/`, entre com a senha do mestre e deixe a aba aberta.
 5. No chat do FG, digite `/ponte on`. No painel, escolha o jogador de cada ficha. Se os totais forem diferentes, escolha por qual começar.
 
 Para testar também a Forja sem publicar o site, use `node naval/fg/ensaio.cjs` com os mesmos argumentos no passo 3. Ele abre a ponte e a Forja deste repositório (`http://localhost:47842/`), as duas na sala fictícia. O site publicado não serve para esse teste, porque entra sempre na sala da campanha. As regras do Firebase precisam estar publicadas.
 
-O painel recusa a sala da campanha de propósito. Ver "Antes de usar na campanha".
+O modo de ensaio recusa a sala da campanha de propósito. Para a campanha publicada, use o modo separado abaixo.
 
 ## Limites conhecidos
 
@@ -106,12 +123,7 @@ O painel recusa a sala da campanha de propósito. Ver "Antes de usar na campanha
 
 ## Antes de usar na campanha
 
-1. Publicar as regras novas de `players/$uid` (`wounds`, `play` e `fg`), `scene`, `actions`, `master` e `rooms/$room/unlocks`, em `../database.rules.json`, mesclando só `forjaNaval` nas regras vigentes.
-2. Publicar a Forja 0.9.0. A versão antiga envia o total do aparelho e pode apagar o que veio do FG. Todos precisam recarregar a página.
-3. Retirar a recusa da sala da campanha em `painel.js` (função `open`) e permitir que `ponte.cjs` leia `campaignRoom`.
-4. Testar no FG real um ataque com absorção, a incapacitação e uma condição aplicada pelo rastreador.
-
-Publicar regra ou site depende do pedido de Pedra.
+Somente após ensaio autorizado. A opção `node naval/fg/ponte.cjs --campanha --abrir` exige o proprietário e lê `campaignRoom` pelo painel autenticado. Nunca passe senha no comando. A ponte usa uma porta local, 47841. A porta 47842 é apenas para o site de ensaio. A linha de comando de movimento fica restrita ao ensaio.
 
 ## Testes
 

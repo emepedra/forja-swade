@@ -1,0 +1,194 @@
+[
+  {
+    "file": "index.html",
+    "sha256": "80A389013002EC87BF46FBA009FE90903F911D9605B9CDEF64A5A8AE4A42D436",
+    "bytes": 852415,
+    "eol": "mixed-exact"
+  },
+  {
+    "file": "Abrir-Ponte-Mesa-Pirata.cmd",
+    "sha256": "15B1726D7A1B9E8F2811241337A8EBE3909295686C19142BF2EBCF1B36B7502E",
+    "bytes": 1049,
+    "eol": "mixed-exact"
+  },
+  {
+    "file": "naval/fg/ponte.cjs",
+    "sha256": "731456236142AC9DD33F8EC65709E08225C5237B0CBA2C1F284016BA7F2E0DBA",
+    "bytes": 22806,
+    "eol": "crlf"
+  },
+  {
+    "file": "naval/fg/movimento.cjs",
+    "sha256": "D988A7DB5AA210A50A431B2146E3834E82FF91E9D6A4D29C7CE4D038E203C44B",
+    "bytes": 5825,
+    "eol": "lf"
+  },
+  {
+    "file": "naval/fg/painel.html",
+    "sha256": "10506EA868F35D6E7DB9FDA50729185A76BB602D6D42F94591A0E838D69FF920",
+    "bytes": 2888,
+    "eol": "crlf"
+  },
+  {
+    "file": "naval/fg/painel.js",
+    "sha256": "842EB639223E06970BF9159ACC9CDD175A3CE859D3ADD326918BD50B5D901CFB",
+    "bytes": 12084,
+    "eol": "crlf"
+  },
+  {
+    "file": "naval/fg/cena.js",
+    "sha256": "35E205FCD4C0344A042924C072C68A9B564AC02F1634D72CD35874F476B11865",
+    "bytes": 4002,
+    "eol": "crlf"
+  },
+  {
+    "file": "naval/fg/fichas.js",
+    "sha256": "DBB251DDCC6137297B153B84DC43704A18A33737CDF4101653EB2D0EC29D16FB",
+    "bytes": 7066,
+    "eol": "lf"
+  },
+  {
+    "file": "naval/fg/npcs.js",
+    "sha256": "1825EE414D8CBD8246DA5113A7B6F3E7297C2D7C78CA7817D11604EEB274FA21",
+    "bytes": 3013,
+    "eol": "crlf"
+  },
+  {
+    "file": "naval/fg-movimento-ui.js",
+    "sha256": "E752C34AD8D489B64EE2CF859DB75B5D1D69333A7A4735AA9470A3422411D157",
+    "bytes": 6906,
+    "eol": "lf"
+  },
+  {
+    "file": "naval/sync.js",
+    "sha256": "5BE3625947B265C36457FFC77D310195BB4686CEDA9F709440709DAD405A2F5B",
+    "bytes": 12125,
+    "eol": "lf"
+  },
+  {
+    "file": "naval/room-access.js",
+    "sha256": "0A9D814C326EEBBFE96050BDCFCDA452131D44664AA5FE39A4E01956550F2B65",
+    "bytes": 10376,
+    "eol": "lf"
+  },
+  {
+    "file": "naval/recursos.js",
+    "sha256": "DF81AF0669F03D0F070C598ED00F946FFDC1A859E172F6F156D0C4576E135F95",
+    "bytes": 2689,
+    "eol": "crlf"
+  },
+  {
+    "file": "naval/acao.js",
+    "sha256": "62D71B97F0B68B344B23CDC055BD3DD63F8B874FBE06528D6308E9CF8827737C",
+    "bytes": 3635,
+    "eol": "mixed-exact"
+  },
+  {
+    "file": "naval/mestre-regras.js",
+    "sha256": "CAF07D7D1497927FEBE168244ADABB369A14F8C81CA6ED7B6EFDECB4513B6A19",
+    "bytes": 4519,
+    "eol": "crlf"
+  },
+  {
+    "file": "naval/sheet.js",
+    "sha256": "2284548DC7C5074803699E541512A9749ABF5E8E8BF13B8806F65330927D9F91",
+    "bytes": 14002,
+    "eol": "lf"
+  },
+  {
+    "file": "personagem/ficha-fg.js",
+    "sha256": "1E3413C3C01C411593DA0B1A844B05313C5F98830E6495D17B1332B4AB7F1EF0",
+    "bytes": 31977,
+    "eol": "crlf"
+  },
+  {
+    "file": "catalogo.json",
+    "sha256": "6548DA8A05F267C2AFA49DF523A8DF693D383C71E1F1B5EADB959B1C22812CAD",
+    "bytes": 52244,
+    "eol": "crlf"
+  },
+  {
+    "file": "racas.json",
+    "sha256": "0B1C76459B2A673D001F0A8CE2C94FD3DCD7B12EE09450B00602EF108DDDA0A1",
+    "bytes": 3662,
+    "eol": "crlf"
+  },
+  {
+    "file": "poderes.json",
+    "sha256": "1A8514B43F67ED70766DADAF88B59281F4E2751C56C1905DDA4A92F4320987B8",
+    "bytes": 7732,
+    "eol": "crlf"
+  },
+  {
+    "file": "equipamentos.json",
+    "sha256": "76B32E1806F3BC98AE74CCDFDF73A7AD385944ACFB9E7291BAFBF6C0598AE602",
+    "bytes": 59746,
+    "eol": "crlf"
+  },
+  {
+    "file": "naval/fg/extension/extension.xml",
+    "sha256": "B4B2D6104A33EDFF69CFC44B3B8E43FC8D9D30F5100BE1E1650CA27363049E9E",
+    "bytes": 1143,
+    "eol": "crlf"
+  },
+  {
+    "file": "naval/fg/extension/scripts/mesa_pirata_acao.lua",
+    "sha256": "3DA1F5614100262C9EA38AD8ED5D7FC5D01E67281DE4E902CB4A22087C6EF57D",
+    "bytes": 12294,
+    "eol": "crlf"
+  },
+  {
+    "file": "naval/fg/extension/scripts/mesa_pirata_benes.lua",
+    "sha256": "9DB30336EA7C59C745671D791902D5D1D68D39CD42071AD17A8EF26EDF9CB5D5",
+    "bytes": 3844,
+    "eol": "crlf"
+  },
+  {
+    "file": "naval/fg/extension/scripts/mesa_pirata_defesa.lua",
+    "sha256": "F59F9E8DF917C82F1FE4FF999A8D2C86804A35CAE15544B865D357B2DD5B5444",
+    "bytes": 3846,
+    "eol": "crlf"
+  },
+  {
+    "file": "naval/fg/extension/scripts/mesa_pirata_equipamento.lua",
+    "sha256": "2ACF72E5536D17236F69E423DA5F705B3D8E0866BE7746E667C1EEC828D4FD4A",
+    "bytes": 1854,
+    "eol": "crlf"
+  },
+  {
+    "file": "naval/fg/extension/scripts/mesa_pirata_ficha.lua",
+    "sha256": "CDD2D1AEEAA7D7F1F89B35218566D98C77D6BEC4DC061B6205A0C79B0678E4BA",
+    "bytes": 8766,
+    "eol": "crlf"
+  },
+  {
+    "file": "naval/fg/extension/scripts/mesa_pirata_movimento.lua",
+    "sha256": "2D5C39FBC4101DC812B56364E6563B6144643ED19151AE2127849F1722E8AB43",
+    "bytes": 7500,
+    "eol": "lf"
+  },
+  {
+    "file": "naval/fg/extension/scripts/mesa_pirata_npc.lua",
+    "sha256": "DB1FD55597123B0B0202959B8290509FCCA7BCAE8C0E3EBE483CA35C6EDFB703",
+    "bytes": 3836,
+    "eol": "crlf"
+  },
+  {
+    "file": "naval/fg/extension/scripts/mesa_pirata_ponte.lua",
+    "sha256": "CB2BBE824B30ED6BD80E7B3561E30D692B1EBC37F3F80DD363011EB06376A5CA",
+    "bytes": 12025,
+    "eol": "crlf"
+  },
+  {
+    "file": "naval/fg/extension/scripts/mesa_pirata_pp.lua",
+    "sha256": "C84E288E20273ED2E9B3C173B24577A12CE60923C38F6D54F69F49AE03CA9506",
+    "bytes": 3593,
+    "eol": "crlf"
+  },
+  {
+    "file": "naval/fg/extension/scripts/mesa_pirata_turno.lua",
+    "sha256": "014226962FB13A28E8D778EFD8E1F4CE99A38C4EE702E9FBFEE1CB23B77FFB83",
+    "bytes": 3407,
+    "eol": "crlf"
+  }
+]

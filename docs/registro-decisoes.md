@@ -110,3 +110,15 @@ Autoridade: pedidos explícitos de Pedra para corrigir o login desktop, contrast
 ## D-043 — Alterar senha do Mestre no app (28/12/2026)
 
 Autoridade: pedido de Pedra para permitir troca da senha pelo próprio Mestre. Implementado/publicado em 0.10.4: autenticação owner, senha atual válida e confirmação da nova, backend com CAS e rate limit, alteração apenas do hash da própria conta Mestre pelo escritor técnico; nenhuma senha/UID real em logs ou Git. Sem reset de dados e sem ampliar permissões a jogadores ou outros apps. [Entrada por perfil](entrada-perfis-mesa-pirata.md), [publicação](publicacao-0.10.4.md), T-033.
+
+## D-044 - Release visual e navegação 0.10.5 (28/12/2026)
+
+Autoridade: solicitação direta de Pedra para fidelidade aos quatro mockups históricos/fantasia, refinamento das trilhas/dados e publicação. Estado: Hosting Mesa Pirata publicado 0.10.5; preservar critério de arte obrigatório aprovado em PR37. Testes de geometria, contraste e assets não substituem a validação estética humana. Header reduzido, os dados visuais e a faixa de iniciativa seguem interface existente, mostrando apenas a cena visível fornecida pelo FG. Fonte: [fidelidade](fidelidade-mockups.md), [iniciativa](iniciativa-bg3.md), [release](release-0.10.5.md), T-034.
+
+## D-045 - Progresso concorrente e desfazer atômico (28/12/2026)
+
+Autoridade: pedido de Pedra para corrigir F27 da revisão Codex. Estado: implementado e publicado 0.10.5. CAS por revisão e base de regras para a ficha compartilhada; um único avanço vence, histórico e undo preservados, cliente desatualizado precisa revisar. Operações locais independentes preservadas. Clientes legados não são bloqueados no backend por novo enforcement; atualizar todas as abas/dispositivos. Sem alteração de rules/Functions. Fonte [F27](level-up-cas.md), T-034.
+
+## D-046 - Extensão 0.9.3 e fila do vínculo (28/12/2026)
+
+Autoridade: Pedra solicitou card PP centralizado, ataque desarmado, download e correção de fila no vínculo. Estado: extensão 0.9.3 e ZIP disponibilizados em Mestre pela release 0.10.5; física nativa para desarmado sem treino e dano/ACK verificada; variante treinada simulada; patch fila Node testado em HTTP/Lua simulado, não física conjunta. Não inventar custo PP ou dano, não criar perícia permanente. Não declarar validade de requisição antiga inédita após troca de vínculo; identidade de campanha e gate de protocolo ficam em outra frente. Fonte [ensaio](ensaio-093.md), [fila](fila-vinculo-p0.md), [release](release-0.10.5.md), T-034.

@@ -6,7 +6,7 @@ const FLAGS=R.LIST.filter(r=>r.flag),NOTE_WAIT=700;
 const ICONS={bene:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/>',cond:'<path d="M12 3 22 20H2Z"/><path d="M12 10v4M12 17v.01"/>',paz:'<path d="M5 4l14 16M19 4 5 20"/><path d="M4 15l5 5M20 15l-5 5"/>',sono:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',nova:'<path d="M5 21V4M5 5h13l-3 4 3 4H5"/>',volta:'<path d="M9 7 4 12l5 5"/><path d="M4 12h10a5 5 0 0 1 0 10h-2"/>',navio:'<path d="M2 17h20l-3 5H6Z"/><path d="M11 17V2M11 4c5 1 7 5 7 9h-7M11 6c-4 1-6 4-6 7h6"/>'};
 const QUICK=[['bene','Dar bene'],['cond','Condição'],['paz','Fim da luta'],['sono','Descanso 1 h'],['nova','Nova sessão'],['volta','Desfazer']];
 const ATTR={agility:'Agilidade',smarts:'Astúcia',spirit:'Espírito',strength:'Força',vigor:'Vigor'};
-let M,esc,go,store=null,online=false,shown=false,tab='mesa',open='',stops=[],sheets={},scenes=null,fg=null,refused=false,skip=new Set(),notes={},timers={},history=[],busy=false,last='',root=null,dlg=null,tabButton=null,toastTimer,accept=null,numbers=null,crewGrid=null;
+let M,esc,go,store=null,online=false,shown=false,tab='mesa',open='',stops=[],sheets={},scenes=null,combatScene=null,fg=null,refused=false,skip=new Set(),notes={},timers={},history=[],busy=false,last='',root=null,dlg=null,tabButton=null,toastTimer,accept=null,numbers=null,crewGrid=null,initSlot=null,initKey='';
 const icon=n=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+ICONS[n]+'</svg>';
 const allowed=()=>!!store&&store.mode==='firebase'&&ForjaAccess.isAdmin();
 const data=()=>store.read(),players=()=>data().players,first=n=>String(n||'').trim().split(/\s+/)[0];
@@ -52,19 +52,25 @@ function sceneCard([id,c]){
 }
 // O que os jogadores ja podem escolher na criacao. Quem le e aplica e a tela de criacao.
 const freed=()=>data().unlocks?.arcane===true;
-function unlockCard(){const on=freed();return '<article class="ms-card ms-libera"><div><strong>Magia e poderes na criação</strong><small>'+(on?'Liberado para os jogadores':'Fechado para os jogadores')+'</small></div><button data-ms="libera" '+(online&&!busy?'':'disabled')+'>'+(on?'Fechar':'Liberar')+'</button></article>'}
+function unlockCard(){const on=freed();return '<article class="ms-card ms-libera"><div><strong>Magia e poderes na criação</strong><small>'+(on?'Liberado para os jogadores':'Fechado para os jogadores')+'</small></div><button data-ms="libera" '+(online&&!busy?'':'disabled')+'>'+(on?'Fechar magia':'Liberar magia')+'</button></article>'}
 function body(){
- const nav='<header class="ms-cabeca"><h1>Painel do mestre</h1><div class="ms-abas" role="tablist" aria-label="Área do painel">'+[['mesa','Mesa'],['prep','Preparar']].map(([k,t])=>'<button role="tab" data-ms="aba" data-v="'+k+'" aria-selected="'+(tab===k)+'">'+t+'</button>').join('')+'</div><span class="ms-fg'+(online&&fg==='on'?' on':'')+'" role="status">'+(!online?'Sem conexão com a mesa':fg==='on'?'Ponte Fantasy Grounds conectada':fg==='denied'?'Não foi possível verificar a ponte':fg===null?'Verificando ponte…':'Ponte não conectada nesta sala')+'</span>'+(online&&fg==='off'?'<p class="ms-sub ms-fg-ajuda">Abra o painel local da ponte, entre como mestre e use a mesma sala deste site. No FG, execute /ponte on.</p>':'')+'</header>';
+ const nav='<header class="ms-cabeca"><h1>Painel do mestre</h1><div class="ms-abas" role="tablist" aria-label="Área do painel">'+[['mesa','Mesa'],['prep','Preparar']].map(([k,t])=>'<button role="tab" data-ms="aba" data-v="'+k+'" aria-selected="'+(tab===k)+'">'+t+'</button>').join('')+'</div><span class="ms-fg'+(online&&fg==='on'?' on':'')+'" role="status">'+(!online?'Sem conexão com a mesa':fg==='on'?'Ponte Fantasy Grounds conectada':fg==='denied'?'Não foi possível verificar a ponte':fg===null?'Verificando ponte…':'Ponte não conectada nesta sala')+'</span>'+ '<details class="ms-sub ms-fg-ajuda" id="ms-fg-ajuda"><summary id="ms-fg-summary">Conectar Fantasy Grounds · versão 0.9.3</summary><p>Para o PC Windows do mestre. Extraia o pacote completo, siga o guia e abra a ponte local na mesma sala deste site. No Fantasy Grounds, use /ponte on.</p><div class="ms-fg-downloads"><a id="ms-fg-zip" href="/downloads/mesa-pirata-ponte-0.9.3.zip" download>Baixar pacote completo (ZIP)</a><a id="ms-fg-ext" href="/downloads/mesa-pirata-ponte-0.9.3.ext" download>Baixar só extensão (.ext)</a><a id="ms-fg-guia" href="/downloads/guia-ponte-0.9.3.txt" download>Baixar guia de instalação</a><a id="ms-fg-hash" href="/downloads/manifesto-ponte-0.9.3.json" download>Conferir versão e SHA-256</a></div></details>'+'</header>';
  if(tab==='mesa'){const list=people(),off=!online||busy||!list.length;
-  return nav+'<div class="ms-acoes">'+QUICK.map(([k,t])=>'<button data-ms="'+(k==='volta'?'desfazer':'rapida')+'" data-v="'+k+'" '+((k==='volta'?!history.length||!online||busy:off)?'disabled':'')+'>'+icon(k)+'<span>'+t+'</span></button>').join('')+'</div>'+shipCard()+'<section class="ms-mesa" aria-label="Personagens">'+(list.map(playerCard).join('')||'<p class="ms-sub">Nenhum personagem na mesa ainda. Eles aparecem aqui quando o jogador guarda a ficha na conta.</p>')+'</section>'}
+  return nav+'<div class="ms-init-slot" hidden></div><div class="ms-acoes">'+QUICK.map(([k,t])=>'<button data-ms="'+(k==='volta'?'desfazer':'rapida')+'" data-v="'+k+'" '+((k==='volta'?!history.length||!online||busy:off)?'disabled':'')+'>'+icon(k)+'<span>'+t+'</span></button>').join('')+'</div>'+shipCard()+'<section class="ms-mesa" aria-label="Personagens">'+(list.map(playerCard).join('')||'<p class="ms-sub">Nenhum personagem na mesa ainda. Eles aparecem aqui quando o jogador guarda a ficha na conta.</p>')+'</section>'}
  if(refused)return nav+unlockCard()+'<p class="ms-sub">A área privada do mestre ainda não está liberada no Firebase. Falta publicar as regras novas.</p>';
  return nav+'<p class="ms-sub ms-nota">Só o mestre vê esta parte. Dá para preparar pelo celular; o que você enviar fica na fila até o Fantasy Grounds abrir no PC.</p>'+unlockCard()+'<div class="ms-prep">'+sorted(scenes).map(sceneCard).join('')+'</div><p><button data-ms="cena" '+(online&&scenes!==null?'':'disabled')+'>Nova cena</button></p>';
 }
 // So troca a tela quando algo mudou, e devolve o foco e o cursor ao mesmo lugar.
+function drawInitiative(previous){
+ const slot=root?.querySelector('.ms-init-slot');if(!slot)return;
+ const all=players(),linked=Object.fromEntries(Object.values(combatScene?.list||{}).filter(c=>ForjaIniciativa.visible(c)&&c.uid&&Object.hasOwn(all,c.uid)).map(c=>[c.uid,all[c.uid]])),key=JSON.stringify([online,combatScene,linked]);if(initSlot===slot&&initKey===key)return;initSlot=slot;initKey=key;
+ const node=online&&combatScene?ForjaIniciativa.render(document,combatScene,{players:linked,portrait:safe,resources:R,previous:previous||ForjaIniciativa.snapshot(slot.querySelector('.mp-initiative'))}):null;
+ slot.hidden=!node;slot.replaceChildren(...(node?[node]:[]))
+}
 function draw(){
- if(!shown||!allowed())return;const html=body();if(html===last)return;last=html;
+ if(!shown||!allowed())return;const html=body();if(html===last){drawInitiative();return}last=html;
  const f=document.activeElement,mine=f&&root.contains(f),key=mine&&f.dataset.ms?JSON.stringify(f.dataset):'',id=mine?f.id:'',sel=id&&f.tagName==='TEXTAREA'?[f.selectionStart,f.selectionEnd,f.scrollTop]:null,top=root.scrollTop;
- root.innerHTML='<div class="ms-wrap">'+html+'</div>';crewGrid?.render(open);root.scrollTop=top;crewGrid?.animate();
+ const initiative=ForjaIniciativa.snapshot(root.querySelector('.mp-initiative'));root.innerHTML='<div class="ms-wrap">'+html+'</div>';drawInitiative(initiative);crewGrid?.render(open);root.scrollTop=top;crewGrid?.animate();
  const next=id?$m(id):key?[...root.querySelectorAll('[data-ms]')].find(b=>JSON.stringify(b.dataset)===key):null;if(next){next.focus({preventScroll:true});if(sel){next.setSelectionRange(sel[0],sel[1]);next.scrollTop=sel[2]}}
 }
 function toast(text,can){const a=$m('mestreAviso');a.firstElementChild.textContent=text;a.lastElementChild.hidden=!can;a.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>a.hidden=true,can?7000:5000)}
@@ -156,7 +162,7 @@ function build(){
  root.addEventListener('focusout',e=>{if(e.target.dataset.nota)sendNote(e.target.dataset.nota)});
  addEventListener('pagehide',()=>{for(const id of Object.keys(notes))sendNote(id)});
 }
-function detach(){for(const id of Object.keys(notes))sendNote(id);for(const f of stops.splice(0))f();store=null;sheets={};scenes=null;fg=null;refused=busy=false;history=[];notes={};skip.clear();last='';open='';crewGrid?.clear();if(dlg?.open)dlg.close();if(root)root.innerHTML='';const n=$m('mestreAviso');if(n)n.hidden=true}
+function detach(){for(const id of Object.keys(notes))sendNote(id);for(const f of stops.splice(0))f();store=null;sheets={};scenes=combatScene=null;fg=null;initSlot=null;initKey='';refused=busy=false;history=[];notes={};skip.clear();last='';open='';crewGrid?.clear();if(dlg?.open)dlg.close();if(root)root.innerHTML='';const n=$m('mestreAviso');if(n)n.hidden=true}
 function watch(path,f,bad=()=>{}){const ref=store.db.ref(path),g=s=>{f(s.val());draw()};ref.on('value',g,bad);stops.push(()=>ref.off('value',g))}
 return {
  init(ctx){({model:M,escape:esc,activate:go}=ctx);build();tabButton=document.createElement('button');Object.assign(tabButton,{id:'tabMestre',textContent:'Mestre',hidden:true,onclick:()=>go('mestre')});tabButton.setAttribute('role','tab');tabButton.setAttribute('aria-controls','mestrePanel');tabButton.setAttribute('aria-selected','false');$m('tabNavios').after(tabButton)},
@@ -164,7 +170,8 @@ return {
  attach(next,connected){
   const can=next?.mode==='firebase'&&ForjaAccess.isAdmin();if(!root)return can;
   if(!can){if(store)detach()}else if(next!==store){if(store)detach();store=next;
-   watch('forjaNaval/master/'+store.id+'/scenes',v=>{scenes=v||{};refused=false},()=>{refused=true;draw()});watch('forjaNaval/master/'+store.id+'/ponte',v=>fg=v?'on':'off',()=>{fg='denied';draw()})}
+   watch('forjaNaval/master/'+store.id+'/scenes',v=>{scenes=v||{};refused=false},()=>{refused=true;draw()});watch('forjaNaval/master/'+store.id+'/ponte',v=>fg=v?'on':'off',()=>{fg='denied';draw()});
+   watch('forjaNaval/rooms/'+store.id+'/scene',v=>combatScene=v,()=>{combatScene=null;draw()})}
   tabButton.hidden=!can;if(!can)return false;
   const was=online;online=connected;if(online&&!was)for(const id of Object.keys(notes))sendNote(id);
   for(const uid of Object.keys(players()))if(!(uid in sheets)){sheets[uid]=null;watch('forjaNaval/sheets/'+store.id+'/'+uid+'/fields',v=>sheets[uid]=v?{fields:v}:null)}

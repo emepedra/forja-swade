@@ -1,0 +1,66 @@
+/* Proveniência: assets modelo Atlas aprovados, recortes da própria prancha, sem sprites esticados.
+   Camada final reversível; geometria e controle permanecem no app. Mockups histórico/fantasia. */
+body[data-tema-mesa=true]{--mp-paper:url('assets-gemini/skin-papel-granulado.jpg');--mp-deck:url('assets-gemini/skin-conves-1710.jpg');--mp-moldura:url('assets-gemini/skin-retrato-latao.png');--mp-brass:url('assets-gemini/skin-placa-latao.png');--mp-magic:url('assets-gemini/skin-fantasia-moldura.png');--mp-magic-paper:url('assets-gemini/skin-fantasia-papel.jpg')}
+/* Convés histórico em escala estável. Sem imagem de cenário sobre texto. */
+body[data-tema-mesa=true]:not([data-tema=fantasia]),body.forja-em-jogo[data-tema-mesa=true]:not(.naval-active):not([data-tema=fantasia]) #personagemWorkspace,
+body[data-tema-mesa=true]:not([data-tema=fantasia]) #mestrePanel,body.naval-active[data-tema-mesa=true]:not([data-tema=fantasia]) #navalPanel{background:#c9a775 var(--mp-deck) 0 0/459px 507px repeat local}
+body.forja-em-jogo[data-tema=fantasia] #personagemWorkspace{background:#39757a url('assets-gemini/F10-fantasia-navio-mar-16x9.jpg') center/cover fixed}
+/* Placa superior compacta: não aumenta o número de faixas nem taca novo menu. */
+body[data-tema-mesa=true] .pirata-fullscreen-toolbar{background:#f3e3c1 var(--mp-paper) 0 0/313px 310px repeat!important;border-bottom:2px solid #936132;box-shadow:inset 0 1px #f8e4b3,0 2px 4px #39241360}
+body[data-tema-mesa=true] .pirata-fullscreen-toolbar .app-tabs>button[role=tab],#emJogo.ej-fiel .ej-tabs button{background:#f4e3bf var(--mp-paper) 0 0/313px 310px repeat;border:3px solid #986b36;border-image:var(--mp-brass) 18 stretch;color:#302217;box-shadow:none}
+body[data-tema-mesa=true] .pirata-fullscreen-toolbar .app-tabs>button[role=tab][aria-selected=true],#emJogo.ej-fiel .ej-tabs button[aria-pressed=true],#emJogo.ej-fiel .ej-actions button.primary{background-color:#0f535c!important;background-image:var(--mp-paper)!important;background-blend-mode:multiply;background-size:313px 310px!important;color:#fff1cf!important;border:3px solid #ad803b!important;border-image:var(--mp-brass) 18 stretch!important;box-shadow:0 2px 3px #4f342370!important}
+/* Papel verdadeiro em superfícies: sem ampliação anisotrópica da prancha de 7 células. */
+#emJogo.ej-fiel :is(.ej-hero,.ej-card,.ej-tabs,.ej-resource:not(.ej-pp),.ej-stat,.ficha-arquivos-avancados),#mestrePanel :is(.ms-cabeca,.ms-cabeca h1,.ms-mesa,.ms-acoes,.ms-navio,.ms-card,.ms-pc,.ms-libera,.ms-cena,.ms-nota),#mestreJanela,body.naval-active #navalPanel .naval-card,#pirateLogin .pirate-login-card{background-color:#f4e5c2!important;background-image:var(--mp-paper)!important;background-size:313px 310px!important;background-position:0 0!important;background-repeat:repeat!important;color:#302216}
+#emJogo.ej-fiel :is(.ej-hero,.ej-card),#mestrePanel :is(.ms-mesa,.ms-navio,.ms-card),body.naval-active #navalPanel .naval-card{border:2px solid #936936;box-shadow:0 2px 5px #5d402852,inset 0 0 0 1px #f2d6a0}
+/* Retrato real ou inicial enquadrados com a moldura de madeira e rebites da H03.
+   Border-image sem fill: a célula vazia cinza da prancha nunca é exibida no centro. */
+#emJogo.ej-fiel .ej-avatar{position:relative;box-sizing:border-box;background:#b99464 var(--mp-paper) center/auto repeat!important;border:0!important;color:#563523;overflow:hidden;isolation:isolate;text-shadow:none}
+#emJogo.ej-fiel .ej-avatar::after{content:'';position:absolute;inset:0;border:13px solid transparent;border-image:var(--mp-moldura) 48 stretch;pointer-events:none;z-index:2;box-sizing:border-box}
+#emJogo.ej-fiel .ej-avatar img{position:absolute;inset:12px;width:calc(100% - 24px);height:calc(100% - 24px);border-radius:0!important;object-fit:cover;z-index:1}
+/* Ficha desktop: três colunas fiéis ao mockup e hero com retrato proporcional. */
+@media(min-width:1101px){
+ #emJogo.ej-fiel .ej-hero{grid-template-columns:minmax(280px,1.12fr) minmax(360px,1.4fr) minmax(260px,1fr);gap:12px;padding:12px}
+ #emJogo.ej-fiel .ej-hero.ej-with-pp{grid-template-columns:minmax(265px,1.02fr) minmax(315px,1.24fr) minmax(96px,.4fr) minmax(240px,.96fr)}
+ #emJogo.ej-fiel .ej-identity{grid-template-columns:clamp(126px,10vw,155px) minmax(0,1fr);gap:12px;border-right:1px solid #b89d75;padding-right:10px}
+ #emJogo.ej-fiel .ej-avatar{width:100%;height:clamp(136px,11.3vw,170px)}
+ #emJogo.ej-fiel .ej-layout{grid-template-columns:minmax(210px,.87fr) minmax(210px,.83fr) minmax(430px,1.88fr);gap:12px}
+ #emJogo.ej-fiel .ej-title h2{font-size:clamp(23px,2.3vw,34px);line-height:1.08}
+}
+/* Mobile: retrato ~28–31% do conteúdo útil. Quatro recursos, três métricas, PP só se existir. */
+@media(max-width:790px){
+ #emJogo.ej-fiel .ej-identity{grid-template-columns:clamp(91px,27vw,126px) minmax(0,1fr);align-items:center;gap:11px}
+ #emJogo.ej-fiel .ej-avatar{width:100%;height:clamp(104px,30vw,145px)}
+ #emJogo.ej-fiel .ej-title h2{font-size:clamp(21px,6vw,30px)}
+ #emJogo.ej-fiel .ej-hero{padding:8px;margin-bottom:9px;gap:8px}
+ #emJogo.ej-fiel .ej-resource{min-height:99px}
+ #emJogo.ej-fiel .ej-stat strong{font-size:28px;padding:5px 0}
+ #emJogo.ej-fiel .ej-hero.ej-with-pp .ej-pp{min-height:46px}
+}
+#emJogo.ej-fiel .ej-stat{border:4px solid transparent;border-image:var(--mp-brass) 17 stretch;border-radius:0;overflow:hidden;box-shadow:0 2px 3px #4b301d55}
+#emJogo.ej-fiel .ej-stat-title,#emJogo.ej-fiel .ej-pp{background-color:#145a61!important;background-image:var(--mp-paper)!important;background-blend-mode:multiply;background-size:313px 310px;color:#fff1cf!important}
+#emJogo.ej-fiel .ej-pp{border:4px solid transparent;border-image:var(--mp-brass) 18 stretch}
+#emJogo.ej-fiel .ej-resource:not(.ej-pp) h3,#emJogo.ej-fiel .ej-resource:not(.ej-pp)>strong{color:#2d2014}
+#emJogo.ej-fiel .ej-mini-list li strong{background-color:#175b62;background-image:var(--mp-paper);background-blend-mode:multiply;background-size:313px 310px;box-shadow:inset 0 1px #7cb2b0;border-color:#2c5150}
+#emJogo.ej-fiel .ej-actions button:not(.primary),#mestrePanel .ms-acoes button:not(:disabled){background:#f2e2bc var(--mp-paper) 0 0/313px 310px repeat!important;border:1px solid #9b7544!important;color:#322418!important;box-shadow:0 1px 2px #623d2555!important}
+#mestrePanel .ms-acoes button svg{color:#64451f}
+/* Fantasia mantém o mesmo layout/pool real, mas a matéria muda: latão turquesa, papel ornamentado e mar.
+   9-slice da moldura F10; não ampliar fotografia da prancha inteira. */
+#emJogo.ej-fiel.ej-fantasia :is(.ej-hero,.ej-card){background-image:var(--mp-paper)!important;border:5px solid transparent;border-image:var(--mp-magic) 34 round;box-shadow:0 2px 7px #174b5090}
+#emJogo.ej-fiel.ej-fantasia .ej-hero{background-image:var(--mp-paper)!important}
+#emJogo.ej-fiel.ej-fantasia .ej-avatar::after{border-image:var(--mp-magic) 34 stretch}
+#emJogo.ej-fiel.ej-fantasia .ej-avatar{background-color:#d8d7ad!important}
+#emJogo.ej-fiel.ej-fantasia .ej-stat,#emJogo.ej-fiel.ej-fantasia .ej-pp,#emJogo.ej-fiel.ej-fantasia .ej-tabs button{border-image:var(--mp-magic) 34 stretch!important}
+body[data-tema=fantasia][data-tema-mesa=true] .pirata-fullscreen-toolbar{border-bottom:2px solid transparent;border-image:var(--mp-magic) 34 stretch;box-shadow:0 2px 5px #0d515baa}
+body[data-tema=fantasia][data-tema-mesa=true] .pirata-fullscreen-toolbar .app-tabs>button[role=tab]{border-image:var(--mp-magic) 34 stretch!important}
+/* Cordas seguem apenas as conexões existentes (C04 restaurada), sem novo caminho decorativo. */
+#criacao .trilhas-naval-layout .trilha-no[data-rope-in=true]::before,#criacao .trilhas-naval-layout .trilha-no[data-rope-out=true]::after{background-repeat:no-repeat}
+/* Mantém alvos toque e política de animação dos módulos centrais. */
+@media(prefers-reduced-motion:reduce){#emJogo.ej-fiel *,#mestrePanel *{scroll-behavior:auto}}
+/* Refinamento após olhar as quatro capturas: bordas fantasia legíveis (não filete repetido), e rótulos de combate não cortados. */
+#emJogo.ej-fiel.ej-fantasia :is(.ej-hero,.ej-card){border-width:8px;border-image-slice:34;border-image-repeat:stretch}
+#emJogo.ej-fiel.ej-fantasia .ej-hero{padding:9px}
+#emJogo.ej-fiel.ej-fantasia :is(.ej-stat,.ej-pp){border-width:6px}
+#emJogo.ej-fiel .ej-stat-title{font-size:clamp(10px,.88vw,13px);gap:2px;line-height:1.25;white-space:normal;overflow-wrap:normal;min-width:0}
+#emJogo.ej-fiel .ej-stat-title .ej-mark{flex:none;font-size:12px}
+#emJogo.ej-fiel.ej-fantasia .ej-title h2{font-size:clamp(21px,2vw,30px)}
+@media(max-width:790px){#emJogo.ej-fiel.ej-fantasia :is(.ej-hero,.ej-card){border-width:6px}#emJogo.ej-fiel.ej-fantasia .ej-hero{padding:7px}#emJogo.ej-fiel.ej-fantasia .ej-title h2{font-size:clamp(21px,6vw,28px)}#emJogo.ej-fiel .ej-stat-title{font-size:11px}}

@@ -2,7 +2,7 @@
 'use strict';
 // A ficha vira uma lista plana de campos ("attrs/Vigor": 8). Assim cada lado envia so o que mudou.
 // Ferimentos ficam fora: eles moram no cartao do jogador na mesa e entram por diferenca (sync.js).
-const SCALARS=['advances','characterId','campaignRules','phase','wealthDie','wealthBaseline','creationBalance','name','concept','portrait','race','heritage','enemyRace','background','gear','armor','baseFunds','spentFunds','powers','money','arcane'];
+const SCALARS=['advances','progressRevision','characterId','campaignRules','phase','wealthDie','wealthBaseline','creationBalance','name','concept','portrait','race','heritage','enemyRace','background','gear','armor','baseFunds','spentFunds','powers','money','arcane'];
 const MAPS=['attrs','skills','hinds','edges','edgeOptions','manual','notes','inventory','extras'];
 const leaf=v=>['string','number','boolean'].includes(typeof v)&&!(typeof v==='number'&&!Number.isFinite(v));
 const okKey=k=>k.length>0&&!/[.#$\[\]\/\u0000-\u001f\u007f]/.test(k);
@@ -37,7 +37,28 @@ function fromTree(tree){const out={};for(const [k,v] of Object.entries(tree||{})
 function diff(a,b){const out={};for(const k of new Set([...Object.keys(a||{}),...Object.keys(b||{})]))if(a?.[k]!==b?.[k])out[k]=b?.[k]??null;return out}
 function apply(flat,changes){const out={...flat};for(const [k,v] of Object.entries(changes))if(v===null)delete out[k];else out[k]=v;return out}
 // Junta os dois lados campo a campo. No mesmo campo vale o que ainda nao foi enviado daqui, por ser o ultimo a chegar no banco.
-const merge=(base,local,remote)=>apply(remote,diff(base,local));
+const progressMeta=k=>k==='advances'||k==='progressRevision'||k.startsWith('advanceLog/');
+const progressField=k=>/^(attrs|skills|edges|hinds)\//.test(k);
+const progressChanged=(a,b)=>Object.keys(diff(a,b)).some(progressMeta);
+function changedAdvanceFields(a,b){const keys=new Set();let valid=true;for(const k of Object.keys(diff(a,b)).filter(k=>k.startsWith('advanceLog/')))for(const source of [a,b])if(source?.[k]!=null){try{const entry=JSON.parse(source[k]);if(!Array.isArray(entry.changes))throw Error();for(const p of entry.changes){const f=p.field+'/'+p.key;if(!progressField(f))throw Error();keys.add(f)}}catch{valid=false}}return {keys,valid}}
+function merge(base,local,remote){const changes=diff(base,local),localProgress=progressChanged(base,local),remoteProgress=progressChanged(base,remote);
+ if(remoteProgress){const l=changedAdvanceFields(base,local),r=changedAdvanceFields(base,remote),same=!Object.keys(diff(local,remote)).some(progressMeta);
+  for(const k of Object.keys(changes))if((localProgress&&!same&&progressMeta(k))||((r.keys.has(k)||localProgress&&!same&&l.keys.has(k)||(!r.valid||!l.valid)&&progressField(k))))delete changes[k];
+ }
+ return apply(remote,changes)}
+// A revisão é independente da contagem: confirmar e depois desfazer não recria a mesma base (ABA).
+const independent=k=>['name','concept','portrait','background'].includes(k)||k.startsWith('notes/');
+const progressBasis=flat=>Object.fromEntries(Object.entries(flat||{}).filter(([k])=>!independent(k)).sort(([a],[b])=>a.localeCompare(b)));
+const basisEqual=(a,b)=>!Object.keys(diff(progressBasis(a),progressBasis(b))).length;
+function toTree(flat){return patchTree({},flat)}
+function patchTree(tree,changes){const out=JSON.parse(JSON.stringify(tree||{}));for(const [k,v] of Object.entries(changes)){const slash=k.indexOf('/');if(slash<0){if(v===null)delete out[k];else out[k]=v;continue}const g=k.slice(0,slash),item=k.slice(slash+1);if(v===null){if(out[g]&&typeof out[g]==='object'){delete out[g][item];if(!Object.keys(out[g]).length)delete out[g]}}else{if(!out[g]||typeof out[g]!=='object')out[g]={};out[g][item]=v}}return out}
+function progressDelta(old,next){const a=flatten(old),b=flatten(next),diffs=diff(a,b),from=Number(a.advances??0),to=Number(b.advances??0),dir=to-from;
+ if(!Number.isSafeInteger(from)||!Number.isSafeInteger(to)||from<0||to<0||Math.abs(dir)!==1||a.characterId!==b.characterId||a.phase!=='play'||b.phase!=='play'||a.progressRevision!==b.progressRevision)throw Error('Progresso inválido. Revise a ficha.');
+ const key='advanceLog/'+(dir===1?to:from),record=JSON.parse((dir===1?b:a)[key]||'null');if(!record||record.version!==1||record.number!==(dir===1?to:from)||!Array.isArray(record.changes))throw Error('Histórico de progresso inválido.');
+ if(dir===1&&a[key]!=null||dir===-1&&b[key]!=null)throw Error('O registro de progresso mudou.');
+ const wanted=new Set(['advances',key]);for(const p of record.changes){const k=p.field+'/'+p.key;if(!progressField(k)||!Object.hasOwn(p,'before')||!Object.hasOwn(p,'after')||(a[k]??null)!==(dir===1?p.before:p.after)||(b[k]??null)!==(dir===1?p.after:p.before))throw Error('A melhoria não corresponde à revisão da ficha.');wanted.add(k)}
+ if(Object.keys(diffs).some(k=>!wanted.has(k)))throw Error('A evolução inclui mudanças fora da escolha revisada.');return diffs;
+}
 // Codigo e Riqueza inicial sao preenchidos sozinhos, entao nao contam como escolha da pessoa.
 const isBlank=(s,initial)=>!Object.keys(diff(flatten(initial),flatten(s))).some(k=>!['characterId','wealthBaseline','wealthDie'].includes(k));
 
@@ -65,6 +86,28 @@ function createSync({ref,me,stamp,now=Date.now,newId,load,save,clean=x=>x,initia
  async function snapshot(reason){
   if(!remote)return;last=now();await keepVersion({ref,remote,reason,me,stamp,newId,now});
  }
+ // Confirmar e desfazer a evolução é uma transação real, não uma sequência de updates.
+ async function commitProgress(next,old){
+  if(!active||closed||!remote)throw Error('A ficha da conta ainda não está disponível.');
+  const expected=flatten(old),delta=progressDelta(old,next),revision=newId(),historyId=newId();
+  if(!/^[a-f0-9]{32}$/.test(revision)||!/^[a-f0-9]{32}$/.test(historyId))throw Error('Identificador de progresso inválido.');
+  sending++;state();let hold;try{
+   // Mantenha o listener pai durante o CAS: once() remove o cache do caminho pai antes da transação.
+   const seeded=await new Promise((resolve,reject)=>{hold=s=>resolve(s.val());ref.on('value',hold,reject)});
+   if(!seeded?.fields||seeded.meta?.active!==true)throw Error('A ficha da conta não está disponível.');
+   if(!active||closed)throw Error('A ficha mudou.');
+   const result=await ref.transaction(current=>{
+    if(!current?.fields||current.meta?.active!==true||closed||!active)return undefined;
+    const flat=fromTree(current.fields),canonical=norm(flat);
+    if(!basisEqual(expected,canonical))return undefined;
+    const history={...current.history};history[historyId]={at:stamp,by:me,reason:Number(next.advances??0)>Number(old.advances??0)?'Antes do progresso':'Antes de desfazer progresso',characterId:flat.characterId||'',name:String(flat.name||'').slice(0,80),json:JSON.stringify(flat)};
+    const older=Object.entries(history).filter(([id])=>id!==historyId).sort((a,b)=>(Number(b[1].at)||0)-(Number(a[1].at)||0));for(const [id] of older.slice(HISTORY_MAX-1))delete history[id];
+    return {...current,fields:patchTree(current.fields,{...delta,progressRevision:revision}),meta:{...current.meta,at:stamp,by:me},history};
+   },undefined,false);
+   if(!result.committed)throw Error('A ficha mudou em outro aparelho. Revise o progresso antes de confirmar.');
+   const doc=result.snapshot.val(),committed=fromTree(doc.fields);base=norm(committed);remote=committed;meta=doc.meta;save(base);return clean(unflatten(committed,initial()));
+  }finally{if(hold)ref.off('value',hold);sending--;state()}
+ }
  async function send(changes,reason,own,clearFG=false){
   const update={'meta/at':stamp,'meta/by':me};if(own)update['meta/active']=true;if(clearFG)update.fg=null;for(const [k,v] of Object.entries(changes))update['fields/'+k]=v;
   const mine=++tick;sending++;state();
@@ -82,7 +125,8 @@ function createSync({ref,me,stamp,now=Date.now,newId,load,save,clean=x=>x,initia
   pause(){active=false;state()},
   isActive:()=>active,remote:()=>remote,base:()=>base,
   // Envia o que mudou aqui desde a ultima vez.
-  push:get=>queue(async()=>{if(!active||closed||!remote)return false;const changes=diff(base||norm(remote),flatten(get()));if(!Object.keys(changes).length)return false;await send(changes,'',false);return true}),
+  push:get=>queue(async()=>{if(!active||closed||!remote)return false;const changes=diff(base||norm(remote),flatten(get()));if(!Object.keys(changes).length)return false;if(Object.keys(changes).some(progressMeta))throw Error('Há uma evolução pendente neste aparelho. Revise e confirme pela ficha da conta; nenhuma melhoria foi enviada automaticamente.');await send(changes,'',false);return true}),
+  commitProgress:(next,old)=>queue(()=>commitProgress(next,old)),
   pending:s=>active&&!!Object.keys(diff(base||{},flatten(s))).length,
   // O SDK mostra na hora o que ainda nao chegou ao banco. Por isso o ponto de partida so e gravado sem envio em curso.
   // Recebe o que mudou la, sem perder o que ainda nao foi enviado daqui. Devolve a ficha nova, ou null se nada mudou.
@@ -95,5 +139,5 @@ function createSync({ref,me,stamp,now=Date.now,newId,load,save,clean=x=>x,initia
   close(){closed=true;active=false;metaRef.off('value',onM);fieldsRef.off('value',onF)}
  };
 }
-return {flatten,unflatten,fromTree,diff,apply,merge,isBlank,keepVersion,createSync,SCALARS,MAPS};
+return {flatten,unflatten,fromTree,toTree,diff,apply,merge,isBlank,keepVersion,createSync,progressChanged,progressBasis,basisEqual,SCALARS,MAPS};
 });

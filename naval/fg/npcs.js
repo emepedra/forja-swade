@@ -21,10 +21,15 @@ function markBridge(on){
   if(!beatWarned){beatWarned=true;ctx.warn(beatBlocked?'O Firebase recusou a marca desta ponte. Confira a autorização do mestre.':'A marca da ponte não foi gravada. Tentarei novamente.')}
  });
 }
+function npcLine(x){
+ const parts=G.line(x.id,x.n,x.sid,x.c,F).split('~');
+ if(x.n.faction==='friend')parts[5]+=';faction:string:friend';
+ return parts.join('~');
+}
 function refresh(){
  if(!t)return;const on=t.online()&&t.alive();
  markBridge(on);if(blocked)return;
- const lines=all().filter(x=>x.n.go&&!x.n.made&&!tried.has(x.id)).slice(0,200).map(x=>G.line(x.id,x.n,x.sid,x.c,F)),key=lines.join('\n');
+ const lines=all().filter(x=>x.n.go&&!x.n.made&&!tried.has(x.id)).slice(0,200).map(npcLine),key=lines.join('\n');
  if(key!==sent){sent=key;t.post('/npcs',{lines}).catch(e=>{sent='';failed(e)})}
 }
 return {refresh,

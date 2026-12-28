@@ -168,7 +168,7 @@ function drawHindrances(){
 function trait(kind,name,effect,tag,cost){
  const now=S[kind][name],next=now===0?4:now+2,min=baseTrait(kind,name),no=reasons({type:kind==='attrs'?'attribute':'skill',name,value:next}),money=no?.every(r=>BUDGET.includes(r.code));
  return make('article',{className:'criacao-cartao criacao-dado'},make('div',{},make('strong',{textContent:name}),tag?make('small',{textContent:' '+tag}):null,make('p',{textContent:effect}),kind==='skills'?manual('s',key(name),name):null),
-  make('div',{className:'criacao-contador'},button('menos-'+name,'−',()=>changeTrait(kind,name,-2),{disabled:now<=min,aria:{label:'Diminuir '+name}}),make('b',{textContent:die(now),aria:{label:now?die(now):'sem treino'}}),button('mais-'+name,'+',()=>changeTrait(kind,name,2),{disabled:!!no,aria:{label:'Aumentar '+name}}),
+  make('div',{className:'criacao-contador'},button('menos-'+name,'−',()=>changeTrait(kind,name,-2),{disabled:now<=min,aria:{label:'Diminuir '+name}}),ForjaDadosVisual.decorate(make('b',{textContent:die(now),aria:{label:now?die(now):'sem treino'}}),die(now)),button('mais-'+name,'+',()=>changeTrait(kind,name,2),{disabled:!!no,aria:{label:'Aumentar '+name}}),
    make('small',{className:no?'criacao-motivo':'',textContent:!no?cost(next):money?'Faltam pontos':''})),
   no&&!money?why(lines(no)):null);
 }
@@ -177,7 +177,7 @@ function drawAttributes(b){
 }
 function drawSkills(){
  return D.attrs.map(a=>{const list=D.skills.filter(s=>effectiveAttr(s)===a).sort((x,y)=>x.name.localeCompare(y.name,'pt-BR'));
-  return list.length?[make('h3',{textContent:a+' '+die(S.attrs[a])}),make('div',{className:'criacao-lista'},list.map(s=>trait('skills',s.name,s.effect,s.base?'básica':'',next=>'custa '+(next<=S.attrs[a]?1:2))))]:null}).filter(Boolean).flat();
+  return list.length?[ForjaDadosVisual.decorate(make('h3',{textContent:a+' '+die(S.attrs[a])}),die(S.attrs[a])),make('div',{className:'criacao-lista'},list.map(s=>trait('skills',s.name,s.effect,s.base?'básica':'',next=>'custa '+(next<=S.attrs[a]?1:2))))]:null}).filter(Boolean).flat();
 }
 
 // As mesmas vantagens em trilhas, por grupo, ou em uma lista so.

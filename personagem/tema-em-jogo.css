@@ -92,3 +92,12 @@ body[data-tema="fantasia"] #modoAcao button[data-foco^="p:"]{background-image:va
 #modoAcao .acao-acoes>.acao-turno h3{width:100%;flex-basis:100%;margin:0}
 #modoAcao .acao-acoes>.acao-turno p,#modoAcao .acao-acoes>.acao-turno button{margin:0}
 @media(max-width:720px){#modoAcao .acao-acoes{grid-template-columns:minmax(0,1fr)}#modoAcao .acao-acoes>.acao-turno{display:block}#modoAcao .acao-acoes>.acao-turno p{margin:.5rem 0}#modoAcao .acao-acoes>.acao-turno button{margin:0 0 .35rem}#emJogo .ej-grid>.ej-card:nth-child(3){grid-row:2}#emJogo .ej-row{margin:0;padding:.15rem 0}}
+
+/* Card de poder: moldura permanece no exterior e o texto ocupa miolo opaco simétrico. */
+#modoAcao .acao-corpo button.acao-poder[data-foco^='p:']{min-width:0;min-height:96px;height:100%;padding:10px;align-items:center;justify-content:center;text-align:center;box-sizing:border-box;overflow:hidden}
+#modoAcao .acao-poder-miolo{display:flex;flex:1 1 auto;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:100%;min-width:0;min-height:72px;padding:9px 8px;box-sizing:border-box;border:1px solid #936e3b;border-radius:5px;background:#fff3d8;color:#2a2016;text-align:center;overflow-wrap:anywhere;word-break:normal}
+#modoAcao .acao-poder-miolo :is(b,small){display:block;max-width:100%;min-width:0;text-align:center;line-height:1.25;overflow-wrap:anywhere;word-break:normal}
+#modoAcao .acao-poder-miolo small{color:#5b3c24;font:600 .83rem/1.25 system-ui,sans-serif;font-variant-numeric:lining-nums tabular-nums}
+#modoAcao .acao-poder[aria-pressed='true'] .acao-poder-miolo{background:#e4efe8;border-color:#15545c;color:#203c3f}
+#modoAcao .acao-poder[aria-pressed='true'] .acao-poder-miolo small{color:#274448}
+@media(max-width:600px){#modoAcao .acao-corpo button.acao-poder[data-foco^='p:']{padding:8px}#modoAcao .acao-poder-miolo{padding:8px 6px;min-height:70px}}

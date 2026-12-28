@@ -5,8 +5,10 @@ globalThis.ForjaLevelUpHost=(function(){
  function budgetSheet(s){if(s.phase!=='play'||!s.advanceLog?.length)return s;try{return engine().creationBasis(s)}catch{return s}}
  function open(){const origin=S.characterId,originKey=sheetKey;
   const guard=()=>{if(S.characterId!==origin||sheetKey!==originKey)throw Error('A ficha aberta mudou. Feche e abra a evolução novamente.');return S;};
-  return ForjaLevelUp.open({sheet:()=>S,catalog:D,engine:engine(),save:(next,old)=>{if(guard()!==old)throw Error('A ficha mudou. Revise o progresso.');
-   localStorage.setItem(sheetKey,JSON.stringify(next));S=next;renderContent();ForjaFicha.schedule();
+  return ForjaLevelUp.open({sheet:()=>S,catalog:D,engine:engine(),save:async(next,old)=>{if(guard()!==old)throw Error('A ficha mudou. Revise o progresso.');
+   if(await ForjaFicha.commitProgress(next,old))return;
+   if(guard()!==old)throw Error('A ficha mudou. Revise o progresso.');
+   const updated={...next,progressRevision:ForjaNavalSync.roomId()};localStorage.setItem(sheetKey,JSON.stringify(updated));S=updated;renderContent();ForjaFicha.schedule();
   }});
  }
  function render(){const fin=document.getElementById('finalizeSheet');if(!fin)return;

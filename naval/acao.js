@@ -21,5 +21,14 @@ function read(text,dec){
  }
  return {scene,sheets};
 }
-return {KINDS,ANSWERS,valid,read,optionalOutside,SPECIAL};
+// Custo do campo nativo powerlist.<id>.powerpoints. Zero é um valor, ausência não é zero.
+function powerCostLabel(raw){
+ const value=(typeof raw==='string'||typeof raw==='number'?String(raw):'').trim().replace(/\s+/g,' ');
+ if(!value||/^(?:PP|Pontos de Poder|[-–—?]+|n\/?a|n\/?d|nil|undefined|null|nan|não informado|desconhecido)$/i.test(value))return 'Custo não informado';
+ const number=value.match(/^(\d+(?:\s*(?:[-–/+]\s*\d+))*\+?)(?:\s*PP)?$/i);
+ if(number)return number[1].replace(/\s+/g,'')+' PP';
+ // Custos especiais escritos no FG não são convertidos em números do catálogo.
+ return 'Custo: '+value;
+}
+return {KINDS,ANSWERS,valid,read,optionalOutside,SPECIAL,powerCostLabel};
 });

@@ -106,6 +106,16 @@ function dialog(title,...kids){let d=$f('fichaDialog');if(!d){d=el('dialog',{id:
  const x=el('button',{textContent:'×',onclick:()=>d.close()});x.setAttribute('aria-label','Fechar');d.replaceChildren(el('div',{className:'dialog-top'},el('h2',{id:'fichaDialogTitle',textContent:title}),x),...kids);if(!d.open)d.showModal();return d}
 const when=t=>t?new Date(t).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'';
 
+async function commitProgress(next,old){
+ if(!sync?.isActive())return false; // ficha apenas neste aparelho: fluxo local existente.
+ if(!online||!info.ready)throw Error('Conecte-se à conta antes de confirmar o progresso.');
+ const t=table,s=sync,cid=old.characterId,target=view;clearTimeout(timer);
+ if(S!==old||S.characterId!==cid)throw Error('A ficha mudou. Revise o progresso.');
+ const committed=await s.commitProgress(next,old);
+ if(t!==table||s!==sync||view!==target||S.characterId!==cid)throw Error('A ficha aberta mudou. O progresso foi confirmado na conta anterior.');
+ const merged=X.merge(X.flatten(old),X.flatten(S),X.flatten(committed));
+ showSheet(wounds(clean(X.unflatten(merged,blank())),S));hooks.refresh();schedule();return true;
+}
 function schedule(){status();if(!sync?.isActive())return;clearTimeout(timer);timer=setTimeout(send,350)}
 async function send(){
  const s=sync;if(!s?.isActive())return;
@@ -180,7 +190,7 @@ async function versions(){
  const box=el('div',{className:'ficha-lista'},el('p',{textContent:'Carregando…'}));dialog('Versões da ficha',el('p',{textContent:'Restaurar troca a ficha atual. A atual também fica guardada aqui.'}),box);
  const s=sync,here=view?[]:(parse(get(KEEP))||[]).map(v=>({...v,here:true}));let all=here;try{all=[...await s.versions(),...here].sort((a,b)=>b.at-a.at)}catch(e){failed(e)}
  box.replaceChildren(...all.map(v=>el('div',{className:'ficha-linha'},el('div',{},el('strong',{textContent:v.name||'Sem nome'}),el('small',{textContent:when(v.at)+' · '+v.reason+(v.here?' · neste aparelho':'')})),el('button',{textContent:'Restaurar',onclick:async()=>{
-  const next=wounds(v.here?clean({...blank(),...v.sheet}):s.read(v),S);$f('fichaDialog').close();try{await s.replace(next,'Antes de restaurar');showSheet(next);if(!view)hooks.saveLink(S.characterId);hooks.publish();status()}catch(e){failed(e)}}}))));
+  const next=wounds(v.here?clean({...blank(),...v.sheet}):s.read(v),S);$f('fichaDialog').close();if(next.phase==='play')next.progressRevision=ForjaNavalSync.roomId();try{await s.replace(next,'Antes de restaurar');showSheet(next);if(!view)hooks.saveLink(S.characterId);hooks.publish();status()}catch(e){failed(e)}}}))));
  if(!all.length)box.replaceChildren(el('p',{textContent:'Ainda não há versões anteriores.'}));
 }
 // Outra aba deste navegador mudou a mesma ficha: esta acompanha, em vez de enviar a versao antiga.
@@ -191,7 +201,7 @@ function init(h){
  for(const id of ['name','concept'])$f(id).addEventListener('input',schedule);
  addEventListener('pagehide',()=>{if(sync?.isActive())send()});status();
 }
-return {init,attach,schedule,status,viewing:()=>view,
+return {init,attach,schedule,status,commitProgress,viewing:()=>view,
  // Chamado ao vincular: a ficha deste aparelho passa a ser a da conta.
  async link(){if(sync&&!view){asked='';await sync.replace(S)}},
  async unlink(){if(sync&&!view)await sync.retire()},openView,closeView,exportFG,advancedFiles,canSavePortrait,savePortrait};

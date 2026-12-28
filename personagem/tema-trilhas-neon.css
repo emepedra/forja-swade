@@ -1,0 +1,61 @@
+/* Trilhas por estágio • direção aprovada: mapa de cartas náutico, rota legível, sem halo.
+   Carregar depois de tema-criacao-fiel.css e tema-base.css. Só atua dentro da trilha. */
+#criacao .trilhas-naval-layout .trilha-ribbon{background:#164c4d;background-image:none;box-shadow:none}
+#criacao .trilha-mapa-barra{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 10px;flex-wrap:wrap}
+#criacao .trilha-mapa-barra .trilha-mapa-sub{margin:0;text-align:left;color:#3f2d1b;font-size:13px}
+#criacao .trilha-ver-rota{min-height:44px;max-width:100%;padding:6px 10px;background:#f7e8c4;color:#164c4d;border:1px solid #164c4d;box-shadow:none;white-space:normal}
+#criacao .trilha-ver-rota[hidden]{display:none!important}
+#criacao .trilha-familia-naval{background-color:#f3ddaf;border-width:1px;box-shadow:none}
+#criacao .trilha-patamar>h4{background:#f5e3bb;background-image:none;border-width:1px;box-shadow:none;letter-spacing:.015em}
+#criacao .trilhas-naval-layout .trilha-no{filter:none}
+#criacao .trilhas-naval-layout .trilha-no .trilha-nome{background:#f7e8c4;color:#352514;padding:2px;min-width:0;overflow-wrap:anywhere}
+#criacao .trilhas-naval-layout .trilha-no .trilha-nome strong{color:#352514;font-size:14px;line-height:1.2}
+#criacao .trilhas-naval-layout .trilha-no .trilha-estado{font-size:12px;line-height:1.3;color:#4d3622}
+#criacao .trilhas-naval-layout .trilha-no[data-estado="escolhida"] .trilha-estado,#criacao .trilhas-naval-layout .trilha-no[data-estado="disponivel"] .trilha-estado{color:#20563d}
+#criacao .trilhas-naval-layout .trilha-no .trilha-origem{font-size:12px;color:#164c4d}
+#criacao .trilhas-naval-layout .trilha-no .trilha-sinal{width:21px;height:21px;display:grid;place-items:center;right:-3px;top:-3px;background:#f7e8c4;color:#4b321c;border:1px solid #4b321c;box-shadow:none}
+#criacao .trilhas-naval-layout .trilha-no .trilha-sinal svg{width:15px;height:15px;stroke:currentColor;stroke-width:2;filter:none}
+#criacao .trilhas-naval-layout .trilha-no[data-estado="escolhida"] .trilha-sinal,#criacao .trilhas-naval-layout .trilha-no[data-estado="disponivel"] .trilha-sinal{color:#174b38;border-color:#174b38}
+#criacao .trilhas-naval-layout .trilha-no .trilha-etiqueta-meta{min-height:17px;line-height:1.35;font-size:12px;font-weight:700;color:#164c4d;background:#e2edda;margin:2px auto 0;padding-inline:2px;overflow-wrap:anywhere;max-width:100%}
+#criacao .trilhas-naval-layout .trilha-no .trilha-etiqueta-meta:empty{visibility:hidden}
+#criacao .trilhas-naval-layout .trilha-no.trilha-meta .trilha-etiqueta-meta{color:#4c3214;background:#f0d28c}
+#criacao .trilhas-naval-layout .trilha-no.trilha-meta{outline:3px solid #76531d!important;outline-offset:1px;box-shadow:none!important;filter:none!important}
+#criacao .trilhas-naval-layout .trilha-no.trilha-meta-requisito{outline:3px solid #164c4d!important;outline-offset:1px;box-shadow:none!important;filter:none!important}
+#criacao .trilhas-naval-layout .trilha-no:is(.trilha-meta,.trilha-meta-requisito) .trilha-medalha{box-shadow:none!important;filter:none!important}
+/* Menos peso visual fora da rota, sem aplicar opacity ao texto nem sacrificar AA. */
+#criacao .trilhas-quadro-naval[data-rota="true"] .trilha-no:not(.trilha-meta,.trilha-meta-requisito)>.trilha-medalha{filter:saturate(.55);opacity:.9}
+#criacao .trilhas-quadro-naval .trilha-no.contexto-busca{opacity:1}
+#criacao .trilhas-naval-layout button.trilha-no:focus-visible{outline:3px solid #122e33!important;outline-offset:4px;box-shadow:none!important}
+#criacao .trilhas-naval-layout .trilha-no[aria-current=true]:not(.trilha-meta,.trilha-meta-requisito){outline:2px solid #164c4d;outline-offset:2px;box-shadow:none}
+#criacao .trilhas-cordas-naval .corda-base.meta,#criacao .trilhas-cordas-naval .corda-base.meta.on{stroke:#164c4d;stroke-width:12;filter:none}
+#criacao .trilhas-cordas-naval .corda-texture.meta{stroke-width:6}
+#criacao .trilhas-cordas-naval .corda-fiber.meta,#criacao .trilhas-cordas-naval .corda-fiber.meta.on{stroke:#b5d6c8;stroke-width:2}
+#criacao .trilhas-naval-layout .trilha-dado.quer,#criacao .trilhas-naval-layout .trilha-dado.quer .trilha-dado-titulo{box-shadow:none}
+#criacao .trilhas-naval-layout .trilha-requisitos li.trilha-requisito-meta{border-left-color:#164c4d}
+#criacao .trilhas-naval-layout .trilha-patamar-grade button.trilha-no{min-height:156px;scroll-margin-block:18px}
+#criacao .trilhas-lateral-naval{scroll-padding-block:10px}
+@media(min-width:801px){
+ body[data-tema-mesa=true] #criacao .trilhas-naval-layout .trilhas-lateral-naval,body[data-tema-mesa=true] #criacao .trilhas-naval-layout .trilhas-painel-fixo,body[data-tema-mesa=true] #criacao .trilhas-naval-layout .trilhas-painel-fixo.trilhas-painel{max-height:max(120px,calc(var(--trilha-corpo-h,100dvh) - 20px));overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box}
+}
+@media(max-width:800px){
+ /* Famílias ocupam a largura útil, patamares ficam empilhados na direção do scroll natural.
+    Só nós irmãos compartilham a linha. Não há canvas panorâmico obrigatório nem zoom. */
+ #criacao .trilha-familias-naval{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:start}
+ #criacao .trilha-familias-naval .trilha-familia-naval{grid-column:1/-1;min-width:0;padding:8px 6px;overflow:visible}
+ #criacao .trilha-familias-naval .trilha-familia-titulo,#criacao .trilha-familias-naval [data-lanes="1"] .trilha-familia-titulo{font-size:16px;line-height:1.2;min-height:0;margin-bottom:9px;overflow-wrap:normal}
+ #criacao .trilha-familias-naval [data-lanes="1"] .trilha-familia-titulo:before,#criacao .trilha-familias-naval [data-lanes="1"] .trilha-familia-titulo:after{display:block}
+ #criacao .trilha-familias-naval [data-lanes="1"] .trilha-patamar>h4,#criacao .trilha-patamar>h4{font-size:14px;padding:4px 10px}
+ #criacao .trilha-patamar{padding:5px 0 18px}
+ #criacao .trilha-patamar+.trilha-patamar{padding-top:18px}
+ #criacao .trilha-familias-naval [data-lanes="1"] .trilha-patamar-grade{grid-template-columns:minmax(0,170px);gap:20px 14px}
+ #criacao .trilha-familias-naval [data-lanes="2"] .trilha-patamar-grade,#criacao .trilha-familias-naval [data-lanes="3"] .trilha-patamar-grade,#criacao .trilha-avulsas-naval .trilha-patamar-grade{grid-template-columns:repeat(2,minmax(0,170px));gap:20px 14px}
+ #criacao .trilha-familias-naval .trilha-patamar-grade:has(>button:only-child),#criacao .trilha-avulsas-naval .trilha-patamar-grade:has(>button:only-child){grid-template-columns:minmax(0,170px)!important}
+ #criacao .trilhas-naval-layout .trilha-patamar-grade button.trilha-no,#criacao .trilha-familias-naval [data-lanes="1"] .trilha-patamar-grade button.trilha-no{min-height:156px;padding:12px 11px 15px}
+ #criacao .trilhas-naval-layout .trilha-no .trilha-nome strong,#criacao .trilha-familias-naval [data-lanes="1"] .trilha-nome strong{font-size:14px;line-height:1.2}
+ #criacao .trilhas-naval-layout .trilha-no .trilha-nome small{font-size:12px}
+ #criacao .trilhas-painel .trilha-fechar,#criacao .trilhas-painel .trilha-acoes button{min-height:44px;scroll-margin-block:12px}
+}
+@media(min-width:560px) and (max-width:800px){
+ #criacao .trilha-familias-naval [data-lanes="3"] .trilha-patamar-grade,#criacao .trilha-avulsas-naval .trilha-patamar-grade{grid-template-columns:repeat(3,minmax(0,170px))}
+}
+@media(prefers-reduced-motion:reduce){#criacao .trilhas-naval-layout *{scroll-behavior:auto!important}}

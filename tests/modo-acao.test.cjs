@@ -6,7 +6,7 @@ async function table(t,opts={}){
  const b=createBridge({hold:30,limit:400,...opts});await new Promise(r=>b.server.listen(0,'127.0.0.1',r));const port=b.server.address().port,m={port,texts:[],answers:[]};
  m.post=(url,body)=>new Promise((ok,no)=>{const r=http.request({host:'127.0.0.1',port,path:url,method:'POST',agent:false,headers:{Host:'localhost:'+port,Origin:'http://localhost:'+port,'Content-Type':'application/json'}},x=>{x.resume();x.on('end',()=>ok(x.statusCode))});r.on('error',no);r.end(JSON.stringify(body))});
  await new Promise(ok=>{m.es=http.get({host:'127.0.0.1',port,path:'/eventos',agent:false,headers:{Host:'localhost:'+port}},r=>{let buf='';r.setEncoding('utf8');r.on('error',()=>{});r.on('data',d=>{buf+=d;let i;while((i=buf.indexOf('\n\n'))>=0){const e=buf.slice(0,i);buf=buf.slice(i+2);if(e.startsWith('event: cena'))m.texts.push(JSON.parse(e.split('data: ')[1]).text);if(e.startsWith('event: acao'))m.answers.push(JSON.parse(e.split('data: ')[1]).code)}});ok()})});
- await m.post('/vinculos',{links:[]});await m.post('/valores',{online:true,players:{}});m.scene=()=>A.read(m.texts.at(-1),dec);
+ await m.post('/vinculos',{links:[{id:'id-1',uid:'u1',link:'abcdef12',from:'forja'},{id:'id-2',uid:'u2',link:'abcdef34',from:'forja'}]});await m.post('/valores',{online:true,players:{}});m.scene=()=>A.read(m.texts.at(-1),dec);
  t.after(()=>{m.es.destroy();b.server.close();b.server.closeAllConnections()});return m;
 }
 let n=0;const id=()=>(++n).toString(16).padStart(8,'0');

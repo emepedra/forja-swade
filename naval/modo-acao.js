@@ -17,7 +17,7 @@ function title(a){
  if(group==='skills')return id;if(group==='selectedPowers')return powerMap[id]?.name||a.name;if(group==='inventory')return gearMap[id]?.name||a.name;
  return /^unskilled/i.test(a.name)?'Sem treino':a.name;
 }
-const detail=a=>unskilled(a)?'Base d4−2; Dado Selvagem d6−2 se aplicável. Só para tarefas permitidas pelo mestre.':a.kind==='p'?(a.note?a.note+' PP':''):a.note||'';
+const detail=a=>unskilled(a)?'Base d4−2; Dado Selvagem d6−2 se aplicável. Só para tarefas permitidas pelo mestre.':a.kind==='p'?A.powerCostLabel(a.note):a.note||'';
 // O alvo que vale: o que acabou de ser tocado ou, sem isso, o que esta marcado no Fantasy Grounds.
 const targets=()=>!inside()?[]:pending&&pending.target!=='-'?pending.target==='x'?[]:[pending.target]:list(state?.targets);
 
@@ -63,22 +63,23 @@ function render(){
  if(tab){tab.hidden=!inside();tab.classList.toggle('vez',!!me()?.turn)}
  window.ForjaEmJogo?.render();
  if(!dlg?.open||(!inside()&&!canRoll()))return;
- const card=store.read().players[uid],key=JSON.stringify([scene,state,pick,pending?.id,note,card]);if(key===drawn)return;drawn=key;
+ const roomPlayers=store.read().players,card=roomPlayers[uid],shownPlayers=Object.fromEntries(list(scene?.list).filter(c=>c.uid&&Object.hasOwn(roomPlayers,c.uid)).map(c=>[c.uid,roomPlayers[c.uid]])),key=JSON.stringify([scene,state,pick,pending?.id,note,card,shownPlayers]);if(key===drawn)return;drawn=key;
  const fight=inside(),own=me(),aimed=targets(),chosen=find(pick),old=dlg.querySelector('.acao-corpo'),top=old?.scrollTop||0,focus=document.activeElement?.dataset?.foco;
  const res=card?[['wounds','Ferimentos',card.maxWounds],['fatigue','Fadiga',2],['bennies','Benes'],['pp','PP']].filter(([id])=>R.read(card,id)!=null).map(([id,n,max])=>n+' '+R.read(card,id)+(max?'/'+max:'')).concat(R.LIST.filter(r=>r.flag&&R.read(card,r.id)).map(r=>r.name)):[];
  const people=(fight?list(scene?.list):[]).map(c=>{const b=choice({className:'acao-alvo '+c.side,disabled:!!rolling(),onclick:()=>aim(c.id)},aimed.includes(c.id),c.name,[c.uid===uid?'você':c.side,c.turn?'vez agora':''].filter(Boolean).join(' · '));b.dataset.foco='alvo:'+c.id;return el('li',{},b)});
  const groups=(fight?['d','w','p','s','a']:['s','a']).map(k=>{
   const all=k==='d'?list(state.hits).map(h=>({kind:'d',item:h.item,name:h.name,target:h.target,raise:h.raise})):list(state.acts).filter(a=>a.kind===k);if(!all.length)return null;
   const rows=all.map(a=>({a,name:k==='d'?a.name+' em '+who(a.target):title(a)}));if(k==='s')rows.sort((x,y)=>Number(unskilled(y.a))-Number(unskilled(x.a))||x.name.localeCompare(y.name,'pt-BR'));
-  return el('section',{className:k==='d'?'acao-acertos':''},el('h3',{textContent:k==='d'?'Acertou: role o dano':A.KINDS[k]}),el('div',{className:'acao-grade'},...rows.map(({a,name})=>{const b=choice({onclick:()=>{pick={kind:a.kind,item:a.item};note='';render()}},pick?.kind===a.kind&&pick.item===a.item,name,k==='d'?(a.raise?'com ampliação':''):detail(a));b.dataset.foco=a.kind+':'+a.item;return b})));
+  return el('section',{className:k==='d'?'acao-acertos':''},el('h3',{textContent:k==='d'?'Acertou: role o dano':A.KINDS[k]}),el('div',{className:'acao-grade'},...rows.map(({a,name})=>{const b=choice({onclick:()=>{pick={kind:a.kind,item:a.item};note='';render()}},pick?.kind===a.kind&&pick.item===a.item,name,k==='d'?(a.raise?'com ampliação':''):detail(a));if(a.kind==='p'){b.classList.add('acao-poder');const content=el('span',{className:'acao-poder-miolo'},...b.childNodes);b.replaceChildren(content)}b.dataset.foco=a.kind+':'+a.item;return b})));
  }).filter(Boolean);
  const text=!chosen?'Escolha uma ação':pick.kind==='d'?'Rolar dano: '+chosen.name+' em '+who(chosen.target):'Rolar '+title(chosen)+(aimed.length?' em '+aimed.map(who).join(', '):' sem alvo');
  const go=el('button',{type:'button',className:'primary',disabled:!chosen||!!rolling(),textContent:rolling()?'Rolando…':text,onclick:roll});go.dataset.foco='rolar';
  const back=el('button',{type:'button',textContent:'Ver ficha',onclick:close});back.dataset.foco='ficha';
  const extra=[fight?turnControls():null,specialSection(['j'],'Pontos de Poder'),specialSection(['o','k','h','i'],'Defesa'),specialSection(['b'],'Benes'),fight?ForjaEquipamentoAcao.section(document,state.acts,{pending:!!pending,send}):null].filter(Boolean);
  const body=el('div',{className:'acao-corpo'},...(fight?[el('section',{className:'acao-ordem'},el('h3',{textContent:'Alvo'}),el('ol',{},...people))]:[]),el('div',{className:'acao-acoes'},...extra,...groups));
- dlg.classList.toggle('acao-fora-combate',!fight);dlg.replaceChildren(el('div',{className:'acao-topo'},el('div',{},el('h2',{id:'modoAcaoTitulo',textContent:fight?'Modo ação':'Rolagens'}),el('small',{textContent:[own?.name||card?.name||(typeof S!=='undefined'&&S.name)||'Personagem',fight&&scene?.round?'Rodada '+scene.round:'',...res].filter(Boolean).join(' · ')})),...(own?.turn?[el('strong',{textContent:'Sua vez'})]:[]),back),
-  body,el('div',{className:'acao-rodape'},el('p',{role:'status',textContent:note}),go));
+ const initiative=fight?ForjaIniciativa.render(document,scene,{uid,selfViewer:mine,ownStatus:list(state?.acts).find(a=>a.kind==='t'&&a.item==='status'),players:shownPlayers,portrait:ref=>window.ForjaNaval?.imageURL?.(ref)||'',resources:R,showRound:false,previous:ForjaIniciativa.snapshot(dlg.querySelector('.mp-initiative'))}):null;
+ dlg.classList.toggle('acao-fora-combate',!fight);dlg.replaceChildren(el('div',{className:'acao-topo'},el('div',{},el('h2',{id:'modoAcaoTitulo',textContent:fight?'Modo ação':'Rolagens'}),el('small',{textContent:[own?.name||card?.name||(typeof S!=='undefined'&&S.name)||'Personagem',fight&&scene?.round?'Rodada '+scene.round:'',...res].filter(Boolean).join(' · ')})),...(!initiative&&own?.turn?[el('strong',{textContent:'Sua vez'})]:[]),back),
+  ...(initiative?[initiative]:[]),body,el('div',{className:'acao-rodape'},el('p',{role:'status',textContent:note}),go));
  body.scrollTop=top;if(focus)[...dlg.querySelectorAll('[data-foco]')].find(n=>n.dataset.foco===focus)?.focus({preventScroll:true});
 }
 function detach(){for(const f of stops.splice(0))f();clearTimeout(pending?.timer);scene=state=pending=pick=null;note='';wasIn=false;dlg?.close();render()}

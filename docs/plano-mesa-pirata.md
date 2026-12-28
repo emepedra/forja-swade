@@ -289,3 +289,6 @@ Respondidas em 27/12: D1 (sincroniza tudo), D2 (os três lados editam) e D3 (o d
 | 03/01 | correções | P7: pacote, publicação e contas |
 | 04/01 | só correções | instalar no PC do mestre e testar a conexão |
 | **05/01** | nada | **ensaio** |
+
+### Atualização 28/12/2026 — 0.10.5
+P2: CAS F27 publicado; P4/P9: header, fidelidade, dados/trilhas/iniciativa e PP publicados (aceite humano PR37 permanece); P7: extensão 0.9.3 baixável, ensaio desarmado e dano físico passou; fila Node simulada. CampaignID/handshake continua pendente de avaliação física, fora desta publicação. [Registro completo](release-0.10.5.md), [T-034](registro-testes.md).
