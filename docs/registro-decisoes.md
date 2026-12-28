@@ -57,3 +57,9 @@ Estado: **Decidida** (requisito aprovado, não necessariamente implementado); **
 ### Bloco sugerido para AGENTS.md
 
 > Consulte `docs/registro-decisoes.md` e `docs/registro-testes.md` **antes de editar, testar ou delegar**. Cada PR registra os IDs de decisão afetados e atualiza os ensaios realizados com commit, ambiente, executor, versões, procedimento, resultado, evidência, lacunas e motivo para repetir. Não execute novamente uma prova válida do mesmo artefato sem motivo registrado; se a evidência anterior faltar, marque como recuperação pendente ou explique a repetição. Teste em simulador não equivale a teste real. Não copie segredos ou dados da campanha. Em caso de divergência entre registros, investigue e acrescente correção datada, sem apagar a entrada anterior.
+
+## Atualização de 28/12 — ação e lançamento
+
+- D-027 | Pedra: completar a operação da ficha do jogador pela Mesa Pirata, usando o Fantasy Grounds como motor e mapa. Ações que ainda exigem o mestre/não possuem operação nativa devem ser identificadas, não imitadas. Fonte: pedido direto 28/12; [auditoria](auditoria-paridade-jogador-fg.md).
+- D-028 | Solução da equipe: os adaptadores de Benes, defesa, equipamento, PP e turno são integrados por ações validadas, com estado/efeitos resolvidos no FG. A interface distingue pedido aceito e resultado. Estado: candidato integrado 3db6f45, simulação validada; ensaio físico pendente.
+- D-029 | Pedra: subir o trabalho pronto em PR e, após verificação, publicar Mesa Pirata. Estado: autorização explícita em 28/12; mudanças futuras seguem o fluxo de publicação da documentação do projeto.

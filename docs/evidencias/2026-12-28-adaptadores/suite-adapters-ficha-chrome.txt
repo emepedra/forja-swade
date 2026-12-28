@@ -1,0 +1,15 @@
+PASS ficha guardada na conta
+PASS celular novo abre a mesma ficha
+PASS mudan├ºa no celular chega ao computador
+PASS mestre edita ficha e ferimentos do jogador
+PASS mestre fora das regras s├│ gera aviso
+PASS benes e condi├º├Áes entre mestre e jogador
+PASS Pontos de Poder de quem vira mago na mesa
+PASS ficha do mestre intacta
+PASS digita├º├úo preservada
+PASS tela guiada sincronizada
+PASS edi├º├úo sem internet e app fechado
+PASS nova ficha n├úo apaga a da conta e a anterior volta
+PASS escolha entre duas fichas
+PASS duas abas n├úo apagam a ficha
++  Script exited successfully (code 0)
