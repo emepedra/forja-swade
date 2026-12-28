@@ -38,3 +38,7 @@
 ## Testes que faltam
 
 Fechado, liberado, sem conexão, ficha com magia aberta com tudo fechado, importação, celular e computador. `tests/trilhas.cjs` espera as 134 vantagens e vai precisar dos dois estados.
+
+## Implementação em andamento
+
+A primeira parte isola a decisão de visibilidade e seus testes. A ligação com as telas e o build espera o merge do PR 21.
