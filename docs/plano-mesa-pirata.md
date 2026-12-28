@@ -28,8 +28,6 @@ Confira os [PRs abertos](https://github.com/emepedra/forja-swade/pulls) antes de
 
 **Pronto na `mesa-pirata`**
 
-- **P7/P9 — Estado publicado 0.10.4:** login AA e senha do Mestre, grade ancorada e modais legados integrados; [registro da publicação](publicacao-0.10.4.md). Não confundir com FG 0.9.1 em ensaio nem com futuras propostas de auditoria.
-
 - Ficha inteira na conta e nas três vias, com export e importação (P0, P1 e P6). Testada no FG real em 28/12, inclusive com magia ([o que foi conferido](ficha-sincronizada.md#teste-no-fg-real)).
 - Criação guiada, verificador e trilhas com todas as vantagens (P3).
 - Modo ação com um alvo e um dado por ataque (P10), só no FG simulado.

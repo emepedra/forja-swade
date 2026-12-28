@@ -1,0 +1,182 @@
+[
+  {
+    "file": "index.html",
+    "bytes": 852415,
+    "sha256": "80A389013002EC87BF46FBA009FE90903F911D9605B9CDEF64A5A8AE4A42D436"
+  },
+  {
+    "file": "navio-preview.html",
+    "bytes": 852802,
+    "sha256": "F6249D21866B3C1A9BBF5FAEF3FEFE4C4643EAD87396AFC5DAC6F222780848E4"
+  },
+  {
+    "file": "assets-gemini/C04-corda-canhamo-modular.png",
+    "bytes": 277592,
+    "sha256": "152205A3BF6E7FD12BF354C51909D2B64F7C025CEB94F26A30DB428299216987"
+  },
+  {
+    "file": "assets-gemini/C06-peca-dado-d10.png",
+    "bytes": 69520,
+    "sha256": "A162EBDE4621B4A02647B0538980D32328A634FC30165611638634E35D31D325"
+  },
+  {
+    "file": "assets-gemini/C06-peca-dado-d12.png",
+    "bytes": 84204,
+    "sha256": "DDFB08AFA04EF8F5F01EC0D788C310C501D12EB0404ADDDFDBA04C0AC9940F6B"
+  },
+  {
+    "file": "assets-gemini/C06-peca-dado-d4.png",
+    "bytes": 58363,
+    "sha256": "1A54EA1CB778415C58AAFDEAAEA997396EFCF1DCB20F4AC5A8F2D4FFDADC313A"
+  },
+  {
+    "file": "assets-gemini/C06-peca-dado-d6.png",
+    "bytes": 81906,
+    "sha256": "1C811ED007039812B7D786A9AD8DCD91712612B4B4F9A0FE5FE250628A24AE8A"
+  },
+  {
+    "file": "assets-gemini/C06-peca-dado-d8.png",
+    "bytes": 69619,
+    "sha256": "4B4D2F39A2D70E67270B5B813A1B0824727FD5240267AC368E1695B36BBF472D"
+  },
+  {
+    "file": "assets-gemini/F10-fantasia-base-molduras-cartas.png",
+    "bytes": 450366,
+    "sha256": "19B8801094EDB0DD366F26A3CFAAC519DEDF6012C8A98F85931C896CEAB79717"
+  },
+  {
+    "file": "assets-gemini/F10-fantasia-navio-mar-16x9.jpg",
+    "bytes": 763120,
+    "sha256": "4CEE1436CE9245C662C8C0DD2E42B9743591EE0D1A6930AA59478094DB697B43"
+  },
+  {
+    "file": "assets-gemini/H01-fundo-conves-envelhecido-pregos.png",
+    "bytes": 413634,
+    "sha256": "DC2EFFBBB21EEDB7F22E4005432C41E291C6B1391B74F55489A1F2DAE9E5AEF7"
+  },
+  {
+    "file": "assets-gemini/H01-fundo-tabuas-horizontal.jpg",
+    "bytes": 852382,
+    "sha256": "E37773CC055410E2BBF4260DB56804E1D418D3C65236CA7A75B55E509545BEB0"
+  },
+  {
+    "file": "assets-gemini/H02-papel-caderno-couro-kit.png",
+    "bytes": 559764,
+    "sha256": "CF650EDE18721BA66B0BDBEFF064EC9F434B49C13C191B0A57754CEEF72C9B53"
+  },
+  {
+    "file": "assets-gemini/H03-molduras-placas-metal-kit.png",
+    "bytes": 519301,
+    "sha256": "A7D9A863D60060EA7FE03FA60CAA674B3A797366FDE5147A71F104486C1BC50E"
+  },
+  {
+    "file": "assets-gemini/H04-cartas-medalhoes-trilha-kit.png",
+    "bytes": 472829,
+    "sha256": "59E04252C3F221D5D84991ECA1D319DF5AABE47EFC247C90C7F6FB9ECC8289C9"
+  },
+  {
+    "file": "assets-gemini/H05-gravuras-medalhoes-categorias.png",
+    "bytes": 619865,
+    "sha256": "D7BA16FFCB21E7FB965DC6300459F38CA2217ECEA04891F4E043303BE56FD476"
+  },
+  {
+    "file": "assets-gemini/H07-ficha-acao-iniciativa-kit.png",
+    "bytes": 645526,
+    "sha256": "0F094C3941235A03F357AF0448AAC1708CFDB4F412DB33CB969D1B3E31EEA498"
+  },
+  {
+    "file": "assets-gemini/H08-mar-horizonte-16x9.jpg",
+    "bytes": 866034,
+    "sha256": "A29087B86A11FAA92B0FCD3811393C1120234E6F4A8765F6A35933362EFD788C"
+  },
+  {
+    "file": "assets-gemini/H08-mar-horizonte-9x16.jpg",
+    "bytes": 630273,
+    "sha256": "09DBD5B38F1C790979D4ECB30465EF944D3DFE92BCD3CEF161E3C4281098F767"
+  },
+  {
+    "file": "assets-gemini/H08-navio-1710-modulos-kit.png",
+    "bytes": 469946,
+    "sha256": "D3264BBFA26C0BB2099928EF1A74203103C234AE2D65F47C93A643AF607E5539"
+  },
+  {
+    "file": "assets-gemini/H09-painel-mestre-estacao.png",
+    "bytes": 573638,
+    "sha256": "D8C3326EA32E72B0D935F2F575149154E4A5C0AD7A866F8578D4D028873B245F"
+  },
+  {
+    "file": "assets-gemini/skin-conves-1710.jpg",
+    "bytes": 80736,
+    "sha256": "CEE4796F1EC1B7BC1A3F885F5E6AF5D46E05969CD59987877D2F7AC300A60BB6"
+  },
+  {
+    "file": "assets-gemini/skin-fantasia-moldura.png",
+    "bytes": 185208,
+    "sha256": "7D275596BEAB2EE3B382FF3E1FC45EE7E2670D75B166D42A46DFD7A2214ABA36"
+  },
+  {
+    "file": "assets-gemini/skin-fantasia-papel.jpg",
+    "bytes": 11455,
+    "sha256": "A0C9B61B004B50E92372E91C6EE649753399EB11008DFCA01D0B594CD2897156"
+  },
+  {
+    "file": "assets-gemini/skin-papel-granulado.jpg",
+    "bytes": 14177,
+    "sha256": "92E3F827F628825A25AD80C4E3A0FFB3848A1935712B14A5AB6BEF377C6B9672"
+  },
+  {
+    "file": "assets-gemini/skin-placa-latao.png",
+    "bytes": 89454,
+    "sha256": "D0C1503354C859EEFDBF18560DB12EFB8CDA32851D74DDF2F17944315E160B99"
+  },
+  {
+    "file": "assets-gemini/skin-retrato-latao.png",
+    "bytes": 190988,
+    "sha256": "15F944E58243170EEE7DC3F51A2795E0585B770167AF01C6B44EC111A6167602"
+  },
+  {
+    "file": "downloads/guia-ponte-0.9.3.txt",
+    "bytes": 1936,
+    "sha256": "71497C4506D33105D4D776BD8CFDBDE2EB775D871D9E8B5AC4D718B9E1C3C1BE"
+  },
+  {
+    "file": "downloads/manifesto-ponte-0.9.3.json",
+    "bytes": 550,
+    "sha256": "E30006353DC8A79AB597BFBDF1274885DA411E33A779FC42953BE1A758A5B989"
+  },
+  {
+    "file": "downloads/mesa-pirata-ponte-0.9.3.ext",
+    "bytes": 22481,
+    "sha256": "5379BF799FB0D0899952905D1976042F3C1EF5B5D42EFDE66F670AAE90ABF23F"
+  },
+  {
+    "file": "downloads/mesa-pirata-ponte-0.9.3.zip",
+    "bytes": 217577,
+    "sha256": "9FAF19B6492F09832D5FCE5DDFB446D79423CA67B19C00EC50977E894A66E311"
+  },
+  {
+    "file": "naval/firebase-config.js",
+    "bytes": 467,
+    "sha256": "714B1B40D3DE3B2D5010E653F6386F5A01A547D1DF60095656C83328A1D0A345"
+  },
+  {
+    "file": "naval/vendor/firebase-app-compat.js",
+    "bytes": 33024,
+    "sha256": "D7E73AD203850588E0C95A2B4C026FA49AAC4A9B357CA53E1D26D7BADC8AF816"
+  },
+  {
+    "file": "naval/vendor/firebase-auth-compat.js",
+    "bytes": 141685,
+    "sha256": "08820A53B534D1427CBF08455103E249954DECA2AE8A751A44246DB2EE020F4F"
+  },
+  {
+    "file": "naval/vendor/firebase-database-compat.js",
+    "bytes": 163893,
+    "sha256": "899E5799C5A322B7B61BC434C06C1946767E2F268CF5F097CD8873E70B60416B"
+  },
+  {
+    "file": "naval/vendor/firebase-storage-compat.js",
+    "bytes": 40214,
+    "sha256": "4E22C21474BD5EC57A0B8D5F75A72F64ADE0A2E7B716F98997BAB1AB456BA3E6"
+  }
+]

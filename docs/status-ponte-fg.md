@@ -18,3 +18,4 @@ Uma falha temporária de escrita/registro de onDisconnect não fica marcada fals
 - `node --test tests/ponte-status.test.cjs`: reprodução de falha temporária, tentativa seguinte, marcação apenas da sala selecionada, não duplicação, remoção e reconexão.
 - `node naval/build.cjs` e `node tests/mestre-browser.cjs`: rótulos e ajuda no navegador Chromium com mock de Firebase (390 px e desktop).
 - Ensaio real: verificar indicadores no site e no painel local com Firebase, sessão de mestre autorizada e FG de teste. O teste simulado não garante o momento em que um servidor real recebeu a marca.
+

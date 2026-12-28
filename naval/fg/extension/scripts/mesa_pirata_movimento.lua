@@ -1,10 +1,10 @@
--- Movimento nativo de ensaio, host somente. Mesmo processo e porta da ponte da ficha.
+-- Movimento nativo, host somente. Mesmo processo e porta da ponte da ficha.
 local HOST="http://127.0.0.1:47841/movimento/fg/poll";
 local active=false;
 local epoch=0;
 local lastReply="";
 local seen={};
-local function say(s) Comm.addChatMessage({text="[Movimento POC] "..s}); end
+local function say(s) Comm.addChatMessage({text="[Movimento] "..s}); end
 local function pathOK(s) return type(s)=="string" and #s<=180 and s:match("^[%w_.%-]+$")~=nil; end
 local function number(v)
  local n=tonumber(v);if not n or n~=n or math.abs(n)>1000000 then return nil;end;return n;
@@ -29,7 +29,7 @@ local function combatants()
  local out={};
  for _,ct in ipairs(CombatManager.getSortedCombatantList() or {}) do
   local p=DB.getPath(ct);
-  if pathOK(p) and (CombatManager2.isPCCombatant(ct) or CombatManager2.isCombatantVisibleToClient(ct)) then out[p]=ct;end
+  if pathOK(p) and CombatManager2.isCombatantVisibleToClient(ct) then out[p]=ct;end
  end
  return out;
 end
@@ -42,10 +42,9 @@ function snapshot()
   local pc=CombatManager2.isPCCombatant(ct);local token=tokenFor(ct);local x,y=position(token);
   local map=token and mapPath(token.getContainerNode()) or "-";local id=token and tostring(token.getId()) or "-";
   if not pathOK(map) or not id:match("^%d+$") then map="-";id="-";x=nil;y=nil;end
-  local name=pc and DB.getValue(ct,"name","") or "Alvo visível";
-  if pc or (token and open[map]) then
-   table.insert(rows,table.concat({"C",p,hex(name),pc and "1" or "0",map,id,fmt(x),fmt(y),DB.getValue(ct,"token","")~="" and "1" or "0"},"~"));
-  end
+  local name=DB.getValue(ct,"name","");
+  -- Local master: every visible CT actor, including NPCs not yet placed.
+  table.insert(rows,table.concat({"C",p,hex(name),pc and "1" or "0",map,id,fmt(x),fmt(y),DB.getValue(ct,"token","")~="" and "1" or "0"},"~"));
  end
  table.sort(rows);return table.concat(rows,",");
 end
@@ -67,7 +66,7 @@ function execute(cmd)
  if verb~="move" and verb~="place" and verb~="measure" then return done("invalid");end
  if not pathOK(ctPath) or not pathOK(mapPathValue) or (refPath~="-" and not pathOK(refPath)) then return done("invalid");end
  local open=maps();local map=open[mapPathValue];local cts=combatants();local ct=cts[ctPath];
- if not ct or not CombatManager2.isPCCombatant(ct) then return done("pc");end
+ if not ct then return done("actor");end
  if not map then return done("map");end
  local t=tokenFor(ct);local other=nil;
  if refPath~="-" then
@@ -118,7 +117,7 @@ local function poll(n)
  end);
 end
 function start()
- if not (Session.IsHost and ImageManager and ImageManager.getActiveImages and Token and Token.getDistanceBetween and CombatManager and CombatManager.getTokenFromCT) then return false;end
+ if not (Session.IsHost and CombatManager2 and CombatManager2.isCombatantVisibleToClient and ImageManager and ImageManager.getActiveImages and Token and Token.getDistanceBetween and CombatManager and CombatManager.getTokenFromCT) then return false;end
  epoch=epoch+1;active=true;poll(epoch);return true;
 end
 function stop() epoch=epoch+1;active=false;end

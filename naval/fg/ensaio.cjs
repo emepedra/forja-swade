@@ -6,6 +6,7 @@ const {createBridge,load,PORT}=require('./ponte.cjs'),SITE=PORT+1,ROOT=path.join
 const READ="(await session.db.ref('forjaNaval/campaignRoom').once('value')).val()";
 function page(html,room){const cut=html.split(READ);if(cut.length!==2)throw Error('O index.html mudou e não sei apontar para a sala de teste. Não abra.');return cut.join(JSON.stringify(room))}
 function createSite({setup,vendor}){
+ if(setup.mode==='campaign'||!setup.room)throw Error('Ensaio exige uma sala de teste.');
  const html=page(fs.readFileSync(path.join(ROOT,'index.html'),'utf8'),setup.room);
  const config='window.FORJA_NAVAL_FIREBASE='+JSON.stringify({config:setup.config,accessEndpoint:setup.accessEndpoint})+';';
  return http.createServer((req,res)=>{
@@ -19,6 +20,7 @@ function createSite({setup,vendor}){
 }
 module.exports={createSite,page,READ};
 if(require.main===module){try{
+ if(process.argv.includes('--campanha'))throw Error('O ensaio não aceita --campanha. Use ponte.cjs.');
  const got=load(process.argv.slice(2)),busy=e=>{console.error(e.code==='EADDRINUSE'?'O ensaio ou a ponte já está aberto em outra janela.':e.message);process.exit(1)};
  createBridge(got).server.on('error',busy).listen(PORT,'127.0.0.1');
  createSite(got).on('error',busy).listen(SITE,'127.0.0.1',()=>console.log('Ensaio no ar, só na sala de teste.\n  Mestre: http://localhost:'+PORT+'/\n  Forja:  http://localhost:'+SITE+'/\nDeixe esta janela aberta.'));

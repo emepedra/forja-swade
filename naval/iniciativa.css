@@ -1,0 +1,69 @@
+/* Mesa Pirata: ordem de cartas no convés; não reproduz a arte de Baldur's Gate. */
+.mp-initiative{--mp-ink:#302414;--mp-teal:#164c4d;--mp-paper:#f5e6c7;--mp-brass:#705024;--mp-foe:#81231e;--mp-neutral:#59462f;min-width:0;max-width:100%;box-sizing:border-box;color:var(--mp-ink);background:var(--mp-paper);border:1px solid #ad8650;border-radius:8px;padding:10px 12px}
+.mp-initiative *,#modoAcao .mp-initiative *,#mestrePanel .mp-initiative *{box-sizing:border-box;min-width:0}
+#modoAcao .mp-initiative{flex:none;margin:0 12px 7px;max-width:calc(100% - 24px);padding:8px 12px;border-top:0;border-radius:0 0 7px 7px}
+#mestrePanel .ms-init-slot:not([hidden]){margin:0 0 12px}
+#mestrePanel .ms-init-slot[hidden]{display:none!important}
+.mp-initiative-header{display:flex;align-items:baseline;justify-content:space-between;gap:6px;margin:0 0 6px}
+.mp-initiative-header h3,#modoAcao .mp-initiative h3,#mestrePanel .mp-initiative h3{margin:0;color:var(--mp-ink);font:700 19px Georgia,serif;letter-spacing:0;text-transform:none;line-height:1.18}
+.mp-init-round{color:var(--mp-neutral);font:600 13px/1.2 system-ui,sans-serif}
+.mp-init-summary{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch;gap:7px;margin-bottom:8px}
+.mp-now,.mp-next{display:grid;align-content:start;gap:2px;border-left:3px solid var(--mp-teal);background:#e5d7b3;padding:5px 9px;color:var(--mp-ink);line-height:1.18;min-height:39px}
+.mp-next{border-color:#8b7147;background:#efe0bd}
+.mp-init-summary small,#modoAcao .mp-init-summary small,#mestrePanel .mp-init-summary small{font:600 12px/1.15 system-ui,sans-serif;color:#4d3824}
+.mp-init-summary strong{font:700 15px/1.2 system-ui,sans-serif;color:#302414;overflow-wrap:anywhere}
+.mp-initiative-strip{margin:0;padding:3px 2px 6px;list-style:none;display:flex;align-items:stretch;gap:9px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-inline:contain;scrollbar-width:thin;scrollbar-color:#976e36 #e9d8b4;scroll-padding-inline:4px;touch-action:pan-x}
+.mp-initiative-strip:focus-visible{outline:2px solid var(--mp-teal);outline-offset:2px}
+.mp-init-card{flex:0 0 128px;position:relative;display:grid;grid-template-rows:18px 38px auto auto auto auto;justify-items:center;align-content:start;gap:3px;background:#fff3d8;border:2px solid #bca074;border-radius:7px;padding:5px 6px 6px;text-align:center;color:var(--mp-ink);min-height:122px}
+.mp-init-position{position:absolute;left:6px;top:6px;border:1px solid #b89c65;border-radius:4px;background:#f0dfb8;color:#4d3824;padding:0 4px;font:700 12px/18px system-ui,sans-serif}
+.mp-init-state{grid-row:1;font:700 12px/18px system-ui,sans-serif;color:#4d3824;min-height:20px;max-width:100%;text-align:right;padding-left:18px}
+.mp-init-token{grid-row:2;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:3px solid var(--mp-neutral);background:#e6d1a8;color:#3a2917;font:700 17px Georgia,serif;overflow:hidden}
+.mp-init-card.mp-side-aliado .mp-init-token{border-color:var(--mp-teal)}
+.mp-init-card.mp-side-inimigo .mp-init-token{border-color:var(--mp-foe);background:#eddbca}
+.mp-init-token img{display:block;width:100%;height:100%;object-fit:cover}
+.mp-init-name{grid-row:3;font:700 15px/1.15 Georgia,serif;overflow-wrap:anywhere;color:var(--mp-ink)}
+.mp-init-relation{grid-row:4;font:700 12px/1.2 system-ui,sans-serif;color:#59462f}
+.mp-side-aliado .mp-init-relation{color:var(--mp-teal)}.mp-side-inimigo .mp-init-relation{color:var(--mp-foe)}
+.mp-init-conditions,#modoAcao .mp-init-conditions,#mestrePanel .mp-init-conditions{grid-row:5;font:600 12px/1.2 system-ui,sans-serif;color:#683823;overflow-wrap:anywhere}
+.mp-init-conditions:empty{display:none}
+.mp-init-card[data-turn="true"]{border:3px solid #705024;background:#f1d18b;padding:4px 5px 5px}
+.mp-init-card[data-turn="true"] .mp-init-state{color:#402c10}
+.mp-init-card[data-next="true"]{border-style:dashed;border-color:#856c40}
+.mp-playing-card{grid-row:6;display:flex;align-self:end;justify-content:center;align-items:center;gap:4px;margin-top:4px;color:#302414;font:600 12px/1.1 system-ui,sans-serif}
+.mp-card-face{display:grid;justify-items:center;grid-template-rows:auto auto;align-content:center;width:25px;height:33px;flex:none;border:1px solid #997542;border-radius:3px;background:#fff9ec;color:#302414;font:700 13px/1 Georgia,serif}
+.mp-card-face[data-suit="copas"],.mp-card-face[data-suit="ouros"]{color:#81231e}
+.mp-card-face svg,#mestrePanel .mp-card-face svg{width:11px;height:11px;fill:currentColor;stroke:none}
+.mp-card-label{overflow-wrap:anywhere}
+@media(min-width:900px){
+ .mp-initiative{display:grid;grid-template-columns:minmax(165px,200px) minmax(0,1fr);grid-template-rows:max-content 1fr;gap:4px 12px;align-items:start}
+ .mp-initiative-header{grid-column:1;grid-row:1;margin-bottom:0}
+ .mp-init-summary{grid-column:1;grid-row:2;grid-template-columns:minmax(0,1fr);margin:0;gap:5px}
+ .mp-initiative-strip{grid-column:2;grid-row:1/3;align-self:stretch}
+}
+@media(min-width:1100px){
+ #mestrePanel .ms-wrap:has(.ms-init-slot:not([hidden])){grid-template-rows:max-content max-content max-content 1fr}
+ #mestrePanel .ms-wrap:has(.ms-init-slot:not([hidden])) .ms-init-slot{grid-column:1/-1;grid-row:2;margin:0;min-width:0}
+ #mestrePanel .ms-wrap:has(.ms-init-slot:not([hidden])) .ms-acoes{grid-row:3}
+ #mestrePanel .ms-wrap:has(.ms-init-slot:not([hidden])) .ms-navio{grid-row:4}
+ #mestrePanel .ms-wrap:has(.ms-init-slot:not([hidden])) .ms-mesa{grid-row:3/5}
+}
+@media(max-width:720px){
+ #modoAcao .mp-initiative{margin-inline:7px;max-width:calc(100% - 14px);padding:6px 7px}
+ #mestrePanel .mp-initiative{padding:7px}
+ .mp-initiative-header{margin-bottom:4px}
+ .mp-initiative-header h3,#modoAcao .mp-initiative h3,#mestrePanel .mp-initiative h3{font-size:16px}
+ .mp-init-summary{margin-bottom:4px;gap:5px}
+ .mp-now,.mp-next{padding:4px 6px;min-height:36px}
+ .mp-init-summary strong{font-size:13px}
+ .mp-initiative-strip{gap:6px;padding:2px 2px 4px}
+ .mp-init-card{flex-basis:111px;grid-template-rows:17px 32px auto auto auto auto;gap:2px;min-height:102px;padding:4px}
+ .mp-init-card[data-turn="true"]{padding:3px}
+ .mp-init-position{left:4px;top:4px;font-size:12px;line-height:15px;padding-inline:3px}
+ .mp-init-state{font-size:12px;line-height:15px;min-height:17px;overflow-wrap:anywhere}
+ .mp-init-token{width:32px;height:32px;font-size:14px;border-width:2px}
+ .mp-init-name{font-size:13px;line-height:1.12}
+ .mp-init-conditions,#modoAcao .mp-init-conditions,#mestrePanel .mp-init-conditions{font-size:12px}
+ .mp-playing-card{margin-top:2px}
+ .mp-card-face{width:21px;height:25px;font-size:12px}.mp-card-face svg{width:9px;height:9px}
+}
+@media(prefers-reduced-motion:reduce){.mp-initiative-strip{scroll-behavior:auto}}

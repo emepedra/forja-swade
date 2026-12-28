@@ -62,3 +62,15 @@ test('trinta NPCs de uma vez chegam em lotes; a ponte recusa linha estranha',lua
  for(const bad of ['P~x',line(K('a'))+'\nX~npc/id-00001',line(K('a'))+'~mais',7])a.equal(await m.post('/npcs',{lines:[bad]}),400);
 });
 test('extensão de NPC só usa ASCII e está registrada',()=>{const d=path.join(__dirname,'../naval/fg/extension/');a.doesNotMatch(fs.readFileSync(d+'scripts/mesa_pirata_npc.lua','utf8'),/[^\x00-\x7F]/);a.match(fs.readFileSync(d+'extension.xml','utf8'),/mesa_pirata_npc\.lua/)});
+
+test('retry explícito pelo novo go rearma a mesma chave NPC sem duplicar no FG',lua,async t=>{
+ const m=await table(t),w=FG.world(m.port,[['id-1','QA',0]]),id=K('a'),lines=[line(id)];
+ w.command('on');w.run('oldReceive=MesaPirataNpc.receive;MesaPirataNpc.receive=function() return 0 end');
+ const queue=rev=>m.post('/npcs',{lines,attempts:{[id]:rev}});a.equal(await queue(100),200);
+ let sent=0;for(let i=0;i<6;i++)sent+=/\nP~/.test(await w.turn());a.equal(sent,3);
+ a.equal(await queue(100),200);a.equal(/\nP~/.test(await w.turn()),false,'eco do mesmo go não rearma');
+ a.equal(await queue(101),200);a.equal(/\nP~/.test(await w.turn()),true,'novo go rearma');
+ w.run('MesaPirataNpc.receive=oldReceive');for(let i=0;i<5;i++)await w.turn();a.ok(m.made.includes(id));
+ const first=w.tree('npc')+w.tree('combat');a.equal(await queue(102),200);for(let i=0;i<4;i++)await w.turn();a.equal(w.tree('npc')+w.tree('combat'),first,'retry mesma chave não duplica registros');
+ a.equal(await m.post('/npcs',{lines,attempts:{[id]:-1}}),400,'timestamp inválido não rearma');
+});

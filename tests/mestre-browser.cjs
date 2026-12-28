@@ -57,7 +57,8 @@ async function test(br,width,height){
  assert.match(await loc('.ms-fg-ajuda').textContent(),/mesma sala/);
  await page.evaluate(()=>window.mockListeners['forjaNaval/master/mock/ponte']({val:()=>({at:123})}));
  assert.equal(await loc('.ms-fg').textContent(),'Ponte Fantasy Grounds conectada');
- assert.equal(await loc('.ms-fg-ajuda').count(),0);
+ assert.equal(await loc('.ms-fg-ajuda').count(),1,'os downloads continuam disponíveis mesmo conectado');
+ assert.equal(await loc('#ms-fg-zip').count(),1);
  await page.evaluate(()=>window.mockListeners['forjaNaval/master/mock/ponte']({val:()=>null}));
  assert.equal(await loc('.ms-fg').textContent(),'Ponte não conectada nesta sala');
  assert.equal(await loc('.ms-pc').count(),6);

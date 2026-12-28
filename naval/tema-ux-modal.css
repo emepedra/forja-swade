@@ -1,0 +1,38 @@
+/* UX-MODALS / UX-CONTRAST: material do Atlas, camada por último (não altera login ou Modo Ação). */
+body[data-tema-mesa=true] dialog:not(#modoAcao):not(.room-access-dialog):not([data-modal-skip=true]){
+ background:#f4e5c7 url('assets-gemini/skin-papel-granulado.jpg') 0 0/313px 310px repeat!important;
+ color:#302216;border:3px solid #9a6e37;border-image:url('assets-gemini/skin-placa-latao.png') 18 stretch;box-shadow:0 12px 34px #24170cb0;max-width:min(740px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;box-sizing:border-box;
+}
+body[data-tema=fantasia][data-tema-mesa=true] dialog:not(#modoAcao):not(.room-access-dialog):not([data-modal-skip=true]){border-image:url('assets-gemini/skin-fantasia-moldura.png') 34 stretch;border-width:6px}
+body[data-tema-mesa=true] dialog:not(#modoAcao):not(.room-access-dialog)[data-modal-covered=true]{visibility:hidden!important;pointer-events:none!important}
+body[data-tema-mesa=true] dialog:not(#modoAcao):not(.room-access-dialog)[data-modal-covered=true]::backdrop{opacity:0!important;animation:none!important}
+body[data-tema-mesa=true] dialog:not(#modoAcao):not(.room-access-dialog)[open]{animation:uiModalIn 120ms ease-out both}
+body[data-tema-mesa=true] dialog:not(#modoAcao):not(.room-access-dialog)[open]::backdrop{background:#201810be;animation:uiModalBackdropIn 120ms ease-out both}
+body[data-tema-mesa=true] dialog:not(#modoAcao):not(.room-access-dialog).ui-modal-closing{animation:none!important;opacity:0;transform:translateY(4px) scale(.985);transition:opacity 100ms ease-in,transform 100ms ease-in;pointer-events:none}
+body[data-tema-mesa=true] dialog:not(#modoAcao):not(.room-access-dialog).ui-modal-closing::backdrop{animation:none!important;opacity:0;transition:opacity 100ms ease-in}
+body[data-tema-mesa=true] dialog:not(#modoAcao):not(.room-access-dialog) :is(h1,h2,h3,.dialog-top h2,p,label,.muted,.hint,.lu-status,small){color:#302216;text-shadow:none}
+body[data-tema-mesa=true] dialog:not(#modoAcao):not(.room-access-dialog) :is(.dialog-top,.catalog-top){background:#f4e5c7 url('assets-gemini/skin-papel-granulado.jpg') 0 0/313px 310px repeat;border-bottom:1px solid #a78249;color:#302216}
+body[data-tema-mesa=true] dialog:not(#modoAcao):not(.room-access-dialog) :is(input:not([type=checkbox]):not([type=radio]),select,textarea){background-color:#fff8e8;color:#302216;min-height:44px;border:1px solid #76552b}
+body[data-tema-mesa=true] dialog:not(#modoAcao):not(.room-access-dialog) :is(input,textarea)::placeholder{color:#5c4a36;opacity:1}
+body[data-tema-mesa=true] dialog:not(#modoAcao):not(.room-access-dialog) button:not(.primary):not(.ms-main):not(#navalDialogOK){background:#f7e9c9;color:#332416;border-color:#88643b;opacity:1;min-height:44px;text-shadow:none}
+body[data-tema-mesa=true] dialog:not(#modoAcao):not(.room-access-dialog) :is(button.primary,button.ms-main,#navalDialogOK){background:#164c4d;color:#fff5df;border-color:#94723e;opacity:1;min-height:44px;text-shadow:none}
+body[data-tema-mesa=true] dialog:not(#modoAcao):not(.room-access-dialog) button:disabled{background:#d9c7aa!important;color:#493b2b!important;border-color:#8a7152!important;opacity:1!important}
+body[data-tema-mesa=true] dialog:not(#modoAcao):not(.room-access-dialog) :focus-visible{outline:3px solid #0b5356!important;outline-offset:2px}
+body[data-tema-mesa=true] dialog:not(#modoAcao):not(.room-access-dialog) :is([role=alert]:not(:empty),[data-modal-feedback]){color:#7b231d;background:#fff1df;border:1px solid #9a5f50;border-radius:6px;padding:8px 10px;font-weight:600}
+body[data-tema-mesa=true] dialog:not(#modoAcao):not(.room-access-dialog) [data-modal-feedback]{font-size:13px;margin:8px 0 0}
+/* Legibilidade pontual do Level Up: título/texto em papel e comando primário em petróleo. */
+body[data-tema-mesa=true] dialog.forja-level-up .lu-grid button small{color:#534026;opacity:1}
+body[data-tema-mesa=true] dialog.forja-level-up [aria-current=step]{color:#174c4c;border-color:#21615f;font-weight:700}
+body[data-tema-mesa=true] dialog.forja-level-up .lu-status{color:#302216}
+@media(max-width:686px){body[data-tema-mesa=true] dialog:not(#modoAcao):not(.room-access-dialog){max-width:calc(100vw - 16px);max-height:calc(100dvh - 16px);padding:12px}}
+@media(prefers-reduced-motion:reduce){body[data-tema-mesa=true] dialog:not(#modoAcao):not(.room-access-dialog),body[data-tema-mesa=true] dialog:not(#modoAcao):not(.room-access-dialog)::backdrop{animation:none!important;transition:none!important;transform:none!important}}
+/* Saída de confirmações/programática sem atrasar callback/estado nativo; browsers com top-layer discreta.
+   Se outro diálogo for aberto imediatamente, não deixar a superfície anterior cobrir a nova. */
+@supports (transition-behavior:allow-discrete){@media(prefers-reduced-motion:no-preference){
+ body[data-tema-mesa=true] dialog:not(#modoAcao):not(.room-access-dialog):not([data-modal-skip=true]){opacity:0;transform:translateY(4px) scale(.985);transition:opacity 100ms ease-in,transform 100ms ease-in,display 100ms allow-discrete,overlay 100ms allow-discrete;pointer-events:none}
+ body[data-tema-mesa=true] dialog:not(#modoAcao):not(.room-access-dialog):not([data-modal-skip=true])[open]{opacity:1;transform:none;pointer-events:auto}
+ body[data-tema-mesa=true] dialog:not(#modoAcao):not(.room-access-dialog):not([data-modal-skip=true])::backdrop{opacity:0;transition:opacity 100ms ease-in,display 100ms allow-discrete,overlay 100ms allow-discrete}
+ body[data-tema-mesa=true] dialog:not(#modoAcao):not(.room-access-dialog):not([data-modal-skip=true])[open]::backdrop{opacity:1}
+ body[data-tema-mesa=true] dialog:not(#modoAcao):not(.room-access-dialog).ui-modal-closing{opacity:0!important;transform:translateY(4px) scale(.985)!important;pointer-events:none!important}
+ body[data-tema-mesa=true]:has(dialog[open]) dialog:not(#modoAcao):not(.room-access-dialog):not([open]),body[data-tema-mesa=true]:has(dialog[open]) dialog:not(#modoAcao):not(.room-access-dialog):not([open])::backdrop{transition-duration:0s}
+}}

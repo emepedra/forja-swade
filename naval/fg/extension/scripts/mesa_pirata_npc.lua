@@ -34,7 +34,7 @@ local function addSkills(node, sSkills)
 end
 
 -- No ruleset SavageWorlds o encontro fica em "combat", com os participantes em "actorlist".
-local function addToScene(node, sKey, sScene, sName, nCount)
+local function addToScene(node, sKey, sScene, sName, nCount, sFaction)
 	local nodeScene = find("combat", "mesapirata.cena", sScene);
 	if not nodeScene then
 		nodeScene = DB.createChild(DB.createNode("combat"));
@@ -51,7 +51,7 @@ local function addToScene(node, sKey, sScene, sName, nCount)
 	DB.setValue(nodeEntry, "forja", "string", sKey);
 	DB.setValue(nodeEntry, "name", "string", DB.getValue(node, "name", ""));
 	DB.setValue(nodeEntry, "count", "number", nCount);
-	DB.setValue(nodeEntry, "faction", "string", "foe");
+	DB.setValue(nodeEntry, "faction", "string", sFaction);
 	DB.setValue(nodeEntry, "link", "windowreference", "npc", DB.getPath(node));
 end
 
@@ -77,7 +77,8 @@ local function create(sKey, sScene, sName, nCount, sFields, sSkills)
 		end
 	end
 	addSkills(node, sSkills);
-	addToScene(node, sKey, sScene, sName, nCount);
+	local sFaction = (";" .. sFields .. ";"):find(";faction:string:friend;", 1, true) and "friend" or "foe";
+	addToScene(node, sKey, sScene, sName, nCount, sFaction);
 	DB.setValue(node, "mesapirata.pronto", "number", 1);
 	return true;
 end

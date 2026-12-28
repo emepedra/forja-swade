@@ -1,0 +1,82 @@
+/* Cabeçalho compacto somente em celular. Desktop não recebe este escopo. */
+@media(max-width:600px){
+ body[data-tema-mesa=true][data-mobile-header=true] .pirata-fullscreen-toolbar {
+   min-height:50px; height:auto; flex-wrap:nowrap; align-items:center; gap:4px; padding:3px max(6px,env(safe-area-inset-right)) 3px max(6px,env(safe-area-inset-left))!important
+ }
+ body[data-tema-mesa=true][data-mobile-header=true] .pirata-fullscreen-toolbar>.pirate-brand{
+  flex:0 0 auto;width:auto;max-width:90px;white-space:nowrap;font-size:0;margin:0 2px 0 0;line-height:1;text-shadow:none
+ }
+ body[data-tema-mesa=true][data-mobile-header=true] .pirata-fullscreen-toolbar>.pirate-brand::after{content:"Mesa Pirata";font:700 13px/1.1 Georgia,serif;color:#302214}
+ body[data-tema-mesa=true][data-mobile-header=true] .pirata-fullscreen-toolbar>.app-tabs{
+  display:flex!important; flex:1 1 0; min-width:0; flex-wrap:nowrap; gap:4px; overflow-x:auto; scrollbar-width:thin; padding:0
+ }
+ body[data-tema-mesa=true][data-mobile-header=true] .pirata-fullscreen-toolbar>.app-tabs>button,
+ body[data-tema-mesa=true][data-mobile-header=true] .pirata-fullscreen-toolbar>#toggleFiles{
+  flex:0 0 auto;min-width:44px;min-height:44px;font-size:12px;padding:6px 8px!important;line-height:1.1;margin:0
+ }
+ body[data-tema-mesa=true][data-mobile-header=true] .pirata-fullscreen-toolbar>.app-tabs>button[hidden]{display:none!important}
+ body[data-tema-mesa=true][data-mobile-header=true] #toggleFiles[aria-expanded=true]{color:#fff2d4;background:#15565a}
+ body[data-tema-mesa=true][data-mobile-header=true] .pirata-fullscreen-toolbar>#fileActions:not(.mobile-visible){display:none!important}
+ body[data-tema-mesa=true][data-mobile-header=true] .pirata-fullscreen-toolbar>#fileActions.mobile-visible {
+  position:fixed!important;z-index:90;inset:calc(var(--mesa-topo-altura,50px) + 4px) max(7px,env(safe-area-inset-right)) auto auto;
+  width:min(360px,calc(100vw - 14px));max-height:calc(100dvh - var(--mesa-topo-altura,50px) - 12px);overflow-y:auto;overscroll-behavior:contain;
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:6px;padding:9px;background:#f2ddb6;
+  border:2px solid #936f3d;border-radius:8px;box-shadow:0 5px 18px #49341f80
+ }
+ body[data-tema-mesa=true][data-mobile-header=true] .pirata-fullscreen-toolbar>#fileActions.mobile-visible>button{
+   display:block;min-height:44px;min-width:0;width:100%;padding:8px!important;font-size:13px;line-height:1.3;white-space:normal;overflow-wrap:anywhere;
+   color:#352617;background:#fae8c5;border:1px solid #88663c;box-shadow:none
+ }
+ body[data-tema-mesa=true][data-mobile-header=true] .pirata-fullscreen-toolbar>#fileActions.mobile-visible>button[hidden],
+ body[data-tema-mesa=true][data-mobile-header=true] .pirata-fullscreen-toolbar>#fileActions.mobile-visible #advancedFileActions{display:none!important}
+ body[data-tema-mesa=true][data-mobile-header=true] .pirata-fullscreen-toolbar>#fileActions.mobile-visible>button:focus-visible{outline:3px solid #15565a;outline-offset:2px}
+ body[data-tema-mesa=true][data-mobile-header=true] #criacao .ficha-arquivos-avancados,
+ body[data-tema-mesa=true][data-mobile-header=true] #emJogo .ficha-arquivos-avancados{display:none!important}
+ body[data-tema-mesa=true][data-mobile-header=true].criando #criacao {
+  display:grid;grid-template-columns: minmax(100px,1fr) minmax(0,2.1fr);grid-template-rows:auto auto minmax(0,1fr) auto;
+  grid-template-areas:"passos passos" "topo saldo" "corpo corpo" "rodape rodape"
+ }
+ body[data-tema-mesa=true][data-mobile-header=true] #criacao .criacao-passos{grid-area:passos;padding-block:3px;min-height:50px}
+ body[data-tema-mesa=true][data-mobile-header=true] #criacao .criacao-topo{
+  grid-area:topo;min-height:30px;min-width:0;padding:3px 6px!important;border-right:1px solid #ba985d;
+  display:flex;align-items:center;justify-content:flex-start
+ }
+ body[data-tema-mesa=true][data-mobile-header=true] #criacao .criacao-saldo{
+  grid-area:saldo;min-width:0;padding:3px 7px!important;min-height:30px;display:flex;align-items:center;flex-wrap:wrap;gap:3px 8px
+ }
+ body[data-tema-mesa=true][data-mobile-header=true] #criacao .criacao-saldo>div{flex:1 1 100px;min-width:0;font-size:12px;line-height:1.2}
+ body[data-tema-mesa=true][data-mobile-header=true] #criacao .criacao-saldo>div strong{font-size:15px}
+ body[data-tema-mesa=true][data-mobile-header=true] #criacao .criacao-saldo:empty{display:none}
+ body[data-tema-mesa=true][data-mobile-header=true] #criacao:has(.criacao-saldo:empty) .criacao-topo{grid-column:1/-1}
+ body[data-tema-mesa=true][data-mobile-header=true] #criacao .criacao-corpo{grid-area:corpo}
+ body[data-tema-mesa=true][data-mobile-header=true] #criacao .criacao-rodape{grid-area:rodape}
+ body[data-tema-mesa=true][data-mobile-header=true] #criacaoConta{font-size:12px;line-height:1.2;min-width:0;max-width:100%}
+ body[data-tema-mesa=true][data-mobile-header=true] #criacaoConta .ficha-conta{display:flex;align-items:center;flex-wrap:wrap;gap:4px;padding:0;margin:0;min-height:0;border:0;background:none;box-shadow:none}
+ body[data-tema-mesa=true][data-mobile-header=true] #criacaoConta .ficha-conta span[data-mobile-short]{font-size:0;line-height:1;display:inline-block}
+ body[data-tema-mesa=true][data-mobile-header=true] #criacaoConta .ficha-conta span[data-mobile-short]::after{content:attr(data-mobile-short);font-size:12px;line-height:1.2;color:#463420}
+ body[data-tema-mesa=true][data-mobile-header=true] #criacaoConta .ficha-conta button{min-height:44px;padding:5px 8px;font-size:12px}
+}
+/* Level Up pertence à ficha em jogo, não ao resumo de finalização.
+   O botão interno permanece no modo antigo em que não existe a ficha em jogo. */
+body.criando #forjaLevelUp, body #forjaLevelUp[hidden] {display:none!important;}
+#emJogo.ej-fiel .ej-level{min-height:44px;}
+@media(max-width:600px){
+ body[data-mobile-header=true] .pirata-fullscreen-toolbar>#fileActions.mobile-visible>#pirataFullscreen{max-width:none!important;min-width:0;width:100%;align-self:stretch;justify-self:stretch}
+ body[data-mobile-header=true].criando .pirata-fullscreen-toolbar>#fileActions #finalizeSheet{display:none!important}
+ #emJogo.ej-fiel .ej-level{font-size:16px}
+}
+/* Jogador: menu único também em tablet e desktop; Mestre desktop mantém o original. */
+@media(min-width:601px){
+ body[data-player-header=true] .pirata-fullscreen-toolbar{flex-wrap:nowrap;align-items:center}
+ body[data-player-header=true] .pirata-fullscreen-toolbar>.pirate-brand{width:auto;flex:none}
+ body[data-player-header=true] .pirata-fullscreen-toolbar>.app-tabs{flex:1 1 0;min-width:0;flex-wrap:nowrap;overflow-x:auto}
+ body[data-player-header=true] .pirata-fullscreen-toolbar>#fileActions:not(.mobile-visible){display:none!important}
+ body[data-player-header=true] .pirata-fullscreen-toolbar>#fileActions.mobile-visible{position:fixed!important;z-index:90;inset:calc(var(--mesa-topo-altura,54px) + 4px) 9px auto auto;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;width:min(420px,calc(100vw - 18px));max-height:calc(100dvh - var(--mesa-topo-altura,54px) - 12px);overflow:auto;overscroll-behavior:contain;align-content:start;padding:9px;background:#f2ddb6;border:2px solid #936f3d;border-radius:8px;box-shadow:0 5px 18px #49341f80}
+ body[data-player-header=true] #fileActions.mobile-visible>button{display:block;width:100%;min-width:0;min-height:44px;font-size:13px;line-height:1.3;white-space:normal;padding:8px!important;color:#352617;background:#fae8c5;border:1px solid #88663c;box-shadow:none}
+ body[data-player-header=true] #fileActions.mobile-visible>button[hidden],body[data-player-header=true] #fileActions.mobile-visible #advancedFileActions{display:none!important}
+ body[data-player-header=true] #fileActions.mobile-visible>button:focus-visible{outline:3px solid #15565a;outline-offset:2px}
+ body[data-player-header=true].criando #fileActions #finalizeSheet{display:none!important}
+ body[data-player-header=true] #fileActions #pirataFullscreen{max-width:none!important;min-width:0;width:100%;align-self:stretch;justify-self:stretch}
+}
+/* Evita segunda ação de envio visível no menu quando a ficha já tem o CTA contextual. */
+body.criando:has(#criacao .criacao-pronto) #fileActions #exportFG{display:none!important}

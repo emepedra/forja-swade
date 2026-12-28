@@ -22,7 +22,7 @@ const index=pathToFileURL(process.env.FORJA_TEST_INDEX||path.resolve(__dirname,'
    await key('Consultar ficha').click();await game.locator('summary').filter({hasText:'Equipamentos'}).click();
    assert.equal(await game.locator('.ej-consulta details[open]').count(),1);assert.equal(await game.locator('.ej-consulta input,.ej-consulta select').count(),0);
    await key('Voltar ao resumo').click();assert.equal(await game.locator('.ej-consulta').count(),0);
-   await key('Level up').click();const dial=p.locator('dialog.forja-level-up[open]');await dial.waitFor();
+   await p.locator('#toggleFiles').click();await p.locator('#fileActions #forjaLevelUp').click();const dial=p.locator('dialog.forja-level-up[open]');await dial.waitFor();
    await dial.getByRole('button',{name:/^Guardar progresso/}).click();await dial.getByRole('button',{name:'Revisar progresso'}).click();await dial.getByRole('button',{name:'Confirmar progresso'}).click();
    await p.waitForFunction(()=>S.advances===1);await dial.getByRole('button',{name:'Rever último progresso'}).click();await dial.getByRole('button',{name:'Desfazer último progresso'}).click();await p.waitForFunction(()=>S.advances===0);
    await dial.getByRole('button',{name:'Fechar'}).click();assert.equal(await p.evaluate(()=>S.currentWounds),1);

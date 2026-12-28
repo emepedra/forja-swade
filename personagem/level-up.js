@@ -24,10 +24,10 @@ function open({sheet,save,catalog,rules,boundaryRank='before',engine=ForjaProgre
   if(stage===0){
    const grid=make('div');grid.className='lu-grid';Object.entries(CT).forEach(([kind,name])=>{const b=btn(name,()=>{choice={kind};lastMessage='';changeStage(1)});b.append(make('small',HELP[kind]));grid.append(b)});body.append(grid);
    const last=s.advanceLog?.at(-1);
-   if(last){const undo=btn('Rever último progresso',()=>{choice={kind:'undo'};seen=JSON.stringify(last);lastMessage='';changeStage(2)});body.append(undo);}
+   if(last){const undo=btn('Rever último progresso',()=>{choice={kind:'undo'};seen=JSON.stringify([last,s.progressRevision||null]);lastMessage='';changeStage(2)});body.append(undo);}
   }else if(stage===1){
    const kind=choice.kind;body.append(make('p',HELP[kind]));
-   const feedback=make('p');feedback.setAttribute('role','status');const next=btn('Revisar progresso',()=>{const r=engine.preview(sheet(),choice);if(!r.ok){feedback.textContent=r.message;return;}seen=JSON.stringify([r.entry,r.notes]);lastMessage='';changeStage(2)},true);
+   const feedback=make('p');feedback.setAttribute('role','status');const next=btn('Revisar progresso',()=>{const r=engine.preview(sheet(),choice);if(!r.ok){feedback.textContent=r.message;return;}seen=JSON.stringify([r.entry,r.notes,sheet().progressRevision||null]);lastMessage='';changeStage(2)},true);
    function refresh(){const r=engine.preview(s,choice);feedback.textContent=r.ok?(r.entry.changes.map(c=>c.display).join(' · ')||r.entry.title):r.message;next.disabled=!r.ok;}
    function select(text,opts,val,fn){const lab=make('label',text);const el=make('select');el.setAttribute('aria-label',text);for(const [id,name] of [['','Selecione…'],...opts]){const opt=make('option',name);opt.value=id;el.append(opt);}el.value=val||'';el.onchange=()=>{fn(el.value);refresh()};lab.append(el);body.append(lab);return el;}
    const traits=items=>items.map(([id,name,value])=>[id,name+' ('+ForjaProgress.die(value)+')']);
@@ -52,7 +52,7 @@ function open({sheet,save,catalog,rules,boundaryRank='before',engine=ForjaProgre
    const confirm=btn(undo?'Desfazer último progresso':'Confirmar progresso',async()=>{
     if(busy)return;const live=sheet(),fresh=undo?engine.undo(live):engine.preview(live,choice);
     if(!fresh.ok){lastMessage=fresh.message;render();return;}
-    const actual=undo?JSON.stringify(live.advanceLog.at(-1)):JSON.stringify([fresh.entry,fresh.notes]);if(actual!==seen){seen=actual;lastMessage='A ficha mudou. Confira a nova prévia antes de confirmar.';render();return;}
+    const actual=undo?JSON.stringify([live.advanceLog.at(-1),live.progressRevision||null]):JSON.stringify([fresh.entry,fresh.notes,live.progressRevision||null]);if(actual!==seen){seen=actual;lastMessage='A ficha mudou. Confira a nova prévia antes de confirmar.';render();return;}
     busy=true;confirm.disabled=true;
     try{const applied=undo?fresh:engine.confirm(live,choice);if(!applied.ok)throw Error(applied.message);await save(applied.sheet,live);lastMessage=undo?'Último progresso desfeito.':'Progresso confirmado na ficha.';choice=null;changeStage(0);}
     catch(e){busy=false;lastMessage='Não foi possível salvar: '+e.message;render();}finally{busy=false;}

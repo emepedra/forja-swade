@@ -1,0 +1,492 @@
+/* Ajustes visuais Mesa Pirata — Parecer Neon 4 (camada modular reversível).
+   Carregado por último em naval/build.cjs. Não altera dados, cálculos, IDs,
+   eventos, header compacto mobile, trilhas, dados reais, Level Up, Modo Ação ou Iniciativa BG3. */
+
+/* 1. Barra superior e abas: 1 única aba ativa inequívoca e contraste AA (P2, R15, R21). */
+body[data-tema-mesa=true] .pirata-fullscreen-toolbar .app-tabs > button[role="tab"][aria-selected="false"] {
+  background: #f5e2bd;
+  color: #352617;
+  border: 1px solid #9d7944;
+  box-shadow: inset 0 1px 0 #fff3d2;
+  opacity: 1;
+}
+body[data-tema-mesa=true] .pirata-fullscreen-toolbar .app-tabs > button[role="tab"][aria-selected="true"] {
+  background: #15575a;
+  color: #fff2d4;
+  border: 2px solid #b58640;
+  box-shadow: inset 0 0 0 1px #dcb970;
+  opacity: 1;
+}
+@media (min-width: 601px) and (max-width: 820px) {
+  body[data-tema-mesa=true] .pirata-fullscreen-toolbar {
+    gap: 5px;
+    padding: 4px 8px !important;
+  }
+  body[data-tema-mesa=true] .pirata-fullscreen-toolbar > .pirate-brand {
+    font-size: 15px;
+    margin-right: 4px;
+  }
+  body[data-tema-mesa=true] .pirata-fullscreen-toolbar button {
+    padding: 5px 8px !important;
+    font-size: 13px;
+  }
+}
+
+/* 2. Painel do Mestre: placa de título, botões sem distorção, contenção de grade, selo e densidade (P1, P7, R1, R2, R3, R8, R9, R12, R15, R18, R21, R23). */
+#mestrePanel .ms-cabeca {
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border: 2px solid #9d713c;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px #1e100a55;
+  gap: 8px 14px;
+}
+#mestrePanel .ms-cabeca h1 {
+  background-image: none;
+  background-color: #f6e7c5;
+  border: 2px solid #966b38;
+  border-radius: 8px;
+  padding: 8px 22px;
+  color: #302214;
+  font: 700 clamp(20px, 2.2vw, 27px)/1.15 Georgia, serif;
+  text-shadow: none;
+  box-shadow: 0 1px 2px #39271633;
+}
+#mestrePanel .ms-fg {
+  background: #f5e2bd;
+  color: #4a351e;
+  border: 1px solid #936b38;
+  box-shadow: none;
+  font-size: 13px;
+  padding: 5px 11px;
+}
+#mestrePanel .ms-fg:not(.on)::before {
+  display: none;
+}
+#mestrePanel .ms-fg.on {
+  background: #145743;
+  color: #f6edd5;
+  border-color: #c29349;
+  box-shadow: none;
+}
+#mestrePanel .ms-fg.on::before {
+  background: #b6ef8b;
+  box-shadow: none;
+}
+#mestrePanel details.ms-fg-ajuda {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 13px;
+  color: #4b3822;
+}
+#mestrePanel details.ms-fg-ajuda > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  min-height: 36px;
+  padding: 2px 4px;
+  font-weight: 700;
+  color: #145058;
+  list-style: none;
+}
+#mestrePanel details.ms-fg-ajuda > summary::-webkit-details-marker {
+  display: none;
+}
+#mestrePanel details.ms-fg-ajuda > summary::after {
+  content: "";
+  width: 14px;
+  height: 14px;
+  flex: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23145058' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center/contain no-repeat;
+  transition: transform 150ms ease;
+}
+#mestrePanel details.ms-fg-ajuda[open] > summary::after {
+  transform: rotate(180deg);
+}
+#mestrePanel details.ms-fg-ajuda > p {
+  margin: 4px 0 2px;
+  padding: 6px 10px;
+  background: #f8ebd0;
+  border: 1px solid #b58d58;
+  border-radius: 6px;
+  color: #3a2a19;
+  line-height: 1.4;
+}
+#mestrePanel details.ms-fg-ajuda code {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 12px;
+  background: #ebd8b3;
+  padding: 1px 5px;
+  border-radius: 4px;
+  color: #2f2012;
+}
+
+/* Botões de ação rápida do Mestre: superfície limpa sem sprite esticado e Desfazer AA (P7b, R2, R15). */
+#mestrePanel .ms-acoes {
+  border: 2px solid #9b6f39;
+  border-radius: 10px;
+  padding: 8px;
+  gap: 8px;
+  box-shadow: 0 2px 6px #2b180e44;
+}
+#mestrePanel .ms-acoes button {
+  background-image: linear-gradient(180deg, #fcf1d9, #ebd5a6);
+  background-color: #f4e2bc;
+  background-size: auto;
+  background-position: center;
+  color: #302214;
+  border: 1px solid #8f6533;
+  border-radius: 7px;
+  min-height: 54px;
+  padding: 7px 8px;
+  gap: 6px;
+  text-shadow: none;
+  box-shadow: 0 1px 2px #3c261529;
+  font-size: 14px;
+}
+#mestrePanel .ms-acoes button svg {
+  color: #164c4d;
+  stroke-width: 2;
+}
+#mestrePanel .ms-acoes button:disabled,
+:is(#mestrePanel, #mestreJanela, #pirateAdmin) button:disabled {
+  opacity: 1;
+  filter: none;
+  background-image: none;
+  background-color: #e2d2b3;
+  color: #4e3d2a;
+  border-color: #9e845c;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+#mestrePanel .ms-acoes button:disabled svg {
+  color: #67523a;
+}
+
+/* Contenção da grade da Tripulação e redução de bordas redundantes (P1, R3, R23). */
+#mestrePanel .ms-navio {
+  position: relative;
+  z-index: 2;
+}
+#mestrePanel .ms-mesa {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  overflow-clip-margin: 4px;
+  padding: 10px;
+  border: 2px solid #85562c;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px #20140a55;
+}
+#mestrePanel .ms-mesa::before {
+  font: 700 21px/1.2 Georgia, serif;
+  padding: 2px 4px 8px;
+  border-bottom: 1px solid #a88252;
+}
+#mestrePanel .ms-card,
+#pirateAdmin .pirate-access-row {
+  border: 1px solid #9d7341;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px #1d100a2e;
+}
+#mestrePanel .ms-card.aberto {
+  border: 2px solid #145760;
+  box-shadow: 0 3px 8px #1d100a44;
+}
+#mestrePanel .ms-mesa > .ms-pc {
+  z-index: 0;
+}
+#mestrePanel .ms-mesa > .ms-pc.aberto {
+  z-index: 1;
+}
+
+/* R18: "Bem" discreto para não competir com Abalado/Ferido/Incapacitado. */
+#mestrePanel .ms-pc.ok .ms-selo {
+  background: transparent;
+  border-color: transparent;
+  color: #55402a;
+  font-weight: 600;
+  padding: 2px 4px;
+}
+
+/* R1: remover faixa lateral decorativa em .ms-libera; R8: nota compacta no Preparar. */
+#mestrePanel .ms-libera {
+  border-inline-start: 1px solid #9d7341;
+}
+#mestrePanel .ms-nota {
+  padding: 7px 11px;
+  font-size: 13px;
+  line-height: 1.4;
+  background: #f6e7c6;
+  border: 1px solid #b88f59;
+  color: #4d3922;
+}
+
+/* R12: tabular-nums em todos os contadores e valores numéricos do Mestre. */
+#mestrePanel :is(.ms-med b, .ms-rec b, .ms-passo output, .ms-fatos b) {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 621px) and (max-width: 900px) {
+  #mestrePanel .ms-acoes {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  #mestrePanel .ms-navio .ms-meds {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 16px;
+  }
+}
+@media (max-width: 620px) {
+  #mestrePanel .ms-cabeca {
+    padding: 8px;
+    gap: 6px 8px;
+  }
+  #mestrePanel .ms-cabeca h1 {
+    font-size: 20px;
+    padding: 7px 16px;
+  }
+  #mestrePanel .ms-acoes button {
+    min-height: 56px;
+    font-size: 13px;
+    padding: 6px 4px;
+  }
+  #mestrePanel .ms-mesa {
+    padding: 7px;
+    border-width: 2px;
+  }
+}
+
+/* 3. Ficha em Jogo: 1 único CTA primário (D-035/R15), Opções avançadas em card (P5),
+      accordions unificados (P6/R16), sem glifo ✥ (R4/R10) e tabular-nums (R12). */
+#emJogo.ej-fiel {
+  padding-bottom: max(56px, env(safe-area-inset-bottom));
+}
+#emJogo.ej-fiel .ej-hero,
+#emJogo.ej-fiel .ej-card {
+  border-width: 1px;
+  box-shadow: 0 2px 6px #4b301d55;
+  border-radius: 10px;
+}
+#emJogo.ej-fiel .ej-actions {
+  align-items: center;
+  gap: 8px;
+}
+#emJogo.ej-fiel .ej-actions button:not(.primary),
+#emJogo.ej-fiel .ej-actions button.ej-level {
+  background: linear-gradient(180deg, #fcf1d9, #ead3a4) !important;
+  color: #2f2114 !important;
+  border: 1px solid #8c6535 !important;
+  box-shadow: 0 1px 2px #3d261a2e, inset 0 1px 0 #fff7e2 !important;
+  font-family: Georgia, "Times New Roman", serif !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 7px;
+}
+#emJogo.ej-fiel .ej-actions button.primary {
+  background: #145058 !important;
+  background-image: linear-gradient(180deg, #19626b, #11454c) !important;
+  color: #fff4d6 !important;
+  border: 2px solid #9f7537 !important;
+  box-shadow: 0 2px 4px #291a1255, inset 0 0 0 1px #d7b16a !important;
+  font-family: Georgia, "Times New Roman", serif !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 7px;
+}
+
+/* P5: Opções avançadas dentro de card de pergaminho com contraste AA sobre madeira. */
+#emJogo.ej-fiel .ficha-arquivos-avancados {
+  background-color: #f4e5c8;
+  background-image: linear-gradient(180deg, #faf0d8, #eed9b0);
+  border: 1px solid #99713d;
+  border-radius: 10px;
+  padding: 6px 12px;
+  margin-top: 10px;
+  color: #302014;
+  box-shadow: 0 2px 5px #4b301d44;
+}
+#emJogo.ej-fiel .ficha-arquivos-avancados[open] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 10px;
+}
+#emJogo.ej-fiel .ficha-arquivos-avancados[open] > summary {
+  flex: 1 0 100%;
+}
+#emJogo.ej-fiel .ficha-arquivos-avancados > button {
+  min-height: 44px;
+  padding: 8px 12px;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  background: linear-gradient(180deg, #fcf1d9, #ead3a4);
+  color: #2f2114;
+  border: 1px solid #8c6535;
+  border-radius: 7px;
+}
+
+/* P6 / R16: componente único de accordion com chevron SVG padronizado em toda a Ficha em Jogo. */
+#emJogo.ej-fiel :is(.ej-fold, .ej-other-conditions, .ficha-arquivos-avancados) > summary {
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 6px 2px;
+  color: #302014;
+  font-weight: 700;
+  font-size: 17px;
+}
+#emJogo.ej-fiel :is(.ej-fold, .ej-other-conditions, .ficha-arquivos-avancados) > summary::-webkit-details-marker {
+  display: none;
+}
+#emJogo.ej-fiel :is(.ej-fold, .ej-other-conditions, .ficha-arquivos-avancados) > summary::after {
+  content: "";
+  width: 18px;
+  height: 18px;
+  flex: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23302014' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center/contain no-repeat;
+  transition: transform 150ms ease;
+}
+#emJogo.ej-fiel :is(.ej-fold, .ej-other-conditions, .ficha-arquivos-avancados)[open] > summary::after {
+  content: "";
+  transform: rotate(180deg);
+}
+
+/* R4 / R10: substituir ✥ decorativo em Atributos/Perícias por SVG limpo da mesma família. */
+#emJogo.ej-fiel .ej-attributes h3::before,
+#emJogo.ej-fiel .ej-skills h3::before {
+  content: "";
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  flex: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2315575a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpolygon points='16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+
+/* R12: números tabulares na Ficha em Jogo. */
+#emJogo.ej-fiel :is(.ej-resource > strong, .ej-stat strong, .ej-mini-list li strong, table td) {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 4. Modais centrais (#mestreJanela e .room-access-dialog): >= 100ms, contraste AA e sem recorte (P3, R3, R25). */
+#mestreJanela {
+  border: 2px solid #8b6837;
+  border-radius: 12px;
+  max-width: min(560px, calc(100vw - 20px));
+  padding: 18px;
+}
+#mestreJanela[open] {
+  animation: uiModalIn 120ms ease-out both;
+}
+#mestreJanela[open]::backdrop {
+  animation: uiModalBackdropIn 120ms ease-out both;
+}
+#mestreJanela h2 {
+  color: #302214;
+  font-size: 21px;
+  line-height: 1.2;
+}
+#mestreJanela .ms-campo {
+  color: #3a2a19;
+  font-weight: 600;
+}
+#mestreJanela :is(input[type="text"], input[type="number"], select, textarea) {
+  background: #fff9eb;
+  color: #302214;
+  border: 1px solid #76552b;
+  border-radius: 6px;
+}
+#mestreJanela [role="alert"]:not(:empty) {
+  color: #81231e;
+  background: #fff1e1;
+  border: 1px solid #a66d63;
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-weight: 600;
+}
+@media (max-width: 620px) {
+  #mestreJanela {
+    max-width: 100%;
+    padding: 16px 14px max(18px, env(safe-area-inset-bottom));
+  }
+}
+
+dialog.room-access-dialog[open] {
+  animation: uiModalIn 120ms ease-out both !important;
+}
+dialog.room-access-dialog[open]::backdrop {
+  animation: uiModalBackdropIn 120ms ease-out both !important;
+}
+dialog.room-access-dialog.ui-modal-closing {
+  opacity: 0;
+  transform: translateY(4px) scale(.985) !important;
+  transition: opacity 110ms ease-in, transform 110ms ease-in !important;
+  pointer-events: none;
+}
+dialog.room-access-dialog.ui-modal-closing::backdrop {
+  opacity: 0;
+  transition: opacity 110ms ease-in !important;
+}
+
+/* 5. Login / Perfis / Erro de senha (P9, R3, R15, R20). */
+#pirateLogin .room-access-master {
+  border-radius: 8px;
+}
+#pirateLogin #pirateLoginActions .room-profile-master {
+  background: linear-gradient(180deg, #f6e4be, #e4c992);
+  color: #2e2213;
+  border: 2px solid #845c2b;
+  border-radius: 6px;
+}
+#pirateLogin:has(#pirateLoginStatus:not(:empty)) .room-access-field input[type="password"] {
+  border: 2px solid #8f241c;
+  background: #fff6f2;
+}
+
+/* 6. Hover protegido para dispositivos com ponteiro (R17) e reduced-motion (R25). */
+@media (hover: none) {
+  :is(#mestrePanel, #mestreJanela, #pirateAdmin) button:hover:enabled {
+    filter: none;
+  }
+  #pirateLogin #pirateLoginActions button:not(:disabled):hover,
+  .room-access-dialog button:not(:disabled):hover {
+    box-shadow: none;
+  }
+}
+@media (hover: hover) {
+  #mestrePanel .ms-acoes button:hover:enabled,
+  #emJogo.ej-fiel .ej-actions button:not(.primary):hover:enabled,
+  #emJogo.ej-fiel .ficha-arquivos-avancados > button:hover:enabled,
+  #pirateLogin #pirateLoginActions .room-profile-master:hover:enabled {
+    border-color: #5e3e19;
+    filter: brightness(1.03);
+  }
+  #emJogo.ej-fiel .ej-actions button.primary:hover:enabled {
+    filter: brightness(1.06);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #mestrePanel details.ms-fg-ajuda > summary::after,
+  #emJogo.ej-fiel :is(.ej-fold, .ej-other-conditions, .ficha-arquivos-avancados) > summary::after {
+    transition: none !important;
+  }
+  #mestreJanela[open],
+  #mestreJanela[open]::backdrop,
+  dialog.room-access-dialog[open],
+  dialog.room-access-dialog[open]::backdrop,
+  dialog.room-access-dialog.ui-modal-closing,
+  dialog.room-access-dialog.ui-modal-closing::backdrop {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}

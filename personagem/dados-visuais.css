@@ -1,0 +1,12 @@
+/* Dado acompanhado do valor, sem trocar a semântica do botão nem a escala do toque. */
+.forja-dice-value{display:inline-flex!important;align-items:center;justify-content:center;gap:3px;white-space:normal}
+.forja-dice-icon{width:20px;height:20px;display:inline-block;flex:0 0 auto;object-fit:contain;vertical-align:middle}
+#criacao .criacao-contador{grid-template-columns:44px 60px 44px}
+#criacao .trilhas-ficha .trilha-dado{grid-template-columns:minmax(0,1fr) 30px 46px 30px}
+#criacao .trilhas-ficha .forja-dice-icon{width:14px;height:14px}
+#criacao .trilhas-painel .forja-dice-icon{width:18px;height:18px}
+#criacao .trilha-requisitos button.forja-dice-value{white-space:normal;overflow-wrap:anywhere;justify-content:center}
+#emJogo .ej-mini-list strong.forja-dice-value{min-width:55px}
+@media(max-width:800px){#criacao .trilhas-ficha .trilha-dado{grid-template-columns:minmax(0,1fr) 44px 48px 44px}}
+@media(max-width:600px){#criacao .criacao-contador{grid-template-columns:44px 54px 44px}#criacao .criacao-contador .forja-dice-icon{width:16px;height:16px}}
+#criacao h3.forja-dice-value{display:flex!important;justify-content:flex-start}

@@ -48,7 +48,7 @@ const cred=n=>JSON.stringify(customToken(n));
  await enter(S0,'beto');await S0.fill('#name','Beto Caolho');await S0.evaluate(()=>edit(()=>{S.attrs.Vigor=6;S.attrs.Agilidade=8;S.skills.Lutar=6;S.edges.ambidestro='free'}));
  const openExport=()=>S0.evaluate(()=>document.querySelector('#exportFG').click()),snap=(p,n)=>process.env.FOTOS&&p.screenshot({path:process.env.FOTOS+'/'+n+'.png'});
  await openExport();await S0.locator('#fgExportStatus').waitFor();await snap(S0,'exportar');
- await S0.getByText('Personagem confirmado pelo Fantasy Grounds',{exact:false}).waitFor();const boss=await page({viewport:{width:1280,height:900}});await enter(boss,'mestre');await boss.click('#fichasDaMesa');
+ await S0.getByText('Personagem confirmado pelo Fantasy Grounds',{exact:false}).waitFor();const boss=await page({viewport:{width:1280,height:900}});await enter(boss,'mestre');await boss.click('#toggleFiles');await boss.click('#fichasDaMesa');
  await until(()=>w.ids().length===3,'personagem criado no FG');const id=w.ids()[2];await until(()=>w.items(id,'edges')['edges/ambidestro']&&w.die(id,'vigor')==='d6'&&w.get(id,'toughness')===5,'ficha inteira no FG');await boss.getByText('No Fantasy Grounds',{exact:false}).first().waitFor();await snap(boss,'importada');console.log('PASS jogador envia e FG importa automaticamente sem confirmação do mestre');
  w.die(id,'smarts','d12');w.drop(id,'invlist','Mapa do Kraken');await S0.waitForFunction(()=>S.attrs['Astúcia']===12&&Object.keys(S.extras||{}).length===1);await S0.evaluate(()=>document.querySelector('#fichaDialog').close());await S0.click('#mobileSheet');await S0.getByText('Mapa do Kraken').waitFor();await snap(S0,'extras');
  await S0.evaluate(()=>edit(()=>{S.attrs['Força']=6}));await until(()=>w.die(id,'strength')==='d6','força no FG');w.set(id,2);await S0.waitForFunction(()=>S.currentWounds===2);console.log('PASS ficha inteira e recursos nos dois sentidos');
@@ -63,7 +63,13 @@ const cred=n=>JSON.stringify(customToken(n));
  // Modo acao: abre sozinho no combate, marca o alvo, rola e mostra o dano a rolar.
  {const pic=n=>snap(phone,n),A1='id-00001';w.weapon(A1,A1,'Sabre');w.weapon(A1,'id-00002','Pistola de pederneira');w.text(A1,'skills.id-00001.name','Fighting');w.text(A1,'skills.id-00001.forja','skills/Lutar');w.die(A1,'skills.id-00001.skill','d8');for(const k of ['agility','smarts','spirit','strength','vigor'])w.die(A1,k,'d6');
  await phone.evaluate(()=>document.activeElement?.blur());w.combatant('id-00001','Ana',{sheet:A1,side:'friend'});w.combatant('id-00002','Contrabandista');w.combatant('id-00003','Vulto',{vis:0});w.combatant('id-00004','Marujo');w.ctSet('id-00001','active',1);
- const box=phone.locator('#modoAcao');await box.waitFor();await box.getByText('Sua vez').waitFor();a.equal(await box.getByText('Vulto').count(),0);a.ok(await box.locator('.acao-rodape button').isDisabled());await pic('acao-inicio');
+ const box=phone.locator('#modoAcao');await box.waitFor();
+ // Com a iniciativa visível, a vez é indicada no cartão do próprio jogador.
+ const current=box.locator('.mp-initiative [aria-current=step]');
+ await current.locator('.mp-init-relation').filter({hasText:/^Você/}).waitFor();
+ a.equal(await current.locator('.mp-init-name').textContent(),'Ana');
+ a.equal(await current.locator('.mp-init-state').textContent(),'Agora');
+ a.equal(await box.getByText('Vulto').count(),0);a.ok(await box.locator('.acao-rodape button').isDisabled());await pic('acao-inicio');
  await box.getByRole('button',{name:/^Contrabandista/}).click();await until(()=>w.aims(A1)==='Contrabandista','alvo no FG');await box.getByText('Alvo marcado').waitFor();
  w.run(`TargetingManager.notifyClearTargets(ct['id-00001']);TargetingManager.notifyAddTarget(ct['id-00001'],order[4])`);await phone.waitForFunction(()=>/Marujo/.test(document.querySelector('.acao-alvo[aria-pressed=true]')?.textContent));console.log('PASS alvo nos dois sentidos');
  await box.getByRole('button',{name:/^Sabre/}).click();await box.getByRole('button',{name:/^Contrabandista/}).click();await box.getByRole('button',{name:'Rolar Sabre em Contrabandista'}).click();await until(()=>w.rolls()==='ataque:id-00001.weaponlist.id-00001>Contrabandista','ataque no FG: '+w.rolls());await box.getByText('Rolagem feita').waitFor();await pic('acao-rolou');

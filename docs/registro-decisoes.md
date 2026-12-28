@@ -15,7 +15,6 @@ Estado: **Decidida** (requisito aprovado, não necessariamente implementado); **
 | D-003 | 27/12 | Pedra: preparar duas variantes visuais; mestre controla a transição, preservando os dados da ficha. Detalhes narrativos fora deste registro. | P9 | Decidida, não declarada implementada | Histórico, 03–05 |
 | D-004 | 27/12 | Pedra: transição visual sincronizada, também apresentada na primeira abertura posterior para quem não acompanhou. Implementação técnica, acessibilidade e reconexão ainda a definir. | P9 | Decidida | Histórico, 04–05 |
 | D-005 | 27/12 | Pedra: painel de aventureiro com composição de materiais, organização vertical no celular e controles legíveis. Mockup é referência de estrutura, não aprovação de cada textura ou asset. | P9 | Decidida | Histórico, 06; [plano-modos-da-ficha.md](plano-modos-da-ficha.md) |
-| D-ACEITE-VISUAL-20261228 | 28/12/2026 | Pedra: direção de arte obrigatória no aceite de qualquer versão da ficha; comparar referências, responsividade, assets, legibilidade e funções. Bloquear falha ou verificação obrigatória pendente; somente Pedra autoriza exceção explícita e registrada. | P9/P2-P5/P10; todo merge/deploy da ficha | Decidida; não valida retroativamente versões | Pedido explícito de Pedra; [critérios obrigatórios de aceite visual](criterios-aceite-visual.md); Hist. 01–06; D-001–D-005/D-041 |
 | D-006 | 27/12 | Pedra: resumo em jogo, separado da criação. A proposta de apenas consultar sem rolar no celular foi substituída por D-007. | P4/P10 | Parcialmente substituída | Histórico, 07–08 |
 | D-007 | 28/12 | Pedra: nome **Modo Ação**; selecionar alvo e solicitar rolagens pelo site, executadas no Fantasy Grounds. Fonte dos cálculos e resultados é o FG. O site não deve reimplementar o motor. | P0/P10 | Decidida; núcleo publicado e testado; paridade ampliada pendente | Histórico, atualização 07–09; [auditoria-paridade-jogador-fg.md](auditoria-paridade-jogador-fg.md) |
 | D-008 | 27/12 | Pedra: priorizar integração de ferimentos antes de remodelar. Vínculo explícito, ferir/curar e sincronizar nos dois sentidos; preservar versões, sem sobrescrever ficha antiga. | P0/P1 | Decidida; teste real anterior | Histórico, 09; [ficha-sincronizada.md](ficha-sincronizada.md) |
@@ -77,36 +76,12 @@ Pedra solicitou retirar o login com Google da Mesa Pirata e usar links de autent
 ## D-035 - Exportação direta e arquivos avançados (28/12/2026)
 
 Pedra definiu os links de acesso como convites de confiança com papel/permissões; todos os convites de jogador desta versão autorizam enviar a própria ficha diretamente ao Fantasy Grounds conectado do mestre, sem aprovação manual intermediária. A ação principal da ficha deve ser **Exportar para Fantasy Grounds**. Importar ficha, salvar PDF e exportar JSON continuam disponíveis em **Opções avançadas**, recolhidas por padrão. Estado: decisão aprovada, implementação e verificação em andamento. Reutilizar o protocolo existente de importação, sem alegar sucesso antes da confirmação do FG; quando desconectado, informar como conectar. Não alterar a função de outros apps.
-## D-040 - Convites permanentes (28/12/2026; substituída por D-036)
 
-Pedra aprovou o emissor persistente de links. A implantação chegou à criação privada de uma função, sem invocação pública, sem regras novas, sem rewrite e sem convites publicados; a decisão foi substituída pela entrada por perfil antes de produzir acesso persistente. A infraestrutura técnica mínima pode ser reaproveitada.
+## D-F1-20261228
 
-## D-036 - Entrada por perfil em uma única mesa (28/12/2026)
+Pedido de Pedra via agy, implementação local por Codex em 28/12/2026. Integrar ROLL, MESTRE e NAVIO na 0.10.5. Para /ordens, decisão técnica de Codex implementada localmente após T-F1-RED. Aceitar sem efeito os dois hashes anteriores do mesmo vínculo e proteger cancelamentos pelo hash. Sem aprovação de publicação. Ver [handoff da Fase 1](fase1-merge-codex-20261228.md).
 
-Pedra substituiu o link pelo seletor de perfil: Mestre com senha obrigatória; lista pública mínima de perfis de jogadores, sem senha por padrão; Novo jogador registra o nome e entra; senha individual opcional configurável depois; reset pelo Mestre. Não há criação de salas nesta versão. A identidade do perfil permanece estável, o jogador mantém autorização de exportar a própria ficha, sem confirmação adicional. A proteção dos demais módulos Firebase foi autorizada explicitamente por Pedra: identidades da Mesa não acessam outros ramos; permissões dos demais usuários não mudam. Não publicar senha, hash, UID de mestre, conteúdo de manual ou dados reais.
+## Fase 2 visual (28/12/2026)
 
-## D-037 - Reset da Mesa Pirata e novo navio fictício (28/12/2026)
-
-Pedra pediu zerar os logins, fichas, progresso e dados anteriores somente da Mesa Pirata, preservando a estrutura/código/regras. Confirmou preservar o manual compartilhado e preencher um navio fictício completo. Reiniciar com acesso Mestre novo e sem perfis de jogadores. Outros aplicativos e recursos globais não entram no reset. Backup restrito antes de substituir os dados; apenas informações fictícias e estado técnico não secreto entram no Git.
-
-## D-038 - Criação guiada, cabeçalho compacto (28/12/2026)
-
-Pedra pediu remover o botão Abrir ficha completa da criação e compactar os cabeçalhos redundantes. O fluxo guiado é principal; a função interna e o retorno ficam para compatibilidade de estados legados. A versão visual fiel aos mockups históricos/fantásticos permanece separada até integração validada; manter cordas apenas entre pré-requisitos reais, nós e detalhes responsivos. Auditoria de frontend morto pelo Antigravity adiada por Pedra; não executar agora.
-
-## D-039 - Movimento nativo do Fantasy Grounds e extensão única (28/12/2026)
-
-Pedra autorizou testar posicionamento e movimento pela API nativa do FG, sem simular cliques. O ensaio físico confirmado coloca tokens e mede distância, não valida ainda paredes/deslocamento máximo nas regras. Solicita unificar extensão da ficha/combate e a POC de movimento; não confundir POC física com controle já integrado ao frontend. Resultado e integração serão registrados em frente separada.
-## D-031 — Roteamento de agentes por competência e saldo semanal (28/12/2026)
-
-Decisão de Pedra: avaliar e distribuir adequadamente as funções entre os agentes disponíveis na Íris. Se alguém estiver acima da barra esperada semanal de saldo, priorizar frentes adequadas para essa capacidade, a menos que a qualidade vá cair. Verificar o saldo real e a disponibilidade antes de decidir; não gastar por gastar nem sacrificar adequação, segurança ou qualidade. Evitar duplicidade e colisões de arquivos. Regra canônica em AGENTS.md.
-
-## D-041 - Visual náutico e retrato persistente (28/12/2026)
-
-Pedra solicitou publicar a identidade visual fiel às prévias, compactar cabeçalhos e adicionar/trocar retrato já na criação, com armazenamento no backend e recuperação ao entrar em outro aparelho. Fase histórica/fantástica controlada pela autorização real da mesa, não por botão de demonstração. Cordas ligam apenas pré-requisitos verdadeiros; o foco e as metas permanecem funcionais. A extensão única e a expansão ancorada dos cartões de Mestre permanecem em revisão separada. [Visual](visual-nautico-0.10.3.md) e [retrato](retrato-personagem.md).
-## D-042 — Acabamento visual 0.10.4 (28/12/2026)
-
-Autoridade: pedidos explícitos de Pedra para corrigir o login desktop, contraste e grade ancorada de Mestre; escopo de integração visual aprovado, preservando estética, funções e dados. Estado: publicado em 0.10.4, sem implantar novos achados da auditoria. Login centrado e AA, contrastes pontuais, grade Mestre inicialmente fechada em 3/2/1 colunas com ancoragem/FLIP 250 ms, modais legados com 100 ms e fechamento seguro. Fontes: [publicação 0.10.4](publicacao-0.10.4.md), [frente Agy](cli-agy-visual.md), T-033. A extensão FG 0.9.1 segue em outra frente.
-
-## D-043 — Alterar senha do Mestre no app (28/12/2026)
-
-Autoridade: pedido de Pedra para permitir troca da senha pelo próprio Mestre. Implementado/publicado em 0.10.4: autenticação owner, senha atual válida e confirmação da nova, backend com CAS e rate limit, alteração apenas do hash da própria conta Mestre pelo escritor técnico; nenhuma senha/UID real em logs ou Git. Sem reset de dados e sem ampliar permissões a jogadores ou outros apps. [Entrada por perfil](entrada-perfis-mesa-pirata.md), [publicação](publicacao-0.10.4.md), T-033.
+- **F2-1** · 28/12 · Pedra: decisões C1–C10 aprovadas (ficha, criação, menu e Level Up). Estado: Candidato, integrado localmente e não publicado. Fonte: plano de revisão visual e [handoff](fase2-visual-codex-claude-20261228.md).
+- **F2-2** · 28/12 · Proposta do implementador (Codex), aguarda Pedra: Mestre no computador usa o mesmo Menu dos jogadores.

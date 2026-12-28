@@ -52,7 +52,7 @@ const why=text=>make('p',{className:'criacao-motivo',textContent:text});
 
 function build(){
  shell=make('section',{id:'criacao',aria:{label:'Criação guiada'}},
-  make('div',{className:'criacao-topo'},make('div',{id:'criacaoConta'}),ForjaFicha.advancedFiles()),
+  make('div',{className:'criacao-topo'},make('div',{id:'criacaoConta'})),
   make('nav',{className:'criacao-passos',aria:{label:'Etapas da criação'}}),
   make('div',{className:'criacao-saldo',aria:{role:'status'}}),
   make('div',{className:'criacao-corpo'}),
@@ -84,10 +84,30 @@ function render(){
  if(account){if(on&&account.parentNode!==$('criacaoConta'))$('criacaoConta').append(...[account,extras].filter(Boolean));if(!on&&account.parentNode===$('criacaoConta'))document.querySelector('#sheetPanel .sheet-heading').after(...[account,extras].filter(Boolean))}
  shell.hidden=!on;if(!on)return;
  const f=document.activeElement,focus=shell.contains(f)&&f.dataset.k?{k:f.dataset.k,at:f.selectionStart}:null,body=part('corpo'),top=body.scrollTop;
+ // O resumo móvel recebe os próprios controles, preservando eventos e IDs.
+ const topo=part('topo'),saldo=part('saldo'),passos=part('passos');
+ if(body.contains(saldo)){passos.before(topo);passos.after(saldo)}
  if(ready)drawReady();else draw();
- if(moved){moved=false;body.scrollTop=0;part('passos').querySelector('[aria-current]')?.scrollIntoView({block:'nearest',inline:'center'});if(focus)body.querySelector('h2')?.focus({preventScroll:true});return}
- body.scrollTop=top;
+ const trilhas=body.querySelector('.trilhas-naval-layout');
+ if(trilhas&&matchMedia('(max-width: 800px)').matches){
+  const lateral=trilhas.querySelector('.trilhas-lateral-naval'),resumo=lateral.querySelector('.trilha-resumo');
+  const rotulo=resumo.querySelector('summary');
+  rotulo.textContent='Saldo';
+  rotulo.setAttribute('aria-label','Saldo e resumo do personagem');
+  rotulo.after(saldo,topo);
+  const busca=trilhas.querySelector('.trilhas-busca'),modo=body.querySelector('.trilhas-modo');
+  busca.querySelector('input').placeholder='Buscar';
+  resumo.before(busca,modo);
+ }
+ if(moved){moved=false;body.scrollTop=0;centrarEtapa();if(focus)body.querySelector('h2')?.focus({preventScroll:true});return}
+ centrarEtapa(); body.scrollTop=top;
  if(focus){const n=[...shell.querySelectorAll('[data-k]')].find(n=>n.dataset.k===focus.k);if(n){(n.disabled&&[...(n.parentNode?.querySelectorAll('button')||[])].find(b=>!b.disabled)||n).focus({preventScroll:true});if(focus.at!=null)try{n.setSelectionRange(focus.at,focus.at)}catch{}}}
+}
+
+// Mantem a etapa atual inteira na tela, mexendo so na rolagem do proprio stepper.
+function centrarEtapa(){
+ requestAnimationFrame(()=>{const nav=part('passos'),b=nav.querySelector('[aria-current]');if(!b)return;const a=b.getBoundingClientRect(),o=nav.getBoundingClientRect();
+  if(a.left<o.left+18||a.right>o.right-18)nav.scrollTo({left:nav.scrollLeft+a.left-o.left-(o.width-a.width)/2,behavior:'instant'})});
 }
 
 function draw(){
@@ -104,7 +124,7 @@ function draw(){
   now.id==='review'?null:notes(mine),now.draw(b,list)));
  const before=all[at-1],next=all[at+1];
  part('rodape').replaceChildren(...[before?button('voltar','Voltar',()=>go(before.id)):make('span'),make('small',{textContent:(at+1)+' de '+all.length}),
-  next?button('proximo','Próximo: '+next.name,()=>go(next.id),{className:'primary'}):S.campaignRules===false?button('exportar','Exportar para Fantasy Grounds',()=>ForjaFicha.exportFG(),{className:'primary'}):button('finalizar','Finalizar criação',()=>$('finalizeSheet').click(),{className:'primary'})]);
+  next?button('proximo','Próximo: '+next.name,()=>go(next.id),{className:'primary'}):S.campaignRules===false?button('exportar',ForjaFicha.exportLabel(),()=>ForjaFicha.exportFG(),{className:'primary'}):button('finalizar','Finalizar criação',()=>$('finalizeSheet').click(),{className:'primary'})]);
 }
 function notes(list){return [['error','Fora das regras'],['notice','Confira com o mestre']].map(([kind,title])=>{const l=list.filter(i=>i.severity===kind);return l.length?make('div',{className:'regras regras-'+kind},make('strong',{textContent:title}),make('ul',{},l.map(i=>make('li',{textContent:ForjaRegras.line(i)})))):null}).filter(Boolean)}
 
@@ -168,7 +188,7 @@ function drawHindrances(){
 function trait(kind,name,effect,tag,cost){
  const now=S[kind][name],next=now===0?4:now+2,min=baseTrait(kind,name),no=reasons({type:kind==='attrs'?'attribute':'skill',name,value:next}),money=no?.every(r=>BUDGET.includes(r.code));
  return make('article',{className:'criacao-cartao criacao-dado'},make('div',{},make('strong',{textContent:name}),tag?make('small',{textContent:' '+tag}):null,make('p',{textContent:effect}),kind==='skills'?manual('s',key(name),name):null),
-  make('div',{className:'criacao-contador'},button('menos-'+name,'−',()=>changeTrait(kind,name,-2),{disabled:now<=min,aria:{label:'Diminuir '+name}}),make('b',{textContent:die(now),aria:{label:now?die(now):'sem treino'}}),button('mais-'+name,'+',()=>changeTrait(kind,name,2),{disabled:!!no,aria:{label:'Aumentar '+name}}),
+  make('div',{className:'criacao-contador'},button('menos-'+name,'−',()=>changeTrait(kind,name,-2),{disabled:now<=min,aria:{label:'Diminuir '+name}}),ForjaDadosVisual.decorate(make('b',{textContent:die(now),aria:{label:now?die(now):'sem treino'}}),die(now)),button('mais-'+name,'+',()=>changeTrait(kind,name,2),{disabled:!!no,aria:{label:'Aumentar '+name}}),
    make('small',{className:no?'criacao-motivo':'',textContent:!no?cost(next):money?'Faltam pontos':''})),
   no&&!money?why(lines(no)):null);
 }
@@ -177,7 +197,7 @@ function drawAttributes(b){
 }
 function drawSkills(){
  return D.attrs.map(a=>{const list=D.skills.filter(s=>effectiveAttr(s)===a).sort((x,y)=>x.name.localeCompare(y.name,'pt-BR'));
-  return list.length?[make('h3',{textContent:a+' '+die(S.attrs[a])}),make('div',{className:'criacao-lista'},list.map(s=>trait('skills',s.name,s.effect,s.base?'básica':'',next=>'custa '+(next<=S.attrs[a]?1:2))))]:null}).filter(Boolean).flat();
+  return list.length?[ForjaDadosVisual.decorate(make('h3',{textContent:a+' '+die(S.attrs[a])}),die(S.attrs[a])),make('div',{className:'criacao-lista'},list.map(s=>trait('skills',s.name,s.effect,s.base?'básica':'',next=>'custa '+(next<=S.attrs[a]?1:2))))]:null}).filter(Boolean).flat();
 }
 
 // As mesmas vantagens em trilhas, por grupo, ou em uma lista so.
@@ -248,9 +268,9 @@ function drawReview(b,list){
 }
 function drawReady(){
  part('passos').replaceChildren();part('saldo').replaceChildren();
- part('corpo').replaceChildren(make('div',{className:'criacao-largura criacao-pronto'},make('h2',{textContent:'Personagem pronto'+(S.name?': '+S.name:''),tabIndex:-1}),make('p',{className:'criacao-ajuda',textContent:'Agora mande a ficha para o mestre importar no Fantasy Grounds.'}),
-  button('exportar','Exportar para Fantasy Grounds',()=>ForjaFicha.exportFG(),{className:'primary criacao-inteiro'}),stats()));
- part('rodape').replaceChildren(make('span'),button('ficha','Abrir a ficha',()=>{ready=null;render();renderGraph();fit()},{className:'primary'}));
+ part('corpo').replaceChildren(make('div',{className:'criacao-largura criacao-pronto'},make('h2',{textContent:'Personagem pronto'+(S.name?': '+S.name:''),tabIndex:-1}),make('p',{className:'criacao-ajuda',textContent:'Envie a ficha ao Fantasy Grounds pela ponte do mestre. Você também pode abrir sua ficha e enviar mais tarde.'}),
+  button('exportar',ForjaFicha.exportLabel(),()=>ForjaFicha.exportFG(),{className:'primary criacao-inteiro'}),stats()));
+ part('rodape').replaceChildren(make('span'),button('ficha','Abrir a ficha',()=>{ready=null;render();renderGraph();fit()}));
 }
 return {render,go,mode,active};
 })();

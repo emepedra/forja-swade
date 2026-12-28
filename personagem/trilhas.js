@@ -12,7 +12,7 @@ const GROUPS=[
  {cat:'antecedente',name:'Antecedentes',tracks:[3,1],themes:[
   ['Corpo e reflexos',{punho:'brutamontes musculoso furioso ambidestro',vida:'cura-rapida',pe:'ligeiro',raio:'rapido',olho:'prontidao'}],
   ['Sorte e magia',{estrela:'antecedente-arcano sorte impulso',escudo:'resistencia-arcana'}],
-  ['Presença e posses',{fala:'atraente carismatico famoso linguista',moeda:'rico aristocrata',escudo:'corajoso'}]]},
+  ['Presença e posses',{vida:'atraente',fala:'carismatico',estrela:'famoso',livro:'linguista',moeda:'rico aristocrata',escudo:'corajoso'}]]},
  {cat:'combate',name:'Combate',tracks:[1,1,1,1],skills:['Lutar','Atirar','Atletismo'],themes:[
   ['Corpo a corpo',{espada:'arma-predileta atacar-primeiro finta frenesi golpe-poderoso lutar-com-duas-armas varredura contra-ataque matador-de-gigantes impiedoso lutador-improvisador',punho:'artista-marcial brigao'}],
   ['Tiro',{mira:'atirador atirar-com-duas-armas disparo-rapido disparo-duplo rock-and-roll tiro-mortal'}],
@@ -109,20 +109,26 @@ function status(e){
  return ['',no.every(r=>BUDGET.includes(r.code))?'Faltam pontos':'Bloqueada',''];
 }
 
-function select(id,at){if(id[0]!=='#'&&!shows(group(),id)&&!group().guests.includes(id)){memory.grupo=edgeMap[id].cat;text='';remember()}reveal=false;sel=id;from=at||null;focusPanel=true;kit.render()}
+function select(id,at,showRoute=false){if(id[0]!=='#'&&!shows(group(),id)&&!group().guests.includes(id)){memory.grupo=edgeMap[id].cat;text='';remember()}if(showRoute)text='';reveal=showRoute;sel=id;from=at||null;focusPanel=true;kit.render()}
 function close(){const back=[from,'t-'+sel,'estagio-0'].filter(Boolean);sel=null;from=null;kit.render();for(const k of back){const n=document.querySelector('.trilhas [data-k="'+CSS.escape(k)+'"]');if(n?.checkVisibility()){n.focus({preventScroll:true});return}}}
 const set=(n,v)=>edit(()=>{S[kindOf(n)][n]=v});
 function icon(id){const s=document.createElementNS('http://www.w3.org/2000/svg','svg'),p=document.createElementNS(s.namespaceURI,'path');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');p.setAttribute('d',ICONS[styleOf(id).icon]);s.append(p);return s}
+// Um sinal vetorial por estado, sem depender de cor ou do glifo de um sistema.
+function stateIcon(state){
+ const paths={lock:'M7 11V7a5 5 0 0 1 10 0v4M5 11h14v11H5zM12 15v3',check:'M5 12l4 4L19 6',plus:'M12 5v14M5 12h14'};
+ const s=svgEl('svg',{class:'trilha-sinal-'+state,viewBox:'0 0 24 24','aria-hidden':'true',focusable:'false'}),p=svgEl('path',{d:paths[state],fill:'none','stroke-linecap':'round','stroke-linejoin':'round'});s.append(p);return s;
+}
 
 const pickGroup=g=>()=>{memory.grupo=g.cat;sel=null;from=null;remember();kit.render()};
 function tabs(){
  const {make,button}=kit;return make('div',{className:'trilhas-grupos',aria:{role:'group',label:'Grupo de vantagens'}},GROUPS.map(g=>{const b=button('grupo-'+g.cat,g.name,pickGroup(g),{aria:{pressed:String(g===group())}});b.dataset.grupo=g.cat;b.append(make('small'));return b}));
 }
 function node(e,style){
- const {make,button}=kit,[look,label,mark]=status(e),goal=memory.metas.includes(e.id),k='t-'+e.id;
- const b=button(k,'',()=>select(e.id,k),{className:'trilha-no '+look,aria:{label:e.name+'. '+label+(goal?'. Meta':''),current:String(sel===e.id)}});
- b.dataset.no=e.id;const req=goalPaths().ids.has(e.id)&&!goal;if(goal){b.dataset.meta='true';b.classList.add('trilha-meta')}if(req){b.dataset.requisitoMeta='true';b.classList.add('trilha-meta-requisito');b.setAttribute('aria-label',b.getAttribute('aria-label')+'. Requisito de uma meta')}if(style)b.style.gridArea=style;
- b.append(make('span',{className:'trilha-medalha'},icon(e.id),goal||mark?make('i',{textContent:goal?'★':mark,aria:{hidden:'true'}}):null),make('span',{className:'trilha-nome'},make('strong',{textContent:e.name}),make('small',{textContent:label}),edgeMap[e.id].cat===group().cat||e.id===group().gate?null:make('small',{className:'trilha-origem',textContent:'de '+groupOf(e.id).name})));
+ const {make,button}=kit,[look,label]=status(e),goal=memory.metas.includes(e.id),k='t-'+e.id,req=goalPaths().ids.has(e.id)&&!goal,locked=look!=='tem'&&look!=='pode',state=locked?'bloqueada':look==='tem'?'escolhida':'disponivel';
+ const b=button(k,'',()=>select(e.id,k),{className:'trilha-no '+look,aria:{label:e.name+'. '+(locked?'Bloqueada. ':'')+label+(goal?'. Meta':req?'. Requisito de uma meta':''),current:String(sel===e.id)}});
+ b.dataset.no=e.id;b.dataset.estado=state;if(goal){b.dataset.meta='true';b.classList.add('trilha-meta')}if(req){b.dataset.requisitoMeta='true';b.classList.add('trilha-meta-requisito')}if(style)b.style.gridArea=style;
+ const signal=locked?'lock':look==='tem'?'check':'plus',tag=goal?'Meta':req?'Pré-requisito':'';
+ b.append(make('span',{className:'trilha-medalha'},icon(e.id),make('i',{className:'trilha-sinal',aria:{hidden:'true'}},stateIcon(signal))),make('span',{className:'trilha-nome'},make('strong',{textContent:e.name}),make('small',{className:'trilha-estado',textContent:label}),edgeMap[e.id].cat===group().cat||e.id===group().gate?null:make('small',{className:'trilha-origem',textContent:'de '+groupOf(e.id).name}),make('small',{className:'trilha-etiqueta-meta',textContent:tag,aria:tag?{}:{hidden:'true'}})));
  return b;
 }
 const wants=n=>goalPaths().traits.has(n);
@@ -133,7 +139,7 @@ function stepper(n,detail=false){
  const light=on=>()=>{for(const x of document.querySelectorAll('.trilha-no'))x.classList.toggle('brilha',on&&free.includes(x.dataset.no))};
  const plus=button('mais-'+n,'+',()=>changeTrait(k,n,2),{disabled:!!no,title:no?ForjaRegras.line(no[0]):'Custa '+price(n,up),aria:{label:'Aumentar '+n},onmouseenter:light(true),onmouseleave:light(false),onfocus:light(true),onblur:light(false)});
  const label=detail?make('span',{},(wanted?'★ ':'')+n):button('d-'+n,(wanted?'★ ':'')+n,()=>select('#'+n,'d-'+n),{className:'trilha-dado-titulo',aria:{label:'Requisitos de '+n}});if(wanted)label.dataset.requisitoMeta='true';if(free.length)label.append(make('small',{textContent:'+ libera '+free.length}));return make('div',{className:'trilha-dado'+(wanted?' quer':'')},label,
-  button('menos-'+n,'−',()=>changeTrait(k,n,-2),{disabled:v<=baseTrait(k,n),aria:{label:'Diminuir '+n}}),make('b',{textContent:die(v),aria:{label:v?die(v):'sem treino'}}),plus);
+  button('menos-'+n,'−',()=>changeTrait(k,n,-2),{disabled:v<=baseTrait(k,n),aria:{label:'Diminuir '+n}}),ForjaDadosVisual.decorate(make('b',{textContent:die(v),aria:{label:v?die(v):'sem treino'}}),die(v)),plus);
 }
 function sheet(){
  const {make,button}=kit,b=ForjaRegras.budget(),head=(t,left,of)=>make('h3',{},t,of==null?null:make('span',{},make('b',{textContent:left}),' de '+of+' pontos'));
@@ -173,7 +179,7 @@ function branch(e){
 }
 function stack(){
  const {make}=kit,g=group(),used=[...new Set([...D.attrs,...skillsOf(g)])],fan=e=>(g.kids[e.id]||[]).length>1;
- return [make('div',{className:'trilhas-dados'},used.map(n=>{const k='d-'+n,wanted=wants(n);const b=kit.button(k,n,()=>select('#'+n,k),{className:wanted?'quer':'',aria:{label:n+' '+(value(n)?die(value(n)):'sem treino')+(wanted?', falta para uma meta':'')}});b.append(make('b',{textContent:die(value(n))}));if(wanted)b.dataset.requisitoMeta='true';return b})),
+ return [make('div',{className:'trilhas-dados'},used.map(n=>{const k='d-'+n,wanted=wants(n);const b=kit.button(k,n,()=>select('#'+n,k),{className:wanted?'quer':'',aria:{label:n+' '+(value(n)?die(value(n)):'sem treino')+(wanted?', falta para uma meta':'')}});b.append(ForjaDadosVisual.decorate(make('b',{textContent:die(value(n))}),die(value(n))));if(wanted)b.dataset.requisitoMeta='true';return b})),
   memory.metas.length?make('div',{className:'trilhas-metas'},memory.metas.map(id=>{const e=edgeMap[id],miss=[rankOf(e)?ranks[rankOf(e)]:'',...needs(e).map(t=>t.replace(/\+$/,''))].filter(Boolean);return kit.button('meta-'+id,'★ '+e.name+(miss.length?' · falta '+miss.join(', '):' · já pode pegar'),()=>select(id,'meta-'+id))})):null,
   gate(g),ranks.map((r,i)=>{
    const families=g.families.filter(e=>rankOf(e)===i),alone=g.alone.filter(e=>rankOf(e)===i);if(!families.length&&!alone.length)return null;
@@ -189,15 +195,15 @@ function stack(){
 function requirement(e,term){
  const {make,button}=kit,rank=ranks.findIndex(r=>key(r)===key(term)),line=(ok,t,note,action)=>make('li',{className:ok?'ok':''},make('b',{textContent:ok?'✓':'✗',aria:{hidden:'true'}}),make('div',{},make('span',{textContent:t}),make('span',{className:'trilha-oculto',textContent:ok?' (cumprido)':' (falta)'}),note?make('small',{textContent:note}):null),action);
  if(rank>=0)return line(rank===0,term,rank?WHEN[rank]:'');
- const missing=prereqs({id:e.id,req:term}).need.filter(t=>!t.startsWith('Incompatível')),p=edgeIn(term),shown=p&&edgeMap[key(term)]?p.name:(term[0].toUpperCase()+term.slice(1)).replace(/\+$/,'');const alternatives=traitsIn(term),target=Number(term.match(/d(\d+)/)?.[1]);if(/\s+ou\s+/i.test(term)&&target&&alternatives.length>1){const choices=make('div',{className:'trilha-alternativas'},make('small',{textContent:'Uma destas alternativas (OU)'}),alternatives.map(n=>{const done=value(n)>=target,no=blocked(n,target);return button('alternativa-'+n,n+' '+die(target)+' ('+(done?'cumprido':die(value(n))+' atual')+')',()=>set(n,target),{disabled:done||!!no,className:done?'trilha-alternativa-ok':'',title:no?ForjaRegras.line(no[0]):''})}));return line(!missing.length,shown,'Basta uma alternativa.',choices)}if(/^qualquer um dentre/i.test(term)){const options=term.replace(/^qualquer um dentre\s+/i,'').split(/,\s*|\s+ou\s+/i).filter(Boolean),choice=make('div',{className:'trilha-alternativas-complicacoes'},make('small',{textContent:'Uma destas complicações (OU)'}),options.map(n=>{const id=key(n),ok=!!(S.hinds[id]||raceRules().hinds?.[id]);return make('span',{className:ok?'trilha-alternativa-ok':'',data:{alternativa:id},textContent:(ok?'✓ ':'○ ')+n.replace(/\.$/,'')})}),button('complicacoes','Escolher complicações',()=>kit.go('hindrances')));return line(!missing.length,shown,'',choice)}if(!missing.length)return line(true,shown);
- if(p&&!hasEdge(p.id))return line(false,shown,'',button('ver-'+p.id,'Ver '+p.name,()=>select(p.id,'t-'+p.id)));
+ const missing=prereqs({id:e.id,req:term}).need.filter(t=>!t.startsWith('Incompatível')),p=edgeIn(term),shown=p&&edgeMap[key(term)]?p.name:(term[0].toUpperCase()+term.slice(1)).replace(/\+$/,'');const alternatives=traitsIn(term),target=Number(term.match(/d(\d+)/)?.[1]);if(/\s+ou\s+/i.test(term)&&target&&alternatives.length>1){const choices=make('div',{className:'trilha-alternativas'},make('small',{textContent:'Uma destas alternativas (OU)'}),alternatives.map(n=>{const done=value(n)>=target,no=blocked(n,target);return ForjaDadosVisual.decorate(button('alternativa-'+n,n+' '+die(target)+' ('+(done?'cumprido':die(value(n))+' atual')+')',()=>set(n,target),{disabled:done||!!no,className:done?'trilha-alternativa-ok':'',title:no?ForjaRegras.line(no[0]):''}),die(target))}));return line(!missing.length,shown,'Basta uma alternativa.',choices)}if(/^qualquer um dentre/i.test(term)){const options=term.replace(/^qualquer um dentre\s+/i,'').split(/,\s*|\s+ou\s+/i).filter(Boolean),choice=make('div',{className:'trilha-alternativas-complicacoes'},make('small',{textContent:'Uma destas complicações (OU)'}),options.map(n=>{const id=key(n),ok=!!(S.hinds[id]||raceRules().hinds?.[id]);return make('span',{className:ok?'trilha-alternativa-ok':'',data:{alternativa:id},textContent:(ok?'✓ ':'○ ')+n.replace(/\.$/,'')})}),button('complicacoes','Escolher complicações',()=>kit.go('hindrances')));return line(!missing.length,shown,'',choice)}if(!missing.length)return line(true,shown);
+ if(p&&!hasEdge(p.id))return line(false,shown,'',button('ver-'+p.id,'Ver '+p.name,()=>select(p.id,'t-'+p.id,true)));
  if(p?.id==='antecedente-arcano')return line(false,shown,S.arcane?'A origem escolhida é '+S.arcane+'.':'Falta escolher a origem.',button('origem','Escolher a origem',()=>kit.go('powers')));
  if(p&&/afetada/i.test(term))return line(false,shown,'Escolha a característica de '+p.name+' na ficha completa.');
  if(/^qualquer um dentre/i.test(term))return line(false,shown,'',button('complicacoes','Escolher complicações',()=>kit.go('hindrances')));
  const d=Number(term.match(/d(\d+)/)?.[1]),weapon=/arma escolhida/.test(term),names=weapon?[S.edgeOptions[e.id]?.weaponSkill].filter(Boolean):traitsIn(term);
  if(!d||!names.length||!missing[0].match(/d\d/))return line(false,shown,weapon?'Escolha a arma e a perícia abaixo.':'');
  const cost=n=>spend().left-spend(withDie(n,d)).left+spend(withDie(n,d)).as+spend(withDie(n,d)).sc,n=[...names].sort((a,b)=>!!blocked(a,d)-!!blocked(b,d)||cost(a)-cost(b))[0],no=blocked(n,d);
- return line(false,shown,n+' agora: '+(value(n)?die(value(n)):'sem treino')+(no?'. '+(no.every(r=>BUDGET.includes(r.code))?'Faltam pontos: custa '+price(n,d)+'.':ForjaRegras.line(no[0])):''),button('sobe-'+n,'Subir '+n+' para '+die(d)+' ('+price(n,d)+')',()=>set(n,d),{disabled:!!no}));
+ return line(false,shown,n+' agora: '+(value(n)?die(value(n)):'sem treino')+(no?'. '+(no.every(r=>BUDGET.includes(r.code))?'Faltam pontos: custa '+price(n,d)+'.':ForjaRegras.line(no[0])):''),ForjaDadosVisual.decorate(button('sobe-'+n,'Subir '+n+' para '+die(d)+' ('+price(n,d)+')',()=>set(n,d),{disabled:!!no}),die(d)));
 }
 function traitPanel(n){
  const {make}=kit,uses=group().edges.filter(e=>terms(e).some(t=>traitsIn(t).includes(n))),up=nextDie(n),no=blocked(n,up);
@@ -212,7 +218,7 @@ function edgePanel(e){
   e.id==='antecedente-arcano'?[make('h4',{textContent:'Abre caminho para'}),make('div',{className:'trilha-abre'},hasEdge(e.id)?button('origem','Escolher origem e poderes',()=>kit.go('powers'),{className:S.arcane?'':'primary'}):null,group().cat==='poder'?null:button('abre-poder','Vantagens de Poder',pickGroup(GROUPS.find(g=>g.cat==='poder'))))]:null,
   own||racial?null:make('p',{className:poor?'criacao-motivo':'criacao-ajuda',textContent:later?'Não entra na criação. Marque como meta para lembrar dela quando a ficha evoluir.':poor?'Faltam pontos: uma vantagem custa 2 de complicação.':b.free>b.usedfree?'Usa a sua vantagem gratuita.':'Custa 2 pontos de complicação. '+(b.left===1?'Resta 1.':'Restam '+Math.max(0,b.left)+'.')}),
   poor&&!terms(e).some(t=>/^qualquer um dentre/i.test(t))?button('complicacoes','Escolher complicações',()=>kit.go('hindrances')):null,kit.manual('e',e.id,e.name),
-  racial?null:make('div',{className:'trilha-acoes'},own?null:button('meta',goal?'Tirar da meta':'Marcar como meta',()=>{memory.metas=goal?memory.metas.filter(x=>x!==e.id):[...memory.metas,e.id];remember();kit.render()}),
+  racial?null:make('div',{className:'trilha-acoes'},own?null:button('meta',goal?'Tirar da meta':'Marcar como meta',()=>{memory.metas=goal?memory.metas.filter(x=>x!==e.id):[...memory.metas,e.id];remember();kit.render()},{className:!goal&&(later||no&&!weapon)?'primary':''}),
    later&&!own?null:button('escolher',own?'Tirar':'Escolher',()=>{
     // Um toque duplo em Escolher nao pode desfazer a escolha.
     if(own&&Date.now()-took<600)return;if(!own)took=Date.now();buy(e.id);remember();
@@ -245,19 +251,22 @@ function familiesNaval(g){
  const depth=(id,seen=new Set())=>{if(seen.has(id))return 0;seen.add(id);const ps=(parents[id]||[]).filter(p=>rankOf(edgeMap[p])===rankOf(edgeMap[id]));return ps.length?1+Math.max(...ps.map(p=>depth(p,new Set(seen)))):0};for(const part of families)part.sort((a,b)=>rankOf(a)-rankOf(b)||depth(a.id)-depth(b.id)||a.name.localeCompare(b.name,'pt-BR'));return {families,alone,links};
 }
 function rankRows(list){
- const {make}=kit;return ranks.map((r,i)=>{let nodes=list.filter(e=>rankOf(e)===i);return nodes.length?make('div',{className:'trilha-patamar'},make('h4',{textContent:r}),make('div',{className:'trilha-patamar-grade'},nodes.map(e=>node(e)))):null})
+ const {make}=kit;return ranks.map((r,i)=>{let nodes=list.filter(e=>rankOf(e)===i);return nodes.length?make('div',{className:'trilha-patamar',data:{patamar:String(i)}},make('h4',{textContent:r}),make('div',{className:'trilha-patamar-grade'},nodes.map(e=>node(e)))):null})
 }
 function ropeSvg(index){
  const svg=svgEl('svg',{class:'trilhas-cordas-naval','aria-hidden':'true','data-pattern':'trilhaCordaTextura'+index}),defs=svgEl('defs'),pattern=svgEl('pattern',{id:'trilhaCordaTextura'+index,patternUnits:'userSpaceOnUse',width:'9',height:'32'});
  const crop=svgEl('svg',{width:'9',height:'32',viewBox:'478 35 61 284',preserveAspectRatio:'none'}),img=svgEl('image',{href:'assets-gemini/C04-corda-canhamo-modular.png',width:'1024',height:'1024'});crop.append(img);pattern.append(crop);defs.append(pattern);svg.append(defs);return svg
 }
 function graphNaval(){
- const {make}=kit,g=group(),{families,alone,links}=familiesNaval(g),head=make('div',{className:'trilha-ribbon'},make('span',{textContent:'✦'}),make('h3',{textContent:g.name}),make('span',{textContent:'✦'})),desc=make('p',{className:'trilha-mapa-sub',textContent:g.edges.length+' vantagens · escolha uma para ver requisitos e evolução'});
- const graph=make('div',{className:'trilhas-quadro trilhas-quadro-naval'},head,desc,gate(g),
+ const {make,button}=kit,g=group(),{families,alone,links}=familiesNaval(g),head=make('div',{className:'trilha-ribbon'},make('h3',{textContent:g.name})),desc=make('p',{className:'trilha-mapa-sub',textContent:plural(g.edges.length,'vantagem','vantagens')});
+ const goRoute=()=>{const box=document.querySelector('.trilhas-naval-layout');if(!box)return;const q=box.querySelector('[data-k="busca-t"]');if(q?.value){q.value='';text='';applySearch(box,null)}requestAnimationFrame(()=>{const n=box.querySelector('.trilhas-quadro-naval [data-requisito-meta="true"]')||box.querySelector('.trilhas-quadro-naval [data-meta="true"]');if(n){n.scrollIntoView({block:'center',behavior:'auto'});n.focus({preventScroll:true})}})};
+ const route=button('ver-rota','Ver rota da meta',goRoute,{className:'trilha-ver-rota'});
+ const graph=make('div',{className:'trilhas-quadro trilhas-quadro-naval'},head,make('div',{className:'trilha-mapa-barra'},desc,route),gate(g),
   make('div',{className:'trilha-familias-naval'},families.map((part,index)=>{const first=part.find(e=>e.cat===g.cat)||part[0],family=make('section',{className:'trilha-familia-naval'},make('h4',{className:'trilha-familia-titulo',textContent:first.name}),ropeSvg(index),rankRows(part));family.dataset.lanes=String(Math.min(3,Math.max(...ranks.map((_,i)=>part.filter(e=>rankOf(e)===i).length))));family.dataset.ligas=JSON.stringify(links.filter(([a,b])=>part.some(e=>e.id===a)&&part.some(e=>e.id===b)));return family})),
   alone.length?make('section',{className:'trilha-familia-naval trilha-avulsas-naval'},make('h4',{className:'trilha-familia-titulo',textContent:'Vantagens independentes'}),rankRows(alone)):null,
   make('p',{className:'trilhas-nada criacao-ajuda',hidden:true,textContent:'Nada encontrado neste grupo.'}));
  for(const n of graph.querySelectorAll('[data-no]')){n.dataset.ropeIn=String(links.some(x=>x[1]===n.dataset.no));n.dataset.ropeOut=String(links.some(x=>x[0]===n.dataset.no))}
+ graph.dataset.rota=String(!!graph.querySelector('[data-meta="true"],[data-requisito-meta="true"]'));route.hidden=graph.dataset.rota!=='true';
  return graph
 }
 // Roteamento ortogonal em corredores de cartas: nenhuma corda atravessa outro nó, mesmo em leques densos.
@@ -278,6 +287,10 @@ function routeCorda(A,B,nodes,o){
 
 function positionsNaval(){
  const box=document.querySelector('.trilhas-quadro-naval');if(!box)return;const goals=goalPaths().ids;
+ // O painel sticky cabe na área rolável real do wizard, não na altura do viewport inteiro.
+ // O topo/rodapé podem mudar com a largura e a própria ficha.
+ const root=box.closest('.trilhas-naval-layout'),body=root?.closest('.criacao-corpo');
+ if(body?.clientHeight){const h=body.clientHeight+'px';if(root.style.getPropertyValue('--trilha-corpo-h')!==h)root.style.setProperty('--trilha-corpo-h',h)}
  for(const f of box.querySelectorAll('.trilha-familia-naval[data-ligas]')){
   const svg=f.querySelector('.trilhas-cordas-naval');if(!svg)continue;svg.querySelectorAll('path').forEach(p=>p.remove());const o=svg.getBoundingClientRect();
   for(const [a,b] of JSON.parse(f.dataset.ligas)){let A=f.querySelector('[data-no="'+CSS.escape(a)+'"]'),B=f.querySelector('[data-no="'+CSS.escape(b)+'"]');if(!A||!B||!A.getClientRects().length||!B.getClientRects().length)continue;
@@ -288,7 +301,7 @@ function positionsNaval(){
 }
 function renderNavalSoon(){cancelAnimationFrame(navalRaf);navalRaf=requestAnimationFrame(positionsNaval)}
 function detailNaval(){
- const {make,button}=kit,mobile=mobileLayout();if(!sel)return make('aside',{className:'trilhas-painel-fixo trilha-sem-detalhe'},make('h3',{textContent:'Detalhes da vantagem'}),make('div',{className:'trilha-contexto-arte'}),make('p',{className:'criacao-ajuda',textContent:'Toque em uma carta para conferir seus requisitos, escolher ou marcar como meta.'}),make('div',{className:'trilha-legenda'},make('p',{textContent:'★ Meta · dourado'}),make('p',{textContent:'◉ Requisito de meta · verde-azulado'}),make('p',{textContent:'Corda · dependência real'})));
+ const {make,button}=kit,mobile=mobileLayout();if(!sel)return make('aside',{className:'trilhas-painel-fixo trilha-sem-detalhe'},make('h3',{textContent:'Detalhes da vantagem'}),make('div',{className:'trilha-contexto-arte'}),make('p',{className:'criacao-ajuda',textContent:'Escolha uma carta para conferir requisitos ou marcar uma meta.'}),make('div',{className:'trilha-legenda'},make('p',{textContent:'Meta: carta marcada'}),make('p',{textContent:'Pré-requisito: caminho da meta'}),make('p',{textContent:'Corda: dependência real'})));
  const trait=sel[0]==='#'?sel.slice(1):null,name=trait||edgeMap[sel].name,shut=button('fechar','×',close,{className:'trilha-fechar',aria:{label:'Fechar detalhes'}}),body=make('aside',{className:'trilhas-painel'+(mobile?'':' trilhas-painel-fixo'),tabIndex:-1,aria:mobile?{label:name,role:'dialog',modal:'true'}:{label:name,role:'region'}},
   make('div',{className:'criacao-linha'},make('h3',{textContent:name}),shut),!trait?make('div',{className:'trilha-contexto-medalha'},icon(sel)):null,trait?traitPanel(trait):edgePanel(edgeMap[sel]));
  return mobile?[make('div',{className:'trilhas-veu',onclick:close}),body]:body
@@ -304,16 +317,16 @@ function applySearch(box,bar){
  for(const n of nodes){n.classList.toggle('apaga',!!q&&!keep.has(n.dataset.no));n.classList.toggle('contexto-busca',!!q&&keep.has(n.dataset.no)&&!hits.has(n.dataset.no))}
  for(const f of box.querySelectorAll('.trilha-familia-naval,.trilha-patamar'))f.hidden=!!q&&!f.querySelector('[data-no]:not(.apaga)');
  const none=box.querySelector('.trilhas-nada'),here=!q||group().edges.some(e=>matches(e,q));none.hidden=here;
- const select=box.querySelector('.trilha-seletor select');for(const o of select.options){const g=GROUPS.find(x=>x.cat===o.value),n=q?g.edges.filter(e=>matches(e,q)).length:g.edges.length;o.textContent=g.name+' · '+n+(q?' resultado(s)':' vantagens')}
+ const select=box.querySelector('.trilha-seletor select');for(const o of select.options){const g=GROUPS.find(x=>x.cat===o.value),n=q?g.edges.filter(e=>matches(e,q)).length:g.edges.length;o.textContent=g.name+(q||!mobileLayout()?' ('+n+')':'')}
  renderNavalSoon();
 }
 function draw(k){
  const held=!!document.querySelector('.trilhas')?.contains(document.activeElement);kit=k;goals();const {make}=kit,scroll=document.querySelector('.trilhas-painel')?.dataset.de===sel?document.querySelector('.trilhas-painel').scrollTop:0,side=document.querySelector('.trilhas-ficha')?.scrollTop||0;
- const summaryOpen=document.querySelector('.trilha-resumo')?.open;const box=make('div',{className:'trilhas trilhas-naval-layout'}),search=make('input',{type:'search',value:text,placeholder:'Buscar vantagem ou requisito',aria:{label:'Buscar vantagem ou requisito'},data:{k:'busca-t'},oninput:e=>{text=e.target.value;applySearch(box,null)}});
+ const summaryOpen=!mobileLayout()||!!document.querySelector('.trilha-resumo')?.open;const box=make('div',{className:'trilhas trilhas-naval-layout'}),search=make('input',{type:'search',value:text,placeholder:'Buscar vantagem ou requisito',aria:{label:'Buscar vantagem ou requisito'},data:{k:'busca-t'},oninput:e=>{text=e.target.value;applySearch(box,null)}});
  const map=make('div',{className:'trilhas-mapa trilhas-centro-naval'},make('div',{className:'trilhas-busca'},search),graphNaval());
  box.append(...[leftNaval(summaryOpen),map,detailNaval()].flat().filter(Boolean));applySearch(box,null);
  box.onkeydown=keys;const p=box.querySelector('.trilhas-painel');if(p)p.dataset.de=sel||'';
- queueMicrotask(()=>{if(reveal){reveal=false;box.querySelector('[data-no="'+CSS.escape(sel)+'"]')?.scrollIntoView({block:'nearest'})}if(p)p.scrollTop=scroll;const s=box.querySelector('.trilhas-ficha');if(s)s.scrollTop=side;if(focusPanel){focusPanel=false;if(mobileLayout())p?.querySelector('.trilha-fechar')?.focus({preventScroll:true})}else if(held&&document.activeElement===document.body)p?.focus({preventScroll:true});if(navalResize)navalResize.disconnect();navalResize=new ResizeObserver(renderNavalSoon);navalObserved=box;navalResize.observe(box);for(const f of box.querySelectorAll('.trilha-familia-naval'))navalResize.observe(f);renderNavalSoon()});
+ queueMicrotask(()=>{if(reveal){reveal=false;box.querySelector('[data-no="'+CSS.escape(sel)+'"]')?.scrollIntoView({block:'nearest'})}if(p)p.scrollTop=scroll;const s=box.querySelector('.trilhas-ficha');if(s)s.scrollTop=side;if(focusPanel){focusPanel=false;if(mobileLayout())p?.querySelector('.trilha-fechar')?.focus({preventScroll:true})}else if(held&&document.activeElement===document.body)p?.focus({preventScroll:true});if(navalResize)navalResize.disconnect();navalResize=new ResizeObserver(renderNavalSoon);navalObserved=box;navalResize.observe(box);const body=box.closest('.criacao-corpo');if(body)navalResize.observe(body);for(const f of box.querySelectorAll('.trilha-familia-naval'))navalResize.observe(f);renderNavalSoon()});
  return [box];
 }
 matchMedia('(max-width: 800px)').addEventListener('change',()=>{if(navalObserved?.isConnected)kit?.render()});

@@ -29,7 +29,7 @@ test('pedido HTTP até Lua, fila e retry preservam o turno e executam só uma ve
  await new Promise(r=>b.server.listen(0,'127.0.0.1',r));const port=b.server.address().port;
  t.after(()=>{b.server.close();b.server.closeAllConnections()});
  const post=(path,body)=>new Promise((ok,no)=>{let req=http.request({host:'127.0.0.1',port,path,method:'POST',agent:false,headers:{Host:'localhost:'+port,Origin:'http://localhost:'+port,'Content-Type':'application/json'}},r=>{r.resume();r.on('end',()=>ok(r.statusCode))});req.on('error',no);req.end(JSON.stringify(body))});
- let req;await new Promise(ok=>{req=http.get({host:'127.0.0.1',port,path:'/eventos',agent:false,headers:{Host:'localhost:'+port}},r=>{r.resume();ok()})});t.after(()=>req.destroy());await post('/vinculos',{links:[]});await post('/valores',{online:true,players:{}});
+ let req;await new Promise(ok=>{req=http.get({host:'127.0.0.1',port,path:'/eventos',agent:false,headers:{Host:'localhost:'+port}},r=>{r.resume();ok()})});t.after(()=>req.destroy());await post('/vinculos',{links:[{id:'id-1',uid:'u1',link:'abcdef12',from:'forja'},{id:'id-2',uid:'u2',link:'abcdef34',from:'forja'}]});await post('/valores',{online:true,players:{}});
  const w=mock(port);w.command('on');for(let i=0;i<4;i++)await w.turn();
  const q={sheet:'id-1',id:'123abdef',target:'-',kind:'t',item:'pass-3'};
  a.equal(await post('/acao',q),200);for(let i=0;i<4;i++)await w.turn();a.equal(w.get('id-1','mesapirata.acao'),'123abdef-ok');a.equal(w.eval('passed'),1);
