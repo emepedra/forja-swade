@@ -15,7 +15,7 @@ A lista de itens é de Pedra. Os marcados com ➕ são sugestões do Claude, ain
 
 ## Retomar aqui
 
-1. **P1 e P6** estão prontos no FG simulado. Falta o teste no FG real com Pedra. Quem está com o `index.html` aparece nos PRs abertos.
+1. **P1 e P6** estão prontos e testados no FG real em 28/12, na campanha de teste ([o que foi conferido](ficha-sincronizada.md#teste-no-fg-real)). Quem está com o `index.html` aparece nos PRs abertos.
 2. **P3**: a criação guiada e o verificador estão prontos ([regras-criacao.md](regras-criacao.md)). Falta alguém que nunca usou criar um personagem no celular.
 3. **P2** (regra de progresso) é o próximo item livre. Também não precisa do `index.html`.
 4. **P5a** (regras do navio) também está livre e começa em arquivo novo. **P5b** espera P5a e um teste com navio fictício no FG. As regras sem resposta usam os valores provisórios de P5.
@@ -27,13 +27,13 @@ Estados: livre, em andamento, esperando, em revisão, pronto. Quem está com o i
 | Item | O que entrega | Depende de | Toca `index.html`? | Prazo | Estado |
 |---|---|---|---|---|---|
 | **P0** | Ferimentos entre FG e ficha | nada | sim | 28/12 | na `mesa-pirata`; falta testar no FG real |
-| **P1** | Ficha inteira na conta e nas três vias | P0 | sim | 31/12 | pronto no FG simulado; falta testar no FG real |
+| **P1** | Ficha inteira na conta e nas três vias | P0 | sim | 31/12 | pronto e testado no FG real em 28/12 |
 | **P2** | Mecânica de level up | nada para a regra; P1 para ligar | só para ligar | regra 30/12, ligada 02/01 | livre |
 | **P3** | Verificador da criação e tela guiada | nada para o verificador; P1 para a tela | só para a tela | verificador 29/12, tela 01/01 | pronto; falta testar com um jogador |
 | **P4** | Tela em jogo, tela do mestre e tela de level up | P1, P2 | sim | 02/01 | livre |
 | **P5a** | Navio: regras do documento no site | nada para as regras; P1 para o painel | só pelo build | regras 31/12, painel 02/01 | livre |
 | **P5b** | Navio nas três vias, com o FG | P1, P5a, `docs/ficha-navio.md` | só pelo build | depois do ensaio | esperando |
-| **P6** | Export e importação no FG | P0, P1 | sim | 31/12 | pronto no FG simulado; falta testar no FG real |
+| **P6** | Export e importação no FG | P0, P1 | sim | 31/12 | pronto e testado no FG real em 28/12 |
 | **P7** ➕ | Pacote do mestre, publicação e contas | P0, P6 | não | 03 e 04/01 | livre |
 | **P8** ➕ | Ensaio geral | o que entrar até 02/01 | não | **05/01** | livre |
 | **P9** | Remodelagem visual | P1 a P6 | sim | depois | livre |
