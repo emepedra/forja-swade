@@ -99,6 +99,8 @@ test('a ponte recusa sites, outros endereços e vínculos repetidos',async t=>{
  const l={id:'id-1',uid:'u1',link:LINK,from:'fg'};a.equal(await m.link([l,{...l,id:'id-2',link:'bbbbbbbb'}]),400,'um jogador, uma ficha');a.equal(await m.link([{...l,from:'x'}]),400);
 });
 test('lê nomes acentuados e descarta linhas inválidas',()=>{
+ // O FG real escreve o zero negativo como "-0".
+ a.deepEqual(readSheets('id-1~-0.-0.4~~0~-0.0.4~41').map(s=>[s.cur.slice(0,3),s.base.slice(0,3)]),[[[0,0,4],[0,0,4]]]);
  a.deepEqual(readSheets('id-1~2~~0~x~'+Buffer.from('Zé').toString('hex')+',id-2~1~~0~x~5ae9,ruim,id-3~-1~~0~x~').map(s=>[s.name,s.cur[0],s.cur[1],s.base]),[['Zé',2,null,false],['Zé',1,null,false]]);
 });
 test('extensão só usa ASCII e só altera os recursos da tabela e o próprio registro',()=>{

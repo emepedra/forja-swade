@@ -1,6 +1,6 @@
 # Ponte com o Fantasy Grounds
 
-Junta a ficha inteira do Fantasy Grounds (FG) com a da Forja, nos dois sentidos, e cria no FG os personagens que os jogadores exportam. Extensão 0.4, ainda só para sala de teste e ainda não testada no FG real.
+Junta a ficha inteira do Fantasy Grounds (FG) com a da Forja, nos dois sentidos, e cria no FG os personagens que os jogadores exportam. Extensão 0.5, ainda só para sala de teste e ainda não testada no FG real.
 
 ## Como funciona
 
