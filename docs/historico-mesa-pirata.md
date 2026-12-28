@@ -6,7 +6,7 @@
 
 **27/12/2026 · Entrevista de direção de arte · Decisões 01 a 08 registradas**
 
-Pedra quer definir a experiência antes de alterar o site. A entrevista está pausada para testar a integração com o Fantasy Grounds. Leia a decisão 08 e o roteiro no fim. Faça uma pergunta por vez, em português, e espere a resposta. As decisões deste documento descrevem o que se pretende construir. A interface temática ainda não foi implementada.
+Pedra quer definir a experiência antes de alterar o site. A prova local passou. A entrevista está pausada para verificar o caminho até o celular. Leia a decisão 08 e o roteiro no fim. Faça uma pergunta por vez, em português, e espere a resposta. As decisões deste documento descrevem o que se pretende construir. A interface temática ainda não foi implementada.
 
 Para continuar em outra ferramenta, use a branch `mesa-pirata` de `emepedra/forja-swade`. Antes de editar, confira a versão mais recente deste arquivo e as mudanças de outras frentes. Acrescente as decisões com data e número, atualize o ponto de retomada e preserve a sequência das revisões. Quando uma escolha mudar, indique qual entrada ela substitui. Diferencie respostas de Pedra, sugestões das IAs e resultados testados.
 
@@ -89,8 +89,8 @@ A proposta aceita combina retrato em moldura de madeira, atributos em placas met
 
 ### O que foi conferido
 
-- A API Lua do FG oferece [DB.addHandler](https://fantasygroundsunity.atlassian.net/wiki/spaces/FGCP/pages/996644582/DB) para observar mudanças e [Interface.openURL](https://fantasygroundsunity.atlassian.net/wiki/spaces/FGCP/pages/996644632/Interface) para fazer requisições em segundo plano. Há [limitações para conexões iniciadas por aplicativos externos](https://www.fantasygrounds.com/forums/archive/index.php/t-85345.html). Ainda é preciso validar o comportamento da versão instalada numa sessão.
-- No módulo SWADE instalado, dentro de `SavageWorlds.pak`, o arquivo `scripts/manager_damagetype.lua` registra `main.wounds`. Em `scripts/manager_action_damage.lua`, linhas 644–685, o mestre aplica dano subtraindo ferimentos do valor atual. As linhas 782–795 mostram a atualização direta. Confirmar em jogo qual nó recebe a alteração para personagens vinculados ao rastreador de combate.
+- A API Lua do FG oferece [DB.addHandler](https://fantasygroundsunity.atlassian.net/wiki/spaces/FGCP/pages/996644582/DB) para observar mudanças e [Interface.openURL](https://fantasygroundsunity.atlassian.net/wiki/spaces/FGCP/pages/996644632/Interface) para fazer requisições em segundo plano. Há [limitações para conexões iniciadas por aplicativos externos](https://www.fantasygrounds.com/forums/archive/index.php/t-85345.html). A primeira prova funcionou com a extensão instalada na campanha descartável.
+- No módulo SWADE instalado, dentro de `SavageWorlds.pak`, o arquivo `scripts/manager_damagetype.lua` registra `main.wounds`. Em `scripts/manager_action_damage.lua`, linhas 644–685, o mestre aplica dano subtraindo ferimentos do valor atual. As linhas 782–795 mostram a atualização direta. A ficha escolhida foi observada em `charsheet`. O fluxo pelo rastreador de combate com absorção ainda requer teste específico.
 - A edição brasileira local de Savage Worlds Edição Aventura, transcrita por Pedra em Markdown, trata de dano, absorção e cura nas linhas 4134, 4220 e 4238. Uma rolagem de dano pode resultar em menos ferimentos após absorção. Usar o estado aplicado pelo FG, nunca calcular dano pelo texto do chat.
 - Em [index.html](../index.html), a ficha usa `S.currentWounds` positivo. A simulação em Chromium a 390 × 844 reproduziu a sequência abaixo injetando valores convertidos na ficha. O exportador `fantasyGroundsXml` gravou valores positivos. Verificar o sinal na importação real com ficha descartável antes de alterar a exportação.
 - Em [naval/panel.js](../naval/panel.js), `personalProjection` e `syncPersonal` enviam o estado local para o navio. Em [naval/sync.js](../naval/sync.js), o Firebase já recebe atualizações da sala. Isso ainda não sincroniza o FG com a ficha. Evitar que a cópia do celular sobrescreva a fonte do mestre.
@@ -111,6 +111,12 @@ A proposta aceita combina retrato em moldura de madeira, atributos em placas met
 3. Separar os resultados de simulação, teste no navegador, teste com a extensão carregada pelo mestre e teste em aparelho físico. A primeira prova local em endereço de loopback só atende o próprio computador.
 4. Para a etapa remota, avaliar uma ponte autenticada entre o FG e o Firebase, vinculando campanha, personagem e jogador por identificadores estáveis. Prever autorização, reconexão, ordem dos eventos e estados de incapacitação. Não embutir credenciais no site ou na extensão. Nada de publicar ou alterar campanhas reais durante a prova.
 
+### Resultado da prova local · 27/12/2026
+
+- **Teste real relatado por Pedra à Stella.** Em uma campanha vazia, o mestre habilitou a extensão, iniciou a ponte local e selecionou a ficha pelo comando `/mesapirata Personagem de Teste`. Aumentar e diminuir ferimentos no FG atualizou o contador em Ficha → Estatísticas no navegador do PC. A ficha não envia alterações ao FG. Essa direção única é intencional.
+- **Compatibilidade.** Com a declaração CoreRPG a extensão não aparecia. O pacote instalado passou a declarar `SavageWorlds`. Codex conferiu o XML e o Lua contra o pacote instalado e alinhou o fonte local. A extensão e a ponte ficam na cópia de testes separada. Este commit documenta o resultado.
+- **Teste independente do Codex.** Os cinco testes da ponte passaram. Com a API do FG simulada, o script Lua real enviou os cinco totais à ponte HTTP e a ficha da Forja exibiu 0, 1, 2, 1 e 0 ferimentos em Chromium a 390 × 844. Recarregar após o segundo ferimento preservou o valor. O teste não usou um iPhone.
+
 ### Ponto de retomada
 
-Pedra pediu a execução diretamente pela CLI do Claude Code para esta prova. O primeiro marco é verificar a entrega local e registrar o que funcionou. Antes de levar a integração ao celular real, confirmar que a extensão no FG do mestre detecta dano, absorção e cura no personagem correto.
+A segunda prova deve usar exclusivamente uma sala fictícia nova, autenticação Google e as permissões existentes. A função `permit` em [naval/panel.js](../naval/panel.js) prioriza a sala da campanha quando configurada, mesmo com outro convite na URL. Não usar o site da campanha como destino do teste. A ponte local deve comunicar apenas o total do próprio personagem fictício ao Firebase. Testar a leitura de volta e a exibição no iPhone. Sem alteração de regras, implantação, credenciais administrativas ou gravações na campanha.
