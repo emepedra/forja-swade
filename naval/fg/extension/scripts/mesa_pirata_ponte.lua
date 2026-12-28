@@ -294,6 +294,7 @@ local function start()
 	bWaiting = false;
 	aParts = {};
 	ask(nRun);
+	if MesaPirataMovimento then MesaPirataMovimento.start(); end
 end
 
 -- Sem resposta o FG nao avisa. Uma mudanca de recurso retoma a conversa parada.
@@ -343,6 +344,7 @@ function onCommand(sCommand, sParams)
 	elseif s == "off" then
 		bOn = false;
 		nRun = nRun + 1;
+		if MesaPirataMovimento then MesaPirataMovimento.stop(); end
 		say("Ponte desligada.");
 	elseif s == "campos" then
 		showFields();
@@ -365,6 +367,7 @@ end
 
 function onClose()
 	bOn = false;
+	if MesaPirataMovimento then MesaPirataMovimento.stop(); end
 	if Session.IsHost then
 		for _, tField in ipairs(FIELDS) do
 			if tField.path then
