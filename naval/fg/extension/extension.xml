@@ -2,7 +2,7 @@
 <root version="3.0">
 	<properties>
 		<name>Mesa Pirata - Ponte com a Forja</name>
-		<version>0.7</version>
+		<version>0.8</version>
 		<author>Mesa Pirata</author>
 		<description>So mestre. Junta a ficha do FG e a da Forja pela ponte aberta neste PC.</description>
 		<ruleset>
