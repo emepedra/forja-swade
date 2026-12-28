@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trilhas de Combate</title>
+<meta name="claude:search" content="Protótipo de criação de personagem de Savage Worlds com vantagens de combate em trilhas de nós. A pessoa sobe dados de atributo e perícia, toca nos nós para ver requisitos, escolhe vantagens e marca metas. No computador, os estágios ficam em colunas, com a ficha e os detalhes ao lado. Fundo azul-escuro com nós dourados, parecido com uma árvore de talentos de videogame.">
+<style>
+:root{color-scheme:dark;--bg:#0a1118;--panel:#111e29;--up:#1a2b38;--ink:#e9e5d6;--muted:#a9b7c0;--gold:#efc27c;--line:#345060;--green:#7dd7ae;--red:#f5a3a8}
+*{box-sizing:border-box;min-width:0}html{scroll-padding:150px 0 120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,"Segoe UI",sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.1;margin:0;color:var(--gold)}
+h1{font-size:28px}h2{font-size:23px}p{margin:0}
+header{padding:16px 16px 10px;max-width:1360px;margin:auto}
+header p{color:var(--muted);font-size:14px;margin-top:4px}
+#bar{position:sticky;top:0;z-index:5;background:var(--panel);border-block:1px solid var(--line)}
+#pts{display:flex;gap:4px 18px;flex-wrap:wrap;padding:8px 16px 0;max-width:1360px;margin:auto;font-size:14px;color:var(--muted)}
+#pts b{color:var(--gold);font-size:19px;font-variant-numeric:tabular-nums}
+#dados{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:8px 16px 10px;max-width:1360px;margin:auto}
+#dados button{min-height:48px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:3px 2px;line-height:1.2;font-size:13px;color:var(--muted)}
+#dados b{display:block;color:var(--ink);font-size:17px}#dados .quer{border:2px dashed var(--gold)}#dados [aria-pressed=true]{background:var(--up);border-color:var(--gold)}
+main{padding:0 12px 130px}
+.est{padding-top:22px}
+.est>summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:48px;cursor:pointer;border-bottom:1px solid var(--line);padding-bottom:8px}
+.est>summary::-webkit-details-marker{display:none}.est>summary span{color:var(--muted);font-size:14px;flex:1}
+.est>summary::after{content:"Abrir";border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:14px}.est[open]>summary::after{content:"Fechar"}
+.est h3{font:600 15px/1.3 system-ui,sans-serif;color:var(--ink);margin:18px 4px 10px}
+.g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 0}
+.fam{grid-column:span 2;display:grid;grid-template-columns:1fr 1fr;position:relative}
+.fam::before{content:"";position:absolute;top:29px;left:25%;right:25%;border-top:3px solid var(--line)}.fam.on::before{border-color:var(--gold)}
+.no{display:flex;flex-direction:column;align-items:center;gap:3px;padding:0 3px 4px;text-align:center;position:relative;border-radius:8px}
+.med{width:58px;height:58px;border-radius:50%;background:var(--bg);border:2px dashed #67818f;display:grid;place-items:center;position:relative;color:#9eacb6;flex:none}
+.med svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.no strong{font-size:13.5px;line-height:1.2;font-weight:600;margin-top:4px}.no small{font-size:13px;line-height:1.2;color:var(--muted)}
+.pode .med{border:3px solid var(--green);color:var(--ink);background:var(--up)}.pode small{color:var(--green)}
+.tem .med{border:3px solid var(--gold);background:var(--gold);color:#14212a}.tem small{color:var(--gold)}
+.fut .med{border:2px solid var(--line);color:#7d93a0}
+.no i{position:absolute;right:-7px;top:-5px;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#14212a;font:700 14px/24px system-ui;text-align:center}
+.no[aria-current=true]{background:var(--up)}.no[aria-current=true] .med{box-shadow:0 0 0 4px #fff3}
+#metas{display:flex;flex-wrap:wrap;gap:8px;padding-top:14px}#metas button{border:1px dashed var(--gold);border-radius:8px;padding:8px 12px;min-height:44px;text-align:left;font-size:14px}
+#veu{position:fixed;inset:0;background:#000a;z-index:8}
+aside{position:fixed;z-index:9;inset:auto 0 0;max-height:82%;overflow:auto;background:var(--panel);border-top:2px solid var(--gold);border-radius:16px 16px 0 0;padding:18px 16px max(18px,env(safe-area-inset-bottom))}
+aside .topo{display:flex;gap:12px;justify-content:space-between;align-items:start}aside .sub{color:var(--muted);font-size:14px;margin-top:4px}aside .ef{margin:12px 0}
+aside h3{font:600 15px/1.3 system-ui,sans-serif;color:var(--ink);margin:16px 0 4px}
+.x{width:44px;height:44px;border:1px solid var(--line)!important;border-radius:8px;flex:none;font-size:20px}
+ul{list-style:none;margin:0;padding:0}li{border-top:1px solid var(--line);padding:10px 0;display:grid;grid-template-columns:24px 1fr;gap:4px 8px}li>b{color:var(--red)}li.ok>b{color:var(--green)}li small{display:block;color:var(--muted);font-size:14px}li button{grid-column:2}
+.bt{border:1px solid var(--gold);border-radius:8px;min-height:46px;padding:8px 14px;color:var(--gold);font-weight:600}.bt.cheio{background:var(--gold);color:#14212a}.bt:disabled{border-color:var(--line);color:var(--muted);background:none;cursor:default}
+.acoes{display:flex;gap:10px;margin-top:14px;position:sticky;bottom:-18px;background:var(--panel);padding:10px 0}.acoes .bt{flex:1}
+.passo{display:grid;grid-template-columns:56px 1fr 56px;align-items:center;text-align:center;margin:16px 0}.passo b{font-size:34px;color:var(--gold)}.passo .bt{font-size:24px;padding:0}
+#aviso{position:fixed;z-index:12;left:12px;right:12px;top:12px;max-width:520px;margin:auto;background:var(--ink);color:#14212a;border-radius:10px;padding:10px 14px;display:flex;gap:12px;align-items:center}#aviso span{flex:1}#aviso button{font-weight:700;min-height:44px;text-decoration:underline}
+[hidden]{display:none!important}
+.rod{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-top:28px;color:var(--muted);font-size:14px}
+@media(min-width:600px){.g{grid-template-columns:repeat(6,minmax(0,1fr))}#dados{grid-template-columns:repeat(8,minmax(0,1fr))}main,header,#pts,#dados{padding-inline:24px}}
+.so-largo{display:none}
+@media(min-width:1000px){
+#bar,#veu,aside .x,#metas,.rod{display:none!important}.so-largo{display:block}
+body{height:100vh;display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden}
+header{width:100%;max-width:none;display:grid;grid-template-columns:auto minmax(0,1fr) 280px auto;gap:20px;align-items:center;padding:12px 24px;background:var(--panel);border-bottom:1px solid var(--line)}header p{margin:0;max-width:70ch;line-height:1.35}
+#busca{width:100%;height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:16px system-ui,sans-serif;padding:0 12px}#busca::placeholder{color:var(--muted)}
+#corpo{display:grid;grid-template-columns:236px minmax(0,1fr) 316px;min-height:0}
+#lado{overflow:auto;padding:16px;border-right:1px solid var(--line);background:var(--panel)}
+#lado h2{font-size:18px;display:flex;justify-content:space-between;align-items:baseline;margin:20px 0 6px}#lado h2:first-child{margin-top:0}#lado h2 span{white-space:nowrap;font:14px system-ui,sans-serif;color:var(--muted)}#lado h2 b{color:var(--ink);font-size:18px}
+.tr{display:grid;grid-template-columns:minmax(0,1fr) 32px 38px 32px;align-items:center;min-height:42px;border-top:1px solid var(--line);text-align:center}
+.tr>button:first-child{text-align:left;font-size:15px;line-height:1.15;min-height:40px;padding:0}.tr small{display:block;color:var(--green);font-size:13px}.tr.quer>button:first-child{color:var(--gold)}
+.tr .mm{height:32px;padding:0;border:1px solid var(--line);border-radius:6px;font-size:18px;line-height:1}.tr .mm:hover:not(:disabled){border-color:var(--gold);color:var(--gold)}.tr .mm:disabled{opacity:.35;cursor:default}.tr b{font-size:17px}
+.vaga{display:block;width:100%;text-align:left;min-height:40px;padding:8px 10px;margin-top:6px;border:1px dashed var(--line);border-radius:8px;color:var(--muted);font-size:14px}.vaga.cheia{border:1px solid var(--gold);color:var(--gold);font-weight:600}
+main{overflow:auto;scroll-padding:96px 0 90px;padding:0 20px 96px}
+#quadro{position:relative}#fios{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#fios path{fill:none;stroke:var(--line);stroke-width:2.5}#fios path.on{stroke:var(--gold)}#fios path.foco{stroke:var(--ink)}
+.cols{display:grid;grid-template-columns:1.12fr 1.12fr 1.06fr .9fr;column-gap:16px}
+.cab{position:sticky;top:0;z-index:3;background:var(--bg);padding:14px 0 8px;border-bottom:1px solid var(--line)}.cab h2{font-size:20px}.cab small{color:var(--muted);font-size:13px;display:block;line-height:1.3}
+.tema{font:600 15px/1.3 system-ui,sans-serif;color:var(--gold);margin:16px 0 6px}
+.faixa{grid-auto-rows:minmax(50px,auto);row-gap:4px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+#quadro .no{flex-direction:row;text-align:left;gap:9px;padding:3px 6px 3px 3px;z-index:1;border-radius:26px 10px 10px 26px;transition:opacity .15s}#quadro .no:hover{background:var(--up)}
+#quadro .med{width:42px;height:42px}#quadro .med svg{width:22px;height:22px}#quadro .no i{width:19px;height:19px;font-size:12px;line-height:19px;right:-6px;top:-4px}
+#quadro .no strong{margin:0;font-size:14px;line-height:1.15;display:block}#quadro .no small{display:block}
+#quadro .apaga{opacity:.22}#quadro .brilha{background:#7dd7ae2e;box-shadow:0 0 0 2px var(--green)}
+aside{position:static;max-height:none;border:0;border-left:1px solid var(--line);border-radius:0;padding:20px;z-index:1}aside .acoes{bottom:-20px}
+#aviso{top:auto;bottom:20px}
+}
+@media(min-width:1000px) and (max-width:1199px){#corpo{grid-template-columns:204px minmax(0,1fr) 250px}main{padding-inline:10px}.cols{column-gap:8px;grid-template-columns:1fr 1.06fr 1.06fr .9fr}#quadro .no{gap:7px;padding-right:2px}#quadro .med{width:36px;height:36px}#quadro .no strong{font-size:12.5px}header p{font-size:13px}#lado h2{font-size:16px}#lado h2 span{font-size:12.5px}#lado h2 b{font-size:16px}}
+@media(min-width:1600px){#corpo{grid-template-columns:270px minmax(0,1fr) 380px}main{padding-inline:36px}.cols{column-gap:44px}#quadro .med{width:46px;height:46px}#quadro .no strong{font-size:15.5px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><h1>Trilhas de Combate</h1><p>Protótipo separado da Forja, só com este grupo. Humano Novato, com 3 vantagens: a gratuita e duas pagas com complicações.</p><input class="so-largo" id="busca" type="search" placeholder="Buscar vantagem ou requisito" aria-label="Buscar vantagem ou requisito" autocomplete="off"><button class="bt so-largo" data-zera>Recomeçar</button></header>
+<div id="bar"><div id="pts" aria-live="polite"></div><div id="dados"></div></div>
+<div id="corpo"><section id="lado" class="so-largo" aria-label="Ficha"></section><main><div id="metas"></div><div id="trilhas"></div><div class="rod"><span>Vantagens e requisitos do catálogo da Forja.</span><button class="bt" id="zerar" data-zera>Recomeçar</button></div></main>
+<div id="veu" hidden></div><aside id="painel" aria-label="Detalhes" hidden></aside></div>
+<div id="aviso" role="status" hidden></div>
+<script>
+{
+const CAT=[
+{"id":"arma-predileta","name":"Arma Predileta","req":"Novato, perícia com a arma escolhida em d8+","effect":"Escolha uma arma e a perícia correspondente. Receba +1 no ataque com ela e +1 no Aparar quando preparada (se aplicável)."},
+{"id":"arma-predileta-aprimorada","name":"Arma Predileta Aprimorada","req":"Experiente, Arma Predileta","effect":"Melhora Arma Predileta: os bônus de ataque e Aparar tornam-se +2."},
+{"id":"artista-marcial","name":"Artista Marcial","req":"Novato, Lutar d6+","effect":"Combate desarmado: +1 em Lutar, ataques naturais e dano adicional d4 (ou um passo maior se já houver dado semelhante)."},
+{"id":"guerreiro-marcial","name":"Guerreiro Marcial","req":"Experiente, Artista Marcial","effect":"Melhora Artista Marcial: +2 em Lutar desarmado e aumenta o dado de dano desarmado."},
+{"id":"atacar-primeiro","name":"Atacar Primeiro","req":"Novato, Agilidade d8+","effect":"Uma vez por turno, quando alguém entra no alcance, você pode efetuar um ataque livre de Lutar."},
+{"id":"atacar-primeiro-aprimorado","name":"Atacar Primeiro Aprimorado","req":"Heroico, Atacar Primeiro","effect":"Atacar Primeiro pode reagir a até três inimigos entrando no alcance por turno."},
+{"id":"atirador","name":"Atirador","req":"Experiente, Atletismo d8+ ou Atirar d8+","effect":"Com ataque de Atirar ou arremesso, parado e com cadência 1, ignore até 2 pontos de penalidades especificadas ou some +1 na primeira rolagem."},
+{"id":"atirar-com-duas-armas","name":"Atirar com Duas Armas","req":"Novato, Agilidade d8+","effect":"Pode atacar com uma segunda arma a distância na outra mão sem o modificador por ação múltipla correspondente. Penalidades de mão inábil ainda podem importar."},
+{"id":"bloquear","name":"Bloquear","req":"Experiente, Lutar d8+","effect":"Some 1 ao Aparar e ignore um ponto do bônus de Agrupar dos adversários."},
+{"id":"bloquear-aprimorado","name":"Bloquear Aprimorado","req":"Veterano, Bloquear","effect":"Melhora Bloquear: +2 no Aparar; neutraliza até dois pontos de Agrupar."},
+{"id":"brigao","name":"Brigão","req":"Novato, Força d8+, Vigor d8+","effect":"Some 1 à Resistência. Punhos passam a causar Força+d4 ou aumentam um dado quando combinados a capacidades semelhantes."},
+{"id":"calculista","name":"Calculista","req":"Novato, Astúcia d8+","effect":"Quando a Carta de Ação vale 5 ou menos, ignore até dois pontos de penalidade em uma ação."},
+{"id":"contra-ataque","name":"Contra-Ataque","req":"Experiente, Lutar d8+","effect":"Uma vez por turno, responda com um ataque livre a inimigo que errou uma rolagem de Lutar contra você."},
+{"id":"contra-ataque-aprimorado","name":"Contra-Ataque Aprimorado","req":"Veterano, Contra-Ataque","effect":"Melhora Contra-Ataque: permite reagir a até três ataques falhos por turno."},
+{"id":"corredor","name":"Corredor","req":"Novato, Agilidade d8+, Atletismo d6+","effect":"Ignora terreno difícil e recebe +2 em Atletismo ao escalar e nas perseguições."},
+{"id":"disparo-rapido","name":"Disparo Rápido","req":"Experiente, Atirar d6+","effect":"Um ataque com Atirar por turno pode usar cadência de tiro um ponto maior."},
+{"id":"disparo-rapido-aprimorado","name":"Disparo Rápido Aprimorado","req":"Veterano, Disparo Rápido","effect":"Melhora Disparo Rápido: a cadência +1 pode beneficiar até dois ataques por turno."},
+{"id":"disparo-duplo","name":"Disparo Duplo","req":"Experiente, Atirar d6+","effect":"Em disparo com cadência 1, acrescente +1 ao ataque e ao dano."},
+{"id":"duro-de-matar","name":"Duro de Matar","req":"Novato, Espírito d8+","effect":"Não aplique penalidades por Ferimento a testes de Vigor para evitar Sangramento."},
+{"id":"muito-duro-de-matar","name":"Muito Duro de Matar","req":"Veterano, Duro de Matar","effect":"Se o herói morrer, o resultado de um dado pode permitir que sobreviva; consulte a condição exata no manual."},
+{"id":"esquiva","name":"Esquiva","req":"Experiente, Agilidade d8+","effect":"Ataques a distância contra você sofrem −2."},
+{"id":"esquiva-aprimorada","name":"Esquiva Aprimorada","req":"Experiente, Esquiva","effect":"Além de Esquiva, acrescente +2 ao total de Evasão."},
+{"id":"finta","name":"Finta","req":"Novato, Lutar d8+","effect":"Ao usar Lutar em um Desafio, pode fazer o adversário resistir com Astúcia em vez de Agilidade."},
+{"id":"focado","name":"Focado","req":"Experiente, Astúcia d8+","effect":"Saque uma carta de iniciativa extra em cada rodada de combate e escolha uma."},
+{"id":"extremamente-focado","name":"Extremamente Focado","req":"Experiente, Focado","effect":"Melhora Focado: saque duas cartas extras por rodada."},
+{"id":"frenesi","name":"Frenesi","req":"Experiente, Lutar d8+","effect":"Um ataque corpo a corpo por turno pode usar um segundo dado de Lutar."},
+{"id":"frenesi-aprimorado","name":"Frenesi Aprimorado","req":"Veterano, Frenesi","effect":"Melhora Frenesi: o segundo dado pode ser aplicado em dois ataques no turno."},
+{"id":"golpe-poderoso","name":"Golpe Poderoso","req":"Carta Selvagem, Novato, Lutar d8+","effect":"Se sacar Curinga, dobre o dano do primeiro ataque bem-sucedido de Lutar naquela rodada."},
+{"id":"impiedoso","name":"Impiedoso","req":"Experiente","effect":"Ao gastar um Bene para rerrolar dano, some +2."},
+{"id":"instinto-assassino","name":"Instinto Assassino","req":"Experiente","effect":"Uma rerrolagem sem custo em qualquer Desafio iniciado pelo herói."},
+{"id":"lutador-improvisador","name":"Lutador Improvisador","req":"Experiente, Astúcia d6+","effect":"Remove a penalidade de −2 por atacar com arma improvisada."},
+{"id":"lutar-com-duas-armas","name":"Lutar com Duas Armas","req":"Novato, Agilidade d8+","effect":"Pode atacar com uma segunda arma corpo a corpo na mão inábil sem a penalidade de ação múltipla correspondente."},
+{"id":"maos-firmes","name":"Mãos Firmes","req":"Novato, Agilidade d8+","effect":"Remove penalidade de plataforma instável e reduz para −1 a penalidade de correr."},
+{"id":"matador-de-gigantes","name":"Matador de Gigantes","req":"Veterano","effect":"Ataques contra criaturas de pelo menos três tamanhos acima causam +1d6 de dano."},
+{"id":"nervos-de-aco","name":"Nervos de Aço","req":"Novato, Vigor d8+","effect":"Ignore o primeiro nível de penalidade por Ferimento."},
+{"id":"nervos-de-aco-aprimorados","name":"Nervos de Aço Aprimorados","req":"Novato, Nervos de Aço","effect":"Melhora Nervos de Aço: ignore dois níveis de penalidades por Ferimento."},
+{"id":"pugilista","name":"Pugilista","req":"Experiente, Brigão","effect":"Eleva o dado adicional de dano desarmado em um passo e dá outro +1 de Resistência."},
+{"id":"queixo-de-ferro","name":"Queixo de Ferro","req":"Novato, Vigor d8+","effect":"Recebe +2 nos testes de Vigor ou Absorção relacionados à prevenção de nocaute."},
+{"id":"reflexos-de-combate","name":"Reflexos de Combate","req":"Experiente","effect":"Mais +2 em Espírito ao tentar sair de Abalado ou Atordoado."},
+{"id":"retirada","name":"Retirada","req":"Novato, Agilidade d8+","effect":"Ao sair do combate corpo a corpo, um inimigo adjacente não pode atacar livremente."},
+{"id":"retirada-aprimorada","name":"Retirada Aprimorada","req":"Experiente, Retirada","effect":"Melhora Retirada: até três adversários adjacentes deixam de atacar livremente."},
+{"id":"rock-and-roll","name":"Rock and Roll!","req":"Experiente, Atirar d8+","effect":"Parado, anula a penalidade de Recuo ao disparar com cadência 2 ou maior."},
+{"id":"tiro-mortal","name":"Tiro Mortal","req":"Carta Selvagem, Novato, Atletismo ou Atirar d8+","effect":"Se sacar Curinga, dobre o dano do primeiro ataque bem-sucedido de Atirar ou arremessar."},
+{"id":"varredura","name":"Varredura","req":"Novato, Força d8+, Lutar d8+","effect":"Uma vez por turno, Lutar com −2 para atingir os alvos ao alcance da arma, inclusive aliados."},
+{"id":"varredura-aprimorada","name":"Varredura Aprimorada","req":"Veterano, Varredura","effect":"Melhora Varredura: remove a penalidade de −2."}
+];
+const EST=['Novato','Experiente','Veterano','Heroico'],QUANDO=['','a partir do 4º progresso','a partir do 8º progresso','a partir do 12º progresso'];
+const ATR=['Agilidade','Astúcia','Espírito','Força','Vigor'],PER=['Lutar','Atirar','Atletismo'],D=[4,6,8,10,12];
+const IC={espada:'M20 3l1 1-1 5-9 8-4-4 8-9zM5 12l7 7M8 16l-5 5',mira:'M12 5a7 7 0 100 14 7 7 0 000-14zM12 2v6M12 16v6M2 12h6M16 12h6',escudo:'M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z',vida:'M12 20C5 15 3 12 3 8.500A4.500 4.500 0 0112 7a4.500 4.500 0 019 1.500C21 12 19 15 12 20z',pe:'M7 3v11l-3 3v3h16v-3l-7-3V3zM7 8h6',raio:'M13 2L5 14h6l-1 8 9-13h-7z',punho:'M6 11V7a2 2 0 014 0V5a2 2 0 014 0v2a2 2 0 014 0v7a6 6 0 01-6 6h-1a6 6 0 01-6-6v-1a2 2 0 013-2h4'};
+const TIPO={espada:'atacar-primeiro finta frenesi golpe-poderoso lutar-com-duas-armas varredura contra-ataque arma-predileta matador-de-gigantes impiedoso lutador-improvisador',mira:'atirador atirar-com-duas-armas disparo-rapido disparo-duplo rock-and-roll tiro-mortal',escudo:'bloquear esquiva',vida:'duro-de-matar nervos-de-aco queixo-de-ferro reflexos-de-combate',pe:'corredor maos-firmes retirada',raio:'calculista focado instinto-assassino',punho:'artista-marcial brigao'};
+const V={},NOME={};
+for(const e of CAT)NOME[e.name]=e.id;
+for(const e of CAT){
+ const n={...e,est:EST.findIndex(s=>e.req.includes(s)),req:[],pai:null};
+ for(let p of e.req.split(', ')){
+  p=p.trim();if(EST.includes(p)||p==='Carta Selvagem')continue;
+  if(NOME[p]){n.pai=NOME[p];continue}
+  if(p.startsWith('perícia com a arma')){n.req.push({alt:PER.map(x=>[x,8]),txt:'Perícia da arma escolhida em d8'});continue}
+  const d=+p.match(/d(\d+)/)[1],q=[...ATR,...PER].filter(x=>p.includes(x));n.req.push({alt:q.map(x=>[x,d]),txt:q.join(' ou ')+' d'+d})}
+ V[e.id]=n}
+const filho=id=>Object.values(V).find(v=>v.pai===id);
+const raiz=v=>v.pai?raiz(V[v.pai]):v;
+for(const v of Object.values(V))v.ic=Object.keys(TIPO).find(t=>TIPO[t].split(' ').includes(raiz(v).id))||'espada';
+const novo=()=>({a:Object.fromEntries(ATR.map(x=>[x,4])),p:{Lutar:0,Atirar:0,Atletismo:4},v:[],m:[],ab:[0]});
+const $=i=>document.getElementById(i),K='trilhas-combate-1',largo=matchMedia('(min-width:1000px)');
+let pegou=0,S=novo(),sel=null,volta=null,foco=null,tempo;
+const val=x=>S.a[x]??S.p[x],ehA=x=>ATR.includes(x);
+const custo=(x,de,ate,ag=S.a.Agilidade)=>{let c=0;for(let d=de?de+2:4;d<=ate;d+=2)c+=ehA(x)||d<=ag?1:2;return c};
+const livreA=()=>5-ATR.reduce((s,x)=>s+custo(x,4,S.a[x]),0),livreP=()=>12-PER.reduce((s,x)=>s+custo(x,x==='Atletismo'?4:0,S.p[x]),0);
+const dado=d=>d?'d'+d:'sem dado',atende=r=>r.alt.some(([x,d])=>val(x)>=d);
+const faltas=v=>v.req.filter(r=>!atende(r));
+const pts=n=>n+(n===1?' ponto':' pontos');
+function estado(v){
+ if(S.v.includes(v.id))return['tem','Escolhida','✓'];
+ if(v.est)return['fut',EST[v.est],''];
+ if(v.pai&&!S.v.includes(v.pai))return['','Depois de '+V[v.pai].name,''];
+ const f=faltas(v);if(f.length)return['','Falta '+(f.length>1?f.length+' dados':f[0].alt.length>1?'dado d'+f[0].alt[0][1]:f[0].txt),''];
+ return S.v.length<3?['pode','Pode pegar','+']:['','Sem vantagem livre','']}
+function no(v){const[c,t,b]=estado(v),m=S.m.includes(v.id);return`<button class="no ${c}" data-v="${v.id}" aria-current="${sel===v.id}" aria-label="${v.name}. ${t}${m?'. Meta':''}"><span class="med"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[v.ic]}"/></svg>${m||b?`<i aria-hidden="true">${m?'★':b}</i>`:''}</span><strong>${v.name}</strong><small>${t}</small></button>`}
+function desenha(){
+ const la=livreA(),lp=livreP(),devolveFoco=guardaFoco();
+ $('pts').innerHTML=`<span><b>${3-S.v.length}</b> de 3 vantagens</span><span><b>${la}</b> de atributo</span><span><b>${lp}</b> de perícia</span>`;
+ const quer=new Set(S.m.flatMap(i=>faltas(V[i]).flatMap(r=>r.alt.map(a=>a[0]))));
+ $('dados').innerHTML=[...ATR,...PER].map(x=>`<button data-d="${x}" class="${quer.has(x)?'quer':''}" aria-pressed="${sel==='#'+x}" aria-label="${x} ${dado(val(x))}${quer.has(x)?', falta para uma meta':''}">${x}<b>${val(x)?'d'+val(x):'–'}</b></button>`).join('');
+ $('metas').innerHTML=S.m.map(i=>{const v=V[i],f=[v.est?EST[v.est]:'',v.pai&&!S.v.includes(v.pai)?V[v.pai].name:'',...faltas(v).map(r=>r.txt)].filter(Boolean);return`<button data-v="${i}">★ Meta: <b>${v.name}</b><br>${f.length?'Falta: '+f.join(', '):'Já pode pegar'}</button>`}).join('');
+ if(largo.matches)mesa();else $('trilhas').innerHTML=EST.map((e,n)=>{
+  const rs=Object.values(V).filter(v=>!v.pai&&v.est===n),tr=rs.filter(v=>filho(v.id)),so=rs.filter(v=>!filho(v.id));if(!rs.length)return'';
+  return`<details class="est" data-e="${n}" ${S.ab.includes(n)?'open':''}><summary><h2>${e}</h2><span>${n?QUANDO[n]:'na criação'}</span></summary>${tr.length?`<h3>Trilhas</h3><div class="g">${tr.map(v=>`<div class="fam ${S.v.includes(v.id)?'on':''}">${no(v)}${no(filho(v.id))}</div>`).join('')}</div>`:''}${so.length?`<h3>Avulsas</h3><div class="g">${so.map(no).join('')}</div>`:''}</details>`}).join('');
+ painel();devolveFoco();try{localStorage.setItem(K,JSON.stringify(S))}catch{}
+ window.claude?.hot?.snapshot?.(()=>({S,sel,q}))}
+function linhaReq(r){
+ if(atende(r))return`<li class="ok"><b>✓</b><span>${r.txt}</span></li>`;
+ const[x,d]=r.alt.map(a=>[...a,custo(a[0],val(a[0]),a[1])]).sort((a,b)=>a[2]-b[2])[0],c=custo(x,val(x),d),l=ehA(x)?livreA():livreP();
+ return`<li><b>✗</b><span>${r.txt}<small>${x}: ${dado(val(x))} agora${!ehA(x)&&d>S.a.Agilidade?'. Acima de Agilidade, cada dado custa 2':''}</small></span><button class="bt" data-sobe="${x}:${d}" ${c>l?'disabled':''}>${c>l?`Subir ${x} custa ${pts(c)}; ${l===1?'resta':'restam'} ${l}`:`Subir ${x} para d${d} (${pts(c)})`}</button></li>`}
+function painel(){
+ const p=$('painel');p.hidden=!sel;$('veu').hidden=!sel;if(!sel)return;
+ if(sel[0]==='#'){const x=sel.slice(1),v=val(x),l=ehA(x)?livreA():livreP(),px=v?v+2:4,c=custo(x,v,px),us=Object.values(V).filter(n=>n.req.some(r=>r.alt.some(a=>a[0]===x))&&!n.pai),min=x==='Atletismo'||ehA(x)?4:0;
+  p.innerHTML=`<div class="topo"><div><h2>${x}</h2><p class="sub">${ehA(x)?'Atributo':'Perícia ligada a Agilidade'}</p></div><button class="x" data-x aria-label="Fechar">×</button></div><div class="passo"><button class="bt" data-muda="-1" aria-label="Diminuir ${x}" ${v<=min?'disabled':''}>−</button><b>${dado(v)}</b><button class="bt" data-muda="1" aria-label="Aumentar ${x}" ${v>=12||c>l?'disabled':''}>+</button></div><p>${v>=12?'Já está no máximo.':`Próximo dado: ${pts(c)}. ${l===1?'Resta':'Restam'} ${l}.`}</p>${x==='Agilidade'?'<p class="sub">Subir Agilidade antes das perícias deixa Lutar, Atirar e Atletismo mais baratos.</p>':''}${us.length?`<h3>Vantagens que pedem ${x}</h3><ul>${us.map(n=>{const ok=n.req.filter(r=>r.alt.some(a=>a[0]===x)).every(atende);return`<li class="${ok?'ok':''}"><b>${ok?'✓':'✗'}</b><span>${n.name}<small>${n.req.map(r=>r.txt).join(', ')}${n.est?', '+EST[n.est]:''}</small></span></li>`}).join('')}</ul>`:''}`;return}
+ const v=V[sel],f=filho(v.id),[c]=estado(v),tem=c==='tem',m=S.m.includes(v.id);
+ p.innerHTML=`<div class="topo"><div><h2>${v.name}</h2><p class="sub">${EST[v.est]}</p></div><button class="x" data-x aria-label="Fechar">×</button></div><p class="ef">${v.effect}</p><h3>Requisitos</h3><ul><li class="${v.est?'':'ok'}"><b>${v.est?'✗':'✓'}</b><span>${EST[v.est]}${v.est?`<small>${QUANDO[v.est]}</small>`:''}</span></li>${v.pai?`<li class="${S.v.includes(v.pai)?'ok':''}"><b>${S.v.includes(v.pai)?'✓':'✗'}</b><span>${V[v.pai].name}</span>${S.v.includes(v.pai)?'':`<button class="bt" data-v="${v.pai}">Ver ${V[v.pai].name}</button>`}</li>`:''}${v.req.map(linhaReq).join('')}</ul>${f?`<h3>Abre caminho para</h3><button class="bt" data-v="${f.id}">${f.name} (${EST[f.est]})</button>`:''}<div class="acoes">${tem?'<button class="bt" data-tira>Remover</button>':`<button class="bt" data-meta>${m?'Tirar da meta':'Marcar como meta'}</button><button class="bt cheio" data-pega ${c==='pode'?'':'disabled'}>Escolher</button>`}</div>`}
+function avisa(t,desf){clearTimeout(tempo);$('aviso').innerHTML=`<span>${t}</span>${desf?'<button data-desfaz>Desfazer</button>':''}`;$('aviso').hidden=false;tempo=setTimeout(()=>$('aviso').hidden=true,5000)}
+function muda(t,f){const antes=JSON.stringify(S);f();
+ const q=S.v.find(i=>faltas(V[i]).length||(V[i].pai&&!S.v.includes(V[i].pai)));
+ if(q){S=JSON.parse(antes);avisa(`${V[q].name} depende disso. Remova essa vantagem antes.`)}
+ else if(livreP()<0||livreA()<0){S=JSON.parse(antes);avisa('Assim faltariam pontos de perícia: acima de Agilidade, cada dado custa 2.')}
+ else{volta=antes;avisa(t,true)}desenha()}
+function abre(s,b){sel=s;foco=b?.dataset;desenha();$('painel').scrollTop=0;if(!largo.matches)$('painel').querySelector('.x').focus({preventScroll:true})}
+function fecha(){const f=foco;sel=null;desenha();if(f?.v)document.querySelector(`main [data-v="${f.v}"]`)?.focus({preventScroll:true});else if(f?.d)document.querySelector(`[data-d="${f.d}"]`)?.focus({preventScroll:true})}
+document.addEventListener('click',e=>{
+ if(e.target.id==='veu')return fecha();
+ const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
+ if('x'in d)fecha();
+ else if(d.v){abre(d.v,b)}
+ else if(d.d)abre('#'+d.d,b);
+ else if(d.sobe){const[x,n]=d.sobe.split(':');muda(`${x} subiu para d${n}.`,()=>{(ehA(x)?S.a:S.p)[x]=+n})}
+ else if(d.muda){const x=sel.slice(1),o=ehA(x)?S.a:S.p,n=d.muda>0?(o[x]?o[x]+2:4):o[x]===4?0:o[x]-2;muda(`${x}: ${dado(n)}.`,()=>{o[x]=n})}
+ else if('pega'in d){const v=V[sel];muda(`${v.name} escolhida.`,()=>{S.v.push(v.id);S.m=S.m.filter(i=>i!==v.id)});pegou=Date.now()}
+ else if('tira'in d){if(Date.now()-pegou<600)return;const v=V[sel];muda(`${v.name} removida.`,()=>{S.v=S.v.filter(i=>i!==v.id)})}
+ else if('meta'in d){const i=sel,t=S.m.includes(i);muda(t?'Meta removida.':`${V[i].name} virou meta.`,()=>{S.m=t?S.m.filter(x=>x!==i):[...S.m,i]})}
+ else if('desfaz'in d){if(volta){S=JSON.parse(volta);volta=null;$('aviso').hidden=true;desenha();if(largo.matches)(document.querySelector('#quadro [aria-current=true]')||document.querySelector('#lado [data-d]')).focus({preventScroll:true})}}
+ else if(d.passo){const[x,s]=d.passo.split(':');passo(x,+s)}
+ else if('zera'in d){sel=largo.matches?sel:null;muda('Personagem recomeçado.',()=>{S=novo()})}});
+$('trilhas').addEventListener('toggle',e=>{const n=+e.target.dataset.e;S.ab=S.ab.filter(x=>x!==n);if(e.target.open)S.ab.push(n);try{localStorage.setItem(K,JSON.stringify(S))}catch{}},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sel&&!largo.matches)fecha()});
+const serve=s=>{try{const l=S;S=s;const ok=[s.v,s.m,s.ab].every(Array.isArray)&&s.v.length<4&&[s.v,s.m].every(l=>new Set(l).size===l.length&&l.every(i=>Object.hasOwn(V,i)))&&ATR.every(x=>D.includes(s.a[x]))&&PER.every(x=>s.p[x]===0||D.includes(s.p[x]))&&livreA()>=0&&livreP()>=0&&s.v.every(i=>!V[i].est&&!faltas(V[i]).length&&(!V[i].pai||s.v.includes(V[i].pai)));S=l;return ok}catch{S=novo();return false}};
+// Tela larga: estágios em colunas, ficha à esquerda e detalhes à direita.
+const TEMAS=[['Corpo a corpo',['espada','punho']],['Tiro',['mira']],['Defesa e resistência',['escudo','vida']],['Movimento e reação',['pe','raio']]];
+// Cada família ocupa uma linha. As avulsas preenchem as casas vazias, sem ficar no caminho de um fio.
+function arruma(tipos){
+ const cheio=new Set(),pos=[],ok=(l,c)=>!cheio.has(l+':'+c),poe=(v,l,c)=>{cheio.add(l+':'+c);pos.push([v,l,c])};
+ const rs=Object.values(V).filter(v=>!v.pai&&tipos.includes(v.ic));
+ for(const v of rs.filter(v=>filho(v.id))){
+  const f=filho(v.id),a=v.est,b=f.est;
+  for(let l=1;;l++){
+   if(a===b){if(ok(l,a)&&ok(l+1,a)){poe(v,l,a);poe(f,l+1,a);break}continue}
+   let livre=true;for(let c=a;c<=b;c++)livre&&=ok(l,c);
+   if(livre){poe(v,l,a);for(let c=a+1;c<b;c++)cheio.add(l+':'+c);poe(f,l,b);break}}}
+ for(const v of rs.filter(v=>!filho(v.id)))for(let l=1;;l++)if(ok(l,v.est)){poe(v,l,v.est);break}
+ return pos.sort((x,y)=>x[1]-y[1]||x[2]-y[2])}
+const PLANO=TEMAS.map(([n,t])=>[n,arruma(t)]);
+let q='';
+const limpa=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const bate=v=>!q||limpa([v.name,EST[v.est],v.pai?V[v.pai].name:'',...v.req.map(r=>r.txt)].join(' ')).includes(limpa(q));
+const prox=x=>val(x)?val(x)+2:4;
+// Vantagens da criação que passam a ter os dados certos com mais um passo em x.
+function libera(x){
+ const o=ehA(x)?S.a:S.p,de=o[x];if(de>=12)return[];
+ const vs=Object.values(V).filter(v=>!v.est&&!S.v.includes(v.id)&&(!v.pai||S.v.includes(v.pai))&&faltas(v).length);
+ o[x]=prox(x);const l=vs.filter(v=>!faltas(v).length).map(v=>v.id);o[x]=de;return l}
+function linhaDado(x){
+ const v=val(x),l=ehA(x)?livreA():livreP(),c=custo(x,v,prox(x)),n=libera(x).length,min=ehA(x)||x==='Atletismo'?4:0;
+ const quer=S.m.some(i=>faltas(V[i]).some(r=>r.alt.some(a=>a[0]===x)));
+ return`<div class="tr ${quer?'quer':''}"><button data-d="${x}">${quer?'★ ':''}${x}${n&&c<=l?`<small>+ libera ${n}</small>`:''}</button><button class="mm" data-passo="${x}:-1" aria-label="Diminuir ${x}" ${v<=min?'disabled':''}>−</button><b>${v?'d'+v:'–'}</b><button class="mm" data-passo="${x}:1" aria-label="Aumentar ${x}, custa ${pts(c)}" title="${v<12?'Custa '+pts(c):'No máximo'}" ${v>=12||c>l?'disabled':''}>+</button></div>`}
+function mesa(){
+ const vagas=[0,1,2].map(i=>S.v[i]?`<button class="vaga cheia" data-v="${S.v[i]}">✓ ${V[S.v[i]].name}</button>`:'<div class="vaga">Vaga livre</div>').join('');
+ $('lado').innerHTML=`<h2>Vantagens <span><b>${3-S.v.length}</b> de 3 livres</span></h2>${vagas}<h2>Atributos <span><b>${livreA()}</b> de 5 pontos</span></h2>${ATR.map(linhaDado).join('')}<h2>Perícias <span><b>${livreP()}</b> de 12 pontos</span></h2>${PER.map(linhaDado).join('')}${S.m.length?`<h2>Metas</h2>${S.m.map(i=>`<button class="vaga" data-v="${i}">★ ${V[i].name}</button>`).join('')}`:''}`;
+ const casa=(v,l,c)=>no(v).replace('<button class="no ',`<button style="grid-area:${l}/${c+1}" class="no ${bate(v)?'':'apaga '}`).replace('<strong>','<span><strong>').replace('</small>','</small></span>');
+ $('trilhas').innerHTML=`<div id="quadro"><svg id="fios" aria-hidden="true"></svg><div class="cols cab">${EST.map((e,n)=>`<div><h2>${e}</h2><small>${n?QUANDO[n]:'na criação'}</small></div>`).join('')}</div>${PLANO.map(([n,ps])=>`<h3 class="tema">${n}</h3><div class="cols faixa">${ps.map(p=>casa(...p)).join('')}</div>`).join('')}</div>`;
+ fios()}
+// Fim do texto do nó, para o fio começar perto do nome.
+function fim(b){const r=document.createRange();return Math.max(...['strong','small'].map(s=>{r.selectNodeContents(b.querySelector(s));return r.getBoundingClientRect().right}))}
+function fios(){
+ const s=$('fios');if(!s)return;const o=s.getBoundingClientRect();
+ const m=i=>{const b=document.querySelector(`#quadro [data-v="${i}"]`),g=b.querySelector('.med').getBoundingClientRect();return{x:g.left-o.left,y:g.top+g.height/2-o.top,cx:g.left+g.width/2-o.left,b:g.bottom-o.top,t:g.top-o.top,f:fim(b)-o.left+8}};
+ s.innerHTML=Object.values(V).filter(v=>v.pai).map(v=>{const a=m(v.pai),b=m(v.id);return`<path data-liga="${v.pai} ${v.id}" class="${S.v.includes(v.pai)?'on':''} ${sel===v.id||sel===v.pai?'foco':''}" d="${v.est===V[v.pai].est?`M${a.cx} ${a.b}V${b.t}`:`M${a.f} ${a.y}H${b.x}`}"/>`}).join('')}
+function realca(ids){document.querySelectorAll('#quadro .no').forEach(n=>n.classList.toggle('brilha',ids.includes(n.dataset.v)))}
+function passo(x,s){
+ const o=ehA(x)?S.a:S.p,n=s>0?prox(x):o[x]===4?0:o[x]-2;
+ muda(`${x}: ${dado(n)}.`,()=>{o[x]=n});
+ if(document.querySelector(`#lado [data-passo="${x}:1"]:hover:enabled`))realca(libera(x))}
+// Redesenhar troca os botões; isto devolve o foco do teclado ao mesmo lugar.
+function guardaFoco(){
+ const b=document.activeElement;if(!largo.matches||b?.tagName!=='BUTTON')return()=>{};
+ const casa=['lado','trilhas','painel'].find(i=>$(i).contains(b));if(!casa)return()=>{};
+ const s='#'+casa+' '+Object.entries(b.dataset).map(([k,v])=>`[data-${k}="${v}"]`).join('')+':enabled',d=b.dataset,x=d.passo?.split(':')[0];
+ // Se o botão usado ficou desabilitado, o foco vai para o vizinho.
+ const outros=x?[`#lado [data-passo^="${x}:"]:enabled`,`#lado [data-d="${x}"]`]:d.muda?['#painel [data-muda]:enabled']:casa==='painel'?['#painel .acoes button:enabled']:['#quadro [aria-current=true]'];
+ return()=>[s,...outros].map(c=>document.querySelector(c)).find(Boolean)?.focus({preventScroll:true})}
+for(const[a,f]of[['mouseover',1],['focusin',1],['mouseout',0],['focusout',0]])$('lado').addEventListener(a,e=>{const b=e.target.closest?.('[data-passo$=":1"]');if(b)realca(f&&!b.disabled?libera(b.dataset.passo.split(':')[0]):[])});
+$('busca').addEventListener('input',e=>{q=e.target.value.trim();mesa();window.claude?.hot?.snapshot?.(()=>({S,sel,q}))});
+new ResizeObserver(fios).observe($('trilhas'));
+largo.addEventListener('change',()=>{sel=largo.matches?sel||'retirada':null;desenha()});
+document.addEventListener('keydown',e=>{
+ if(!largo.matches)return;
+ if(e.key==='/'&&e.target!==$('busca')){e.preventDefault();$('busca').focus();return}
+ if(e.key==='Escape'&&q){const devolve=guardaFoco();q=$('busca').value='';mesa();devolve();return}
+ const n=e.target.closest?.('#quadro .no');if(!n||!e.key.startsWith('Arrow'))return;
+ e.preventDefault();const r=n.getBoundingClientRect(),h=/Left|Right/.test(e.key),s=/Right|Down/.test(e.key)?1:-1;
+ const alvo=[...document.querySelectorAll('#quadro .no')].map(x=>{const b=x.getBoundingClientRect(),dx=b.left-r.left,dy=b.top-r.top;return[x,(h?dx:dy)*s,h?Math.abs(dy)*2:Math.abs(dx)*8]}).filter(x=>x[1]>8).sort((x,y)=>x[1]+x[2]-y[1]-y[2])[0]?.[0];
+ if(alvo){alvo.focus();sel=alvo.dataset.v;desenha();document.querySelector(`#quadro [data-v="${sel}"]`).scrollIntoView({block:'nearest'})}});
+
+const inicia=d=>{let g=d?.S;q=largo.matches&&d?.q||'';$('busca').value=q;try{g=g||JSON.parse(localStorage.getItem(K))}catch{}if(g&&serve(g))S=g;sel=d?.sel||(largo.matches?'retirada':null);desenha()};
+window.claude?.hot?.ready?window.claude.hot.ready(inicia):inicia(window.claude?.hot?.data);
+}
+</script></body></html>

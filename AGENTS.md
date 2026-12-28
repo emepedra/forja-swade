@@ -8,6 +8,7 @@ Instruções para Codex, Claude e Agy (Antigravity). Pedra alterna entre os trê
 2. Leia [docs/plano-mesa-pirata.md](docs/plano-mesa-pirata.md): ordem, estado e próximo passo de cada item.
 3. Veja os [pull requests abertos](https://github.com/emepedra/forja-swade/pulls). Cada um reserva um item e os arquivos dele.
 4. Decisões de produto estão em [docs/historico-mesa-pirata.md](docs/historico-mesa-pirata.md). Leia o aviso no topo antes de citar qualquer trecho.
+5. Protótipos aprovados e referências de tela estão em [docs/prototipos/](docs/prototipos/LEIA-ME.md), com o que já virou código e o que ainda não.
 
 ## Como pegar e devolver um item
 
@@ -20,8 +21,10 @@ Instruções para Codex, Claude e Agy (Antigravity). Pedra alterna entre os trê
 ## Regras do código
 
 - Código novo vai em arquivo próprio, montado por `node naval/build.cjs`, como já é feito em `naval/`. No `index.html`, só o ponto de ligação.
-- Nunca edite à mão o que está entre os marcadores `NAVAL:CSS` e `NAVAL:JS` do `index.html`. Edite `naval/` e rode o build.
-- Rode `npm test` com Node 24. Mudança em `naval/database.rules.json` precisa de teste no emulador (`npm run emulators`).
+- Nunca edite à mão o que está entre os marcadores `NAVAL:CSS` e `NAVAL:JS` do `index.html`. Edite `naval/` ou `personagem/` e rode o build. `node naval/build.cjs --check` diz se o `index.html` está atrasado, e `npm test` também acusa.
+- Rode `npm test` com Node 24. Mudança em `naval/database.rules.json` precisa de teste no emulador (`npm run test:emulator`, com Java).
+- Mudança na ficha ou no FG: rode também `npm run test:ficha` e `npm run test:e2e`. Na criação: `npm run test:criacao` e `npm run test:trilhas`.
+- Para experimentar com o FG sem publicar, use `npm run ensaio`, explicado em [naval/fg/LEIA-ME.md](naval/fg/LEIA-ME.md).
 - Mudança de tela: confira em 390 × 844 e no computador.
 - Não troque o número da versão nos PRs. Ele muda uma vez, na publicação.
 
