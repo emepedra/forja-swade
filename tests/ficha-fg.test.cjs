@@ -87,3 +87,11 @@ test('abrir a ficha no FG refaz as contas e dá o mesmo número da Forja',lua,as
  await m.edit('inventory/'+SWORD,1);await m.settle();const sword=w.items(id,'weaponlist')['inventory/'+SWORD],at='weaponlist.'+sword+'.';a.equal(w.get(id,at+'carried'),2);
  w.put(id,at+'carried',1);await m.edit('inventory/'+SWORD,2);await m.settle();a.equal(w.get(id,at+'count'),2);a.equal(w.get(id,at+'carried'),1);
 });
+test('quem vira mago na mesa ganha origem, perícia que rola os poderes e pontos cheios; gastar não é desfeito',lua,async t=>{
+ const m=await game(t),{w,id}=m;m.flat=X.apply(m.flat,{arcane:'Magia','edges/antecedente-arcano':'paid','skills/Conjurar':8,'selectedPowers/raio':1});await m.work();await m.settle();
+ const ab='arcanebackgrounds.'+w.items(id,'arcanebackgrounds').arcano,read=k=>w.eval(`DB.getValue('charsheet.${id}','${ab}.${k}')`);
+ a.equal(read('name'),'Magic');a.equal(read('arcaneskill'),'Spellcasting');a.equal(w.get(id,ab+'.powerpoints'),10);a.ok(w.items(id,'skills')['skills/Conjurar']);
+ a.equal(w.eval(`DB.getValue('charsheet.${id}','powerlist.${w.items(id,'powerlist')['selectedPowers/raio']}.traittype')`),'Magic');
+ w.put(id,ab+'.powerpoints',7);await m.edit('edges/pontos-de-poder','paid');a.equal(w.get(id,ab+'.powerpointsmax'),15);a.equal(w.get(id,ab+'.powerpoints'),7);a.deepEqual(m.sets,[]);
+ w.remove(id,'powerlist',w.items(id,'powerlist')['selectedPowers/raio']);await m.settle();a.equal(m.flat['selectedPowers/raio'],undefined);
+});
