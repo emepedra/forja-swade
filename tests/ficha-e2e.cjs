@@ -10,7 +10,7 @@ const signup=n=>fetch('http://127.0.0.1:9099/identitytoolkit.googleapis.com/v1/a
 (async()=>{
  const site=http.createServer((q,r)=>{const u=new URL(q.url,'http://x').pathname,f=path.join(root,u==='/'?'index.html':u);if(!f.startsWith(root)||!fs.existsSync(f)||fs.statSync(f).isDirectory())return r.writeHead(404).end();r.writeHead(200,{'Content-Type':f.endsWith('.js')?'text/javascript':'text/html; charset=utf-8'});fs.createReadStream(f).pipe(r)});
  const port=await new Promise(r=>site.listen(0,'127.0.0.1',()=>r(site.address().port))),url='http://127.0.0.1:'+port+'/?firebaseEmulator=1&navio='+ROOM;
- const gm=await signup('mestre'),ana=await signup('ana'),duda=await signup('duda'),errors=[],br=await chromium.launch();
+ const gm=await signup('mestre'),ana=await signup('ana'),duda=await signup('duda'),errors=[],br=await chromium.launch(process.env.CHROME_BIN?{executablePath:process.env.CHROME_BIN}:{});
  await admin('forjaNaval',{ownerEmail:'dono@example.test',access:{[gm]:{role:'manager'},[ana]:{role:'player'},[duda]:{role:'player'}},rooms:{[ROOM]:{ship:M.initial('escuna')}}});
  const fields=()=>admin('forjaNaval/sheets/'+ROOM+'/'+ana+'/fields'),card=()=>admin('forjaNaval/rooms/'+ROOM+'/players/'+ana);
  const until=async(f,label)=>{for(let i=0;i<100;i++){if(await f())return;await new Promise(r=>setTimeout(r,100))}throw Error('tempo esgotado: '+label)};

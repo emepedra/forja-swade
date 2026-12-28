@@ -364,7 +364,7 @@
             ".read": "(((auth != null && auth.token.email_verified === true && auth.token.firebase.sign_in_provider === 'google.com' && (auth.token.email === root.child('forjaNaval/ownerEmail').val() || auth.token.email === root.child('forjaNaval/ownerAlias').val())) || (auth != null && auth.token.email_verified === true && auth.token.firebase.sign_in_provider === 'google.com' && root.child('forjaNaval/access').child(auth.uid).child('role').val() === 'manager')) || (auth != null && auth.token.email_verified === true && auth.token.firebase.sign_in_provider === 'google.com' && root.child('forjaNaval/access').child(auth.uid).child('role').val() === 'player')) && auth.uid === $uid && $room.matches(/^[a-f0-9]{32}$/)",
             "ask": {
               ".write": "((((auth != null && auth.token.email_verified === true && auth.token.firebase.sign_in_provider === 'google.com' && (auth.token.email === root.child('forjaNaval/ownerEmail').val() || auth.token.email === root.child('forjaNaval/ownerAlias').val())) || (auth != null && auth.token.email_verified === true && auth.token.firebase.sign_in_provider === 'google.com' && root.child('forjaNaval/access').child(auth.uid).child('role').val() === 'manager')) || (auth != null && auth.token.email_verified === true && auth.token.firebase.sign_in_provider === 'google.com' && root.child('forjaNaval/access').child(auth.uid).child('role').val() === 'player')) && auth.uid === $uid && $room.matches(/^[a-f0-9]{32}$/)) || (((auth != null && auth.token.email_verified === true && auth.token.firebase.sign_in_provider === 'google.com' && (auth.token.email === root.child('forjaNaval/ownerEmail').val() || auth.token.email === root.child('forjaNaval/ownerAlias').val())) || (auth != null && auth.token.email_verified === true && auth.token.firebase.sign_in_provider === 'google.com' && root.child('forjaNaval/access').child(auth.uid).child('role').val() === 'manager')) && $room.matches(/^[a-f0-9]{32}$/))",
-              ".validate": "newData.hasChildren(['id','at','target','kind','item'])",
+              ".validate": "newData.hasChildren(['id','at','target','kind','item']) && ((!newData.child('kind').val().matches(/^[begokhitj]$/)) || (newData.child('target').val() === '-' && ((newData.child('kind').val() === 'b' && newData.child('item').val().matches(/^(spend|r[a-f0-9]{8})$/)) || (newData.child('kind').val().matches(/^[eg]$/) && newData.child('item').val().matches(/^[a-zA-Z0-9_-]{1,64}$/)) || (newData.child('kind').val() === 'o' && newData.child('item').val().matches(/^[a-zA-Z0-9_.-]{1,120}$/)) || (newData.child('kind').val().matches(/^[khi]$/) && newData.child('item').val() === 'self') || (newData.child('kind').val() === 'j' && newData.child('item').val().matches(/^[sr]-[a-zA-Z0-9_-]{1,62}$/)) || (newData.child('kind').val() === 't' && newData.child('item').val().matches(/^(pass|hold)-[1-9][0-9]{0,2}$/)))))",
               "id": {
                 ".validate": "newData.isString() && newData.val().matches(/^[a-f0-9]{8}$/)"
               },
@@ -375,7 +375,7 @@
                 ".validate": "newData.isString() && newData.val().matches(/^[a-zA-Z0-9_.-]{1,120}$/)"
               },
               "kind": {
-                ".validate": "newData.isString() && newData.val().matches(/^[wpsad-]$/)"
+                ".validate": "newData.isString() && newData.val().matches(/^[wpsadbegokhitj-]$/)"
               },
               "item": {
                 ".validate": "newData.isString() && newData.val().matches(/^[a-zA-Z0-9_.-]{1,120}$/)"

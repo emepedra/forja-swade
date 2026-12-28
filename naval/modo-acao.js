@@ -7,7 +7,7 @@ let store=null,uid='',mine=true,scene=null,state=null,stops=[],pick=null,pending
 const el=(tag,props={},...kids)=>{const n=Object.assign(document.createElement(tag),props);n.append(...kids);return n};
 const list=v=>Object.values(v||{}),me=()=>list(scene?.list).find(c=>c.uid===uid),inside=()=>!!me()&&!!state;
 const shut=v=>{try{if(v===undefined)return sessionStorage.getItem(SHUT)==='1';v?sessionStorage.setItem(SHUT,'1'):sessionStorage.removeItem(SHUT)}catch{return false}};
-const canRoll=()=>!!state&&!!store&&typeof S!=='undefined'&&S.phase==='play'&&!inside()&&list(state.acts).some(a=>a.kind==='a'||a.kind==='s');
+const canRoll=()=>!!state&&!!store&&typeof S!=='undefined'&&S.phase==='play'&&!inside()&&list(state.acts).some(a=>['a','s','b','j'].includes(a.kind));
 const find=q=>q&&(q.kind==='d'?list(state?.hits).find(h=>h.item===q.item):list(state?.acts).find(a=>a.kind===q.kind&&a.item===q.item));
 const who=id=>list(scene?.list).find(c=>c.id===id)?.name||'alvo';
 const unskilled=a=>a.kind==='s'&&(a.key==='unskilled'||/^\(?unskilled\)?$/i.test(a.name));
@@ -23,12 +23,12 @@ const targets=()=>!inside()?[]:pending&&pending.target!=='-'?pending.target==='x
 
 function send(target,kind,item){
  const id=ForjaNavalSync.roomId().slice(0,8),p={id,target,kind,item};clearTimeout(pending?.timer);
- p.timer=setTimeout(()=>{if(pending===p)settle('perdida')},WAIT);pending=p;note=kind==='-'?'Marcando no Fantasy Grounds…':'Rolando no Fantasy Grounds…';render();
+ p.timer=setTimeout(()=>{if(pending===p)settle('perdida')},WAIT);pending=p;note=kind==='-'?'Marcando no Fantasy Grounds…':A.SPECIAL.includes(kind)?'Enviando ação ao Fantasy Grounds.':'Rolando no Fantasy Grounds…';render();
  store.db.ref('forjaNaval/actions/'+store.id+'/'+uid+'/ask').set({id,at:store.stamp,target,kind,item}).catch(e=>{if(pending!==p)return;clearTimeout(p.timer);pending=null;note=/permission/i.test(e.code||e.message)?'Sua conta não pode agir por este personagem.':'O pedido não foi enviado: '+e.message;render()});
 }
 function settle(code){
  const p=pending;clearTimeout(p.timer);pending=null;
- note=code!=='ok'?A.ANSWERS[code]||A.ANSWERS.erro:p.kind==='-'?(p.target==='x'?'Sem alvo no Fantasy Grounds.':'Alvo marcado no Fantasy Grounds.'):'Rolagem feita. Veja o resultado no Fantasy Grounds.';
+ note=code!=='ok'?A.ANSWERS[code]||A.ANSWERS.erro:p.kind==='-'?(p.target==='x'?'Sem alvo no Fantasy Grounds.':'Alvo marcado no Fantasy Grounds.'):p.kind==='t'?'Turno atualizado no Fantasy Grounds.':A.SPECIAL.includes(p.kind)?'Ação recebida pelo Fantasy Grounds. Confira o estado.':'Rolagem feita. Veja o resultado no Fantasy Grounds.';
  if(p.kind==='d')pick=null;render();
 }
 const rolling=()=>pending&&pending.kind!=='-';
@@ -50,6 +50,15 @@ function build(){
 function open(){if(!inside()&&!canRoll())return;if(!dlg)build();drawn='';if(!dlg.open)dlg.showModal();render()}
 function close(){if(inside())shut(true);dlg.close()}
 function choice(props,on,name,...notes){const b=el('button',{type:'button',...props},el('b',{textContent:name}),...notes.filter(Boolean).map(t=>el('small',{textContent:t})));b.setAttribute('aria-pressed',String(!!on));return b}
+function specialSection(kinds,heading){
+ const a=list(state?.acts).filter(x=>kinds.includes(x.kind));if(!a.length)return null;
+ return el('section',{},el('h3',{textContent:heading}),el('div',{className:'acao-grade'},...a.map(x=>choice({disabled:!!pending,onclick:()=>{if(pending)return; if((['b','o','h'].includes(x.kind)||x.kind==='j')&&!confirm(x.name+'? '+(x.note||'')))return;send('-',x.kind,x.item)}},false,x.name,x.note))));
+}
+function turnControls(){
+ const rows=list(state?.acts).filter(a=>a.kind==='t'),status=rows.find(a=>a.item==='status');if(!status)return null;
+ const box=el('section',{className:'acao-turno'},el('h3',{textContent:'Sua iniciativa'}),el('p',{textContent:[status.note,status.name].filter(Boolean).join(' · ')}));
+ for(const a of rows.filter(a=>/^(pass|hold)-[1-9][0-9]{0,2}$/.test(a.item))){const btn=el('button',{type:'button',disabled:!!pending||!mine||!me()?.turn,textContent:a.name,onclick:()=>send('-','t',a.item)});btn.dataset.foco='turno:'+a.item;box.append(btn)}return box;
+}
 function render(){
  if(tab){tab.hidden=!inside();tab.classList.toggle('vez',!!me()?.turn)}
  window.ForjaEmJogo?.render();
@@ -66,7 +75,8 @@ function render(){
  const text=!chosen?'Escolha uma ação':pick.kind==='d'?'Rolar dano: '+chosen.name+' em '+who(chosen.target):'Rolar '+title(chosen)+(aimed.length?' em '+aimed.map(who).join(', '):' sem alvo');
  const go=el('button',{type:'button',className:'primary',disabled:!chosen||!!rolling(),textContent:rolling()?'Rolando…':text,onclick:roll});go.dataset.foco='rolar';
  const back=el('button',{type:'button',textContent:'Ver ficha',onclick:close});back.dataset.foco='ficha';
- const body=el('div',{className:'acao-corpo'},...(fight?[el('section',{className:'acao-ordem'},el('h3',{textContent:'Alvo'}),el('ol',{},...people))]:[]),el('div',{className:'acao-acoes'},...groups));
+ const extra=[fight?turnControls():null,specialSection(['j'],'Pontos de Poder'),specialSection(['o','k','h','i'],'Defesa'),specialSection(['b'],'Benes'),fight?ForjaEquipamentoAcao.section(document,state.acts,{pending:!!pending,send}):null].filter(Boolean);
+ const body=el('div',{className:'acao-corpo'},...(fight?[el('section',{className:'acao-ordem'},el('h3',{textContent:'Alvo'}),el('ol',{},...people))]:[]),el('div',{className:'acao-acoes'},...extra,...groups));
  dlg.classList.toggle('acao-fora-combate',!fight);dlg.replaceChildren(el('div',{className:'acao-topo'},el('div',{},el('h2',{id:'modoAcaoTitulo',textContent:fight?'Modo ação':'Rolagens'}),el('small',{textContent:[own?.name||card?.name||(typeof S!=='undefined'&&S.name)||'Personagem',fight&&scene?.round?'Rodada '+scene.round:'',...res].filter(Boolean).join(' · ')})),...(own?.turn?[el('strong',{textContent:'Sua vez'})]:[]),back),
   body,el('div',{className:'acao-rodape'},el('p',{role:'status',textContent:note}),go));
  body.scrollTop=top;if(focus)[...dlg.querySelectorAll('[data-foco]')].find(n=>n.dataset.foco===focus)?.focus({preventScroll:true});

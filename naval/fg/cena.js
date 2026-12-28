@@ -28,7 +28,8 @@ async function asked(uid,q){
  if(!A.valid(q)||Date.now()+skew-q.at>LATE)return;
  const link=t.links().find(l=>l.uid===uid);if(!link||!t.players()[uid]||!t.alive())return finish(uid,q.id,'perdida');
  const current=now?.sheets[link.id],inCombat=now?.scene.list.some(c=>c.sheet===link.id);if(!current)return finish(uid,q.id,'fora');
- if(!inCombat&&(q.target!=='x'||!['a','s'].includes(q.kind)))return finish(uid,q.id,'fora');
+ if(!inCombat&&!A.optionalOutside(q))return finish(uid,q.id,'fora');
+ if(q.kind==='t'&&!now.scene.list.some(c=>c.sheet===link.id&&c.pc&&c.turn))return finish(uid,q.id,'turno');
  if(q.kind!=='-'&&q.kind!=='d'&&!current.acts.some(a=>a.kind===q.kind&&a.item===q.item))return finish(uid,q.id,'acao');
  if(!['x','-'].includes(q.target)&&!now.scene.list.some(c=>c.id===q.target))return finish(uid,q.id,'alvo');
  try{await t.post('/acao',{sheet:link.id,id:q.id,target:q.target,kind:q.kind,item:q.item})}catch{finish(uid,q.id,'perdida')}

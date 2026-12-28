@@ -353,6 +353,7 @@ end
 
 function onInit()
 	if Session.IsHost then
+		MesaPirataBenes.benesInit();
 		Comm.registerSlashHandler("ponte", onCommand);
 		for _, tField in ipairs(FIELDS) do
 			if tField.path then

@@ -18,7 +18,8 @@ async function fight(t,opts){
 test('o site recebe a ordem, sem quem está escondido nem o nome de quem não foi identificado',lua,async t=>{
  const {m,w}=await fight(t),{scene,sheets}=m.scene();
  a.deepEqual(scene.list.map(c=>[c.name,c.side,c.sheet]),[['Ana','aliado','id-1'],['Goblin','inimigo',''],['Marujo','inimigo','']]);a.doesNotMatch(m.texts.join(),/Kraken|Bar=/);
- a.deepEqual(Object.keys(sheets),['id-1']);a.deepEqual(sheets['id-1'].acts.map(x=>[x.kind,x.name,x.note]),[['w','Sabre, "o velho"',''],['s','Fighting','d8'],['a','agility','d6'],['a','smarts',''],['a','spirit',''],['a','strength',''],['a','vigor','']]);
+ a.deepEqual(Object.keys(sheets),['id-1']);a.deepEqual(sheets['id-1'].acts.filter(x=>['w','s','a','p'].includes(x.kind)).map(x=>[x.kind,x.name,x.note]),[['w','Sabre, "o velho"',''],['s','Fighting','d8'],['a','agility','d6'],['a','smarts',''],['a','spirit',''],['a','strength',''],['a','vigor','']]);
+ a.deepEqual(sheets['id-1'].acts.filter(x=>['e','g'].includes(x.kind)).map(x=>[x.kind,x.name]),[['g','Sabre, "o velho"'],['e','Guardada']]);
  const sent=m.texts.length;await m.turns(3);a.equal(m.texts.length,sent,'sem mudança, nada é enviado de novo');
  w.endFight();await m.turns(10);a.equal(m.scene().scene.list.length,0,'fim do combate');a.ok(m.scene().sheets['id-1'].acts.every(v=>v.kind==='a'||v.kind==='s'));
 });
@@ -79,4 +80,13 @@ test('sem rastreador, so atributos e pericias reais, sem alvo ou ataques',lua,as
  a.deepEqual(w.tree('charsheet.id-1.skills').split('\n').sort(),before);
  await m.ask('x','w','id-00001');await m.ask('-','s','id-00001');await m.ask(w.ctPath('id-00002'),'s','id-00001');await m.turns(9);
  a.deepEqual(m.answers.slice(3),['fora','fora','fora']);a.equal(w.rolls().split('|').length,3);
+});
+test('equipamento pela fila HTTP: guardar impede ataque obsoleto e equipar volta à lista sem rolagem',lua,async t=>{
+ const {m,w}=await fight(t);const item='id-00001';w.put('id-1','weaponlist.'+item+'.ammo.max',4);w.put('id-1','weaponlist.'+item+'.ammo.used',2);
+ await m.ask(w.ctPath('id-00002'));await m.turns(4);
+ await m.ask('-','g',item);await m.turns(4);a.equal(w.get('id-1','weaponlist.'+item+'.carried'),1);a.equal(w.aims('id-1'),'Goblin');
+ a.equal(w.get('id-1','weaponlist.'+item+'.ammo.used'),2);a.equal(w.rolls(),'');
+ await m.ask('-','w',item);await m.turns(3);a.equal(m.answers.at(-1),'acao');a.equal(w.rolls(),'');
+ await m.ask('-','e',item);await m.turns(4);a.equal(w.get('id-1','weaponlist.'+item+'.carried'),2);a.equal(w.rolls(),'');
+ await m.ask('-','w',item);await m.turns(4);a.equal(m.answers.at(-1),'ok');a.match(w.rolls(),/Goblin/);
 });

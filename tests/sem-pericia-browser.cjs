@@ -6,7 +6,7 @@ const FG=require('./fg-simulado.cjs'),A=require('../naval/acao.js'),{dec}=requir
  w.text('id-1','skills.id-00001.bonuslist.id-00001.name','[Untrained]');w.put('id-1','skills.id-00001.bonuslist.id-00001.bonus',-2);
  w.combatant('id-00001','Pessoa de teste',{sheet:'id-1',side:'friend'});
  let {scene,sheets}=A.read(w.eval('MesaPirataAcao.scene()'),dec);scene.list[0].uid='player';
- const browser=await chromium.launch({headless:true});try{for(const width of [390,1440]){
+ const browser=await chromium.launch({headless:true,...(process.env.CHROME_BIN?{executablePath:process.env.CHROME_BIN}:{})});try{for(const width of [390,1440]){
  const page=await browser.newPage({viewport:{width,height:844}});try{
  await page.route('**/*',r=>r.request().url().startsWith('file:')||r.request().url().startsWith('data:')?r.continue():r.abort());
  await page.goto(pathToFileURL(path.resolve(__dirname,'../index.html')).href);

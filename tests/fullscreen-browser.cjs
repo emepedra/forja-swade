@@ -1,6 +1,6 @@
 const a=require('node:assert/strict'),path=require('node:path'),{chromium}=require('playwright');
 const url='file://'+path.join(__dirname,'..','index.html').replace(/\\/g,'/');
-(async()=>{const br=await chromium.launch({headless:true});try{
+(async()=>{const br=await chromium.launch({headless:true,...(process.env.CHROME_BIN?{executablePath:process.env.CHROME_BIN}:{})});try{
  for(const [name,options,patch] of [
  ['desktop',{viewport:{width:1440,height:900}},null],
  ['android',{viewport:{width:390,height:844},isMobile:true,hasTouch:true},null],
