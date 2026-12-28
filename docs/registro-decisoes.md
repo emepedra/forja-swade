@@ -98,3 +98,7 @@ Pedra autorizou testar posicionamento e movimento pela API nativa do FG, sem sim
 ## D-031 — Roteamento de agentes por competência e saldo semanal (28/12/2026)
 
 Decisão de Pedra: avaliar e distribuir adequadamente as funções entre os agentes disponíveis na Íris. Se alguém estiver acima da barra esperada semanal de saldo, priorizar frentes adequadas para essa capacidade, a menos que a qualidade vá cair. Verificar o saldo real e a disponibilidade antes de decidir; não gastar por gastar nem sacrificar adequação, segurança ou qualidade. Evitar duplicidade e colisões de arquivos. Regra canônica em AGENTS.md.
+
+## D-041 - Visual náutico e retrato persistente (28/12/2026)
+
+Pedra solicitou publicar a identidade visual fiel às prévias, compactar cabeçalhos e adicionar/trocar retrato já na criação, com armazenamento no backend e recuperação ao entrar em outro aparelho. Fase histórica/fantástica controlada pela autorização real da mesa, não por botão de demonstração. Cordas ligam apenas pré-requisitos verdadeiros; o foco e as metas permanecem funcionais. A extensão única e a expansão ancorada dos cartões de Mestre permanecem em revisão separada. [Visual](visual-nautico-0.10.3.md) e [retrato](retrato-personagem.md).

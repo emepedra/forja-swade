@@ -10,6 +10,7 @@ const uid=()=>table?.uid,base=()=>'forja-ficha-conta-v1:'+table.id+':'+(view||ui
 const blank=()=>initial();
 // Uma ficha de outra versao pode trazer algo que este catalogo nao conhece. Fica no banco, mas fora da tela.
 function clean(s){
+ if(s.portrait&&!ForjaNavalSync.validPortrait(s.portrait))delete s.portrait;
  if(!RACAS[s.race])s.race='human';if(!RACAS[s.heritage])s.heritage='human';
  for(const [k,map] of [['hinds',hindMap],['edges',edgeMap],['inventory',gearMap]])s[k]=Object.fromEntries(Object.entries(s[k]).filter(([id])=>map[id]));
  s.selectedPowers=s.selectedPowers.filter(id=>powerMap[id]);
@@ -81,7 +82,17 @@ function exportFG(){
  const n=el('p',{id:'fgExportStatus',role:'status'});dialog('Exportar para Fantasy Grounds',n,el('p',{textContent:'Para importar, o mestre precisa deixar a ponte conectada na mesma sala. Você pode fechar esta janela e consultar o andamento pelo mesmo botão.'}));
  updateExportStatus();if(!exportNote)sendExport();
 }
-function advancedFiles(){
+function canSavePortrait(){return !!table&&online&&!view&&!!sync&&info.ready&&(!sync.remote()?.characterId||sync.remote().characterId===S.characterId)}
+ async function savePortrait(path,cid){
+  if(!canSavePortrait()||!ForjaNavalSync.validPortrait(path)||cid!==S.characterId)throw Error('Guarde a ficha atual na conta antes de adicionar a foto.');
+  const t=table,s=sync,old=S.portrait;S.portrait=path;
+  try{
+   clearTimeout(timer);if(s.isActive())await s.push(()=>S);else await s.replace(S,'Retrato da ficha');
+   if(t!==table||s!==sync||view||S.characterId!==cid)throw Error('A ficha mudou durante o envio.');
+   store();hooks.saveLink(cid);hooks.publish();hooks.refresh();status();
+  }catch(e){if(t===table&&s===sync&&S.characterId===cid){if(old)S.portrait=old;else delete S.portrait;store();status()}throw e}
+ }
+ function advancedFiles(){
  const d=el('details',{className:'ficha-arquivos-avancados'});d.append(el('summary',{textContent:'Opções avançadas'}));
  for(const [id,label] of [['importSheet','Importar ficha'],['pdfSheet','Salvar ficha em PDF'],['export','Exportar ficha JSON']])d.append(el('button',{textContent:label,onclick:()=>$f(id).click()}));
  d.append(el('button',{textContent:'Baixar XML manual',onclick:xmlFile}));return d
@@ -183,5 +194,5 @@ function init(h){
 return {init,attach,schedule,status,viewing:()=>view,
  // Chamado ao vincular: a ficha deste aparelho passa a ser a da conta.
  async link(){if(sync&&!view){asked='';await sync.replace(S)}},
- async unlink(){if(sync&&!view)await sync.retire()},openView,closeView,exportFG,advancedFiles};
+ async unlink(){if(sync&&!view)await sync.retire()},openView,closeView,exportFG,advancedFiles,canSavePortrait,savePortrait};
 })();

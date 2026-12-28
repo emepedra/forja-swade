@@ -2,7 +2,7 @@
 'use strict';
 // A ficha vira uma lista plana de campos ("attrs/Vigor": 8). Assim cada lado envia so o que mudou.
 // Ferimentos ficam fora: eles moram no cartao do jogador na mesa e entram por diferenca (sync.js).
-const SCALARS=['advances','characterId','campaignRules','phase','wealthDie','wealthBaseline','creationBalance','name','concept','race','heritage','enemyRace','background','gear','armor','baseFunds','spentFunds','powers','money','arcane'];
+const SCALARS=['advances','characterId','campaignRules','phase','wealthDie','wealthBaseline','creationBalance','name','concept','portrait','race','heritage','enemyRace','background','gear','armor','baseFunds','spentFunds','powers','money','arcane'];
 const MAPS=['attrs','skills','hinds','edges','edgeOptions','manual','notes','inventory','extras'];
 const leaf=v=>['string','number','boolean'].includes(typeof v)&&!(typeof v==='number'&&!Number.isFinite(v));
 const okKey=k=>k.length>0&&!/[.#$\[\]\/\u0000-\u001f\u007f]/.test(k);

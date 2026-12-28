@@ -109,7 +109,7 @@ function status(e){
  return ['',no.every(r=>BUDGET.includes(r.code))?'Faltam pontos':'Bloqueada',''];
 }
 
-function select(id,at){if(id[0]!=='#'&&!shows(group(),id)){memory.grupo=edgeMap[id].cat;text='';remember()}reveal=false;sel=id;from=at||null;focusPanel=true;kit.render()}
+function select(id,at){if(id[0]!=='#'&&!shows(group(),id)&&!group().guests.includes(id)){memory.grupo=edgeMap[id].cat;text='';remember()}reveal=false;sel=id;from=at||null;focusPanel=true;kit.render()}
 function close(){const back=[from,'t-'+sel,'estagio-0'].filter(Boolean);sel=null;from=null;kit.render();for(const k of back){const n=document.querySelector('.trilhas [data-k="'+CSS.escape(k)+'"]');if(n?.checkVisibility()){n.focus({preventScroll:true});return}}}
 const set=(n,v)=>edit(()=>{S[kindOf(n)][n]=v});
 function icon(id){const s=document.createElementNS('http://www.w3.org/2000/svg','svg'),p=document.createElementNS(s.namespaceURI,'path');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');p.setAttribute('d',ICONS[styleOf(id).icon]);s.append(p);return s}
@@ -128,18 +128,18 @@ function node(e,style){
 const wants=n=>goalPaths().traits.has(n);
 // Pericias que o grupo pede. Em Poder, so a da origem escolhida.
 const skillsOf=g=>g.skills||(g.gate?[arcana[S.arcane]].filter(Boolean):[...new Set(g.edges.flatMap(terms).flatMap(traitsIn).filter(isSkill))]);
-function stepper(n){
+function stepper(n,detail=false){
  const {make,button}=kit,v=value(n),k=kindOf(n),up=nextDie(n),no=blocked(n,up),free=unlocks(n),wanted=wants(n);
  const light=on=>()=>{for(const x of document.querySelectorAll('.trilha-no'))x.classList.toggle('brilha',on&&free.includes(x.dataset.no))};
  const plus=button('mais-'+n,'+',()=>changeTrait(k,n,2),{disabled:!!no,title:no?ForjaRegras.line(no[0]):'Custa '+price(n,up),aria:{label:'Aumentar '+n},onmouseenter:light(true),onmouseleave:light(false),onfocus:light(true),onblur:light(false)});
- return make('div',{className:'trilha-dado'+(wanted?' quer':'')},make('span',{},(wanted?'★ ':'')+n,free.length?make('small',{textContent:'+ libera '+free.length}):null),
+ const label=detail?make('span',{},(wanted?'★ ':'')+n):button('d-'+n,(wanted?'★ ':'')+n,()=>select('#'+n,'d-'+n),{className:'trilha-dado-titulo',aria:{label:'Requisitos de '+n}});if(wanted)label.dataset.requisitoMeta='true';if(free.length)label.append(make('small',{textContent:'+ libera '+free.length}));return make('div',{className:'trilha-dado'+(wanted?' quer':'')},label,
   button('menos-'+n,'−',()=>changeTrait(k,n,-2),{disabled:v<=baseTrait(k,n),aria:{label:'Diminuir '+n}}),make('b',{textContent:die(v),aria:{label:v?die(v):'sem treino'}}),plus);
 }
 function sheet(){
  const {make,button}=kit,b=ForjaRegras.budget(),head=(t,left,of)=>make('h3',{},t,of==null?null:make('span',{},make('b',{textContent:left}),' de '+of+' pontos'));
- const mine=[...(raceRules().edges||[]),...Object.keys(S.edges)].map(id=>edgeMap[id]).filter(Boolean),row=(e,mark)=>button('ficha-'+e.id,mark+e.name,()=>select(e.id,'ficha-'+e.id),{className:'trilha-item'}),skills=skillsOf(group());
+ const mine=[...(raceRules().edges||[]),...Object.keys(S.edges)].map(id=>edgeMap[id]).filter(Boolean),row=(e,mark)=>{const k=(memory.metas.includes(e.id)?'meta-':'ficha-')+e.id;return button(k,mark+e.name,()=>select(e.id,k),{className:'trilha-item'})},skills=skillsOf(group());
  return make('section',{className:'trilhas-ficha',aria:{label:'Atributos, perícias e escolhas'}},
-  head('Atributos',b.attributes.left,b.attributes.points),D.attrs.map(stepper),skills.length?[head('Perícias',b.skills.left,b.skills.points),skills.map(stepper)]:null,
+  head('Atributos',b.attributes.left,b.attributes.points),D.attrs.map(n=>stepper(n)),skills.length?[head('Perícias',b.skills.left,b.skills.points),skills.map(n=>stepper(n))]:null,
   head('Suas vantagens'),mine.length?mine.map(e=>row(e,'✓ ')):make('p',{className:'criacao-ajuda',textContent:'Nenhuma ainda.'}),
   memory.metas.length?[head('Metas'),memory.metas.map(id=>row(edgeMap[id],'★ '))]:null);
 }
@@ -201,7 +201,7 @@ function requirement(e,term){
 }
 function traitPanel(n){
  const {make}=kit,uses=group().edges.filter(e=>terms(e).some(t=>traitsIn(t).includes(n))),up=nextDie(n),no=blocked(n,up);
- return [make('p',{className:'criacao-ajuda',textContent:isSkill(n)?'Perícia ligada a '+effectiveAttr(D.skills.find(s=>s.name===n)):'Atributo'}),stepper(n),make('p',{textContent:no?no.every(r=>BUDGET.includes(r.code))?'Faltam pontos para o próximo dado.':ForjaRegras.line(no[0]):'Próximo dado: '+price(n,up)+'.'}),
+ return [make('p',{className:'criacao-ajuda',textContent:isSkill(n)?'Perícia ligada a '+effectiveAttr(D.skills.find(s=>s.name===n)):'Atributo'}),stepper(n,true),make('p',{textContent:no?no.every(r=>BUDGET.includes(r.code))?'Faltam pontos para o próximo dado.':ForjaRegras.line(no[0]):'Próximo dado: '+price(n,up)+'.'}),
   uses.length?[make('h4',{textContent:group().name+': vantagens que pedem '+n}),make('ul',{className:'trilha-requisitos'},uses.map(e=>{const ok=terms(e).filter(t=>traitsIn(t).includes(n)).every(t=>!prereqs({id:e.id,req:t}).need.some(x=>!x.startsWith('Incompatível')));return make('li',{className:ok?'ok':''},make('b',{textContent:ok?'✓':'✗'}),make('div',{},make('span',{textContent:e.name}),make('small',{textContent:e.req.replace(/\+/g,'')})))}))]:null];
 }
 function edgePanel(e){
@@ -227,30 +227,101 @@ function panel(){
 
 const matches=(e,q)=>key(e.name+' '+e.req+' '+e.effect).includes(q);
 // A busca apaga o que nao combina neste grupo e conta, nas abas, o que combina nos outros.
+// Layout náutico de ensaio: um grupo, patamares verticalmente ordenados; nós e ações são os mesmos do verificador.
+const mobileLayout=()=>matchMedia('(max-width: 800px)').matches;
+let navalResize=null,navalRaf=0,navalObserved=null;
+const svgNS='http://www.w3.org/2000/svg';
+const svgEl=(tag,attrs={})=>{const n=document.createElementNS(svgNS,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);return n};
+function selectorGroup(){
+ const {make}=kit,select=make('select',{data:{k:'grupo-trilha'},aria:{label:'Grupo de vantagens'}},GROUPS.map(g=>make('option',{value:g.cat,textContent:g.name+' · '+g.edges.length+' vantagens',selected:g===group()})));
+ select.onchange=()=>{const g=GROUPS.find(x=>x.cat===select.value);if(g)pickGroup(g)()};return make('label',{className:'trilha-seletor'},make('span',{textContent:'Grupo de vantagens'}),select)
+}
+function familiesNaval(g){
+ const own=new Set(g.edges.map(e=>e.id)),ids=new Set([...own,...g.guests]),links=[];
+ for(const id of own)for(const p of parents[id]){if(p===g.gate)continue;ids.add(p);links.push([p,id])}
+ const adj=new Map([...ids].map(id=>[id,new Set()]));for(const [p,id] of links){adj.get(p).add(id);adj.get(id).add(p)}
+ const seen=new Set(),families=[],alone=[];
+ for(const e of g.edges){if(seen.has(e.id))continue;const queue=[e.id],part=[];while(queue.length){const id=queue.pop();if(seen.has(id))continue;seen.add(id);part.push(edgeMap[id]);queue.push(...adj.get(id))}if(part.length===1)alone.push(part[0]);else families.push(part.sort((a,b)=>rankOf(a)-rankOf(b)||a.name.localeCompare(b.name,'pt-BR')))}
+ const depth=(id,seen=new Set())=>{if(seen.has(id))return 0;seen.add(id);const ps=(parents[id]||[]).filter(p=>rankOf(edgeMap[p])===rankOf(edgeMap[id]));return ps.length?1+Math.max(...ps.map(p=>depth(p,new Set(seen)))):0};for(const part of families)part.sort((a,b)=>rankOf(a)-rankOf(b)||depth(a.id)-depth(b.id)||a.name.localeCompare(b.name,'pt-BR'));return {families,alone,links};
+}
+function rankRows(list){
+ const {make}=kit;return ranks.map((r,i)=>{let nodes=list.filter(e=>rankOf(e)===i);return nodes.length?make('div',{className:'trilha-patamar'},make('h4',{textContent:r}),make('div',{className:'trilha-patamar-grade'},nodes.map(e=>node(e)))):null})
+}
+function ropeSvg(index){
+ const svg=svgEl('svg',{class:'trilhas-cordas-naval','aria-hidden':'true','data-pattern':'trilhaCordaTextura'+index}),defs=svgEl('defs'),pattern=svgEl('pattern',{id:'trilhaCordaTextura'+index,patternUnits:'userSpaceOnUse',width:'9',height:'32'});
+ const crop=svgEl('svg',{width:'9',height:'32',viewBox:'478 35 61 284',preserveAspectRatio:'none'}),img=svgEl('image',{href:'assets-gemini/C04-corda-canhamo-modular.png',width:'1024',height:'1024'});crop.append(img);pattern.append(crop);defs.append(pattern);svg.append(defs);return svg
+}
+function graphNaval(){
+ const {make}=kit,g=group(),{families,alone,links}=familiesNaval(g),head=make('div',{className:'trilha-ribbon'},make('span',{textContent:'✦'}),make('h3',{textContent:g.name}),make('span',{textContent:'✦'})),desc=make('p',{className:'trilha-mapa-sub',textContent:g.edges.length+' vantagens · escolha uma para ver requisitos e evolução'});
+ const graph=make('div',{className:'trilhas-quadro trilhas-quadro-naval'},head,desc,gate(g),
+  make('div',{className:'trilha-familias-naval'},families.map((part,index)=>{const first=part.find(e=>e.cat===g.cat)||part[0],family=make('section',{className:'trilha-familia-naval'},make('h4',{className:'trilha-familia-titulo',textContent:first.name}),ropeSvg(index),rankRows(part));family.dataset.lanes=String(Math.min(3,Math.max(...ranks.map((_,i)=>part.filter(e=>rankOf(e)===i).length))));family.dataset.ligas=JSON.stringify(links.filter(([a,b])=>part.some(e=>e.id===a)&&part.some(e=>e.id===b)));return family})),
+  alone.length?make('section',{className:'trilha-familia-naval trilha-avulsas-naval'},make('h4',{className:'trilha-familia-titulo',textContent:'Vantagens independentes'}),rankRows(alone)):null,
+  make('p',{className:'trilhas-nada criacao-ajuda',hidden:true,textContent:'Nada encontrado neste grupo.'}));
+ for(const n of graph.querySelectorAll('[data-no]')){n.dataset.ropeIn=String(links.some(x=>x[1]===n.dataset.no));n.dataset.ropeOut=String(links.some(x=>x[0]===n.dataset.no))}
+ return graph
+}
+// Roteamento ortogonal em corredores de cartas: nenhuma corda atravessa outro nó, mesmo em leques densos.
+function routeCorda(A,B,nodes,o){
+ const ar=A.getBoundingClientRect(),br=B.getBoundingClientRect(),same=Math.abs(ar.top-br.top)<10,pad=4;
+ const clip=(v,lo,hi)=>Math.max(lo,Math.min(hi,v)),rect=n=>{const r=n.getBoundingClientRect();return {l:r.left-o.left-pad,r:r.right-o.left+pad,t:r.top-o.top-pad,b:r.bottom-o.top+pad}};
+ const obs=nodes.map(rect);let ax=ar.left+ar.width/2-o.left,ay=ar.bottom-o.top+pad+1,bx=br.left+br.width/2-o.left,by=br.top-o.top-pad-1;
+ if(same){const right=br.left>ar.left;ax=(right?ar.right+pad+1:ar.left-pad-1)-o.left;bx=(right?br.left-pad-1:br.right+pad+1)-o.left;ay=ar.top+ar.height/2-o.top;by=br.top+br.height/2-o.top;A.dataset.ropeOutSide=right?'right':'left';B.dataset.ropeInSide=right?'left':'right'}else {A.dataset.ropeOutSide='bottom';B.dataset.ropeInSide='top'}
+ if(by<ay&&!same){ay=ar.top-o.top-pad-1;by=br.bottom-o.top+pad+1;A.dataset.ropeOutSide='top';B.dataset.ropeInSide='bottom'}
+ const coords=(vals,lo,hi)=>[...new Set(vals.map(v=>Math.round(clip(v,lo,hi)*10)/10))].sort((a,b)=>a-b),X=coords([ax,bx,2,o.width-2,...obs.flatMap(r=>[r.l-1,r.r+1])],0,o.width),Y=coords([ay,by,2,o.height-2,...obs.flatMap(r=>[r.t-1,r.b+1])],0,o.height);
+ ax=Math.round(clip(ax,0,o.width)*10)/10;ay=Math.round(clip(ay,0,o.height)*10)/10;bx=Math.round(clip(bx,0,o.width)*10)/10;by=Math.round(clip(by,0,o.height)*10)/10;
+ const inside=(x,y)=>obs.some(r=>x>r.l&&x<r.r&&y>r.t&&y<r.b),blocked=(x,y,u,v)=>obs.some(r=>x===u?x>r.l&&x<r.r&&Math.max(y,v)>r.t&&Math.min(y,v)<r.b:y>r.t&&y<r.b&&Math.max(x,u)>r.l&&Math.min(x,u)<r.r);
+ const id=(i,j)=>i*Y.length+j,S=id(X.indexOf(ax),Y.indexOf(ay)),T=id(X.indexOf(bx),Y.indexOf(by)),dist=new Map([[S,0]]),prev=new Map(),todo=[S],seen=new Set();
+ while(todo.length){todo.sort((a,b)=>dist.get(b)-dist.get(a));const n=todo.pop();if(seen.has(n))continue;seen.add(n);if(n===T)break;const i=Math.floor(n/Y.length),j=n%Y.length,x=X[i],y=Y[j];for(const [u,v] of [[i-1,j],[i+1,j],[i,j-1],[i,j+1]]){if(u<0||v<0||u>=X.length||v>=Y.length||inside(X[u],Y[v])||blocked(x,y,X[u],Y[v]))continue;const m=id(u,v),cost=dist.get(n)+Math.abs(x-X[u])+Math.abs(y-Y[v])+0.05;if(cost<(dist.get(m)??Infinity)){dist.set(m,cost);prev.set(m,n);todo.push(m)}}}
+ if(!dist.has(T))return 'M'+ax+' '+ay+' L'+bx+' '+by;const points=[];for(let n=T;;n=prev.get(n)){points.push([X[Math.floor(n/Y.length)],Y[n%Y.length]]);if(n===S)break}points.reverse();const clean=points.filter((p,i)=>i===0||i===points.length-1||!((points[i-1][0]===p[0]&&p[0]===points[i+1][0])||(points[i-1][1]===p[1]&&p[1]===points[i+1][1])));return clean.map((p,i)=>(i?'L':'M')+p.join(' ')).join(' ');
+}
+
+
+function positionsNaval(){
+ const box=document.querySelector('.trilhas-quadro-naval');if(!box)return;const goals=goalPaths().ids;
+ for(const f of box.querySelectorAll('.trilha-familia-naval[data-ligas]')){
+  const svg=f.querySelector('.trilhas-cordas-naval');if(!svg)continue;svg.querySelectorAll('path').forEach(p=>p.remove());const o=svg.getBoundingClientRect();
+  for(const [a,b] of JSON.parse(f.dataset.ligas)){let A=f.querySelector('[data-no="'+CSS.escape(a)+'"]'),B=f.querySelector('[data-no="'+CSS.escape(b)+'"]');if(!A||!B||!A.getClientRects().length||!B.getClientRects().length)continue;
+   const d=routeCorda(A,B,[...f.querySelectorAll('[data-no]')].filter(n=>n.getClientRects().length),o);
+   const lit=goals.has(a)&&goals.has(b),on=hasEdge(a);for(const type of ['base','texture','fiber']){const p=svgEl('path',{d,class:'corda-'+type+(lit?' meta':'')+(on?' on':'')});if(type==='base')p.dataset.liga=a+' '+b;if(type==='texture')p.style.stroke='url(#'+svg.dataset.pattern+')';svg.append(p)}
+  }
+ }
+}
+function renderNavalSoon(){cancelAnimationFrame(navalRaf);navalRaf=requestAnimationFrame(positionsNaval)}
+function detailNaval(){
+ const {make,button}=kit,mobile=mobileLayout();if(!sel)return make('aside',{className:'trilhas-painel-fixo trilha-sem-detalhe'},make('h3',{textContent:'Detalhes da vantagem'}),make('div',{className:'trilha-contexto-arte'}),make('p',{className:'criacao-ajuda',textContent:'Toque em uma carta para conferir seus requisitos, escolher ou marcar como meta.'}),make('div',{className:'trilha-legenda'},make('p',{textContent:'★ Meta · dourado'}),make('p',{textContent:'◉ Requisito de meta · verde-azulado'}),make('p',{textContent:'Corda · dependência real'})));
+ const trait=sel[0]==='#'?sel.slice(1):null,name=trait||edgeMap[sel].name,shut=button('fechar','×',close,{className:'trilha-fechar',aria:{label:'Fechar detalhes'}}),body=make('aside',{className:'trilhas-painel'+(mobile?'':' trilhas-painel-fixo'),tabIndex:-1,aria:mobile?{label:name,role:'dialog',modal:'true'}:{label:name,role:'region'}},
+  make('div',{className:'criacao-linha'},make('h3',{textContent:name}),shut),!trait?make('div',{className:'trilha-contexto-medalha'},icon(sel)):null,trait?traitPanel(trait):edgePanel(edgeMap[sel]));
+ return mobile?[make('div',{className:'trilhas-veu',onclick:close}),body]:body
+}
+function leftNaval(summaryOpen){
+ const {make}=kit,b=ForjaRegras.budget(),mobile=mobileLayout(),summary=make('details',{className:'trilha-resumo',open:summaryOpen??!mobile},make('summary',{},make('strong',{textContent:S.name||'Personagem sem nome'}),make('small',{textContent:' · '+ranks[0]+' · '+b.attributes.left+' pontos de atributo'+(goalPaths().traits.size?' · '+goalPaths().traits.size+' requisitos de meta':'')})),make('div',{className:'trilha-resumo-personagem'},make('div',{className:'trilha-resumo-retrato'},window.ForjaNaval?.portrait?.()?make('img',{src:ForjaNaval.portrait(),alt:'Retrato do personagem'}):make('span',{textContent:(S.name||'?').trim().slice(0,1).toUpperCase()||'?',aria:{label:'Sem retrato'}})),make('div',{},make('h3',{textContent:S.name||'Personagem'}),make('p',{textContent:ranks[0]+' · '+(RACAS[S.race]?.name||'Humano')}))),sheet());
+ return make('aside',{className:'trilhas-lateral-naval'},make('h3',{textContent:'Vantagens'}),selectorGroup(),summary)
+}
 function applySearch(box,bar){
- const q=key(text),nodes=[...box.querySelectorAll('[data-no]')];for(const n of nodes)n.classList.toggle('apaga',!!q&&!matches(edgeMap[n.dataset.no],q));
- const none=box.querySelector('.trilhas-nada'),here=!q||group().edges.some(e=>matches(e,q));let others=false;
- for(const b of bar.querySelectorAll('[data-grupo]')){const g=GROUPS.find(g=>g.cat===b.dataset.grupo),n=q?g.edges.filter(e=>matches(e,q)).length:g.edges.filter(e=>hasEdge(e.id)).length;b.querySelector('small').textContent=n?' '+n:'';b.classList.toggle('vazio',!!q&&!n);if(q&&n&&g!==group())others=true;b.setAttribute('aria-label',g.name+(n?', '+n+(q?' na busca':n===1?' escolhida':' escolhidas'):''))}
- none.hidden=here;none.textContent=others?'Nada neste grupo. As abas com número têm resultados.':'Nada encontrado com essa busca.';
- for(const d of box.querySelectorAll('.trilhas-estagio')){d.open=q?!!d.querySelector('[data-no]:not(.apaga)'):!!d.dataset.aberto;d.classList.toggle('vazio',!!q&&!d.open)}
+ const q=key(text),nodes=[...box.querySelectorAll('[data-no]')],hits=new Set(nodes.filter(n=>!q||matches(edgeMap[n.dataset.no],q)).map(n=>n.dataset.no));
+ // Busca mantém os requisitos anteriores de cada resultado para a trilha continuar compreensível.
+ const keep=new Set(hits);if(q){const visit=id=>{for(const p of parents[id]||[])if(!keep.has(p)){keep.add(p);visit(p)}};for(const id of hits)visit(id)}
+ for(const n of nodes){n.classList.toggle('apaga',!!q&&!keep.has(n.dataset.no));n.classList.toggle('contexto-busca',!!q&&keep.has(n.dataset.no)&&!hits.has(n.dataset.no))}
+ for(const f of box.querySelectorAll('.trilha-familia-naval,.trilha-patamar'))f.hidden=!!q&&!f.querySelector('[data-no]:not(.apaga)');
+ const none=box.querySelector('.trilhas-nada'),here=!q||group().edges.some(e=>matches(e,q));none.hidden=here;
+ const select=box.querySelector('.trilha-seletor select');for(const o of select.options){const g=GROUPS.find(x=>x.cat===o.value),n=q?g.edges.filter(e=>matches(e,q)).length:g.edges.length;o.textContent=g.name+' · '+n+(q?' resultado(s)':' vantagens')}
+ renderNavalSoon();
 }
 function draw(k){
  const held=!!document.querySelector('.trilhas')?.contains(document.activeElement);kit=k;goals();const {make}=kit,scroll=document.querySelector('.trilhas-painel')?.dataset.de===sel?document.querySelector('.trilhas-painel').scrollTop:0,side=document.querySelector('.trilhas-ficha')?.scrollTop||0;
- const bar=tabs(),box=make('div',{className:'trilhas'}),search=make('input',{type:'search',value:text,placeholder:'Buscar vantagem ou requisito',aria:{label:'Buscar vantagem ou requisito'},data:{k:'busca-t'},oninput:e=>{text=e.target.value;applySearch(box,bar)}});
- const map=make('div',{className:'trilhas-mapa'},make('div',{className:'trilhas-busca'},search),make('p',{className:'criacao-ajuda trilhas-nada',hidden:true,textContent:'Nada encontrado com essa busca.'}),stack());
- box.append(...[map,panel()].flat().filter(Boolean));applySearch(box,bar);
+ const summaryOpen=document.querySelector('.trilha-resumo')?.open;const box=make('div',{className:'trilhas trilhas-naval-layout'}),search=make('input',{type:'search',value:text,placeholder:'Buscar vantagem ou requisito',aria:{label:'Buscar vantagem ou requisito'},data:{k:'busca-t'},oninput:e=>{text=e.target.value;applySearch(box,null)}});
+ const map=make('div',{className:'trilhas-mapa trilhas-centro-naval'},make('div',{className:'trilhas-busca'},search),graphNaval());
+ box.append(...[leftNaval(summaryOpen),map,detailNaval()].flat().filter(Boolean));applySearch(box,null);
  box.onkeydown=keys;const p=box.querySelector('.trilhas-painel');if(p)p.dataset.de=sel||'';
- // A criacao guiada troca a tela inteira a cada mudanca. Isto devolve a rolagem dos paineis.
- queueMicrotask(()=>{const on=bar.querySelector('[aria-pressed=true]');if(bar.scrollWidth>bar.clientWidth)bar.scrollLeft=on.offsetLeft-bar.offsetLeft-20;if(reveal){reveal=false;box.querySelector('.trilhas-quadro [data-no="'+sel+'"]')?.scrollIntoView({block:'nearest'})}if(p)p.scrollTop=scroll;const s=box.querySelector('.trilhas-ficha');if(s)s.scrollTop=side;if(focusPanel){focusPanel=false;p?.querySelector('.trilha-fechar')?.focus({preventScroll:true})}
-  // O botao usado pode ter sumido, como "Subir" depois de cumprir o requisito.
-  else if(held&&document.activeElement===document.body)p?.focus({preventScroll:true})});
-
- return [bar,box];
+ queueMicrotask(()=>{if(reveal){reveal=false;box.querySelector('[data-no="'+CSS.escape(sel)+'"]')?.scrollIntoView({block:'nearest'})}if(p)p.scrollTop=scroll;const s=box.querySelector('.trilhas-ficha');if(s)s.scrollTop=side;if(focusPanel){focusPanel=false;if(mobileLayout())p?.querySelector('.trilha-fechar')?.focus({preventScroll:true})}else if(held&&document.activeElement===document.body)p?.focus({preventScroll:true});if(navalResize)navalResize.disconnect();navalResize=new ResizeObserver(renderNavalSoon);navalObserved=box;navalResize.observe(box);for(const f of box.querySelectorAll('.trilha-familia-naval'))navalResize.observe(f);renderNavalSoon()});
+ return [box];
 }
+matchMedia('(max-width: 800px)').addEventListener('change',()=>{if(navalObserved?.isConnected)kit?.render()});
+
 function keys(ev){
  if(ev.key==='Escape'){if(sel){ev.preventDefault();close()}return}
  // Com o painel do celular aberto, o Tab nao sai dele.
- if(ev.key==='Tab'&&sel){const l=[...document.querySelectorAll('.trilhas-painel :is(button,input,select):not(:disabled)')],i=l.indexOf(document.activeElement);if(ev.shiftKey?i<=0:i===l.length-1){ev.preventDefault();l.at(ev.shiftKey?-1:0)?.focus()}return}
+ if(ev.key==='Tab'&&sel&&mobileLayout()){const l=[...document.querySelectorAll('.trilhas-painel :is(button,input,select):not(:disabled)')],i=l.indexOf(document.activeElement);if(ev.shiftKey?i<=0:i===l.length-1){ev.preventDefault();l.at(ev.shiftKey?-1:0)?.focus()}return}
  const n=ev.target.closest?.('.trilhas-quadro [data-no]');if(!n||!/^Arrow/.test(ev.key))return;ev.preventDefault();
  const r=n.getBoundingClientRect(),across=/Left|Right/.test(ev.key),sign=/Right|Down/.test(ev.key)?1:-1;
  const best=[...document.querySelectorAll('.trilhas-quadro [data-no]')].map(x=>{const b=x.getBoundingClientRect(),dx=b.left-r.left,dy=b.top-r.top;return [x,(across?dx:dy)*sign,across?Math.abs(dy)*2:Math.abs(dx)*8]}).filter(x=>x[1]>8).sort((a,b)=>a[1]+a[2]-b[1]-b[2])[0]?.[0];
