@@ -15,10 +15,10 @@ A lista de itens é de Pedra. Os marcados com ➕ são sugestões do Claude, ain
 
 ## Retomar aqui
 
-1. **P1 e P6** estão prontos no FG simulado. Falta o teste no FG real com Pedra. O `index.html` fica livre quando o PR deles entrar.
-2. **P3**: o verificador já está na `mesa-pirata`. Falta ligá-lo ao `index.html` e fazer a tela guiada.
+1. **P1 e P6** estão prontos no FG simulado. Falta o teste no FG real com Pedra. O `index.html` está livre: confira os PRs abertos antes de pegar.
+2. **P3**: o verificador já está na `mesa-pirata`. Falta ligá-lo ao `index.html` e fazer a tela guiada. É o próximo item que usa esse arquivo.
 3. **P2** (regra de progresso) é o próximo item livre. Também não precisa do `index.html`.
-4. **P5a** (regras do navio) também está livre e começa em arquivo novo. **P5b** espera P1 e um teste com navio fictício no FG. As regras sem resposta usam os valores provisórios de P5.
+4. **P5a** (regras do navio) também está livre e começa em arquivo novo. **P5b** espera P5a e um teste com navio fictício no FG. As regras sem resposta usam os valores provisórios de P5.
 
 ## Quadro
 
@@ -64,25 +64,15 @@ Conferido na v0.8.3 (`0e78725`) e, quando indicado, no Chromium. P0 já está na
 ### P0. Ferimentos entre Fantasy Grounds e ficha
 
 - **Existe na v0.9.0 ([PR 2](https://github.com/emepedra/forja-swade/pull/2)):** soma das mudanças no Firebase, regra para o mestre alterar ferimentos de qualquer jogador, ponte e extensão. Uso e limites em [naval/fg/LEIA-ME.md](../naval/fg/LEIA-ME.md).
-- **Falta:** testar a extensão 0.2 no FG real, com absorção e incapacitação. Segundo o PR, até agora ela só rodou com o FG simulado.
+- **Falta:** testar a extensão atual (0.4) no FG real, com absorção e incapacitação. Até agora ela só rodou com o FG simulado.
 - **Pronto quando:** mestre e jogador mudam ferimentos ao mesmo tempo sem um apagar o outro, e o ataque com absorção no rastreador de combate do FG foi testado.
 
 ### P1. Ficha inteira sincronizada
 
-- **Existe:** a ficha completa fica só no navegador (`localStorage`, chave `swade-forja-v01`), uma por aparelho. O Firebase recebe apenas nome, Riqueza, ferimentos e retrato.
-- **Falta, nesta ordem:**
-  1. **Tabela de campos** entre Forja e FG, em documento próprio. Cada linha diz o campo de cada lado, a conversão e quem não tem par.
-  2. **Ficha na conta:** a mesma ficha no celular e no computador, com o mestre vendo e editando todas pelo site.
-  3. **Recursos nas três vias:** ferimentos, fadiga, benes e condições. Fadiga, benes e condições ainda não existem na ficha.
-  4. **Resto da ficha nas três vias:** atributos, perícias, vantagens, complicações, poderes, inventário e progressos.
-- **O que dificulta a correspondência exata:**
-  - o export usa nomes em inglês quando há registro no livro do FG e, quando não há, o nome em português. A volta precisa de um identificador da Forja gravado na ficha do FG;
-  - um item criado à mão no FG não existe no catálogo. Guardar como texto livre, sem descartar;
-  - valores calculados, como Aparar e Resistência, não se sincronizam: cada lado calcula o seu.
-- **Mudanças ao mesmo tempo:** números somam a diferença, como em P0. Para texto e listas, ver D5.
-- ➕ **Queda de internet e cópia de segurança:** aviso de "salvo" ou "pendente", envio ao reconectar e versões anteriores para restaurar. Com três lados editando tudo, a cópia ficou mais importante.
-- **Vínculo:** ligar a ficha pelo `characterId`. Em P0 o vínculo é feito pelo jogador e fica no navegador do mestre.
-- **Pronto quando:** cada campo da tabela é alterado em um lado e conferido nos outros dois, e o caminho Forja, FG e Forja devolve a mesma ficha.
+- **Existe, na `mesa-pirata`:** a ficha inteira na conta, com edição pelo mestre e versões para restaurar; benes, fadiga, ferimentos, Pontos de Poder e condições nas três vias; e o resto da ficha junto com o FG. Funcionamento em [ficha-sincronizada.md](ficha-sincronizada.md) e tabela de campos em [naval/fg/LEIA-ME.md](../naval/fg/LEIA-ME.md).
+- **Falta:** o teste no FG real com Pedra. Tudo foi testado só no emulador e no FG simulado.
+- **Limites conhecidos:** raça e valores calculados saem só da Forja; iniciativa e retrato não vão; progressos esperam P2.
+- **Pronto quando:** cada campo da tabela é alterado em um lado e conferido nos outros dois no FG real, e o caminho Forja, FG e Forja devolve a mesma ficha.
 
 ### P2. Mecânica de level up
 
@@ -92,7 +82,7 @@ Conferido na v0.8.3 (`0e78725`) e, quando indicado, no Chromium. P0 já está na
 - **Estágios, conferidos no livro de Pedra:** Novato 0 a 3 progressos, Experiente 4 a 7, Veterano 8 a 11, Heroico 12 a 15, Lendário 16 ou mais.
 - **Cada progresso permite uma escolha:** uma vantagem; uma perícia igual ou maior que o atributo; duas perícias menores que o atributo, inclusive novas em d4; um atributo, uma vez por estágio (Lendário, a cada dois progressos); ou remover ou reduzir uma complicação. Com o ok do mestre, dois progressos guardados removem uma complicação maior.
 - **Em aberto:** se o quarto progresso já pode comprar vantagem de Experiente. O trecho lido não esclarece; perguntar ao mestre.
-- **Depois de confirmar:** a ficha sincronizada muda nas três vias. Se P1 ainda não cobrir esses campos, mostrar de novo o botão de export.
+- **Depois de confirmar:** o level up só precisa mudar a ficha, que o FG recebe sozinho. Para o número de progressos ir junto, inclua `advances` nos campos de `naval/sheet.js`; a tradução para o FG já existe.
 - **Compatibilidade:** o import precisa aceitar fichas antigas, sem a lista.
 
 ### P3. Criação de personagem
@@ -102,6 +92,7 @@ Conferido na v0.8.3 (`0e78725`) e, quando indicado, no Chromium. P0 já está na
 - **Falta, primeira parte:** ligar o verificador ao `index.html`, com os passos que estão na referência. O custo de cada progresso fica em P2.
 - **Falta, segunda parte:** a tela que mostra só a etapa atual, com pontos restantes e o motivo de cada bloqueio, sem depender do mapa no celular.
 - **Atenção:** com as regras padrão (`campaignRules` falso) não há como finalizar.
+- **Mudança do mestre fora do orçamento:** já entra sem travar a edição. O aviso "fora das regras" ainda depende de ligar o verificador.
 - **Reaproveitar:** o verificador também serve ao level up e às mudanças vindas do FG. Ver D6.
 - **Pronto quando:** alguém que nunca usou cria um personagem válido no celular sem ajuda e vê o botão de export no fim.
 
@@ -109,7 +100,7 @@ Conferido na v0.8.3 (`0e78725`) e, quando indicado, no Chromium. P0 já está na
 
 - **Existe:** nada separado. Depois de finalizar, o mapa e os controles de criação continuam na tela. Há referência para [celular](mockups/historico-mobile.png) e [computador](mockups/historico-desktop.png).
 - **Falta:** em jogo, resumo, recursos e consulta, sem árvores nem edição de atributos. No level up, um progresso por vez, com confirmação e desfazer. Para o mestre, uma tela com todos os personagens e os recursos de cada um editáveis.
-- **Depende de P1:** os campos de fadiga, benes, condições e Pontos de Poder gastos nascem lá.
+- **Já dá para contar com P1:** fadiga, benes, condições e Pontos de Poder existem, com controles em Estatísticas (`naval/recursos.js` e `naval/panel.js`).
 - **Limite com P9:** aqui entram organização e funcionamento. Arte e materiais ficam para o fim.
 
 ### P5. Navio, melhorias e tripulação
@@ -223,7 +214,7 @@ O trabalho segue pela sugestão até Pedra dizer outra coisa.
 | | Pergunta | Sugestão | Trava |
 |---|---|---|---|
 | **D4** | O ensaio usa a sala da campanha? | Não. Criar uma sala de ensaio; hoje o site sempre abre a da campanha, então falta um jeito de escolher. | P7 |
-| **D5** | Dois lados mudam o mesmo texto ou item ao mesmo tempo. Quem vale? | A última mudança, com a anterior guardada na cópia de segurança. | P1 |
+| **D5** | Dois lados mudam o mesmo texto ou item ao mesmo tempo. Quem vale? | Entre dois sites, a última mudança; entre o site e o FG, o FG. A ficha anterior fica em Versões. Já funciona assim. | P1 |
 | **D6** | O mestre dá no FG algo que o verificador não permite. O site recusa? | Não. Aceita e mostra o aviso "fora das regras". | P1, P3 |
 
 Respondidas em 27/12: D1 (sincroniza tudo), D2 (os três lados editam) e D3 (o documento dos navios só prevê melhorias, sem nível).
