@@ -161,11 +161,11 @@ function drawSkills(){
   return list.length?[make('h3',{textContent:a+' '+die(S.attrs[a])}),make('div',{className:'criacao-lista'},list.map(s=>trait('skills',s.name,s.effect,s.base?'básica':'',next=>'custa '+(next<=S.attrs[a]?1:2))))]:null}).filter(Boolean).flat();
 }
 
-// Combate aparece em trilhas. Os outros grupos continuam na lista.
+// As mesmas vantagens em trilhas, por grupo, ou em uma lista so.
 function drawEdges(){
  const list=memory.vantagens==='lista',pick=v=>()=>{memory.vantagens=v;ForjaTrilhas.leave();remember();render()};
- return [make('div',{className:'trilhas-modo',aria:{role:'group',label:'Como ver as vantagens'}},button('ver-trilhas','Trilhas de '+ForjaTrilhas.name,pick('trilhas'),{aria:{pressed:String(!list)}}),button('ver-lista','Todas em lista',pick('lista'),{aria:{pressed:String(list)}})),
-  ...(list?drawEdgeList():[ForjaTrilhas.draw({make,button,render,go,manual,weapon:weaponPicker})])];
+ return [make('div',{className:'trilhas-modo',aria:{role:'group',label:'Como ver as vantagens'}},button('ver-trilhas','Trilhas',pick('trilhas'),{aria:{pressed:String(!list)}}),button('ver-lista','Lista',pick('lista'),{aria:{pressed:String(list)}})),
+  ...(list?drawEdgeList():ForjaTrilhas.draw({make,button,render,go,manual,weapon:weaponPicker}))];
 }
 const weaponPicker=e=>{const o=S.edgeOptions[e.id]||{};return make('div',{className:'criacao-busca'},make('input',{value:o.weaponName||'',placeholder:'Nome da arma',aria:{label:'Nome da arma predileta'},data:{k:'arma'},oninput:x=>{S.edgeOptions[e.id]={...(S.edgeOptions[e.id]||{}),weaponName:x.target.value};store()}}),
  make('select',{aria:{label:'Perícia da arma'},data:{k:'arma-pericia'},onchange:x=>edit(()=>{S.edgeOptions[e.id]={...(S.edgeOptions[e.id]||{}),weaponSkill:x.target.value}})},make('option',{value:'',textContent:'Perícia da arma'}),['Atirar','Atletismo','Lutar'].map(n=>make('option',{value:n,textContent:n+' '+die(S.skills[n]),selected:o.weaponSkill===n}))))};
