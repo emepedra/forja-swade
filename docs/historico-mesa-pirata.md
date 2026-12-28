@@ -4,6 +4,10 @@
 
 ## Onde retomar
 
+**27/12/2026 · Integração de ferimentos na v0.9.0, em teste · Decisão 09**
+
+A integração vem antes do visual. A ponte está em [naval/fg](../naval/fg/LEIA-ME.md), com os limites e o que falta para a campanha. Falta testar a versão nova no Fantasy Grounds real. Nada foi publicado.
+
 **27/12/2026 · Entrevista de direção de arte · Decisões 01 a 08 registradas**
 
 Pedra quer definir a experiência antes de alterar o site. Pedra confirmou o contador no iPhone pela rede local, no notebook pelo Tailscale e pela internet via Firebase. O ensaio de internet foi encerrado. A integração definitiva ainda está em aberto. Leia a decisão 08 e o roteiro no fim. Faça uma pergunta por vez, em português, e espere a resposta. As decisões deste documento descrevem o que se pretende construir. A interface temática ainda não foi implementada.
@@ -77,6 +81,20 @@ A proposta aceita combina retrato em moldura de madeira, atributos em placas met
 
 **Depois da prova, se Pedra aprovar.** Investigar Fadiga, Benes, condições como Abalado, início e fim de combate, carta individual, ordem da rodada, destaque do turno atual e resultados de rolagens. Navios dependem de como o mestre os representa no FG. Nenhum desses campos adicionais foi validado.
 
+### 09 — Ferimentos nos dois sentidos, integrações antes do visual
+
+**Decisão de Pedra.** Levar a ligação com o FG para a Forja agora, com a lógica do Tabletop Tracker para mestre e jogador mexerem nos ferimentos sem um apagar o outro. Os modos da ficha e o visual ficam para depois das integrações. O prazo é 5 de janeiro. A mesa ainda não começou. Codex, Claude e Agy vão se revezar, então cada etapa fica documentada aqui. Esta decisão muda a 08, que previa mão única do FG para o celular.
+
+**Prova do site para o FG, 27/12/2026.** Pedra rodou no FG real, com a ficha fictícia. O chat do FG registrou os totais 1, 2, 1, 0 e depois 0, 1, 2, 3 pelo Firebase, com a ficha igual ao site. O FG também recebeu por HTTPS uma página pública do Firebase. Ler os ferimentos direto do banco, sem programa no PC do mestre, não foi testado.
+
+**Escolhas técnicas do Claude, reversíveis.**
+
+- O total fica em `players/$uid/wounds`, o campo que o painel de Navios já lê. Não há segundo lugar para o mesmo número.
+- Todos enviam a diferença, nunca o total do aparelho. Ao vincular com totais diferentes, o mestre escolhe por qual começar.
+- O programa no PC do mestre continua necessário, porque o FG não faz login no Firebase.
+
+**Testado.** Regras e transações no emulador. Extensão real com FG simulado, ponte, painel e ficha em tela de celular, incluindo dano e cura ao mesmo tempo e celular reaberto com valor antigo. **Não testado.** A extensão 0.2 no FG real, ataque com absorção e um aparelho físico.
+
 ## Contexto técnico para as outras frentes
 
 - **Base conferida** em `9c65a09` (v0.8.3), antes deste histórico. A edição da campanha fica em `mesa-pirata`. Preservar a `main` e o site publicado. Esta etapa não inclui deploy.
@@ -142,5 +160,7 @@ Pedra autorizou um canal separado por um dia, só com o contador fictício. O na
 - A pasta local `internet` inclui o guia e os testes. O painel inicial cria a sala, o de retomada exige a ficha fictícia existente. Evitar dois envios simultâneos. Se o PC parar, o leitor ainda pode indicar o último estado salvo. Para a ficha definitiva, indicar também se o mestre continua conectado.
 
 ### Ponto de retomada
+
+_Atualizado pela decisão 09. O texto abaixo é o registro anterior._
 
 Definir com Pedra como levar a leitura autenticada à própria ficha, sem depender da rede do mestre para exibir o contador. Preservar o FG como fonte dos ferimentos e evitar o envio de valores antigos por `syncPersonal`. A função `permit` em [naval/panel.js](../naval/panel.js) prioriza a campanha sobre o convite. Não usar a campanha para testes. Antes de ampliar para outros recursos, validar vínculo entre ficha e jogador, reconexão, dano com absorção e incapacitação.

@@ -112,3 +112,8 @@ Riqueza aparece ao lado dos atributos desde a criação, automaticamente calcula
 A página `/navios/going-merry` tem metadados Open Graph e uma miniatura JPEG de 600 × 315. Apenas o nome e a miniatura são públicos; a sessão normal e o controle de acesso permanecem intactos. O HTML da raiz não tem esses metadados. A imagem original, URLs privadas do Storage e dados do navio/personagens nunca entram no repositório.
 
 A imagem e o arquivo `meta.json` (`name` e `slug`) ficam em `.firebase-prod/ship-preview/`, ignorado pelo Git; `thumbnail.jpg` é uma cópia reduzida da foto autorizada. `node naval/stage.cjs` gera `navio-preview.html` e o JPEG com hash. A configuração de produção deve reescrever apenas o caminho exato `/navios/<slug>` para `/navio-preview.html` antes do wildcard. Ao trocar o retrato ou nome, atualizar a miniatura e o slug no staging/Hosting; esta implementação estática não atualiza automaticamente pela edição da ficha. Isso evita custos de uma função de servidor exclusiva para a prévia.
+
+## v0.9.0
+- Ferimentos da ficha vinculada ficam na mesa: cada aparelho soma a própria mudança, e a ficha recebe o total do Firebase. Um celular com valor antigo não apaga mais o que o mestre fez. Sem conexão, os botões de ferimento ficam desativados.
+- Mestre e dono da mesa podem alterar os ferimentos de qualquer jogador (regra nova, ainda não publicada).
+- Ponte de ferimentos com o Fantasy Grounds, nos dois sentidos, restrita à sala de teste. Uso, limites e passos para a campanha em [naval/fg/LEIA-ME.md](naval/fg/LEIA-ME.md).

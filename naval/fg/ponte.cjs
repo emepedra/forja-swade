@@ -1,0 +1,128 @@
+'use strict';
+// Ponte entre o Fantasy Grounds e a mesa no Firebase. So atende este PC (127.0.0.1).
+// O FG pergunta; o painel, com o login do mestre, grava no Firebase; a ponte junta os dois lados.
+const http=require('node:http'),fs=require('node:fs'),path=require('node:path');
+const PORT=47841,ID=/^[\w-]{1,64}$/,KEY=/^[a-f0-9]{8}$/,ROOM=/^[a-f0-9]{32}$/;
+const whole=(v,max=99)=>Number.isInteger(v)&&v>=0&&v<=max;
+
+// Cada ficha chega como id~ferimentos~vinculo~n~base~nome. "base" e o ultimo total que o FG confirmou.
+function readSheets(raw){
+ return String(raw||'').split(',').filter(Boolean).slice(0,60).map(row=>{
+  const [id,cur,link,n,base,name='']=row.split('~');
+  const bytes=Buffer.from(/^([0-9a-f]{2})*$/.test(name)?name:'','hex');let text=bytes.toString('utf8');if(text.includes('\ufffd'))text=bytes.toString('latin1');
+  return {id,cur:Number(cur),link,n:Number(n),base:base==='x'?null:Number(base),name:text};
+ }).filter(s=>ID.test(s.id)&&whole(s.cur)&&whole(s.n,1e9)&&(s.base===null||whole(s.base)));
+}
+
+function createBridge({setup={},vendor=null,hold=1000,limit=8000}={}){
+ let sheets=[],links=new Map(),values={},online=false,ready=false,panel=null,fgAt=0,waiters=new Set();
+ const memory=new Map(); // vinculo -> {done:{n,seen,total}, flight:{n,...}}
+ const wake=()=>{for(const w of [...waiters])w()};
+ const pause=ms=>new Promise(r=>{const end=()=>{clearTimeout(t);waiters.delete(end);r()},t=setTimeout(end,ms);waiters.add(end)});
+ const tell=(type,data)=>panel?.write('event: '+type+'\ndata: '+JSON.stringify(data)+'\n\n');
+ const showFG=()=>tell('fg',{sheets:sheets.map(({id,name,cur})=>({id,name,wounds:cur}))});
+ const usable=()=>ready&&online&&!!panel;
+
+ function send(link,s,kind,amount){
+  const m=memory.get(link.link),token=link.link+'-'+s.n;
+  m.flight={n:s.n,seen:s.cur,token};
+  tell('op',{token,uid:link.uid,kind,amount});
+ }
+ // Responde o que ja se sabe e dispara, uma vez so, o que falta gravar.
+ function step(list){
+  const out=[];let busy=false,news=false;
+  for(const link of links.values()){
+   const s=list.find(x=>x.id===link.id);if(!s)continue;
+   if(s.link!==link.link){news=true;continue}
+   const v=values[link.uid],m=memory.get(link.link);if(!v)continue;
+   const max=v.maxWounds,cap=x=>Math.min(x,max),say=(seen,total)=>{out.push(['V',s.id,s.n,seen,total,max].join('~'));if(total!==cap(s.cur)||s.base!==total)news=true};
+   // Resposta perdida ou FG reaberto: repete o resultado em vez de somar de novo.
+   if(m.done?.n===s.n){say(m.done.seen,m.done.total);continue}
+   if(m.flight){busy=true;continue}
+   if(s.base===null){
+    if(link.from==='forja'){m.done={n:s.n,seen:s.cur,total:v.wounds};say(s.cur,v.wounds)}
+    else{send(link,s,'set',cap(s.cur));busy=true}
+    continue;
+   }
+   const delta=cap(s.cur)-cap(s.base);
+   if(delta){send(link,s,'add',delta);busy=true}else say(s.cur,v.wounds);
+  }
+  return {out,busy,news};
+ }
+ async function answer(list){
+  const end=Date.now()+limit;let quiet=Date.now()+hold;
+  for(;;){
+   if(!usable()){await pause(Math.max(1,quiet-Date.now()));if(!usable())return 'mesapirata2;espera'}
+   const r=step(list);
+   if(Date.now()>=end||(!r.busy&&(r.news||Date.now()>=quiet)))return ['mesapirata2;pronto',...[...links.values()].map(l=>'L~'+l.id+'~'+l.link),...r.out].join('\n');
+   await pause(Math.max(1,(r.busy?end:quiet)-Date.now()));
+  }
+ }
+
+ const reply=(res,code,body,type='application/json')=>{if(res.writableEnded||res.destroyed)return;
+  res.writeHead(code,{'Content-Type':type+'; charset=utf-8','Cache-Control':'no-store','X-Frame-Options':'DENY','X-Content-Type-Options':'nosniff','Cross-Origin-Resource-Policy':'same-origin'});res.end(typeof body==='string'?body:JSON.stringify(body))};
+ const fromBrowser=h=>Object.keys(h).some(k=>k==='origin'||k==='referer'||k.startsWith('sec-fetch-'));
+ const posts={
+  // Total de cada jogador, lido do Firebase pelo painel.
+  '/valores'(b){const next={};for(const [uid,p] of Object.entries(b.players||{}))if(whole(p?.wounds,8)&&whole(p?.maxWounds,8)&&p.maxWounds)next[uid]={wounds:p.wounds,maxWounds:p.maxWounds};values=next;online=b.online===true;wake();return true},
+  '/vinculos'(b){
+   if(!Array.isArray(b.links)||b.links.length>60)return false;
+   const ok=b.links.every(l=>ID.test(l.id)&&KEY.test(l.link)&&typeof l.uid==='string'&&l.uid.length<=128&&['fg','forja'].includes(l.from));
+   if(!ok||new Set(b.links.map(l=>l.id)).size!==b.links.length||new Set(b.links.map(l=>l.uid)).size!==b.links.length)return false;
+   links=new Map(b.links.map(({id,uid,link,from})=>[id,{id,uid,link,from}]));
+   const live=new Set(b.links.map(l=>l.link));for(const k of memory.keys())if(!live.has(k))memory.delete(k);for(const k of live)if(!memory.has(k))memory.set(k,{});
+   ready=true;wake();return true},
+  '/resultado'(b){
+   for(const [key,m] of memory)if(m.flight?.token===b.token){
+    const f=m.flight;m.flight=null;
+    if(b.ok===true&&whole(b.wounds,8)){m.done={n:f.n,seen:f.seen,total:b.wounds};const l=[...links.values()].find(x=>x.link===key);if(values[l.uid])values[l.uid].wounds=b.wounds;wake()}
+    else setTimeout(wake,hold);
+    return true;
+   }
+   return true}
+ };
+ const files={'/':['painel.html','text/html'],'/painel.js':['painel.js','text/javascript'],'/sync.js':['../sync.js','text/javascript']};
+
+ const server=http.createServer(async(req,res)=>{try{
+  const port=server.address().port,url=new URL(req.url,'http://ponte');
+  if(url.pathname==='/fg/sync'){
+   if(req.method!=='GET'||req.headers.host!=='127.0.0.1:'+port||fromBrowser(req.headers))return reply(res,403,{});
+   fgAt=Date.now();const before=JSON.stringify(sheets);sheets=readSheets(url.searchParams.get('f'));if(JSON.stringify(sheets)!==before)showFG();tell('vivo',{});
+   const text=await answer(sheets);fgAt=Date.now();return reply(res,200,text,'text/plain');
+  }
+  if(req.headers.host!=='localhost:'+port||['cross-site','same-site'].includes(req.headers['sec-fetch-site']))return reply(res,403,{});
+  if(req.method==='POST'){
+   if(!Object.hasOwn(posts,url.pathname)||req.headers.origin!=='http://localhost:'+port||req.headers['content-type']!=='application/json')return reply(res,403,{});
+   let data='';for await(const c of req){data+=c;if(data.length>50000)return reply(res,413,{})}
+   return posts[url.pathname](JSON.parse(data))?reply(res,200,{ok:true}):reply(res,400,{});
+  }
+  if(req.method!=='GET')return reply(res,405,{});
+  if(url.pathname==='/eventos'){
+   // Um painel por vez. O que estava em voo volta a ser perguntado pelo FG.
+   panel?.end('event: trocado\ndata: {}\n\n');panel=res;ready=false;online=false;for(const m of memory.values())m.flight=null;
+   res.writeHead(200,{'Content-Type':'text/event-stream','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});res.write(': ok\n\n');showFG();
+   req.on('close',()=>{if(panel===res){panel=null;online=false;ready=false;for(const m of memory.values())m.flight=null;wake()}});return;
+  }
+  if(url.pathname==='/setup')return reply(res,200,setup);
+  if(Object.hasOwn(files,url.pathname)){const [f,type]=files[url.pathname];return reply(res,200,fs.readFileSync(path.join(__dirname,f),'utf8'),type)}
+  const lib=url.pathname.match(/^\/naval\/vendor\/(firebase-(?:app|auth|database|storage)-compat\.js)$/);
+  if(lib&&vendor)return reply(res,200,fs.readFileSync(path.join(vendor,lib[1]),'utf8'),'text/javascript');
+  reply(res,404,{});
+ }catch{reply(res,500,{})}});
+ return {server,state:()=>({sheets,links:[...links.values()],values,online,ready,fgAt})};
+}
+
+function load(args){
+ const get=k=>args.find(a=>a.startsWith('--'+k+'='))?.slice(k.length+3);
+ const web=get('web')||path.join(__dirname,'..','..','firebase-public','naval'),file=get('sala');
+ if(!file)throw Error('Indique o arquivo da sala de teste: --sala=caminho');
+ const room=fs.readFileSync(file,'utf8').trim();if(!ROOM.test(room))throw Error('O arquivo da sala não tem um código válido.');
+ const text=fs.readFileSync(path.join(web,'firebase-config.js'),'utf8'),{config}=JSON.parse(text.slice(text.indexOf('{'),text.lastIndexOf('}')+1));
+ return {setup:{config,room},vendor:path.join(web,'vendor')};
+}
+module.exports={createBridge,readSheets,load,PORT};
+if(require.main===module){try{
+ const {server}=createBridge(load(process.argv.slice(2)));
+ server.on('error',e=>{console.error(e.code==='EADDRINUSE'?'A ponte já está aberta em outra janela.':e.message);process.exitCode=1});
+ server.listen(PORT,'127.0.0.1',()=>console.log('Ponte no ar. Abra http://localhost:'+PORT+'/ e deixe esta janela aberta.'));
+}catch(e){console.error(e.message);process.exitCode=1}}

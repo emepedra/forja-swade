@@ -1,17 +1,21 @@
 {
   "name": "forja-swade",
   "private": true,
-  "version": "0.8.3",
+  "version": "0.9.0",
   "scripts": {
     "test": "node --test tests/*.test.cjs",
     "stage": "node naval/stage.cjs",
     "emulators": "firebase emulators:start --config firebase.local.json --project demo-forja-naval --only auth,database,storage,hosting",
-    "test:browser": "node tests/naval-access-browser.cjs"
+    "test:browser": "node tests/naval-access-browser.cjs",
+    "test:emulator": "firebase emulators:exec --config firebase.local.json --project demo-forja-naval --only auth,database \"node --test --test-force-exit tests/naval-wounds.emulator.cjs\"",
+    "test:e2e": "npm run stage && firebase emulators:exec --config firebase.local.json --project demo-forja-naval --only auth,database \"node tests/naval-fg-e2e.cjs\"",
+    "ponte": "node naval/fg/ponte.cjs"
   },
   "dependencies": {
     "firebase": "13.4.0"
   },
   "devDependencies": {
+    "fengari": "0.1.5",
     "firebase-tools": "14.27.0"
   }
 }
