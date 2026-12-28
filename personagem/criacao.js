@@ -3,7 +3,7 @@
 globalThis.ForjaCriacao=(function(){
 'use strict';
 const KEY='forja-criacao-v1',$=id=>document.getElementById(id);
-const make=(tag,props={},...kids)=>{const {data,aria,...rest}=props,n=Object.assign(document.createElement(tag),rest);for(const k in data)n.dataset[k]=data[k];for(const k in aria)n.setAttribute(k==='role'?k:'aria-'+k,aria[k]);n.append(...kids.flat().filter(k=>k!=null&&k!==''));return n};
+const make=(tag,props={},...kids)=>{const {data,aria,...rest}=props,n=Object.assign(document.createElement(tag),rest);for(const k in data)n.dataset[k]=data[k];for(const k in aria)n.setAttribute(k==='role'?k:'aria-'+k,aria[k]);n.append(...kids.flat(Infinity).filter(k=>k!=null&&k!==''));return n};
 const button=(k,text,onclick,props={})=>make('button',{type:'button',textContent:text,onclick,...props,data:{k}});
 const memory=(()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch{return {}}})();
 const remember=()=>{try{localStorage.setItem(KEY,JSON.stringify(memory))}catch{}};
@@ -25,7 +25,7 @@ const STEPS=[
 const steps=()=>STEPS.filter(s=>!s.when||s.when());
 // A etapa fica guardada por personagem. Uma ficha nova comeca do inicio.
 function place(){if(memory.ficha!==S.characterId){memory.ficha=S.characterId;memory.etapa='race';memory.vistas=['race'];raceError=null}return steps().find(s=>s.id===memory.etapa)||steps()[0]}
-function go(id){memory.etapa=id;memory.vistas=[...new Set([...(memory.vistas||[]),id])];raceError=null;search={};moved=true;remember();render()}
+function go(id){memory.etapa=id;memory.vistas=[...new Set([...(memory.vistas||[]),id])];raceError=null;search={};ForjaTrilhas.leave();moved=true;remember();render()}
 
 const active=()=>!ForjaFicha.viewing()&&(ready===S.characterId||S.phase!=='play'&&memory.modo!=='ficha');
 function mode(guided){memory.modo=guided?'guiada':'ficha';ready=null;moved=true;remember();render();if(!guided){renderGraph();fit()}}
@@ -69,7 +69,7 @@ function render(){
  shell.querySelector('[data-k=completa]').hidden=!!ready;if(ready)drawReady();else draw();
  if(moved){moved=false;body.scrollTop=0;part('passos').querySelector('[aria-current]')?.scrollIntoView({block:'nearest',inline:'center'});if(focus)body.querySelector('h2')?.focus({preventScroll:true});return}
  body.scrollTop=top;
- if(focus){const n=[...shell.querySelectorAll('[data-k]')].find(n=>n.dataset.k===focus.k);if(n){n.focus({preventScroll:true});if(focus.at!=null)try{n.setSelectionRange(focus.at,focus.at)}catch{}}}
+ if(focus){const n=[...shell.querySelectorAll('[data-k]')].find(n=>n.dataset.k===focus.k);if(n){(n.disabled&&[...(n.parentNode?.querySelectorAll('button')||[])].find(b=>!b.disabled)||n).focus({preventScroll:true});if(focus.at!=null)try{n.setSelectionRange(focus.at,focus.at)}catch{}}}
 }
 
 function draw(){
@@ -161,15 +161,22 @@ function drawSkills(){
   return list.length?[make('h3',{textContent:a+' '+die(S.attrs[a])}),make('div',{className:'criacao-lista'},list.map(s=>trait('skills',s.name,s.effect,s.base?'básica':'',next=>'custa '+(next<=S.attrs[a]?1:2))))]:null}).filter(Boolean).flat();
 }
 
+// Combate aparece em trilhas. Os outros grupos continuam na lista.
 function drawEdges(){
+ const list=memory.vantagens==='lista',pick=v=>()=>{memory.vantagens=v;ForjaTrilhas.leave();remember();render()};
+ return [make('div',{className:'trilhas-modo',aria:{role:'group',label:'Como ver as vantagens'}},button('ver-trilhas','Trilhas de '+ForjaTrilhas.name,pick('trilhas'),{aria:{pressed:String(!list)}}),button('ver-lista','Todas em lista',pick('lista'),{aria:{pressed:String(list)}})),
+  ...(list?drawEdgeList():[ForjaTrilhas.draw({make,button,render,go,manual,weapon:weaponPicker})])];
+}
+const weaponPicker=e=>{const o=S.edgeOptions[e.id]||{};return make('div',{className:'criacao-busca'},make('input',{value:o.weaponName||'',placeholder:'Nome da arma',aria:{label:'Nome da arma predileta'},data:{k:'arma'},oninput:x=>{S.edgeOptions[e.id]={...(S.edgeOptions[e.id]||{}),weaponName:x.target.value};store()}}),
+ make('select',{aria:{label:'Perícia da arma'},data:{k:'arma-pericia'},onchange:x=>edit(()=>{S.edgeOptions[e.id]={...(S.edgeOptions[e.id]||{}),weaponSkill:x.target.value}})},make('option',{value:'',textContent:'Perícia da arma'}),['Atirar','Atletismo','Lutar'].map(n=>make('option',{value:n,textContent:n+' '+die(S.skills[n]),selected:o.weaponSkill===n}))))};
+function drawEdgeList(){
  const racial=raceRules().edges||[],open=D.edges.filter(e=>rankOf(e)===0||S.edges[e.id]),groups=[...new Set(open.map(e=>e.cat))];
  const card=e=>{
-  const on=!!S.edges[e.id],fixed=racial.includes(e.id),no=on||fixed?null:reasons({type:'edge',id:e.id}),other=no?.filter(r=>!BUDGET.includes(r.code))||[],weapon=e.id==='arma-predileta',o=S.edgeOptions[e.id]||{};
+  const on=!!S.edges[e.id],fixed=racial.includes(e.id),no=on||fixed?null:reasons({type:'edge',id:e.id}),other=no?.filter(r=>!BUDGET.includes(r.code))||[],weapon=e.id==='arma-predileta';
   const node=make('article',{className:'criacao-cartao'+(on||fixed?' escolhido':'')},make('div',{className:'criacao-linha'},make('strong',{textContent:e.name}),
     fixed?make('small',{textContent:'Da raça'}):button('v-'+e.id,on?'Tirar':'Escolher',()=>buy(e.id),{className:on||no?'':'primary',disabled:!!no&&!weapon,aria:{label:(on?'Tirar ':'Escolher ')+e.name}})),
    make('small',{textContent:e.req+(on?' · '+(S.edges[e.id]==='free'?'gratuita':'2 pontos'):'')}),make('p',{textContent:e.effect}),
-   weapon&&!fixed?make('div',{className:'criacao-busca'},make('input',{value:o.weaponName||'',placeholder:'Nome da arma',aria:{label:'Nome da arma predileta'},data:{k:'arma'},oninput:x=>{S.edgeOptions[e.id]={...(S.edgeOptions[e.id]||{}),weaponName:x.target.value};store()}}),
-    make('select',{aria:{label:'Perícia da arma'},data:{k:'arma-pericia'},onchange:x=>edit(()=>{S.edgeOptions[e.id]={...(S.edgeOptions[e.id]||{}),weaponSkill:x.target.value}})},make('option',{value:'',textContent:'Perícia da arma'}),['Atirar','Atletismo','Lutar'].map(n=>make('option',{value:n,textContent:n+' '+die(S.skills[n]),selected:o.weaponSkill===n})))):null,
+   weapon&&!fixed?weaponPicker(e):null,
    other.length?why(lines(other)):no?why('Faltam pontos: custa 2 de complicação.'):null,manual('e',e.id,e.name));
   return {node,blocked:!!other.length,on:on||fixed};
  };
