@@ -207,6 +207,15 @@
             "$other": {
               ".validate": false
             }
+          },
+          "unlocks": {
+            ".write": "((auth != null && auth.token.email_verified === true && auth.token.firebase.sign_in_provider === 'google.com' && (auth.token.email === root.child('forjaNaval/ownerEmail').val() || auth.token.email === root.child('forjaNaval/ownerAlias').val())) || (auth != null && auth.token.email_verified === true && auth.token.firebase.sign_in_provider === 'google.com' && root.child('forjaNaval/access').child(auth.uid).child('role').val() === 'manager')) && $room.matches(/^[a-f0-9]{32}$/)",
+            "arcane": {
+              ".validate": "newData.val() === true"
+            },
+            "$other": {
+              ".validate": false
+            }
           }
         }
       },
@@ -448,6 +457,91 @@
             "$other": {
               ".validate": false
             }
+          }
+        }
+      },
+      "master": {
+        "$room": {
+          ".read": "((auth != null && auth.token.email_verified === true && auth.token.firebase.sign_in_provider === 'google.com' && (auth.token.email === root.child('forjaNaval/ownerEmail').val() || auth.token.email === root.child('forjaNaval/ownerAlias').val())) || (auth != null && auth.token.email_verified === true && auth.token.firebase.sign_in_provider === 'google.com' && root.child('forjaNaval/access').child(auth.uid).child('role').val() === 'manager')) && $room.matches(/^[a-f0-9]{32}$/)",
+          ".write": "((auth != null && auth.token.email_verified === true && auth.token.firebase.sign_in_provider === 'google.com' && (auth.token.email === root.child('forjaNaval/ownerEmail').val() || auth.token.email === root.child('forjaNaval/ownerAlias').val())) || (auth != null && auth.token.email_verified === true && auth.token.firebase.sign_in_provider === 'google.com' && root.child('forjaNaval/access').child(auth.uid).child('role').val() === 'manager')) && $room.matches(/^[a-f0-9]{32}$/) && root.child('forjaNaval').child('rooms').child($room).child('ship').exists()",
+          "ponte": {
+            ".validate": "newData.hasChildren(['at'])",
+            "at": {
+              ".validate": "newData.isNumber() && newData.val() <= now"
+            },
+            "$other": {
+              ".validate": false
+            }
+          },
+          "scenes": {
+            "$scene": {
+              ".validate": "$scene.matches(/^[a-f0-9]{32}$/) && newData.hasChildren(['name','at'])",
+              "name": {
+                ".validate": "newData.isString() && newData.val().length <= 80 && newData.val().length >= 1"
+              },
+              "notes": {
+                ".validate": "newData.isString() && newData.val().length <= 5000"
+              },
+              "at": {
+                ".validate": "newData.isNumber() && newData.val() <= now"
+              },
+              "npcs": {
+                "$npc": {
+                  ".validate": "$npc.matches(/^[a-f0-9]{32}$/) && newData.hasChildren(['name','wild','count','attrs','at'])",
+                  "name": {
+                    ".validate": "newData.isString() && newData.val().length <= 80 && newData.val().length >= 1"
+                  },
+                  "wild": {
+                    ".validate": "newData.isBoolean()"
+                  },
+                  "count": {
+                    ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 1 && newData.val() <= 30"
+                  },
+                  "skills": {
+                    ".validate": "newData.isString() && newData.val().length <= 300"
+                  },
+                  "at": {
+                    ".validate": "newData.isNumber() && newData.val() <= now"
+                  },
+                  "go": {
+                    ".validate": "newData.isNumber() && newData.val() <= now"
+                  },
+                  "made": {
+                    ".validate": "newData.isNumber() && newData.val() <= now"
+                  },
+                  "attrs": {
+                    ".validate": "newData.hasChildren(['agility','smarts','spirit','strength','vigor'])",
+                    "agility": {
+                      ".validate": "newData.isNumber() && newData.val() % 2 === 0 && newData.val() >= 4 && newData.val() <= 12"
+                    },
+                    "smarts": {
+                      ".validate": "newData.isNumber() && newData.val() % 2 === 0 && newData.val() >= 4 && newData.val() <= 12"
+                    },
+                    "spirit": {
+                      ".validate": "newData.isNumber() && newData.val() % 2 === 0 && newData.val() >= 4 && newData.val() <= 12"
+                    },
+                    "strength": {
+                      ".validate": "newData.isNumber() && newData.val() % 2 === 0 && newData.val() >= 4 && newData.val() <= 12"
+                    },
+                    "vigor": {
+                      ".validate": "newData.isNumber() && newData.val() % 2 === 0 && newData.val() >= 4 && newData.val() <= 12"
+                    },
+                    "$other": {
+                      ".validate": false
+                    }
+                  },
+                  "$other": {
+                    ".validate": false
+                  }
+                }
+              },
+              "$other": {
+                ".validate": false
+              }
+            }
+          },
+          "$other": {
+            ".validate": false
           }
         }
       }

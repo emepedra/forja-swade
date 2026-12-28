@@ -243,6 +243,10 @@ local function receive(sText)
 			queueParts(sID, MesaPirataAcao.scene());
 		end
 	end
+	local nNpcs = MesaPirataNpc.receive(sText);
+	if nNpcs > 0 then
+		say("NPCs importados da Forja: " .. nNpcs .. ". Estao na lista de NPCs e no encontro da cena.");
+	end
 	-- Pedidos do modo acao por ultimo, com a ficha ja atualizada.
 	for sID, sAction, sTarget, sKind, sItem in sText:gmatch("\nR~([%w_%-]+)~(%x+)~([%w%.%-]+)~([%a%-])~([%w%.%-]+)") do
 		if tNodes[sID] then
@@ -257,7 +261,7 @@ ask = function(nMine)
 	local sAsk = sPart;
 	if not sAsk then
 		local sScene = MesaPirataAcao.scene();
-		sAsk = "sync?c=" .. (sScene ~= "" and MesaPirataFicha.hash(sScene) or "") .. "&f=" .. pack();
+		sAsk = "sync?c=" .. (sScene ~= "" and MesaPirataFicha.hash(sScene) or "") .. "&p=" .. MesaPirataNpc.done() .. "&f=" .. pack();
 	end
 	Interface.openURL(HOST .. sAsk, function(...)
 		if not bOn or nMine ~= nRun then
@@ -277,6 +281,7 @@ ask = function(nMine)
 			return;
 		end
 		if not sPart then
+			MesaPirataNpc.confirmed();
 			receive(sText);
 		end
 		ask(nMine);

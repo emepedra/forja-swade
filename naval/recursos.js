@@ -30,10 +30,12 @@ function apply(card,change){
  if(mark)next.fg={link:mark.link,n:mark.n,seen:mark.seen};
  return next;
 }
-async function change(ref,what){
+// what tambem pode ser uma funcao, quando a mudanca depende de como o cartao esta na hora de gravar.
+async function trade(ref,what){
  if(!(await ref.child('maxWounds').once('value')).exists())throw Error('Ficha não encontrada na mesa.');
- const tx=await ref.transaction(card=>card?apply(card,what):null,undefined,false),card=tx.snapshot.val();
- if(!tx.committed||!card)throw Error('A mudança não foi gravada.');return card;
+ let before=null;const tx=await ref.transaction(card=>{before=card;return card?apply(card,typeof what==='function'?what(card):what):null},undefined,false),after=tx.snapshot.val();
+ if(!tx.committed||!after)throw Error('A mudança não foi gravada.');return {before,after};
 }
-return {LIST,byId,read,totals,limits,apply,change};
+const change=(ref,what)=>trade(ref,what).then(x=>x.after);
+return {LIST,byId,read,totals,limits,apply,change,trade};
 });
