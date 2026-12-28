@@ -21,3 +21,7 @@ Remover o UID da allowlist RTDB corta o acesso a banco e telas durante a sessão
 - `npm run test:ficha` e `npm run test:e2e`: fixtures agora usam custom tokens exclusivamente para emulador.
 
 Antes de publicar, é indispensável que a equipe de infraestrutura confirme o emissor autorizado e crie o UID do proprietário. Se o projeto publicado compartilhar infraestrutura com outros apps, mesclar apenas os escopos da Mesa Pirata. Nenhum deploy ou emissão de link real fez parte desta implementação local.
+
+## Resultado da publicação 0.10.1
+
+PR #31 aberto e versão publicada. Teste real de token e autorização do mestre aprovado; SHA-256 do pacote publicado confirmado. Permissão IAM de assinatura revogada, sem mudar providers globais. O link inicial é de ativação temporária, não o emissor definitivo de links reutilizáveis. Veja T-026 em [registro de testes](registro-testes.md). 
