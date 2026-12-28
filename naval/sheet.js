@@ -2,7 +2,7 @@
 'use strict';
 // A ficha vira uma lista plana de campos ("attrs/Vigor": 8). Assim cada lado envia so o que mudou.
 // Ferimentos ficam fora: eles moram no cartao do jogador na mesa e entram por diferenca (sync.js).
-const SCALARS=['characterId','campaignRules','phase','wealthDie','wealthBaseline','creationBalance','name','concept','race','heritage','enemyRace','background','gear','armor','baseFunds','spentFunds','powers','money','arcane'];
+const SCALARS=['advances','characterId','campaignRules','phase','wealthDie','wealthBaseline','creationBalance','name','concept','race','heritage','enemyRace','background','gear','armor','baseFunds','spentFunds','powers','money','arcane'];
 const MAPS=['attrs','skills','hinds','edges','edgeOptions','manual','notes','inventory','extras'];
 const leaf=v=>['string','number','boolean'].includes(typeof v)&&!(typeof v==='number'&&!Number.isFinite(v));
 const okKey=k=>k.length>0&&!/[.#$\[\]\/\u0000-\u001f\u007f]/.test(k);
@@ -10,19 +10,24 @@ function flatten(s){
  const out={};
  for(const k of SCALARS)if(leaf(s?.[k]))out[k]=s[k];
  for(const m of MAPS)for(const [k,v] of Object.entries(s?.[m]||{})){if(!okKey(k)||v==null)continue;out[m+'/'+k]=leaf(v)?v:JSON.stringify(v)}
+ // Um registro por número; regras do banco já aceitam grupos de campos.
+ for(const [n,v] of Object.entries(s?.advanceLogForeign||{}))if(okKey(n)&&leaf(v))out['advanceLog/'+n]=v;
+ if(Array.isArray(s?.advanceLog))for(const e of s.advanceLog)if(e&&Number.isSafeInteger(e.number)&&e.number>=1)out['advanceLog/'+e.number]=JSON.stringify(e);
  (s?.selectedPowers||[]).forEach((id,i)=>{if(okKey(id))out['selectedPowers/'+id]=i+1});
  return out;
 }
 function unflatten(flat,initial){
  const s={...initial};for(const m of MAPS)if(m!=='extras')s[m]=['attrs','skills'].includes(m)?{...initial[m]}:{};
- const powers=[];
+ const powers=[],log=[],foreign=Object.create(null);
  for(const [key,v] of Object.entries(flat||{})){
   const i=key.indexOf('/'),group=i<0?key:key.slice(0,i),k=i<0?'':key.slice(i+1);
   if(i<0){if(SCALARS.includes(key)&&leaf(v))s[key]=v}
+  else if(group==='advanceLog'){try{const e=JSON.parse(v);if(!Number.isSafeInteger(e?.number)||String(e.number)!==k||e.number<1)throw Error();log.push(e)}catch{foreign[k]=v}}
   else if(group==='selectedPowers')powers.push([k,Number(v)||0]);
   else if(group==='edgeOptions'){try{const o=JSON.parse(v);if(o&&typeof o==='object')s.edgeOptions[k]=o}catch{}}
   else if(MAPS.includes(group))(s[group]??={})[k]=v;
  }
+ if(log.length)s.advanceLog=log.sort((a,b)=>a.number-b.number);if(Object.keys(foreign).length)s.advanceLogForeign=foreign;
  s.selectedPowers=powers.sort((a,b)=>a[1]-b[1]||(a[0]<b[0]?-1:1)).map(x=>x[0]);
  return s;
 }
