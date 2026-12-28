@@ -15,8 +15,8 @@ A lista de itens é de Pedra. Os marcados com ➕ são sugestões do Claude, ain
 
 ## Retomar aqui
 
-1. **P1 e P6** estão prontos no FG simulado. Falta o teste no FG real com Pedra. O `index.html` está livre: confira os PRs abertos antes de pegar.
-2. **P3**: o verificador já está na `mesa-pirata`. Falta ligá-lo ao `index.html` e fazer a tela guiada. É o próximo item que usa esse arquivo.
+1. **P1 e P6** estão prontos no FG simulado. Falta o teste no FG real com Pedra. Quem está com o `index.html` aparece nos PRs abertos.
+2. **P3**: o verificador já está na `mesa-pirata`. Falta ligá-lo ao `index.html` e fazer a tela guiada.
 3. **P2** (regra de progresso) é o próximo item livre. Também não precisa do `index.html`.
 4. **P5a** (regras do navio) também está livre e começa em arquivo novo. **P5b** espera P5a e um teste com navio fictício no FG. As regras sem resposta usam os valores provisórios de P5.
 
