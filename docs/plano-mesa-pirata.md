@@ -18,6 +18,8 @@ A lista de itens é de Pedra. Os marcados com ➕ são sugestões do Claude, ain
 - **Trilhas de vantagens** aprovadas, no celular e no computador, em todos os grupos.
 - **Modo ação** no lugar de "modo combate": escolher o alvo no site, ver o alvo mudar no FG e rolar a ação.
 - **Painel do mestre** já na primeira versão, com o navio. Abre em um segundo monitor ou no celular. Cards simples com as prioridades, que se expandem para mostrar detalhes. Também serve para preparar NPCs fora do PC e importar todos depois.
+- **Magia e poderes ficam escondidos** até o mestre liberar, e isso entra antes de publicar o site.
+- **O Codex assume o código.** O Claude parou por falta de cota e só documenta. Nada ficou fora do GitHub, exceto o pacote do site e a configuração de produção, no PC de Pedra.
 - **O PC do mestre é lento.** Não aumente a frequência das consultas entre o FG e a ponte.
 
 ## Retomar aqui
@@ -30,20 +32,23 @@ Confira os [PRs abertos](https://github.com/emepedra/forja-swade/pulls) antes de
 - Criação guiada, verificador e trilhas com todas as vantagens (P3).
 - Modo ação com um alvo e um dado por ataque (P10), só no FG simulado.
 
-**Em andamento, não mexa nestes arquivos**
+**Começado, para o Codex continuar, nesta ordem.** Ninguém está com esses itens; os arquivos estão livres.
 
-| Item | Arquivos |
-|---|---|
-| **P4, painel do mestre** ([PR 21](https://github.com/emepedra/forja-swade/pull/21)) | `index.html`, `naval/build.cjs`, `naval/panel.js`, `naval/sync.js`, `naval/recursos.js`, `naval/database.rules.json`, `naval/fg/*`, `personagem/ficha-fg.js`, `naval/mestre*`, `naval/provisorios.json` |
-| **P10, melhorias do modo ação:** resultado no site, vários alvos e vários dados | `naval/acao.js`, `naval/modo-acao.js`, `naval/modo-acao.css`, `naval/fg/*`, `naval/database.rules.json` |
+1. **Teste do modo ação no FG real (P10).** O código já está na `mesa-pirata`. Não foi confirmado se as regras do Firebase e a extensão 0.6 entraram. Precisa do PC de Pedra. [Passos](#teste-do-modo-ação-no-fg-real).
+2. **Painel do mestre (P4).** [PR 21](https://github.com/emepedra/forja-swade/pull/21), em rascunho, com 3 testes falhando e a tela nunca aberta no navegador. Continue na mesma branch, `claude/project-thread-96bwxa`. [O que falta](#p4-interface-de-jogo-do-mestre-e-de-level-up).
+3. **Esconder magia e poderes (P3).** Nada codificado. Onde mexer e o que foi combinado estão em [liberacao-mestre.md](liberacao-mestre.md). A regra e o botão do mestre entram no PR 21; o bloqueio lê esse dado e entra depois.
+4. **Publicar a v0.9.0 (P7).** Só depois de 1 e 3, e com o ok de Pedra para as regras do Firebase e para o site. [Passo a passo](publicacao.md), no PC de Pedra.
+5. **Melhorias do modo ação (P10).** Nada começado. [Pontos de partida](#p10-modo-ação).
 
-**Livre para pegar agora, sem tocar nos arquivos acima**
+**Livre, em arquivo próprio, sem conflito com os itens acima**
 
 1. **P2, regra de level up.** Arquivo novo `personagem/progresso.js`, com testes em `tests/`. É o que mais falta para o dia 5. Não ligue ao `index.html` ainda.
-2. **P5a, regras do navio.** Arquivo novo `naval/regras-navio.js`, com testes. Os valores provisórios ficam em `naval/provisorios.json`, que o PR 21 cria: leia o arquivo, não o altere. A ligação com o painel espera o PR 21.
+2. **P5a, regras do navio.** Arquivo novo `naval/regras-navio.js`, com testes. Leia os valores provisórios de `naval/provisorios.json`, que já existe na branch do PR 21. A ligação com o painel espera o PR 21.
 3. **P7, guia do mestre.** Arquivo novo `docs/guia-do-mestre.md`, de uma página: instalar, abrir, conferir se está ligado e desligar.
 
-**Livre depois que o PR 21 entrar:** tela em jogo e tela de level up (P4), ligação de P2 e painel de P5a. Todas usam o `index.html`, então uma por vez.
+**Depois que o PR 21 entrar:** tela em jogo e tela de level up (P4), ligação de P2 e painel de P5a. Todas usam o `index.html`, então uma por vez.
+
+**Protótipos e pesquisa** estão em [prototipos/](prototipos/LEIA-ME.md).
 
 ## Quadro
 
@@ -54,14 +59,14 @@ Estados: livre, em andamento, esperando, em revisão, pronto. Quem está com o i
 | **P0** | Ferimentos entre FG e ficha | nada | sim | 28/12 | testado no FG real em 28/12; falta absorção e incapacitação |
 | **P1** | Ficha inteira na conta e nas três vias | P0 | sim | 31/12 | pronto e testado no FG real em 28/12 |
 | **P2** | Mecânica de level up | nada para a regra; P1 para ligar | só para ligar | regra 30/12, ligada 02/01 | **regra livre agora** |
-| **P3** | Verificador da criação e tela guiada | nada para o verificador; P1 para a tela | só para a tela | verificador 29/12, tela 01/01 | pronto, com as trilhas; falta publicar e testar com um jogador |
-| **P4** | Tela do mestre, tela em jogo e tela de level up | P1; P2 só para o level up | sim | 02/01 | tela do mestre em andamento; as outras esperam o `index.html` |
+| **P3** | Verificador da criação e tela guiada | nada para o verificador; P1 para a tela | só para a tela | verificador 29/12, tela 01/01 | pronto, com as trilhas; falta esconder magia e poderes, publicar e testar com um jogador |
+| **P4** | Tela do mestre, tela em jogo e tela de level up | P1; P2 só para o level up | sim | 02/01 | tela do mestre começada no PR 21; as outras esperam o `index.html` |
 | **P5a** | Navio: regras do documento no site | nada para as regras; P1 para o painel | só pelo build | regras 31/12, painel 02/01 | **regras livres agora** |
 | **P5b** | Navio nas três vias, com o FG | P1, P5a, `docs/ficha-navio.md` | só pelo build | depois do ensaio | esperando |
 | **P6** | Export e importação no FG | P0, P1 | sim | 31/12 | pronto e testado no FG real em 28/12 |
-| **P7** ➕ | Pacote do mestre, publicação e contas | P0, P6 | não | 03 e 04/01 | publicação preparada, espera Pedra; guia livre |
+| **P7** ➕ | Pacote do mestre, publicação e contas | P0, P6 | não | 03 e 04/01 | publicação descrita, espera P10, o bloqueio de magia e Pedra; guia livre |
 | **P8** ➕ | Ensaio geral | o que entrar até 02/01 | não | **05/01** | livre |
-| **P10** | Modo ação: alvo e rolagem pelo site, no FG | P1 | só pelo build | 02/01 | pronto no FG simulado; falta publicar as regras e testar no FG real |
+| **P10** | Modo ação: alvo e rolagem pelo site, no FG | P1 | só pelo build | 02/01 | pronto no FG simulado; falta testar no FG real |
 | **P9** | Remodelagem visual | P1 a P6 | sim | depois | livre |
 
 ## O dia 5 ainda cabe?
@@ -116,7 +121,8 @@ A `mesa-pirata` está na v0.9.0, ainda não publicada. O site no ar é a v0.8.3,
 - **Existe, na `mesa-pirata`:** o verificador, em `personagem/creation-rules.js`, com testes e a referência em `docs/regras-criacao.md`. Ele recebe a ficha e devolve erros, pendências e avisos, com o motivo. As regras saem do documento do sistema indicado por Pedra, que é privado: não copiar o texto para o repositório.
 - **Existe, na ficha:** o motivo de cada recusa, o quadro de erros e pendências, e aviso sem trava quando a mudança é do mestre.
 - **Existe, na criação guiada:** `personagem/criacao.js` mostra uma etapa por vez, com pontos restantes, o motivo de cada bloqueio, revisão e export no fim. É o modo padrão da ficha em criação; "Abrir ficha completa" volta ao mapa.
-- **Trilhas de vantagens, prontas:** todas as vantagens em nós, por grupo, na etapa Vantagens. Falta publicar o site.
+- **Trilhas de vantagens, prontas:** todas as vantagens em nós, por grupo, na etapa Vantagens.
+- **Falta antes de publicar:** esconder magia e poderes até o mestre liberar, na criação guiada, nas trilhas, na busca e na ficha completa. Combinado, o que esconder e onde mexer em [liberacao-mestre.md](liberacao-mestre.md).
 - **Falta:** o teste com um jogador que nunca usou, no celular dele.
 - **Atenção:** com as regras padrão (`campaignRules` falso) não há como finalizar. A criação guiada termina direto no export.
 - **Mudança do mestre fora do orçamento:** já entra sem travar a edição. O quadro "Fora das regras" mostra o que foi.
@@ -125,7 +131,12 @@ A `mesa-pirata` está na v0.9.0, ainda não publicada. O site no ar é a v0.8.3,
 
 ### P4. Interface de jogo, do mestre e de level up
 
-- **Tela do mestre, em andamento no [PR 21](https://github.com/emepedra/forja-swade/pull/21):** cards dos jogadores, navio no topo, ações rápidas (dar bene, condição em vários, fim da luta, descanso, nova sessão e desfazer), cenas e importação de NPCs. A parte privada do mestre precisa de regra nova no Firebase, que Pedra aprova antes de publicar.
+- **Tela do mestre, começada no [PR 21](https://github.com/emepedra/forja-swade/pull/21).** Pedra aprovou o [protótipo](prototipos/painel-do-mestre.html).
+  - **Feito e testado:** a área privada `forjaNaval/master`, só para mestre e dono, e as contas de dano, descanso, desfazer e navio.
+  - **Escrito, sem conferir:** a aba Mestre, com cards, navio, ações rápidas, cenas e NPCs, nunca foi aberta no navegador. A criação de NPCs em massa no FG tem **3 testes falhando**, de causa ainda desconhecida. O botão de liberar magia e poderes não tem teste.
+  - **O botão grava** `forjaNaval/rooms/<sala>/unlocks/arcane` = `true`; ausente quer dizer fechado. Mestre e dono escrevem, aprovados leem. Ele não esconde nada: isso é o bloqueio, em P3.
+  - **Falta:** consertar os testes, abrir no celular e no computador, atualizar `naval/fg/LEIA-ME.md` e testar no FG real. O próximo comando está no PR.
+  - As regras novas do Firebase precisam do ok de Pedra. Vale juntar às do modo ação e pedir uma vez só.
 - **Tela em jogo e de level up:** não existem. Depois de finalizar, o mapa e os controles de criação continuam na tela. Há referência para [celular](mockups/historico-mobile.png) e [computador](mockups/historico-desktop.png).
 - **Falta:** em jogo, resumo, recursos e consulta, sem árvores nem edição de atributos. No level up, um progresso por vez, com confirmação e desfazer. O modo ação (P10) já cobre a hora do combate.
 - **Já dá para contar com P1:** fadiga, benes, condições e Pontos de Poder existem, com controles em Estatísticas (`naval/recursos.js` e `naval/panel.js`).
@@ -160,7 +171,7 @@ A `mesa-pirata` está na v0.9.0, ainda não publicada. O site no ar é a v0.8.3,
 
 As rolagens continuam no FG. O site recebe o resultado e aplica o efeito, com desfazer.
 
-- **Primeiro passo:** regras em `naval/regras-navio.js`, com testes. Não toca `panel.js`, `sync.js` nem as regras do Firebase, que o PR 21 está usando.
+- **Primeiro passo:** regras em `naval/regras-navio.js`, com testes. Não toca `panel.js`, `sync.js` nem as regras do Firebase, que o PR 21 altera.
 - **Segundo passo, depois do PR 21:** ligar ao painel e gravar o diário. Gere o `index.html` com o build só na hora do merge.
 - **Fora de P5a:** posições, abordagem e combate naval completo ficam na mesa do FG.
 
@@ -181,7 +192,7 @@ As rolagens continuam no FG. O site recebe o resultado e aplica o efeito, com de
 
 Como usar em P5a:
 
-- Guarde todos em um único arquivo, `naval/provisorios.json`, que o PR 21 está criando, com o código de cada um. Não os coloque em `naval/catalog.json`, que é gerado do documento de regras, nem espalhe os valores pelo código.
+- Guarde todos em um único arquivo, `naval/provisorios.json`, criado no PR 21, com o código de cada um. Não os coloque em `naval/catalog.json`, que é gerado do documento de regras, nem espalhe os valores pelo código.
 - Leia sempre desse arquivo. Para N4 e N5, que já estão no catálogo, registre ali só que são provisórios.
 - O valor que o mestre preencher no site (N1, N2 e N3) vale mais que o placeholder. Não grave o placeholder na sala.
 - Na tela, mostre "provisório" ao lado de cada número que venha de um placeholder, inclusive o preço das melhorias.
@@ -200,7 +211,7 @@ Como usar em P5a:
 ### P7. Pacote do mestre, publicação e contas ➕
 
 - **PC do mestre:** um ZIP com a extensão, a ponte e um guia de uma página: instalar, abrir, conferir se está ligado, desligar. Testar em um PC sem Node instalado.
-- **Publicação, preparada e esperando Pedra:** sobe a v0.9.0 depois do teste do modo ação no FG real. O passo a passo e a cópia para voltar atrás estão no PC de Pedra. O deploy sai de lá, onde está a configuração de produção. As regras novas entram só no trecho `forjaNaval`, preservando os outros apps. **Ordem:** primeiro a regra, depois o site, e então todos recarregam a página. A versão antiga pode apagar ferimentos vindos do FG. Antes, anotar a versão no ar e guardar as regras atuais para poder voltar.
+- **Publicação, preparada e esperando Pedra:** sobe a v0.9.0 depois do teste do modo ação no FG real e do bloqueio de magia e poderes. O passo a passo está em [publicacao.md](publicacao.md); o pacote e a cópia para voltar atrás, no PC de Pedra. O pacote atual ainda mostra magia e poderes, então precisa ser refeito. O deploy sai de lá, onde está a configuração de produção. As regras novas entram só no trecho `forjaNaval`, preservando os outros apps. **Ordem:** primeiro a regra, depois o site, e então todos recarregam a página. A versão antiga pode apagar ferimentos vindos do FG. Antes, anotar a versão no ar e guardar as regras atuais para poder voltar.
 - **Trava da ponte:** ela recusa a sala da campanha de propósito. Retirar só com o ok de Pedra. Os passos estão em [naval/fg/LEIA-ME.md](../naval/fg/LEIA-ME.md#antes-de-usar-na-campanha).
 - **Contas:** cada jogador entra com Google e é aprovado antes do ensaio. O mestre precisa do papel de mestre.
 - **Permissões:** conferir no emulador que o mestre altera o que deve em qualquer ficha, o jogador só na dele, e quem não foi aprovado não lê nada. Use `npm run test:emulator`; toda regra nova entra nesse teste.
@@ -226,9 +237,28 @@ Anotar cada falha como item novo no quadro.
 - **Pedido de Pedra em 28/12:** o "modo combate" passa a se chamar **modo ação**. O jogador escolhe o alvo no site, o alvo muda no FG, e depois faz a rolagem.
 - **Existe:** quando o personagem entra no rastreador do FG, a tela abre sozinha com a ordem, os alvos e as ações: ataques, poderes, perícias, atributos e o dano de um ataque que acertou. "Ver ficha" volta, e o botão "Modo ação" reabre. Funcionamento e limites em [naval/fg/LEIA-ME.md](../naval/fg/LEIA-ME.md#modo-ação).
 - **Leitura do Claude, a confirmar com o uso:** o jogador toca no site e os dados rolam no FG do mestre. O resultado aparece só no FG.
-- **Falta:** confirmar as regras publicadas e a extensão 0.6 no PC de Pedra, e testar no FG real.
-- **Em andamento:** resultado da rolagem no site, vários alvos e vários dados por ataque. O resultado e os vários alvos devem precisar de regra nova no Firebase.
+- **Falta:** testar no FG real. Não foi confirmado se as regras do Firebase e a extensão 0.6 entraram; os passos abaixo conferem os dois.
+- **Melhorias pedidas, nada começado.** Pedra pediu para melhorar o modo ação. O Claude leu como: resultado da rolagem no site, vários alvos e vários dados por ataque.
+  - O total de cada dado sai por `RollsManager.registerTraitResolutionSubHandler`; o do dano, por `registerResolutionSubHandler`.
+  - A quantidade de dados vem do campo `traitcount` da arma.
+  - `aTargets` aceita vários alvos, e o ruleset divide os dados entre eles.
+  - Resultado e vários alvos devem pedir regra nova em `forjaNaval`.
 - **Pronto quando:** no FG real, alvo, ataque, dano e perícia saírem certos pelo celular, com dois jogadores.
+
+#### Teste do modo ação no FG real
+
+Confirme antes, no PC de Pedra:
+
+1. Em `D:\Projetos\mesa-pirata-deploy\modo-acao`, rode `node publicar-regras.cjs`. Sem `--publicar`, ele só confere. "JA PUBLICADAS": as regras entraram. "CONFERIDO": falta publicar, com o ok de Pedra. "PAROU": não publique.
+2. A extensão na pasta `extensions` do FG deve ser igual à `Mesa-Pirata-Ponte-0.6.ext` dessa mesma pasta. Se não for, grave por cima do arquivo antigo, mantendo o nome dele, e digite `/reload` no chat do FG.
+
+Teste:
+
+1. Abra a campanha de teste "Testing Grounds 2 SWAE - Pedra". Ponha no rastreador de combate um personagem vinculado, com uma arma em uso na aba Combat, e um inimigo visível.
+2. Feche janelas antigas do ensaio e abra `D:\Projetos\mesa-pirata-teste\ABRIR-ENSAIO.cmd`. Entre com Google nas duas abas e digite `/ponte on` no FG.
+3. O modo ação deve abrir sozinho na Forja. Toque no inimigo: o alvo deve mudar no FG.
+4. Role um ataque: ele deve sair uma vez só, contra esse alvo. Se acertar, role o dano pelo site.
+5. Troque o alvo no FG: o site deve acompanhar. Tire o personagem do combate: a tela deve fechar.
 
 ### P9. Remodelagem visual
 
@@ -250,9 +280,9 @@ Respondidas em 27/12: D1 (sincroniza tudo), D2 (os três lados editam) e D3 (o d
 
 | Dia | Uso do `index.html` | Em paralelo |
 |---|---|---|
-| 28/12 | P4: painel do mestre | regra de level up (P2), modo ação no FG real |
-| 29 e 30/12 | P4: tela em jogo | regras do navio (P5a), dois jogadores no FG real |
-| 31/12 | ligação de P2 e tela de level up | guia do mestre (P7) |
+| 28 e 29/12 | P4: painel do mestre | regra de level up (P2), modo ação no FG real |
+| 30/12 | esconder magia e poderes; depois, publicar | regras do navio (P5a), dois jogadores no FG real |
+| 31/12 | tela em jogo, ligação de P2 e tela de level up | guia do mestre (P7) |
 | 01 e 02/01 | painel de P5a | criação testada por um jogador |
 | 03/01 | correções | P7: pacote, publicação e contas |
 | 04/01 | só correções | instalar no PC do mestre e testar a conexão |

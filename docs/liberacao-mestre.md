@@ -8,7 +8,7 @@
 - O padrão, sem conexão ou sem resposta, é escondido.
 - Uma ficha que já tem esse conteúdo não perde nada ao abrir.
 - Textos de tela, commits e PRs dizem só que depende da liberação do mestre.
-- O PR 21 reservou `index.html`, `naval/panel.js`, `naval/build.cjs` e `naval/database.rules.json`. Os pontos de ligação nesses arquivos entram depois dele.
+- O PR 21 altera `index.html`, `naval/panel.js`, `naval/build.cjs` e `naval/database.rules.json`. Os pontos de ligação nesses arquivos entram depois dele.
 
 ## O que esconder
 
