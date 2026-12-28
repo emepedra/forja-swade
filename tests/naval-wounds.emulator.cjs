@@ -29,7 +29,25 @@ test('mestre e jogador mexem nos ferimentos sem um apagar o outro',async()=>{
  a.equal((await N.publishProfile(M,beto.player(beto.uid),{name:'Beto',wealth:6,wounds:2,maxWounds:3})).wounds,2,'primeira publicação leva os ferimentos');
 
  await denied(N.adjustWounds(beto.player(ana.uid),-1));await denied(out.player(ana.uid).child('wounds').set(0));
- const ref=master.player(ana.uid);await denied(ref.child('name').set('Outro'));await denied(ref.child('wounds').remove());await denied(ref.remove());await denied(ref.child('wounds').set(9));await denied(ref.child('wounds').set(1.5));
+ const ref=master.player(ana.uid);await ref.child('name').set('Nome pelo mestre');await denied(beto.player(ana.uid).child('name').set('Outro'));await denied(ref.child('wounds').remove());await denied(ref.remove());await denied(ref.child('wounds').set(9));await denied(ref.child('wounds').set(1.5));
  await denied(master.player('ninguem').child('wounds').set(1));await a.rejects(N.adjustWounds(master.player('ninguem'),1),/não encontrada/);
  a.equal(await total(),3);
+});
+
+test('ficha inteira: dono e mestre editam, os outros nem leem',async()=>{
+ const X=require('../naval/sheet.js'),stamp=firebase.database.ServerValue.TIMESTAMP,master=await login('mestre2'),ana=await login('ana2'),beto=await login('beto2'),out=await login('fora2');
+ await admin('forjaNaval',{ownerEmail:'dono@example.test',access:{[master.uid]:{role:'manager'},[ana.uid]:{role:'player'},[beto.uid]:{role:'player'}},rooms:{[ROOM]:{ship:M.initial('escuna')}}});
+ const at=(who,uid)=>who.db.ref('forjaNaval/sheets/'+ROOM+'/'+uid),initial=()=>({characterId:'a'.repeat(32),name:'',concept:'',attrs:{Vigor:4},skills:{Lutar:0},hinds:{},edges:{},inventory:{},selectedPowers:[]});
+ const sync=who=>{let s={...initial(),name:'Ana',attrs:{Vigor:8}},x;const o={get s(){return s},set s(v){s=v},ready:null};o.ready=new Promise(ok=>{x=o.sync=X.createSync({ref:at(who,ana.uid),me:who.uid,stamp,newId:N.roomId,load:()=>null,save(){},initial,onRemote:()=>{ok();if(x?.isActive()){const n=x.pull(s);if(n)s=n}}});x.listen()});return o};
+ const mine=sync(ana);await mine.ready;await mine.sync.replace(mine.s,'');
+ const gm=sync(master);await gm.ready;gm.sync.start(gm.sync.remote());a.equal(gm.s.name,'Ana');
+ gm.s={...gm.s,attrs:{Vigor:10}};mine.s={...mine.s,concept:'Capitã',edges:{sorte:'free'}};await Promise.all([gm.sync.push(()=>gm.s),mine.sync.push(()=>mine.s)]);
+ const f=(await at(ana,ana.uid).child('fields').once('value')).val();a.equal(f.attrs.Vigor,10);a.equal(f.concept,'Capitã');a.equal(f.edges.sorte,'free');
+ for(let i=0;i<50&&(mine.s.attrs.Vigor!==10||gm.s.concept!=='Capitã');i++)await new Promise(r=>setTimeout(r,50));a.equal(mine.s.attrs.Vigor,10);a.equal(gm.s.concept,'Capitã');
+ await mine.sync.replace({...mine.s,name:'Outra'});a.equal((await mine.sync.versions()).at(-1).name,'Ana');
+ await master.db.ref('forjaNaval/sheets/'+ROOM).once('value');
+ for(const w of [beto,out]){await denied(at(w,ana.uid).once('value'));await denied(at(w,ana.uid).child('fields/name').set('X'));await denied(w.db.ref('forjaNaval/sheets/'+ROOM).once('value'))}
+ await denied(at(master,'ninguem').set({fields:{characterId:'a'.repeat(32),name:'X',attrs:{Vigor:4},skills:{Lutar:0}},meta:{at:stamp,by:master.uid,active:true}}));
+ const ref=at(ana,ana.uid);await denied(ref.remove());await denied(ref.child('meta/by').set(master.uid==='x'?'':'outro'));await denied(ref.child('fields/name').set('x'.repeat(10001)));await denied(ref.child('intruso').set(1));await denied(ref.child('fields/attrs').remove());
+ mine.sync.close();gm.sync.close();
 });
