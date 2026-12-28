@@ -1594,12 +1594,14 @@ const list=v=>Object.values(v||{}),me=()=>list(scene?.list).find(c=>c.uid===uid)
 const shut=v=>{try{if(v===undefined)return sessionStorage.getItem(SHUT)==='1';v?sessionStorage.setItem(SHUT,'1'):sessionStorage.removeItem(SHUT)}catch{return false}};
 const find=q=>q&&(q.kind==='d'?list(state?.hits).find(h=>h.item===q.item):list(state?.acts).find(a=>a.kind===q.kind&&a.item===q.item));
 const who=id=>list(scene?.list).find(c=>c.id===id)?.name||'alvo';
+const unskilled=a=>a.kind==='s'&&(a.key==='unskilled'||/^\(?unskilled\)?$/i.test(a.name));
 function title(a){
+ if(unskilled(a))return 'Teste sem perícia';
  if(a.kind==='a')return ATTRS[a.item]||a.name;const i=(a.key||'').indexOf('/'),group=a.key?.slice(0,i),id=a.key?.slice(i+1);
  if(group==='skills')return id;if(group==='selectedPowers')return powerMap[id]?.name||a.name;if(group==='inventory')return gearMap[id]?.name||a.name;
  return /^unskilled/i.test(a.name)?'Sem treino':a.name;
 }
-const detail=a=>a.kind==='p'?(a.note?a.note+' PP':''):a.note||'';
+const detail=a=>unskilled(a)?'Base d4−2; Dado Selvagem d6−2 se aplicável. Só para tarefas permitidas pelo mestre.':a.kind==='p'?(a.note?a.note+' PP':''):a.note||'';
 // O alvo que vale: o que acabou de ser tocado ou, sem isso, o que esta marcado no Fantasy Grounds.
 const targets=()=>pending&&pending.target!=='-'?pending.target==='x'?[]:[pending.target]:list(state?.targets);
 
@@ -1640,7 +1642,7 @@ function render(){
  const people=list(scene.list).map(c=>{const b=choice({className:'acao-alvo '+c.side,disabled:!!rolling(),onclick:()=>aim(c.id)},aimed.includes(c.id),c.name,[c.uid===uid?'você':c.side,c.turn?'vez agora':''].filter(Boolean).join(' · '));b.dataset.foco='alvo:'+c.id;return el('li',{},b)});
  const groups=['d','w','p','s','a'].map(k=>{
   const all=k==='d'?list(state.hits).map(h=>({kind:'d',item:h.item,name:h.name,target:h.target,raise:h.raise})):list(state.acts).filter(a=>a.kind===k);if(!all.length)return null;
-  const rows=all.map(a=>({a,name:k==='d'?a.name+' em '+who(a.target):title(a)}));if(k==='s')rows.sort((x,y)=>x.name.localeCompare(y.name,'pt-BR'));
+  const rows=all.map(a=>({a,name:k==='d'?a.name+' em '+who(a.target):title(a)}));if(k==='s')rows.sort((x,y)=>Number(unskilled(y.a))-Number(unskilled(x.a))||x.name.localeCompare(y.name,'pt-BR'));
   return el('section',{className:k==='d'?'acao-acertos':''},el('h3',{textContent:k==='d'?'Acertou: role o dano':A.KINDS[k]}),el('div',{className:'acao-grade'},...rows.map(({a,name})=>{const b=choice({onclick:()=>{pick={kind:a.kind,item:a.item};note='';render()}},pick?.kind===a.kind&&pick.item===a.item,name,k==='d'?(a.raise?'com ampliação':''):detail(a));b.dataset.foco=a.kind+':'+a.item;return b})));
  }).filter(Boolean);
  const text=!chosen?'Escolha uma ação':pick.kind==='d'?'Rolar dano: '+chosen.name+' em '+who(chosen.target):'Rolar '+title(chosen)+(aimed.length?' em '+aimed.map(who).join(', '):' sem alvo');

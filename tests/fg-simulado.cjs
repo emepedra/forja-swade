@@ -44,6 +44,7 @@ function world(port,sheets,saved){
  CombatManager2={isPCCombatant=function(n) return DB.getValue(n,'kind','')=='pc' end,isCombatantVisibleToClient=function(n) return DB.getValue(n,'kind','')=='pc' or DB.getValue(n,'tokenvis',0)==1 end,getIDState=function(n) return DB.getValue(n,'isidentified',1)==1 end}
  AttackManager={attackResultFromPendingResult=function(n) local d=DB.getValue(n,'attackscore',0)-DB.getValue(n,'defensescore',0) return {bHit=d>=0 and d<4,bRaise=d>=4} end}
  CharacterManager={getActorShortcut=function(c,n) return {class=c,recordname=DB.getPath(n)} end}
+ SkillManager={getUnskilledNode=function(n) for _,x in pairs(DB.getChildren(n,'skills')) do if DB.getValue(x,'name','')=='(Unskilled)' then return DB.getChild(x,'skill') end end end}
  ModifierStack={applyTargeting=function() return false end}
  TargetingManager={getNodeCTTargets=function(n) local r={} for _,x in pairs(DB.getChildren(n,'targets')) do r[#r+1]=DB.findNode(DB.getValue(x,'noderef')) end return r end,
   notifyClearTargets=function(n) DB.createChild(n,'targets').c={} end,notifyAddTarget=function(n,t) DB.setValue(DB.createChild(DB.createChild(n,'targets')),'noderef','string',DB.getPath(t)) end}

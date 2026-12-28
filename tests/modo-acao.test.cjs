@@ -11,7 +11,7 @@ async function table(t,opts={}){
 }
 let n=0;const id=()=>(++n).toString(16).padStart(8,'0');
 async function fight(t,opts){
- const m=await table(t,opts),w=FG.world(m.port,[['id-1','Ana',0],['id-2','Beto',0]]);w.weapon('id-1','id-00001','Sabre, "o velho"');w.weapon('id-1','id-00002','Guardada',1);w.die('id-1','skills.id-00001.skill','d8');w.text('id-1','skills.id-00001.name','Fighting');w.die('id-1','agility','d6');
+ const m=await table(t,opts),w=FG.world(m.port,[['id-1','Ana',0],['id-2','Beto',0]]);w.weapon('id-1','id-00001','Sabre, "o velho"');w.weapon('id-1','id-00002','Guardada',1);w.die('id-1','skills.id-00001.skill','d8');w.text('id-1','skills.id-00001.name','Fighting');w.die('id-1','agility','d6');if(opts?.unskilled){w.text('id-1','skills.id-00015.name','(Unskilled)');w.die('id-1','skills.id-00015.skill','d4');w.text('id-1','skills.id-00015.bonuslist.id-00001.name','[Untrained]');w.put('id-1','skills.id-00015.bonuslist.id-00001.bonus',-2);}
  w.combatant('id-00001','Ana',{sheet:'id-1',side:'friend'});w.combatant('id-00002','Goblin');w.combatant('id-00003','Kraken secreto',{vis:0});w.combatant('id-00004','Barão Disfarçado',{known:0,nick:'Marujo'});
  w.command('on');m.ask=async(target,kind='-',item='-',sheet='id-1')=>{const q={sheet,id:id(),target,kind,item};a.equal(await m.post('/acao',q),200);return q};m.turns=async k=>{for(let i=0;i<k;i++)await w.turn()};await m.turns(4);return {m,w};
 }
@@ -50,4 +50,17 @@ test('pedido velho é descartado em vez de rolar atrasado',lua,async t=>{
 });
 test('erro do ruleset no meio da rolagem não vira rolagem repetida',lua,async t=>{
  const {m,w}=await fight(t);w.run(`boom=DB.getChild('charsheet.id-1','weaponlist.id-00001')`);await m.ask('-','w','id-00001');await a.rejects(m.turns(3),/boom/);w.run('boom=nil');w.retry();await m.turns(3);a.deepEqual(m.answers,['erro']);a.equal(w.rolls(),'');
+});
+
+test('teste sem pericia anuncia e usa o no nativo, sem criar uma pericia nem inventar dados',lua,async t=>{
+ const {m,w}=await fight(t,{unskilled:true}),id='id-00015';
+ await m.turns(4);
+ const a1=m.scene().sheets['id-1'].acts.filter(v=>v.key==='unskilled');
+ a.deepEqual(a1.map(v=>[v.kind,v.item]),[['s',id]]);
+ const before=w.tree('charsheet.id-1.skills').split('\n').sort();await m.ask(w.ctPath('id-00002'),'s',id);await m.turns(4);
+ a.equal(w.rolls(),'teste:id-1.skills.'+id+'.skill>Goblin');a.equal(m.answers.at(-1),'ok');a.deepEqual(w.tree('charsheet.id-1.skills').split('\n').sort(),before);
+ // Nunca inventa pericia arcana ou outra entrada para satisfazer pedido arbitrario.
+ await m.ask('-','s','spellcasting');await m.turns(3);a.equal(m.answers.at(-1),'acao');a.equal(w.rolls().split('|').length,1);
+ w.remove('id-1','skills',id);await m.turns(8);a.equal(A.read(w.eval('MesaPirataAcao.scene()'),dec).sheets['id-1'].acts.filter(v=>v.key==='unskilled').length,0);
+ await m.ask('-','s',id);await m.turns(3);a.equal(m.answers.at(-1),'acao');
 });

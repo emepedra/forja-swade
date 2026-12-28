@@ -79,10 +79,18 @@ local function actions(node, sSheet, aRows)
 		local x = tPowers[sID];
 		add("p", sID, DB.getValue(x, "name", ""), DB.getValue(x, "forja", ""), tostring(DB.getValue(x, "powerpoints", "")));
 	end
+	-- Nao cria pericias: usa a entrada Sem Pericia criada pelo proprio ruleset.
+	-- O bonus de destreinado, Dado Selvagem, efeitos e modificadores pertencem ao FG.
+	local nodeUnskilled = SkillManager and SkillManager.getUnskilledNode and SkillManager.getUnskilledNode(node);
 	local tSkills = DB.getChildren(node, "skills") or {};
 	for _, sID in ipairs(sorted(tSkills)) do
 		local x = tSkills[sID];
-		add("s", sID, DB.getValue(x, "name", ""), DB.getValue(x, "forja", ""), dice(x, "skill", "skillmod"));
+		local nodeSkill = DB.getChild(x, "skill");
+		if nodeUnskilled and nodeSkill and DB.getPath(nodeSkill) == DB.getPath(nodeUnskilled) then
+			add("s", sID, "Teste sem pericia", "unskilled", "");
+		elseif dice(x, "skill", "skillmod") ~= "" then
+			add("s", sID, DB.getValue(x, "name", ""), DB.getValue(x, "forja", ""), dice(x, "skill", "skillmod"));
+		end
 	end
 	for _, s in ipairs(ATTRIBUTES) do
 		add("a", s, s, "", dice(node, s, s .. "Mod"));
@@ -166,7 +174,7 @@ local function perform(node, sTarget, sKind, sItem)
 	local nodeItem, rHit = nil, nil;
 	if sKind == "w" or sKind == "p" or sKind == "s" then
 		nodeItem = (DB.getChildren(node, sKind == "w" and "weaponlist" or sKind == "p" and "powerlist" or "skills") or {})[sItem];
-		if not nodeItem then
+		if not nodeItem or (sKind == "s" and dice(nodeItem, "skill", "skillmod") == "") then
 			return "acao";
 		end
 	elseif sKind == "a" then
