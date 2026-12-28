@@ -91,3 +91,14 @@ test('liberações da criação: a mesa lê, só o mestre muda',async()=>{
  await denied(at(ana).child('arcane').set(true));await at(master).child('arcane').set(true);a.equal((await at(ana).once('value')).val().arcane,true);
  await denied(at(ana).remove());await denied(at(out).once('value'));for(const bad of [{arcane:1},{arcane:false},{outro:true}])await denied(at(master).set(bad));await at(master).child('arcane').remove();
 });
+
+test('adapters de ação: UID, alvo preservado e item estritamente validado',async()=>{
+ const stamp=firebase.database.ServerValue.TIMESTAMP,master=await login('mestre-adapt'),ana=await login('ana-adapt'),beto=await login('beto-adapt'),out=await login('fora-adapt');
+ await admin('forjaNaval',{ownerEmail:'dono@example.test',access:{[master.uid]:{role:'manager'},[ana.uid]:{role:'player'},[beto.uid]:{role:'player'}},rooms:{[ROOM]:{ship:M.initial('escuna')}}});
+ const req=(w,uid)=>w.db.ref('forjaNaval/actions/'+ROOM+'/'+uid+'/ask');
+ const own=req(ana,ana.uid),mk=(kind,item,target='-')=>({id:'deadbeef',at:stamp,target,kind,item});
+ for(const [kind,item] of [['e','id-1'],['g','id-1'],['b','spend'],['b','r0123abcd'],['o','ct.a.pendingattacks.b'],['k','self'],['h','self'],['i','self'],['t','pass-12'],['t','hold-999'],['j','s-id-1'],['j','r-id-2']]){
+ await own.set(mk(kind,item));await denied(own.set(mk(kind,item,'x')));await denied(req(beto,ana.uid).set(mk(kind,item)));await denied(req(out,ana.uid).set(mk(kind,item)));
+ }
+ for(const [kind,item] of [['e','other.id'],['g','x'.repeat(65)],['b','bad'],['b','r123'],['k','other'],['h','other'],['i','other'],['t','status'],['t','pass-0'],['t','hold-1000'],['j','s-'],['j','s-other.item'],['o','x~y']])await denied(own.set(mk(kind,item)));
+});

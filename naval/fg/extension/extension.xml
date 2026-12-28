@@ -2,7 +2,7 @@
 <root version="3.0">
 	<properties>
 		<name>Mesa Pirata - Ponte com a Forja</name>
-		<version>0.7</version>
+		<version>0.8</version>
 		<author>Mesa Pirata</author>
 		<description>So mestre. Junta a ficha do FG e a da Forja pela ponte aberta neste PC.</description>
 		<ruleset>
@@ -11,6 +11,11 @@
 	</properties>
 	<base>
 		<script name="MesaPirataFicha" file="scripts/mesa_pirata_ficha.lua" />
+		<script name="MesaPirataBenes" file="scripts/mesa_pirata_benes.lua" />
+		<script name="MesaPirataDefesa" file="scripts/mesa_pirata_defesa.lua" />
+		<script name="MesaPirataEquipamento" file="scripts/mesa_pirata_equipamento.lua" />
+		<script name="MesaPirataTurno" file="scripts/mesa_pirata_turno.lua" />
+		<script name="MesaPirataPP" file="scripts/mesa_pirata_pp.lua" />
 		<script name="MesaPirataAcao" file="scripts/mesa_pirata_acao.lua" />
 		<script name="MesaPirataNpc" file="scripts/mesa_pirata_npc.lua" />
 		<script name="MesaPirataPonte" file="scripts/mesa_pirata_ponte.lua" />

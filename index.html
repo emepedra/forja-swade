@@ -133,7 +133,7 @@ body.criando #personagemWorkspace{display:block!important}body.criando #personag
 .trilhas-painel h3{margin:0;font:700 22px/1.2 Georgia,serif;color:var(--gold);text-transform:none;letter-spacing:0}.trilhas-painel p{line-height:1.45}.trilhas-painel button{min-height:44px;max-width:100%;white-space:normal}.trilhas-painel .criacao-busca{flex-direction:column}.trilha-efeito{font-size:15px}.trilhas-painel>p:not(.trilha-efeito){margin:12px 0 8px}.trilhas-painel>.criacao-linha+p.criacao-ajuda{margin-top:2px}
 .trilhas-painel:focus:not(:focus-visible){outline:0}.trilha-acoes{display:flex;gap:8px;position:sticky;bottom:0;background:inherit;padding:10px 0 0;margin-top:12px}.trilha-acoes button{flex:1}
 .trilha-dado{display:grid;grid-template-columns:minmax(0,1fr) 36px 40px 36px;align-items:center;min-height:42px;border-top:1px solid var(--line);text-align:center}.trilha-dado>span{text-align:left;font-size:14px;line-height:1.2}.trilha-dado small{display:block;color:var(--green);font-size:12.5px}.trilha-dado b{color:var(--gold);font-size:16px}.trilhas .trilha-dado button{min-height:34px;padding:0;font-size:18px}.trilha-dado.quer>span{color:var(--gold)}
-@media(max-width:999px){
+
 .trilhas-dados{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.trilhas-dados button{min-height:52px;padding:5px 1px;font-size:12px;color:var(--muted)}.trilhas-dados b{display:block;color:var(--gold);font-size:17px}.trilhas-dados .quer{border-color:var(--gold)}
 .trilhas-metas{display:grid;gap:6px;margin-top:8px}.trilhas-metas button{text-align:left;min-height:44px;color:var(--gold)}
 .trilhas-estagio{border-top:1px solid var(--line);margin-top:12px}.trilhas-estagio.vazio,.trilhas .apaga{display:none!important}.trilhas-estagio summary{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:48px;cursor:pointer}.trilhas-estagio summary strong{font:700 19px Georgia,serif;color:var(--gold)}.trilhas-estagio summary span{color:var(--muted);font-size:13px}
@@ -142,19 +142,31 @@ body.criando #personagemWorkspace{display:block!important}body.criando #personag
 .trilhas-grade>.leque{grid-column:1/-1;gap:0;justify-items:start}.trilhas .leque>button.trilha-no,.trilhas .trilha-ramo>button.trilha-no,.trilhas .trilhas-porta>button.trilha-no{flex-direction:row;justify-content:flex-start;text-align:left;gap:10px;min-height:60px;width:auto}.trilha-ramos{margin-left:28px;border-left:3px solid #3d5565}.leque.on>.trilha-ramos{border-color:var(--gold)}.trilha-ramo{position:relative;padding-left:16px}.trilha-ramo::before{content:"";position:absolute;left:0;top:30px;width:16px;border-top:3px solid #3d5565}.trilhas .trilhas-porta{align-items:flex-start;flex-direction:column;gap:2px}
 .trilhas-veu{position:fixed;inset:0;background:#0009;z-index:50}.trilhas-painel{position:fixed;z-index:51;inset:auto 0 0;max-height:78dvh;overflow:auto;overscroll-behavior:contain;background:#14232d;border-top:2px solid var(--gold);border-radius:14px 14px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));outline:0}.trilhas-painel .trilha-fechar{width:46px;font-size:24px;padding:0;flex:none}
 .trilhas-painel .trilha-dado{grid-template-columns:minmax(0,1fr) 52px 54px 52px}.trilhas .trilhas-painel .trilha-dado button{min-height:48px}
-}
+
+/* A mesma criação do celular utiliza o espaço maior sem mudar a hierarquia. */
+body.criando header #toggleFiles{display:block;margin-left:auto}
+body.criando header>#fileActions{display:none;flex-basis:100%}
+body.criando header>#fileActions.mobile-visible{display:flex;flex-wrap:wrap;gap:6px}
 @media(min-width:1000px){
-.criacao-corpo:has(.trilhas){container-type:size;padding-block:0;scroll-padding:70px 0 12px}body.criando:has(.trilhas) .foot{display:none}.criacao-largura:has(.trilhas){padding-top:9px;max-width:1700px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:18px;align-items:center}.criacao-largura:has(.trilhas)>*{grid-column:1/-1}.criacao-largura:has(.trilhas)>h2{grid-column:1}.criacao-largura:has(.trilhas)>.criacao-ajuda{display:none}.criacao-largura:has(.trilhas)>.trilhas-grupos{grid-column:2;grid-row:1;margin:0;justify-content:center}.criacao-largura:has(.trilhas)>.trilhas-modo{grid-column:3;grid-row:1;margin:0}.criacao-largura:has(.trilhas) .trilhas-modo button{flex:none}
-.trilhas{display:grid;grid-template-columns:230px minmax(0,1fr) 300px;gap:18px;align-items:start;margin-top:8px}.trilhas-ficha,.trilhas-painel{position:sticky;top:0;max-height:100cqh;overflow:auto;padding:4px 4px 14px;outline-offset:-2px}
-.trilhas-ficha h3{display:flex;justify-content:space-between;align-items:baseline;gap:6px;font:700 16px Georgia,serif;color:var(--gold);text-transform:none;letter-spacing:0;margin:16px 0 5px}.trilhas-ficha h3:first-child{margin-top:4px}.trilhas-ficha h3 span{font:12.5px system-ui,sans-serif;color:var(--muted);white-space:nowrap}.trilhas-ficha h3 b{color:var(--ink);font-size:15px}
-.trilha-item{display:block;width:100%;text-align:left;border:1px solid var(--line);border-radius:7px;padding:8px 10px;margin-top:5px;font-size:13px;color:var(--gold);background:none}
-.trilhas-painel{background:#101b23;border-left:1px solid var(--line);padding:4px 4px 14px 18px}.trilhas-painel .trilha-acoes{bottom:-14px;padding-bottom:12px}
-.trilhas-mapa{min-width:0;padding-bottom:24px}.trilhas-quadro{position:relative}.trilhas-fios{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.trilhas-fios path{fill:none;stroke:#3d5565;stroke-width:2.5}.trilhas-fios .foco{stroke:var(--ink)}.trilhas-fios .on{stroke:var(--gold)}
-.trilhas-estagios,.trilhas-faixa{display:grid;column-gap:14px}.trilhas-estagios{position:sticky;top:0;z-index:3;background:#101b23;border-bottom:1px solid var(--line);padding:6px 0}.trilhas-estagios h3{font:700 18px Georgia,serif;color:var(--gold);margin:0;text-transform:none;letter-spacing:0}.trilhas-estagios small{display:block;color:var(--muted);font-size:12.5px;line-height:1.25}
-.trilhas-faixa{grid-auto-rows:minmax(50px,auto);row-gap:4px;padding-bottom:12px;border-bottom:1px solid var(--line)}.trilhas button.trilha-no{text-align:left;gap:9px;padding:3px 5px 3px 3px;border-radius:26px 9px 9px 26px;z-index:1}.trilhas .apaga{opacity:.22}
+ .criacao-topo,.criacao-passos,.criacao-saldo,.criacao-rodape{padding-inline:max(16px,calc((100% - 1100px)/2))}
+ .criacao-largura{max-width:1100px}
+ .criacao-largura:has(.trilhas){max-width:1100px}
+ .trilhas-modo button{flex:1 1 0;max-width:none}
+ .trilhas-dados{grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:8px}
+ .trilhas-grade{grid-template-columns:repeat(auto-fill,minmax(142px,1fr));gap:16px 10px}
+ .trilhas button.trilha-no{min-height:110px;padding:8px 6px}
+ .trilha-nome strong{font-size:15px}
+ .trilhas-painel{inset:50% auto auto 50%;transform:translate(-50%,-50%);width:min(640px,calc(100vw - 48px));max-height:82dvh;border:2px solid var(--gold);border-radius:14px;padding:22px;background:#14232d;box-shadow:0 18px 70px #0009}
 }
-@media(min-width:1000px) and (max-width:1199px){.trilhas{grid-template-columns:188px minmax(0,1fr) 226px;gap:10px}.trilhas-estagios,.trilhas-faixa{column-gap:4px}.criacao-corpo:has(.trilhas){padding-inline:10px}.trilhas-painel{padding-left:12px}.trilhas-ficha h3 span{font-size:12px}.trilhas button.trilha-no{gap:6px;padding-right:0}.trilha-medalha{width:36px;height:36px}.trilha-nome strong{font-size:12.5px}.trilha-nome small{font-size:12px}}
-@media(min-width:1600px){.trilhas{grid-template-columns:260px minmax(0,1fr) 350px;gap:30px}.trilhas-estagios,.trilhas-faixa{column-gap:34px}.trilha-nome strong{font-size:15px}}
+
+/* Metas: sinal distinto de disponibilidade; não modifica as regras da ficha. */
+.trilhas button.trilha-no.trilha-meta{outline:2px solid #e7b64f;box-shadow:0 0 12px #e7b64f77}.trilhas button.trilha-no.trilha-meta-requisito{outline:2px solid #68d5c5;box-shadow:0 0 10px #68d5c555}.trilhas .trilha-meta .trilha-medalha{box-shadow:0 0 10px #ffd76e}.trilhas .trilha-meta-requisito .trilha-medalha{box-shadow:0 0 10px #68d5c5}.trilhas [data-requisito-meta="true"].quer{box-shadow:0 0 9px #68d5c5;outline:1px solid #68d5c5}.trilha-requisitos li.trilha-requisito-meta{border-left:2px solid #68d5c5;padding-left:8px}.trilha-alternativas{grid-column:2;display:grid;gap:6px}.trilha-alternativas button{width:100%;text-align:left}.trilha-alternativa-ok{color:var(--green)}
+.trilha-alternativas-complicacoes{grid-column:2;display:grid;gap:5px}.trilha-alternativas-complicacoes span{padding:5px;border:1px solid var(--line);border-radius:5px}.trilha-alternativas-complicacoes button{width:100%}
+
+.acao-equipamentos .acao-grade article{display:grid;gap:.35rem;padding:.65rem;border:1px solid currentColor;border-radius:.5rem;min-width:0}
+.acao-equipamentos .acao-grade small{overflow-wrap:anywhere}
+.acao-equipamentos button{min-height:44px}
+.acao-equipamentos p{font-size:.85rem}
 
 #abrirModoAcao{border-color:var(--gold);color:var(--gold)}#abrirModoAcao[hidden]{display:none}#abrirModoAcao.vez{background:var(--gold);color:#0d1822}
 #modoAcao{width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:#0a1118;color:var(--ink)}#modoAcao[open]{display:flex;flex-direction:column}
@@ -167,6 +179,9 @@ body.criando #personagemWorkspace{display:block!important}body.criando #personag
 .acao-rodape{flex:none;padding:8px 16px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#0d1822;display:grid;justify-items:center;gap:6px}.acao-rodape p{margin:0;min-height:20px;font-size:14px;text-align:center}.acao-rodape button{width:100%;max-width:520px;min-height:52px;font-size:16px;font-weight:700}
 @media(max-width:720px){.acao-topo,.acao-corpo,.acao-rodape{padding-inline:12px}.acao-corpo{grid-template-columns:minmax(0,1fr);gap:18px}.acao-ordem ol{grid-template-columns:repeat(2,minmax(0,1fr))}.acao-grade{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
+#modoAcao.acao-fora-combate .acao-corpo{grid-template-columns:minmax(0,1fr)}
+
+.forja-level-up{box-sizing:border-box;width:min(48rem,calc(100vw - 2rem));max-width:100%;max-height:90dvh;overflow:auto;border:1px solid var(--line,#283e4b);border-radius:15px;padding:clamp(1rem,3vw,2rem);background:var(--panel,#111e29);color:var(--ink,#e9e5d6);font:1rem/1.48 system-ui,sans-serif;box-shadow:0 20px 70px #0005}.forja-level-up::backdrop{background:#02070ebd}.forja-level-up button,.forja-level-up select{font:inherit;color:inherit}.forja-level-up button{line-height:1.25;cursor:pointer;border:1px solid var(--line,#283e4b);background:var(--bg,#0a1118);border-radius:8px;padding:.7rem 1rem;min-height:44px}.forja-level-up button:disabled{opacity:.55;cursor:not-allowed}.forja-level-up button:focus-visible,.forja-level-up select:focus-visible{outline:3px solid var(--gold,#efc27c);outline-offset:2px}.forja-level-up .primary{color:#101821;background:var(--gold,#efc27c);margin-inline-start:.5rem}.forja-level-up .lu-head{display:flex;justify-content:space-between;align-items:center;gap:.5rem}.forja-level-up .lu-head small{letter-spacing:.15em;font-weight:700}.forja-level-up h2,.forja-level-up h3{line-height:1.2;margin:.6rem 0}.forja-level-up ol{display:flex;gap:.4rem;list-style:none;padding:0}.forja-level-up li{flex:1;padding:.55rem .35rem;border-bottom:3px solid var(--line,#283e4b)}.forja-level-up [aria-current=step]{border-color:var(--gold,#efc27c);font-weight:700}.forja-level-up .lu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;margin:1rem 0}.forja-level-up .lu-grid button{text-align:left;font-weight:700}.forja-level-up .lu-grid small{display:block;font-weight:400;line-height:1.35;margin-top:.3rem}.forja-level-up label{display:block;margin:.6rem 0}.forja-level-up select{display:block;width:100%;max-width:100%;margin-top:.25rem;min-height:44px;background:var(--bg,#0a1118);border-radius:7px;padding:.45rem}.forja-level-up .lu-status:empty{display:none}.forja-level-up .lu-status{color:var(--gold,#efc27c);font-weight:650}.forja-level-up h3:focus{outline:none}@media(max-width:580px){.forja-level-up{margin:auto auto 0;width:100%;border-radius:14px 14px 0 0;max-height:95dvh}.forja-level-up .lu-grid{grid-template-columns:1fr}}
 /* Painel do mestre */
 /* A criação guiada força o workspace a ficar visível. Nas outras abas ele precisa sair. */
 body.naval-active>main#personagemWorkspace{display:none!important}
@@ -224,7 +239,47 @@ body.naval-active>main#personagemWorkspace{display:none!important}
 @media(min-width:700px){.ms-acoes{grid-template-columns:repeat(6,minmax(0,1fr))}#mestrePanel .ms-acoes button{flex-direction:row;gap:8px;min-height:48px;font-size:15px}.ms-mesa{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:1100px){.ms-mesa{display:flex;align-items:stretch}.ms-pc{flex:1}.ms-pc.aberto{flex:2.6}#mestrePanel .ms-pc .ms-topo{flex:none}.ms-prep{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
 
-/* NAVAL:CSS:END */</style></head><body><nav class="app-tabs" role="tablist" aria-label="Área da Forja"><strong class="pirate-brand">🏴‍☠️ MESA PIRATA AGGHHHH</strong><button role="tab" id="tabPersonagem" aria-selected="true" aria-controls="personagemWorkspace">Personagens</button><button role="tab" id="tabNavios" aria-selected="false" aria-controls="navalPanel">Navios</button></nav><header><div><div class="title-row"><div class="forja-brand"><h1>FORJA DE PERSONAGENS</h1><small>Savage Worlds · Edição Aventura · protótipo v0.9.0</small></div><div class="header-character"><input id="name" aria-label="Nome do personagem" placeholder="Nome do personagem"><button id="race" class="race-button">Escolher raça</button></div><div class="header-rank"><label class="header-rank-label" title="A ficha começa em Novato. Estágios futuros são apenas prévia do mapa, sem conceder progressos.">Estágio (prévia)</label><select id="rank" hidden aria-hidden="true" tabindex="-1"><option>Novato</option><option>Experiente</option><option>Veterano</option><option>Heroico</option><option>Lendário</option></select><div class="rank-control"><button id="rankPrev" aria-label="Estágio anterior">‹</button><strong id="rankLabel" aria-live="polite">Novato</strong><button id="rankNext" aria-label="Próximo estágio">›</button></div><div id="rankSegments" class="rank-segments" aria-label="Estágios de progressão"></div></div></div><div id="raceSummary" hidden></div><dialog id="raceDialog" aria-labelledby="raceTitle"><div class="dialog-top"><h2 id="raceTitle">Escolha sua raça</h2><button id="closeRace" aria-label="Fechar">×</button></div><p class="muted">As raças são exemplos do livro-base. Confirme quais o mestre permite no cenário.</p><div class="race-grid" id="raceCards"></div><div id="racePreview"></div><div class="dialog-actions"><button id="applyRace" class="primary">Aplicar raça</button><button id="resetRace" hidden>Aplicar raça e reiniciar atributos, perícias, complicações e vantagens</button></div><div id="raceError" class="warning"></div></dialog></div><button id="toggleFiles" class="mobile-only" aria-expanded="false">Arquivos</button><div id="fileActions"><button id="glossaryButton">Glossário</button><button id="toggleGuide" aria-expanded="false" aria-controls="guideDrawer">Guia rápido</button><button id="importManual" title="Gerenciar o manual guardado neste navegador">Ler manual local</button><input type="file" id="manualFile" accept=".md,.markdown,text/plain" hidden style="display:none"><input type="file" id="sheetFile" accept=".json,application/json" hidden><button id="importSheet">Importar ficha</button><button id="pdfSheet">Salvar ficha em PDF</button><button id="export">Exportar ficha JSON</button> <button id="exportFG" title="Mandar a ficha para o mestre importar no Fantasy Grounds">Exportar para Fantasy Grounds</button> <button id="campaignRulesButton">Regras da mesa</button> <button id="finalizeSheet" class="primary">Finalizar criação</button> <button id="reset">Criar ficha nova</button></div></header><div id="guideShell"><section class="guide-drawer" id="guideDrawer" aria-label="Guia rápido" hidden><div class="right-panel" id="guidePanel"><ol class="steps"><li><strong>Nome e raça</strong><p>Identifique o personagem e escolha a raça. Os bônus e complicações raciais entram automaticamente.</p></li><li><strong>Complicações</strong><p>Menor +1, Maior +2. Máximo de 4 pontos para gastar na criação.</p><button class="guide-action" id="guideHinds">Ver complicações</button></li><li><strong>Atributos</strong><p>5 pontos-base; subir um dado custa 1. Cada aumento extra custa 2 pontos de complicação.</p></li><li><strong>Perícias</strong><p>12 pontos-base. Subir até o atributo custa 1; acima, 2. Perícias básicas iniciam em d4.</p></li><li><strong>Vantagens</strong><p>Escolha quando os requisitos forem atendidos. Custo de 2 pontos ou uma vantagem gratuita.</p><button class="guide-action" id="guideEdges">Ver disponíveis</button></li><li><strong>Recursos</strong><p>Confira os saldos. Um ponto de complicação compra fundos extras equivalentes ao dobro dos fundos iniciais.</p></li><li><strong>Finalize e salve</strong><p>Escolha poderes, se houver, compre equipamentos, confira estatísticas e exporte a ficha em JSON ou PDF.</p></li></ol><button id="closeGuide" class="guide-close" aria-label="Recolher guia">Recolher ▲</button></div></section></div>
+/* P4 — a interface em jogo substitui apenas o corpo do personagem finalizado. */
+body.forja-em-jogo:not(.naval-active) #personagemWorkspace{display:block!important;overflow:auto;min-height:0}
+body.forja-em-jogo #personagemWorkspace>:is(#sheetPanel,#sheetGrip,.workspace),
+body.forja-em-jogo header :is(.header-character,.header-rank,#openSheet,#toggleGuide,#finalizeSheet,#forjaLevelUp){display:none!important}
+#emJogo[hidden],body.naval-active #emJogo{display:none!important}
+#emJogo{margin:0 auto;padding:clamp(.8rem,3vw,2rem);width:min(100%,72rem);box-sizing:border-box;color:inherit;overflow-wrap:anywhere}
+#emJogo .ej-hero{display:flex;gap:1rem;align-items:center;margin-bottom:1.2rem;flex-wrap:wrap}
+#emJogo .ej-avatar{display:grid;place-items:center;font-size:1.8rem;border:1px solid currentColor;border-radius:50%;inline-size:3.6rem;block-size:3.6rem;overflow:hidden}
+#emJogo .ej-avatar img{width:100%;height:100%;object-fit:cover}
+#emJogo .ej-hero :is(h2,p){margin:.2rem 0}
+#emJogo .ej-actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-inline-start:auto}
+#emJogo .ej-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem;align-items:start}
+#emJogo .ej-card{min-width:0;padding:1rem;border:1px solid currentColor;border-radius:.7rem}
+#emJogo .ej-card h3{margin:0 0 .8rem}
+#emJogo .ej-row{display:flex;align-items:center;gap:.35rem;margin-block:.35rem}
+#emJogo .ej-row span{flex:1}
+#emJogo button,#emJogo summary{min-height:44px;min-width:44px}
+#emJogo summary{cursor:pointer;padding:.6rem 0}
+#emJogo .ej-flags{display:flex;flex-wrap:wrap;gap:.35rem}
+#emJogo .ej-flags [aria-pressed=true]{outline:2px solid currentColor;font-weight:bold}
+#emJogo .ej-flags [aria-pressed=true]::before{content:'✓ '}
+#emJogo dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(6rem,1fr));gap:.7rem;margin:0}
+#emJogo dd{margin:0;font-weight:bold}
+#emJogo .ej-consulta{grid-column:1/-1}
+@media(max-width:650px){#emJogo .ej-grid{grid-template-columns:minmax(0,1fr)}#emJogo .ej-actions{width:100%;margin:0}}
+@media print{#emJogo button,#emJogo .ej-actions{display:none}}
+
+body.forja-em-jogo :is(#mobileSheet,#guideDrawer){display:none!important}
+
+.pirata-fullscreen-toolbar{display:flex;flex:none;align-items:stretch;gap:0;background:#0d1822;border-bottom:1px solid var(--line)}
+.pirata-fullscreen-toolbar .app-tabs{flex:1;min-width:0;border-bottom:0;flex-wrap:wrap}
+.pirata-fullscreen-button{flex:none;align-self:flex-end;max-width:45%;min-height:44px;margin:4px 10px 4px 0;padding:7px 12px;border-radius:6px;white-space:normal;font-weight:700;font-size:14px;line-height:1.1}
+.pirata-fullscreen-button[hidden]{display:none}
+.pirata-fullscreen-button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+.pirata-fullscreen-help{width:min(420px,calc(100vw - 28px));max-height:calc(100dvh - 24px);overflow:auto;box-sizing:border-box;line-height:1.45}
+.pirata-fullscreen-help a:not([hidden]){display:block;margin:0 0 12px;color:var(--gold);text-decoration:underline}
+.pirata-fullscreen-help button{display:block;width:100%;min-height:44px;margin-top:14px}
+@media(max-width:600px){.pirata-fullscreen-toolbar .app-tabs{flex:1;min-width:0;padding:6px 4px 6px 10px;gap:4px}.pirata-fullscreen-toolbar .pirate-brand{flex-basis:100%;font-size:15px;white-space:normal}.pirata-fullscreen-toolbar .app-tabs button{padding:7px 8px;font-size:14px;min-height:44px}.pirata-fullscreen-button{margin:4px 8px 4px 0;padding:6px 8px;max-width:33%}}
+
+
+/* NAVAL:CSS:END */</style></head><body><nav class="app-tabs" role="tablist" aria-label="Área da Forja"><strong class="pirate-brand">🏴‍☠️ MESA PIRATA AGGHHHH</strong><button role="tab" id="tabPersonagem" aria-selected="true" aria-controls="personagemWorkspace">Personagens</button><button role="tab" id="tabNavios" aria-selected="false" aria-controls="navalPanel">Navios</button></nav><header><div><div class="title-row"><div class="forja-brand"><h1>FORJA DE PERSONAGENS</h1><small>Savage Worlds · Edição Aventura · protótipo v0.10.0</small></div><div class="header-character"><input id="name" aria-label="Nome do personagem" placeholder="Nome do personagem"><button id="race" class="race-button">Escolher raça</button></div><div class="header-rank"><label class="header-rank-label" title="A ficha começa em Novato. Estágios futuros são apenas prévia do mapa, sem conceder progressos.">Estágio (prévia)</label><select id="rank" hidden aria-hidden="true" tabindex="-1"><option>Novato</option><option>Experiente</option><option>Veterano</option><option>Heroico</option><option>Lendário</option></select><div class="rank-control"><button id="rankPrev" aria-label="Estágio anterior">‹</button><strong id="rankLabel" aria-live="polite">Novato</strong><button id="rankNext" aria-label="Próximo estágio">›</button></div><div id="rankSegments" class="rank-segments" aria-label="Estágios de progressão"></div></div></div><div id="raceSummary" hidden></div><dialog id="raceDialog" aria-labelledby="raceTitle"><div class="dialog-top"><h2 id="raceTitle">Escolha sua raça</h2><button id="closeRace" aria-label="Fechar">×</button></div><p class="muted">As raças são exemplos do livro-base. Confirme quais o mestre permite no cenário.</p><div class="race-grid" id="raceCards"></div><div id="racePreview"></div><div class="dialog-actions"><button id="applyRace" class="primary">Aplicar raça</button><button id="resetRace" hidden>Aplicar raça e reiniciar atributos, perícias, complicações e vantagens</button></div><div id="raceError" class="warning"></div></dialog></div><button id="toggleFiles" class="mobile-only" aria-expanded="false">Arquivos</button><div id="fileActions"><button id="glossaryButton">Glossário</button><button id="toggleGuide" aria-expanded="false" aria-controls="guideDrawer">Guia rápido</button><button id="importManual" title="Gerenciar o manual guardado neste navegador">Ler manual local</button><input type="file" id="manualFile" accept=".md,.markdown,text/plain" hidden style="display:none"><input type="file" id="sheetFile" accept=".json,application/json" hidden><button id="importSheet">Importar ficha</button><button id="pdfSheet">Salvar ficha em PDF</button><button id="export">Exportar ficha JSON</button> <button id="exportFG" title="Mandar a ficha para o mestre importar no Fantasy Grounds">Exportar para Fantasy Grounds</button> <button id="campaignRulesButton">Regras da mesa</button> <button id="finalizeSheet" class="primary">Finalizar criação</button> <button id="reset">Criar ficha nova</button></div></header><div id="guideShell"><section class="guide-drawer" id="guideDrawer" aria-label="Guia rápido" hidden><div class="right-panel" id="guidePanel"><ol class="steps"><li><strong>Nome e raça</strong><p>Identifique o personagem e escolha a raça. Os bônus e complicações raciais entram automaticamente.</p></li><li><strong>Complicações</strong><p>Menor +1, Maior +2. Máximo de 4 pontos para gastar na criação.</p><button class="guide-action" id="guideHinds">Ver complicações</button></li><li><strong>Atributos</strong><p>5 pontos-base; subir um dado custa 1. Cada aumento extra custa 2 pontos de complicação.</p></li><li><strong>Perícias</strong><p>12 pontos-base. Subir até o atributo custa 1; acima, 2. Perícias básicas iniciam em d4.</p></li><li><strong>Vantagens</strong><p>Escolha quando os requisitos forem atendidos. Custo de 2 pontos ou uma vantagem gratuita.</p><button class="guide-action" id="guideEdges">Ver disponíveis</button></li><li><strong>Recursos</strong><p>Confira os saldos. Um ponto de complicação compra fundos extras equivalentes ao dobro dos fundos iniciais.</p></li><li><strong>Finalize e salve</strong><p>Escolha poderes, se houver, compre equipamentos, confira estatísticas e exporte a ficha em JSON ou PDF.</p></li></ol><button id="closeGuide" class="guide-close" aria-label="Recolher guia">Recolher ▲</button></div></section></div>
 <dialog id="manualStorageDialog" aria-labelledby="manualStorageTitle"><div class="dialog-top"><h2 id="manualStorageTitle">Manual local</h2><button id="closeManualStorage" aria-label="Fechar">×</button></div><p id="manualStorageStatus" class="muted"></p><p class="muted">O conteúdo fica neste navegador. Não é enviado ao servidor. Se você limpar os dados do site ou trocar de navegador, importe de novo.</p><div class="dialog-actions"><button id="replaceManual" class="primary">Trocar manual</button><button id="forgetManual">Remover cópia salva</button></div></dialog><main id="personagemWorkspace"><aside class="left" id="sheetPanel"><button class="mobile-sheet-close" id="closeSheet">Fechar ficha ×</button><div class="sheet-heading"><h2>Ficha</h2><div class="sheet-sections"><button id="expandSheetAll" aria-label="Expandir todas as seções">Expandir todos</button><button id="collapseSheetAll" aria-label="Recolher todas as seções">Recolher todos</button></div></div><div class="budget" id="budget"></div><div id="warnings"></div><details open><summary><b>Atributos</b></summary><div id="attrs"></div></details><details><summary><b>Perícias</b></summary><div id="skills"></div></details><details open><summary><b>Complicações e vantagens</b></summary><div id="chosen" class="selected-list"></div></details><details id="gearSection"><summary><b>Equipamentos e recursos</b></summary><div id="gearBalance"></div><div class="gear-config"><div class="trait-card gear-field"><button class="trait-label" data-info-kind="derived" data-info-name="Recursos do cenário">Recursos do cenário</button><input type="number" id="baseFunds" min="0" value="500" aria-label="Recursos iniciais do cenário"></div><div class="trait-card gear-field"><button class="trait-label" data-info-kind="derived" data-info-name="Fundos extras">Fundos extras</button><b class="trait-die" id="moneyNum"></b><div class="trait-controls"><button id="moneyMinus" aria-label="Remover compra de fundos extras">−</button><button id="moneyPlus" aria-label="Comprar fundos extras">+</button></div></div><div class="trait-card gear-field"><button class="trait-label" data-info-kind="derived" data-info-name="Gastos manuais">Gastos manuais</button><input type="number" id="spentFunds" min="0" value="0" aria-label="Gastos extras manuais"></div><div class="trait-card gear-field"><button class="trait-label" data-info-kind="derived" data-info-name="Armadura do tronco">Armadura do tronco</button><input type="number" id="armor" min="0" max="20" value="0" aria-label="Armadura adicional do tronco"></div></div><button id="openGear" class="primary gear-open">Abrir catálogo de equipamentos</button><div id="gearList" class="gear-items"></div><details class="gear-notes"><summary>Observações</summary><textarea id="gear" rows="4" placeholder="Itens, armas e observações" aria-label="Observações de equipamentos"></textarea></details></details><div id="powerPanel"></div><dialog id="catalogDialog" aria-labelledby="catalogTitle"><div class="dialog-top catalog-top"><h2 id="catalogTitle"></h2><div id="catalogBalance"></div><button id="closeCatalog" aria-label="Fechar">×</button></div><div class="catalog-controls"><input id="catalogSearch" placeholder="Buscar por nome ou categoria" aria-label="Buscar no catálogo"><select id="catalogFilter" aria-label="Categoria"></select><select id="catalogSort" aria-label="Ordenar catálogo"><option value="default">Ordenar: padrão</option><option value="price-asc">Preço: menor → maior</option><option value="price-desc">Preço: maior → menor</option><option value="name-asc">Nome: A–Z</option><option value="name-desc">Nome: Z–A</option></select></div><div id="catalogList" class="catalog-grid"></div><div id="catalogTooltip" class="catalog-tooltip" role="tooltip" hidden></div></dialog><dialog id="budgetDialog"><div class="dialog-top"><h2 id="budgetTitle"></h2><button id="closeBudget" aria-label="Fechar">×</button></div><div id="budgetDetails"></div></dialog><details id="bioSection" hidden><summary><b>História do personagem</b></summary><label for="concept">Conceito</label><input id="concept" placeholder="Ex.: exploradora arcana"><label for="background">Histórico e objetivos</label><textarea id="background" rows="3" placeholder="Origem, relações, objetivos e motivações"></textarea></details><details id="statsSection" open><summary><b>Estatísticas</b></summary><div id="derived"></div></details></aside>
 <div id="sheetGrip" class="sheet-rail" role="separator" aria-label="Redimensionar ficha" aria-orientation="vertical" tabindex="0"><button id="toggleSheetPanel" aria-label="Recolher ficha" aria-expanded="true" aria-controls="sheetPanel" title="Recolher ficha">‹</button><span class="sheet-drag-handle" aria-hidden="true">⋮</span></div><section class="workspace"><div class="toolbar"><div class="map-search-controls"><div class="map-search-field"><input id="search" placeholder="Buscar nome ou requisito" aria-label="Buscar"><button id="clearSearch" aria-label="Limpar busca" title="Limpar busca" hidden>×</button></div><button id="toggleFilters" class="mobile-only" aria-expanded="false">Filtros</button><select id="category"><option value="all">Todos os grupos</option></select><select id="status"><option value="all">Todos os estados</option><option value="ready">Disponíveis / escolhidos</option><option value="future">Futuros</option></select></div><div id="stageFilter" class="stage-filter stage-boxes" role="group" aria-label="Estágios do mapa"><span id="stageSummary" class="sr-only">Estágios · todos</span><div id="stageChoices"></div><label class="stage-row"><input id="stageHinds" type="checkbox" checked> Complicações</label><div class="stage-actions"><button id="stageAll">Todos</button><button id="stageNone">Nenhum</button></div></div><div class="reach-filter-controls"><button id="hideUnavailable" aria-pressed="false" title="Oculta nós bloqueados e reorganiza o mapa">Ocultar indisponíveis</button><label class="simulate-hinds" title="Simular novas complicações até o limite de 4 pontos, sem editar a ficha"><input type="checkbox" id="simulateHinds" checked> Simular complicações</label></div><div class="map-zoom-controls"><button id="zoomOut" aria-label="Reduzir zoom">−</button><button id="zoomIn" aria-label="Ampliar zoom">+</button><button id="fit">Enquadrar mapa</button></div><div class="map-layout-switch" role="group" aria-label="Layout do mapa"><button data-map-mode="columns" aria-pressed="true">Colunas</button><button data-map-mode="islands" aria-pressed="false">Ilhas</button><button data-map-mode="trail" aria-pressed="false">Trilha</button><button data-map-mode="focus" aria-pressed="false">Foco</button></div><button id="mobileSheet" class="mobile-sheet-toggle" aria-expanded="false">Ficha</button></div><div id="searchResults" class="search-results" hidden><small id="count"></small><div class="list" id="list"></div></div><div id="pathDetails" class="path-details" hidden></div><div class="legend"><span style="--c:#7dd7ae">requisitos atendidos</span><span class="reach-legend" style="--c:#7dd7ae">alcançável</span><span style="--c:#efc27c">escolhido</span><span style="--c:#5a7181">bloqueado</span><span style="--c:#766a9d">estágio futuro</span><span style="--c:#e28b95">complicação</span></div><div class="graphwrap"><svg id="graph" role="img" aria-label="Fluxograma de vantagens e complicações"><g id="world"><g id="hubs"></g><g class="links" id="links"></g><g id="nodes"></g></g></svg></div><small>Arraste o mapa para mover · use a roda ou os botões para dar zoom · clique em um nó para ver as regras. Blocos = categorias; contornos internos = famílias de pré-requisitos. Setas douradas = dependências reais; tracejadas = entre categorias. Setas apagadas = requisito ainda não adquirido.</small></section>
 <div id="nodeTooltip" role="tooltip" hidden></div></main><section id="navalPanel" role="tabpanel" aria-labelledby="tabNavios" hidden></section><input type="file" id="navalFile" accept="image/jpeg,image/png,image/webp,image/gif" hidden><dialog id="navalDialog" aria-labelledby="navalDialogTitle"><div class="dialog-top"><h2 id="navalDialogTitle">Navios</h2></div><p id="navalDialogText"></p><input id="navalDialogInput" hidden><div class="dialog-actions"><button id="navalDialogCancel">Cancelar</button><button id="navalDialogOK" class="primary">Confirmar</button></div></dialog><dialog id="campaignRulesDialog" aria-labelledby="campaignRulesTitle"><div class="dialog-top"><h2 id="campaignRulesTitle">Regras da mesa</h2><button id="closeCampaignRules" aria-label="Fechar">×</button></div><label class="campaign-choice"><input id="useCampaignRules" type="checkbox" checked> Usar regras desta campanha</label><div class="campaign-rule-list"><h3>Cura</h3><p>Poder Cura: Experiente (regra da mesa; o livro-base indica Novato). A perícia Curar continua disponível na criação.</p><h3>Cura rápida · regra opcional</h3><p>Cartas Selvagens testam cura natural diariamente; quem possui Regeneração testa de hora em hora. Fadiga por Machucados e Escoriações: recuperação de um nível a cada quatro horas.</p><h3>Riqueza · regra opcional</h3><p>Durante a criação, use o orçamento inicial. Ao finalizar, o dinheiro restante é descartado; Riqueza passa a representar recursos.</p><p>Normal d6 · Pobreza d4 · Rico d8 · Podre de Rico d10. Famoso soma +1 à rolagem, Muito Famoso soma +2.</p><p>Compras banais dispensam teste; acima de dez vezes o dado de Riqueza ou compras repetidas exigem teste conforme o mestre. Sucesso reduz um dado, ampliação mantém; falha permite desistir ou comprar ficando falido.</p></div></dialog><dialog id="finalizeDialog" aria-labelledby="finalizeTitle" style="max-width:440px"><div class="dialog-top"><h2 id="finalizeTitle">Finalizar criação?</h2><button id="closeFinalize" aria-label="Fechar">×</button></div><p id="finalizeDetails"></p><p id="finalizeWarning" class="warning" hidden></p><div class="gear-confirm-row"><button id="cancelFinalize">Cancelar</button><button id="confirmFinalize" class="primary">Finalizar criação</button></div></dialog><dialog id="newSheetDialog" aria-labelledby="newSheetTitle" style="max-width:420px"><div class="dialog-top"><h2 id="newSheetTitle">Criar ficha nova?</h2><button id="closeNewSheet" aria-label="Fechar">×</button></div><p>As escolhas da ficha atual serão substituídas. Exporte a ficha antes se quiser guardar uma cópia.</p><div style="display:flex;gap:8px;justify-content:flex-end"><button id="cancelNewSheet" autofocus>Cancelar</button><button class="primary" id="confirmNewSheet">Criar nova ficha</button></div></dialog><dialog id="glossaryDialog" aria-labelledby="glossaryTitle"><div class="dialog-top"><h2 id="glossaryTitle">Glossário SWADE</h2><button id="closeGlossary" aria-label="Fechar glossário">×</button></div><div class="glossary-controls"><input id="glossarySearch" placeholder="Buscar termo ou definição" aria-label="Buscar no glossário"><select id="glossaryCategory" aria-label="Categoria do glossário"><option value="">Todas as categorias</option></select></div><div id="glossaryList"></div><p class="help">Explicações resumidas do livro-base; regras especiais do cenário podem prevalecer.</p></dialog><div class="foot">Forja · ficha e navio sincronizados com a mesa</div>
@@ -238,7 +293,7 @@ let sheetKey='swade-forja-v01',S=initial();try{let x=JSON.parse(localStorage.get
 let selected=null,zoom=.35,pan={x:0,y:0},drag=null;const cats=[...new Set(D.edges.map(e=>e.cat)),'complicações'];const edgeMap=Object.fromEntries(D.edges.map(e=>[e.id,e]));const hindMap=Object.fromEntries(D.hinds.map(e=>[e.id,e]));const items=[...D.edges,...D.hinds.map(h=>({...h,cat:'complicações',req:'Complicação '+h.levels.map(x=>x===1?'Menor':'Maior').join(' ou ')}))];
 const conflicts={'lento':['ligeiro'],'hesitante':['rapido','focado','extremamente-focado'],'ma-sorte':['sorte','sorte-grande'],'obeso':['musculoso'],'pobreza':['rico','podre-de-rico']};function conflictingNodes(id){return [...new Set([...(conflicts[id]||[]),...Object.entries(conflicts).filter(([,e])=>e.includes(id)).map(([h])=>h)])]}function hindConflict(id,s=S){return (conflicts[id]||[]).some(e=>hasEdge(e,s))}
 const arcana={'Ciência Estranha':'Ciência Estranha','Dom':'Foco','Milagres':'Fé','Magia':'Conjurar','Psiônicos':'Psiônicos'};
-function raceRules(s=S){let r=RACAS[s.race]||RACAS.custom;if(s.race==='halfelf')return {...r,...(s.heritage==='elf'?{attrs:{Agilidade:6}}:{free:1})};return r}function baseTrait(kind,n,s=S){let r=raceRules(s);return kind==='attrs'?r.attrs?.[n]||4:r.skills?.[n]??D.skills.find(k=>k.name===n).base}function maxTrait(kind,n,s=S){return baseTrait(kind,n,s)===6?14:12}function die(v){return !v?'—':v<=12?'d'+v:'d12+'+((v-12)/2)}function half(v){return v<=12?v/2:6+Math.floor((v-12)/4)}function hasEdge(id,s=S){return !!(s.edges[id]||raceRules(s).edges?.includes(id))}function hasHind(id,s=S){return s.hinds[id]||raceRules(s).hinds?.[id]||0}function spend(s=S){let hp=Object.values(s.hinds).reduce((a,b)=>a+b,0),y=s.hinds.jovem||0,ap=5-y,sp=y?10:12;let as=D.attrs.reduce((a,n)=>a+(s.attrs[n]-baseTrait('attrs',n,s))/2,0),raw=0,smart=0;for(const sk of D.skills){let attr=sk.name==='Atletismo'&&hasEdge('brutamontes',s)?s.attrs.Força:s.attrs[sk.attr];let c=0;for(let d=Math.max(4,baseTrait("skills",sk.name,s)+2);d<=s.skills[sk.name];d+=2)c+=d<=attr?1:2;raw+=c;if(sk.attr==='Astúcia')smart+=c}let sc=raw-(s.hinds.idoso?Math.min(5,smart):0),free=(raceRules(s).free||0)+(s.hinds.cego?1:0),usedfree=Object.values(s.edges).filter(v=>v==='free').length,paid=Object.values(s.edges).filter(v=>v==='paid').length,extra=Math.max(0,as-ap)*2+Math.max(0,sc-sp)+paid*2+s.money;return {hp,cap:Math.min(4,hp),ap,sp,as,sc,free,usedfree,extra,left:Math.min(4,hp)-extra}}
+function raceRules(s=S){let r=RACAS[s.race]||RACAS.custom;if(s.race==='halfelf')return {...r,...(s.heritage==='elf'?{attrs:{Agilidade:6}}:{free:1})};return r}function baseTrait(kind,n,s=S){let r=raceRules(s);return kind==='attrs'?r.attrs?.[n]||4:r.skills?.[n]??D.skills.find(k=>k.name===n).base}function maxTrait(kind,n,s=S){return baseTrait(kind,n,s)===6?14:12}function die(v){return !v?'—':v<=12?'d'+v:'d12+'+((v-12)/2)}function half(v){return v<=12?v/2:6+Math.floor((v-12)/4)}function hasEdge(id,s=S){return !!(s.edges[id]||raceRules(s).edges?.includes(id))}function hasHind(id,s=S){return s.hinds[id]||raceRules(s).hinds?.[id]||0}function spend(s=S){s=window.ForjaLevelUpHost?.budgetSheet(s)??s;let hp=Object.values(s.hinds).reduce((a,b)=>a+b,0),y=s.hinds.jovem||0,ap=5-y,sp=y?10:12;let as=D.attrs.reduce((a,n)=>a+(s.attrs[n]-baseTrait('attrs',n,s))/2,0),raw=0,smart=0;for(const sk of D.skills){let attr=sk.name==='Atletismo'&&hasEdge('brutamontes',s)?s.attrs.Força:s.attrs[sk.attr];let c=0;for(let d=Math.max(4,baseTrait("skills",sk.name,s)+2);d<=s.skills[sk.name];d+=2)c+=d<=attr?1:2;raw+=c;if(sk.attr==='Astúcia')smart+=c}let sc=raw-(s.hinds.idoso?Math.min(5,smart):0),free=(raceRules(s).free||0)+(s.hinds.cego?1:0),usedfree=Object.values(s.edges).filter(v=>v==='free').length,paid=Object.values(s.edges).filter(v=>v==='paid').length,extra=Math.max(0,as-ap)*2+Math.max(0,sc-sp)+paid*2+s.money;return {hp,cap:Math.min(4,hp),ap,sp,as,sc,free,usedfree,extra,left:Math.min(4,hp)-extra}}
 function rankOf(e){return ranks.findIndex(r=>key(e.req).split('-').includes(key(r)))}
 function prereqs(e,s=S){let need=[],manual=[];let req=e.req.trim().replace(/\.$/,'');let any=req.match(/(?:^|,\s*)qualquer um dentre\s+(.+)$/i);if(any){let choices=any[1].split(/\s*,\s*|\s+ou\s+/i).map(x=>x.trim()).filter(Boolean);let ids=choices.map(x=>key(x));if(!ids.some(id=>hasHind(id,s)))need.push('Uma das complicações: '+choices.join(' ou '));req=req.slice(0,any.index).replace(/,\s*$/,'')}
 const edgeKeys=Object.keys(edgeMap),options=s.edgeOptions?.[e.id]||{};
@@ -330,17 +385,17 @@ $('nodes').innerHTML=nodes.join('');for(let n of displayed){let el=$('node-'+n.i
 function transform(){if(!nodeMotionDepth&&worldMotion){worldMotion.cancel();worldMotion=null}hideTooltip();document.querySelector('.graphwrap').classList.toggle('compact',zoom<.48);let rect=$('graph').getBoundingClientRect();$('world').setAttribute('transform','translate('+(rect.width/2+pan.x)+' '+(rect.height/2+pan.y)+') scale('+zoom+')')}
 function fit(){let r=$('graph').getBoundingClientRect(),b=flowBounds,w=b.maxX-b.minX+100,height=b.maxY-b.minY+100;zoom=Math.max(.025,Math.min(1.25,r.width/w,r.height/height));pan={x:-(b.minX+b.maxX)/2*zoom,y:-(b.minY+b.maxY)/2*zoom};transform()}
 function focusCategory(){let c=$('category').value;if(c==='all'){fit();return;}let ps=items.filter(n=>n.cat===c).map(n=>positions[n.id]).filter(Boolean);if(!ps.length){fit();return;}let xs=ps.map(p=>p.x),ys=ps.map(p=>p.y),x=(Math.min(...xs)+Math.max(...xs))/2,y=(Math.min(...ys)+Math.max(...ys))/2,r=$('graph').getBoundingClientRect();zoom=Math.min(1.15,Math.min(r.width/(Math.max(...xs)-Math.min(...xs)+420),r.height/(Math.max(...ys)-Math.min(...ys)+200)));pan={x:-x*zoom,y:-y*zoom};transform()}function centerNode(id){let p=positions[id];if(p){zoom=.85;pan={x:-p.x*zoom,y:-p.y*zoom};transform()}}
-let raceWhy=null,pendingRace='human',pendingHeritage='human',pendingEnemy=''; function openRace(){$('raceError').textContent='';$('resetRace').hidden=true;pendingRace=S.race;pendingHeritage=S.heritage;pendingEnemy=S.enemyRace||'';$('raceDialog').showModal();renderRaceDialog()}function renderRaceDialog(){let r=RACAS[pendingRace];$('raceCards').innerHTML=Object.entries(RACAS).map(([k,v])=>'<button data-race="'+k+'" class="'+(k===pendingRace?'active':'')+'">'+esc(v.name)+'</button>').join('');$('raceCards').querySelectorAll('button').forEach(b=>b.onclick=()=>{pendingRace=b.dataset.race;$('raceError').textContent='';$('resetRace').hidden=true;renderRaceDialog()});$('racePreview').innerHTML='<div class="race-preview"><h2>'+esc(r.name)+'</h2><ul>'+r.notes.map(n=>'<li>'+esc(n)+'</li>').join('')+'</ul>'+(pendingRace==='halfelf'?'<label>Herança</label><select id="heritage"><option value="human" '+(pendingHeritage==='human'?'selected':'')+'>Humana · vantagem gratuita</option><option value="elf" '+(pendingHeritage==='elf'?'selected':'')+'>Élfica · Agilidade d6</option></select>':'')+(pendingRace==='rakashan'?'<label>Raça inimiga</label><input id="enemyRace" value="'+esc(pendingEnemy)+'" placeholder="Raça comum no cenário">':'')+'</div>';if($('heritage'))$('heritage').onchange=e=>pendingHeritage=e.target.value;if($('enemyRace'))$('enemyRace').oninput=e=>pendingEnemy=e.target.value}function changeRace(race,heritage='human',enemy='',reset=false){let next=reset?{...initial(),name:S.name,concept:S.concept,background:S.background}:JSON.parse(JSON.stringify(S));next.race=race;next.heritage=heritage;next.enemyRace=enemy;if(reset){for(let k of ['attrs','skills'])for(let n of Object.keys(next[k]))next[k][n]=baseTrait(k,n,next)}else {for(let k of ['attrs','skills'])for(let n of Object.keys(next[k])){let oldBase=baseTrait(k,n,S),newBase=baseTrait(k,n,next),old=S[k][n];let steps=oldBase===0?(old===0?0:(old-2)/2):(old-oldBase)/2;next[k][n]=newBase===0?(steps===0?0:steps*2+2):newBase+steps*2}let nr=raceRules(next);for(let k of Object.keys(nr.hinds||{}))delete next.hinds[k];for(let k of nr.edges||[])delete next.edges[k]}raceWhy=ForjaRegras.refuse(S,next);if(raceWhy)return false;S=next;return true}function applyRace(reset=false){if(changeRace(pendingRace,pendingHeritage,pendingEnemy,reset)){$('raceDialog').close();render()}else{$('raceError').textContent='Não dá para trocar agora: '+(raceWhy||[]).map(i=>i.message).join(' ')+' Você pode cancelar ou reiniciar a distribuição.';$('resetRace').hidden=false;}}function render(){let anchorId=hideUnavailable?(expanded||selected):null,old=anchorId&&positions[anchorId];if(!old){renderContent();return}let initialZoom=zoom,oldPan={...pan},oldPositions=positions;function point(p){return {x:p.x,y:p.y-(p.h||64)/2}}let before=point(old);withNodeMotion(()=>{renderContent();let next=positions[anchorId];if(!next){let nearest=Object.keys(oldPositions).filter(id=>positions[id]).sort((a,b)=>Math.hypot(oldPositions[a].x-old.x,oldPositions[a].y-old.y)-Math.hypot(oldPositions[b].x-old.x,oldPositions[b].y-old.y))[0];if(nearest){before=point(oldPositions[nearest]);next=positions[nearest]}}if(next){let after=point(next);zoom=initialZoom;pan={x:oldPan.x+(before.x-after.x)*zoom,y:oldPan.y+(before.y-after.y)*zoom};transform()}})}function renderContent(){renderSheet();window.ForjaRegras?.render();window.ForjaCriacao?.render();window.ForjaNaval?.personalControls();window.ForjaNaval?.syncPersonal();if(selected)show(selected,false);else draw();populateNestedDetails();try{localStorage.setItem(sheetKey,JSON.stringify(S))}catch{}}
+let raceWhy=null,pendingRace='human',pendingHeritage='human',pendingEnemy=''; function openRace(){$('raceError').textContent='';$('resetRace').hidden=true;pendingRace=S.race;pendingHeritage=S.heritage;pendingEnemy=S.enemyRace||'';$('raceDialog').showModal();renderRaceDialog()}function renderRaceDialog(){let r=RACAS[pendingRace];$('raceCards').innerHTML=Object.entries(RACAS).map(([k,v])=>'<button data-race="'+k+'" class="'+(k===pendingRace?'active':'')+'">'+esc(v.name)+'</button>').join('');$('raceCards').querySelectorAll('button').forEach(b=>b.onclick=()=>{pendingRace=b.dataset.race;$('raceError').textContent='';$('resetRace').hidden=true;renderRaceDialog()});$('racePreview').innerHTML='<div class="race-preview"><h2>'+esc(r.name)+'</h2><ul>'+r.notes.map(n=>'<li>'+esc(n)+'</li>').join('')+'</ul>'+(pendingRace==='halfelf'?'<label>Herança</label><select id="heritage"><option value="human" '+(pendingHeritage==='human'?'selected':'')+'>Humana · vantagem gratuita</option><option value="elf" '+(pendingHeritage==='elf'?'selected':'')+'>Élfica · Agilidade d6</option></select>':'')+(pendingRace==='rakashan'?'<label>Raça inimiga</label><input id="enemyRace" value="'+esc(pendingEnemy)+'" placeholder="Raça comum no cenário">':'')+'</div>';if($('heritage'))$('heritage').onchange=e=>pendingHeritage=e.target.value;if($('enemyRace'))$('enemyRace').oninput=e=>pendingEnemy=e.target.value}function changeRace(race,heritage='human',enemy='',reset=false){let next=reset?{...initial(),name:S.name,concept:S.concept,background:S.background}:JSON.parse(JSON.stringify(S));next.race=race;next.heritage=heritage;next.enemyRace=enemy;if(reset){for(let k of ['attrs','skills'])for(let n of Object.keys(next[k]))next[k][n]=baseTrait(k,n,next)}else {for(let k of ['attrs','skills'])for(let n of Object.keys(next[k])){let oldBase=baseTrait(k,n,S),newBase=baseTrait(k,n,next),old=S[k][n];let steps=oldBase===0?(old===0?0:(old-2)/2):(old-oldBase)/2;next[k][n]=newBase===0?(steps===0?0:steps*2+2):newBase+steps*2}let nr=raceRules(next);for(let k of Object.keys(nr.hinds||{}))delete next.hinds[k];for(let k of nr.edges||[])delete next.edges[k]}raceWhy=ForjaRegras.refuse(S,next);if(raceWhy)return false;S=next;return true}function applyRace(reset=false){if(changeRace(pendingRace,pendingHeritage,pendingEnemy,reset)){$('raceDialog').close();render()}else{$('raceError').textContent='Não dá para trocar agora: '+(raceWhy||[]).map(i=>i.message).join(' ')+' Você pode cancelar ou reiniciar a distribuição.';$('resetRace').hidden=false;}}function render(){let anchorId=hideUnavailable?(expanded||selected):null,old=anchorId&&positions[anchorId];if(!old){renderContent();return}let initialZoom=zoom,oldPan={...pan},oldPositions=positions;function point(p){return {x:p.x,y:p.y-(p.h||64)/2}}let before=point(old);withNodeMotion(()=>{renderContent();let next=positions[anchorId];if(!next){let nearest=Object.keys(oldPositions).filter(id=>positions[id]).sort((a,b)=>Math.hypot(oldPositions[a].x-old.x,oldPositions[a].y-old.y)-Math.hypot(oldPositions[b].x-old.x,oldPositions[b].y-old.y))[0];if(nearest){before=point(oldPositions[nearest]);next=positions[nearest]}}if(next){let after=point(next);zoom=initialZoom;pan={x:oldPan.x+(before.x-after.x)*zoom,y:oldPan.y+(before.y-after.y)*zoom};transform()}})}function renderContent(){renderSheet();window.ForjaLevelUpHost?.render();window.ForjaRegras?.render();window.ForjaCriacao?.render();window.ForjaNaval?.personalControls();window.ForjaNaval?.syncPersonal();window.ForjaEmJogo?.render();if(selected)show(selected,false);else draw();populateNestedDetails();try{localStorage.setItem(sheetKey,JSON.stringify(S))}catch{}}
 $('name').value=S.name;$('concept').value=S.concept;$('name').oninput=e=>{S.name=e.target.value;localStorage.setItem(sheetKey,JSON.stringify(S))};$('concept').oninput=e=>{S.concept=e.target.value;localStorage.setItem(sheetKey,JSON.stringify(S))};$('race').onclick=openRace;function updateRank(){let i=ranks.indexOf($('rank').value);$('rankLabel').textContent=ranks[i];$('rankPrev').disabled=i<=0;$('rankNext').disabled=i>=ranks.length-1;$('rankSegments').innerHTML=ranks.map((r,j)=>'<span class="rank-segment '+(j<=i?'reached':'')+'" title="'+esc(r)+'" '+(j===i?'aria-current="step"':'')+'></span>').join('');}function stepRank(d){let i=Math.max(0,Math.min(ranks.length-1,ranks.indexOf($('rank').value)+d));$('rank').value=ranks[i];$('rank').onchange();}$('rank').onchange=()=>{updateRank();draw()};$('rankPrev').onclick=()=>stepRank(-1);$('rankNext').onclick=()=>stepRank(1);updateRank();$('simulateHinds').onchange=()=>{includeComplications=$('simulateHinds').checked;draw()};$('hideUnavailable').onclick=()=>{hideUnavailable=!hideUnavailable;$('hideUnavailable').setAttribute('aria-pressed',String(hideUnavailable));$('hideUnavailable').textContent=hideUnavailable?'Mostrar todos os nós':'Ocultar indisponíveis';draw();focusCategory()};$('category').innerHTML+=[...cats].map(c=>'<option>'+esc(c)+'</option>').join('');for(let id of ['search','category','status'])$(id).addEventListener(id==='search'?'input':'change',()=>{if(id!=='search'&&relationRoot){relationRoot=null;nestedExpansions.clear();relationReturn=null;expanded=null;selected=null;layoutSignature=''}draw();if(id==='category')focusCategory();});$('clearSearch').onclick=()=>{$('search').value='';draw();$('search').focus()};$('fit').onclick=fit;$('zoomIn').onclick=()=>{zoom=Math.min(3,zoom*1.3);transform()};$('zoomOut').onclick=()=>{zoom=Math.max(.025,zoom/1.3);transform()};$('graph').addEventListener('wheel',e=>{e.preventDefault();let r=$('graph').getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2,old=zoom;zoom=Math.max(.025,Math.min(3,zoom*Math.exp(-e.deltaY*.0015)));pan.x=x-(x-pan.x)*zoom/old;pan.y=y-(y-pan.y)*zoom/old;transform()},{passive:false});$('graph').onpointerdown=e=>{if(e.button!==0&&e.pointerType==='mouse')return;drag={x:e.clientX,y:e.clientY,px:pan.x,py:pan.y,moved:false};$('graph').classList.add('is-dragging')};$('graph').onpointermove=e=>{if(!drag)return;let dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>5){drag.moved=true;pan={x:drag.px+dx,y:drag.py+dy};transform()}};function endMapDrag(){$('graph').classList.remove('is-dragging');setTimeout(()=>drag=null,0)}window.addEventListener('pointerup',endMapDrag);window.addEventListener('pointercancel',endMapDrag);window.addEventListener('blur',endMapDrag);window.addEventListener('resize',transform);
-$('moneyMinus').onclick=()=>edit(()=>S.money=Math.max(0,S.money-1));$('moneyPlus').onclick=()=>edit(()=>S.money++);$('reset').onclick=()=>$('newSheetDialog').showModal();$('closeNewSheet').onclick=$('cancelNewSheet').onclick=()=>$('newSheetDialog').close();$('confirmNewSheet').onclick=()=>{$('newSheetDialog').close();S=initial();selected=null;expanded=null;relationRoot=null;nestedExpansions.clear();relationReturn=null;layoutSignature='';$('name').value='';$('concept').value='';render()};$('export').onclick=()=>{let b=new Blob([JSON.stringify({...S,orcamento:spend(),versao:'0.9.0',racaAplicada:raceRules(),fonte:'SWADE edição brasileira, manual fornecido'},null,2)],{type:'application/json'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=(key(S.name)||'personagem')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),500)};
+$('moneyMinus').onclick=()=>edit(()=>S.money=Math.max(0,S.money-1));$('moneyPlus').onclick=()=>edit(()=>S.money++);$('reset').onclick=()=>$('newSheetDialog').showModal();$('closeNewSheet').onclick=$('cancelNewSheet').onclick=()=>$('newSheetDialog').close();$('confirmNewSheet').onclick=()=>{$('newSheetDialog').close();S=initial();selected=null;expanded=null;relationRoot=null;nestedExpansions.clear();relationReturn=null;layoutSignature='';$('name').value='';$('concept').value='';render()};$('export').onclick=()=>{let b=new Blob([JSON.stringify({...S,orcamento:spend(),versao:'0.10.0',racaAplicada:raceRules(),fonte:'SWADE edição brasileira, manual fornecido'},null,2)],{type:'application/json'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=(key(S.name)||'personagem')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),500)};
 const MANUAL_STORAGE_KEY='swade-forja-manual-v1',BUILTIN_MANUAL=MANUAL;let manualSaved=false;function manualIndicator(){let n=Object.keys(MANUAL).length;$('importManual').textContent=manualSaved?'Manual local salvo':n?'Manual local carregado':'Ler manual local';$('manualStorageStatus').textContent=n?n+' seções disponíveis'+(manualSaved?' (salvas neste navegador).':Object.keys(BUILTIN_MANUAL).length?' (edição local ou sessão atual).':' (somente nesta sessão).'):'Nenhum manual carregado.';$('forgetManual').disabled=!manualSaved;}
 function saveManualLocal(parsed){try{localStorage.setItem(MANUAL_STORAGE_KEY,JSON.stringify({version:1,sections:parsed}));manualSaved=true;manualIndicator();return true}catch{manualSaved=false;manualIndicator();return false}}
 function restoreManualLocal(){try{let row=JSON.parse(localStorage.getItem(MANUAL_STORAGE_KEY)||'null');if(row?.version===1&&row.sections&&typeof row.sections==='object'&&!Array.isArray(row.sections)&&Object.keys(row.sections).length&&Object.values(row.sections).every(x=>typeof x==='string')){MANUAL=row.sections;manualSaved=true}else{manualSaved=false;MANUAL=BUILTIN_MANUAL}}catch{manualSaved=false;MANUAL=BUILTIN_MANUAL}manualIndicator();return manualSaved}
 function clearManualLocal(){try{localStorage.removeItem(MANUAL_STORAGE_KEY)}catch{return false}manualSaved=false;MANUAL=BUILTIN_MANUAL;manualIndicator();if(selected)show(selected,false);return true}
 $('importManual').onclick=()=>{if(Object.keys(MANUAL).length){manualIndicator();$('manualStorageDialog').showModal()}else $('manualFile').click()};$('closeManualStorage').onclick=()=>$('manualStorageDialog').close();$('replaceManual').onclick=()=>{$('manualStorageDialog').close();$('manualFile').click()};$('forgetManual').onclick=()=>{if(confirm('Remover a cópia salva neste navegador? Você poderá importar novamente.')){if(!clearManualLocal())alert('Não foi possível remover a cópia. Confira as permissões do navegador.');$('manualStorageDialog').close()}}; $('manualFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let parsed=parseManual(await f.text());if(!Object.keys(parsed).length){alert('Não reconheci as seções do manual. Use o Markdown SWADE com títulos de vantagens, perícias e complicações.');return}MANUAL=parsed;let saved=saveManualLocal(parsed);if(selected)show(selected,false);alert(Object.keys(MANUAL).length+' seções carregadas. '+(saved?'O manual foi salvo neste navegador para as próximas visitas.':'O navegador não permitiu salvar; o manual está disponível nesta sessão.')+' Nenhum arquivo foi enviado.');}catch{alert('Não consegui ler o arquivo Markdown. O manual anterior não foi alterado.')}finally{e.target.value=''}};restoreManualLocal();$('closeRace').onclick=()=>$('raceDialog').close();$('applyRace').onclick=()=>applyRace(false);$('resetRace').onclick=()=>applyRace(true);function updateStages(){stageSet=new Set([...$('stageChoices').querySelectorAll('input:checked')].map(el=>Number(el.value)));showHinds=$('stageHinds').checked;$('stageSummary').textContent='Estágios · '+(stageSet.size===ranks.length?'todos':stageSet.size+'/'+ranks.length);draw();fit()}$('stageChoices').innerHTML=ranks.map((r,i)=>'<label class="stage-row"><input type="checkbox" value="'+i+'" checked> '+esc(r)+' <button type="button" data-stage-only="'+i+'">Só</button></label>').join('');$('stageChoices').querySelectorAll('input').forEach(el=>el.onchange=updateStages);$('stageChoices').querySelectorAll('button').forEach(btn=>btn.onclick=ev=>{ev.preventDefault();$('stageChoices').querySelectorAll('input').forEach(el=>el.checked=el.value===btn.dataset.stageOnly);$('stageHinds').checked=false;updateStages()});$('stageHinds').onchange=updateStages;$('stageAll').onclick=()=>{$('stageChoices').querySelectorAll('input').forEach(el=>el.checked=true);$('stageHinds').checked=true;updateStages()};$('stageNone').onclick=()=>{$('stageChoices').querySelectorAll('input').forEach(el=>el.checked=false);$('stageHinds').checked=false;updateStages()};const SHEET_LAYOUT_KEY='swade-forja-sheet-layout-v1',sheetMain=document.querySelector('main'),sheet=$('sheetPanel'),grip=$('sheetGrip');let sheetWidth=320,sheetCollapsed=innerWidth<=720,sheetDrag=null;try{let saved=JSON.parse(localStorage.getItem(SHEET_LAYOUT_KEY)||'null');if(saved&&Number.isFinite(saved.width)){sheetWidth=saved.width;if(innerWidth>720)sheetCollapsed=!!saved.collapsed}}catch{}function sheetLimits(){let max=Math.max(120,Math.min(850,innerWidth-(innerWidth<=720?145:260)-24));return {min:Math.min(240,max),max}}function saveSheetLayout(){try{localStorage.setItem(SHEET_LAYOUT_KEY,JSON.stringify({width:sheetWidth,collapsed:sheetCollapsed}))}catch{}}function updateSheetLayout(){let limits=sheetLimits(),w=Math.max(limits.min,Math.min(limits.max,sheetWidth));sheetMain.style.setProperty('--sheet-width',sheetCollapsed?'0px':w+'px');sheetMain.classList.toggle('sheet-collapsed',sheetCollapsed);sheet.inert=sheetCollapsed;sheet.classList.toggle('mobile-open',!sheetCollapsed);$('toggleSheetPanel').textContent=sheetCollapsed?'›':'‹';$('toggleSheetPanel').title=sheetCollapsed?'Abrir ficha':'Recolher ficha';$('toggleSheetPanel').setAttribute('aria-label',sheetCollapsed?'Abrir ficha':'Recolher ficha');$('toggleSheetPanel').setAttribute('aria-expanded',String(!sheetCollapsed));$('mobileSheet').setAttribute('aria-expanded',String(!sheetCollapsed));grip.setAttribute('aria-valuemin',String(limits.min));grip.setAttribute('aria-valuemax',String(limits.max));grip.setAttribute('aria-valuenow',String(Math.round(w)));grip.setAttribute('aria-valuetext',sheetCollapsed?'Ficha recolhida':Math.round(w)+' pixels');}function setSheetWidth(w,save=true){let l=sheetLimits();sheetWidth=Math.max(l.min,Math.min(l.max,Math.round(w)));sheetCollapsed=false;updateSheetLayout();if(save)saveSheetLayout()}function toggleSheet(open=sheetCollapsed){sheetCollapsed=!open;updateSheetLayout();saveSheetLayout()}$('toggleSheetPanel').onclick=()=>toggleSheet();$('mobileSheet').onclick=()=>toggleSheet();$('closeSheet').onclick=()=>toggleSheet(false);function allSheetSections(open){document.querySelectorAll('#sheetPanel>details:not([hidden]),#powerPanel>details').forEach(d=>d.open=open)}$('expandSheetAll').onclick=()=>allSheetSections(true);$('collapseSheetAll').onclick=()=>allSheetSections(false);grip.onpointerdown=e=>{if(e.target.closest('button'))return;e.preventDefault();sheetDrag={pointerId:e.pointerId,start:e.clientX,width:sheetCollapsed?0:sheet.getBoundingClientRect().width};sheetMain.classList.add('sheet-resizing');grip.setPointerCapture(e.pointerId)};grip.onpointermove=e=>{if(!sheetDrag||e.pointerId!==sheetDrag.pointerId)return;let w=sheetDrag.width+e.clientX-sheetDrag.start;if(w<70){sheetCollapsed=true;updateSheetLayout()}else setSheetWidth(w,false)};function endSheetDrag(e){if(!sheetDrag||e.pointerId!==sheetDrag.pointerId)return;sheetDrag=null;sheetMain.classList.remove('sheet-resizing');saveSheetLayout()}grip.onpointerup=endSheetDrag;grip.onpointercancel=endSheetDrag;grip.onlostpointercapture=endSheetDrag;grip.onkeydown=e=>{if(e.target!==grip)return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();setSheetWidth((sheetCollapsed?0:sheetWidth)+(e.key==='ArrowRight'?32:-32));}else if(e.key==='Home'){e.preventDefault();toggleSheet(false)}else if(e.key==='End'){e.preventDefault();setSheetWidth(sheetLimits().max)}else if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleSheet()}};window.addEventListener('resize',updateSheetLayout);updateSheetLayout();if(typeof ResizeObserver!=='undefined')new ResizeObserver(()=>transform()).observe($('graph'));$('toggleFiles').onclick=()=>{let open=$('fileActions').classList.toggle('mobile-visible');$('toggleFiles').setAttribute('aria-expanded',String(open));fit()};$('toggleFilters').onclick=()=>{let open=document.querySelector('.toolbar').classList.toggle('filters-open');$('toggleFilters').setAttribute('aria-expanded',String(open));fit()};const GLOSSARY=[["Ficha","Atributo","Agilidade, Astúcia, Espírito, Força ou Vigor. Medem capacidade inata, definem requisitos e influenciam o custo de perícias."],["Ficha","Perícia","Habilidade treinada. O dado da perícia é usado no teste; o atributo associado determina o custo de desenvolvimento."],["Ficha","Perícia básica","Atletismo, Conhecimento Geral, Furtividade, Perceber e Persuadir começam em d4 gratuitamente, salvo exceções."],["Ficha","Característica","Nome coletivo para atributos e perícias."],["Ficha","Vantagem","Benefício que diferencia o personagem. Em criação, normalmente custa dois pontos de Complicação ou usa uma escolha gratuita."],["Ficha","Complicação","Desvantagem ou traço de interpretação. Menor vale 1 ponto, Maior vale 2, com teto de 4 pontos utilizáveis na criação."],["Ficha","Estágio","Faixa de progresso: Novato (0–3), Experiente (4–7), Veterano (8–11), Heroico (12–15) e Lendário (16+)."],["Ficha","Progresso","Avanço concedido pelo mestre; permite ganhar vantagem, melhorar características ou reduzir uma complicação conforme as regras."],["Ficha","Raça","Conjunto de características e habilidades de origem. As opções dependem do cenário."],["Ficha","Carta Selvagem","Personagem importante, normalmente um jogador. Usa Dado Selvagem em testes de Característica e suporta três Ferimentos antes da Incapacitação."],["Ficha","Extra","Personagem secundário, normalmente rola apenas o dado de Característica e é incapacitado por um Ferimento."],["Ficha","Movimentação","Distância normal que um personagem pode percorrer em uma rodada. Base 6; cada quadro representa 2 metros."],["Ficha","Tamanho","Modificador que representa as dimensões de uma criatura e afeta Resistência. Para heróis, normalmente de −1 a +3."],["Ficha","Aparar","Número-alvo para acertar o personagem em combate corpo a corpo. Base 2 + metade de Lutar, com modificadores de equipamento e habilidades."],["Ficha","Resistência","Limiar de dano. Base 2 + metade de Vigor, mais Tamanho e proteção aplicável. Armadura é indicada entre parênteses."],["Testes","Dado Selvagem","D6 adicional em testes de Característica das Cartas Selvagens; use o maior resultado, com os mesmos modificadores."],["Testes","Ás / dado explosivo","Quando um dado atinge seu valor máximo, role-o novamente e some. Repita enquanto sair o máximo. Não se aplica a todos os tipos de rolagem."],["Testes","Dificuldade (Dif.)","Valor necessário para obter sucesso; normalmente 4. Aparar substitui esse valor em muitos ataques corpo a corpo."],["Testes","Ampliação","Cada 4 pontos acima da dificuldade ou do total resistido concede uma ampliação. Muitas ações recebem efeito adicional."],["Testes","Falha Crítica","Para Carta Selvagem, resultado natural 1 em ambos os dados de um teste de Característica. Normalmente não pode ser rerrolado com Bene."],["Testes","Sem perícia","Tentativa em uma perícia não treinada: d4 com penalidade −2; Carta Selvagem também usa seu d6."],["Testes","Teste resistido","A rolagem de um personagem é comparada à do defensor, respeitando o valor mínimo exigido. Empate favorece o defensor."],["Testes","Suporte","Uma característica apropriada pode ajudar outro personagem. Sucesso concede +1, ampliação +2; bônus cumulativo máximo usual +4."],["Testes","Desafio","Ação resistida que usa uma perícia para atrapalhar alguém. Sucesso pode deixá-lo Distraído ou Vulnerável; ampliação também Abalado."],["Testes","Bene","Recurso de sorte. Geralmente três por sessão; pode rerrolar Características, remover Abalado, absorver dano e outros usos permitidos."],["Condições","Abalado","Só pode realizar ações livres. No início do turno, testa Espírito; sucesso permite agir normalmente. Pode gastar Bene para remover a condição."],["Condições","Atordoado","Condição severa que impede ações e movimento; a vítima deixa cair o que segura e fica Vulnerável. Testa Vigor para recuperar-se."],["Condições","Distraído","Penalidade de −2 em testes de Característica até o final do próximo turno, salvo duração específica."],["Condições","Vulnerável","Ações e ataques contra o alvo recebem +2 até o final do próximo turno, salvo duração específica."],["Condições","Enredado","Não pode se mover e fica Distraído enquanto estiver enredado."],["Condições","Preso","Não pode se mover, fica Distraído e Vulnerável e só pode realizar ações físicas destinadas a libertar-se."],["Condições","Fadiga","Desgaste que reduz testes de Característica em −1 por nível, normalmente até Exausto (−2), depois Incapacitado."],["Condições","Ferimento","Cada Ferimento aplica −1 às rolagens de Característica e à Movimentação, normalmente até −3."],["Condições","Incapacitado","Não pode agir normalmente; no caso de Ferimentos, a rolagem de Vigor determina consequências, conforme a regra."],["Condições","Absorção","Gastar Bene para rolar Vigor logo após sofrer Ferimentos. Cada sucesso e ampliação evita um Ferimento daquele dano."],["Condições","Cura natural","Rolagens de Vigor em intervalos definidos pelo manual para tentar recuperar Ferimentos; certas vantagens alteram o intervalo."],["Combate","Rodada","Ciclo em que os participantes normalmente têm um turno para agir."],["Combate","Carta de Ação","Carta do baralho de iniciativa que determina quando um personagem age."],["Combate","Curinga","Carta especial: permite agir quando quiser naquela rodada e confere +2 nas rolagens de Característica e dano."],["Combate","Ação livre","Ação que não consome uma das ações normais do turno, como mover-se normalmente; algumas ainda exigem rolagem."],["Combate","Ações múltiplas","Até três ações em um turno; duas ações impõem −2 a cada uma, três impõem −4 a cada uma, salvo redução especial."],["Combate","Aguardar","Adiar a ação para um momento posterior. Pode tentar interromper outra ação conforme a regra."],["Combate","Ataque livre","Ataque concedido por uma situação ou vantagem, fora da ação normal do personagem."],["Combate","Ataque selvagem","Manobra com +2 ao Lutar e ao dano do ataque. O atacante torna-se Vulnerável."],["Combate","Dano","Rolagem separada do teste de ataque. Compare o total com Resistência: sucesso causa Abalado, ampliações causam Ferimentos."],["Combate","Bônus de dano","Uma ampliação no teste de ataque normalmente acrescenta d6 à rolagem de dano daquele acerto."],["Combate","Agrupar","Aliados que cercam o mesmo oponente em combate corpo a corpo podem conceder bônus de ataque, normalmente até +4."],["Combate","Cobertura","Proteção contra ataques à distância ou falta de visibilidade que impõe penalidades conforme o grau de cobertura."],["Combate","Alcance","Distância adicional em quadros na qual um ataque corpo a corpo pode alcançar o alvo."],["Combate","Evasão","Quando uma ameaça permite evadir, um teste de Agilidade com −2 pode permitir escapar do efeito."],["Combate","Finalização","Vantagem momentânea de uma situação em que a vítima foi pega completamente desprevenida, com bônus definido pelo manual."],["Equipamento","Armadura","Parte da Resistência vinda de proteção. Na ficha, considere a armadura do tronco."],["Equipamento","PA / Perfurante de Armadura","Parâmetro de jogo que reduz o valor de Armadura protegido contra aquele dano, sem reduzir a resistência natural."],["Equipamento","CDT / Cadência de Tiro","Número de dados de ataque à distância previstos para uma ação com armas apropriadas, segundo sua ficha de jogo."],["Equipamento","Força mínima","Valor de Força necessário para usar determinado equipamento sem penalidades, conforme o tipo de item."],["Equipamento","Sobrecarga","Condições de jogo quando o peso carregado supera a capacidade do herói; usa Força e modificadores."],["Poderes","Antecedente Arcano","Vantagem que permite aprender e ativar poderes. Define origem, perícia arcana, poderes iniciais e reserva de PP."],["Poderes","Dom","Antecedente de habilidades inatas; usa Foco (Espírito), inicia com 1 poder e 15 PP."],["Poderes","Magia","Origem de encantamentos; usa Conjurar (Astúcia), inicia com 3 poderes e 10 PP."],["Poderes","Milagres","Origem de efeitos divinos; usa Fé (Espírito), inicia com 3 poderes e 10 PP."],["Poderes","Psiônicos","Origem mental; usa Psiônicos (Astúcia), inicia com 3 poderes e 10 PP."],["Poderes","Ciência Estranha","Origem de dispositivos e invenções sobrenaturais; usa Ciência Estranha (Astúcia), inicia com 2 poderes e 15 PP."],["Poderes","PP / Pontos de Poder","Energia gasta para ativar e modificar poderes, não a moeda de aprendizado. Recuperação padrão de 5 por hora de descanso."],["Poderes","Manifestação","Forma narrativa de um poder, como gelo, luz ou energia mental. Pode ter efeitos situacionais conforme o cenário."],["Poderes","Duração","Tempo que o poder permanece ativo, em rodadas ou unidades indicadas; alguns são instantâneos."],["Poderes","Manter poder","Prolongar o efeito além da duração pagando o custo de manutenção previsto. Não é possível recarregar PP enquanto se mantém poderes."],["Poderes","Perícia arcana","Perícia usada para ativar os poderes da origem: Foco, Conjurar, Fé, Psiônicos ou Ciência Estranha."],["Poderes","Novos Poderes","Vantagem que permite aprender dois novos poderes ou adquirir manifestações alternativas, respeitando o estágio e a origem."],["Poderes","Modificador de poder","Efeito opcional adicional de uma conjuração; tem custo próprio em PP quando aplicável."],["Poderes","Distância / As / T / I","As significa Astúcia, T significa Toque e I significa Instantâneo nos resumos de poderes."],["Poderes","MPE, MME e MGE","Modelos pequeno, médio e grande de explosão; áreas usadas para medir efeitos no mapa."]].concat(D.attrs.map(n=>['Atributos',n,D.attrDescriptions[n]]),D.skills.map(sk=>['Perícias',sk.name,sk.effect+' Atributo associado: '+sk.attr+'.']));function renderGlossary(){let q=key($('glossarySearch').value),cat=$('glossaryCategory').value;let arr=GLOSSARY.filter(([c,n,d])=>(!cat||cat===c)&&(!q||key(n+' '+d+' '+c).includes(q))).sort((a,b)=>a[1].localeCompare(b[1],'pt-BR'));$('glossaryList').innerHTML=arr.map(([c,n,d])=>'<article class="glossary-item"><small>'+esc(c)+'</small><h3>'+esc(n)+'</h3><p>'+esc(d)+'</p></article>').join('')||'<p>Nenhum termo encontrado.</p>'}$('glossaryCategory').innerHTML+=[...new Set(GLOSSARY.map(x=>x[0]))].map(c=>'<option>'+esc(c)+'</option>').join('');$('glossarySearch').oninput=renderGlossary;$('glossaryCategory').onchange=renderGlossary;$('glossaryButton').onclick=()=>{$('glossarySearch').value='';$('glossaryCategory').value='';renderGlossary();$('glossaryDialog').showModal();$('glossarySearch').focus()};$('closeGlossary').onclick=()=>$('glossaryDialog').close();$('toggleGuide').onclick=()=>toggleGuide($('guideDrawer').hidden);$('closeGuide').onclick=()=>toggleGuide(false);document.addEventListener('scroll',hideTooltip,true);$('guideHinds').onclick=()=>{$('category').value='complicações';$('search').value='';$('status').value='all';draw();focusCategory();};$('guideEdges').onclick=()=>{$('category').value='all';$('search').value='';$('status').value='ready';draw();fit();};$('openGear').onclick=()=>openCatalog('gear');$('closeCatalog').onclick=()=>{hideCatalogTooltip();$('catalogDialog').close()};$('catalogDialog').addEventListener('close',()=>{hideCatalogTooltip();gearPendingId=null;gearPendingQty=1});$('catalogSearch').oninput=renderCatalog;$('catalogFilter').onchange=renderCatalog;$('catalogSort').onchange=renderCatalog;$('closeBudget').onclick=()=>$('budgetDialog').close();
-function importSheetData(x){if(!x||typeof x!=='object'||!x.attrs||!x.skills||!x.hinds||!x.edges)throw Error('Formato não reconhecido');let base=initial(),s={};for(let k of Object.keys(base))s[k]=x[k]??base[k];for(let k of ['attrs','skills']){let obj={...base[k]};for(let n in obj){let v=Number(s[k][n]??obj[n]);if(!Number.isInteger(v)||v<0||v>16||v%2)throw Error('Dado inválido: '+n);obj[n]=v}s[k]=obj}for(let k of ['name','concept','background','gear','powers','enemyRace'])s[k]=String(s[k]||'');if(!RACAS[s.race])throw Error('Raça desconhecida');s.campaignRules=s.campaignRules!==false;s.phase=s.phase==='play'&&s.campaignRules?'play':'creation';s.wealthDie=[0,4,6,8,10,12].includes(Number(s.wealthDie))?Number(s.wealthDie):wealthBase(s);s.creationBalance=Math.max(0,Number(s.creationBalance)||0);s.wealthBaseline=[4,6,8,10].includes(Number(s.wealthBaseline))?Number(s.wealthBaseline):null;if(s.phase==='creation')s.wealthDie=wealthBase(s);for(let [id,v] of Object.entries(s.hinds))if(!hindMap[id]||![1,2].includes(v))throw Error('Complicação inválida');for(let [id,v] of Object.entries(s.edges))if(!edgeMap[id]||!['free','paid'].includes(v))throw Error('Vantagem inválida');s.inventory=Object.fromEntries(Object.entries(s.inventory||{}).filter(([id,q])=>gearMap[id]&&Number.isInteger(q)&&q>0));s.selectedPowers=[...new Set(s.selectedPowers||[])].filter(id=>powerMap[id]&&(id==='cura'||powerMap[id].rank==='N'||s.phase==='play'));for(let k of ['money','armor','baseFunds','spentFunds']){s[k]=Number(s[k]);if(!Number.isFinite(s[k])||s[k]<0)throw Error('Valor inválido: '+k)}return s}
+function importSheetData(x){if(!x||typeof x!=='object'||!x.attrs||!x.skills||!x.hinds||!x.edges)throw Error('Formato não reconhecido');let base=initial(),s={};for(let k of Object.keys(base))s[k]=x[k]??base[k];for(const k of ['advances','advanceLog','advanceLogForeign'])if(Object.hasOwn(x,k))s[k]=x[k];for(let k of ['attrs','skills']){let obj={...base[k]};for(let n in obj){let v=Number(s[k][n]??obj[n]);if(!Number.isInteger(v)||v<0||v>16||v%2)throw Error('Dado inválido: '+n);obj[n]=v}s[k]=obj}for(let k of ['name','concept','background','gear','powers','enemyRace'])s[k]=String(s[k]||'');if(!RACAS[s.race])throw Error('Raça desconhecida');s.campaignRules=s.campaignRules!==false;s.phase=s.phase==='play'&&s.campaignRules?'play':'creation';s.wealthDie=[0,4,6,8,10,12].includes(Number(s.wealthDie))?Number(s.wealthDie):wealthBase(s);s.creationBalance=Math.max(0,Number(s.creationBalance)||0);s.wealthBaseline=[4,6,8,10].includes(Number(s.wealthBaseline))?Number(s.wealthBaseline):null;if(s.phase==='creation')s.wealthDie=wealthBase(s);for(let [id,v] of Object.entries(s.hinds))if(!hindMap[id]||![1,2].includes(v))throw Error('Complicação inválida');for(let [id,v] of Object.entries(s.edges))if(!edgeMap[id]||!(['free','paid'].includes(v)||(s.phase==='play'&&v==='advance')))throw Error('Vantagem inválida');s.inventory=Object.fromEntries(Object.entries(s.inventory||{}).filter(([id,q])=>gearMap[id]&&Number.isInteger(q)&&q>0));s.selectedPowers=[...new Set(s.selectedPowers||[])].filter(id=>powerMap[id]&&(id==='cura'||powerMap[id].rank==='N'||s.phase==='play'));for(let k of ['money','armor','baseFunds','spentFunds']){s[k]=Number(s[k]);if(!Number.isFinite(s[k])||s[k]<0)throw Error('Valor inválido: '+k)}return s}
 $('importSheet').onclick=()=>$('sheetFile').click();$('sheetFile').onchange=async e=>{try{let f=e.target.files[0];if(!f)return;let next=importSheetData(JSON.parse(await f.text()));if(confirm('Importar '+(next.name||'personagem sem nome')+' e substituir a ficha atual?')){S=next;selected=null;$('name').value=S.name;$('concept').value=S.concept;render()}}catch(err){alert('Não foi possível importar: '+err.message)}finally{e.target.value=''}};
-function printableSheet(){let r=raceRules(),b=spend();let section=(title,items)=>'<section><h2>'+esc(title)+'</h2><ul>'+items.map(v=>'<li>'+esc(v)+'</li>').join('')+'</ul></section>';return '<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>'+esc(S.name||'Ficha SWADE')+'</title><style>body{font:15px system-ui;color:#14252d;max-width:800px;margin:32px auto;padding:16px}h1{font-size:30px;margin:0}h2{font-size:16px;padding-bottom:5px;border-bottom:1px solid #aaa}section{break-inside:avoid}ul{padding-left:19px;line-height:1.55}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px}.intro{color:#44555b}@media print{body{margin:0;padding:0}.print{display:none}}@page{size:A4;margin:13mm}</style><button class="print" onclick="window.print()">Imprimir / Salvar PDF</button><h1>'+esc(S.name||'Novo personagem')+'</h1><p class="intro">'+esc(r.name+' · Novato · '+S.concept)+'</p><p>'+esc(S.background)+'</p><p>'+esc($('derived').innerText)+'</p><div class="grid">'+section('Atributos',[...D.attrs.map(n=>n+' '+die(S.attrs[n])),...(S.campaignRules!==false?['Riqueza '+wealthText()]:[])])+section('Perícias',D.skills.filter(sk=>S.skills[sk.name]>0).map(sk=>sk.name+' '+die(S.skills[sk.name])))+section('Vantagens',[...Object.keys(S.edges),...(r.edges||[])].map(id=>edgeMap[id]?.name||id))+section('Complicações',[...Object.entries(S.hinds),...Object.entries(r.hinds||{})].map(([id,v])=>(hindMap[id]?.name||id)+' · '+(v===2?'Maior':'Menor')))+section('Poderes',hasEdge('antecedente-arcano')?[S.arcane+' · '+((arcaneCounts[S.arcane]?.[1]||0)+(hasEdge('pontos-de-poder')?5:0))+' PP',...S.selectedPowers.map(id=>powerMap[id]?.name||id),S.powers].filter(Boolean):[])+section('Equipamento',[...Object.entries(S.inventory).map(([id,q])=>q+' × '+(gearMap[id]?.name||id)),S.gear,wealthMode()?'Riqueza '+wealthText():'Saldo '+moneyFmt(fundsAvailable())].filter(Boolean))+'</div><footer>Forja SWADE v0.9.0 · Ficha de personagem</footer></html>'}
+function printableSheet(){let r=raceRules(),b=spend();let section=(title,items)=>'<section><h2>'+esc(title)+'</h2><ul>'+items.map(v=>'<li>'+esc(v)+'</li>').join('')+'</ul></section>';return '<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>'+esc(S.name||'Ficha SWADE')+'</title><style>body{font:15px system-ui;color:#14252d;max-width:800px;margin:32px auto;padding:16px}h1{font-size:30px;margin:0}h2{font-size:16px;padding-bottom:5px;border-bottom:1px solid #aaa}section{break-inside:avoid}ul{padding-left:19px;line-height:1.55}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px}.intro{color:#44555b}@media print{body{margin:0;padding:0}.print{display:none}}@page{size:A4;margin:13mm}</style><button class="print" onclick="window.print()">Imprimir / Salvar PDF</button><h1>'+esc(S.name||'Novo personagem')+'</h1><p class="intro">'+esc(r.name+' · Novato · '+S.concept)+'</p><p>'+esc(S.background)+'</p><p>'+esc($('derived').innerText)+'</p><div class="grid">'+section('Atributos',[...D.attrs.map(n=>n+' '+die(S.attrs[n])),...(S.campaignRules!==false?['Riqueza '+wealthText()]:[])])+section('Perícias',D.skills.filter(sk=>S.skills[sk.name]>0).map(sk=>sk.name+' '+die(S.skills[sk.name])))+section('Vantagens',[...Object.keys(S.edges),...(r.edges||[])].map(id=>edgeMap[id]?.name||id))+section('Complicações',[...Object.entries(S.hinds),...Object.entries(r.hinds||{})].map(([id,v])=>(hindMap[id]?.name||id)+' · '+(v===2?'Maior':'Menor')))+section('Poderes',hasEdge('antecedente-arcano')?[S.arcane+' · '+((arcaneCounts[S.arcane]?.[1]||0)+(hasEdge('pontos-de-poder')?5:0))+' PP',...S.selectedPowers.map(id=>powerMap[id]?.name||id),S.powers].filter(Boolean):[])+section('Equipamento',[...Object.entries(S.inventory).map(([id,q])=>q+' × '+(gearMap[id]?.name||id)),S.gear,wealthMode()?'Riqueza '+wealthText():'Saldo '+moneyFmt(fundsAvailable())].filter(Boolean))+'</div><footer>Forja SWADE v0.10.0 · Ficha de personagem</footer></html>'}
 $('pdfSheet').onclick=()=>{let w=window.open('','_blank');if(!w){alert('Permita a abertura da ficha em nova aba.');return;}w.document.open();w.document.write(printableSheet());w.document.close();w.focus();};
 
 
@@ -395,6 +450,177 @@ return {createModel};
 });
 
 ;
+/* Regras puras P5a. Fonte: Navios Savage Worlds, seções indicadas em refs.
+   O chamador injeta naval/provisorios.json do PR21; nenhum placeholder vai à ficha. */
+(function(root,f){const api=f();if(typeof module==='object'&&module.exports)module.exports=api;else root.ForjaRegrasNavio=api})(globalThis,function(){
+'use strict';
+const copy=x=>JSON.parse(JSON.stringify(x)), entries=o=>Object.entries(o||{}), own=(o,k)=>Object.hasOwn(o,k);
+const need=(b,m)=>{if(!b)throw new Error(m)};
+const num=(n,min,max,label)=>{need(Number.isSafeInteger(n)&&n>=min&&n<=max,label);return n};
+const id=(v,label)=>{need(typeof v==='string'&&v.trim()===v&&/^[\p{L}\p{N}_ -]{1,96}$/u.test(v)&&!['__proto__','constructor','prototype'].includes(v),label);return v};
+const sorted=x=>Array.isArray(x)?x.map(sorted):x&&typeof x==='object'?Object.fromEntries(Object.keys(x).sort().map(k=>[k,sorted(x[k])])):x;
+const serial=x=>JSON.stringify(sorted(x));
+const traitsByType={escuna:['segunda-posicao'],brig:['ignorar-contratempo'],'navio-pirata':['atracar-apos-ram','segunda-posicao'],fragata:['recarga-com-cp'],galeao:['recarga-com-cp','absorcao'],nau:['absorcao','ignorar-contratempo','carga-provisoes']};
+const refs={trait:'Estatísticas dos Navios',cp:'Crew Points',rest:'Recuperando Crew Points',casualty:'Perdas de Tripulação; Tripulantes Especiais',voyage:'Perdendo Moral; Moral 0',morale:'Recuperando Moral',fire:'Recarga; Estatísticas dos Navios',reload:'Recarga',upgrade:'Melhorias Navais',hire:'Tripulantes Especiais; Recrutamento e Saque',loot:'Recrutamento e Saque',capture:'P5/N7',command:'Sendo Comandantes',undo:'Diário — reversão operacional'};
+function create({catalog:c,provisorios:ps,model:m}){
+ need(c&&ps&&m,'Catálogo, provisórios e modelo necessários');
+ function active(log){const undone=new Set(log.filter(e=>e.kind==='undo').map(e=>e.result.target));return log.filter(e=>e.kind!=='undo'&&!undone.has(e.id))}
+ function values(code,ctx){
+  const v=ps[code]?.valor;need(v!==undefined,'Falta '+code);const o=ctx.overrides?.[code];
+  const mixed=v&&typeof v==='object'&&!Array.isArray(v)?{...v,...o}:o??v;
+  if(code==='N1')num(mixed,0,1e9,'Valor base inválido');
+  if(['N2','N4','N5'].includes(code))for(const n of Object.values(mixed))num(n,0,10000,'Valor inválido para '+code);
+  if(code==='N3'){num(mixed.zeroAte,0,10000,'Limite inválido');need(Number.isFinite(mixed.fracao)&&mixed.fracao>=0&&mixed.fracao<=1,'Fração inválida')}
+  if(code==='N6')need(Array.isArray(mixed)&&mixed.length&&mixed.every(k=>typeof k==='string')&&new Set(mixed).size===mixed.length,'Ordem de carga inválida');
+  if(code==='N7')need(typeof mixed==='boolean','N7 deve ser booleano');
+  if(code==='N8')num(mixed,1,100,'CdT inválida');return mixed;
+ }
+ function view(S,ctx={}){
+  const s=S.ship,players=ctx.players||{},t=m.shipMap[s.type];need(t,'Tipo de navio desconhecido');
+  const d=m.derive(s,players),u=s.upgrades||{},marks=new Set(),mo=ctx.overrides||{};
+  function provisional(k,sub){if(!own(mo,k)||(sub!==undefined&&!own(mo[k]||{},sub)))marks.add(k)}
+  const baseValue=s.baseValue>=0?s.baseValue:(provisional('N1'),values('N1',ctx));
+  const emMax=s.emOverride>=0?s.emOverride:t.em??(provisional('N2',t.id),values('N2',ctx)[t.id]);
+  const n3=values('N3',ctx);if(d.crew<t.idealMin){if(!(s.minOperational>=0))provisional('N3','zeroAte');if(d.crew>n3.zeroAte)provisional('N3','fracao')}
+  const enough=s.minOperational>=0?d.crew>=s.minOperational:d.crew>n3.zeroAte;
+  const cpLimit=!d.crew||!s.morale||!enough?0:d.crew>=t.idealMin?d.cpMax:Math.floor(d.cpMax*n3.fracao);
+  let n4=values('N4',ctx),maxBase=t.maxCrew;if(own(n4,t.id)){provisional('N4',t.id);maxBase=n4[t.id]}
+  const maxCrew=Math.floor(maxBase*(u['alojamentos-ampliados']?1.2:1));
+  const order=values('N6',ctx),bonus=u['porao-ampliado']||0,i=order.indexOf(t.cargo);if(bonus)provisional('N6');
+  const cargo=bonus&&i>=0?order[Math.min(i+bonus,order.length-1)]:t.cargo;
+  const commands={};for(const e of active(S.log||[]))if(e.kind==='command'){
+   if(e.result.role==='capitao')for(const k of Object.keys(commands))if(commands[k]==='capitao')delete commands[k];
+   if(e.result.role==='remover')delete commands[e.result.member];else commands[e.result.member]=e.result.role;
+  }
+  for(const k of Object.keys(commands))if(!own(players,k)&&!own(s.npcs||{},k))delete commands[k];
+  const reload={lateral:0,proa:0,popa:0};
+  for(const e of active(S.log||[]))if(e.kind==='fire'||e.kind==='reload')reload[e.result.battery]=e.result.left;
+  return {...d,traits:[...(traitsByType[t.id]||[])],commands,baseValue,emMax,cpLimit,availableCP:Math.min(s.cp,cpLimit),maxCrew,cargo,reload,provisional:[...marks]};
+ }
+ function preview(S,op,ctx={}){
+  const {ship:s,log=[]}=S,d=view(S,ctx),t=m.shipMap[s.type],history=active(log),u=s.upgrades||{},npcs=s.npcs||{},q=op.kind;
+  need(own(refs,q),'Operação não reconhecida');let changes={},result={},flags=new Set();
+  const note=(k,sub)=>{if(!own(ctx.overrides||{},k)||(sub!==undefined&&!own(ctx.overrides[k]||{},sub)))flags.add(k)};
+  const has=role=>Object.values(npcs).some(n=>n.specialty===role);
+  const once=(code,key,val)=>!history.some(e=>e.kind===code&&e.result[key]===val);
+  const cp=(x)=>{need(x<=d.availableCP,'CP insuficientes');changes.cp=d.availableCP-x};
+  const losses=(n)=>{const assigned=Math.min(s.commonCrew,n);changes.commonCrew=s.commonCrew-assigned;result.loss=n;result.unassigned=n-assigned};
+  const mutiny=()=>{if(s.morale!==0&&changes.morale===0){changes.cp=0;result.mutiny=true;losses(4+num(op.desertionDie,1,6,'Informe 1d6 de deserção do FG'))}};
+  if(q==='cp'){
+   const k=id(op.testId,'Identifique o teste do FG'),n=num(op.amount,1,3,'Gaste de 1 a 3 CP');
+   const prior=history.filter(e=>e.kind==='cp'&&e.result.testId===k).reduce((sum,e)=>sum+e.result.amount,0);
+   need(prior+n<=3,'Máximo de 3 CP no mesmo teste');cp(n);result={testId:k,amount:n,bonus:n};
+  }else if(q==='trait'){
+   const trait=op.trait;need(d.traits.includes(trait),'Característica não disponível para este modelo');
+   need(!['carga-provisoes','recarga-com-cp'].includes(trait),'Informativo ou já aplicado no fluxo de recarga');
+   if(trait==='segunda-posicao'){const k=id(op.round,'Identifique combate e rodada');need(once('trait','secondMoveRound',k),'Segunda mudança já usada nesta rodada');result.secondMoveRound=k;result.modifier=t.id==='navio-pirata'?-2:0;result.freeAction=t.id==='escuna'}
+   if(trait==='atracar-apos-ram')need(op.ramSucceeded===true,'Confirme o sucesso de Ram no FG');
+   if(trait==='absorcao')result.dieSides=8;
+   cp(1);result.trait=trait;result.resolveInFG=true;
+  }else if(q==='rest'){need(op.calm===true,'Confirme descanso tranquilo de aproximadamente uma hora');changes.cp=d.cpLimit}
+  else if(q==='casualty'){
+   need(['wound','crew','boarding'].includes(op.reason),'Motivo da baixa');let n;
+   if(op.reason==='boarding')n=num(op.resolvedLoss,0,10000,'Informe baixas brutas de abordagem já resolvidas no FG');
+   else{need(Array.isArray(op.dice)&&op.dice.length===2,'Informe os 2d4 sem Ases do FG');n=op.dice.reduce((a,b)=>a+num(b,1,4,'d4 sem Ases'),0)}
+   if(op.reason==='wound'){need(s.wounds<d.woundsMax,'Navio já no limite; resolução manual');changes.wounds=s.wounds+1}
+   if(op.veteran){const k=id(op.combat,'Identifique o combate');need(has('veterano-de-guerra')&&op.reason==='wound'&&once('casualty','veteranCombat',k),'Veterano ausente, gasto ou sem Ferimento');result.veteranCombat=k;n=0}
+   const doctor=has('medico-de-bordo')?(op.reason==='boarding'?1:2):0;result.doctor=doctor;losses(Math.max(0,n-doctor));
+  }else if(q==='voyage'){
+   const k=id(op.voyage,'Identifique a viagem');need(once(q,'voyage',k),'Viagem já encerrada');need(typeof op.stress==='boolean','Mestre deve indicar desgaste');
+   if(op.prevent)need(op.stress&&has('mestre-dos-marinheiros'),'Prevenção indisponível');result={voyage:k,prevented:!!op.prevent};changes.morale=Math.max(0,s.morale-(op.stress&&!op.prevent?1:0));mutiny();
+  }else if(q==='morale'){
+   let delta;if(op.method==='speech'){const outcomes={critical:-1,fail:0,success:1,raise:2};need(own(outcomes,op.outcome),'Informe o resultado do FG');delta=outcomes[op.outcome]}
+   else{need(op.method==='reward'&&op.approved===true,'Recompensa decidida pelo mestre');delta=num(op.gain,0,3,'Ganho decidido pelo mestre');result.price=op.cost==null?null:num(op.cost,0,1e9,'Custo')}
+   changes.morale=Math.max(0,Math.min(3,s.morale+delta));mutiny();
+  }else if(q==='upgrade'){
+   const item=op.item,x=c.upgrades.find(e=>e.id===item);need(x&&op.shipyard===true,'Melhoria conhecida e estaleiro necessários');
+   const draft=copy(s);draft.emOverride=d.emMax;need(op.remove?m.removeUpgrade(draft,item):m.addUpgrade(draft,item),'EM, limite, pré-requisito ou incompatibilidade');
+   changes.upgrades=draft.upgrades;result={item,removed:!!op.remove,price:op.remove?null:Math.round(d.baseValue*x.percent)/100};
+   for(const k of ['N1','N2'])if(d.provisional.includes(k))flags.add(k);
+  }else if(q==='hire'){
+   const k=id(op.key,'ID do tripulante');need(/^[a-f0-9]{32}$/.test(k),'ID de tripulante precisa de 32 hexadecimais');const role=op.specialty,x=c.specialists.find(n=>n.id===role);need(x&&!own(npcs,k),'Especialidade ou identidade inválida');need(typeof op.name==='string'&&op.name.trim()&&op.name.length<=80,'Nome obrigatório');
+   const limits=values('N5',ctx),rk=own(limits,role)?role:'porFuncao';note('N5',rk);need(Object.values(npcs).filter(n=>n.specialty===role).length<limits[rk],'Limite provisório de especialistas');need(d.crew<d.maxCrew,'Sem vaga na tripulação');
+   changes.npcs={...npcs,[k]:{name:op.name,role:'',specialty:role,portrait:''}};result={key:k,specialty:role,price:x.cost};
+  }else if(q==='loot'){
+   const cash=num(op.totalCents,0,1e10,'Saque em centavos inteiros'),shares=entries(npcs).map(([key,n])=>{let x=c.specialists.find(x=>x.id===n.specialty);need(x||!n.specialty,'Especialidade desconhecida');return {key,percent:x?.share||0}});
+   need(shares.reduce((a,x)=>a+x.percent,0)<=100,'Partes excedem 100%; mestre precisa resolver');
+   // Expor frações de centavo; não inventar política de arredondamento.
+   const fractional=shares.some(x=>(cash*x.percent)%100!==0);for(const x of shares)x.exactHundredthsOfCent=cash*x.percent;
+   result={shares,totalCents:cash,remainingCents:fractional?null:cash-shares.reduce((a,x)=>a+x.exactHundredthsOfCent/100,0),manualRounding:fractional};
+  }else if(q==='fire'||q==='reload'){
+   const b=op.battery;need(['lateral','proa','popa'].includes(b),'Bateria desconhecida');let left=d.reload[b];
+   if(q==='fire'){
+    need(!Object.values(d.reload).some(n=>n>0),'Recarga pendente');let cap=d.rate;
+    if(b!=='lateral'){need(u[b==='proa'?'canhoes-frontais':'canhoes-traseiros'],'Bateria não instalada');cap=values('N8',ctx);note('N8')}
+    const rate=num(op.rate,1,cap,'CdT efetivamente usada inválida'),boost=num(op.spendCP??0,0,3,'Máximo 3 CP');
+    if(boost){need(['fragata','galeao'].includes(t.id),'Modelo não pode acelerar recarga com CP');cp(boost)}
+    left=Math.max(1,rate+1-(u['recarga-aprimorada']?1:0)-2*boost);result={rate,spentCP:boost};
+   }else left-=num(op.actions,1,left,'Ações de recarga inválidas');
+   result={...result,battery:b,left};
+  }else if(q==='capture'){
+   need(typeof op.note==='string'&&op.note.trim()&&op.note.length<=400,'Informe uma nota curta');note('N7');result={note:op.note,manualSecondShip:!!values('N7',ctx)};
+  }else if(q==='command'){
+   const k=id(op.member,'Identifique o tripulante');need(own(ctx.players||{},k)||own(npcs,k),'Tripulante não encontrado');need(['capitao','oficial','remover'].includes(op.role),'Função inválida');result={member:k,role:op.role};
+  }else if(q==='undo'){
+   const e=history.at(-1);need(e&&e.id===op.target,'Desfaça o evento ativo mais recente primeiro');for(const [k,v] of entries(e.after))need(serial(s[k])===serial(v),'Ficha editada desde o evento; reconcilie antes de desfazer');changes=copy(e.before);result={target:e.id};
+  }
+  if(q!=='undo'&&own(changes,'commonCrew')){const l=view({ship:{...s,...changes},log},ctx).cpLimit;if((changes.cp??s.cp)>l)changes.cp=l}
+  const before=Object.fromEntries(Object.keys(changes).map(k=>[k,copy(s[k])]));
+  return {kind:q,input:copy(op),before,after:copy(changes),result:copy(result),provisional:[...flags],source:refs[q],guard:serial([S,ctx])};
+ }
+ function confirm(S,p,ctx,meta){
+  need(meta&&typeof meta.id==='string'&&meta.id.trim()&&meta.id.length<=128&&!S.log.some(e=>e.id===meta.id),'ID de evento ausente ou repetido');need(typeof ctx?.by==='string'&&ctx.by.trim(),'Informe o autor');need(typeof meta.at==='string'&&Number.isFinite(Date.parse(meta.at)),'Data inválida');
+  const current=preview(S,p.input,ctx);need(serial(current)===serial(p),'Prévia mudou; abra uma nova');
+  const {guard,...event}=current;return { ...S,ship:{...S.ship,...copy(event.after)},log:[...S.log,{...event,id:meta.id,at:meta.at,by:ctx.by}]};
+ }
+ return {view,preview,confirm};
+}
+return {create};
+});
+
+;
+/* Adaptador injetável de confirmação. Sem DOM, armazenamento ou Firebase. */
+(function(root,f){const api=f();if(typeof module==='object'&&module.exports)module.exports=api;else root.ForjaAcoesNavio=api})(globalThis,function(){
+'use strict';
+const clone=x=>JSON.parse(JSON.stringify(x));
+function createActions({rules,adapter,id,now}){
+ if(!rules||typeof adapter?.read!=='function'||typeof adapter?.commit!=='function'||typeof id!=='function'||typeof now!=='function')throw Error('Dependências ausentes');
+ let pending=null,busy=false,sequence=0;
+ async function prepare(op){
+  if(busy)throw Error('Confirmação em andamento');const tag=++sequence;pending=null;
+  const {state,ctx,rev}=await adapter.read();if(tag!==sequence)throw Error('Prévia substituída');
+  if(rev==null)throw Error('Falta revisão para validar concorrência');
+  const p=rules.preview(state,op,ctx);const meta={id:id(),at:now()};
+  if(state.log.some(e=>e.id===meta.id))throw Error('ID já utilizado');
+  pending={p,rev,meta,by:ctx.by,sent:false};
+  // A UI só recebe o necessário para explicar a proposta. A guarda privada não sai daqui.
+  return clone({kind:p.kind,before:p.before,after:p.after,result:p.result,provisional:p.provisional,source:p.source});
+ }
+ async function accept(){
+  if(!pending||busy)throw Error('Nenhuma prévia disponível');const action=pending;busy=true;
+  try{
+   const {state,ctx,rev}=await adapter.read();
+   if(ctx.by!==action.by)throw Error('Identidade mudou; gere outra prévia');
+   const prior=state.log.find(e=>e.id===action.meta.id);
+   if(prior){
+    if(!action.sent||prior.by!==action.by||prior.at!==action.meta.at||JSON.stringify(prior.input)!==JSON.stringify(action.p.input))throw Error('Conflito de ID de evento');
+    pending=null;return {id:prior.id,alreadyCommitted:true};
+   }
+   if(rev!==action.rev){pending=null;throw Error('Ficha mudou; gere outra prévia')}
+   const next=rules.confirm(state,action.p,ctx,action.meta);action.sent=true;
+   // commit deve ser atômico: grava ficha, revisão e UMA entrada de diário, ou nada.
+   const accepted=await adapter.commit({expectedRev:rev,next,event:next.log.at(-1)});
+   if(accepted!==true){pending=null;throw Error('Conflito na gravação; gere outra prévia')}
+   pending=null;return {id:action.meta.id,alreadyCommitted:false};
+  }finally{busy=false}
+ }
+ function cancel(){if(busy)throw Error('Confirmação em andamento');sequence++;pending=null}
+ return {prepare,accept,cancel};
+}
+return {createActions};
+});
+
+;
 (function(root,factory){const m=factory();if(typeof module==='object'&&module.exports)module.exports=m;else root.ForjaRecursos=m})(globalThis,function(){
 'use strict';
 // Recursos de jogo, iguais no site do jogador, no site do mestre e no Fantasy Grounds.
@@ -442,10 +668,13 @@ return {LIST,byId,read,totals,limits,apply,change,trade};
 'use strict';
 // Modo acao, sem tela e sem rede: le o combate que a extensao manda e confere os pedidos dos jogadores.
 const PATH=/^[\w.-]{1,120}$/,NODE=/^[\w-]{1,64}$/;
-const KINDS={w:'Ataques',p:'Poderes',s:'Perícias',a:'Atributos',d:'Dano'};
-const ANSWERS={fora:'Este personagem saiu do rastreador de combate.',alvo:'Este alvo não está mais no combate.',acao:'Esta ação não está mais disponível no Fantasy Grounds.',perdida:'O Fantasy Grounds não respondeu a tempo. Confira no computador antes de repetir.',erro:'O Fantasy Grounds deu erro nesta ação. Confira no computador antes de repetir.'};
+const KINDS={w:'Ataques',p:'Poderes',s:'Perícias',a:'Atributos',d:'Dano',b:'Benes',e:'Equipar',g:'Guardar',o:'Absorção',k:'Defesa',h:'Defesa',i:'Defesa',t:'Turno',j:'Pontos de Poder'};
+const ANSWERS={turno:'Seu personagem não pode passar ou aguardar neste turno. Confira no Fantasy Grounds.',fora:'Este personagem saiu do rastreador de combate.',alvo:'Este alvo não está mais no combate.',acao:'Esta ação não está mais disponível no Fantasy Grounds.',perdida:'O Fantasy Grounds não respondeu a tempo. Confira no computador antes de repetir.',erro:'O Fantasy Grounds deu erro nesta ação. Confira no computador antes de repetir.'};
 // target: caminho no rastreador, "x" para ficar sem alvo, "-" para nao mexer. kind "-" so troca o alvo.
-const valid=q=>!!q&&/^[a-f0-9]{8}$/.test(q.id)&&typeof q.target==='string'&&PATH.test(q.target)&&(q.kind==='-'?q.item==='-'&&q.target!=='-':q.kind==='d'?PATH.test(q.item):Object.hasOwn(KINDS,q.kind)&&NODE.test(q.item));
+const SPECIAL=['b','e','g','o','k','h','i','t','j'];
+const optionalOutside=q=>['a','s'].includes(q.kind)&&q.target==='x'||['b','j'].includes(q.kind)&&q.target==='-';
+const specialItem=(k,v)=>typeof v==='string'&&(k==='b'?/^(spend|r[a-f0-9]{8})$/.test(v):k==='t'?/^(pass|hold)-[1-9][0-9]{0,2}$/.test(v):k==='j'?/^[sr]-[\w-]{1,62}$/.test(v):k==='o'?PATH.test(v):['e','g'].includes(k)?NODE.test(v):v==='self');
+const valid=q=>!!q&&/^[a-f0-9]{8}$/.test(q.id)&&typeof q.target==='string'&&PATH.test(q.target)&&(SPECIAL.includes(q.kind)?q.target==='-'&&specialItem(q.kind,q.item):q.kind==='-'?q.item==='-'&&q.target!=='-':q.kind==='d'?PATH.test(q.item):Object.hasOwn(KINDS,q.kind)&&NODE.test(q.item));
 // Linhas de mesa_pirata_acao.lua. dec desfaz o =XX do texto.
 function read(text,dec){
  const scene={round:0,list:[]},sheets={},sheet=id=>sheets[id]??={targets:[],acts:[],hits:[]};
@@ -453,12 +682,12 @@ function read(text,dec){
   if(c[0]==='R')scene.round=Math.max(0,Math.min(999,parseInt(c[1])||0));
   else if(c[0]==='C'&&PATH.test(c[1])&&scene.list.length<60)scene.list.push({id:c[1],name:dec(c[2]||'').slice(0,80)||'Desconhecido',pc:c[3]==='pc',side:{friend:'aliado',foe:'inimigo'}[c[4]]||'neutro',turn:c[5]==='1',sheet:c[6]||''});
   else if(c[0]==='T'&&PATH.test(c[2]))sheet(c[1]).targets.push(c[2]);
-  else if(c[0]==='A'&&KINDS[c[2]]&&NODE.test(c[3])&&sheet(c[1]).acts.length<150)sheet(c[1]).acts.push({kind:c[2],item:c[3],name:dec(c[4]||'').slice(0,80)||'Sem nome',key:dec(c[5]||'').slice(0,120),note:dec(c[6]||'').slice(0,60)});
+  else if(c[0]==='A'&&KINDS[c[2]]&&(SPECIAL.includes(c[2])?c[2]==='t'&&c[3]==='status'||specialItem(c[2],c[3]):NODE.test(c[3]))&&sheet(c[1]).acts.length<150)sheet(c[1]).acts.push({kind:c[2],item:c[3],name:dec(c[4]||'').slice(0,80)||'Sem nome',key:dec(c[5]||'').slice(0,120),note:dec(c[6]||'').slice(0,60)});
   else if(c[0]==='D'&&PATH.test(c[2])&&sheet(c[1]).hits.length<20)sheet(c[1]).hits.push({item:c[2],name:dec(c[3]||'').slice(0,80)||'Ataque',target:c[4],raise:c[5]==='1'});
  }
  return {scene,sheets};
 }
-return {KINDS,ANSWERS,valid,read};
+return {KINDS,ANSWERS,valid,read,optionalOutside,SPECIAL};
 });
 
 ;
@@ -532,7 +761,7 @@ return {validRoom,roomId,localStore,firebaseStore,imageBlob,normalize,connectAut
 'use strict';
 // A ficha vira uma lista plana de campos ("attrs/Vigor": 8). Assim cada lado envia so o que mudou.
 // Ferimentos ficam fora: eles moram no cartao do jogador na mesa e entram por diferenca (sync.js).
-const SCALARS=['characterId','campaignRules','phase','wealthDie','wealthBaseline','creationBalance','name','concept','race','heritage','enemyRace','background','gear','armor','baseFunds','spentFunds','powers','money','arcane'];
+const SCALARS=['advances','characterId','campaignRules','phase','wealthDie','wealthBaseline','creationBalance','name','concept','race','heritage','enemyRace','background','gear','armor','baseFunds','spentFunds','powers','money','arcane'];
 const MAPS=['attrs','skills','hinds','edges','edgeOptions','manual','notes','inventory','extras'];
 const leaf=v=>['string','number','boolean'].includes(typeof v)&&!(typeof v==='number'&&!Number.isFinite(v));
 const okKey=k=>k.length>0&&!/[.#$\[\]\/\u0000-\u001f\u007f]/.test(k);
@@ -540,19 +769,24 @@ function flatten(s){
  const out={};
  for(const k of SCALARS)if(leaf(s?.[k]))out[k]=s[k];
  for(const m of MAPS)for(const [k,v] of Object.entries(s?.[m]||{})){if(!okKey(k)||v==null)continue;out[m+'/'+k]=leaf(v)?v:JSON.stringify(v)}
+ // Um registro por número; regras do banco já aceitam grupos de campos.
+ for(const [n,v] of Object.entries(s?.advanceLogForeign||{}))if(okKey(n)&&leaf(v))out['advanceLog/'+n]=v;
+ if(Array.isArray(s?.advanceLog))for(const e of s.advanceLog)if(e&&Number.isSafeInteger(e.number)&&e.number>=1)out['advanceLog/'+e.number]=JSON.stringify(e);
  (s?.selectedPowers||[]).forEach((id,i)=>{if(okKey(id))out['selectedPowers/'+id]=i+1});
  return out;
 }
 function unflatten(flat,initial){
  const s={...initial};for(const m of MAPS)if(m!=='extras')s[m]=['attrs','skills'].includes(m)?{...initial[m]}:{};
- const powers=[];
+ const powers=[],log=[],foreign=Object.create(null);
  for(const [key,v] of Object.entries(flat||{})){
   const i=key.indexOf('/'),group=i<0?key:key.slice(0,i),k=i<0?'':key.slice(i+1);
   if(i<0){if(SCALARS.includes(key)&&leaf(v))s[key]=v}
+  else if(group==='advanceLog'){try{const e=JSON.parse(v);if(!Number.isSafeInteger(e?.number)||String(e.number)!==k||e.number<1)throw Error();log.push(e)}catch{foreign[k]=v}}
   else if(group==='selectedPowers')powers.push([k,Number(v)||0]);
   else if(group==='edgeOptions'){try{const o=JSON.parse(v);if(o&&typeof o==='object')s.edgeOptions[k]=o}catch{}}
   else if(MAPS.includes(group))(s[group]??={})[k]=v;
  }
+ if(log.length)s.advanceLog=log.sort((a,b)=>a.number-b.number);if(Object.keys(foreign).length)s.advanceLogForeign=foreign;
  s.selectedPowers=powers.sort((a,b)=>a[1]-b[1]||(a[0]<b[0]?-1:1)).map(x=>x[0]);
  return s;
 }
@@ -1074,6 +1308,38 @@ return {createRules,RANKS};
 });
 
 ;
+// Consulta pura. Não filtrar os dados usados para salvar, sincronizar ou exportar.
+(function(root){
+'use strict';
+function createVisibility(catalog,rules){
+ const skills=new Set(['Ciência Estranha','Conjurar','Fé','Foco','Psiônicos']);
+ const edges=new Set(['antecedente-arcano']);
+ const requires=r=>r.type==='arcane'||r.type==='arcaneSkill'||
+  (r.type==='trait'&&r.options.length>0&&r.options.every(o=>skills.has(o.name)))||
+  (r.type==='edge'&&edges.has(r.id));
+ // Fecho transitivo, independente da ordem das vantagens no catálogo.
+ const deps=catalog.edges.map(e=>[e.id,rules.requirements(e.id)||[]]);
+ let before;
+ do{
+  before=edges.size;
+  for(const [id,req] of deps)if(req.some(requires))edges.add(id);
+ }while(edges.size!==before);
+ function view(sheet,{online=false,unlocks}={}){
+  const released=online===true&&unlocks?.arcane===true;
+  const edge=id=>released||!edges.has(id)||!!sheet?.edges?.[id];
+  const skill=name=>released||!skills.has(name)||sheet?.skills?.[name]>0;
+  const power=id=>released||(Array.isArray(sheet?.selectedPowers)&&sheet.selectedPowers.includes(id));
+  const origin=name=>released||!!name&&sheet?.arcane===name;
+  const showPowers=released||!!sheet?.arcane||!!sheet?.selectedPowers?.length;
+  return {released,edge,skill,power,origin,showPowers};
+ }
+ return {view};
+}
+if(typeof module==='object'&&module.exports)module.exports={createVisibility};
+else root.ForjaLiberacao={createVisibility};
+})(globalThis);
+
+;
 (function(root){
 'use strict';
 const e=x=>String(x??'').replace(/[&<>"']/g,k=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[k]));
@@ -1342,6 +1608,28 @@ return {refuse,refused,explain,why,render,beforeFinalize,master,blocked,line,che
 ForjaRegras.render();
 
 ;
+(function(root,factory){const m=factory();if(typeof module==='object'&&module.exports)module.exports=m;else root.ForjaEquipamentoAcao=m})(globalThis,function(){
+'use strict';
+const KINDS=Object.freeze({e:'Equipar',g:'Guardar'});
+const isKind=k=>Object.hasOwn(KINDS,k);
+const valid=q=>!!q&&isKind(q.kind)&&q.target==='-'&&typeof q.item==='string'&&/^[\w-]{1,64}$/.test(q.item);
+function section(doc,acts,{pending=false,send}={}){
+ const rows=Object.values(acts||{}).filter(a=>a&&isKind(a.kind));
+ if(!rows.length)return null;
+ const el=(tag,props={},...kids)=>{const n=Object.assign(doc.createElement(tag),props);n.append(...kids);return n};
+ return el('section',{className:'acao-equipamentos'},el('h3',{textContent:'Equipamento'}),
+  el('div',{className:'acao-grade'},...rows.map(a=>{
+   const tip=a.note||'',s=el('small',{textContent:tip});
+   const btn=el('button',{type:'button',disabled:!!pending,textContent:KINDS[a.kind],onclick:()=>send('-',a.kind,a.item)});
+   btn.setAttribute('aria-label',KINDS[a.kind]+' '+a.name);
+   return el('article',{},el('b',{textContent:a.name}),s,btn);
+  })),
+  el('p',{textContent:'Munição e cadência vêm do Fantasy Grounds. Registre a recarga no FG; não há gasto ou recarga automática pelo site.'}));
+}
+return {KINDS,isKind,valid,section};
+});
+
+;
 // Modo acao: em combate, o jogador escolhe um alvo e uma acao aqui, e o Fantasy Grounds marca e rola.
 const ForjaModoAcao=(function(){
 'use strict';
@@ -1351,62 +1639,77 @@ let store=null,uid='',mine=true,scene=null,state=null,stops=[],pick=null,pending
 const el=(tag,props={},...kids)=>{const n=Object.assign(document.createElement(tag),props);n.append(...kids);return n};
 const list=v=>Object.values(v||{}),me=()=>list(scene?.list).find(c=>c.uid===uid),inside=()=>!!me()&&!!state;
 const shut=v=>{try{if(v===undefined)return sessionStorage.getItem(SHUT)==='1';v?sessionStorage.setItem(SHUT,'1'):sessionStorage.removeItem(SHUT)}catch{return false}};
+const canRoll=()=>!!state&&!!store&&typeof S!=='undefined'&&S.phase==='play'&&!inside()&&list(state.acts).some(a=>['a','s','b','j'].includes(a.kind));
 const find=q=>q&&(q.kind==='d'?list(state?.hits).find(h=>h.item===q.item):list(state?.acts).find(a=>a.kind===q.kind&&a.item===q.item));
 const who=id=>list(scene?.list).find(c=>c.id===id)?.name||'alvo';
+const unskilled=a=>a.kind==='s'&&(a.key==='unskilled'||/^\(?unskilled\)?$/i.test(a.name));
 function title(a){
+ if(unskilled(a))return 'Teste sem perícia';
  if(a.kind==='a')return ATTRS[a.item]||a.name;const i=(a.key||'').indexOf('/'),group=a.key?.slice(0,i),id=a.key?.slice(i+1);
  if(group==='skills')return id;if(group==='selectedPowers')return powerMap[id]?.name||a.name;if(group==='inventory')return gearMap[id]?.name||a.name;
  return /^unskilled/i.test(a.name)?'Sem treino':a.name;
 }
-const detail=a=>a.kind==='p'?(a.note?a.note+' PP':''):a.note||'';
+const detail=a=>unskilled(a)?'Base d4−2; Dado Selvagem d6−2 se aplicável. Só para tarefas permitidas pelo mestre.':a.kind==='p'?(a.note?a.note+' PP':''):a.note||'';
 // O alvo que vale: o que acabou de ser tocado ou, sem isso, o que esta marcado no Fantasy Grounds.
-const targets=()=>pending&&pending.target!=='-'?pending.target==='x'?[]:[pending.target]:list(state?.targets);
+const targets=()=>!inside()?[]:pending&&pending.target!=='-'?pending.target==='x'?[]:[pending.target]:list(state?.targets);
 
 function send(target,kind,item){
  const id=ForjaNavalSync.roomId().slice(0,8),p={id,target,kind,item};clearTimeout(pending?.timer);
- p.timer=setTimeout(()=>{if(pending===p)settle('perdida')},WAIT);pending=p;note=kind==='-'?'Marcando no Fantasy Grounds…':'Rolando no Fantasy Grounds…';render();
+ p.timer=setTimeout(()=>{if(pending===p)settle('perdida')},WAIT);pending=p;note=kind==='-'?'Marcando no Fantasy Grounds…':A.SPECIAL.includes(kind)?'Enviando ação ao Fantasy Grounds.':'Rolando no Fantasy Grounds…';render();
  store.db.ref('forjaNaval/actions/'+store.id+'/'+uid+'/ask').set({id,at:store.stamp,target,kind,item}).catch(e=>{if(pending!==p)return;clearTimeout(p.timer);pending=null;note=/permission/i.test(e.code||e.message)?'Sua conta não pode agir por este personagem.':'O pedido não foi enviado: '+e.message;render()});
 }
 function settle(code){
  const p=pending;clearTimeout(p.timer);pending=null;
- note=code!=='ok'?A.ANSWERS[code]||A.ANSWERS.erro:p.kind==='-'?(p.target==='x'?'Sem alvo no Fantasy Grounds.':'Alvo marcado no Fantasy Grounds.'):'Rolagem feita. Veja o resultado no Fantasy Grounds.';
+ note=code!=='ok'?A.ANSWERS[code]||A.ANSWERS.erro:p.kind==='-'?(p.target==='x'?'Sem alvo no Fantasy Grounds.':'Alvo marcado no Fantasy Grounds.'):p.kind==='t'?'Turno atualizado no Fantasy Grounds.':A.SPECIAL.includes(p.kind)?'Ação recebida pelo Fantasy Grounds. Confira o estado.':'Rolagem feita. Veja o resultado no Fantasy Grounds.';
  if(p.kind==='d')pick=null;render();
 }
 const rolling=()=>pending&&pending.kind!=='-';
 function aim(id){if(rolling())return;send(targets().length===1&&targets()[0]===id?'x':id,'-','-')}
 // Se o alvo ainda esta a caminho, ele vai junto com a rolagem.
-function roll(){const a=find(pick);if(a&&!rolling())send(pick.kind==='d'||!pending?'-':pending.target,pick.kind,pick.item)}
+function roll(){const a=find(pick);if(a&&!rolling()&&(inside()||canRoll()&&['a','s'].includes(a.kind)))send(inside()?(pick.kind==='d'||!pending?'-':pending.target):'x',pick.kind,pick.item)}
 
 function changed(){
  const now=inside();if(pending&&state?.done?.id===pending.id)return settle(state.done.code);
  if(now&&!wasIn){note='';const f=document.activeElement,typing=f&&['INPUT','TEXTAREA','SELECT'].includes(f.tagName);if(mine&&!shut()&&!typing&&!document.querySelector('dialog[open]'))open()}
  // Some do rastreador, ou a ponte fechou: volta para a ficha.
- if(!now&&wasIn){clearTimeout(pending?.timer);pending=pick=null;if(scene)shut(false);dlg?.close()}
+ if(!now&&wasIn){clearTimeout(pending?.timer);pending=pick=null;shut(false);dlg?.close()}
+ if(!now&&!canRoll()&&dlg?.open)dlg.close();
  wasIn=now;if(pick&&!find(pick))pick=null;render();
 }
 function build(){
  dlg=el('dialog',{id:'modoAcao'});dlg.setAttribute('aria-labelledby','modoAcaoTitulo');document.body.append(dlg);dlg.addEventListener('cancel',()=>shut(true));
 }
-function open(){if(!inside())return;if(!dlg)build();drawn='';if(!dlg.open)dlg.showModal();render()}
-function close(){shut(true);dlg.close()}
+function open(){if(!inside()&&!canRoll())return;if(!dlg)build();drawn='';if(!dlg.open)dlg.showModal();render()}
+function close(){if(inside())shut(true);dlg.close()}
 function choice(props,on,name,...notes){const b=el('button',{type:'button',...props},el('b',{textContent:name}),...notes.filter(Boolean).map(t=>el('small',{textContent:t})));b.setAttribute('aria-pressed',String(!!on));return b}
+function specialSection(kinds,heading){
+ const a=list(state?.acts).filter(x=>kinds.includes(x.kind));if(!a.length)return null;
+ return el('section',{},el('h3',{textContent:heading}),el('div',{className:'acao-grade'},...a.map(x=>choice({disabled:!!pending,onclick:()=>{if(pending)return; if((['b','o','h'].includes(x.kind)||x.kind==='j')&&!confirm(x.name+'? '+(x.note||'')))return;send('-',x.kind,x.item)}},false,x.name,x.note))));
+}
+function turnControls(){
+ const rows=list(state?.acts).filter(a=>a.kind==='t'),status=rows.find(a=>a.item==='status');if(!status)return null;
+ const box=el('section',{className:'acao-turno'},el('h3',{textContent:'Sua iniciativa'}),el('p',{textContent:[status.note,status.name].filter(Boolean).join(' · ')}));
+ for(const a of rows.filter(a=>/^(pass|hold)-[1-9][0-9]{0,2}$/.test(a.item))){const btn=el('button',{type:'button',disabled:!!pending||!mine||!me()?.turn,textContent:a.name,onclick:()=>send('-','t',a.item)});btn.dataset.foco='turno:'+a.item;box.append(btn)}return box;
+}
 function render(){
  if(tab){tab.hidden=!inside();tab.classList.toggle('vez',!!me()?.turn)}
- if(!dlg?.open||!inside())return;
+ window.ForjaEmJogo?.render();
+ if(!dlg?.open||(!inside()&&!canRoll()))return;
  const card=store.read().players[uid],key=JSON.stringify([scene,state,pick,pending?.id,note,card]);if(key===drawn)return;drawn=key;
- const own=me(),aimed=targets(),chosen=find(pick),old=dlg.querySelector('.acao-corpo'),top=old?.scrollTop||0,focus=document.activeElement?.dataset?.foco;
+ const fight=inside(),own=me(),aimed=targets(),chosen=find(pick),old=dlg.querySelector('.acao-corpo'),top=old?.scrollTop||0,focus=document.activeElement?.dataset?.foco;
  const res=card?[['wounds','Ferimentos',card.maxWounds],['fatigue','Fadiga',2],['bennies','Benes'],['pp','PP']].filter(([id])=>R.read(card,id)!=null).map(([id,n,max])=>n+' '+R.read(card,id)+(max?'/'+max:'')).concat(R.LIST.filter(r=>r.flag&&R.read(card,r.id)).map(r=>r.name)):[];
- const people=list(scene.list).map(c=>{const b=choice({className:'acao-alvo '+c.side,disabled:!!rolling(),onclick:()=>aim(c.id)},aimed.includes(c.id),c.name,[c.uid===uid?'você':c.side,c.turn?'vez agora':''].filter(Boolean).join(' · '));b.dataset.foco='alvo:'+c.id;return el('li',{},b)});
- const groups=['d','w','p','s','a'].map(k=>{
+ const people=(fight?list(scene?.list):[]).map(c=>{const b=choice({className:'acao-alvo '+c.side,disabled:!!rolling(),onclick:()=>aim(c.id)},aimed.includes(c.id),c.name,[c.uid===uid?'você':c.side,c.turn?'vez agora':''].filter(Boolean).join(' · '));b.dataset.foco='alvo:'+c.id;return el('li',{},b)});
+ const groups=(fight?['d','w','p','s','a']:['s','a']).map(k=>{
   const all=k==='d'?list(state.hits).map(h=>({kind:'d',item:h.item,name:h.name,target:h.target,raise:h.raise})):list(state.acts).filter(a=>a.kind===k);if(!all.length)return null;
-  const rows=all.map(a=>({a,name:k==='d'?a.name+' em '+who(a.target):title(a)}));if(k==='s')rows.sort((x,y)=>x.name.localeCompare(y.name,'pt-BR'));
+  const rows=all.map(a=>({a,name:k==='d'?a.name+' em '+who(a.target):title(a)}));if(k==='s')rows.sort((x,y)=>Number(unskilled(y.a))-Number(unskilled(x.a))||x.name.localeCompare(y.name,'pt-BR'));
   return el('section',{className:k==='d'?'acao-acertos':''},el('h3',{textContent:k==='d'?'Acertou: role o dano':A.KINDS[k]}),el('div',{className:'acao-grade'},...rows.map(({a,name})=>{const b=choice({onclick:()=>{pick={kind:a.kind,item:a.item};note='';render()}},pick?.kind===a.kind&&pick.item===a.item,name,k==='d'?(a.raise?'com ampliação':''):detail(a));b.dataset.foco=a.kind+':'+a.item;return b})));
  }).filter(Boolean);
  const text=!chosen?'Escolha uma ação':pick.kind==='d'?'Rolar dano: '+chosen.name+' em '+who(chosen.target):'Rolar '+title(chosen)+(aimed.length?' em '+aimed.map(who).join(', '):' sem alvo');
  const go=el('button',{type:'button',className:'primary',disabled:!chosen||!!rolling(),textContent:rolling()?'Rolando…':text,onclick:roll});go.dataset.foco='rolar';
  const back=el('button',{type:'button',textContent:'Ver ficha',onclick:close});back.dataset.foco='ficha';
- const body=el('div',{className:'acao-corpo'},el('section',{className:'acao-ordem'},el('h3',{textContent:'Alvo'}),el('ol',{},...people)),el('div',{className:'acao-acoes'},...groups));
- dlg.replaceChildren(el('div',{className:'acao-topo'},el('div',{},el('h2',{id:'modoAcaoTitulo',textContent:'Modo ação'}),el('small',{textContent:[own.name,scene.round?'Rodada '+scene.round:'',...res].filter(Boolean).join(' · ')})),...(own.turn?[el('strong',{textContent:'Sua vez'})]:[]),back),
+ const extra=[fight?turnControls():null,specialSection(['j'],'Pontos de Poder'),specialSection(['o','k','h','i'],'Defesa'),specialSection(['b'],'Benes'),fight?ForjaEquipamentoAcao.section(document,state.acts,{pending:!!pending,send}):null].filter(Boolean);
+ const body=el('div',{className:'acao-corpo'},...(fight?[el('section',{className:'acao-ordem'},el('h3',{textContent:'Alvo'}),el('ol',{},...people))]:[]),el('div',{className:'acao-acoes'},...extra,...groups));
+ dlg.classList.toggle('acao-fora-combate',!fight);dlg.replaceChildren(el('div',{className:'acao-topo'},el('div',{},el('h2',{id:'modoAcaoTitulo',textContent:fight?'Modo ação':'Rolagens'}),el('small',{textContent:[own?.name||card?.name||(typeof S!=='undefined'&&S.name)||'Personagem',fight&&scene?.round?'Rodada '+scene.round:'',...res].filter(Boolean).join(' · ')})),...(own?.turn?[el('strong',{textContent:'Sua vez'})]:[]),back),
   body,el('div',{className:'acao-rodape'},el('p',{role:'status',textContent:note}),go));
  body.scrollTop=top;if(focus)[...dlg.querySelectorAll('[data-foco]')].find(n=>n.dataset.foco===focus)?.focus({preventScroll:true});
 }
@@ -1419,7 +1722,7 @@ return {
   detach();store=next;uid=id;mine=own;if(!store)return;
   const on=(path,f)=>{const ref=store.db.ref(path),g=s=>{f(s.val());changed()};ref.on('value',g,()=>{});stops.push(()=>ref.off('value',g))};
   on('forjaNaval/rooms/'+store.id+'/scene',v=>scene=v);on('forjaNaval/actions/'+store.id+'/'+uid+'/state',v=>state=v);
- },open};
+ },open,canRoll};
 })();
 
 ;
@@ -1771,7 +2074,8 @@ const originalManualClick=$('importManual').onclick;$('importManual').onclick=()
 // Nao decide regra nenhuma: pergunta ao verificador e muda a ficha pelas funcoes da ficha completa.
 globalThis.ForjaTrilhas=(function(){
 'use strict';
-const KEY='forja-trilhas-v1',wide=matchMedia('(min-width:1000px)');
+const KEY='forja-trilhas-v1';
+// Um único layout de trilhas por estágio para todos os tamanhos de tela.
 const WHEN=['na criação','a partir do 4º progresso','a partir do 8º progresso','a partir do 12º progresso','a partir do 16º progresso'];
 const ICONS={espada:'M20 3l1 1-1 5-9 8-4-4 8-9zM5 12l7 7M8 16l-5 5',mira:'M12 5a7 7 0 100 14 7 7 0 000-14zM12 2v6M12 16v6M2 12h6M16 12h6',escudo:'M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z',vida:'M12 20C5 15 3 12 3 8.500A4.500 4.500 0 0112 7a4.500 4.500 0 019 1.500C21 12 19 15 12 20z',pe:'M7 3v11l-3 3v3h16v-3l-7-3V3zM7 8h6',raio:'M13 2L5 14h6l-1 8 9-13h-7z',punho:'M6 11V7a2 2 0 014 0V5a2 2 0 014 0v2a2 2 0 014 0v7a6 6 0 01-6 6h-1a6 6 0 01-6-6v-1a2 2 0 013-2h4',estrela:'M12 3l2.500 6 6.500.5-5 4.200 1.600 6.300L12 16.500 6.400 20 8 13.700 3 9.500 9.500 9z',olho:'M2 12s4-6.500 10-6.500S22 12 22 12s-4 6.500-10 6.500S2 12 2 12zM12 9a3 3 0 100 6 3 3 0 000-6z',moeda:'M12 3a9 9 0 100 18 9 9 0 000-18zM15 9c-1-1.500-6-1.500-6 .7 0 2.600 6 1.700 6 4.300 0 2.400-5 2.400-6 .8M12 6.500v11',bandeira:'M6 22V3M6 4h12l-3 4 3 4H6',livro:'M12 6c-2-2-5-2-9-2v14c4 0 7 0 9 2 2-2 5-2 9-2V4c-4 0-7 0-9 2zM12 6v14',fala:'M4 5h16v11h-9l-5 4v-4H4z',chave:'M8 8a4 4 0 100 8 4 4 0 000-8zM12 12h9M18 12v4M15 12v3',pata:'M12 12c-3 0-5 3-5 5.500S9.500 20 12 20s5 0 5-2.500-2-5.500-5-5.500zM6 9v2M10 5v3M14 5v3M18 9v2'};
 // Um grupo por aba. tracks: quantas colunas cada estagio ocupa no computador. So a raiz de cada familia
@@ -1847,7 +2151,8 @@ let memory=(()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch{retu
 let kit=null,reveal=false,sel=null,from=null,text='',open=new Set(),took=0,focusPanel=false;
 const remember=()=>{try{localStorage.setItem(KEY,JSON.stringify(memory))}catch{}};
 function goals(){if(memory.ficha!==S.characterId||!Array.isArray(memory.metas)){memory={ficha:S.characterId,metas:[],grupo:memory.grupo};sel=null}return memory.metas=memory.metas.filter((id,i,l)=>all.some(e=>e.id===id)&&l.indexOf(id)===i&&!hasEdge(id))}
-const group=()=>GROUPS.find(g=>g.cat===memory.grupo)||GROUPS[0],shows=(g,id)=>edgeMap[id].cat===g.cat||id===g.gate||wide.matches&&Object.values(g.more).flat().includes(id)||g.families.some(e=>e.id===id);
+function goalPaths(){const ids=new Set(),traits=new Set();const visit=id=>{if(ids.has(id)||!edgeMap[id])return;ids.add(id);for(const t of terms(edgeMap[id])){const p=edgeIn(t);if(p)visit(p.id);for(const n of traitsIn(t))traits.add(n)}};for(const id of memory.metas)visit(id);return {ids,traits}}
+const group=()=>GROUPS.find(g=>g.cat===memory.grupo)||GROUPS[0],shows=(g,id)=>edgeMap[id].cat===g.cat||id===g.gate||g.families.some(e=>e.id===id);
 const isSkill=n=>D.skills.some(s=>s.name===n),kindOf=n=>isSkill(n)?'skills':'attrs',value=n=>S[kindOf(n)]?.[n]??0,nextDie=n=>value(n)?value(n)+2:4;
 const blocked=(n,v)=>ForjaRegras.blocked({type:isSkill(n)?'skill':'attribute',name:n,value:v});
 const needs=(e,s=S)=>prereqs(e,s).need,plural=(n,one,many)=>n+' '+(n===1?one:many);
@@ -1876,7 +2181,7 @@ function status(e){
  return ['',no.every(r=>BUDGET.includes(r.code))?'Faltam pontos':'Bloqueada',''];
 }
 
-function select(id,at){if(id[0]!=='#'&&!shows(group(),id)){memory.grupo=edgeMap[id].cat;text='';remember()}reveal=wide.matches&&id[0]!=='#';sel=id;from=at||null;focusPanel=!wide.matches;kit.render()}
+function select(id,at){if(id[0]!=='#'&&!shows(group(),id)){memory.grupo=edgeMap[id].cat;text='';remember()}reveal=false;sel=id;from=at||null;focusPanel=true;kit.render()}
 function close(){const back=[from,'t-'+sel,'estagio-0'].filter(Boolean);sel=null;from=null;kit.render();for(const k of back){const n=document.querySelector('.trilhas [data-k="'+CSS.escape(k)+'"]');if(n?.checkVisibility()){n.focus({preventScroll:true});return}}}
 const set=(n,v)=>edit(()=>{S[kindOf(n)][n]=v});
 function icon(id){const s=document.createElementNS('http://www.w3.org/2000/svg','svg'),p=document.createElementNS(s.namespaceURI,'path');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');p.setAttribute('d',ICONS[styleOf(id).icon]);s.append(p);return s}
@@ -1888,11 +2193,11 @@ function tabs(){
 function node(e,style){
  const {make,button}=kit,[look,label,mark]=status(e),goal=memory.metas.includes(e.id),k='t-'+e.id;
  const b=button(k,'',()=>select(e.id,k),{className:'trilha-no '+look,aria:{label:e.name+'. '+label+(goal?'. Meta':''),current:String(sel===e.id)}});
- b.dataset.no=e.id;if(style)b.style.gridArea=style;
+ b.dataset.no=e.id;const req=goalPaths().ids.has(e.id)&&!goal;if(goal){b.dataset.meta='true';b.classList.add('trilha-meta')}if(req){b.dataset.requisitoMeta='true';b.classList.add('trilha-meta-requisito');b.setAttribute('aria-label',b.getAttribute('aria-label')+'. Requisito de uma meta')}if(style)b.style.gridArea=style;
  b.append(make('span',{className:'trilha-medalha'},icon(e.id),goal||mark?make('i',{textContent:goal?'★':mark,aria:{hidden:'true'}}):null),make('span',{className:'trilha-nome'},make('strong',{textContent:e.name}),make('small',{textContent:label}),edgeMap[e.id].cat===group().cat||e.id===group().gate?null:make('small',{className:'trilha-origem',textContent:'de '+groupOf(e.id).name})));
  return b;
 }
-const wants=n=>memory.metas.some(id=>terms(edgeMap[id]).some(t=>traitsIn(t).includes(n)&&prereqs({id,req:t}).need.some(x=>!x.startsWith('Incompatível'))));
+const wants=n=>goalPaths().traits.has(n);
 // Pericias que o grupo pede. Em Poder, so a da origem escolhida.
 const skillsOf=g=>g.skills||(g.gate?[arcana[S.arcane]].filter(Boolean):[...new Set(g.edges.flatMap(terms).flatMap(traitsIn).filter(isSkill))]);
 function stepper(n){
@@ -1940,13 +2245,13 @@ function branch(e){
 }
 function stack(){
  const {make}=kit,g=group(),used=[...new Set([...D.attrs,...skillsOf(g)])],fan=e=>(g.kids[e.id]||[]).length>1;
- return [make('div',{className:'trilhas-dados'},used.map(n=>{const k='d-'+n,wanted=wants(n);const b=kit.button(k,n,()=>select('#'+n,k),{className:wanted?'quer':'',aria:{label:n+' '+(value(n)?die(value(n)):'sem treino')+(wanted?', falta para uma meta':'')}});b.append(make('b',{textContent:die(value(n))}));return b})),
+ return [make('div',{className:'trilhas-dados'},used.map(n=>{const k='d-'+n,wanted=wants(n);const b=kit.button(k,n,()=>select('#'+n,k),{className:wanted?'quer':'',aria:{label:n+' '+(value(n)?die(value(n)):'sem treino')+(wanted?', falta para uma meta':'')}});b.append(make('b',{textContent:die(value(n))}));if(wanted)b.dataset.requisitoMeta='true';return b})),
   memory.metas.length?make('div',{className:'trilhas-metas'},memory.metas.map(id=>{const e=edgeMap[id],miss=[rankOf(e)?ranks[rankOf(e)]:'',...needs(e).map(t=>t.replace(/\+$/,''))].filter(Boolean);return kit.button('meta-'+id,'★ '+e.name+(miss.length?' · falta '+miss.join(', '):' · já pode pegar'),()=>select(id,'meta-'+id))})):null,
   gate(g),ranks.map((r,i)=>{
    const families=g.families.filter(e=>rankOf(e)===i),alone=g.alone.filter(e=>rankOf(e)===i);if(!families.length&&!alone.length)return null;
    // Um grupo que so comeca mais tarde abre no primeiro estagio que tem.
    const first=!ranks.slice(0,i).some((_,x)=>[...g.families,...g.alone].some(e=>rankOf(e)===x)),id=g.cat+i;
-   const box=make('details',{className:'trilhas-estagio',open:open.has(id)||first&&!open.has('-'+id)},make('summary',{data:{k:'estagio-'+i}},make('strong',{textContent:r}),make('span',{textContent:WHEN[i]})),
+   const marked=[...families,...alone].some(e=>goalPaths().ids.has(e.id));const box=make('details',{className:'trilhas-estagio',open:open.has(id)||(first||marked)&&!open.has('-'+id)},make('summary',{data:{k:'estagio-'+i}},make('strong',{textContent:r}),make('span',{textContent:WHEN[i]})),
     families.length?[make('h4',{textContent:'Trilhas'}),make('div',{className:'trilhas-grade'},families.map(e=>make('div',{className:'trilha-familia'+(hasEdge(e.id)?' on':'')+(fan(e)?' leque':'')},branch(e))))]:null,
     alone.length?[make('h4',{textContent:'Avulsas'}),make('div',{className:'trilhas-grade'},alone.map(e=>node(e)))]:null);
    box.ontoggle=()=>{if(text||!box.isConnected)return;open.delete(box.open?'-'+id:id);open.add(box.open?id:'-'+id)};box.dataset.aberto=box.open?'1':'';return box;
@@ -1956,7 +2261,7 @@ function stack(){
 function requirement(e,term){
  const {make,button}=kit,rank=ranks.findIndex(r=>key(r)===key(term)),line=(ok,t,note,action)=>make('li',{className:ok?'ok':''},make('b',{textContent:ok?'✓':'✗',aria:{hidden:'true'}}),make('div',{},make('span',{textContent:t}),make('span',{className:'trilha-oculto',textContent:ok?' (cumprido)':' (falta)'}),note?make('small',{textContent:note}):null),action);
  if(rank>=0)return line(rank===0,term,rank?WHEN[rank]:'');
- const missing=prereqs({id:e.id,req:term}).need.filter(t=>!t.startsWith('Incompatível')),p=edgeIn(term),shown=p&&edgeMap[key(term)]?p.name:(term[0].toUpperCase()+term.slice(1)).replace(/\+$/,'');if(!missing.length)return line(true,shown);
+ const missing=prereqs({id:e.id,req:term}).need.filter(t=>!t.startsWith('Incompatível')),p=edgeIn(term),shown=p&&edgeMap[key(term)]?p.name:(term[0].toUpperCase()+term.slice(1)).replace(/\+$/,'');const alternatives=traitsIn(term),target=Number(term.match(/d(\d+)/)?.[1]);if(/\s+ou\s+/i.test(term)&&target&&alternatives.length>1){const choices=make('div',{className:'trilha-alternativas'},make('small',{textContent:'Uma destas alternativas (OU)'}),alternatives.map(n=>{const done=value(n)>=target,no=blocked(n,target);return button('alternativa-'+n,n+' '+die(target)+' ('+(done?'cumprido':die(value(n))+' atual')+')',()=>set(n,target),{disabled:done||!!no,className:done?'trilha-alternativa-ok':'',title:no?ForjaRegras.line(no[0]):''})}));return line(!missing.length,shown,'Basta uma alternativa.',choices)}if(/^qualquer um dentre/i.test(term)){const options=term.replace(/^qualquer um dentre\s+/i,'').split(/,\s*|\s+ou\s+/i).filter(Boolean),choice=make('div',{className:'trilha-alternativas-complicacoes'},make('small',{textContent:'Uma destas complicações (OU)'}),options.map(n=>{const id=key(n),ok=!!(S.hinds[id]||raceRules().hinds?.[id]);return make('span',{className:ok?'trilha-alternativa-ok':'',data:{alternativa:id},textContent:(ok?'✓ ':'○ ')+n.replace(/\.$/,'')})}),button('complicacoes','Escolher complicações',()=>kit.go('hindrances')));return line(!missing.length,shown,'',choice)}if(!missing.length)return line(true,shown);
  if(p&&!hasEdge(p.id))return line(false,shown,'',button('ver-'+p.id,'Ver '+p.name,()=>select(p.id,'t-'+p.id)));
  if(p?.id==='antecedente-arcano')return line(false,shown,S.arcane?'A origem escolhida é '+S.arcane+'.':'Falta escolher a origem.',button('origem','Escolher a origem',()=>kit.go('powers')));
  if(p&&/afetada/i.test(term))return line(false,shown,'Escolha a característica de '+p.name+' na ficha completa.');
@@ -1974,7 +2279,7 @@ function traitPanel(n){
 function edgePanel(e){
  const {make,button}=kit,own=!!S.edges[e.id],racial=raceRules().edges?.includes(e.id),later=rankOf(e)>0,no=own||racial||later?null:why(e.id),poor=no?.length&&no.every(r=>BUDGET.includes(r.code)),goal=memory.metas.includes(e.id),b=spend(),clash=needs(e).filter(t=>t.startsWith('Incompatível')),next=all.filter(n=>parents[n.id].includes(e.id)&&e.id!=='antecedente-arcano'),weapon=e.id==='arma-predileta'&&!racial;
  return [make('p',{className:'criacao-ajuda',textContent:ranks[rankOf(e)]+(own?' · '+(S.edges[e.id]==='free'?'gratuita':'2 pontos de complicação'):racial?' · da raça':'')}),make('p',{className:'trilha-efeito',textContent:e.effect}),
-  make('h4',{textContent:'Requisitos'}),make('ul',{className:'trilha-requisitos'},terms(e).map(t=>requirement(e,t)),clash.map(t=>make('li',{},make('b',{textContent:'✗'}),make('div',{textContent:t})))),
+  make('h4',{textContent:'Requisitos'}),make('ul',{className:'trilha-requisitos'},terms(e).map(t=>{const li=requirement(e,t);if(goalPaths().ids.has(e.id))li.classList.add('trilha-requisito-meta');return li}),clash.map(t=>make('li',{},make('b',{textContent:'✗'}),make('div',{textContent:t})))),
   weapon?kit.weapon(e):null,next.length?[make('h4',{textContent:'Abre caminho para'}),make('div',{className:'trilha-abre'},next.map(n=>button('abre-'+n.id,n.name+' ('+ranks[rankOf(n)]+')',()=>select(n.id,'t-'+n.id))))]:null,
   e.id==='antecedente-arcano'?[make('h4',{textContent:'Abre caminho para'}),make('div',{className:'trilha-abre'},hasEdge(e.id)?button('origem','Escolher origem e poderes',()=>kit.go('powers'),{className:S.arcane?'':'primary'}):null,group().cat==='poder'?null:button('abre-poder','Vantagens de Poder',pickGroup(GROUPS.find(g=>g.cat==='poder'))))]:null,
   own||racial?null:make('p',{className:poor?'criacao-motivo':'criacao-ajuda',textContent:later?'Não entra na criação. Marque como meta para lembrar dela quando a ficha evoluir.':poor?'Faltam pontos: uma vantagem custa 2 de complicação.':b.free>b.usedfree?'Usa a sua vantagem gratuita.':'Custa 2 pontos de complicação. '+(b.left===1?'Resta 1.':'Restam '+Math.max(0,b.left)+'.')}),
@@ -1986,10 +2291,10 @@ function edgePanel(e){
    },{className:own||no?'':'primary',disabled:!!no&&!weapon}))];
 }
 function panel(){
- const {make,button}=kit;if(!sel)return wide.matches?make('aside',{className:'trilhas-painel',aria:{label:'Detalhes'}},make('p',{className:'criacao-ajuda',textContent:'Escolha uma vantagem no mapa para ver o que ela faz e o que falta para pegar.'})):null;
- const trait=sel[0]==='#'?sel.slice(1):null,name=trait||edgeMap[sel].name,mobile=!wide.matches,shut=mobile?button('fechar','×',close,{className:'trilha-fechar',aria:{label:'Fechar detalhes'}}):null;
- const body=make('aside',{className:'trilhas-painel',tabIndex:-1,aria:{label:name,...(mobile?{role:'dialog',modal:'true'}:{})}},make('div',{className:'criacao-linha'},make('h3',{textContent:name}),shut),trait?traitPanel(trait):edgePanel(edgeMap[sel]));
- return mobile?[make('div',{className:'trilhas-veu',onclick:close}),body]:body;
+ const {make,button}=kit;if(!sel)return null;
+ const trait=sel[0]==='#'?sel.slice(1):null,name=trait||edgeMap[sel].name,shut=button('fechar','×',close,{className:'trilha-fechar',aria:{label:'Fechar detalhes'}});
+ const body=make('aside',{className:'trilhas-painel',tabIndex:-1,aria:{label:name,role:'dialog',modal:'true'}},make('div',{className:'criacao-linha'},make('h3',{textContent:name}),shut),trait?traitPanel(trait):edgePanel(edgeMap[sel]));
+ return [make('div',{className:'trilhas-veu',onclick:close}),body];
 }
 
 const matches=(e,q)=>key(e.name+' '+e.req+' '+e.effect).includes(q);
@@ -2004,8 +2309,8 @@ function applySearch(box,bar){
 function draw(k){
  const held=!!document.querySelector('.trilhas')?.contains(document.activeElement);kit=k;goals();const {make}=kit,scroll=document.querySelector('.trilhas-painel')?.dataset.de===sel?document.querySelector('.trilhas-painel').scrollTop:0,side=document.querySelector('.trilhas-ficha')?.scrollTop||0;
  const bar=tabs(),box=make('div',{className:'trilhas'}),search=make('input',{type:'search',value:text,placeholder:'Buscar vantagem ou requisito',aria:{label:'Buscar vantagem ou requisito'},data:{k:'busca-t'},oninput:e=>{text=e.target.value;applySearch(box,bar)}});
- const map=make('div',{className:'trilhas-mapa'},make('div',{className:'trilhas-busca'},search),make('p',{className:'criacao-ajuda trilhas-nada',hidden:true,textContent:'Nada encontrado com essa busca.'}),wide.matches?board():stack());
- box.append(...[wide.matches?sheet():null,map,panel()].flat().filter(Boolean));applySearch(box,bar);
+ const map=make('div',{className:'trilhas-mapa'},make('div',{className:'trilhas-busca'},search),make('p',{className:'criacao-ajuda trilhas-nada',hidden:true,textContent:'Nada encontrado com essa busca.'}),stack());
+ box.append(...[map,panel()].flat().filter(Boolean));applySearch(box,bar);
  box.onkeydown=keys;const p=box.querySelector('.trilhas-painel');if(p)p.dataset.de=sel||'';
  // A criacao guiada troca a tela inteira a cada mudanca. Isto devolve a rolagem dos paineis.
  queueMicrotask(()=>{const on=bar.querySelector('[aria-pressed=true]');if(bar.scrollWidth>bar.clientWidth)bar.scrollLeft=on.offsetLeft-bar.offsetLeft-20;if(reveal){reveal=false;box.querySelector('.trilhas-quadro [data-no="'+sel+'"]')?.scrollIntoView({block:'nearest'})}if(p)p.scrollTop=scroll;const s=box.querySelector('.trilhas-ficha');if(s)s.scrollTop=side;if(focusPanel){focusPanel=false;p?.querySelector('.trilha-fechar')?.focus({preventScroll:true})}
@@ -2015,15 +2320,15 @@ function draw(k){
  return [bar,box];
 }
 function keys(ev){
- if(ev.key==='Escape'){if(sel&&!wide.matches){ev.preventDefault();close()}return}
+ if(ev.key==='Escape'){if(sel){ev.preventDefault();close()}return}
  // Com o painel do celular aberto, o Tab nao sai dele.
- if(ev.key==='Tab'&&sel&&!wide.matches){const l=[...document.querySelectorAll('.trilhas-painel :is(button,input,select):not(:disabled)')],i=l.indexOf(document.activeElement);if(ev.shiftKey?i<=0:i===l.length-1){ev.preventDefault();l.at(ev.shiftKey?-1:0)?.focus()}return}
+ if(ev.key==='Tab'&&sel){const l=[...document.querySelectorAll('.trilhas-painel :is(button,input,select):not(:disabled)')],i=l.indexOf(document.activeElement);if(ev.shiftKey?i<=0:i===l.length-1){ev.preventDefault();l.at(ev.shiftKey?-1:0)?.focus()}return}
  const n=ev.target.closest?.('.trilhas-quadro [data-no]');if(!n||!/^Arrow/.test(ev.key))return;ev.preventDefault();
  const r=n.getBoundingClientRect(),across=/Left|Right/.test(ev.key),sign=/Right|Down/.test(ev.key)?1:-1;
  const best=[...document.querySelectorAll('.trilhas-quadro [data-no]')].map(x=>{const b=x.getBoundingClientRect(),dx=b.left-r.left,dy=b.top-r.top;return [x,(across?dx:dy)*sign,across?Math.abs(dy)*2:Math.abs(dx)*8]}).filter(x=>x[1]>8).sort((a,b)=>a[1]+a[2]-b[1]-b[2])[0]?.[0];
  if(best){best.focus({preventScroll:true});select(best.dataset.no);document.querySelector('.trilhas-quadro [data-no="'+sel+'"]').scrollIntoView({block:'nearest'})}
 }
-wide.addEventListener('change',()=>{if(!kit)return;if(!wide.matches||sel?.[0]==='#')sel=null;kit.render()});
+
 const leave=()=>{sel=null;text='';from=null};
 return {draw,leave};
 })();
@@ -2043,8 +2348,10 @@ const plural=(n,one,many)=>n+' '+(n===1?one:many),level=v=>v===2?'Maior':'Menor'
 const BUDGET=['points-exceeded','free-edges-exceeded'];
 let shell=null,shown=false,ready=null,last=null,raceError=null,search={},moved=false,blockedOpen=false;
 
+// Primeira versão da Mesa Pirata: raça humana automática; reabra esta configuração em uma atualização futura.
+const RACE_SELECTION_ENABLED=false;
 const STEPS=[
- {id:'race',name:'Nome e raça',help:'Dê um nome e escolha a raça. Os bônus dela entram sozinhos.',draw:drawRace},
+ {id:'race',name:RACE_SELECTION_ENABLED?'Nome e raça':'Nome e conceito',help:RACE_SELECTION_ENABLED?'Dê um nome e escolha a raça. Os bônus dela entram sozinhos.':'Dê um nome e descreva em poucas palavras quem é o personagem.',draw:drawRace},
  {id:'hindrances',name:'Complicações',help:'São opcionais. Cada uma dá pontos para gastar nas próximas etapas: Menor dá 1, Maior dá 2. Até 4 pontos contam.',draw:drawHindrances},
  {id:'attributes',name:'Atributos',help:'Todos começam em d4. Cada passo custa 1 ponto. Eles também definem até onde as perícias sobem barato.',draw:drawAttributes},
  {id:'skills',name:'Perícias',help:'Cada passo custa 1 ponto até o dado do atributo ligado a ela, e 2 pontos acima dele. As básicas já começam em d4.',draw:drawSkills},
@@ -2087,6 +2394,9 @@ const part=k=>shell.querySelector('.criacao-'+k);
 
 function render(){
  if(!shell)build();
+ // Também no modo de ficha completa, nenhum controle de seleção de raça.
+ const raceButton=$('race');if(raceButton){raceButton.hidden=!RACE_SELECTION_ENABLED;raceButton.disabled=!RACE_SELECTION_ENABLED;}
+ if(!RACE_SELECTION_ENABLED){const guide=$('guidePanel')?.querySelector('li');if(guide){guide.querySelector('strong').textContent='Nome e conceito';guide.querySelector('p').textContent='Identifique o personagem e descreva seu conceito.';}if($('raceDialog')?.open)$('raceDialog').close();}
  // Finalizar pela criacao guiada mostra a tela de pronto, com o export.
  if(shown&&last?.phase==='creation'&&S.phase==='play'&&last.id===S.characterId)ready=S.characterId;
  if(ready&&(ready!==S.characterId||S.phase!=='play'))ready=null;
@@ -2136,6 +2446,7 @@ function balance(id,b){
 function drawRace(){
  const name=make('input',{id:'criacaoNome',value:S.name,placeholder:'Ex.: Ana Bonny',maxLength:80,data:{k:'nome'},oninput:e=>{S.name=e.target.value;$('name').value=S.name;store()}});
  const concept=make('input',{id:'criacaoConceito',value:S.concept,placeholder:'Ex.: navegadora endividada',data:{k:'conceito'},oninput:e=>{S.concept=e.target.value;$('concept').value=S.concept;store()}});
+ if(!RACE_SELECTION_ENABLED)return [make('label',{htmlFor:'criacaoNome',textContent:'Nome do personagem'}),name,make('label',{htmlFor:'criacaoConceito',textContent:'Conceito, em poucas palavras (opcional)'}),concept];
  const pick=(race,heritage='human',reset=false)=>{
   const id=S.characterId,enemy=race==='rakashan'?S.enemyRace||'':'';
   if(changeRace(race,heritage,enemy,reset)){S.characterId=id;raceError=null}else raceError={race,heritage,text:lines(raceWhy||[])};
@@ -2268,7 +2579,291 @@ return {render,go,mode,active};
 })();
 ForjaCriacao.render();
 
+;
+/* P2: uma decisão por avanço. Mantém as escolhas de criação e o histórico separados. */
+(function(root,factory){const m=factory();if(typeof module==='object'&&module.exports)module.exports=m;else root.ForjaProgress=m;})(globalThis,function(){
+'use strict';
+const RANKS=['Novato','Experiente','Veterano','Heroico','Lendário'];
+const rankOf=n=>Math.min(4,Math.floor(Math.max(0,n)/4));
+const own=(o,k)=>Object.prototype.hasOwnProperty.call(o||{},k);
+const bad=message=>({ok:false,message}),die=v=>v===0?'sem dado':v<=12?'d'+v:'d12+'+((v-12)/2);
+const label=v=>v===null?'ausente':String(v),equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+function createProgress({catalog,rules,boundaryRank='before'}){
+ if(!['before','after'].includes(boundaryRank)||!rules?.newErrors)throw new Error('Configuração de progresso inválida.');
+ const attrs=new Set(catalog.attrs),skills=new Map(catalog.skills.map(x=>[x.name,x])),edges=new Map(catalog.edges.map(x=>[x.id,x])),hinds=new Map(catalog.hinds.map(x=>[x.id,x]));
+ const allowed={attrs,skills,edges,hinds};
+ function safePatch(p){return !!(p&&own(allowed,p.field)&&allowed[p.field].has(p.key)&&own(p,'before')&&own(p,'after')&&[p.before,p.after].every(x=>x===null||typeof x==='string'||Number.isFinite(x)));}
+ function history(s){
+  if(s.phase!=='play')throw Error('Finalize a criação antes de ganhar um progresso.');
+  if(Object.keys(s.advanceLogForeign||{}).length)throw Error('Existe um histórico de outro formato. Confira a ficha antes de ganhar progresso.');
+  const n=s.advances??0, log=s.advanceLog??[];
+  if(!Number.isSafeInteger(n)||n<0||!Array.isArray(log)||log.length>n||log.some((e,i)=>!e||e.version!==1||e.number!==n-log.length+i+1||!Array.isArray(e.changes)||e.changes.some(p=>!safePatch(p))))throw Error('O histórico importado precisa ser conferido antes de alterar a ficha.');
+  return {n,log};
+ }
+ function set(s,p,v){const m={...s[p.field]};if(v===null)delete m[p.key];else m[p.key]=v;return {...s,[p.field]:m};}
+ function propose(s,d){
+  const {n,log}=history(s),rank=rankOf(n+(boundaryRank==='after'?1:0)),changes=[];
+  if(!d||n>=Number.MAX_SAFE_INTEGER)throw Error('Escolha uma melhoria válida.');
+  const add=(field,key,after,display)=>{const before=own(s[field],key)?s[field][key]:null;changes.push({field,key,before,after,display});};
+  const step=v=>{if(!Number.isInteger(v)||v<0||v===2||v%2)throw Error('Dado atual inválido.');return v===0?4:v+2;};
+  let title,usedReserve=null;
+  switch(d.kind){
+   case 'attribute':{
+    if(!attrs.has(d.id))throw Error('Escolha um atributo do catálogo.');
+    if(log.some(e=>e.kind==='attribute'&&(rank===4?e.number>=n:e.rank===rank)))throw Error(rank===4?'Só cabe outro aumento de atributo após um progresso intermediário.':'Você já aumentou um atributo neste estágio.');
+    const before=s.attrs?.[d.id]??4,after=step(before);title='Aumentar '+d.id;add('attrs',d.id,after,d.id+': '+die(before)+' → '+die(after));break;
+   }
+   case 'skills':{
+    if(!Array.isArray(d.ids)||![1,2].includes(d.ids.length)||new Set(d.ids).size!==d.ids.length)throw Error('Escolha uma perícia, ou duas diferentes.');
+    for(const id of d.ids){const skill=skills.get(id);if(!skill)throw Error('Perícia não reconhecida.');
+     const attr=id==='Atletismo'&&s.edges?.brutamontes?'Força':skill.attr, v=s.skills?.[id]??skill.base??0,link=s.attrs?.[attr]??4;
+     if((d.ids.length===2)!==(v<link))throw Error(id+': '+(v<link?'combine com outra perícia abaixo do atributo.':'aumente sozinha, pois já alcançou o atributo.'));
+     const after=step(v);add('skills',id,after,id+': '+die(v)+' → '+die(after));
+    }title='Treinar '+d.ids.join(' e ');break;
+   }
+   case 'edge':{
+    const e=edges.get(d.id);if(!e||own(s.edges,d.id))throw Error('Esta vantagem não está disponível.');
+    add('edges',d.id,'advance',e.name+' · nova vantagem');title='Aprender '+e.name;break;
+   }
+   case 'reserve': title='Guardar um progresso';break;
+   case 'hindrance':{
+    const h=hinds.get(d.id),v=s.hinds?.[d.id];if(!h||![1,2].includes(v))throw Error('Escolha uma complicação pessoal da ficha.');
+    if(d.removeMajor){if(v!==2||d.gmApproved!==true)throw Error('A remoção de uma Maior exige autorização do mestre.');
+     const spent=new Set(log.map(e=>e.usedReserve));const saved=log.find(e=>e.kind==='reserve'&&!spent.has(e.number));if(!saved)throw Error('É preciso um progresso guardado além do atual.');usedReserve=saved.number;
+    }else if(v===2&&!h.levels.includes(1))throw Error('Esta complicação não possui forma Menor. Guarde um progresso para removê-la com o mestre.');
+    const after=v===2&&!d.removeMajor?1:null;title=(after?'Reduzir ':'Remover ')+h.name;add('hinds',d.id,after,h.name+': '+(v===2?'Maior':'Menor')+' → '+(after?'Menor':'removida'));break;
+   }
+   default: throw Error('Escolha um tipo de progresso.');
+  }
+  let next=s;for(const p of changes)next=set(next,p,p.after);
+  const errs=rules.newErrors(s,next,{rank});if(errs.length)throw Error(errs.map(e=>e.message).join(' '));
+  if(d.kind==='edge'){
+   const pending=state=>rules.check(state,{rank}).issues.filter(i=>i.severity==='pending');
+   const prior=new Set(pending(s).map(i=>i.code+'|'+i.target));const extra=pending(next).filter(i=>!prior.has(i.code+'|'+i.target));
+   if(extra.length)throw Error('Esta vantagem precisa de escolhas complementares: '+extra.map(i=>i.message).join(' '));
+  }
+  const entry={version:1,number:n+1,rank,kind:d.kind,title,changes,usedReserve};
+  const notes=[];if(n>log.length&&d.kind==='attribute')notes.push('O histórico anterior à importação não registra aumentos: confira o limite com o mestre.');
+  return {ok:true,entry,notes,from:n,to:n+1,beforeRank:RANKS[rankOf(n)],afterRank:RANKS[rankOf(n+1)],next};
+ }
+ function preview(s,d){try{const {next,...p}=propose(s,d);return p;}catch(e){return bad(e.message);}}
+ function confirm(s,d){try{const {next,entry,...p}=propose(s,d);return {...p,entry,sheet:{...next,advances:entry.number,advanceLog:[...(s.advanceLog||[]),entry]}};}catch(e){return bad(e.message);}}
+ function undo(s){try{const {n,log}=history(s),e=log.at(-1);if(!e)throw Error('Nenhum progresso registrado aqui para desfazer.');let next={...s};
+  for(const p of e.changes){const cur=own(next[p.field],p.key)?next[p.field][p.key]:null;if(!equal(cur,p.after))throw Error('O valor de '+p.key+' mudou depois da confirmação. Nenhuma alteração desfeita.');next=set(next,p,p.before);}
+  return {ok:true,sheet:{...next,advances:n-1,advanceLog:log.slice(0,-1)}};
+ }catch(e){return bad(e.message);}}
+ function creationBasis(s){let next=s;for(const e of [...history(s).log].reverse())for(const p of e.changes)next=set(next,p,p.before);return next;}
+ return {preview,confirm,undo,creationBasis,rankOf,boundaryRank};
+}
+return {createProgress,rankOf,RANKS,die};
+});
+;
+/* Fluxo P4: o hospedeiro fornece a ficha atual, a persistência e os catálogos. */
+globalThis.ForjaLevelUp=(function(){
+'use strict';
+const make=(tag,text)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;return el;};
+const CT={attribute:'Atributo',skills:'Perícias',edge:'Vantagem',hindrance:'Complicação',reserve:'Guardar progresso'};
+const HELP={attribute:'Suba um atributo em um dado. Há um limite por estágio.',skills:'Suba uma perícia que já alcançou seu atributo, ou duas diferentes abaixo dele.',edge:'Escolha uma vantagem. O verificador confere os requisitos da ficha.',hindrance:'Remova uma Menor ou reduza uma Maior. Remover uma Maior de uma vez exige um progresso guardado e o aval do mestre.',reserve:'Guarde este progresso para, com o próximo, remover uma complicação Maior.'};
+let opened=null;
+function open({sheet,save,catalog,rules,boundaryRank='before',engine=ForjaProgress.createProgress({catalog,rules,boundaryRank})}){
+ if(opened){opened.focus();return opened;}
+ const start=sheet();if(start.phase!=='play')return null;
+ const dlg=make('dialog');dlg.className='forja-level-up';dlg.setAttribute('aria-label','Evolução do personagem');document.body.append(dlg);opened=dlg;
+ let stage=0,choice=null,seen=null,lastMessage='',busy=false;
+ const anchor=document.activeElement;
+ dlg.addEventListener('close',()=>{dlg.remove();opened=null;anchor?.focus?.()},{once:true});
+ const btn=(t,fn,primary=false)=>{const b=make('button',t);b.type='button';b.onclick=fn;if(primary)b.className='primary';return b;};
+ const changeStage=(n)=>{stage=n;render();};
+ function render(){
+  const s=sheet(),n=s.advances??0;dlg.replaceChildren();
+  const head=make('div');head.className='lu-head';const tag=make('small','PERSONAGEM · LEVEL UP');const close=btn('Fechar',()=>dlg.close());head.append(tag,close);
+  const title=make('h2',s.name||'Evolução do personagem');const sub=make('p',ForjaProgress.RANKS[ForjaProgress.rankOf(n)]+' · '+n+(n===1?' progresso confirmado':' progressos confirmados'));
+  const steps=make('ol');steps.setAttribute('aria-label','Etapas');['Melhoria','Escolha','Revisão'].forEach((t,i)=>{const li=make('li',(i+1)+'. '+t);if(i===stage)li.setAttribute('aria-current','step');steps.append(li)});
+  const body=make('section'),h=make('h3',['O que vai evoluir?','Faça sua escolha','Revise antes de confirmar'][stage]);h.tabIndex=-1;body.append(h);
+  const notice=make('p',lastMessage);notice.setAttribute('role','status');notice.className='lu-status';
+  if(stage===0){
+   const grid=make('div');grid.className='lu-grid';Object.entries(CT).forEach(([kind,name])=>{const b=btn(name,()=>{choice={kind};lastMessage='';changeStage(1)});b.append(make('small',HELP[kind]));grid.append(b)});body.append(grid);
+   const last=s.advanceLog?.at(-1);
+   if(last){const undo=btn('Rever último progresso',()=>{choice={kind:'undo'};seen=JSON.stringify(last);lastMessage='';changeStage(2)});body.append(undo);}
+  }else if(stage===1){
+   const kind=choice.kind;body.append(make('p',HELP[kind]));
+   const feedback=make('p');feedback.setAttribute('role','status');const next=btn('Revisar progresso',()=>{const r=engine.preview(sheet(),choice);if(!r.ok){feedback.textContent=r.message;return;}seen=JSON.stringify([r.entry,r.notes]);lastMessage='';changeStage(2)},true);
+   function refresh(){const r=engine.preview(s,choice);feedback.textContent=r.ok?(r.entry.changes.map(c=>c.display).join(' · ')||r.entry.title):r.message;next.disabled=!r.ok;}
+   function select(text,opts,val,fn){const lab=make('label',text);const el=make('select');el.setAttribute('aria-label',text);for(const [id,name] of [['','Selecione…'],...opts]){const opt=make('option',name);opt.value=id;el.append(opt);}el.value=val||'';el.onchange=()=>{fn(el.value);refresh()};lab.append(el);body.append(lab);return el;}
+   const traits=items=>items.map(([id,name,value])=>[id,name+' ('+ForjaProgress.die(value)+')']);
+   if(kind==='attribute')select('Atributo',traits(catalog.attrs.map(id=>[id,id,s.attrs?.[id]??4])),choice.id,id=>choice.id=id);
+   if(kind==='edge')select('Vantagem',catalog.edges.filter(x=>!s.edges?.[x.id]).map(x=>[x.id,x.name+' · '+x.req]),choice.id,id=>choice.id=id);
+   if(kind==='hindrance'){
+    select('Complicação',catalog.hinds.filter(x=>s.hinds?.[x.id]).map(x=>[x.id,x.name+(s.hinds[x.id]===2?' (Maior)':' (Menor)')]),choice.id,id=>{choice.id=id;choice.removeMajor=false;choice.gmApproved=false;render();});
+    if(s.hinds?.[choice.id]===2){const lab=make('label');const c=make('input');c.type='checkbox';c.checked=!!choice.removeMajor;c.onchange=()=>{choice.removeMajor=c.checked;choice.gmApproved=false;render()};lab.append(c,document.createTextNode('Usar progresso guardado para remover a Maior'));body.append(lab);
+     if(c.checked){const ack=make('label'),v=make('input');v.type='checkbox';v.checked=!!choice.gmApproved;v.onchange=()=>{choice.gmApproved=v.checked;refresh();};ack.append(v,document.createTextNode('O mestre autorizou essa remoção'));body.append(ack);}
+    }
+   }
+   if(kind==='skills'){const opts=traits(catalog.skills.map(x=>[x.name,x.name,s.skills?.[x.name]??x.base??0]));choice.ids||=[];select('Primeira perícia',opts,choice.ids[0],id=>{choice.ids=id?[id]:[];render();});
+    const k=catalog.skills.find(k=>k.name===choice.ids[0]);if(k){const linked=k.name==='Atletismo'&&s.edges?.brutamontes?'Força':k.attr;if((s.skills?.[k.name]??k.base??0)<(s.attrs?.[linked]??4))select('Segunda perícia',opts.filter(([id])=>id!==k.name),choice.ids[1],id=>{choice.ids=id?[k.name,id]:[k.name]})}
+   }
+   body.append(feedback,btn('Voltar',()=>changeStage(0)),next);refresh();
+  }else{
+   const undo=choice.kind==='undo',r=undo?engine.undo(s):engine.preview(s,choice),entry=undo?s.advanceLog?.at(-1):r.entry;
+   if(entry){body.append(make('p',undo?'Desfazer: '+entry.title:entry.title));
+    for(const c of entry.changes){body.append(make('p',c.display));}if(undo)body.append(make('p','A ficha voltará aos valores anteriores desta escolha. Recursos de jogo não são revertidos.'));else{body.append(make('p','Progresso '+r.from+' → '+r.to+' · '+r.beforeRank+' → '+r.afterRank));for(const t of r.notes)body.append(make('p',t));}
+   }
+   if(!r.ok)body.append(make('p',r.message));
+   const confirm=btn(undo?'Desfazer último progresso':'Confirmar progresso',async()=>{
+    if(busy)return;const live=sheet(),fresh=undo?engine.undo(live):engine.preview(live,choice);
+    if(!fresh.ok){lastMessage=fresh.message;render();return;}
+    const actual=undo?JSON.stringify(live.advanceLog.at(-1)):JSON.stringify([fresh.entry,fresh.notes]);if(actual!==seen){seen=actual;lastMessage='A ficha mudou. Confira a nova prévia antes de confirmar.';render();return;}
+    busy=true;confirm.disabled=true;
+    try{const applied=undo?fresh:engine.confirm(live,choice);if(!applied.ok)throw Error(applied.message);await save(applied.sheet,live);lastMessage=undo?'Último progresso desfeito.':'Progresso confirmado na ficha.';choice=null;changeStage(0);}
+    catch(e){busy=false;lastMessage='Não foi possível salvar: '+e.message;render();}finally{busy=false;}
+   },true);confirm.disabled=!r.ok||busy;body.append(btn('Voltar',()=>changeStage(undo?0:1)),confirm);
+  }
+  dlg.append(head,title,sub,steps,body,notice);if(dlg.open)h.focus();
+ }
+ render();dlg.showModal();return dlg;
+}
+return {open};
+})();
+;
+// Adaptador local da ficha: o guia não cria uma segunda ficha nem outro mecanismo de sync.
+globalThis.ForjaLevelUpHost=(function(){
+ let rules,canon,button;
+ function engine(){rules??=ForjaCreationRules.createRules({catalog:D,races:RACAS,powers:POWERS,gear:GEAR});return canon??=ForjaProgress.createProgress({catalog:D,rules});}
+ function budgetSheet(s){if(s.phase!=='play'||!s.advanceLog?.length)return s;try{return engine().creationBasis(s)}catch{return s}}
+ function open(){const origin=S.characterId,originKey=sheetKey;
+  const guard=()=>{if(S.characterId!==origin||sheetKey!==originKey)throw Error('A ficha aberta mudou. Feche e abra a evolução novamente.');return S;};
+  return ForjaLevelUp.open({sheet:()=>S,catalog:D,engine:engine(),save:(next,old)=>{if(guard()!==old)throw Error('A ficha mudou. Revise o progresso.');
+   localStorage.setItem(sheetKey,JSON.stringify(next));S=next;renderContent();ForjaFicha.schedule();
+  }});
+ }
+ function render(){const fin=document.getElementById('finalizeSheet');if(!fin)return;
+  if(!button){button=document.createElement('button');button.id='forjaLevelUp';button.type='button';button.textContent='Level up';button.setAttribute('aria-haspopup','dialog');button.onclick=open;(fin.closest('#fileActions')||fin).before(button);}
+  button.hidden=S.phase!=='play';
+ }
+ render();return {render,open,budgetSheet};
+})();
+;
+// P4: projeção de jogo. O estado pertence à ficha original e aos controles navais.
+globalThis.ForjaEmJogo = (function () {
+ 'use strict';
+ const $=id=>document.getElementById(id), node=(tag,txt,cls)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+ let shell,surface,account,frame,observer,consulta=false,identity=null,signature='';
+ function button(label,fn,key=label){const b=node('button',label);b.type='button';b.dataset.p4=key;b.onclick=fn;return b}
+ const box=(label,cls='')=>{const n=node('section',null,'ej-card '+cls);n.append(node('h3',label));return n};
+ function schedule(){if(!frame)frame=requestAnimationFrame(()=>{frame=0;render()})}
+ function mount(){
+  const main=$('personagemWorkspace'),d=$('derived');if(!main||!d)return false;
+  if(shell)return true;shell=node('section');shell.id='emJogo';shell.hidden=true;shell.setAttribute('aria-label','Ficha em jogo');surface=node('div');account=node('div',null,'ej-account');shell.append(surface,account);main.prepend(shell);
+  observer=new MutationObserver(schedule);observer.observe(d,{childList:true,subtree:true,characterData:true,attributes:true});
+  observer.observe(document.body,{attributes:true,attributeFilter:['class']});return true
+ }
+ function catalog(ids,map){return [...new Set(ids)].map(id=>map[id]?.name||id)}
+ function resourceNodes(){return Array.from(document.querySelectorAll('#derived .naval-personal-wounds, #derived .naval-condicoes'))}
+ function projection(){
+  const nav=window.ForjaNaval,uid=nav?.getStore()?.uid,ph=uid&&nav.read()?.players?.[uid]?.portrait;
+  const res=resourceNodes(),rr=raceRules(S);
+  return {name:S.name||'Personagem sem nome',concept:S.concept||'',photo:/^(https:\/\/|data:image\/jpeg;base64,)/i.test(ph||'')?ph:'',
+   metrics:Array.from(document.querySelectorAll('#derived .metric'),m=>[m.querySelector('small')?.textContent,m.querySelector('strong')?.textContent]).filter(v=>v.every(Boolean)),
+   resources:res.map(group=>({name:group.querySelector('span')?.textContent||'Condições',buttons:[...group.querySelectorAll('button')].map(b=>({a:b.getAttribute('aria-label'),t:b.textContent,p:b.getAttribute('aria-pressed'),off:b.disabled}))})),
+   attributes:D.attrs.map(a=>a+' '+die(S.attrs[a])),
+   skills:D.skills.filter(sk=>S.skills[sk.name]).map(sk=>sk.name+' '+die(S.skills[sk.name])),
+   edges:catalog([...(rr.edges||[]),...Object.keys(S.edges||{}).filter(k=>S.edges[k])],edgeMap),
+   gear:[...Object.entries(S.inventory||{}).filter(([,q])=>q>0).map(([id,q])=>(gearMap[id]?.name||id)+' × '+q),...(S.gear?[S.gear]:[])],
+   powers:catalog(S.selectedPowers||[],powerMap),hasLevel:!!window.ForjaLevelUpHost?.open,canRoll:typeof ForjaModoAcao!=='undefined'&&ForjaModoAcao.canRoll?.()};
+ }
+ function applyNative(data){
+  const src=resourceNodes().flatMap(n=>[...n.querySelectorAll('button')]).find(b=>data.a?b.getAttribute('aria-label')===data.a:b.textContent===data.t);
+  if(src&&!src.disabled)src.click()
+ }
+ function draw(s){
+  const previous=document.activeElement,focused=shell.contains(previous)?previous.dataset.p4:null;
+  const opened=new Set([...shell.querySelectorAll('details[open]')].map(d=>d.dataset.group));
+  const hero=node('div',null,'ej-hero'),avatar=node('div',null,'ej-avatar'),title=node('div');
+  if(s.photo){const im=node('img');im.alt='';im.src=s.photo;avatar.append(im)}else{avatar.textContent=s.name.trim().slice(0,1).toUpperCase();avatar.setAttribute('aria-hidden','true')}
+  title.append(node('small',consulta?'Ficha de consulta':'Personagem · Em jogo'),node('h2',s.name));if(s.concept)title.append(node('p',s.concept));
+  const actions=node('div',null,'ej-actions');actions.append(button(consulta?'Voltar ao resumo':'Consultar ficha',()=>{consulta=!consulta;render()},'consulta'));
+  if(s.canRoll)actions.append(button('Rolagens',()=>ForjaModoAcao.open(),'rolagens'));
+  if(s.hasLevel){const lvl=button('Level up',()=>window.ForjaLevelUpHost.open(),'level');lvl.setAttribute('aria-haspopup','dialog');actions.append(lvl)}
+  hero.append(avatar,title,actions);
+  const grid=node('div',null,'ej-grid'),resources=box('Recursos'),conditions=box('Condições'),metrics=box('Estatísticas');
+  const dl=node('dl');s.metrics.forEach(([k,v])=>{const pair=node('div');pair.append(node('dt',k),node('dd',v));dl.append(pair)});metrics.append(dl);
+  for(const g of s.resources){const isFlag=g.buttons.some(b=>b.p!==null),row=node('div',null,isFlag?'ej-flags':'ej-row');if(!isFlag)row.append(node('span',g.name));
+   for(const d of g.buttons){const label=d.a||'Marcar '+d.t,b=button(d.t,()=>applyNative(d),label);b.disabled=d.off;b.setAttribute('aria-label',label);if(d.p!==null)b.setAttribute('aria-pressed',d.p);row.append(b)}
+   (isFlag?conditions:resources).append(row)}
+  grid.append(resources,conditions,metrics);
+  if(consulta){const c=box('Consulta da ficha','ej-consulta'),groups=[['Atributos',s.attributes],['Perícias',s.skills],['Vantagens',s.edges],['Equipamentos',s.gear]];if(s.powers.length)groups.push(['Poderes',s.powers]);for(const [k,items] of groups){const d=node('details'),sum=node('summary',k);sum.dataset.p4='details-'+k;d.dataset.group=k;d.open=opened.has(k);d.append(sum);
+   if(items.length){const ul=node('ul');for(const it of items)ul.append(node('li',it));d.append(ul)}else d.append(node('p','Nenhum item registrado.'));c.append(d)}grid.append(c)}
+  surface.replaceChildren(hero,grid);if(focused){const next=[...shell.querySelectorAll('[data-p4]')].find(b=>b.dataset.p4===focused);if(next&&!next.disabled)next.focus({preventScroll:true})}
+ }
+ function render(){
+  if(!mount())return;const on=S.phase==='play'&&!window.ForjaCriacao?.active()&&!ForjaFicha.viewing();
+  const b=document.body;if(b.classList.contains('forja-em-jogo')!==on)b.classList.toggle('forja-em-jogo',on);shell.hidden=!on;
+  if(!on){consulta=false;signature='';identity=null;if(account.children.length)document.querySelector('#sheetPanel .sheet-heading')?.after(...account.children);return}
+  if(identity!==S.characterId){identity=S.characterId;consulta=false;signature='';surface.replaceChildren()}
+  for(const part of [document.getElementById('fichaConta'),document.getElementById('fichaExtras')])if(part&&part.parentElement!==account)account.append(part);
+  const s=projection(),sig=JSON.stringify([consulta,s]);if(sig!==signature){draw(s);signature=sig}
+ }
+ render();return {render}
+})();
+
+;
+/* Tela cheia progressiva; nenhuma alteração em dados ou layout de jogo. */
+(function(root,f){const api=f();if(typeof module==='object'&&module.exports)module.exports=api;else{root.ForjaFullscreen=api;const mount=()=>api.mount(root.document,root);if(root.document.readyState==='loading')root.document.addEventListener('DOMContentLoaded',mount,{once:true});else mount()}})(globalThis,function(){
+'use strict';
+function createController({doc,win,onChange=()=>{}}){
+ const el=doc.documentElement,media=win.matchMedia?.('(display-mode: standalone)');
+ function api(){
+  if(doc.fullscreenEnabled===true&&typeof el.requestFullscreen==='function'&&typeof doc.exitFullscreen==='function')return {request:()=>el.requestFullscreen(),exit:()=>doc.exitFullscreen()};
+  if(doc.webkitFullscreenEnabled===true&&typeof el.webkitRequestFullscreen==='function'&&typeof doc.webkitExitFullscreen==='function')return {request:()=>el.webkitRequestFullscreen(),exit:()=>doc.webkitExitFullscreen()};
+  return null;
+ }
+ function state(){const current=doc.fullscreenElement||doc.webkitFullscreenElement;return {installed:!!(media?.matches||win.navigator?.standalone===true),supported:!!api(),active:current===el,foreign:!!current&&current!==el}}
+ const sync=()=>onChange(state());let busy=false;
+ for(const event of ['fullscreenchange','webkitfullscreenchange','fullscreenerror','webkitfullscreenerror'])doc.addEventListener(event,sync);
+ media?.addEventListener?.('change',sync);
+ async function toggle(){
+  const s=state(),a=api();if(s.installed)return {status:'installed'};if(s.foreign)return {status:'foreign'};if(!a)return {status:'help'};if(busy)return {status:'busy'};
+  busy=true;try{await (s.active?a.exit():a.request());return {status:state().active?'active':'inactive'}}
+  catch(e){return {status:'error'}}finally{busy=false;sync()}
+ }
+ function dispose(){for(const event of ['fullscreenchange','webkitfullscreenchange','fullscreenerror','webkitfullscreenerror'])doc.removeEventListener(event,sync);media?.removeEventListener?.('change',sync)}
+ return {state,toggle,dispose};
+}
+function mount(doc,win){
+ const nav=doc.querySelector('.app-tabs');if(!nav||doc.getElementById('pirataFullscreen'))return null;
+ const wrap=doc.createElement('div');wrap.className='pirata-fullscreen-toolbar';
+ nav.before(wrap);wrap.append(nav);
+ const button=doc.createElement('button');button.type='button';button.id='pirataFullscreen';button.className='pirata-fullscreen-button';button.setAttribute('aria-pressed','false');
+ wrap.append(button);
+ const dialog=doc.createElement('dialog');dialog.className='pirata-fullscreen-help';dialog.id='pirataFullscreenHelp';dialog.setAttribute('aria-labelledby','pirataFullscreenTitle');
+ const title=doc.createElement('h2');title.id='pirataFullscreenTitle';title.textContent='Ampliar a área de jogo';
+ const message=doc.createElement('p');message.id='pirataFullscreenMessage';
+ const helpLink=doc.createElement('a');helpLink.href='https://support.apple.com/pt-br/guide/iphone/-iphb3100d149/ios';helpLink.target='_blank';helpLink.rel='noopener noreferrer';helpLink.textContent='Veja como na ajuda da Apple';helpLink.hidden=true;
+ const close=doc.createElement('button');close.type='button';close.textContent='Voltar ao jogo';close.addEventListener('click',()=>dialog.close());
+ dialog.append(title,message,helpLink,close);doc.body.append(dialog);
+ const controller=createController({doc,win,onChange:render});
+ function render(s){
+  button.hidden=s.installed;button.disabled=s.foreign;
+  button.textContent=s.active?'Sair da tela cheia':s.supported?'Tela cheia':'Como ampliar';
+  button.setAttribute('aria-pressed',String(s.active));button.setAttribute('aria-label',s.active?'Sair da tela cheia':s.supported?'Entrar em tela cheia':'Como ampliar a tela no navegador');
+  button.removeAttribute('aria-haspopup');if(!s.supported)button.setAttribute('aria-haspopup','dialog');
+ }
+ function showHelp(result){
+  const iphone=/iPhone|iPod/.test(win.navigator?.userAgent||'');
+  if(result.status==='error'){message.textContent='O navegador não autorizou a mudança para tela cheia. Você pode tentar novamente. '; }
+  else message.textContent='Este navegador não oferece tela cheia para a página. ';
+  if(iphone){message.textContent+='No Safari, abra o menu da página (Mais, se necessário) e escolha Ocultar Barra de Ferramentas. Para voltar, toque na parte de baixo da tela. Isso amplia a página, mas não é tela cheia real.';helpLink.hidden=false}
+  else{message.textContent+='Se o seu navegador oferecer uma opção própria de tela cheia ou de ocultar barras, use-a. A Mesa Pirata não remove as barras por conta própria.';helpLink.hidden=true}
+  if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','');
+ }
+ button.addEventListener('click',async()=>{const result=await controller.toggle();if(['help','error'].includes(result.status))showHelp(result);});
+ render(controller.state());return controller;
+}
+return {createController,mount};
+});
+
 /* NAVAL:JS:END */
+
 
 
 

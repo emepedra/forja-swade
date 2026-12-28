@@ -10,6 +10,14 @@ Instruções para Codex, Claude e Agy (Antigravity). Pedra alterna entre os trê
 4. Decisões de produto estão em [docs/historico-mesa-pirata.md](docs/historico-mesa-pirata.md). Leia o aviso no topo antes de citar qualquer trecho.
 5. Protótipos aprovados e referências de tela estão em [docs/prototipos/](docs/prototipos/LEIA-ME.md), com o que já virou código e o que ainda não.
 
+## Registros obrigatórios de decisões e testes
+
+- Antes de atuar, leia [registro de decisões](docs/registro-decisoes.md) e [registro de testes](docs/registro-testes.md), além dos documentos de cada etapa. São as referências canônicas de escolhas e evidências.
+- Em todo PR, registre cada nova decisão com data, autoridade, escopo, estado, fonte e ID. Diferencie decisão, proposta e implementação confirmada.
+- Cada teste executado deve ter ID/data, commit/hash/versão, executor, ambiente (Cloud, PC, celular, FG real ou simulado), procedimento, resultado observado, evidência verificável, limitação e condição para repetir. Se falhar, preserve a falha e acrescente o reteste.
+- Antes de repetir um teste existente, compare artefato, ambiente e evidência; não repita por perda de contexto. Registre o motivo se for regressão, novo código, ambiente diferente, falha, evidência ausente ou pedido explícito. Jamais tratar resultado no emulador como teste físico.
+- Não inclua credenciais, dados de campanha ou fichas reais nos registros.
+
 ## Como pegar e devolver um item
 
 1. Escolha o primeiro item livre do plano cujas dependências estejam prontas.

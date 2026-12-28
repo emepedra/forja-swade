@@ -63,39 +63,50 @@ local function hits(node, aCT)
 	return a;
 end
 
-local function actions(node, sSheet, aRows)
+local function actions(node, sSheet, aRows, bCombat)
 	local function add(sKind, sID, sName, sKey, sNote)
 		table.insert(aRows, table.concat({ "A", sSheet, sKind, sID, enc(sName), enc(sKey), enc(sNote) }, "~"));
 	end
-	local tWeapons = DB.getChildren(node, "weaponlist") or {};
+	MesaPirataBenes.benesActions(node, add);
+	MesaPirataPP.ppActions(node,add);
+	if bCombat then
+		MesaPirataEquipamento.rows(node,sSheet,aRows);
+		for _,a in ipairs(MesaPirataDefesa.options(node)) do add(a.kind,a.item,a.name,"",a.note); end
+	end
+	local tWeapons = bCombat and DB.getChildren(node, "weaponlist") or {};
 	for _, sID in ipairs(sorted(tWeapons)) do
 		local x = tWeapons[sID];
 		if DB.getValue(x, "carried", 0) == 2 then
 			add("w", sID, DB.getValue(x, "name", ""), DB.getValue(x, "forja", ""), DB.getValue(x, "damage", ""));
 		end
 	end
-	local tPowers = DB.getChildren(node, "powerlist") or {};
+	local tPowers = bCombat and DB.getChildren(node, "powerlist") or {};
 	for _, sID in ipairs(sorted(tPowers)) do
 		local x = tPowers[sID];
 		add("p", sID, DB.getValue(x, "name", ""), DB.getValue(x, "forja", ""), tostring(DB.getValue(x, "powerpoints", "")));
 	end
+	-- Nao cria pericias: usa a entrada Sem Pericia criada pelo proprio ruleset.
+	-- O bonus de destreinado, Dado Selvagem, efeitos e modificadores pertencem ao FG.
+	local nodeUnskilled = SkillManager and SkillManager.getUnskilledNode and SkillManager.getUnskilledNode(node);
 	local tSkills = DB.getChildren(node, "skills") or {};
 	for _, sID in ipairs(sorted(tSkills)) do
 		local x = tSkills[sID];
-		add("s", sID, DB.getValue(x, "name", ""), DB.getValue(x, "forja", ""), dice(x, "skill", "skillmod"));
+		local nodeSkill = DB.getChild(x, "skill");
+		if nodeUnskilled and nodeSkill and DB.getPath(nodeSkill) == DB.getPath(nodeUnskilled) then
+			add("s", sID, "Teste sem pericia", "unskilled", "");
+		elseif dice(x, "skill", "skillmod") ~= "" then
+			add("s", sID, DB.getValue(x, "name", ""), DB.getValue(x, "forja", ""), dice(x, "skill", "skillmod"));
+		end
 	end
 	for _, s in ipairs(ATTRIBUTES) do
-		add("a", s, s, "", dice(node, s, s .. "Mod"));
+		if bCombat or dice(node, s, s .. "Mod") ~= "" then add("a", s, s, "", dice(node, s, s .. "Mod")); end
 	end
 end
 
 -- "R~rodada", "C~no~nome~tipo~lado~vez~ficha", "T~ficha~alvo", "A~ficha~tipo~no~nome~chave~nota" e "D~ficha~no~arma~alvo~ampliacao".
--- Vazio quando ninguem esta no rastreador.
+-- Sem rastreador, exporta somente catalogos de atributos/pericias, sem alvos.
 function scene()
 	local aCT, tSheets, aRows = CombatManager.getSortedCombatantList() or {}, {}, {};
-	if #aCT == 0 then
-		return "";
-	end
 	table.insert(aRows, "R~" .. string.format("%d", DB.getValue("combattracker.round", 0)));
 	local tChars = DB.getChildren("charsheet") or {};
 	for _, sID in ipairs(sorted(tChars)) do
@@ -111,8 +122,9 @@ function scene()
 			for _, x in ipairs(hits(node, aCT)) do
 				table.insert(aRows, table.concat({ "D", sID, DB.getPath(x.node), enc(DB.getValue(x.attack, "name", "")), DB.getPath(x.target), x.raise and 1 or 0 }, "~"));
 			end
-			actions(node, sID, aRows);
 		end
+		actions(node, sID, aRows, nodeCT ~= nil);
+		if nodeCT then MesaPirataTurno.append(nodeCT,sID,aRows); end
 	end
 	for _, nodeCT in ipairs(aCT) do
 		if visible(nodeCT) then
@@ -121,6 +133,7 @@ function scene()
 				enc(DB.getValue(nodeCT, "friendfoe", "")), DB.getValue(nodeCT, "active", 0) == 1 and 1 or 0, tSheets[sPath] or "" }, "~"));
 		end
 	end
+	if #aRows <= 1 then return ""; end
 	return table.concat(aRows, ",");
 end
 
@@ -149,9 +162,14 @@ local function shortcut(nodeCT)
 end
 
 -- Devolve "ok" ou o motivo de nao ter feito. sTarget: caminho no rastreador, "x" para limpar, "-" para deixar como esta.
-local function perform(node, sTarget, sKind, sItem)
+local function perform(node,sTarget,sKind,sItem,sID)
+	if sKind=="t" then MesaPirataBenes.benesInvalidate(node); return MesaPirataTurno.perform(node,sTarget,sItem); end
+	if sKind=="j" then return MesaPirataPP.ppPerform(node,sTarget,sItem,sID); end
+	if sKind=="b" then return MesaPirataBenes.benesPerform(node,sTarget,sItem,sID); end
+	if MesaPirataEquipamento.isKind(sKind) then return MesaPirataEquipamento.perform(node,sTarget,sKind,sItem); end
+	if MesaPirataDefesa.isDefense(sKind) then MesaPirataBenes.benesInvalidate(node); return MesaPirataDefesa.perform(node,sTarget,sKind,sItem); end
 	local nodeCT = CombatManager.getCTFromNode(node);
-	if not nodeCT then
+	if not nodeCT and (sTarget ~= "x" or (sKind ~= "s" and sKind ~= "a")) then
 		return "fora";
 	end
 	local nodeTarget = nil;
@@ -166,7 +184,7 @@ local function perform(node, sTarget, sKind, sItem)
 	local nodeItem, rHit = nil, nil;
 	if sKind == "w" or sKind == "p" or sKind == "s" then
 		nodeItem = (DB.getChildren(node, sKind == "w" and "weaponlist" or sKind == "p" and "powerlist" or "skills") or {})[sItem];
-		if not nodeItem then
+		if not nodeItem or (sKind == "w" and DB.getValue(nodeItem,"carried",0)~=2) or (sKind == "s" and dice(nodeItem, "skill", "skillmod") == "") then
 			return "acao";
 		end
 	elseif sKind == "a" then
@@ -187,7 +205,7 @@ local function perform(node, sTarget, sKind, sItem)
 		end
 	end
 
-	if sTarget == "x" or nodeTarget then
+	if nodeCT and (sTarget == "x" or nodeTarget) then
 		TargetingManager.notifyClearTargets(nodeCT);
 	end
 	if nodeTarget then
@@ -207,8 +225,13 @@ local function perform(node, sTarget, sKind, sItem)
 	elseif sTarget == "x" then
 		rData.aTargets = {};
 	end
-	wrapTargeting();
-	bAim = true;
+	MesaPirataBenes.benesInvalidate(node);
+	if (sKind=="s" or sKind=="a") and sTarget=="x" then
+		local traitNode=sKind=="s" and DB.getChild(nodeItem,"skill") or nodeItem;
+		local unskilled=SkillManager and SkillManager.getUnskilledNode and SkillManager.getUnskilledNode(node);
+		if not unskilled or DB.getPath(unskilled)~=DB.getPath(traitNode) then MesaPirataBenes.benesPrepare(node,traitNode,rData,sID); end
+	end
+	if nodeCT then wrapTargeting(); bAim = true; else rData.bNoTargeting = true; end
 	if rHit then
 		TraitManager.rollDamage(rActor, rHit.attack, rData);
 	elseif sKind == "s" then
@@ -230,5 +253,5 @@ function run(node, sID, sTarget, sKind, sItem)
 	end
 	-- Marca antes de rolar: um erro no meio nao pode virar rolagem repetida.
 	DB.setValue(node, "mesapirata.acao", "string", sID .. "-erro");
-	DB.setValue(node, "mesapirata.acao", "string", sID .. "-" .. perform(node, sTarget, sKind, sItem));
+	DB.setValue(node, "mesapirata.acao", "string", sID .. "-" .. perform(node, sTarget, sKind, sItem,sID));
 end

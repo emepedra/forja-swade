@@ -44,6 +44,7 @@ function world(port,sheets,saved){
  CombatManager2={isPCCombatant=function(n) return DB.getValue(n,'kind','')=='pc' end,isCombatantVisibleToClient=function(n) return DB.getValue(n,'kind','')=='pc' or DB.getValue(n,'tokenvis',0)==1 end,getIDState=function(n) return DB.getValue(n,'isidentified',1)==1 end}
  AttackManager={attackResultFromPendingResult=function(n) local d=DB.getValue(n,'attackscore',0)-DB.getValue(n,'defensescore',0) return {bHit=d>=0 and d<4,bRaise=d>=4} end}
  CharacterManager={getActorShortcut=function(c,n) return {class=c,recordname=DB.getPath(n)} end}
+ SkillManager={getUnskilledNode=function(n) for _,x in pairs(DB.getChildren(n,'skills')) do if DB.getValue(x,'name','')=='(Unskilled)' then return DB.getChild(x,'skill') end end end}
  ModifierStack={applyTargeting=function() return false end}
  TargetingManager={getNodeCTTargets=function(n) local r={} for _,x in pairs(DB.getChildren(n,'targets')) do r[#r+1]=DB.findNode(DB.getValue(x,'noderef')) end return r end,
   notifyClearTargets=function(n) DB.createChild(n,'targets').c={} end,notifyAddTarget=function(n,t) DB.setValue(DB.createChild(DB.createChild(n,'targets')),'noderef','string',DB.getPath(t)) end}
@@ -54,7 +55,7 @@ function world(port,sheets,saved){
   rolls[#rolls+1]=kind..':'..DB.getPath(n):gsub('^charsheet%.','')..'>'..table.concat(t,'+') end end
  TraitManager={rollAttack=throw('ataque'),rollTrait=throw('teste'),rollDamage=throw('dano')}`);
  // Cada script da extensao vira um pacote com o nome dado no extension.xml.
- for(const [file,name] of [['mesa_pirata_ficha.lua','MesaPirataFicha'],['mesa_pirata_acao.lua','MesaPirataAcao'],['mesa_pirata_npc.lua','MesaPirataNpc'],['mesa_pirata_ponte.lua','MesaPirataPonte']]){run(`${name}=setmetatable({},{__index=_G})`);if(lauxlib.luaL_loadstring(L,s(`local _ENV=${name}\n`+fs.readFileSync(dir+file,'utf8'))))throw Error(j(lua.lua_tostring(L,-1)));if(lua.lua_pcall(L,0,0,0))throw Error(j(lua.lua_tostring(L,-1)))}
+ for(const [file,name] of [['mesa_pirata_ficha.lua','MesaPirataFicha'],['mesa_pirata_benes.lua','MesaPirataBenes'],['mesa_pirata_defesa.lua','MesaPirataDefesa'],['mesa_pirata_equipamento.lua','MesaPirataEquipamento'],['mesa_pirata_turno.lua','MesaPirataTurno'],['mesa_pirata_pp.lua','MesaPirataPP'],['mesa_pirata_acao.lua','MesaPirataAcao'],['mesa_pirata_npc.lua','MesaPirataNpc'],['mesa_pirata_ponte.lua','MesaPirataPonte']]){run(`${name}=setmetatable({},{__index=_G})`);if(lauxlib.luaL_loadstring(L,s(`local _ENV=${name}\n`+fs.readFileSync(dir+file,'utf8'))))throw Error(j(lua.lua_tostring(L,-1)));if(lua.lua_pcall(L,0,0,0))throw Error(j(lua.lua_tostring(L,-1)))}
  run('MesaPirataPonte.onInit()');
  const node=id=>q('charsheet.'+id);
  w.run=run;w.eval=get;

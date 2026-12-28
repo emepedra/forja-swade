@@ -79,6 +79,7 @@ let memory=(()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch{retu
 let kit=null,reveal=false,sel=null,from=null,text='',open=new Set(),took=0,focusPanel=false;
 const remember=()=>{try{localStorage.setItem(KEY,JSON.stringify(memory))}catch{}};
 function goals(){if(memory.ficha!==S.characterId||!Array.isArray(memory.metas)){memory={ficha:S.characterId,metas:[],grupo:memory.grupo};sel=null}return memory.metas=memory.metas.filter((id,i,l)=>all.some(e=>e.id===id)&&l.indexOf(id)===i&&!hasEdge(id))}
+function goalPaths(){const ids=new Set(),traits=new Set();const visit=id=>{if(ids.has(id)||!edgeMap[id])return;ids.add(id);for(const t of terms(edgeMap[id])){const p=edgeIn(t);if(p)visit(p.id);for(const n of traitsIn(t))traits.add(n)}};for(const id of memory.metas)visit(id);return {ids,traits}}
 const group=()=>GROUPS.find(g=>g.cat===memory.grupo)||GROUPS[0],shows=(g,id)=>edgeMap[id].cat===g.cat||id===g.gate||g.families.some(e=>e.id===id);
 const isSkill=n=>D.skills.some(s=>s.name===n),kindOf=n=>isSkill(n)?'skills':'attrs',value=n=>S[kindOf(n)]?.[n]??0,nextDie=n=>value(n)?value(n)+2:4;
 const blocked=(n,v)=>ForjaRegras.blocked({type:isSkill(n)?'skill':'attribute',name:n,value:v});
@@ -120,11 +121,11 @@ function tabs(){
 function node(e,style){
  const {make,button}=kit,[look,label,mark]=status(e),goal=memory.metas.includes(e.id),k='t-'+e.id;
  const b=button(k,'',()=>select(e.id,k),{className:'trilha-no '+look,aria:{label:e.name+'. '+label+(goal?'. Meta':''),current:String(sel===e.id)}});
- b.dataset.no=e.id;if(style)b.style.gridArea=style;
+ b.dataset.no=e.id;const req=goalPaths().ids.has(e.id)&&!goal;if(goal){b.dataset.meta='true';b.classList.add('trilha-meta')}if(req){b.dataset.requisitoMeta='true';b.classList.add('trilha-meta-requisito');b.setAttribute('aria-label',b.getAttribute('aria-label')+'. Requisito de uma meta')}if(style)b.style.gridArea=style;
  b.append(make('span',{className:'trilha-medalha'},icon(e.id),goal||mark?make('i',{textContent:goal?'★':mark,aria:{hidden:'true'}}):null),make('span',{className:'trilha-nome'},make('strong',{textContent:e.name}),make('small',{textContent:label}),edgeMap[e.id].cat===group().cat||e.id===group().gate?null:make('small',{className:'trilha-origem',textContent:'de '+groupOf(e.id).name})));
  return b;
 }
-const wants=n=>memory.metas.some(id=>terms(edgeMap[id]).some(t=>traitsIn(t).includes(n)&&prereqs({id,req:t}).need.some(x=>!x.startsWith('Incompatível'))));
+const wants=n=>goalPaths().traits.has(n);
 // Pericias que o grupo pede. Em Poder, so a da origem escolhida.
 const skillsOf=g=>g.skills||(g.gate?[arcana[S.arcane]].filter(Boolean):[...new Set(g.edges.flatMap(terms).flatMap(traitsIn).filter(isSkill))]);
 function stepper(n){
@@ -172,13 +173,13 @@ function branch(e){
 }
 function stack(){
  const {make}=kit,g=group(),used=[...new Set([...D.attrs,...skillsOf(g)])],fan=e=>(g.kids[e.id]||[]).length>1;
- return [make('div',{className:'trilhas-dados'},used.map(n=>{const k='d-'+n,wanted=wants(n);const b=kit.button(k,n,()=>select('#'+n,k),{className:wanted?'quer':'',aria:{label:n+' '+(value(n)?die(value(n)):'sem treino')+(wanted?', falta para uma meta':'')}});b.append(make('b',{textContent:die(value(n))}));return b})),
+ return [make('div',{className:'trilhas-dados'},used.map(n=>{const k='d-'+n,wanted=wants(n);const b=kit.button(k,n,()=>select('#'+n,k),{className:wanted?'quer':'',aria:{label:n+' '+(value(n)?die(value(n)):'sem treino')+(wanted?', falta para uma meta':'')}});b.append(make('b',{textContent:die(value(n))}));if(wanted)b.dataset.requisitoMeta='true';return b})),
   memory.metas.length?make('div',{className:'trilhas-metas'},memory.metas.map(id=>{const e=edgeMap[id],miss=[rankOf(e)?ranks[rankOf(e)]:'',...needs(e).map(t=>t.replace(/\+$/,''))].filter(Boolean);return kit.button('meta-'+id,'★ '+e.name+(miss.length?' · falta '+miss.join(', '):' · já pode pegar'),()=>select(id,'meta-'+id))})):null,
   gate(g),ranks.map((r,i)=>{
    const families=g.families.filter(e=>rankOf(e)===i),alone=g.alone.filter(e=>rankOf(e)===i);if(!families.length&&!alone.length)return null;
    // Um grupo que so comeca mais tarde abre no primeiro estagio que tem.
    const first=!ranks.slice(0,i).some((_,x)=>[...g.families,...g.alone].some(e=>rankOf(e)===x)),id=g.cat+i;
-   const box=make('details',{className:'trilhas-estagio',open:open.has(id)||first&&!open.has('-'+id)},make('summary',{data:{k:'estagio-'+i}},make('strong',{textContent:r}),make('span',{textContent:WHEN[i]})),
+   const marked=[...families,...alone].some(e=>goalPaths().ids.has(e.id));const box=make('details',{className:'trilhas-estagio',open:open.has(id)||(first||marked)&&!open.has('-'+id)},make('summary',{data:{k:'estagio-'+i}},make('strong',{textContent:r}),make('span',{textContent:WHEN[i]})),
     families.length?[make('h4',{textContent:'Trilhas'}),make('div',{className:'trilhas-grade'},families.map(e=>make('div',{className:'trilha-familia'+(hasEdge(e.id)?' on':'')+(fan(e)?' leque':'')},branch(e))))]:null,
     alone.length?[make('h4',{textContent:'Avulsas'}),make('div',{className:'trilhas-grade'},alone.map(e=>node(e)))]:null);
    box.ontoggle=()=>{if(text||!box.isConnected)return;open.delete(box.open?'-'+id:id);open.add(box.open?id:'-'+id)};box.dataset.aberto=box.open?'1':'';return box;
@@ -188,7 +189,7 @@ function stack(){
 function requirement(e,term){
  const {make,button}=kit,rank=ranks.findIndex(r=>key(r)===key(term)),line=(ok,t,note,action)=>make('li',{className:ok?'ok':''},make('b',{textContent:ok?'✓':'✗',aria:{hidden:'true'}}),make('div',{},make('span',{textContent:t}),make('span',{className:'trilha-oculto',textContent:ok?' (cumprido)':' (falta)'}),note?make('small',{textContent:note}):null),action);
  if(rank>=0)return line(rank===0,term,rank?WHEN[rank]:'');
- const missing=prereqs({id:e.id,req:term}).need.filter(t=>!t.startsWith('Incompatível')),p=edgeIn(term),shown=p&&edgeMap[key(term)]?p.name:(term[0].toUpperCase()+term.slice(1)).replace(/\+$/,'');if(!missing.length)return line(true,shown);
+ const missing=prereqs({id:e.id,req:term}).need.filter(t=>!t.startsWith('Incompatível')),p=edgeIn(term),shown=p&&edgeMap[key(term)]?p.name:(term[0].toUpperCase()+term.slice(1)).replace(/\+$/,'');const alternatives=traitsIn(term),target=Number(term.match(/d(\d+)/)?.[1]);if(/\s+ou\s+/i.test(term)&&target&&alternatives.length>1){const choices=make('div',{className:'trilha-alternativas'},make('small',{textContent:'Uma destas alternativas (OU)'}),alternatives.map(n=>{const done=value(n)>=target,no=blocked(n,target);return button('alternativa-'+n,n+' '+die(target)+' ('+(done?'cumprido':die(value(n))+' atual')+')',()=>set(n,target),{disabled:done||!!no,className:done?'trilha-alternativa-ok':'',title:no?ForjaRegras.line(no[0]):''})}));return line(!missing.length,shown,'Basta uma alternativa.',choices)}if(/^qualquer um dentre/i.test(term)){const options=term.replace(/^qualquer um dentre\s+/i,'').split(/,\s*|\s+ou\s+/i).filter(Boolean),choice=make('div',{className:'trilha-alternativas-complicacoes'},make('small',{textContent:'Uma destas complicações (OU)'}),options.map(n=>{const id=key(n),ok=!!(S.hinds[id]||raceRules().hinds?.[id]);return make('span',{className:ok?'trilha-alternativa-ok':'',data:{alternativa:id},textContent:(ok?'✓ ':'○ ')+n.replace(/\.$/,'')})}),button('complicacoes','Escolher complicações',()=>kit.go('hindrances')));return line(!missing.length,shown,'',choice)}if(!missing.length)return line(true,shown);
  if(p&&!hasEdge(p.id))return line(false,shown,'',button('ver-'+p.id,'Ver '+p.name,()=>select(p.id,'t-'+p.id)));
  if(p?.id==='antecedente-arcano')return line(false,shown,S.arcane?'A origem escolhida é '+S.arcane+'.':'Falta escolher a origem.',button('origem','Escolher a origem',()=>kit.go('powers')));
  if(p&&/afetada/i.test(term))return line(false,shown,'Escolha a característica de '+p.name+' na ficha completa.');
@@ -206,7 +207,7 @@ function traitPanel(n){
 function edgePanel(e){
  const {make,button}=kit,own=!!S.edges[e.id],racial=raceRules().edges?.includes(e.id),later=rankOf(e)>0,no=own||racial||later?null:why(e.id),poor=no?.length&&no.every(r=>BUDGET.includes(r.code)),goal=memory.metas.includes(e.id),b=spend(),clash=needs(e).filter(t=>t.startsWith('Incompatível')),next=all.filter(n=>parents[n.id].includes(e.id)&&e.id!=='antecedente-arcano'),weapon=e.id==='arma-predileta'&&!racial;
  return [make('p',{className:'criacao-ajuda',textContent:ranks[rankOf(e)]+(own?' · '+(S.edges[e.id]==='free'?'gratuita':'2 pontos de complicação'):racial?' · da raça':'')}),make('p',{className:'trilha-efeito',textContent:e.effect}),
-  make('h4',{textContent:'Requisitos'}),make('ul',{className:'trilha-requisitos'},terms(e).map(t=>requirement(e,t)),clash.map(t=>make('li',{},make('b',{textContent:'✗'}),make('div',{textContent:t})))),
+  make('h4',{textContent:'Requisitos'}),make('ul',{className:'trilha-requisitos'},terms(e).map(t=>{const li=requirement(e,t);if(goalPaths().ids.has(e.id))li.classList.add('trilha-requisito-meta');return li}),clash.map(t=>make('li',{},make('b',{textContent:'✗'}),make('div',{textContent:t})))),
   weapon?kit.weapon(e):null,next.length?[make('h4',{textContent:'Abre caminho para'}),make('div',{className:'trilha-abre'},next.map(n=>button('abre-'+n.id,n.name+' ('+ranks[rankOf(n)]+')',()=>select(n.id,'t-'+n.id))))]:null,
   e.id==='antecedente-arcano'?[make('h4',{textContent:'Abre caminho para'}),make('div',{className:'trilha-abre'},hasEdge(e.id)?button('origem','Escolher origem e poderes',()=>kit.go('powers'),{className:S.arcane?'':'primary'}):null,group().cat==='poder'?null:button('abre-poder','Vantagens de Poder',pickGroup(GROUPS.find(g=>g.cat==='poder'))))]:null,
   own||racial?null:make('p',{className:poor?'criacao-motivo':'criacao-ajuda',textContent:later?'Não entra na criação. Marque como meta para lembrar dela quando a ficha evoluir.':poor?'Faltam pontos: uma vantagem custa 2 de complicação.':b.free>b.usedfree?'Usa a sua vantagem gratuita.':'Custa 2 pontos de complicação. '+(b.left===1?'Resta 1.':'Restam '+Math.max(0,b.left)+'.')}),

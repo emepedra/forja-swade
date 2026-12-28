@@ -11,14 +11,14 @@ const put=(ref,value)=>(value?ref.set({...value,at:t.stamp}):ref.remove()).catch
 function refresh(){
  if(!t||blocked)return;if(!t.online()){joined=false;return}
  // Ao (re)conectar: o Firebase apaga a cena se este painel sumir, entao ela precisa ser escrita de novo.
- if(!joined){joined=true;sentScene='';room().onDisconnect().remove().catch(()=>{})}
- const on=t.alive()&&now&&now.scene.list.length;
+ if(!joined){joined=true;sentScene='';sent={};room().onDisconnect().remove().catch(()=>{})}
+ const live=t.alive()&&now,on=live&&now.scene.list.length;
  const scene=on?{round:now.scene.round,list:now.scene.list.map(({sheet,...c})=>{const uid=sheet&&uidOf(sheet);return uid?{...c,uid}:c})}:null,key=JSON.stringify(scene);
  if(key!==sentScene){sentScene=key;put(room(),scene)}
- const next={};if(on)for(const [sheet,s] of Object.entries(now.sheets)){const uid=uidOf(sheet);if(uid&&t.players()[uid])next[uid]={targets:s.targets,acts:s.acts,hits:s.hits}}
+ const next={};if(live)for(const [sheet,s] of Object.entries(now.sheets)){const uid=uidOf(sheet);if(uid&&t.players()[uid])next[uid]={targets:s.targets,acts:s.acts,hits:s.hits}}
  for(const uid of new Set([...Object.keys(next),...Object.keys(sent)])){
   const value=next[uid]?{...next[uid],...(done[uid]?{done:done[uid]}:{})}:null,k=JSON.stringify(value);
-  if(k===(sent[uid]||'null'))continue;if(value)sent[uid]=k;else delete sent[uid];put(base().child(uid+'/state'),value);
+  if(k===(sent[uid]||'null'))continue;const ref=base().child(uid+'/state');if(value){if(!sent[uid])ref.onDisconnect().remove().catch(()=>{});sent[uid]=k}else{delete sent[uid];ref.onDisconnect().cancel?.().catch(()=>{})}put(ref,value);
  }
 }
 const finish=(uid,id,code)=>{done[uid]={id,code};refresh()};
@@ -26,8 +26,11 @@ async function asked(uid,q){
  if(!q||seen[uid]===q.id)return;seen[uid]=q.id;
  // Pedido antigo, de antes de a ponte abrir: nao rola nada atrasado.
  if(!A.valid(q)||Date.now()+skew-q.at>LATE)return;
- const link=t.links().find(l=>l.uid===uid);if(!link||!t.alive())return finish(uid,q.id,'perdida');
- if(!now?.sheets[link.id])return finish(uid,q.id,'fora');
+ const link=t.links().find(l=>l.uid===uid);if(!link||!t.players()[uid]||!t.alive())return finish(uid,q.id,'perdida');
+ const current=now?.sheets[link.id],inCombat=now?.scene.list.some(c=>c.sheet===link.id);if(!current)return finish(uid,q.id,'fora');
+ if(!inCombat&&!A.optionalOutside(q))return finish(uid,q.id,'fora');
+ if(q.kind==='t'&&!now.scene.list.some(c=>c.sheet===link.id&&c.pc&&c.turn))return finish(uid,q.id,'turno');
+ if(q.kind!=='-'&&q.kind!=='d'&&!current.acts.some(a=>a.kind===q.kind&&a.item===q.item))return finish(uid,q.id,'acao');
  if(!['x','-'].includes(q.target)&&!now.scene.list.some(c=>c.id===q.target))return finish(uid,q.id,'alvo');
  try{await t.post('/acao',{sheet:link.id,id:q.id,target:q.target,kind:q.kind,item:q.item})}catch{finish(uid,q.id,'perdida')}
 }
@@ -39,5 +42,5 @@ return {refresh,
   const offset=t.db.ref('.info/serverTimeOffset'),onOffset=s=>{skew=s.val()||0},add=s=>asked(s.key,s.child('ask').val());
   offset.on('value',onOffset);const list=base();list.on('child_added',add,failed);list.on('child_changed',add,()=>{});
   stops=[()=>offset.off('value',onOffset),()=>{list.off('child_added',add);list.off('child_changed',add)}];refresh()},
- close(){for(const f of stops.splice(0))f();if(t&&!blocked)room().remove().catch(()=>{});t=null;now=null;text=''}};
+ close(){for(const f of stops.splice(0))f();if(t&&!blocked){room().remove().catch(()=>{});for(const uid of Object.keys(sent)){const ref=base().child(uid+'/state');ref.onDisconnect().cancel?.().catch(()=>{});ref.remove().catch(()=>{})}}t=null;now=null;text=''}};
 })();

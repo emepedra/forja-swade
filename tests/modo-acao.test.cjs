@@ -11,16 +11,17 @@ async function table(t,opts={}){
 }
 let n=0;const id=()=>(++n).toString(16).padStart(8,'0');
 async function fight(t,opts){
- const m=await table(t,opts),w=FG.world(m.port,[['id-1','Ana',0],['id-2','Beto',0]]);w.weapon('id-1','id-00001','Sabre, "o velho"');w.weapon('id-1','id-00002','Guardada',1);w.die('id-1','skills.id-00001.skill','d8');w.text('id-1','skills.id-00001.name','Fighting');w.die('id-1','agility','d6');
+ const m=await table(t,opts),w=FG.world(m.port,[['id-1','Ana',0],['id-2','Beto',0]]);w.weapon('id-1','id-00001','Sabre, "o velho"');w.weapon('id-1','id-00002','Guardada',1);w.die('id-1','skills.id-00001.skill','d8');w.text('id-1','skills.id-00001.name','Fighting');w.die('id-1','agility','d6');if(opts?.unskilled){w.text('id-1','skills.id-00015.name','(Unskilled)');w.die('id-1','skills.id-00015.skill','d4');w.text('id-1','skills.id-00015.bonuslist.id-00001.name','[Untrained]');w.put('id-1','skills.id-00015.bonuslist.id-00001.bonus',-2);}
  w.combatant('id-00001','Ana',{sheet:'id-1',side:'friend'});w.combatant('id-00002','Goblin');w.combatant('id-00003','Kraken secreto',{vis:0});w.combatant('id-00004','Barão Disfarçado',{known:0,nick:'Marujo'});
  w.command('on');m.ask=async(target,kind='-',item='-',sheet='id-1')=>{const q={sheet,id:id(),target,kind,item};a.equal(await m.post('/acao',q),200);return q};m.turns=async k=>{for(let i=0;i<k;i++)await w.turn()};await m.turns(4);return {m,w};
 }
 test('o site recebe a ordem, sem quem está escondido nem o nome de quem não foi identificado',lua,async t=>{
  const {m,w}=await fight(t),{scene,sheets}=m.scene();
  a.deepEqual(scene.list.map(c=>[c.name,c.side,c.sheet]),[['Ana','aliado','id-1'],['Goblin','inimigo',''],['Marujo','inimigo','']]);a.doesNotMatch(m.texts.join(),/Kraken|Bar=/);
- a.deepEqual(Object.keys(sheets),['id-1']);a.deepEqual(sheets['id-1'].acts.map(x=>[x.kind,x.name,x.note]),[['w','Sabre, "o velho"',''],['s','Fighting','d8'],['a','agility','d6'],['a','smarts',''],['a','spirit',''],['a','strength',''],['a','vigor','']]);
+ a.deepEqual(Object.keys(sheets),['id-1']);a.deepEqual(sheets['id-1'].acts.filter(x=>['w','s','a','p'].includes(x.kind)).map(x=>[x.kind,x.name,x.note]),[['w','Sabre, "o velho"',''],['s','Fighting','d8'],['a','agility','d6'],['a','smarts',''],['a','spirit',''],['a','strength',''],['a','vigor','']]);
+ a.deepEqual(sheets['id-1'].acts.filter(x=>['e','g'].includes(x.kind)).map(x=>[x.kind,x.name]),[['g','Sabre, "o velho"'],['e','Guardada']]);
  const sent=m.texts.length;await m.turns(3);a.equal(m.texts.length,sent,'sem mudança, nada é enviado de novo');
- w.endFight();await m.turns(3);a.equal(m.texts.at(-1),'','fim do combate');
+ w.endFight();await m.turns(10);a.equal(m.scene().scene.list.length,0,'fim do combate');a.ok(m.scene().sheets['id-1'].acts.every(v=>v.kind==='a'||v.kind==='s'));
 });
 test('alvo do site muda no FG, e o alvo do FG chega ao site',lua,async t=>{
  const {m,w}=await fight(t);await m.ask(w.ctPath('id-00002'));await m.turns(4);a.equal(w.aims('id-1'),'Goblin');a.deepEqual(m.answers,['ok']);a.deepEqual(m.scene().sheets['id-1'].targets,[w.ctPath('id-00002')]);a.equal(w.rolls(),'');
@@ -50,4 +51,42 @@ test('pedido velho é descartado em vez de rolar atrasado',lua,async t=>{
 });
 test('erro do ruleset no meio da rolagem não vira rolagem repetida',lua,async t=>{
  const {m,w}=await fight(t);w.run(`boom=DB.getChild('charsheet.id-1','weaponlist.id-00001')`);await m.ask('-','w','id-00001');await a.rejects(m.turns(3),/boom/);w.run('boom=nil');w.retry();await m.turns(3);a.deepEqual(m.answers,['erro']);a.equal(w.rolls(),'');
+});
+
+test('teste sem pericia anuncia e usa o no nativo, sem criar uma pericia nem inventar dados',lua,async t=>{
+ const {m,w}=await fight(t,{unskilled:true}),id='id-00015';
+ await m.turns(4);
+ const a1=m.scene().sheets['id-1'].acts.filter(v=>v.key==='unskilled');
+ a.deepEqual(a1.map(v=>[v.kind,v.item]),[['s',id]]);
+ const before=w.tree('charsheet.id-1.skills').split('\n').sort();await m.ask(w.ctPath('id-00002'),'s',id);await m.turns(4);
+ a.equal(w.rolls(),'teste:id-1.skills.'+id+'.skill>Goblin');a.equal(m.answers.at(-1),'ok');a.deepEqual(w.tree('charsheet.id-1.skills').split('\n').sort(),before);
+ // Nunca inventa pericia arcana ou outra entrada para satisfazer pedido arbitrario.
+ await m.ask('-','s','spellcasting');await m.turns(3);a.equal(m.answers.at(-1),'acao');a.equal(w.rolls().split('|').length,1);
+ w.remove('id-1','skills',id);await m.turns(8);a.equal(A.read(w.eval('MesaPirataAcao.scene()'),dec).sheets['id-1'].acts.filter(v=>v.key==='unskilled').length,0);
+ await m.ask('-','s',id);await m.turns(3);a.equal(m.answers.at(-1),'acao');
+});
+test('sem rastreador, so atributos e pericias reais, sem alvo ou ataques',lua,async t=>{
+ const {m,w}=await fight(t,{unskilled:true});w.endFight();await m.turns(10);
+ const raw=w.eval('MesaPirataAcao.scene()'),state=A.read(raw,dec);
+ a.equal(state.scene.list.length,0);
+ const items=state.sheets['id-1'].acts;
+ a.ok(items.some(v=>v.item==='agility'&&v.kind==='a'));
+ a.ok(items.some(v=>v.item==='id-00001'&&v.kind==='s'));
+ a.ok(items.some(v=>v.key==='unskilled'));
+ a.ok(items.every(v=>['a','s'].includes(v.kind)));
+ const before=w.tree('charsheet.id-1.skills').split('\n').sort();
+ await m.ask('x','a','agility');await m.ask('x','s','id-00001');await m.ask('x','s','id-00015');await m.turns(9);
+ a.deepEqual(m.answers,['ok','ok','ok']);a.equal(w.rolls(),'teste:id-1.agility>|teste:id-1.skills.id-00001.skill>|teste:id-1.skills.id-00015.skill>');
+ a.deepEqual(w.tree('charsheet.id-1.skills').split('\n').sort(),before);
+ await m.ask('x','w','id-00001');await m.ask('-','s','id-00001');await m.ask(w.ctPath('id-00002'),'s','id-00001');await m.turns(9);
+ a.deepEqual(m.answers.slice(3),['fora','fora','fora']);a.equal(w.rolls().split('|').length,3);
+});
+test('equipamento pela fila HTTP: guardar impede ataque obsoleto e equipar volta à lista sem rolagem',lua,async t=>{
+ const {m,w}=await fight(t);const item='id-00001';w.put('id-1','weaponlist.'+item+'.ammo.max',4);w.put('id-1','weaponlist.'+item+'.ammo.used',2);
+ await m.ask(w.ctPath('id-00002'));await m.turns(4);
+ await m.ask('-','g',item);await m.turns(4);a.equal(w.get('id-1','weaponlist.'+item+'.carried'),1);a.equal(w.aims('id-1'),'Goblin');
+ a.equal(w.get('id-1','weaponlist.'+item+'.ammo.used'),2);a.equal(w.rolls(),'');
+ await m.ask('-','w',item);await m.turns(3);a.equal(m.answers.at(-1),'acao');a.equal(w.rolls(),'');
+ await m.ask('-','e',item);await m.turns(4);a.equal(w.get('id-1','weaponlist.'+item+'.carried'),2);a.equal(w.rolls(),'');
+ await m.ask('-','w',item);await m.turns(4);a.equal(m.answers.at(-1),'ok');a.match(w.rolls(),/Goblin/);
 });

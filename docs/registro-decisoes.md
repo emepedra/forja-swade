@@ -1,0 +1,65 @@
+# Registro canônico de decisões — Mesa Pirata
+
+Data de consolidação: **28/12/2026 (Brasília)**. Fotografia de leitura: `c38ed55536df877b6c0d041091b46da8ab8852f8` na integração local. Este arquivo é a referência de **decisões**, não um checklist de funções entregues. Uma decisão aprovada não demonstra que sua implementação passou no teste. Consulte também [registro-testes.md](registro-testes.md) para evidências e [plano-mesa-pirata.md](plano-mesa-pirata.md) para dependências e próxima etapa.
+
+Não inserir dados de jogadores reais, credenciais, material privado, identificadores de sala, endereços privados ou detalhes narrativos da campanha. As referências ao histórico deliberadamente não reproduzem a surpresa mencionada nele. Se uma decisão não tiver fonte identificável, registre a dúvida em vez de atribuir uma escolha a Pedra.
+
+## Índice de decisões vigentes
+
+Estado: **Decidida** (requisito aprovado, não necessariamente implementado); **Candidato** (solução técnica isolada ou integrada, ainda não promovida/validada em todos os ambientes); **Proposta** (não aprovada); **Substituída** (mantida para auditoria). PR mergeado não equivale a deploy.
+
+| ID | Data | Autoridade / decisão | Escopo | Estado | Fonte |
+|---|---|---|---|---|---|
+| D-001 | 27/12 | Pedra: dois ambientes claros, personagens com materiais de bordo e navios com presença do mar; referência de época e sinais de uso. | P9, visual | Decidida; arte definitiva pendente | [Histórico, 01](historico-mesa-pirata.md) |
+| D-002 | 27/12 | Pedra: direção ilustrada que combina realidade histórica e pintura de RPG. Componentes específicos ainda são experimentos. | P9 | Decidida; componentes não aprovados | Histórico, 02 |
+| D-003 | 27/12 | Pedra: preparar duas variantes visuais; mestre controla a transição, preservando os dados da ficha. Detalhes narrativos fora deste registro. | P9 | Decidida, não declarada implementada | Histórico, 03–05 |
+| D-004 | 27/12 | Pedra: transição visual sincronizada, também apresentada na primeira abertura posterior para quem não acompanhou. Implementação técnica, acessibilidade e reconexão ainda a definir. | P9 | Decidida | Histórico, 04–05 |
+| D-005 | 27/12 | Pedra: painel de aventureiro com composição de materiais, organização vertical no celular e controles legíveis. Mockup é referência de estrutura, não aprovação de cada textura ou asset. | P9 | Decidida | Histórico, 06; [plano-modos-da-ficha.md](plano-modos-da-ficha.md) |
+| D-006 | 27/12 | Pedra: resumo em jogo, separado da criação. A proposta de apenas consultar sem rolar no celular foi substituída por D-007. | P4/P10 | Parcialmente substituída | Histórico, 07–08 |
+| D-007 | 28/12 | Pedra: nome **Modo Ação**; selecionar alvo e solicitar rolagens pelo site, executadas no Fantasy Grounds. Fonte dos cálculos e resultados é o FG. O site não deve reimplementar o motor. | P0/P10 | Decidida; núcleo publicado e testado; paridade ampliada pendente | Histórico, atualização 07–09; [auditoria-paridade-jogador-fg.md](auditoria-paridade-jogador-fg.md) |
+| D-008 | 27/12 | Pedra: priorizar integração de ferimentos antes de remodelar. Vínculo explícito, ferir/curar e sincronizar nos dois sentidos; preservar versões, sem sobrescrever ficha antiga. | P0/P1 | Decidida; teste real anterior | Histórico, 09; [ficha-sincronizada.md](ficha-sincronizada.md) |
+| D-009 | 27/12 | Pedra: links de teste local acessíveis de notebook/telefone via Tailscale, sem obrigar a permanecer no PC. Prova externa por Firebase foi separada e seus acessos temporários encerrados. | P0/P7 | Decidida; não é autorização permanente de publicar/acesso irrestrito | Histórico, provas local, Tailscale e internet |
+| D-010 | 27–28/12 | Pedra: ficha com três modos, Criação, Em jogo e Level Up, com finalização explícita e avanço separado. | P2–P4 | Decidida; candidatos PR25/27 | Plano; [plano-modos-da-ficha.md](plano-modos-da-ficha.md); [level-up.md](level-up.md) |
+| D-011 | 28/12 | Pedra: primeira versão só Humanos. Não exibir etapa, seletor, busca ou botão de raça durante criação; não apagar fichas antigas. | P3 | Decidida; PR24 integrado | [regras-criacao.md](regras-criacao.md); PR #24; commits ca045af, 21ff51a, d9febab |
+| D-012 | 28/12 | Pedra: interface de criação desktop semelhante à do celular e reaproveitar padrão para Level Up. | P2/P3 | Decidida; candidatos PR24/25 | Rodada integrada; PR #24/#25 |
+| D-013 | 27–28/12 | Pedra: conteúdo dependente de liberação do mestre não deve aparecer na criação inicial; decisão de ocultação foi retirada como bloqueador imediato de uma publicação de teste, sem revogar o requisito futuro. Curar não é Cura; poder Cura fica em Experiente nesta mesa. | P3/P4 | Decidida; PR15 registra; PR23 regra isolada, não declarar ocultação nas telas pronta | [liberacao-mestre.md](liberacao-mestre.md); PR #15/#21/#23; plano; pedido de Pedra na conversa |
+| D-014 | 28/12 | Solução registrada pela equipe: botão de liberação grava estado compartilhado; ausente significa fechado. Mestre e dono escrevem; aprovados leem. Bloqueio de visibilidade é etapa distinta, preserva escolhas previamente existentes. | P3/P4 | Candidato; PR21/23 | [liberacao-mestre.md](liberacao-mestre.md); fbf200c, 02912ba |
+| D-015 | 28/12 | Solução adotada: um progresso por vez, prévia antes de confirmar, desfazer sem apagar recursos de combate; elegibilidade na fronteira de graduação pendente do mestre (motor provisório configurável). | P2/P4 | Candidato; política da fronteira ainda não decidida | [level-up.md](level-up.md), PR25, 5b0d552 |
+| D-016 | 28/12 | Pedra: painel mestre também no celular/segundo monitor, resumo, cards expansíveis, preparar NPCs fora do PC e importar posteriormente; informações do mestre privadas. | P4/P6 | Decidida; integração e ensaio real de NPC pendentes | Plano P4, PR21, rodada integrada |
+| D-017 | 28/12 | Pedra: foco nos recursos relevantes da ficha; Pontos de Poder só para personagem que os possua. Verificar modos em computador, tablet e celular antes de produzir assets definitivos. | P4/P9 | Decidida | PR27; rodada integrada; conversa de mockup |
+| D-018 | 27–28/12 | Regras navais: navio sem nível próprio; melhorias por espaço/custo, especialista e tripulação conforme a fonte. Riqueza coletiva é teste, não desconto automático de fichas. Dados não definidos ficam provisórios/explicitamente arbitrados. | P5a | Decidida quanto ao modelo; motor puro candidato, integração persistente pendente | [ficha-navio.md](ficha-navio.md); [p5a-contrato-navio.md](p5a-contrato-navio.md); PR28 |
+| D-019 | 28/12 | Solução da equipe: prévia, confirmação, reversão com nova entrada no diário, sem apagar histórico; persistência futura numa transação; sem repetir IDs de evento. | P5a | Candidato (motor puro), UI/Firebase/FG pendentes | [p5a-contrato-navio.md](p5a-contrato-navio.md), 0f5e7a2 |
+| D-020 | 28/12 | Solução de integração: exportação/importação explícita, preservar vínculos e evitar duplicar fichas. Não afirmar envio direto só porque XML avulso exportou. | P6 | Candidato e testes de base | Plano P6; PR21, checklist |
+| D-021 | 28/12 | Pedra: escolher alternativas reversíveis por etapa e integrar em rodada separada; conservar branches de origem. Sem reset da base real como forma de rollback. | Todos | Decidida | [rodada-integracao-20261228.md](rodada-integracao-20261228.md), a1c60a1 |
+| D-022 | 28/12 | Solução da equipe: teste sem perícia usa entrada nativa do ruleset; sem criar perícia ou adicionar penalidade duplicada. Mestre arbitra tarefas permitidas. | P0/P10 | Candidato, ensaio real pendente | [teste-sem-pericia.md](teste-sem-pericia.md), 1db6b18 |
+| D-023 | 28/12 | Solução da equipe: rolagens de atributo/perícia fora do CT, sem alvo e sem inventar combatente; abertura manual, poderes fora de combate não incluídos. | P0/P10 | Candidato | [rolagens-fora-combate.md](rolagens-fora-combate.md), bcce013 |
+| D-024 | 28/12 | Solução da equipe: tela cheia quando o navegador suporta; orientação para controles do Safari quando não suporta. Não prometer fullscreen real do iPhone; dados preservados. | Interface | Candidato | [tela-cheia.md](tela-cheia.md), 685924b |
+| D-025 | 28/12 | Pedra: registrar decisões e testes realizados no PR para que outra IA não repita o mesmo ensaio sem motivo. Distinguir executado, relatado, simulado, inferido e pendente. | Handoff | Decidida | Pedido direto de Pedra, 28/12; este registro |
+| D-026 | 28/12 | Solução proposta na frente de defesa: absorção só por pendência própria; recuperação de Abalado e incapacitação via motor SWADE; ACK não é resultado do dado. Sem reimplementar aplicação de ferimento. | P10, expansão | Candidato em worktree isolado; ainda não confirmado na fotografia c38ed55 | Adaptador de defesa e testes da frente; [registro-testes.md](registro-testes.md) |
+
+## Incertezas abertas (não são decisões)
+
+- Fronteira de graduação (antes/depois do avanço), regras especiais não modeladas e concorrência distribuída de Level Up.
+- Dados navais provisórios, transação de diário e correspondência navio/veículo no FG.
+- Resolução completa de ataques adicionais, poderes, efeitos, absorção, incapacitação e ações avançadas: conferir auditoria de paridade antes de estender o protocolo.
+- Arte final e apresentação visual em tablet; alterações de tema não podem substituir dados nem regras de personagem.
+- Versão em produção, commit de integração e versões de extensão/FG podem divergir. O registro de testes diz o que foi efetivamente ensaiado.
+- A aprovação de deploy por Pedra refere-se ao pacote acordado; não infira autorização a partir de um PR, merge ou teste anterior.
+
+## Handoff obrigatório para todos os PRs
+
+1. Leia AGENTS.md, plano, este registro e [registro-testes.md](registro-testes.md). Verifique commits/PRs posteriores à fotografia.
+2. Localize os IDs afetados e cite-os no PR. Se nova decisão, acrescente ID, data, autor/autoridade, escopo, estado, fonte. Se corrigir, acrescente entrada que identifica a anterior como substituída; não reescreva o histórico.
+3. Antes de repetir ensaio, consulte as evidências. Repita somente com justificativa (mudança do código/versão/escopo, integração nova, regressão, falta de evidência suficiente ou pedido de Pedra) e registre a razão.
+4. Atualize registro-testes para cada ensaio realmente executado. Sem logs observáveis, classifique como relato ou pendência. Nunca converter teste simulado em teste real.
+5. PR deve incluir status do candidato, riscos, rollback e lacunas. Não mesclar decisão de produto com alteração de funcionamento sem identificá-la.
+
+### Bloco sugerido para AGENTS.md
+
+> Consulte `docs/registro-decisoes.md` e `docs/registro-testes.md` **antes de editar, testar ou delegar**. Cada PR registra os IDs de decisão afetados e atualiza os ensaios realizados com commit, ambiente, executor, versões, procedimento, resultado, evidência, lacunas e motivo para repetir. Não execute novamente uma prova válida do mesmo artefato sem motivo registrado; se a evidência anterior faltar, marque como recuperação pendente ou explique a repetição. Teste em simulador não equivale a teste real. Não copie segredos ou dados da campanha. Em caso de divergência entre registros, investigue e acrescente correção datada, sem apagar a entrada anterior.
+
+## Atualização de 28/12 — ação e lançamento
+
+- D-027 | Pedra: completar a operação da ficha do jogador pela Mesa Pirata, usando o Fantasy Grounds como motor e mapa. Ações que ainda exigem o mestre/não possuem operação nativa devem ser identificadas, não imitadas. Fonte: pedido direto 28/12; [auditoria](auditoria-paridade-jogador-fg.md).
+- D-028 | Solução da equipe: os adaptadores de Benes, defesa, equipamento, PP e turno são integrados por ações validadas, com estado/efeitos resolvidos no FG. A interface distingue pedido aceito e resultado. Estado: candidato integrado 3db6f45, simulação validada; ensaio físico pendente.
+- D-029 | Pedra: subir o trabalho pronto em PR e, após verificação, publicar Mesa Pirata. Estado: autorização explícita em 28/12; mudanças futuras seguem o fluxo de publicação da documentação do projeto.

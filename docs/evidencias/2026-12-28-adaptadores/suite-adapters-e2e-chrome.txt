@@ -1,0 +1,19 @@
+PASS v├¡nculo escolhido no painel
+PASS dano no FG aparece no celular
+PASS cura no celular chega ao FG
+PASS celular reaberto n├úo devolve valor antigo
+PASS dano e cura ao mesmo tempo
+PASS benes e fadiga nos dois sentidos
+PASS condi├º├Áes nos dois sentidos
+PASS painel recarregado mant├®m o v├¡nculo
+PASS jogador exporta e mestre importa pelo site
+PASS ficha inteira e recursos nos dois sentidos
+PASS sem eco e sem duplicar
+PASS desvincular para tudo e vincular retoma
+PASS troca de ficha e ponte escondida
+PASS alvo nos dois sentidos
+PASS ataque e dano pelo celular
+PASS modo a├º├úo fecha com o combate
+PASS regras antigas n├úo quebram o resto
+PASS sala da campanha recusada
++  Script exited successfully (code 0)
