@@ -11,14 +11,14 @@ A lista de itens é de Pedra. Os marcados com ➕ são sugestões do Claude, ain
 - **Export por botão.** O jogador exporta ao terminar a criação. Se só o mestre puder importar no FG, ele ganha o botão "Importar personagens de jogadores".
 - **Criação simples.** Um verificador diz se cada escolha é permitida pelas regras do sistema.
 - **Level up altera a ficha sincronizada.** Se isso não funcionar, o export volta a ficar disponível no fim do level up.
-- **O navio funciona como a ficha.** As regras dele virão documentadas pela Stella, em `docs/ficha-navio.md`.
+- **O navio funciona como a ficha.** As regras de base estão no Google Doc "Navios Savage Worlds", de Pedra, sujeito a mudanças. A Stella completa em `docs/ficha-navio.md` ([PR 5](https://github.com/emepedra/forja-swade/pull/5)).
 
 ## Retomar aqui
 
 1. **P1 e P6** estão em andamento na mesma conversa do Claude. Ela usa o `index.html`; não abra outro PR que toque nele.
 2. **P3** (só o verificador) está em andamento em outra conversa, sem tocar o `index.html`.
 3. **P2** (regra de progresso) é o próximo item livre. Também não precisa do `index.html`.
-4. **P5** espera `docs/ficha-navio.md`. Só o limite de especialistas pode ser corrigido antes.
+4. **P5a** (regras do navio) também está livre e começa em arquivo novo. **P5b** espera P1 e as respostas da Stella.
 
 ## Quadro
 
@@ -31,7 +31,8 @@ Estados: livre, em andamento, esperando, em revisão, pronto. Quem está com o i
 | **P2** | Mecânica de level up | nada para a regra; P1 para ligar | só para ligar | regra 30/12, ligada 02/01 | livre |
 | **P3** | Verificador da criação e tela guiada | nada para o verificador; P1 para a tela | só para a tela | verificador 29/12, tela 01/01 | verificador em andamento |
 | **P4** | Tela em jogo, tela do mestre e tela de level up | P1, P2 | sim | 02/01 | livre |
-| **P5** | Navio sincronizado como a ficha | `docs/ficha-navio.md`, P1 | só pelo build | a definir com o documento | esperando |
+| **P5a** | Navio: regras do documento no site | nada para as regras; P1 para o painel | só pelo build | regras 31/12, painel 02/01 | livre |
+| **P5b** | Navio nas três vias, com o FG | P1, P5a, `docs/ficha-navio.md` | só pelo build | depois do ensaio | esperando |
 | **P6** | Export e importação no FG | P0, P1 | sim | 31/12 | em andamento |
 | **P7** ➕ | Pacote do mestre, publicação e contas | P0, P6 | não | 03 e 04/01 | livre |
 | **P8** ➕ | Ensaio geral | o que entrar até 02/01 | não | **05/01** | livre |
@@ -46,13 +47,13 @@ Estados: livre, em andamento, esperando, em revisão, pronto. Quem está com o i
 | Criar com o verificador | Level up, com o export de novo no fim | Navio nas três vias |
 | Ficha guardada na conta | Edição no FG de vantagens, perícias e inventário chegando ao site | Remodelagem visual |
 | Export e importação no FG | Tela guiada de criação | |
-| Ferimentos, benes, fadiga e condições nas três vias | | |
+| Ferimentos, benes, fadiga e condições nas três vias | Navio com baixas, moral por viagem, características e diário (P5a) | |
 | Navio como já funciona hoje | | |
 
 O que pode atrasar tudo:
 
 - **Testes no FG real.** Dependem de Pedra no PC. O primeiro deveria ser até 29/12, porque decide como o export e a sincronização funcionam.
-- **Documento do navio.** Se chegar depois de 30/12, não conte com o navio no ensaio.
+- **Navio.** O painel de P5a usa os mesmos arquivos de P1, então só entra no ensaio se P1 terminar até 31/12.
 
 A primeira sessão não tem data, então o que ficar de fora não atrasa a campanha.
 
@@ -112,16 +113,50 @@ Conferido na v0.8.3 (`0e78725`) e, quando indicado, no Chromium. P0 já está na
 
 ### P5. Navio, melhorias e tripulação
 
-- **Existe:** seis modelos, 21 melhorias com limite de Espaços de Melhoria (EM), canhões, 13 especialistas, contador de marinheiros, tripulantes nomeados, moral, CP, reparos e soma da Riqueza. A tripulação já conta marinheiros, NPCs e jogadores.
-- **Espera:** `docs/ficha-navio.md`, com os campos, as regras, o que é evolução do navio e como o mestre o representa no FG. Não inventar essas regras antes.
-- **Falta, já visível no código:**
-  - **Evolução:** instalar uma melhoria só muda o número. Não registra quem pagou, quanto custou nem quando ficou pronta.
-  - **Tripulação:** não há registro de baixas, contratação ou pagamento.
-  - **Fichas:** o navio mostra só nome, Riqueza e ferimentos do jogador. Falta a função a bordo.
-  - **Dados do mestre:** sem o mínimo operacional, o navio não calcula o limite de CP. A Nau está sem EM no catálogo.
-- **Pode ser feito já:** o catálogo permite um especialista de cada (dois médicos), mas a tela só limita médicos. No teste, dois timoneiros foram aceitos e a parte do saque somou os dois.
-- **Depois do documento:** aplicar ao navio o mesmo modelo de P1, com tabela de campos e três vias.
-- **Conflito:** o build regrava o bloco naval no `index.html`. Trabalhe em `naval/` e gere o `index.html` só na hora do merge.
+**Fonte das regras:** o Google Doc "Navios Savage Worlds", no Drive de Pedra. Ele pode mudar, então confira lá antes de codificar. Os números entram por `naval/sync-catalog.cjs`; não copie o texto para o repositório. Comparado com o site em 27/12/2026.
+
+**O que o documento resolve**
+
+- **Evolução:** o documento não prevê nível de navio. Ele evolui por melhorias, compradas e removidas em estaleiro, dentro do limite de Espaços de Melhoria (EM), com preço em porcentagem do valor do navio.
+- **Tripulação:** abaixo da ideal, metade dos CP. Sem tripulação suficiente, zero.
+- **NPCs:** os 13 especialistas têm custo de contratação e parte do saque, retirada antes da divisão. Bônus da mesma função não se somam.
+- **Moral:** cai no máximo 1 por viagem, em regra, e em 0 há motim com deserção.
+
+**O que o site já tem:** os seis modelos, 21 melhorias, três canhões, 13 especialistas e três tipos de reparo do documento, com EM, CdT, CP, moral e ferimentos.
+
+**P5a. Dá para começar agora**
+
+| Falta no site | Regra no documento |
+|---|---|
+| Características de cada modelo, como gastar 1 CP em uma segunda mudança de posição | Estatísticas dos Navios |
+| Metade dos CP abaixo da tripulação ideal. Hoje o limite fica indefinido se o mestre não informar o mínimo | Tripulação |
+| Gastar até 3 CP por teste e recuperar todos após descanso | Crew Points |
+| Baixas a cada ferimento, com o efeito do Médico e do Veterano | Perdas de Tripulação |
+| Fim de viagem, motim, deserção e recuperação de moral | Moral |
+| Capitão e oficiais, inclusive jogadores | Sendo Comandantes |
+| Recarga dos canhões | Recarga |
+| Divisão do saque | Recrutamento e Saque |
+| Diário: quem instalou, contratou ou perdeu o quê, quanto custou e quando | proposta do Claude |
+
+As rolagens continuam no FG. O site recebe o resultado e aplica o efeito, com desfazer.
+
+- **Primeiro passo:** regras em arquivo novo dentro de `naval/`, com testes. Não toca `panel.js`, `sync.js` nem as regras do Firebase, que P1 está usando.
+- **Segundo passo, depois de P1:** ligar ao painel e gravar o diário. Gere o `index.html` com o build só na hora do merge.
+- **Fora de P5a:** posições, abordagem e combate naval completo ficam na mesa do FG.
+
+**P5b. Espera P1 e a Stella:** tabela de campos do navio e as três vias, no mesmo modelo da ficha.
+
+**Dúvidas para a Stella**, que o documento não responde:
+
+1. Como o navio aparece no FG: veículo, NPC ou ficha própria? E quais campos o mestre altera durante a sessão?
+2. Qual é o valor base de cada modelo? Sem ele, o preço das melhorias não sai.
+3. A Nau aceita melhorias? Ela não aparece na tabela de EM.
+4. A partir de quantos tripulantes o navio fica com zero CP?
+5. Brig é 10 a 20 ou 10 a 25? Fragata é 25 a 40 ou 25 a 50? O documento traz os dois.
+6. Os canhões frontais e traseiros citados em cada modelo já vêm instalados ou são só o espaço para a melhoria? E como de 2 a 16 canhões viram CdT 1?
+7. Dá para contratar dois especialistas da mesma função, cada um com sua parte do saque? O documento diz só que o bônus não soma; o catálogo do site marca um de cada, mas a tela aceita dois.
+8. Qual é a ordem das categorias de Carga?
+9. Um navio capturado vira um segundo navio da tripulação? Hoje o site só guarda um.
 
 ### P6. Export direto para o Fantasy Grounds
 
@@ -177,12 +212,11 @@ O trabalho segue pela sugestão até Pedra dizer outra coisa.
 
 | | Pergunta | Sugestão | Trava |
 |---|---|---|---|
-| **D3** | O navio tem nível próprio ou evolui só por melhorias? | Esperar o documento da Stella. | P5 |
 | **D4** | O ensaio usa a sala da campanha? | Não. Criar uma sala de ensaio; hoje o site sempre abre a da campanha, então falta um jeito de escolher. | P7 |
 | **D5** | Dois lados mudam o mesmo texto ou item ao mesmo tempo. Quem vale? | A última mudança, com a anterior guardada na cópia de segurança. | P1 |
 | **D6** | O mestre dá no FG algo que o verificador não permite. O site recusa? | Não. Aceita e mostra o aviso "fora das regras". | P1, P3 |
 
-Respondidas: D1 (sincroniza tudo) e D2 (os três lados editam), em 27/12.
+Respondidas em 27/12: D1 (sincroniza tudo), D2 (os três lados editam) e D3 (o documento dos navios só prevê melhorias, sem nível).
 
 ## Dias
 
@@ -190,10 +224,10 @@ Respondidas: D1 (sincroniza tudo) e D2 (os três lados editam), em 27/12.
 |---|---|---|
 | 28/12 | P1: ficha na conta | verificador (P3), regra de progresso (P2), tabela de campos |
 | 29/12 | P1: recursos nas três vias | P2, P3, **teste no FG real com Pedra** |
-| 30/12 | P6: export e importação | P2, **data limite do documento do navio** |
-| 31/12 | P1: resto da ficha | testes das regras do Firebase |
+| 30/12 | P6: export e importação | P2, regras do navio (P5a) |
+| 31/12 | P1: resto da ficha | regras do navio (P5a), testes das regras do Firebase |
 | 01/01 | P3: tela guiada | guia do mestre (P7) |
-| 02/01 | P4 e ligação de P2 | guia do mestre (P7) |
+| 02/01 | P4, ligação de P2 e painel de P5a | guia do mestre (P7) |
 | 03/01 | correções | P7: pacote, publicação e contas |
 | 04/01 | só correções | instalar no PC do mestre e testar a conexão |
 | **05/01** | nada | **ensaio** |
