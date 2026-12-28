@@ -62,9 +62,16 @@ function openAdmin(){
    if(!name||!removed(id))return;
    b.disabled=true;
    try{
-    if(!await ForjaSheet.confirmDelete('Apagar da lista?', 'O perfil revogado de '+name+' será apagado da lista desta mesa. A ficha, a reserva do nome e os demais jogadores serão preservados.', 'Apagar da lista'))return;
+    if(!await ForjaSheet.confirmDelete('Apagar da lista?', 'O perfil revogado de '+name+' e a reserva do nome serão apagados desta mesa. A ficha e os demais jogadores serão preservados.', 'Apagar da lista'))return;
     if(gen!==generation||!$('pirateAdmin').open||!removed(id)||profiles[id].name!==name||!(owner||role==='manager'))return;
-    // A regra verifica a ausência de acesso também no instante da gravação.
+    if(owner&&currentUser?.getIdToken&&typeof fetch==='function'&&accessEndpoint){
+     const token=await currentUser.getIdToken();
+     const r=await fetch(accessEndpoint,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({acao:'apagarPerfil',perfil:id})});
+     if(r.ok){status.textContent='Perfil e reserva de nome apagados.';return}
+     if(r.status===409){status.textContent='O perfil ainda está ativo ou mudou. Confira a lista.';return}
+     throw Error('delete_failed');
+    }
+    // Fallback para gerente sem token de proprietário: remove apenas do diretório.
     const result=await directory.child(id).transaction(p=>p?.active===true&&p.name===name?null:undefined,undefined,false);
     status.textContent=result.committed?'Perfil removido da lista.':'O perfil mudou. Confira a lista.';
    }catch{status.textContent='Não foi possível apagar o perfil. Confira as permissões e tente de novo.'}

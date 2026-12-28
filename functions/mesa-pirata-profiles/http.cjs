@@ -14,7 +14,7 @@ function handler({services,origins,allow=createThrottle({perSource:24,globalLimi
    if(req.method==='GET')return res.status(200).json({perfis:C.publicProfiles(await services.readDirectory())});
    if(!req.is('application/json')||Number(req.get('content-length')||0)>1024||req.rawBody?.length>1024||!req.body||typeof req.body!=='object'||Array.isArray(req.body))return res.status(400).json({error:'invalid_request'});
    const {acao,...body}=req.body;
-   if(typeof acao!=='string'||!['login','criar','proteger','alterarSenhaMestre','renomear','resetar'].includes(acao))return res.status(400).json({error:'invalid_request'});
+   if(typeof acao!=='string'||!['login','criar','proteger','alterarSenhaMestre','renomear','resetar','apagarPerfil'].includes(acao))return res.status(400).json({error:'invalid_request'});
    if(((acao==='login'&&(body.perfil==='mestre'||typeof body.senha==='string'))||acao==='proteger'||acao==='alterarSenhaMestre')&&!allowPassword((req.ip||'unknown')+'|'+String(acao==='alterarSenhaMestre'?'mestre':body.perfil||acao)))return res.status(429).json({error:'try_later'});
    let result;
    if(acao==='login')result=await C.login(body,services);
@@ -26,6 +26,7 @@ function handler({services,origins,allow=createThrottle({perSource:24,globalLimi
     if(acao==='proteger')result=await C.protect(body,u,services);
     else if(acao==='alterarSenhaMestre')result=await C.alterMasterPassword(body,u,services);
     else if(acao==='renomear')result=await C.rename(body,u,services);
+    else if(acao==='apagarPerfil')result=await C.deleteProfile(body,u,services);
     else result=await C.resetPassword(body,u,services);
    }
    const {status,...payload}=result;return res.status(status).json(payload);
