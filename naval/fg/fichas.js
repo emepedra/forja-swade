@@ -1,0 +1,63 @@
+// Ficha inteira nas tres vias: junta a ficha da conta (Firebase) com o retrato que o FG manda.
+window.PonteFichas=(function(){
+'use strict';
+const X=ForjaSheet,GAP=350;
+let t=null,FG=null,docs={},photos={},written={},busy={},timers={},sentFichas='';
+const cid=uid=>docs[uid]?.fields?.characterId,active=uid=>!!docs[uid]?.fields&&docs[uid].meta?.active!==false;
+// O personagem do FG daquela ficha. Uma copia feita no FG leva o mesmo codigo; vale a vinculada ou a mais antiga.
+function sheetOf(uid){const all=t.sheets().filter(s=>s.ficha&&s.ficha===cid(uid));return all.find(s=>t.links().some(l=>l.id===s.id&&l.uid===uid))||all[0]}
+const linked=(id,uid)=>t.links().some(l=>l.id===id&&l.uid===uid),uidOf=id=>Object.keys(docs).find(u=>active(u)&&sheetOf(u)?.id===id&&linked(id,u));
+// Desvinculada de proposito: nao volta sozinha.
+const looseKey=()=>'mesa-pirata-fg-soltas:'+t.room,loose=()=>{try{return JSON.parse(localStorage.getItem(looseKey()))||[]}catch{return []}};
+const wants=uid=>{const f=docs[uid].fg||{};return (f.go||0)>(f.made||0)&&active(uid)};
+const ref=uid=>t.db.ref('forjaNaval/sheets/'+t.room+'/'+uid);
+const failed=e=>t?.warn(/permission/i.test(e.code||e.message)?'Esta conta não pode alterar a ficha desse jogador.':'Não sincronizei a ficha: '+e.message);
+
+function watch(uid){
+ if(docs[uid])return;const d=docs[uid]={stops:[]};
+ for(const k of ['fields','meta','fg']){const r=ref(uid).child(k),f=s=>{d[k]=s.val();refresh()};r.on('value',f,()=>{});d.stops.push(()=>r.off('value',f))}
+}
+function refresh(){
+ if(!t)return;for(const u of Object.keys(t.players()))watch(u);
+ const create=[],tags=[];
+ for(const uid of Object.keys(docs)){
+  if(!active(uid))continue;const s=sheetOf(uid),link=t.links().find(l=>l.uid===uid);
+  if(!s){if(link){const x=t.sheets().find(y=>y.id===link.id);if(x&&!x.ficha)tags.push({id:x.id,ficha:cid(uid)})}else if(wants(uid))create.push(cid(uid));continue}
+  if(wants(uid)||!docs[uid].fg?.made)ref(uid).child('fg/made').set(t.stamp).catch(failed);
+  if(!link&&!t.links().some(l=>l.id===s.id)&&t.players()[uid]&&!loose().includes(s.id))return t.link(s.id,uid);
+  soon(s.id);
+ }
+ const now=JSON.stringify([create,tags]);if(now!==sentFichas){sentFichas=now;t.post('/fichas',{create,tags})}
+ draw();
+}
+function soon(id){clearTimeout(timers[id]);timers[id]=setTimeout(()=>work(id),GAP)}
+async function work(id){
+ const uid=t&&uidOf(id),p=photos[id],s=t?.sheets().find(x=>x.id===id);if(!uid||!p||!t.online()||!s)return;
+ if(busy[id]){busy[id]='again';return}busy[id]=true;
+ try{
+  const flat=X.fromTree(docs[uid].fields),link=t.links().find(l=>l.id===id),plan=FG.plan(flat,p.text,{written:written[id]||{},prefer:link?.from});
+  if(Object.keys(plan.set).length){
+   // Primeiro a conta, depois a confirmacao para o FG. A versao anterior fica guardada.
+   const first=!p.text.split('!')[1];
+   await X.keepVersion({ref:ref(uid),remote:flat,reason:plan.conflict?'Mudou nos dois lados':'Mudança no Fantasy Grounds',auto:!plan.conflict&&!first,me:t.uid,stamp:t.stamp,newId:t.newId});
+   const update={'meta/at':t.stamp,'meta/by':t.uid};for(const [k,v] of Object.entries(plan.set))update['fields/'+k]=v;
+   await ref(uid).update(update);written[id]={...written[id],...plan.wrote};busy[id]='again';
+  }else{const b=ForjaFichaFG.readBase(p.text.split('!')[1]||'')||{};for(const [k,v] of Object.entries(written[id]||{}))if((b[k]??null)===v)delete written[id][k];
+   t.post('/ordens',{id,hash:p.hash,lines:plan.lines.length||plan.changed?[...plan.lines,'B~'+plan.base]:[]})}
+ }catch(e){failed(e)}
+ const again=busy[id]==='again';busy[id]=false;if(again)soon(id);
+}
+const ask=uids=>Promise.all(uids.map(u=>ref(u).child('fg/go').set(t.stamp))).catch(failed);
+function draw(){
+ const box=document.getElementById('exportadas');if(!box||!t)return;const all=Object.keys(docs).filter(u=>active(u)&&!sheetOf(u));
+ box.replaceChildren(...all.map(u=>t.el('li',{},t.el('div',{className:'linha'},t.el('strong',{textContent:docs[u].fields.name||'Sem nome'}),t.el('small',{textContent:wants(u)?'Será criado quando o Fantasy Grounds responder':docs[u].fg?.asked?'Exportado pelo jogador':'Ainda não exportado pelo jogador'}),t.el('button',{textContent:'Importar',disabled:wants(u),onclick:()=>ask([u])})))));
+ if(!all.length)box.append(t.el('li',{textContent:'Nenhum personagem esperando importação.'}));
+ const ready=all.filter(u=>docs[u].fg?.asked&&!wants(u)),b=document.getElementById('importar');b.disabled=!ready.length;b.onclick=()=>ask(ready);
+}
+return {refresh,loosen(id,on){localStorage.setItem(looseKey(),JSON.stringify([...loose().filter(x=>x!==id),...(on?[id]:[])]))},synced:id=>!!(t&&uidOf(id)&&photos[id]),
+ photo(p){photos[p.id]=p;if(!t)return;t.draw();soon(p.id)},
+ async open(ctx){
+  if(!FG){const [catalog,races,powers,gear]=await Promise.all(['catalogo','racas','poderes','equipamentos'].map(f=>fetch('/'+f+'.json').then(r=>r.json())));FG=ForjaFichaFG.createFG({catalog,races,powers,gear})}
+  t=ctx;sentFichas='';refresh()},
+ close(){for(const d of Object.values(docs))for(const f of d.stops)f();for(const k of Object.values(timers))clearTimeout(k);t=null;docs={};photos={};written={};busy={}}};
+})();

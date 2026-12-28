@@ -1,6 +1,6 @@
 # Ponte com o Fantasy Grounds
 
-Junta ferimentos, fadiga, benes, Pontos de Poder e condições da ficha no Fantasy Grounds (FG) com os da Forja, nos dois sentidos. Extensão 0.3, ainda só para sala de teste e ainda não testada no FG real.
+Junta a ficha inteira do Fantasy Grounds (FG) com a da Forja, nos dois sentidos, e cria no FG os personagens que os jogadores exportam. Extensão 0.4, ainda só para sala de teste e ainda não testada no FG real.
 
 ## Como funciona
 
@@ -29,6 +29,29 @@ Nomes lidos no ruleset SavageWorlds e na campanha de teste, em 28/12/2026. A tab
 - A extensão usa `ActionEffect.applyEffect`, do próprio ruleset, então valem os efeitos ligados. Marcar Atordoado, por exemplo, também marca Distraído.
 - `/ponte campos` mostra no chat os campos que a primeira ficha da campanha tem, para conferir depois de uma atualização do ruleset.
 
+## Ficha inteira
+
+1. A extensão tira um retrato do personagem (`mesa_pirata_ficha.lua`) e manda em pedaços quando ele muda.
+2. O painel (`fichas.js`) compara o retrato, a ficha da conta e o que os dois tinham em comum da última vez, com a conta de `../../personagem/ficha-fg.js`. O ponto em comum fica na própria ficha do FG, em `mesapirata.campos`.
+3. O que mudou no FG vai para a conta, e o que mudou na Forja volta em linhas. As linhas só valem para o retrato de onde saíram. Se a ficha mudou no caminho, a conta é refeita.
+
+| Forja | FG | Quem muda |
+|---|---|---|
+| Nome, atributos, perícias | `name`, `agility`…, `skills` | os dois |
+| Vantagens, complicações, poderes | `edges`, `hindrances`, `powerlist` | os dois |
+| Conceito e história | `notes`, um depois do outro | os dois |
+| Inventário e quantidade | `weaponlist` (armas), `invlist` (o resto) | os dois |
+| Riqueza depois de finalizar | `wealth.wealth`, `deadbroke` | os dois |
+| Item do FG que a Forja não conhece | qualquer uma das listas | os dois, como texto em "Do Fantasy Grounds" |
+| Raça e o que vem dela, fundos da criação, Antecedente Arcano | `race`, `special`, `coins`, `arcanebackgrounds` | só a Forja |
+| Movimentação, Aparar, Resistência, Armadura, Tamanho, corrida | `pace`, `parry`, `toughness`, `armor`, `size`, `rundie` | calculados pela Forja; um ajuste feito no FG fica no FG |
+
+- Cada item leva a chave da Forja no campo `forja`. Item posto pelo mestre é reconhecido pelo registro do livro ou pelo nome, em inglês ou português.
+- Se os dois lados mudarem o mesmo campo, vale o FG, e a ficha anterior fica em Versões.
+- `DB.import` não é usado. A extensão cria o personagem com `DB.createChild` e grava o código da ficha em `mesapirata.ficha`, então importar de novo não duplica.
+- Armaduras e escudos entram como itens comuns, porque a Forja já os soma em Armadura.
+- Se o FG não aceitar uma mudança em três tentativas, a ponte para de insistir e o painel avisa.
+
 ## Usar com a sala de teste
 
 1. Compacte o conteúdo de `extension/` em um zip com `extension.xml` na raiz, renomeie para `.ext` e copie para a pasta `extensions` do FG. Desligue as extensões das provas anteriores.
@@ -41,7 +64,7 @@ O painel recusa a sala da campanha de propósito. Ver "Antes de usar na campanha
 
 ## Limites conhecidos
 
-- Iniciativa e o resto da ficha ficam para depois. Ver [ficha sincronizada](../../docs/ficha-sincronizada.md).
+- Iniciativa, retrato e progressos ainda não vão. O campo `advances` espera a mecânica de level up (P2). Ver [ficha sincronizada](../../docs/ficha-sincronizada.md).
 - O PC do mestre precisa ficar com a ponte e o painel abertos. A Forja continua funcionando sem eles, e as mudanças entram quando voltam.
 - Se a ponte cair, o FG não é avisado. A próxima mudança de ferimentos, fadiga, benes, Abalado ou Incapacitado no FG retoma a conversa após 15 segundos, ou use `/ponte on`.
 - Quem usava a extensão 0.2 precisa escolher de novo por qual lado começar, vinculando outra vez.
