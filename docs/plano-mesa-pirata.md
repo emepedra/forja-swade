@@ -36,6 +36,7 @@ Estados: livre, em andamento, esperando, em revisão, pronto. Quem está com o i
 | **P6** | Export e importação no FG | P0, P1 | sim | 31/12 | pronto e testado no FG real em 28/12 |
 | **P7** ➕ | Pacote do mestre, publicação e contas | P0, P6 | não | 03 e 04/01 | livre |
 | **P8** ➕ | Ensaio geral | o que entrar até 02/01 | não | **05/01** | livre |
+| **P10** | Modo ação: alvo e rolagem pelo site, no FG | P1; regras do Firebase publicadas | só pelo build | 02/01 | em andamento |
 | **P9** | Remodelagem visual | P1 a P6 | sim | depois | livre |
 
 ## O dia 5 ainda cabe?
