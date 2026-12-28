@@ -41,11 +41,12 @@ async function firebaseStore(M,settings,id,{create=false,draft=null}={}){
  const onValue=s=>{current=normalize(M,s.val());notify()},onConn=s=>{connected=s.val()===true;notify()},conn=db.ref('.info/connected');
  base.on('value',onValue,e=>{connected=false;notify();console.error('Forja Naval: ',e.message)});conn.on('value',onConn);
  function requireOnline(){if(closed||!connected)throw Error('Sem conexão. Aguarde antes de editar o navio compartilhado.')}
- return {uid,mode:'firebase',id,read:()=>clone(current),subscribe(f){listeners.add(f);f(clone(current),connected);return()=>listeners.delete(f)},close(){closed=true;base.off('value',onValue);conn.off('value',onConn);listeners.clear()},
+ const cardRef=who=>base.child('players/'+(who||uid));
+ return {uid,mode:'firebase',id,db,stamp:root.firebase.database.ServerValue.TIMESTAMP,read:()=>clone(current),subscribe(f){listeners.add(f);f(clone(current),connected);return()=>listeners.delete(f)},close(){closed=true;base.off('value',onValue);conn.off('value',onConn);listeners.clear()},
  async change(fn){requireOnline();let tx=await shipRef.transaction(v=>{if(!v)return;let s=normalize(M,{ship:v}).ship;if(fn(s,current.players)===false)return;return s},undefined,false);return tx.committed},
  async publish(p){requireOnline();await playerRef.set(M.serializePlayer(p));return true},
- async publishProfile(p){requireOnline();return publishProfile(M,playerRef,p)},
- async adjustWounds(delta){requireOnline();return adjustWounds(playerRef,delta)},
+ async publishProfile(p,who){requireOnline();return publishProfile(M,cardRef(who),p)},
+ async adjustWounds(delta,who){requireOnline();return adjustWounds(cardRef(who),delta)},
  async unlink(){requireOnline();await playerRef.remove();return true},
  async upload(blob){requireOnline();let media=(await db.ref('forjaNaval/mediaKey').once('value')).val();if(!validRoom(media))throw Error('Imagens ainda não configuradas para a mesa.');let path='forjaNaval/'+media+'/'+roomId()+'.jpg';let ref=storage.ref(path);await ref.put(blob,{contentType:'image/jpeg',cacheControl:'private, max-age=3600'});return ref.getDownloadURL()}};
 }
