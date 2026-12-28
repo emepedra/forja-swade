@@ -61,7 +61,9 @@ O efeito precisa funcionar em celular e desktop. Manter a ficha, as escolhas, o 
 
 A proposta aceita combina retrato em moldura de madeira, atributos em placas metálicas, vantagens em cartas ilustradas, inventário em couro e informações pessoais em papel. No celular, reorganizar esses materiais na vertical e manter campos e botões legíveis. A posição de cada peça ainda será definida.
 
-### 07 — Resumo de aventura e modo combate
+### 07 — Resumo de aventura e modo ação
+
+**Atualização de 28/12/2026.** Pedra trocou o nome "modo combate" por **modo ação** e pediu alvo e rolagem pelo site, executados no Fantasy Grounds. Isso substitui o que os itens 07 e 08 dizem sobre não rolar pelo celular. Estado em [P10](plano-mesa-pirata.md#p10-modo-ação). O texto abaixo é o registro anterior.
 
 **Decisão de Pedra.** Durante a sessão, abrir a ficha no resumo de aventura. A primeira tela deve reunir retrato compacto, identidade, condições atuais, estatísticas essenciais e atalhos. A ordem e os campos exatos continuam em aberto. A proposta de separar a criação do personagem do uso em jogo ainda precisa de confirmação.
 

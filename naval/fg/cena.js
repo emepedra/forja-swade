@@ -1,0 +1,43 @@
+// Modo acao no painel: publica o combate do FG para o site e leva os pedidos dos jogadores a ponte.
+window.PonteCena=(function(){
+'use strict';
+const A=ForjaAcao,LATE=20000;
+let t=null,text='',now=null,done={},sent={},sentScene='',seen={},skew=0,stops=[],blocked=false,joined=false;
+const base=()=>t.db.ref('forjaNaval/actions/'+t.room),room=()=>t.db.ref('forjaNaval/rooms/'+t.room+'/scene');
+const uidOf=sheet=>t.links().find(l=>l.id===sheet)?.uid;
+function failed(e){if(!t)return;if(/permission/i.test(e.code||e.message)){blocked=true;t.warn('O modo ação ainda não funciona nesta mesa: faltam as regras novas do Firebase. O resto continua sincronizado.')}else t.warn('Não enviei o combate ao site: '+e.message)}
+const put=(ref,value)=>(value?ref.set({...value,at:t.stamp}):ref.remove()).catch(failed);
+// Grava so o que mudou. Sem FG ou sem combate, o modo acao some do site.
+function refresh(){
+ if(!t||blocked)return;if(!t.online()){joined=false;return}
+ // Ao (re)conectar: o Firebase apaga a cena se este painel sumir, entao ela precisa ser escrita de novo.
+ if(!joined){joined=true;sentScene='';room().onDisconnect().remove().catch(()=>{})}
+ const on=t.alive()&&now&&now.scene.list.length;
+ const scene=on?{round:now.scene.round,list:now.scene.list.map(({sheet,...c})=>{const uid=sheet&&uidOf(sheet);return uid?{...c,uid}:c})}:null,key=JSON.stringify(scene);
+ if(key!==sentScene){sentScene=key;put(room(),scene)}
+ const next={};if(on)for(const [sheet,s] of Object.entries(now.sheets)){const uid=uidOf(sheet);if(uid&&t.players()[uid])next[uid]={targets:s.targets,acts:s.acts,hits:s.hits}}
+ for(const uid of new Set([...Object.keys(next),...Object.keys(sent)])){
+  const value=next[uid]?{...next[uid],...(done[uid]?{done:done[uid]}:{})}:null,k=JSON.stringify(value);
+  if(k===(sent[uid]||'null'))continue;if(value)sent[uid]=k;else delete sent[uid];put(base().child(uid+'/state'),value);
+ }
+}
+const finish=(uid,id,code)=>{done[uid]={id,code};refresh()};
+async function asked(uid,q){
+ if(!q||seen[uid]===q.id)return;seen[uid]=q.id;
+ // Pedido antigo, de antes de a ponte abrir: nao rola nada atrasado.
+ if(!A.valid(q)||Date.now()+skew-q.at>LATE)return;
+ const link=t.links().find(l=>l.uid===uid);if(!link||!t.alive())return finish(uid,q.id,'perdida');
+ if(!now?.sheets[link.id])return finish(uid,q.id,'fora');
+ if(!['x','-'].includes(q.target)&&!now.scene.list.some(c=>c.id===q.target))return finish(uid,q.id,'alvo');
+ try{await t.post('/acao',{sheet:link.id,id:q.id,target:q.target,kind:q.kind,item:q.item})}catch{finish(uid,q.id,'perdida')}
+}
+return {refresh,
+ show(raw){text=raw;now=text?A.read(text,ForjaFichaFG.dec):null;refresh()},
+ answer({id,acao,code}){const uid=t&&uidOf(id);if(uid)finish(uid,acao,code)},
+ open(ctx){
+  t=ctx;blocked=joined=false;sentScene='';sent={};done={};seen={};
+  const offset=t.db.ref('.info/serverTimeOffset'),onOffset=s=>{skew=s.val()||0},add=s=>asked(s.key,s.child('ask').val());
+  offset.on('value',onOffset);const list=base();list.on('child_added',add,failed);list.on('child_changed',add,()=>{});
+  stops=[()=>offset.off('value',onOffset),()=>{list.off('child_added',add);list.off('child_changed',add)}];refresh()},
+ close(){for(const f of stops.splice(0))f();if(t&&!blocked)room().remove().catch(()=>{});t=null;now=null;text=''}};
+})();
