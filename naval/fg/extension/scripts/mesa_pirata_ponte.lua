@@ -2,7 +2,8 @@
 -- O FG informa os totais atuais e os ultimos totais confirmados ("base"). A diferenca e o que mudou aqui.
 -- Base, vinculo e contador ficam gravados na ficha, para sobreviver ao fechamento do FG.
 
-local URL = "http://127.0.0.1:47841/fg/sync?f=";
+local HOST = "http://127.0.0.1:47841/fg/";
+local PART = 1500; -- tamanho de cada pedaco do retrato no endereco
 
 -- Mesma ordem de naval/recursos.js. Nomes conferidos no ruleset SavageWorlds e na campanha de teste.
 -- "effect" e uma condicao que o FG guarda como efeito no rastreador de combate.
@@ -25,6 +26,7 @@ local nRun = 0;
 local nAsked = 0;
 local bWaiting = false; -- a ponte ainda nao esta pronta
 local ask;
+local aParts = {}; -- pedacos de retrato que a ponte pediu
 
 local function say(sText)
 	Comm.addChatMessage({ text = "[Mesa Pirata] " .. sText });
@@ -130,9 +132,11 @@ local function pack()
 	for sID, node in pairs(DB.getChildren("charsheet")) do
 		local sLink = DB.getValue(node, "mesapirata.link", "");
 		local sBase = DB.getValue(node, "mesapirata.totais", "");
+		local sFicha = DB.getValue(node, "mesapirata.ficha", "");
 		table.insert(aRows, table.concat({
 			sID, totals(node), sLink, DB.getValue(node, "mesapirata.n", 0),
 			sBase ~= "" and sBase or "x", hex(DB.getValue(node, "name", "")),
+			sFicha, sFicha ~= "" and MesaPirataFicha.hash(MesaPirataFicha.snapshot(node)) or "",
 		}, "~"));
 	end
 	table.sort(aRows);
@@ -183,8 +187,17 @@ local function merge(node, n, sSeen, sTotal, sMax)
 	end
 end
 
+-- Corta o retrato em pedacos, porque ele nao cabe em um endereco so.
+local function queueParts(sID, node)
+	local s = MesaPirataFicha.snapshot(node);
+	local sHash, nParts = MesaPirataFicha.hash(s), math.ceil(#s / PART);
+	for i = 1, nParts do
+		table.insert(aParts, table.concat({ "ficha?i=", sID, "&h=", sHash, "&p=", i, "&t=", nParts, "&d=", s:sub((i - 1) * PART + 1, i * PART) }));
+	end
+end
+
 local function receive(sText)
-	local bReady = sText:match("^mesapirata3;pronto") ~= nil;
+	local bReady = sText:match("^mesapirata4;pronto") ~= nil;
 	if not bReady then
 		if not bWaiting then
 			bWaiting = true;
@@ -211,18 +224,36 @@ local function receive(sText)
 			merge(tNodes[sID], tonumber(n), sSeen, sTotal, sMax);
 		end
 	end
+	for sID, sCode in sText:gmatch("\nT~([%w_%-]+)~(%x+)") do
+		if tNodes[sID] and DB.getValue(tNodes[sID], "mesapirata.ficha", "") ~= sCode then
+			DB.setValue(tNodes[sID], "mesapirata.ficha", "string", sCode);
+			DB.setValue(tNodes[sID], "mesapirata.campos", "string", "");
+		end
+	end
+	MesaPirataFicha.apply(tNodes, sText);
+	for sCode in sText:gmatch("\nN~(%x+)") do
+		if MesaPirataFicha.create(tNodes, sCode) then
+			say("Personagem importado da Forja.");
+		end
+	end
+	for sID in sText:gmatch("\nQ~([%w_%-]+)") do
+		if tNodes[sID] then
+			queueParts(sID, tNodes[sID]);
+		end
+	end
 end
 
 ask = function(nMine)
 	nAsked = os.time();
-	Interface.openURL(URL .. pack(), function(...)
+	local sPart = table.remove(aParts, 1);
+	Interface.openURL(HOST .. (sPart or "sync?f=" .. pack()), function(...)
 		if not bOn or nMine ~= nRun then
 			return;
 		end
 		local sText = nil;
 		for i = select("#", ...), 1, -1 do
 			local v = select(i, ...);
-			if type(v) == "string" and v:match("^mesapirata3;") then
+			if type(v) == "string" and v:match("^mesapirata4;") then
 				sText = v;
 				break;
 			end
@@ -232,7 +263,9 @@ ask = function(nMine)
 			say("A ponte respondeu num formato inesperado. Parei.");
 			return;
 		end
-		receive(sText);
+		if not sPart then
+			receive(sText);
+		end
 		ask(nMine);
 	end);
 end
@@ -241,6 +274,7 @@ local function start()
 	nRun = nRun + 1;
 	bOn = true;
 	bWaiting = false;
+	aParts = {};
 	ask(nRun);
 end
 

@@ -58,5 +58,7 @@ test('ficha inteira: dono e mestre editam, os outros nem leem',async()=>{
  for(const w of [beto,out]){await denied(at(w,ana.uid).once('value'));await denied(at(w,ana.uid).child('fields/name').set('X'));await denied(w.db.ref('forjaNaval/sheets/'+ROOM).once('value'))}
  await denied(at(master,'ninguem').set({fields:{characterId:'a'.repeat(32),name:'X',attrs:{Vigor:4},skills:{Lutar:0}},meta:{at:stamp,by:master.uid,active:true}}));
  const ref=at(ana,ana.uid);await denied(ref.remove());await denied(ref.child('meta/by').set(master.uid==='x'?'':'outro'));await denied(ref.child('fields/name').set('x'.repeat(10001)));await denied(ref.child('intruso').set(1));await denied(ref.child('fields/attrs').remove());
+ // Exportar e do jogador; importar e marcar como criado e do mestre.
+ await ref.child('fg/asked').set(stamp);await denied(ref.child('fg/go').set(stamp));await denied(ref.child('fg/made').set(stamp));const gmRef=at(master,ana.uid);await gmRef.child('fg/go').set(stamp);await gmRef.child('fg/made').set(stamp);await ref.child('fg/asked').set(stamp);await denied(ref.child('fg/outro').set(1));await denied(ref.child('fg/go').set(stamp));await ref.child('fields/extras/invlist-id-00001').set('["invlist","Mapa",1]');
  mine.sync.close();gm.sync.close();
 });

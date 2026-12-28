@@ -14,8 +14,8 @@ const cred=n=>`firebase.auth.GoogleAuthProvider.credential(${JSON.stringify(JSON
  const sitePort=await listen(site),setup={config,room:ROOM,emulator:true},b=createBridge({setup,vendor:path.join(root,'naval/vendor'),hold:150}),port=await listen(b.server);
  const br=await chromium.launch(),errors=[];const page=async o=>{const p=await(await br.newContext(o)).newPage();p.on('pageerror',e=>errors.push(e.message));return p};
  const signup=n=>fetch('http://127.0.0.1:9099/identitytoolkit.googleapis.com/v1/accounts:signInWithIdp?key=demo-key',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({postBody:'providerId=google.com&id_token='+encodeURIComponent(JSON.stringify({sub:n,email:n+'@example.test',email_verified:true})),requestUri:'http://localhost',returnSecureToken:true})}).then(r=>r.json()).then(r=>r.localId);
- const master=await signup('mestre'),ana=await signup('ana');
- await admin('forjaNaval',{ownerEmail:'dono@example.test',campaignRoom:CAMPAIGN,access:{[master]:{role:'manager'},[ana]:{role:'player'}},rooms:{[ROOM]:{ship:M.initial('escuna')},[CAMPAIGN]:{ship:M.initial('escuna')}}});
+ const master=await signup('mestre'),ana=await signup('ana'),beto=await signup('beto');
+ await admin('forjaNaval',{ownerEmail:'dono@example.test',campaignRoom:CAMPAIGN,access:{[master]:{role:'manager'},[ana]:{role:'player'},[beto]:{role:'player'}},rooms:{[ROOM]:{ship:M.initial('escuna')},[CAMPAIGN]:{ship:M.initial('escuna')}}});
  await admin('forjaNaval/campaignRoom',null);
  const player=()=>admin('forjaNaval/rooms/'+ROOM+'/players/'+ana);
 
@@ -42,6 +42,18 @@ const cred=n=>`firebase.auth.GoogleAuthProvider.credential(${JSON.stringify(JSON
  a.equal(w.wounds('id-00002'),1);
  await panel.reload();await panel.getByText('Fantasy Grounds conectado').waitFor();w.set('id-00001',1);await onPhone(1);console.log('PASS painel recarregado mantém o vínculo');
  if(process.env.FOTOS)await panel.screenshot({path:process.env.FOTOS+'/painel.png'});
+ // Exportar, importar pelo site do mestre e manter a ficha inteira igual.
+ const S0=await page({viewport:{width:390,height:844},isMobile:true,hasTouch:true}),enter=async(p,n)=>{p.setDefaultTimeout(9000);await p.goto(url);await p.waitForFunction(()=>!!ForjaAccess.getSession());await p.evaluate(`ForjaAccess.getSession().auth.signInWithCredential(${cred(n)}).then(()=>1)`);await p.waitForFunction(()=>ForjaNaval.getStore().mode==='firebase');await p.evaluate(()=>document.querySelector('#tabPersonagem').click())};
+ await enter(S0,'beto');await S0.fill('#name','Beto Caolho');await S0.evaluate(()=>edit(()=>{S.attrs.Vigor=6;S.attrs.Agilidade=8;S.skills.Lutar=6;S.edges.ambidestro='free'}));
+ const openExport=()=>S0.evaluate(()=>document.querySelector('#exportFG').click()),snap=(p,n)=>process.env.FOTOS&&p.screenshot({path:process.env.FOTOS+'/'+n+'.png'});
+ await openExport();await S0.getByRole('button',{name:'Enviar para o mestre'}).waitFor();await snap(S0,'exportar');await S0.getByRole('button',{name:'Enviar para o mestre'}).click();await S0.click('#navalDialogOK');await S0.getByText('Falta o mestre importar').waitFor();await snap(S0,'exportada');
+ a.equal(w.ids().length,2);const boss=await page({viewport:{width:1280,height:800}});await enter(boss,'mestre');await boss.getByRole('button',{name:'Fichas da mesa'}).click();await boss.getByText('Exportada pelo jogador').waitFor();await snap(boss,'importar');await boss.getByRole('button',{name:'Importar personagens de jogadores'}).click();
+ await until(()=>w.ids().length===3,'personagem criado no FG');const id=w.ids()[2];await until(()=>w.items(id,'edges')['edges/ambidestro']&&w.die(id,'vigor')==='d6'&&w.get(id,'toughness')===5,'ficha inteira no FG');await boss.getByText('No Fantasy Grounds',{exact:false}).first().waitFor();await snap(boss,'importada');console.log('PASS jogador exporta e mestre importa pelo site');
+ w.die(id,'smarts','d12');w.drop(id,'invlist','Mapa do Kraken');await S0.waitForFunction(()=>S.attrs['Astúcia']===12&&Object.keys(S.extras||{}).length===1);await S0.evaluate(()=>document.querySelector('#fichaDialog').close());await S0.click('#mobileSheet');await S0.getByText('Mapa do Kraken').waitFor();await snap(S0,'extras');
+ await S0.evaluate(()=>edit(()=>{S.attrs['Força']=6}));await until(()=>w.die(id,'strength')==='d6','força no FG');w.set(id,2);await S0.waitForFunction(()=>S.currentWounds===2);console.log('PASS ficha inteira e recursos nos dois sentidos');
+ await new Promise(r=>setTimeout(r,1500));const still=w.save();await new Promise(r=>setTimeout(r,1500));a.equal(w.save(),still,'tudo igual, nada mais muda');a.equal(w.ids().length,3);a.equal((await admin('forjaNaval/sheets/'+ROOM+'/'+beto+'/fields')).attrs['Astúcia'],12);await snap(panel,'painel-fichas');
+ await openExport();await S0.getByText('está no Fantasy Grounds desde').waitFor();console.log('PASS sem eco e sem duplicar');
+ await panel.locator('li',{hasText:'Beto Caolho'}).getByRole('button',{name:'Desvincular'}).click();w.die(id,'spirit','d8');await new Promise(r=>setTimeout(r,1500));a.equal(await S0.evaluate(()=>S.attrs['Espírito']),4);await panel.getByLabel('Jogador de Beto Caolho').selectOption({label:'Beto Caolho'});await panel.getByRole('button',{name:'Começar com os valores da Forja'}).click();await S0.waitForFunction(()=>S.attrs['Espírito']===8);console.log('PASS desvincular para tudo e vincular retoma');
  await admin('forjaNaval/campaignRoom',ROOM);await panel.reload();await panel.getByText('só aceita sala de teste').waitFor();console.log('PASS sala da campanha recusada');
  a.deepEqual(errors,[]);going=false;await br.close();site.close();b.server.closeAllConnections();b.server.close();process.exit(0);
 })().catch(e=>{console.error(e);process.exit(1)});

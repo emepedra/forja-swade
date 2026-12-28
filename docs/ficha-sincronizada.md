@@ -6,8 +6,8 @@ Como a ficha inteira fica igual no site do jogador, no site do mestre e no Fanta
 |---|---|
 | 1. Ficha na conta, com edição pelo jogador e pelo mestre | pronta (PR 7), só no emulador |
 | 2. Benes, fadiga, ferimentos e condições nas três vias | pronta, só no emulador e no FG simulado; falta testar no FG real |
-| 3. Exportar para o FG e importar personagens de jogadores | falta |
-| 4. Resto da ficha nas três vias, com o FG | falta |
+| 3. Exportar para o FG e importar personagens de jogadores | pronta, só no emulador e no FG simulado; falta testar no FG real |
+| 4. Resto da ficha nas três vias, com o FG | pronta, só no emulador e no FG simulado; falta testar no FG real |
 
 ## Etapa 1: ficha na conta
 
@@ -38,9 +38,20 @@ Código: `naval/sheet.js` (junção e envio, sem tela), `naval/ficha.js` (tela),
 
 ## Quem importa no FG
 
-Só o mestre. `DB.import` funciona apenas no computador que hospeda a mesa ([DB](https://fantasygroundsunity.atlassian.net/wiki/spaces/FGCP/pages/996644582/DB)), e o jogador só traz personagens que já usou no FG dele ([moderador do fórum, 20/07/2025](https://www.fantasygrounds.com/forums/archive/index.php/t-85423.html?pda=1)). Por isso haverá "Exportar para Fantasy Grounds" para o jogador e "Importar personagens de jogadores" para o mestre.
+Só o mestre. `DB.import` funciona apenas no computador que hospeda a mesa ([DB](https://fantasygroundsunity.atlassian.net/wiki/spaces/FGCP/pages/996644582/DB)), e o jogador só traz personagens que já usou no FG dele ([moderador do fórum, 20/07/2025](https://www.fantasygrounds.com/forums/archive/index.php/t-85423.html?pda=1)). Por isso há "Exportar para Fantasy Grounds" para o jogador e "Importar personagens de jogadores" para o mestre.
 
-A ideia é a extensão criar a ficha com `DB.createChild` e `DB.setValue`, sem arquivo. Ainda não foi provado no FG real.
+## Etapas 3 e 4: exportar, importar e manter igual
+
+1. O jogador toca em Exportar para Fantasy Grounds e envia. Isso grava `sheets/<sala>/<jogador>/fg/asked`.
+2. O mestre toca em Importar personagens de jogadores, em "Fichas da mesa" ou no painel da ponte. Isso grava `fg/go`, que só o mestre e o dono podem gravar.
+3. A ponte cria o personagem no FG, sem arquivo, e grava `fg/made`. Daí em diante a ficha inteira segue nos dois sentidos, então não é preciso exportar de novo depois do level up.
+
+- A tabela de campos e quem pode mudar cada um ficam em [naval/fg/LEIA-ME.md](../naval/fg/LEIA-ME.md).
+- O arquivo XML continua disponível como plano B, agora com ferimentos e fadiga negativos, como o FG usa.
+- Se o mestre der algo fora do orçamento da criação, a ficha aceita e continua editável. O aviso "fora das regras" depende de ligar o verificador (P3).
+- **Para P2 (level up):** basta mudar a ficha. Para o número de progressos aparecer no FG, inclua `advances` nos campos de `naval/sheet.js`; a tradução já existe.
+
+**Ainda não provado no FG real:** se a ficha criada assim abre e rola normalmente, e se o endereço de 1.500 caracteres por pedaço passa.
 
 ## Testes
 

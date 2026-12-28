@@ -15,7 +15,7 @@ A lista de itens é de Pedra. Os marcados com ➕ são sugestões do Claude, ain
 
 ## Retomar aqui
 
-1. **P1 e P6** estão em andamento na mesma conversa do Claude. Ela usa o `index.html`; não abra outro PR que toque nele.
+1. **P1 e P6** estão prontos no FG simulado. Falta o teste no FG real com Pedra. O `index.html` fica livre quando o PR deles entrar.
 2. **P3**: o verificador já está na `mesa-pirata`. Falta ligá-lo ao `index.html` e fazer a tela guiada.
 3. **P2** (regra de progresso) é o próximo item livre. Também não precisa do `index.html`.
 4. **P5a** (regras do navio) também está livre e começa em arquivo novo. **P5b** espera P1 e um teste com navio fictício no FG. As regras sem resposta usam os valores provisórios de P5.
@@ -27,13 +27,13 @@ Estados: livre, em andamento, esperando, em revisão, pronto. Quem está com o i
 | Item | O que entrega | Depende de | Toca `index.html`? | Prazo | Estado |
 |---|---|---|---|---|---|
 | **P0** | Ferimentos entre FG e ficha | nada | sim | 28/12 | na `mesa-pirata`; falta testar no FG real |
-| **P1** | Ficha inteira na conta e nas três vias | P0 | sim | 31/12 | em andamento: ficha na conta e recursos de jogo prontos; falta o resto da ficha com o FG e o teste no FG real |
+| **P1** | Ficha inteira na conta e nas três vias | P0 | sim | 31/12 | pronto no FG simulado; falta testar no FG real |
 | **P2** | Mecânica de level up | nada para a regra; P1 para ligar | só para ligar | regra 30/12, ligada 02/01 | livre |
 | **P3** | Verificador da criação e tela guiada | nada para o verificador; P1 para a tela | só para a tela | verificador 29/12, tela 01/01 | verificador na `mesa-pirata`; falta ligar e a tela |
 | **P4** | Tela em jogo, tela do mestre e tela de level up | P1, P2 | sim | 02/01 | livre |
 | **P5a** | Navio: regras do documento no site | nada para as regras; P1 para o painel | só pelo build | regras 31/12, painel 02/01 | livre |
 | **P5b** | Navio nas três vias, com o FG | P1, P5a, `docs/ficha-navio.md` | só pelo build | depois do ensaio | esperando |
-| **P6** | Export e importação no FG | P0, P1 | sim | 31/12 | em andamento |
+| **P6** | Export e importação no FG | P0, P1 | sim | 31/12 | pronto no FG simulado; falta testar no FG real |
 | **P7** ➕ | Pacote do mestre, publicação e contas | P0, P6 | não | 03 e 04/01 | livre |
 | **P8** ➕ | Ensaio geral | o que entrar até 02/01 | não | **05/01** | livre |
 | **P9** | Remodelagem visual | P1 a P6 | sim | depois | livre |
@@ -174,9 +174,7 @@ Como usar em P5a:
 
 - **Formato:** XML. O JSON da Forja só serve para a própria Forja.
 - **Existe:** botão que baixa um XML para importar à mão no FG.
-- **Corrigir já, no próprio export:**
-  - os ferimentos saem positivos (`2`), mas o FG usa negativos (`-2`);
-  - `advances` sai sempre `0`; vai depender de P2.
+- **Feito:** o caminho abaixo, descrito em [ficha-sincronizada.md](ficha-sincronizada.md). Os ferimentos saem negativos no XML. `advances` depende de P2.
 - **O site consegue gravar direto na pasta?** Na prática, não. O iPhone não oferece essa função, e o Chrome bloqueia a pasta AppData, onde fica a instalação do FG no PC de Pedra.
 - **Quem importa: só o mestre.** Um moderador do fórum do FG [confirmou em 2025](https://www.fantasygrounds.com/forums/archive/index.php/t-85423.html?pda=1) que o jogador não importa XML na campanha do mestre. Por isso há dois botões.
 - **Caminho proposto**, reaproveitando a ponte de P0:

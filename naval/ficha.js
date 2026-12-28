@@ -5,7 +5,7 @@ const X=ForjaSheet,$f=id=>document.getElementById(id),KEEP='forja-fichas-guardad
 const get=k=>{try{return localStorage.getItem(k)}catch{return null}},put=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v);return true}catch{return false}};
 const parse=t=>{try{return JSON.parse(t)}catch{return null}};
 const el=(tag,props={},...kids)=>{const n=Object.assign(document.createElement(tag),props);n.append(...kids);return n};
-let hooks={},table=null,sync=null,view=null,mine=null,info={},timer,asked='',lists=null,problem='',online=false;
+let stopFG=null,hooks={},table=null,sync=null,view=null,mine=null,info={},timer,asked='',exporting=false,fgInfo={},FG=null,lists=null,problem='',online=false;
 const uid=()=>table?.uid,base=()=>'forja-ficha-conta-v1:'+table.id+':'+(view||uid());
 const blank=()=>initial();
 // Uma ficha de outra versao pode trazer algo que este catalogo nao conhece. Fica no banco, mas fora da tela.
@@ -37,8 +37,32 @@ function status(){
  if(view)bits.push(el('button',{textContent:'Voltar para a minha',onclick:closeView}));
  else if(table&&info.ready&&!on&&S.name.trim())bits.push(el('button',{textContent:'Guardar na conta',onclick:()=>hooks.link()}));
  if(on)bits.push(el('button',{textContent:'Versões',onclick:versions}));
+ drawExtras();if(on&&exporting&&!info.sending){exporting=false;sendExport()}
  const key=JSON.stringify([text,view,bits.length,S.name]);if(box.dataset.key===key)return;box.dataset.key=key;box.classList.toggle('alerta',!!problem||(on&&!online));box.replaceChildren(...bits);
  const b=$f('fichasDaMesa');if(b)b.hidden=!(table&&ForjaAccess.isAdmin());
+}
+// Itens que o mestre criou no Fantasy Grounds e que o catalogo da Forja nao tem.
+function drawExtras(){
+ const all=Object.entries(S.extras||{}).map(([k,v])=>[k,parse(v)]).filter(([,v])=>Array.isArray(v));let box=$f('fichaExtras');
+ if(!box){if(!all.length)return;box=el('details',{id:'fichaExtras',className:'ficha-conta',open:true});$f('fichaConta').after(box)}
+ const key=JSON.stringify(all);if(box.dataset.key===key)return;box.dataset.key=key;box.hidden=!all.length;
+ box.replaceChildren(el('summary',{textContent:'Do Fantasy Grounds'}),...all.map(([k,[list,name,n]])=>el('div',{className:'ficha-linha'},el('span',{textContent:(name||'Sem nome')+(list==='skills'?' '+die(n):n>1?' × '+n:'')}),el('button',{textContent:'Tirar',onclick:()=>{delete S.extras[k];store();drawExtras();schedule()}}))));
+}
+// Exportar: o jogador manda, o mestre importa, e a ponte cria o personagem no Fantasy Grounds.
+function xmlFile(){
+ FG??=ForjaFichaFG.createFG({catalog:D,races:RACAS,powers:POWERS,gear:GEAR});const p=table?.read().players[view||uid()]?.play||S.recursos||{};
+ const a=el('a',{href:URL.createObjectURL(new Blob([FG.xml(X.flatten(S),{...p,wounds:S.currentWounds||0})],{type:'application/xml;charset=utf-8'})),download:(S.name||'personagem').replace(/[<>:"/\\|?*]/g,'-')+'-Fantasy-Grounds.xml'});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+async function sendExport(){try{await table.db.ref('forjaNaval/sheets/'+table.id+'/'+(view||uid())+'/fg/asked').set(table.stamp);exportFG()}catch(e){failed(e)}}
+function exportFG(){
+ const on=!!sync?.isActive(),f=fgInfo,xml=el('button',{textContent:'Baixar arquivo XML',onclick:xmlFile});let text,go=null;
+ if(!table)text='Entre na mesa para mandar a ficha ao mestre. Fora dela, dá para baixar o arquivo, e o mestre importa à mão.';
+ else if(!S.name.trim())text='Dê um nome ao personagem antes de exportar.';
+ else if(on&&f.made)text='Este personagem está no Fantasy Grounds desde '+when(f.made)+'. As mudanças seguem sozinhas enquanto o mestre estiver com a ponte aberta, inclusive depois de subir de nível.';
+ else if(on&&f.asked)text='Ficha enviada em '+when(f.asked)+'. Falta o mestre importar.';
+ else{text='O mestre recebe a ficha e importa no Fantasy Grounds. Depois disso, as mudanças vão e voltam sozinhas.';
+  go=el('button',{className:'primary',textContent:'Enviar para o mestre',onclick:()=>{if(on)return sendExport();exporting=true;$f('fichaDialog').close();hooks.link()}})}
+ dialog('Exportar para Fantasy Grounds',el('p',{textContent:text}),el('div',{className:'ficha-escolha'},...(go?[go]:[]),xml));
 }
 function dialog(title,...kids){let d=$f('fichaDialog');if(!d){d=el('dialog',{id:'fichaDialog'});d.setAttribute('aria-labelledby','fichaDialogTitle');document.body.append(d)}
  const x=el('button',{textContent:'×',onclick:()=>d.close()});x.setAttribute('aria-label','Fechar');d.replaceChildren(el('div',{className:'dialog-top'},el('h2',{id:'fichaDialogTitle',textContent:title}),x),...kids);if(!d.open)d.showModal();return d}
@@ -81,12 +105,12 @@ function open(){
  sync?.close();problem='';info={};asked='';
  const k=base(),s=X.createSync({ref:table.db.ref('forjaNaval/sheets/'+table.id+'/'+(view||uid())),me:uid(),stamp:table.stamp,newId:ForjaNavalSync.roomId,load:()=>parse(get(k)),save:v=>put(k,v&&JSON.stringify(v)),clean,initial:blank,
   onRemote:(r,meta)=>{if(s!==sync)return;info.meta=meta;arrived(r)},onState:v=>{info={...info,...v};status()},onError:e=>{if(s===sync)failed(e)}});
- sync=s;s.listen();
+ sync=s;s.listen();fgInfo={};stopFG?.();const r=table.db.ref('forjaNaval/sheets/'+table.id+'/'+(view||uid())+'/fg'),f=v=>{fgInfo=v.val()||{}};r.on('value',f,()=>{});stopFG=()=>r.off('value',f);
 }
 function attach(next,connected){
  online=connected;
  if(next===table||next?.mode!=='firebase'&&!table){status();return}
- if(view)closeView(true);clearTimeout(timer);sync?.close();sync=null;stopList();table=next?.mode==='firebase'?next:null;problem='';
+ if(view)closeView(true);clearTimeout(timer);sync?.close();sync=null;stopFG?.();stopFG=null;stopList();table=next?.mode==='firebase'?next:null;problem='';
  if(table)open();status();
 }
 function openView(who){
@@ -101,10 +125,13 @@ function closeView(quiet){
 function stopList(){lists?.();lists=null}
 // Lista do mestre. Mostra so os campos de identificacao; a ficha abre inteira ao tocar.
 async function openList(){
- const rows=el('div',{className:'ficha-lista'},el('p',{textContent:'Carregando…'})),d=dialog('Fichas da mesa',rows);stopList();
+ const rows=el('div',{className:'ficha-lista'},el('p',{textContent:'Carregando…'})),bring=el('button',{className:'primary',textContent:'Importar personagens de jogadores',disabled:true}),note=el('p',{role:'status'}),d=dialog('Fichas da mesa',el('div',{className:'ficha-escolha'},bring),note,rows);stopList();
  const t=table,ref=t.db.ref('forjaNaval/sheets/'+t.id),cards=()=>t.read().players;
- const draw=s=>{const all=Object.entries(s.val()||{}).filter(([,v])=>v.meta?.active!==false);
-  rows.replaceChildren(...all.map(([who,v])=>el('div',{className:'ficha-linha'},el('div',{},el('strong',{textContent:v.fields?.name||'Sem nome'}),el('small',{textContent:[v.fields?.concept,cards()[who]?'Ferimentos '+cards()[who].wounds+' / '+cards()[who].maxWounds:'','Alterada em '+when(v.meta?.at)].filter(Boolean).join(' · ')})),el('button',{textContent:who===uid()?'Minha ficha':'Abrir',onclick:()=>{d.close();openView(who)}}))));
+ const place=v=>{const f=v.fg||{};return (f.go||0)>(f.made||0)?'Importação pedida':f.made?'No Fantasy Grounds':f.asked?'Exportada pelo jogador':''};
+ const draw=s=>{const all=Object.entries(s.val()||{}).filter(([,v])=>v.meta?.active!==false),ready=all.filter(([,v])=>place(v)==='Exportada pelo jogador'),going=all.some(([,v])=>place(v)==='Importação pedida');
+  bring.disabled=!ready.length;note.textContent=going?'O personagem nasce no Fantasy Grounds quando a ponte e a campanha estiverem abertas.':ready.length?'':'Nenhuma ficha exportada esperando importação.';
+  bring.onclick=()=>Promise.all(ready.map(([who])=>ref.child(who+'/fg/go').set(t.stamp))).catch(e=>{note.textContent=/permission/i.test(e.code||e.message)?'Sua conta não pode importar.':e.message});
+  rows.replaceChildren(...all.map(([who,v])=>el('div',{className:'ficha-linha'},el('div',{},el('strong',{textContent:v.fields?.name||'Sem nome'}),el('small',{textContent:[v.fields?.concept,cards()[who]?'Ferimentos '+cards()[who].wounds+' / '+cards()[who].maxWounds:'',place(v),'Alterada em '+when(v.meta?.at)].filter(Boolean).join(' · ')})),el('button',{textContent:who===uid()?'Minha ficha':'Abrir',onclick:()=>{d.close();openView(who)}}))));
   if(!all.length)rows.replaceChildren(el('p',{textContent:'Nenhum jogador guardou a ficha na conta ainda.'}))};
  ref.on('value',draw,()=>rows.replaceChildren(el('p',{textContent:'Sua conta não pode ver as fichas da mesa.'})));lists=()=>ref.off('value',draw);d.addEventListener('close',stopList,{once:true});
 }
@@ -124,5 +151,5 @@ function init(h){
 return {init,attach,schedule,status,viewing:()=>view,
  // Chamado ao vincular: a ficha deste aparelho passa a ser a da conta.
  async link(){if(sync&&!view){asked='';await sync.replace(S)}},
- async unlink(){if(sync&&!view)await sync.retire()},openView,closeView};
+ async unlink(){if(sync&&!view)await sync.retire()},openView,closeView,exportFG};
 })();
