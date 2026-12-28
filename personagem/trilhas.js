@@ -124,8 +124,8 @@ function node(e,style){
  return b;
 }
 const wants=n=>memory.metas.some(id=>terms(edgeMap[id]).some(t=>traitsIn(t).includes(n)&&prereqs({id,req:t}).need.some(x=>!x.startsWith('Incompatível'))));
-// Pericias que o grupo pede.
-const skillsOf=g=>g.skills||[...new Set(g.edges.flatMap(terms).flatMap(traitsIn).filter(isSkill))];
+// Pericias que o grupo pede. Em Poder, so a da origem escolhida.
+const skillsOf=g=>g.skills||(g.gate?[arcana[S.arcane]].filter(Boolean):[...new Set(g.edges.flatMap(terms).flatMap(traitsIn).filter(isSkill))]);
 function stepper(n){
  const {make,button}=kit,v=value(n),k=kindOf(n),up=nextDie(n),no=blocked(n,up),free=unlocks(n),wanted=wants(n);
  const light=on=>()=>{for(const x of document.querySelectorAll('.trilha-no'))x.classList.toggle('brilha',on&&free.includes(x.dataset.no))};

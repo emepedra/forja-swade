@@ -134,7 +134,7 @@ body.criando #personagemWorkspace{display:block!important}body.criando #personag
 .trilhas-painel:focus:not(:focus-visible){outline:0}.trilha-acoes{display:flex;gap:8px;position:sticky;bottom:0;background:inherit;padding:10px 0 0;margin-top:12px}.trilha-acoes button{flex:1}
 .trilha-dado{display:grid;grid-template-columns:minmax(0,1fr) 36px 40px 36px;align-items:center;min-height:42px;border-top:1px solid var(--line);text-align:center}.trilha-dado>span{text-align:left;font-size:14px;line-height:1.2}.trilha-dado small{display:block;color:var(--green);font-size:12.5px}.trilha-dado b{color:var(--gold);font-size:16px}.trilhas .trilha-dado button{min-height:34px;padding:0;font-size:18px}.trilha-dado.quer>span{color:var(--gold)}
 @media(max-width:999px){
-.trilhas-dados{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.trilhas-dados button{min-height:52px;padding:5px 2px;font-size:13px;color:var(--muted)}.trilhas-dados b{display:block;color:var(--gold);font-size:17px}.trilhas-dados .quer{border-color:var(--gold)}
+.trilhas-dados{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.trilhas-dados button{min-height:52px;padding:5px 1px;font-size:12px;color:var(--muted)}.trilhas-dados b{display:block;color:var(--gold);font-size:17px}.trilhas-dados .quer{border-color:var(--gold)}
 .trilhas-metas{display:grid;gap:6px;margin-top:8px}.trilhas-metas button{text-align:left;min-height:44px;color:var(--gold)}
 .trilhas-estagio{border-top:1px solid var(--line);margin-top:12px}.trilhas-estagio.vazio,.trilhas .apaga{display:none!important}.trilhas-estagio summary{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:48px;cursor:pointer}.trilhas-estagio summary strong{font:700 19px Georgia,serif;color:var(--gold)}.trilhas-estagio summary span{color:var(--muted);font-size:13px}
 .trilhas-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:12px 6px;align-items:start}.trilha-familia{display:grid;gap:18px}.trilhas button.trilha-no{flex-direction:column;justify-content:flex-start;text-align:center;gap:5px;padding:5px 2px;width:100%;min-height:92px}
@@ -1474,8 +1474,8 @@ function node(e,style){
  return b;
 }
 const wants=n=>memory.metas.some(id=>terms(edgeMap[id]).some(t=>traitsIn(t).includes(n)&&prereqs({id,req:t}).need.some(x=>!x.startsWith('Incompatível'))));
-// Pericias que o grupo pede.
-const skillsOf=g=>g.skills||[...new Set(g.edges.flatMap(terms).flatMap(traitsIn).filter(isSkill))];
+// Pericias que o grupo pede. Em Poder, so a da origem escolhida.
+const skillsOf=g=>g.skills||(g.gate?[arcana[S.arcane]].filter(Boolean):[...new Set(g.edges.flatMap(terms).flatMap(traitsIn).filter(isSkill))]);
 function stepper(n){
  const {make,button}=kit,v=value(n),k=kindOf(n),up=nextDie(n),no=blocked(n,up),free=unlocks(n),wanted=wants(n);
  const light=on=>()=>{for(const x of document.querySelectorAll('.trilha-no'))x.classList.toggle('brilha',on&&free.includes(x.dataset.no))};
@@ -1849,6 +1849,7 @@ return {render,go,mode,active};
 ForjaCriacao.render();
 
 /* NAVAL:JS:END */
+
 
 
 </script></body></html>

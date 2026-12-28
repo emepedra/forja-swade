@@ -83,7 +83,7 @@ No `index.html`, `edit`, `buy`, `choosePower`, `changeRace` e o botão de finali
 
 - **Quando aparece:** em toda ficha em criação, no aparelho do jogador. "Abrir ficha completa" mostra o mapa, e o botão "Criação guiada" volta. A escolha fica no aparelho. O mestre com a ficha de um jogador aberta vê sempre a ficha completa.
 - **Mesma ficha:** as etapas chamam `changeTrait`, `chooseH`, `buy`, `choosePower`, `changeRace` e `purchaseGear`. Não há regra nova nem dado novo na ficha; a etapa atual fica só no aparelho.
-- **Trilhas de Combate:** na etapa Vantagens, [personagem/trilhas.js](../personagem/trilhas.js) mostra as 45 vantagens de Combate em nós: em colunas por estágio no computador e em seções no celular. Os fios só ligam uma vantagem à que depende dela. Os outros grupos continuam em "Todas em lista". As metas ficam só no aparelho, fora da ficha. Para levar outro grupo, comece por `GROUP`, no começo do arquivo.
+- **Trilhas:** na etapa Vantagens, [personagem/trilhas.js](../personagem/trilhas.js) mostra as 134 vantagens em nós, em oito abas: em colunas por estágio no computador e em seções no celular. Os fios só ligam uma vantagem à que depende dela, inclusive de outra aba. "Lista" mostra as de Novato em cartões, como antes. As metas ficam só no aparelho, fora da ficha. Abas, temas e larguras estão em `GROUPS`, no começo do arquivo; vantagem nova no catálogo sem tema cai em "Outras".
 - **Bloqueio:** `ForjaRegras.blocked(decisão)` diz antes do toque se a escolha seria recusada e por quê.
 - **Fim:** finalizar mostra o export para o Fantasy Grounds, a cópia em JSON e o PDF.
 - **Trocar de raça com conflito** oferece recomeçar os pontos e mantém nome, conceito e a mesma ficha na conta.

@@ -91,7 +91,7 @@ Conferido na v0.8.3 (`0e78725`) e, quando indicado, no Chromium. P0 já está na
 - **Existe, na `mesa-pirata`:** o verificador, em `personagem/creation-rules.js`, com testes e a referência em `docs/regras-criacao.md`. Ele recebe a ficha e devolve erros, pendências e avisos, com o motivo. As regras saem do documento do sistema indicado por Pedra, que é privado: não copiar o texto para o repositório.
 - **Existe, na ficha:** o motivo de cada recusa, o quadro de erros e pendências, e aviso sem trava quando a mudança é do mestre.
 - **Existe, na criação guiada:** `personagem/criacao.js` mostra uma etapa por vez, com pontos restantes, o motivo de cada bloqueio, revisão e export no fim. É o modo padrão da ficha em criação; "Abrir ficha completa" volta ao mapa.
-- **Trilhas de Combate, em revisão:** as vantagens de Combate em nós, na etapa Vantagens, a pedido de Pedra em 28/12. Falta Pedra ver a prévia e decidir sobre os outros grupos.
+- **Trilhas de vantagens, prontas:** todas as vantagens em nós, por grupo, na etapa Vantagens. Pedra aprovou o formato em 28/12 e pediu todos os grupos. Falta publicar o site.
 - **Falta:** o teste com um jogador que nunca usou, no celular dele.
 - **Atenção:** com as regras padrão (`campaignRules` falso) não há como finalizar. A criação guiada termina direto no export.
 - **Mudança do mestre fora do orçamento:** já entra sem travar a edição. O quadro "Fora das regras" mostra o que foi.
