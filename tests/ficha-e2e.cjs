@@ -30,6 +30,10 @@ const signup=n=>fetch('http://127.0.0.1:9099/identitytoolkit.googleapis.com/v1/a
  await boss.waitForFunction(()=>S.name==='Ana');await boss.getByText('Ficha de Ana').waitFor();await shot(boss,'mestre');
  await boss.evaluate(()=>edit(()=>{S.attrs['Espírito']=6}));await phone.waitForFunction(()=>S.attrs['Espírito']===6);
  await boss.getByLabel('Adicionar ferimento do personagem').click();await phone.waitForFunction(()=>S.currentWounds===1);await pc.waitForFunction(()=>S.currentWounds===1);console.log('PASS mestre edita ficha e ferimentos do jogador');
+ const res=(p,name)=>p.locator('#navalRecursos').getByRole('button',{name,exact:true}),play=async()=>(await card()).play||{};
+ const b0=(await play()).bennies;await res(boss,'Dar um bene').click();await until(async()=>(await play()).bennies===b0+1,'bene pelo mestre');await res(boss,'Abalado').click();await phone.waitForFunction(()=>[...document.querySelectorAll('#navalRecursos button')].find(b=>b.textContent==='Abalado')?.getAttribute('aria-pressed')==='true');
+ await phone.click('#mobileSheet');await phone.locator('#navalRecursos').scrollIntoViewIfNeeded();await shot(phone,'recursos-celular');await boss.locator('#navalRecursos').scrollIntoViewIfNeeded();await shot(boss,'recursos-mestre');
+ await res(phone,'Abalado').click();await until(async()=>(await play()).shaken===0,'condição retirada pelo jogador');await res(phone,'Gastar um bene').click();await until(async()=>(await play()).bennies===b0,'bene gasta pelo jogador');console.log('PASS benes e condições entre mestre e jogador');
  await boss.fill('#name','Ana Bonny');await until(async()=>(await card()).name==='Ana Bonny'&&(await fields()).name==='Ana Bonny','nome pelo mestre');a.equal((await card()).wounds,1);
  await boss.getByRole('button',{name:'Voltar para a minha'}).click();a.equal(await boss.evaluate(()=>S.name+'|'+JSON.parse(localStorage.getItem('swade-forja-v01')).name),'Ficha do Mestre|Ficha do Mestre');a.equal(await admin('forjaNaval/sheets/'+ROOM+'/'+gm),null);console.log('PASS ficha do mestre intacta');
 

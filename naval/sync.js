@@ -46,19 +46,15 @@ async function firebaseStore(M,settings,id,{create=false,draft=null}={}){
  async change(fn){requireOnline();let tx=await shipRef.transaction(v=>{if(!v)return;let s=normalize(M,{ship:v}).ship;if(fn(s,current.players)===false)return;return s},undefined,false);return tx.committed},
  async publish(p){requireOnline();await playerRef.set(M.serializePlayer(p));return true},
  async publishProfile(p,who){requireOnline();return publishProfile(M,cardRef(who),p)},
- async adjustWounds(delta,who){requireOnline();return adjustWounds(cardRef(who),delta)},
+ async changeResources(what,who){requireOnline();return recursos().change(cardRef(who),what)},
  async unlink(){requireOnline();await playerRef.remove();return true},
  async upload(blob){requireOnline();let media=(await db.ref('forjaNaval/mediaKey').once('value')).val();if(!validRoom(media))throw Error('Imagens ainda não configuradas para a mesa.');let path='forjaNaval/'+media+'/'+roomId()+'.jpg';let ref=storage.ref(path);await ref.put(blob,{contentType:'image/jpeg',cacheControl:'private, max-age=3600'});return ref.getDownloadURL()}};
 }
-// Ferimentos entram como mudanca sobre o total atual do banco, nunca como total copiado de um aparelho.
-async function changeWounds(playerRef,next){
- let max=(await playerRef.child('maxWounds').once('value')).val();if(!Number.isInteger(max))throw Error('Ficha não encontrada na mesa.');
- let tx=await playerRef.child('wounds').transaction(v=>Math.min(max,Math.max(0,next(v??0))),undefined,false),total=tx.snapshot.val();
- if(!tx.committed||!Number.isInteger(total))throw Error('Os ferimentos não foram gravados.');return total;
-}
-const adjustWounds=(playerRef,delta)=>changeWounds(playerRef,v=>v+delta),setWounds=(playerRef,total)=>changeWounds(playerRef,()=>total);
-// Atualiza nome, riqueza, limite e retrato sem tocar nos ferimentos que ja estao na mesa.
-async function publishProfile(M,playerRef,p){let n=M.serializePlayer(p),tx=await playerRef.transaction(old=>old?{...n,wounds:Math.min(old.wounds,n.maxWounds)}:n,undefined,false);if(!tx.committed)throw Error('A ficha não foi gravada.');return tx.snapshot.val()}
+// Ferimentos e recursos entram como mudanca sobre o total atual do banco, nunca como total copiado de um aparelho.
+const recursos=()=>typeof require==='function'&&typeof module==='object'?require('./recursos.js'):root.ForjaRecursos;
+const adjustWounds=(playerRef,delta)=>recursos().change(playerRef,{add:{wounds:delta}}).then(c=>c.wounds),setWounds=(playerRef,total)=>recursos().change(playerRef,{set:{wounds:total}}).then(c=>c.wounds);
+// Atualiza nome, riqueza, limite e retrato sem tocar nos recursos que ja estao na mesa. Os que faltam comecam pelo valor da ficha.
+async function publishProfile(M,playerRef,p){let n=M.serializePlayer(p),tx=await playerRef.transaction(old=>{let v=old?{...old,...n,wounds:Math.min(old.wounds,n.maxWounds)}:n;return p.play?{...v,play:{...p.play,...old?.play}}:v},undefined,false);if(!tx.committed)throw Error('A ficha não foi gravada.');return tx.snapshot.val()}
 async function imageBlob(file){if(!file||!/^image\/(jpeg|png|webp|gif)$/.test(file.type)||file.size>12*1024*1024)throw Error('Escolha JPEG, PNG, WebP ou GIF de até 12 MB.');let obj=URL.createObjectURL(file);
  try{let i=new Image();await new Promise((r,j)=>{i.onload=r;i.onerror=()=>j(Error('Imagem inválida'));i.src=obj});let ratio=Math.min(1,640/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(i.width*ratio));c.height=Math.max(1,Math.round(i.height*ratio));let ctx=c.getContext('2d');ctx.fillStyle='#0d1822';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(i,0,0,c.width,c.height);let b=await new Promise(r=>c.toBlob(r,'image/jpeg',.82));if(!b||b.size>1024*1024)throw Error('Não foi possível compactar a imagem.');return b}finally{URL.revokeObjectURL(obj)}
 }

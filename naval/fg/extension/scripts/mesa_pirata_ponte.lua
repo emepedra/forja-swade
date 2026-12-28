@@ -1,10 +1,24 @@
--- Ponte Mesa Pirata: junta os ferimentos do FG com os da Forja, nos dois sentidos.
--- O FG informa o total atual e o ultimo total confirmado ("base"). A diferenca e o que mudou aqui.
+-- Ponte Mesa Pirata: junta os recursos do FG com os da Forja, nos dois sentidos.
+-- O FG informa os totais atuais e os ultimos totais confirmados ("base"). A diferenca e o que mudou aqui.
 -- Base, vinculo e contador ficam gravados na ficha, para sobreviver ao fechamento do FG.
 
 local URL = "http://127.0.0.1:47841/fg/sync?f=";
-local FIELD = "main.wounds";
-local WATCH = "charsheet.*.main.wounds";
+
+-- Mesma ordem de naval/recursos.js. Nomes conferidos no ruleset SavageWorlds e na campanha de teste.
+-- "effect" e uma condicao que o FG guarda como efeito no rastreador de combate.
+local FIELDS = {
+	{ id = "wounds", path = "main.wounds", sign = -1 },
+	{ id = "fatigue", path = "main.fatigue", sign = -1 },
+	{ id = "bennies", path = "main.bennies", sign = 1 },
+	{ id = "pp", arcane = "powerpoints", sign = 1 },
+	{ id = "shaken", path = "shaken", sign = 1, flag = true },
+	{ id = "distracted", effect = "distracted", flag = true },
+	{ id = "vulnerable", effect = "vulnerable", flag = true },
+	{ id = "stunned", effect = "stunned", flag = true },
+	{ id = "entangled", effect = "entangled", flag = true },
+	{ id = "bound", effect = "bound", flag = true },
+	{ id = "incapacitated", path = "inc", sign = 1, flag = true },
+};
 
 local bOn = false;
 local nRun = 0;
@@ -16,13 +30,95 @@ local function say(sText)
 	Comm.addChatMessage({ text = "[Mesa Pirata] " .. sText });
 end
 
--- No FG os ferimentos sao negativos; na Forja, positivos.
-local function wounds(node)
-	local n = tonumber(DB.getValue(node, FIELD, 0)) or 0;
-	if n < 0 then
-		return math.floor(-n);
+-- Efeitos ativos daquela condicao. Outros efeitos que so a citam, como "Bound [#Distracted]", nao contam.
+local function findEffects(nodeCT, tField)
+	local sName = Interface.getString("effect_" .. tField.effect):lower();
+	local aFound = {};
+	for _, nodeEffect in pairs(DB.getChildren(nodeCT, "effects")) do
+		local sLabel = DB.getValue(nodeEffect, "label", ""):lower():gsub("^[%s%[#]+", ""):gsub("%s*[%[%(%{%]].*$", ""):gsub("%s+$", "");
+		if sLabel == sName and DB.getValue(nodeEffect, "isactive", 1) == 1 then
+			table.insert(aFound, nodeEffect);
+		end
 	end
-	return 0;
+	return aFound;
+end
+
+-- Os Pontos de Poder ficam no Antecedente Arcano. Com mais de um, nao da para saber qual, entao nao acompanha.
+local function arcaneNode(node)
+	local nodeFound = nil;
+	for _, nodeAB in pairs(DB.getChildren(node, "arcanebackgrounds")) do
+		if nodeFound then
+			return nil;
+		end
+		nodeFound = nodeAB;
+	end
+	return nodeFound;
+end
+
+-- Onde o recurso mora agora: no e caminho, ou o personagem no rastreador. nil = o FG nao tem onde guardar.
+local function place(node, tField)
+	if tField.effect then
+		return CombatManager.getCTFromNode(node);
+	elseif tField.arcane then
+		return arcaneNode(node), tField.arcane;
+	end
+	return node, tField.path;
+end
+
+-- No FG ferimentos e fadiga sao negativos; na Forja tudo e positivo.
+local function amount(node, tField)
+	local nodeAt, sPath = place(node, tField);
+	if not nodeAt then
+		return nil;
+	elseif tField.effect then
+		return #findEffects(nodeAt, tField) > 0 and 1 or 0;
+	end
+	local n = (tonumber(DB.getValue(nodeAt, sPath, 0)) or 0) * tField.sign;
+	if n < 0 then
+		n = 0;
+	end
+	n = math.min(99, math.floor(n));
+	if tField.flag and n > 0 then
+		n = 1;
+	end
+	return n;
+end
+
+local function setAmount(node, tField, n)
+	local nodeAt, sPath = place(node, tField);
+	if not nodeAt then
+		return;
+	elseif tField.effect then
+		if n > 0 then
+			ActionEffect.applyEffect(nil, ActorManager.resolveActor(nodeAt), ActionEffect[tField.effect .. "Effect"]());
+		else
+			for _, nodeEffect in ipairs(findEffects(nodeAt, tField)) do
+				ActionEffect.removeEffectByNode(nodeEffect);
+			end
+		end
+		return;
+	end
+	local nValue = 0;
+	if n > 0 then
+		nValue = n * tField.sign;
+	end
+	DB.setValue(nodeAt, sPath, "number", nValue);
+end
+
+local function totals(node)
+	local a = {};
+	for i, tField in ipairs(FIELDS) do
+		a[i] = tostring(amount(node, tField) or "-");
+	end
+	return table.concat(a, ".");
+end
+
+local function split(s)
+	local a = {};
+	for v in s:gmatch("[^%.]+") do
+		table.insert(a, tonumber(v) or false);
+	end
+	return a;
 end
 
 local function hex(s)
@@ -33,10 +129,10 @@ local function pack()
 	local aRows = {};
 	for sID, node in pairs(DB.getChildren("charsheet")) do
 		local sLink = DB.getValue(node, "mesapirata.link", "");
-		local nBase = DB.getValue(node, "mesapirata.base", -1);
+		local sBase = DB.getValue(node, "mesapirata.totais", "");
 		table.insert(aRows, table.concat({
-			sID, wounds(node), sLink, DB.getValue(node, "mesapirata.n", 0),
-			nBase >= 0 and nBase or "x", hex(DB.getValue(node, "name", "")),
+			sID, totals(node), sLink, DB.getValue(node, "mesapirata.n", 0),
+			sBase ~= "" and sBase or "x", hex(DB.getValue(node, "name", "")),
 		}, "~"));
 	end
 	table.sort(aRows);
@@ -45,34 +141,50 @@ end
 
 local function setLink(node, sLink)
 	DB.setValue(node, "mesapirata.link", "string", sLink);
-	DB.setValue(node, "mesapirata.base", "number", -1);
+	DB.setValue(node, "mesapirata.totais", "string", "");
 	DB.setValue(node, "mesapirata.n", "number", 1);
 end
 
-local function merge(node, n, nSeen, nTotal, nMax)
+local function merge(node, n, sSeen, sTotal, sMax)
 	if DB.getValue(node, "mesapirata.n", 0) ~= n then
 		return;
 	end
-	local nNow = math.min(wounds(node), nMax);
-	nSeen = math.min(nSeen, nMax);
-	-- O que mudou no FG enquanto a resposta viajava continua valendo.
-	local nTarget = math.max(0, math.min(nMax, nTotal + nNow - nSeen));
-	local nBase = DB.getValue(node, "mesapirata.base", -1);
-	if nBase ~= nTotal or nSeen ~= nBase then
-		DB.setValue(node, "mesapirata.base", "number", nTotal);
+	local aSeen, aTotal, aMax = split(sSeen), split(sTotal), split(sMax);
+	local aTarget, aSaw = {}, {};
+	for i, tField in ipairs(FIELDS) do
+		aSaw[i] = "-";
+		local nNow = amount(node, tField);
+		if nNow and aTotal[i] and aMax[i] then
+			local nMax = aMax[i];
+			nNow = math.min(nNow, nMax);
+			local nSeen = math.min(aSeen[i] or nNow, nMax);
+			aSaw[i] = tostring(nSeen);
+			-- O que mudou no FG enquanto a resposta viajava continua valendo.
+			local nTarget = aTotal[i];
+			if tField.flag then
+				if nNow ~= nSeen then
+					nTarget = nNow;
+				end
+			else
+				nTarget = math.max(0, math.min(nMax, nTarget + nNow - nSeen));
+			end
+			if nTarget ~= nNow then
+				aTarget[i] = nTarget;
+			end
+		end
+	end
+	local sBase = DB.getValue(node, "mesapirata.totais", "");
+	if sBase ~= sTotal or table.concat(aSaw, ".") ~= sBase then
+		DB.setValue(node, "mesapirata.totais", "string", sTotal);
 		DB.setValue(node, "mesapirata.n", "number", n + 1);
 	end
-	if nTarget ~= nNow then
-		local nValue = 0;
-		if nTarget > 0 then
-			nValue = -nTarget;
-		end
-		DB.setValue(node, FIELD, "number", nValue);
+	for i, nTarget in pairs(aTarget) do
+		setAmount(node, FIELDS[i], nTarget);
 	end
 end
 
 local function receive(sText)
-	local bReady = sText:match("^mesapirata2;pronto") ~= nil;
+	local bReady = sText:match("^mesapirata3;pronto") ~= nil;
 	if not bReady then
 		if not bWaiting then
 			bWaiting = true;
@@ -94,9 +206,9 @@ local function receive(sText)
 			setLink(node, tLinks[sID] or "");
 		end
 	end
-	for sID, n, nSeen, nTotal, nMax in sText:gmatch("V~([%w_%-]+)~(%d+)~(%d+)~(%d+)~(%d+)") do
+	for sID, n, sSeen, sTotal, sMax in sText:gmatch("V~([%w_%-]+)~(%d+)~([%d%.%-]+)~([%d%.%-]+)~([%d%.]+)") do
 		if tNodes[sID] then
-			merge(tNodes[sID], tonumber(n), tonumber(nSeen), tonumber(nTotal), tonumber(nMax));
+			merge(tNodes[sID], tonumber(n), sSeen, sTotal, sMax);
 		end
 	end
 end
@@ -110,7 +222,7 @@ ask = function(nMine)
 		local sText = nil;
 		for i = select("#", ...), 1, -1 do
 			local v = select(i, ...);
-			if type(v) == "string" and v:match("^mesapirata2;") then
+			if type(v) == "string" and v:match("^mesapirata3;") then
 				sText = v;
 				break;
 			end
@@ -132,14 +244,45 @@ local function start()
 	ask(nRun);
 end
 
--- Sem resposta o FG nao avisa. Uma mudanca de ferimentos retoma a conversa parada.
-function onWoundsUpdate()
+-- Sem resposta o FG nao avisa. Uma mudanca de recurso retoma a conversa parada.
+function onResourceUpdate()
 	if bOn and os.time() - nAsked > 15 then
 		start();
 	end
 end
 
--- /ponte on | off
+-- Mostra como esta versao do FG guarda os recursos, para conferir a tabela FIELDS.
+local WORDS = { "benn", "fatig", "wound", "shak", "distr", "vulner", "stun", "entang", "bound", "incap", "power", "advance", "prone", "status", "condition" };
+local function showFields()
+	local nShown = 0;
+	local function walk(node, sPath, nDepth)
+		for sName, child in pairs(DB.getChildren(node)) do
+			local sChild = sPath .. sName;
+			local sType = DB.getType(child);
+			if sType == "node" then
+				if nDepth < 4 then
+					walk(child, sChild .. ".", nDepth + 1);
+				end
+			elseif nShown < 60 then
+				for _, sWord in ipairs(WORDS) do
+					if sChild:lower():find(sWord, 1, true) then
+						nShown = nShown + 1;
+						say(sChild .. " (" .. tostring(sType) .. ") = " .. tostring(DB.getValue(child)):sub(1, 30));
+						break;
+					end
+				end
+			end
+		end
+	end
+	for _, node in pairs(DB.getChildren("charsheet")) do
+		say("Ficha: " .. DB.getValue(node, "name", ""));
+		walk(node, "", 1);
+		return;
+	end
+	say("Nenhuma ficha na campanha.");
+end
+
+-- /ponte on | off | campos
 function onCommand(sCommand, sParams)
 	local s = (sParams or ""):match("^%s*(.-)%s*$");
 	if s == "on" then
@@ -149,21 +292,31 @@ function onCommand(sCommand, sParams)
 		bOn = false;
 		nRun = nRun + 1;
 		say("Ponte desligada.");
+	elseif s == "campos" then
+		showFields();
 	else
-		say("Use /ponte on ou /ponte off.");
+		say("Use /ponte on, /ponte off ou /ponte campos.");
 	end
 end
 
 function onInit()
 	if Session.IsHost then
 		Comm.registerSlashHandler("ponte", onCommand);
-		DB.addHandler(WATCH, "onUpdate", onWoundsUpdate);
+		for _, tField in ipairs(FIELDS) do
+			if tField.path then
+				DB.addHandler("charsheet.*." .. tField.path, "onUpdate", onResourceUpdate);
+			end
+		end
 	end
 end
 
 function onClose()
 	bOn = false;
 	if Session.IsHost then
-		DB.removeHandler(WATCH, "onUpdate", onWoundsUpdate);
+		for _, tField in ipairs(FIELDS) do
+			if tField.path then
+				DB.removeHandler("charsheet.*." .. tField.path, "onUpdate", onResourceUpdate);
+			end
+		end
 	end
 end

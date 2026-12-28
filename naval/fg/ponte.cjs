@@ -2,17 +2,23 @@
 // Ponte entre o Fantasy Grounds e a mesa no Firebase. So atende este PC (127.0.0.1).
 // O FG pergunta; o painel, com o login do mestre, grava no Firebase; a ponte junta os dois lados.
 const http=require('node:http'),fs=require('node:fs'),path=require('node:path');
+const R=require('../recursos.js'),COUNT=R.LIST.length;
 const PORT=47841,ID=/^[\w-]{1,64}$/,KEY=/^[a-f0-9]{8}$/,ROOM=/^[a-f0-9]{32}$/;
 const whole=(v,max=99)=>Number.isInteger(v)&&v>=0&&v<=max;
 
-// Cada ficha chega como id~ferimentos~vinculo~n~base~nome. "base" e o ultimo total que o FG confirmou.
+// Cada ficha chega como id~totais~vinculo~n~base~nome. Os totais seguem a ordem de recursos.js, separados por ponto.
+// "-" e um recurso que esta extensao nao acompanha. "base" e o ultimo total que o FG confirmou; "x" quando nao ha.
+const vector=(text,blank)=>{const v=String(text||'').split('.').slice(0,COUNT).map(x=>/^\d{1,2}$/.test(x)?Number(x):x===blank?null:NaN);if(v.some(Number.isNaN))return null;while(v.length<COUNT)v.push(null);return v};
+const write=v=>v.map(x=>x===null?'-':x).join('.');
 function readSheets(raw){
  return String(raw||'').split(',').filter(Boolean).slice(0,60).map(row=>{
   const [id,cur,link,n,base,name='']=row.split('~');
   const bytes=Buffer.from(/^([0-9a-f]{2})*$/.test(name)?name:'','hex');let text=bytes.toString('utf8');if(text.includes('\ufffd'))text=bytes.toString('latin1');
-  return {id,cur:Number(cur),link,n:Number(n),base:base==='x'?null:Number(base),name:text};
- }).filter(s=>ID.test(s.id)&&whole(s.cur)&&whole(s.n,1e9)&&(s.base===null||whole(s.base)));
+  return {id,cur:vector(cur,'-'),link,n:Number(n),base:base==='x'?false:vector(base,'-'),name:text};
+ }).filter(s=>ID.test(s.id)&&s.cur&&whole(s.n,1e9)&&s.base!==null);
 }
+
+const describe=v=>R.LIST.map((r,i)=>v[i]?(r.flag?r.name:r.name+' '+v[i]):'').filter(Boolean).join(', ')||'Sem ferimentos';
 
 function createBridge({setup={},vendor=null,hold=1000,limit=8000}={}){
  let sheets=[],links=new Map(),values={},online=false,ready=false,panel=null,fgAt=0,waiters=new Set();
@@ -20,13 +26,13 @@ function createBridge({setup={},vendor=null,hold=1000,limit=8000}={}){
  const wake=()=>{for(const w of [...waiters])w()};
  const pause=ms=>new Promise(r=>{const end=()=>{clearTimeout(t);waiters.delete(end);r()},t=setTimeout(end,ms);waiters.add(end)});
  const tell=(type,data)=>panel?.write('event: '+type+'\ndata: '+JSON.stringify(data)+'\n\n');
- const showFG=()=>tell('fg',{sheets:sheets.map(({id,name,cur})=>({id,name,wounds:cur}))});
+ const showFG=()=>tell('fg',{sheets:sheets.map(({id,name,cur})=>({id,name,wounds:cur[0]||0,text:describe(cur)}))});
  const usable=()=>ready&&online&&!!panel;
 
- function send(link,s,kind,amount){
+ function send(link,s,change){
   const m=memory.get(link.link),token=link.link+'-'+s.n;
-  m.flight={n:s.n,seen:s.cur,token};
-  tell('op',{token,uid:link.uid,kind,amount});
+  m.flight={n:s.n,token};
+  tell('op',{token,uid:link.uid,...change,mark:{link:link.link,n:s.n,seen:write(s.cur)}});
  }
  // Responde o que ja se sabe e dispara, uma vez so, o que falta gravar.
  function step(list){
@@ -35,26 +41,31 @@ function createBridge({setup={},vendor=null,hold=1000,limit=8000}={}){
    const s=list.find(x=>x.id===link.id);if(!s)continue;
    if(s.link!==link.link){news=true;continue}
    const v=values[link.uid],m=memory.get(link.link);if(!v)continue;
-   const max=v.maxWounds,cap=x=>Math.min(x,max),say=(seen,total)=>{out.push(['V',s.id,s.n,seen,total,max].join('~'));if(total!==cap(s.cur)||s.base!==total)news=true};
+   const cap=(x,i)=>Math.min(x,v.max[i]);
+   const say=(seen,total)=>{const to=total.map((x,i)=>s.cur[i]===null?null:x);out.push(['V',s.id,s.n,write(seen),write(to),v.max.join('.')].join('~'));if(to.some((x,i)=>x!==null&&(x!==cap(s.cur[i],i)||!s.base||s.base[i]!==x)))news=true};
    // Resposta perdida ou FG reaberto: repete o resultado em vez de somar de novo.
    if(m.done?.n===s.n){say(m.done.seen,m.done.total);continue}
    if(m.flight){busy=true;continue}
-   if(s.base===null){
-    if(link.from==='forja'){m.done={n:s.n,seen:s.cur,total:v.wounds};say(s.cur,v.wounds)}
-    else{send(link,s,'set',cap(s.cur));busy=true}
-    continue;
-   }
-   const delta=cap(s.cur)-cap(s.base);
-   if(delta){send(link,s,'add',delta);busy=true}else say(s.cur,v.wounds);
+   const add={},set={};
+   R.LIST.forEach((r,i)=>{
+    if(s.cur[i]===null)return;const now=cap(s.cur[i],i),base=s.base?s.base[i]:null;
+    // Sem ponto de partida: vale o lado escolhido, ou o FG se a mesa nao tem o recurso.
+    // Condicao ja marcada no FG quando a ficha entra no combate: fica marcada nos dois.
+    if(base===null){if(v.total[i]===null||(!s.base&&link.from==='fg')||(s.base&&r.flag&&now&&!v.total[i]))set[r.id]=now}
+    else if(v.total[i]===null||(r.flag&&now!==cap(base,i)))set[r.id]=now;
+    else if(now!==cap(base,i))add[r.id]=now-cap(base,i);
+   });
+   if(Object.keys(add).length||Object.keys(set).length){send(link,s,{add,set});busy=true}
+   else{if(!s.base)m.done={n:s.n,seen:s.cur,total:[...v.total]};say(s.cur,v.total)}
   }
   return {out,busy,news};
  }
  async function answer(list){
   const end=Date.now()+limit;let quiet=Date.now()+hold;
   for(;;){
-   if(!usable()){await pause(Math.max(1,quiet-Date.now()));if(!usable())return 'mesapirata2;espera'}
+   if(!usable()){await pause(Math.max(1,quiet-Date.now()));if(!usable())return 'mesapirata3;espera'}
    const r=step(list);
-   if(Date.now()>=end||(!r.busy&&(r.news||Date.now()>=quiet)))return ['mesapirata2;pronto',...[...links.values()].map(l=>'L~'+l.id+'~'+l.link),...r.out].join('\n');
+   if(Date.now()>=end||(!r.busy&&(r.news||Date.now()>=quiet)))return ['mesapirata3;pronto',...[...links.values()].map(l=>'L~'+l.id+'~'+l.link),...r.out].join('\n');
    await pause(Math.max(1,(r.busy?end:quiet)-Date.now()));
   }
  }
@@ -63,8 +74,8 @@ function createBridge({setup={},vendor=null,hold=1000,limit=8000}={}){
   res.writeHead(code,{'Content-Type':type+'; charset=utf-8','Cache-Control':'no-store','X-Frame-Options':'DENY','X-Content-Type-Options':'nosniff','Cross-Origin-Resource-Policy':'same-origin'});res.end(typeof body==='string'?body:JSON.stringify(body))};
  const fromBrowser=h=>Object.keys(h).some(k=>k==='origin'||k==='referer'||k.startsWith('sec-fetch-'));
  const posts={
-  // Total de cada jogador, lido do Firebase pelo painel.
-  '/valores'(b){const next={};for(const [uid,p] of Object.entries(b.players||{}))if(whole(p?.wounds,8)&&whole(p?.maxWounds,8)&&p.maxWounds)next[uid]={wounds:p.wounds,maxWounds:p.maxWounds};values=next;online=b.online===true;wake();return true},
+  // Totais de cada jogador, lidos do Firebase pelo painel, na ordem de recursos.js.
+  '/valores'(b){const next={},row=(v,empty)=>Array.isArray(v)&&v.length===COUNT&&v.every(x=>whole(x)||empty&&x===null);for(const [uid,p] of Object.entries(b.players||{}))if(row(p?.total,true)&&row(p?.max)&&p.max[0])next[uid]={total:p.total,max:p.max};values=next;online=b.online===true;wake();return true},
   '/vinculos'(b){
    if(!Array.isArray(b.links)||b.links.length>60)return false;
    const ok=b.links.every(l=>ID.test(l.id)&&KEY.test(l.link)&&typeof l.uid==='string'&&l.uid.length<=128&&['fg','forja'].includes(l.from));
@@ -74,14 +85,15 @@ function createBridge({setup={},vendor=null,hold=1000,limit=8000}={}){
    ready=true;wake();return true},
   '/resultado'(b){
    for(const [key,m] of memory)if(m.flight?.token===b.token){
-    const f=m.flight;m.flight=null;
-    if(b.ok===true&&whole(b.wounds,8)){m.done={n:f.n,seen:f.seen,total:b.wounds};const l=[...links.values()].find(x=>x.link===key);if(values[l.uid])values[l.uid].wounds=b.wounds;wake()}
+    const f=m.flight,seen=vector(b.seen,'-');m.flight=null;
+    // "seen" e o que o FG mostrava quando a mudanca foi gravada, mesmo que a ponte tenha sido reaberta depois.
+    if(b.ok===true&&seen&&Array.isArray(b.total)&&b.total.length===COUNT&&b.total.every(x=>x===null||whole(x))){m.done={n:f.n,seen,total:b.total};const l=[...links.values()].find(x=>x.link===key);if(values[l.uid])values[l.uid].total=b.total;wake()}
     else setTimeout(wake,hold);
     return true;
    }
    return true}
  };
- const files={'/':['painel.html','text/html'],'/painel.js':['painel.js','text/javascript'],'/sync.js':['../sync.js','text/javascript']};
+ const files={'/':['painel.html','text/html'],'/painel.js':['painel.js','text/javascript'],'/sync.js':['../sync.js','text/javascript'],'/recursos.js':['../recursos.js','text/javascript']};
 
  const server=http.createServer(async(req,res)=>{try{
   const port=server.address().port,url=new URL(req.url,'http://ponte');
