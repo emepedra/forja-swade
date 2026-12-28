@@ -25,7 +25,7 @@ NPC não podia ser movido na 0.9.1 porque três camadas exigiam `pc`: UI `reques
 
 ## Troca autorizada no ensaio (não deploy)
 
-- FG fechado, backup 0.9.1 anterior em `diretorio-de-dados-FG/backup-mesa-pirata-ext-0.9.1-20261228-130044`; campanha de teste copiada em `ensaio-fisico-20261228/backup-campanha-091`. Nenhuma escrita na campanha ou ficha; arquivo .ext substituído no mesmo nome oficial, hash conferido.
+- FG fechado, backup 0.9.1 anterior em `C:\Users\Mateus\AppData\Roaming\SmiteWorks\Fantasy Grounds\backup-mesa-pirata-ext-0.9.1-20261228-130044`; campanha de teste copiada em `ensaio-fisico-20261228/backup-campanha-091`. Nenhuma escrita na campanha ou ficha; arquivo .ext substituído no mesmo nome oficial, hash conferido.
 - Parados só processos de teste 0.9.1 PID 35360 e proxy 7524; candidatos PID 30980 e proxy 35732. Mesmo arquivo de sala fictícia, mesmo domínio/porta 9445 tailnet-only, mesmo localStorage da origem. Local 47841 HTTP 200, candidato Tailscale 9445 HTTP 200 e manifesto 0.9.2; interface da ponte contém nova contagem.
 - Roteiro: reabrir Testing Grounds 2 SWAE - Pedra, ativar Ponte única, PLAY, /ponte on, atualizar localhost:47841 e 9445. Abrir Quick Map 3; NPC visível no CT com imagem → Combatente → Mapa → (X,Y dentro imagem) → confirmar → Colocar/Mover. Com dois tokens, Alvo para medir → Medir. Não confundir com alvo de combate. Aguardar recibo.
 - Rollback: fechar FG, copiar .ext 0.9.1 do backup (hash 5d27c4c7c189a4700249818cf79104fd7fd2bc1ac2070d673051aa6d17fdec70), revalidar identidade dos processos de ensaio antes de parar e iniciar novamente a versão anterior usando o mesmo arquivo de sala. Nenhum rollback por exclusão, nenhum reset de dados.
@@ -40,3 +40,4 @@ Usuário operou diretamente; agente só consultou GET localhost de metadados, se
 - 13:03:49 e 13:03:57: dois ACKs distintos `code=ok`, NPC antes/depois (425,650), distância nativa 8→8. **Medição partindo do NPC física PASS**, não desloca token.
 - 13:04:09: ACK `code=ok`, NPC antes (425,650) e depois (125,200), distância nativa 8→4. Snapshot posterior NPC em (125,200), fila não pendente. **Mover NPC painel→FG e retorno de posição PASS físico**.
 - Colocação de NPC a partir de CT sem token ainda não comprovada fisicamente: esse NPC já estava colocado, embora simulador passe todas 4 combinações. Não extrapolar sucesso para paredes, limite de movimento, NPC oculto ou outras combinações ainda não exercitadas fisicamente.
+

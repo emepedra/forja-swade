@@ -46,12 +46,12 @@ function mount(container,{client,status}){
  function begin(f){if(busy)return;setBusy(true);Promise.resolve(f()).catch(()=>message(errorText({error:'try_later'}))).finally(()=>{if(live())setBusy(false)});}
  function back(form){form.append(button('Voltar aos perfis',()=>{message('');list()},'room-secondary'))}
  function password(perfil,name){
-  view.replaceChildren(node('h3',name,'room-access-heading'),node('p','Digite a senha deste perfil.','room-access-caption'));
+  view.replaceChildren(node('h3',name,'room-access-heading'),node('p',perfil==='mestre'?'Digite a senha do mestre.':'Digite a senha deste perfil. Esqueceu? Fale com o mestre.','room-access-caption'));
   const f=node('form',null,'room-access-form'),inp=field(f,'Senha','password','current-password','room-entry-password');inp.required=true;inp.maxLength=128;submit(f,'Entrar');back(f);view.append(f);inp.focus();
   f.onsubmit=ev=>{ev.preventDefault();if(!inp.value)return;const value=inp.value;inp.value='';message('');begin(async()=>{const x=await client.login(perfil,value);if(!x.ok)message(errorText(x))})};
  }
  function create(){
-  message('');view.replaceChildren(node('h3','Novo jogador','room-access-heading'),node('p','Crie seu perfil na mesa, sem precisar cadastrar e-mail.','room-access-caption'));
+  message('');view.replaceChildren(node('h3','Novo jogador','room-access-heading'),node('p','Seu perfil começa aberto: qualquer visitante pode entrar nele. Você pode definir uma senha depois pelo Menu, sem precisar cadastrar e-mail.','room-access-caption'));
   const f=node('form',null,'room-access-form'),inp=field(f,'Nome do jogador','text','nickname','room-new-name');inp.required=true;inp.maxLength=80;submit(f,'Criar e entrar');back(f);view.append(f);inp.focus();
   f.onsubmit=ev=>{ev.preventDefault();const v=inp.value.trim();message('');begin(async()=>{const x=await client.create(v);
     if(!x.ok){message(errorText(x));if(x.error==='profile_exists'&&profileId.test(x.id)&&!f.querySelector('.room-existing')){const b=button('Escolher o perfil existente',()=>{message('');list()},'room-existing room-secondary');f.append(b)}}})};
@@ -60,7 +60,7 @@ function mount(container,{client,status}){
   view.replaceChildren(node('p','Carregando perfis…','room-access-caption'));busy=false;
   const result=await client.list();if(!live())return;
   if(!result.ok){view.replaceChildren(node('p','Não foi possível obter os perfis da mesa.','room-access-caption'),button('Tentar novamente',()=>list()));message(errorText(result));return;}
-  view.replaceChildren(node('p','Quem vai jogar?','room-access-caption'));
+  view.replaceChildren(node('p','Senha opcional para jogadores. Qualquer visitante pode entrar em um perfil sem senha; depois de entrar, proteja o seu em Menu › Senha do perfil.','room-access-caption'));
   const master=node('div',null,'room-access-master');master.append(button('Mestre',()=>{message('');password('mestre','Mestre')},'room-profile-master'),node('small','Acesso protegido por senha'));view.append(master);
   const h=node('h3','Jogadores','room-access-heading');view.append(h);
   const profiles=node('div',null,'room-access-profiles');for(const p of result.perfis){if(p.id==='mestre')continue;profiles.append(button(p.name,()=>{message('');begin(async()=>{const x=await client.login(p.id);if(x.error==='password_required'){password(p.id,p.name);return}if(!x.ok)message(errorText(x))})},'room-profile-button'))}
@@ -74,7 +74,7 @@ function showDialog(title,description){
  const head=node('div',null,'dialog-top');head.append(node('h2',title),button('Fechar',()=>d.close(),'room-secondary'));const status=node('p','','room-access-status');status.setAttribute('role','status');d.append(head,node('p',description),status);document.body.append(d);d.addEventListener('close',()=>{for(const i of d.querySelectorAll('input[type=password]'))i.value='';d.remove()},{once:true});d.showModal();return{d,status}
 }
 function openPassword({client,owner=false}){
- const {d,status}=owner?showDialog('Alterar senha do Mestre','Informe a senha atual e escolha uma nova senha para entrar como mestre.'):showDialog('Senha do seu perfil','Defina uma senha para impedir que outros usem seu perfil. Se já tiver senha, informe a atual.');
+ const {d,status}=owner?showDialog('Alterar senha do Mestre','Informe a senha atual e escolha uma nova senha para entrar como mestre.'):showDialog('Senha do seu perfil','A senha é opcional e protege os próximos acessos. Sessões já abertas continuam conectadas. Se esquecer a senha, fale com o mestre: ele pode removê-la e o perfil volta a ficar aberto. Se já tiver senha, informe a atual.');
  const f=node('form',null,'room-access-form'),old=field(f,owner?'Senha atual':'Senha atual, se já houver','password','current-password','room-current-password'),pass=field(f,'Nova senha','password','new-password','room-new-password'),again=field(f,'Confirme a nova senha','password','new-password','room-repeat-password');old.required=owner;pass.required=again.required=true;const go=submit(f,'Salvar senha');d.insertBefore(f,status);
  f.onsubmit=async ev=>{ev.preventDefault();let current=old.value,newP=pass.value,repeat=again.value;if(newP!==repeat){status.textContent='As senhas novas não coincidem.';return}if(!validPassword(newP)||(owner&&!validPassword(current))){status.textContent=allowedErrors.invalid_password;return}old.value=pass.value=again.value='';go.disabled=true;const x=owner?await client.alterMaster(newP,current):await client.protect(newP,current);current=newP=repeat='';go.disabled=false;status.textContent=x.ok?'Senha salva.':errorText(x)};
 }

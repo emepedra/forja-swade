@@ -1,6 +1,6 @@
 # Ensaio 0.9.3 — 28/12/2026
 
-Somente candidato 9445; a publicação Firebase permanece 0.10.4. Base 0.9.2, sem reset de sala/ficha.
+Somente candidato 9445; a publicação Firebase permanece 0.10.4. Base 0.9.2, sem reset de sala/ficha. 
 - Combinação: ataque desarmado em Lua, rotulagem/custo e centralização de poderes; versão/links da extensão atualizados.
 - Build e check verdes; 207/207 Node + Lua Fengari; browsers 390 e 1440: 4 cartões (zero, positivo, faixa, custo ausente) geometricamente centrados, sem erro de página; downloads em HTTP e hashes validados.
 - Ext SHA256 5379bf799fb0d0899952905d1976042f3c1ef5b5d42efde66f670aae90abf23f
@@ -14,6 +14,3 @@ Somente candidato 9445; a publicação Firebase permanece 0.10.4. Base 0.9.2, se
 
 Pedra autorizou Yes To All nas janelas Open URL da ponte FG. Confirmado somente prompt 127.0.0.1:47841/movimento/fg/poll, e heartbeat voltou: 1 ficha, 1 mapa, 2 atores/tokens. Cena da sala teste (campaignRoom distinta) publicada após a atualização mostrou 1 PJ vinculado com 1 ataque mp-unarmed e nenhuma arma equipada; 1 poder com custo numérico nativo. Isso valida a descoberta dinâmica real do ataque desarmado e o campo PP.
 Uma solicitação real na fila do personagem fictício foi aceita pelo Firebase; não retornou ACK correspondente após três leituras. Não há evidência de rolagem ou dano. Não serão emitidas tentativas extras sem confirmar conexão do painel. Sessão Chrome insuficiente: duas tentativas de obter a janela via Remote Control retornaram could not capture accessibility state, inventário sem navegador conectado. A ponte/FG está ativa; painel mestre deve ser recarregado e reconectado (mesma sala, sem reimportar a ficha). Sem deploy.
-
-## Reteste final (28/12/2026)
-Com o timestamp do servidor (UI usa ServerValue.TIMESTAMP), o FG físico executou ataque desarmado sem treino e retornou hit 5 contra 4; dano nativo via Firebase devolveu ACK ok e aplicou Abalado/ferimento, NPC Extra incapacitado. O primeiro envio CLI estava 26 s atrasado em relação ao servidor, não valia como falha da UI. Custo PP numérico vindo do FG confirmado. Variante treinada simulada, não validada fisicamente. Extensão 0.9.3 publicada para download como parte da Mesa Pirata 0.10.5; hash preservado e ZIP recomposto com correção de fila Node testada separadamente. [Release](release-0.10.5.md).

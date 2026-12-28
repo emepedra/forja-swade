@@ -163,15 +163,21 @@ function createBridge({setup={},vendor=null,hold=1000,limit=8000,patience=20000,
   // Pacote para uma ficha do FG, valido so para o retrato de onde saiu.
   '/ordens'(b){if(!ID.test(b.id)||!/^\d{1,10}$/.test(b.hash)||!Array.isArray(b.lines)||b.lines.length>400||!b.lines.every(l=>typeof l==='string'&&LINE.test(l)))return false;
    const binding=bindings.get(b.id);if(!usable()||!binding)return false;
+   const photo=photos.get(b.id);if(!photo)return false;
+   // Um POST atrasado da mesma ficha pode chegar depois de uma nova foto e seu eco.
+   // Reconhecer sem executar nem cancelar. A troca de vinculo descarta a foto e o historico.
+   if(photo.hash!==b.hash)return photo.previous.includes(b.hash);
    const old=orders.get(b.id);if(!b.lines.length)orders.delete(b.id);else{
-    if(photos.get(b.id)?.hash!==b.hash)return false;
     if(old?.binding!==binding||old.hash!==b.hash||old.lines.join()!==b.lines.join())orders.set(b.id,{binding,hash:b.hash,lines:b.lines,sent:0,at:Date.now()});
    }wake();return true},
   // Fichas a criar e o codigo de ficha de cada personagem vinculado a mao.
   '/fichas'(b){if(![b.create,b.tags].every(a=>Array.isArray(a)&&a.length<=60)||!b.create.every(c=>CODE.test(c))||!b.tags.every(t=>ID.test(t.id)&&CODE.test(t.ficha)))return false;create=b.create;tags=b.tags.map(({id,ficha})=>({id,ficha}));wake();return true},
   // Todos os NPCs que ainda faltam no FG. O que ja foi tentado mantem a conta de entregas.
   '/npcs'(b){if(!Array.isArray(b.lines)||b.lines.length>200||!b.lines.every(l=>typeof l==='string'&&NPC.test(l)))return false;
-   const old=new Map(npcs);npcs.clear();for(const line of b.lines){const id=line.match(NPC)[1],was=old.get(id);npcs.set(id,was?.line===line?was:{line,sent:0})}wake();return true},
+   const ids=b.lines.map(line=>line.match(NPC)[1]);if(new Set(ids).size!==ids.length)return false;
+   const attempts=b.attempts;
+   if(attempts!==undefined&&(!attempts||typeof attempts!=='object'||Array.isArray(attempts)||Object.keys(attempts).length!==ids.length||ids.some(id=>!Object.hasOwn(attempts,id)||!Number.isSafeInteger(attempts[id])||attempts[id]<=0)))return false;
+   const old=new Map(npcs);npcs.clear();for(const line of b.lines){const id=line.match(NPC)[1],was=old.get(id),attempt=attempts?.[id]??was?.attempt??null;if(was&&attempt!==null&&was.attempt!=null&&attempt<was.attempt){npcs.set(id,was);continue}const retry=was&&attempt!==null&&(was.attempt===null||was.attempt===undefined||attempt>was.attempt);npcs.set(id,was?.line===line&&!retry?was:{line,sent:0,attempt})}wake();return true},
   // Pedido de um jogador no modo acao: alvo, rolagem ou os dois.
   '/acao'(b){if(!ID.test(b.sheet)||!A.valid(b)||!usable())return false;const binding=bindings.get(b.sheet);if(!binding)return false;
    const key=b.sheet+'~'+b.id,was=actionHistory.get(key),line=tries.get(b.sheet)||[];
@@ -204,7 +210,10 @@ function createBridge({setup={},vendor=null,hold=1000,limit=8000,patience=20000,
    if(req.method!=='GET'||req.headers.host!=='127.0.0.1:'+port||fromBrowser(req.headers))return reply(res,403,{});
    const q=k=>url.searchParams.get(k)||'',id=q('i'),hash=q('h'),p=Number(q('p')),t=Number(q('t'));if(!ID.test(id)||!/^\d{1,10}$/.test(hash)||!whole(p,200)||!whole(t,200)||p<1||p>t)return reply(res,400,{});
    let x=parts.get(id);if(x?.hash!==hash)parts.set(id,x={hash,d:[]});x.d[p-1]=q('d');fgAt=Date.now();
-   if(x.d.filter(v=>v!==undefined).length===t){parts.delete(id);photos.set(id,{hash,text:x.d.join('')});tell(id===SCENE?'cena':'ficha',{id,hash,text:x.d.join('')})}
+   if(x.d.filter(v=>v!==undefined).length===t){
+    parts.delete(id);const old=photos.get(id),text=x.d.join('');
+    const previous=!old?[]:old.hash===hash?old.previous:[old.hash,...old.previous.slice(0,1)];
+    photos.set(id,{hash,text,previous});tell(id===SCENE?'cena':'ficha',{id,hash,text})}
    return reply(res,200,'mesapirata4;recebido','text/plain');
   }
   // Abrir o painel por um link ou por outro programa pode. Outro site ler ou embutir a ponte, nao.

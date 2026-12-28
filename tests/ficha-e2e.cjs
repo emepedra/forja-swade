@@ -27,7 +27,7 @@ const signup=async n=>n;
  await phone.evaluate(()=>edit(()=>{S.attrs['Força']=6}));await pc.waitForFunction(()=>S.attrs['Força']===6);console.log('PASS mudança no celular chega ao computador');
 
  const boss=await enter('mestre',{viewport:{width:1280,height:800}});await boss.fill('#name','Ficha do Mestre');await boss.evaluate(()=>ForjaCriacao.mode(true));
- await boss.getByRole('button',{name:'Fichas da mesa'}).click();await boss.locator('.ficha-linha',{hasText:'Ana'}).waitFor();await shot(boss,'lista');await boss.locator('.ficha-linha',{hasText:'Ana'}).getByRole('button').click();
+ await boss.locator('#toggleFiles').click();await boss.getByRole('button',{name:'Fichas da mesa'}).click();await boss.locator('.ficha-linha',{hasText:'Ana'}).waitFor();await shot(boss,'lista');await boss.locator('.ficha-linha',{hasText:'Ana'}).getByRole('button').click();
  await boss.waitForFunction(()=>S.name==='Ana');await boss.getByText('Ficha de Ana').waitFor();a.equal(await boss.locator('#criacao').isVisible(),false);await shot(boss,'mestre');
  await boss.evaluate(()=>edit(()=>{S.attrs['Espírito']=6}));await phone.waitForFunction(()=>S.attrs['Espírito']===6);
  await boss.getByLabel('Adicionar ferimento do personagem').click();await phone.waitForFunction(()=>S.currentWounds===1);await pc.waitForFunction(()=>S.currentWounds===1);console.log('PASS mestre edita ficha e ferimentos do jogador');

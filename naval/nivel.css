@@ -1,0 +1,27 @@
+#emJogo .ej-title h2.ej-level-ready {
+  text-shadow: 0 0 3px #ffdf8b, 0 0 10px #cf8b10aa;
+}
+#emJogo .ej-title button.ej-level-icon {
+  vertical-align: middle;
+  display: inline-grid;
+  place-items: center;
+  margin-inline-start: .35rem;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: #382006;
+  background: radial-gradient(#ffedb4,#e8ad44);
+  border: 2px solid #754613;
+  border-radius: 50%;
+  cursor: pointer;
+}
+#emJogo .ej-title .ej-level-icon:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #emJogo .ej-title h2.ej-level-ready {animation: nivel-brilho 2.5s ease-in-out 2}
+  @keyframes nivel-brilho {
+    50% {text-shadow: 0 0 5px #ffe599, 0 0 16px #f5b037}
+  }
+}

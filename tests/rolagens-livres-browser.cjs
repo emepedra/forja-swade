@@ -14,7 +14,7 @@ const FG=require('./fg-simulado.cjs'),A=require('../naval/acao.js'),{dec}=requir
  await page.evaluate(state=>{
    window.__reqs=[];window.__subs={};
    const db={ref(path){return{on(event,fn){window.__subs[path]=fn;if(path.endsWith('/scene'))fn({val:()=>null});if(path.endsWith('/state'))fn({val:()=>state})},off(){},set(q){window.__reqs.push(q);return Promise.resolve()}}}};
-   ForjaModoAcao.attach({mode:'firebase',id:'testroom',stamp:0,db,read:()=>({players:{player:{name:'Pessoa de teste',wounds:0,maxWounds:3}}})},'player');
+   ForjaModoAcao.attach({mode:'firebase',subscribe(cb){cb(this.read(),true);return()=>{}},id:'testroom',stamp:0,db,read:()=>({players:{player:{name:'Pessoa de teste',wounds:0,maxWounds:3}}})},'player');
  },sheets['id-1']);
  const box=page.locator('#modoAcao'),rolls=page.locator('#emJogo').getByRole('button',{name:'Rolagens',exact:true});await rolls.waitFor();assert.equal(await box.isVisible(),false);
  await rolls.click();await box.waitFor();assert.equal(await box.locator('h2').textContent(),'Rolagens');assert.equal(await box.locator('.acao-ordem').count(),0);assert.equal(await box.getByText('Espada').count(),0);
@@ -26,7 +26,7 @@ const FG=require('./fg-simulado.cjs'),A=require('../naval/acao.js'),{dec}=requir
   await box.getByText('Rolagem feita',{exact:false}).waitFor();
  }
  await box.getByRole('button',{name:'Ver ficha'}).click();assert.equal(await box.isVisible(),false);assert.equal(await rolls.isVisible(),true);
- await page.evaluate(()=>window.__subs['forjaNaval/actions/testroom/player/state']({val:()=>null}));await rolls.waitFor({state:'hidden'});
+ await page.evaluate(()=>window.__subs['forjaNaval/actions/testroom/player/state']({val:()=>null}));await rolls.waitFor();await rolls.click();await box.getByText(/não recebeu ações do Fantasy Grounds/i).waitFor();await box.getByRole('button',{name:'Ver ficha'}).click();
  assert.deepEqual(errors,[]);console.log('PASS '+width+'px: acesso normal pela ficha, três rolagens sem alvo, retorno e indisponibilidade da ponte.');
  }finally{await page.close()}
  }}finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});

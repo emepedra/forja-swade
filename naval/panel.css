@@ -84,7 +84,7 @@ body.criando #personagemWorkspace{display:block!important}body.criando #personag
 #voltarCriacao:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 @media(max-width:720px){#voltarCriacao{width:100%}}
 
-.ficha-arquivos-avancados{min-width:0;margin:.4rem 0}.ficha-arquivos-avancados summary{cursor:pointer;padding:.55rem;min-height:44px}.ficha-arquivos-avancados[open]>button{margin:.2rem}.ficha-arquivos-avancados:not([open])>button{display:none!important}body.criando #fileActions :is(#advancedFileActions,#exportFG),body.forja-em-jogo #fileActions :is(#advancedFileActions,#exportFG){display:none!important}
+.ficha-arquivos-avancados{min-width:0;margin:.4rem 0}.ficha-arquivos-avancados summary{cursor:pointer;padding:.55rem;min-height:44px}.ficha-arquivos-avancados[open]>button{margin:.2rem}.ficha-arquivos-avancados:not([open])>button{display:none!important}body.criando #fileActions #advancedFileActions,body.forja-em-jogo #fileActions #advancedFileActions{display:none!important}
 
 .criacao-topo{flex-wrap:wrap}.criacao-topo>.ficha-arquivos-avancados{flex-basis:100%;margin:0}.criacao-topo>.ficha-arquivos-avancados summary{min-height:36px}
 

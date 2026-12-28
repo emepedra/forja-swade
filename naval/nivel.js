@@ -1,0 +1,29 @@
+// A desconexão temporária de uma sala não transforma a ficha em ficha local.
+globalThis.ForjaNivel=(function(){
+ 'use strict';
+ let mode='',released=false;
+ const local=()=>mode==='local';
+ const enabled=()=>released&&ForjaAccess.isAllowed()&&!ForjaFicha.viewing();
+ const allowed=()=>local()||enabled();
+ function decorate(name){
+  if(!name)return;
+  const on=enabled(),previous=name.querySelector('.ej-level-icon');
+  name.classList.toggle('ej-level-ready',on);
+  if(!on){previous?.remove();return}
+  if(previous)return;
+  const b=document.createElement('button');
+  b.type='button';b.className='ej-level-icon';b.dataset.p4='level';
+  b.title='Level Up liberado pelo Mestre';
+  b.setAttribute('aria-label','Abrir Level Up');b.setAttribute('aria-haspopup','dialog');
+  b.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 12 12 3l9 9h-6v6H9v-6Z M8 21h8"/></svg>';
+  b.onclick=()=>{if(enabled())globalThis.ForjaLevelUpHost?.open()};
+  name.append(b);
+ }
+ function update(store,data,online){
+  mode=store.mode;
+  released=mode==='firebase'&&online===true&&data?.unlocks?.levelUp===true;
+  decorate(document.querySelector('#emJogo .ej-title h2'));
+  for(const b of document.querySelectorAll('[data-level-local]'))b.hidden=!local()||S.phase!=='play';
+ }
+ return {local,allowed,decorate,update};
+})();
