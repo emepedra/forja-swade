@@ -20,10 +20,8 @@ Instruções para Codex, Claude e Agy (Antigravity). Pedra alterna entre os trê
 ## Regras do código
 
 - Código novo vai em arquivo próprio, montado por `node naval/build.cjs`, como já é feito em `naval/`. No `index.html`, só o ponto de ligação.
-- Nunca edite à mão o que está entre os marcadores `NAVAL:CSS` e `NAVAL:JS` do `index.html`. Edite `naval/` ou `personagem/` e rode o build. `node naval/build.cjs --check` diz se o `index.html` está atrasado, e `npm test` também acusa.
-- Rode `npm test` com Node 24. Mudança em `naval/database.rules.json` precisa de teste no emulador (`npm run test:emulator`, com Java).
-- Mudança na ficha ou no FG: rode também `npm run test:ficha` e `npm run test:e2e`. Na criação: `npm run test:criacao` e `npm run test:trilhas`.
-- Para experimentar com o FG sem publicar, use `npm run ensaio`, explicado em [naval/fg/LEIA-ME.md](naval/fg/LEIA-ME.md).
+- Nunca edite à mão o que está entre os marcadores `NAVAL:CSS` e `NAVAL:JS` do `index.html`. Edite `naval/` e rode o build.
+- Rode `npm test` com Node 24. Mudança em `naval/database.rules.json` precisa de teste no emulador (`npm run emulators`).
 - Mudança de tela: confira em 390 × 844 e no computador.
 - Não troque o número da versão nos PRs. Ele muda uma vez, na publicação.
 

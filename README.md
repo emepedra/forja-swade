@@ -115,11 +115,5 @@ A imagem e o arquivo `meta.json` (`name` e `slug`) ficam em `.firebase-prod/ship
 
 ## v0.9.0
 - Ferimentos da ficha vinculada ficam na mesa: cada aparelho soma a própria mudança, e a ficha recebe o total do Firebase. Um celular com valor antigo não apaga mais o que o mestre fez. Sem conexão, os botões de ferimento ficam desativados.
-- Mestre e dono da mesa podem alterar os ferimentos de qualquer jogador (regra nova).
-- Ficha inteira guardada na conta, a mesma no celular e no computador, com versões para restaurar. O mestre edita todas em "Fichas da mesa" ([docs/ficha-sincronizada.md](docs/ficha-sincronizada.md)).
-- Benes, fadiga, condições e Pontos de Poder na ficha.
-- Fantasy Grounds: exportar e importar personagens sem arquivo, e a ficha inteira junto nos dois sentidos, restrito à sala de teste. Uso, limites e passos para a campanha em [naval/fg/LEIA-ME.md](naval/fg/LEIA-ME.md).
-- Criação guiada, com verificador de regras ([docs/regras-criacao.md](docs/regras-criacao.md)) e trilhas com todas as vantagens.
-- Modo ação: alvo e rolagem pelo site, com os dados no Fantasy Grounds do mestre.
-
-Estado de cada item e próximos passos em [docs/plano-mesa-pirata.md](docs/plano-mesa-pirata.md).
+- Mestre e dono da mesa podem alterar os ferimentos de qualquer jogador (regra nova, ainda não publicada).
+- Ponte de ferimentos com o Fantasy Grounds, nos dois sentidos, restrita à sala de teste. Uso, limites e passos para a campanha em [naval/fg/LEIA-ME.md](naval/fg/LEIA-ME.md).
