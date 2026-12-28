@@ -8,3 +8,7 @@ Código `3db6f45b2fd357aa7b563212fa1e02220c392461`; detalhes em [T-023](registro
 - Testes de regressão e simuladores aprovados. Ensaios físicos das chamadas novas seguem pendentes: não registrar como resultado real antes de executar com a extensão correspondente.
 - Rollback preparado com bytes do site 0.9.0 e regras de banco anteriores. Não destruir fichas nem alterar o banco real para desfazer a hospedagem. Se rollback, desligar ponte e alinhar a versão da extensão/site antes do próximo uso.
 - Links/documentos: [registros de decisão](registro-decisoes.md), [registros de testes](registro-testes.md), [audit de paridade](auditoria-paridade-jogador-fg.md).
+
+## Realização
+
+PR #29 criado e mesclado; publicação de 28/12 concluída. Site e regras confirmados; extensão 0.8 instalada e ponte fictícia responde. Hash e procedimentos em T-024 do registro de testes. **Ainda falta ensaio físico das novas operações no FG.**
