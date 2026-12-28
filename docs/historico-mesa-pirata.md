@@ -6,7 +6,7 @@
 
 **27/12/2026 · Entrevista de direção de arte · Decisões 01 a 08 registradas**
 
-Pedra quer definir a experiência antes de alterar o site. As duas provas passaram, incluindo a leitura no iPhone. A integração definitiva ainda está em aberto. Leia a decisão 08 e o roteiro no fim. Faça uma pergunta por vez, em português, e espere a resposta. As decisões deste documento descrevem o que se pretende construir. A interface temática ainda não foi implementada.
+Pedra quer definir a experiência antes de alterar o site. A leitura local no iPhone e o acesso privado no notebook passaram. A prova de internet está documentada no fim. A integração definitiva ainda está em aberto. Leia a decisão 08 e o roteiro no fim. Faça uma pergunta por vez, em português, e espere a resposta. As decisões deste documento descrevem o que se pretende construir. A interface temática ainda não foi implementada.
 
 Para continuar em outra ferramenta, use a branch `mesa-pirata` de `emepedra/forja-swade`. Antes de editar, confira a versão mais recente deste arquivo e as mudanças de outras frentes. Acrescente as decisões com data e número, atualize o ponto de retomada e preserve a sequência das revisões. Quando uma escolha mudar, indique qual entrada ela substitui. Diferencie respostas de Pedra, sugestões das IAs e resultados testados.
 
@@ -126,6 +126,21 @@ A proposta aceita combina retrato em moldura de madeira, atributos em placas met
 - O telefone leu uma página de teste servida pelo PC na mesma rede. O teste não demonstrou acesso pela internet ou login direto do telefone na ficha publicada. As alterações foram manuais no FG. O fluxo completo de ataque com absorção no rastreador de combate ainda merece teste.
 - O código ficou na cópia local de testes, pasta `fg-poc`. O histórico público documenta o ensaio. O caminho da cópia está no documento de projeto da Forja no Atlas.
 
+### Prova pelo Tailscale no notebook
+
+Pedra confirmou a leitura no notebook. O espelho só atende à rede privada do Tailscale e foi conferido também pelo Olimpo. Se a confirmação do Firebase envelhece, ele pode mostrar o valor vindo diretamente da ponte e identifica essa origem. Esse resultado valida o acesso privado ao PC. Para as próximas prévias locais, usar links do Tailscale e testar de outro nó quando possível. Manter login e gravação no próprio PC, sem Funnel.
+
+### Prova pela internet em canal temporário do Firebase Hosting
+
+Pedra autorizou um canal separado por um dia, só com o contador fictício. O navegador externo entra com a mesma conta Google do ensaio e acompanha o campo de ferimentos do próprio jogador no Realtime Database. Não consulta o PC, a campanha ou o manual. O FG continua determinando o total. O PC precisa manter a extensão, a ponte e a aba autenticada de envio em execução para publicar mudanças.
+
+- A página e o código publicados foram conferidos pelo Olimpo e coincidiram com os arquivos locais. A tela Google abriu depois de usar o endereço de retorno já configurado no projeto. Pedra autorizou a inclusão de um único domínio temporário no Auth e pediu a retirada no fim do teste. As regras, o cliente OAuth e os sites principais foram preservados.
+- Em simulação, o painel de retomada enviou dano e cura sem duplicar, recusou sala ou jogador diferente e preservou uma alteração concorrente. O leitor em tela pequena acompanhou 0 → 1 → 2 → 1 e ocultou o número ao perder a conexão com o banco.
+- **Leitura autenticada ao vivo pela internet pendente.** A ponte local mudou de 1 para 0 sem confirmação recente do painel original. O painel de retomada aguarda o login do mestre. **O último total salvo, sozinho, não comprova sincronização.**
+- A pasta local `internet` inclui o guia e os testes. O painel inicial cria a sala, o de retomada exige a ficha fictícia existente. Evitar dois envios simultâneos. Se o PC parar, o leitor ainda pode indicar o último estado salvo. Para a ficha definitiva, indicar também se o mestre continua conectado.
+
 ### Ponto de retomada
+
+Na prova de internet, confirmar o login no PC e no leitor. Observar dano e cura na ficha de teste, com confirmação recente no PC e os mesmos números no dispositivo externo. Ao encerrar, retirar apenas o domínio temporário e conferir os demais.
 
 Definir com Pedra como levar a leitura autenticada à própria ficha, sem depender da rede do mestre para exibir o contador. Preservar o FG como fonte dos ferimentos e evitar o envio de valores antigos por `syncPersonal`. A função `permit` em [naval/panel.js](../naval/panel.js) prioriza a campanha sobre o convite. Não usar a campanha para testes. Antes de ampliar para outros recursos, validar vínculo entre ficha e jogador, reconexão, dano com absorção e incapacitação.
