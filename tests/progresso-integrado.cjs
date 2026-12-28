@@ -1,0 +1,12 @@
+const {test}=require('node:test'),a=require('node:assert/strict'),path=require('node:path'),{pathToFileURL}=require('node:url'),{chromium}=require('playwright');
+test('ficha integrada: botão pós-criação, etapa de level up, gasto congelado, persistência e desfazer',async()=>{
+ const b=await chromium.launch();
+ try{for(const [width,height] of [[390,844],[1440,900]]){
+ const c=await b.newContext({viewport:{width,height},isMobile:width===390,hasTouch:width===390});const p=await c.newPage(),errors=[];p.setDefaultTimeout(4500);p.on('pageerror',e=>errors.push(e.message));await p.route('**/*',r=>r.request().url().startsWith('file:')?r.continue():r.abort());await p.goto(pathToFileURL(path.join(__dirname,'..','index.html')).href);
+ const lvl=p.getByRole('button',{name:'Level up',exact:true});a.equal(await lvl.count(),0,'não antecipar durante a criação');
+ await p.evaluate(()=>{S.name='Cartógrafa';S.phase='play';S.currentWounds=2;renderContent()});const before=await p.evaluate(()=>spend());
+ await lvl.click();await p.getByRole('button',{name:/^Atributo/}).click();await p.getByRole('combobox',{name:'Atributo',exact:true}).selectOption('Vigor');await p.getByRole('button',{name:'Revisar progresso'}).click();a.match(await p.locator('.forja-level-up').innerText(),/d4 → d6/);a.equal(await p.evaluate(()=>S.attrs.Vigor),4);
+ await p.getByRole('button',{name:'Confirmar progresso'}).click();a.deepEqual(await p.evaluate(()=>[S.advances,S.attrs.Vigor,S.currentWounds]),[1,6,2]);a.deepEqual(await p.evaluate(()=>spend()),before);a.deepEqual(await p.evaluate(()=>{const out=importSheetData(JSON.parse(JSON.stringify(S)));return [out.advances,out.advanceLog.length,out.attrs.Vigor]}),[1,1,6]);a.ok(await p.locator('.forja-level-up').evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+ await p.reload();a.deepEqual(await p.evaluate(()=>[S.advances,S.advanceLog.length,S.attrs.Vigor]),[1,1,6]);await p.evaluate(()=>ForjaFicha.exportFG());const dl=p.waitForEvent('download');await p.getByRole('button',{name:'Baixar arquivo XML'}).click();const file=await dl;const xml=require('node:fs').readFileSync(await file.path(),'utf8');a.match(xml,/<advances[^>]*>1<\/advances>/);await p.keyboard.press('Escape');await lvl.click();await p.getByRole('button',{name:'Rever último progresso'}).click();await p.getByRole('button',{name:'Desfazer último progresso'}).click();await p.reload();a.deepEqual(await p.evaluate(()=>[S.advances,S.attrs.Vigor,S.currentWounds]),[0,4,2]);a.deepEqual(errors,[]);await c.close();}}
+ finally{await b.close();}
+});
