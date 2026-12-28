@@ -98,6 +98,40 @@ local function put(node, sPath, sType, sValue)
 	end
 end
 
+-- Ao abrir a ficha, o ruleset refaz estes numeros: a conta do livro mais as linhas de "bonuslist".
+-- O que a Forja soma por fora (vantagens, raca, armadura) fica em uma linha chamada "Forja".
+local BONUS = { size = true, armor = true, pace = true, parry = true, toughness = true };
+
+local function setBonus(node, sStat, sName, fValue)
+	local nodeList, nodeRow = DB.createChild(DB.createChild(node, "bonuslist"), sStat), nil;
+	for _, child in pairs(DB.getChildren(nodeList) or {}) do
+		if DB.getValue(child, "name", "") == sName then
+			nodeRow = child;
+		end
+	end
+	local nOld = nodeRow and DB.getValue(nodeRow, "bonus", 0) or 0;
+	local nNew = fValue(nOld);
+	if nNew ~= 0 then
+		nodeRow = nodeRow or DB.createChild(nodeList);
+		DB.setValue(nodeRow, "name", "string", sName);
+		DB.setValue(nodeRow, "readonly", "number", 1);
+		DB.setValue(nodeRow, "enabled", "number", 1);
+		DB.setValue(nodeRow, "bonus", "number", nNew);
+	elseif nodeRow then
+		DB.deleteNode(nodeRow);
+	end
+	return nNew - nOld;
+end
+
+local function putBonus(node, sStat, n)
+	local nDelta = setBonus(node, sStat, "Forja", function() return n; end);
+	-- Com a ficha fechada o ruleset nao leva a armadura para a Resistencia.
+	if sStat == "armor" and nDelta ~= 0 then
+		local nArmor = DB.getValue(node, "armor", 0);
+		setBonus(node, "toughness", "[Armor]", function(nOld) return nOld == nArmor and nOld or nOld + nDelta; end);
+	end
+end
+
 local function allowed(sPath)
 	for _, s in ipairs(SCALARS) do
 		if s == sPath then
@@ -136,7 +170,12 @@ end
 local function applyLine(node, sLine)
 	local sPath, sType, sValue = sLine:match("^S~([%w%.]+)~(%w+)~(.*)$");
 	if sPath then
-		if allowed(sPath) then
+		local sStat = sPath:match("^bonus%.(%w+)$");
+		if sStat then
+			if BONUS[sStat] then
+				putBonus(node, sStat, tonumber(decode(sValue)) or 0);
+			end
+		elseif allowed(sPath) then
 			put(node, sPath, sType, sValue);
 		end
 		return;

@@ -50,16 +50,19 @@ function createFG({catalog,races,powers,gear}){
   const sizeRaw=(r.size||0)+(has('musculoso')?1:0)+(h.obeso?1:0)-(h.pequeno||h.jovem===2?1:0),armor=(r.armor||0)+Math.max(Number(s.armor||0),worn),rules=s.campaignRules!==false,play=rules&&s.phase==='play';
   const base=Number(s.baseFunds??500),funds=play?0:base*(h.pobreza?.5:1)*(has('podre-de-rico')?5:has('rico')?3:1)+2*base*(s.money||0)-Number(s.spentFunds||0)-Object.entries(s.inventory).reduce((n,[id,q])=>n+(G[id]?.price||0)*q,0);
   const wealth=play&&s.wealthDie!=null?s.wealthDie:hind('pobreza')?4:has('podre-de-rico')?10:has('rico')?8:6,origin=ORIGINS[s.arcane];
-  return {size:Math.max(-1,Math.min(3,sizeRaw)),armor,pace:6+(r.pace||0)+(has('ligeiro')?2:0)-(h.idoso?1:0)-(h.lento||0)-(h.obeso?1:0),
+  // extra: o que passa da conta que o FG faz sozinho ao abrir a ficha (Vigor, Lutar e Movimentacao 6).
+  const total={size:Math.max(-1,Math.min(3,sizeRaw)),armor,pace:6+(r.pace||0)+(has('ligeiro')?2:0)-(h.idoso?1:0)-(h.lento||0)-(h.obeso?1:0),
    parry:2+half(s.skills.Lutar||0)+(has('bloquear')?1:0)+(has('bloquear-aprimorado')?1:0),toughness:2+half(s.attrs.Vigor||4)+sizeRaw+(r.tough||0)+armor+(has('brigao')?1:0)+(has('pugilista')?1:0),
    run:6+2*(r.run||0)+(has('ligeiro')?2:0),bennies:3+(has('sorte-grande')?2:has('sorte')?1:0)+(h.jovem||0)-(hind('ma-sorte')?1:0),funds,rules,play,wealth:wealth<4?0:wealth,origin,pp:origin?ARCANE[s.arcane]+(has('pontos-de-poder')?5:0):0};
+  total.extra={size:total.size,armor,pace:total.pace-6,parry:total.parry-2-half(s.skills.Lutar||0),toughness:total.toughness-armor-2-half(s.attrs.Vigor||4)};return total;
  }
  const weaponKind=g=>/CORPO A CORPO/.test(g.group)?'Melee':/arremess/i.test(g.name)||/^(lanca|faca|adaga|funda|rede)/.test(plain(g.name))?'Thrown':'Ranged';
  const decimal=v=>parseFloat(String(v||0).replace(',','.'))||0,money=n=>'$'+Number(n).toLocaleString('pt-BR',{maximumFractionDigits:2});
  function gearFields(g,q){
   const st=g.stats,info=g.category+' · '+money(g.price)+' · '+Object.entries(st).map(([a,b])=>a+': '+b).join('; '),same=[['name','string',g.name],['count','number',q],['weight','number',decimal(st.PESO)],['carried','number',1],['isidentified','number',1]];
   if(!(g.category==='Armas (jogo)'&&st.DANO))return {list:'invlist',f:[...same,['description','string',info]]};
-  return {list:'weaponlist',f:[...same,['isequipment','number',1],['traittype','string',weaponKind(g)],['damage','string',st.DANO.replace(/^\d+–/,'').replace(/For/g,'Str')],['armorpiercing','number',parseInt(st.PA)||0],['range','string',st['DIST.']||''],['rof','string',st.CDT||''],['shots','number',parseInt(st.TIROS)||0],['minstr','string',st['FORÇA MIN.']||st['FOR. MIN.']||''],['cost','string',money(g.price)],['notes','string',info]]};
+  // Em uso (2): a aba Combat do FG so mostra arma em uso.
+  return {list:'weaponlist',f:[...same.map(x=>x[0]==='carried'?['carried','number',2]:x),['isequipment','number',1],['traittype','string',weaponKind(g)],['damage','string',st.DANO.replace(/^\d+–/,'').replace(/For/g,'Str')],['armorpiercing','number',parseInt(st.PA)||0],['range','string',st['DIST.']||''],['rof','string',st.CDT||''],['shots','number',parseInt(st.TIROS)||0],['minstr','string',st['FORÇA MIN.']||st['FOR. MIN.']||''],['cost','string',money(g.price)],['notes','string',info]]};
  }
 
  // O que o FG deve ter. way: both = os dois lados mudam; out = so a Forja manda; delta = numero calculado, que o FG tambem ajusta com bonus.
@@ -71,7 +74,7 @@ function createFG({catalog,races,powers,gear}){
   const notes=[s.concept,s.background].filter(Boolean).join('\n\n');scalar('notes',notes||null,'both',['notes','string',notes]);
   if(flat.advances!=null)scalar('advances',Number(flat.advances)||0,'out',['advances','number',Number(flat.advances)||0]);
   for(const [pt,en] of Object.entries(ATTRS)){const v=s.attrs[pt]||4;scalar('attrs/'+pt,v,'both',[en,'dice',die(v)],[en+'Mod','number',mod(v)])}
-  for(const k of ['size','armor','parry','toughness','pace'])scalar('calc/'+k,n[k],'delta',[k,'number',n[k]]);
+  for(const k of ['size','armor','parry','toughness','pace']){scalar('calc/'+k,n[k],'delta',[k,'number',n[k]]);scalar('bonus/'+k,n.extra[k],'out',['bonus.'+k,'number',n.extra[k]])}
   scalar('calc/run',n.run,'out',['rundie','dice',die(n.run)]);
   if(n.rules)scalar('wealth',n.wealth,n.play?'both':'out',['wealth.wealth','dice',die(n.wealth)],['wealth.wealthMod','number',mod(n.wealth)],['deadbroke','number',n.wealth?0:1]);
   if(!n.play)item('coins',n.funds,'out','coins',[['name','string','$'],['amount','number',n.funds]]);
@@ -82,7 +85,7 @@ function createFG({catalog,races,powers,gear}){
   for(const [id,v] of Object.entries(s.edges))if(v&&E[id]&&!s.r.edges?.includes(id))item('edges/'+id,1,'both','edges',edge(id));
   for(const [id,v] of Object.entries(s.r.hinds||{}))if(H[id]&&!s.hinds[id])item('raca/hinds-'+id,v,'out','hindrances',hindrance(id,v));
   for(const [id,v] of Object.entries(s.hinds))if(v&&H[id])item('hinds/'+id,v,'both','hindrances',hindrance(id,v));
-  (s.r.notes||[]).forEach((t,i)=>item('raca/nota-'+(i+1),s.race,'out','special',[['name','string',s.r.name+' '+(i+1)],['description','string',t]]));
+  (s.r.notes||[]).forEach((t,i)=>item('raca/nota-'+(i+1),s.race,'out','special',[['name','string',/^[^:]{2,40}:/.test(t)?t.split(':')[0]:s.r.name+' '+(i+1)],['description','string',t]]));
   if(n.origin)item('arcano',s.arcane+' '+n.pp,'out','arcanebackgrounds',[['name','string',NAMES.arcanebackgrounds[n.origin][1]],['powerpointsmax','number',n.pp],...link('arcanebackgrounds',n.origin,'arcanebackground')]);
   for(const id of s.powers){const q=P[id];if(!q)continue;const [rec,en]=name('powers',id,q.name);item('selectedPowers/'+id,1,'both','powerlist',[['name','string',en],['traittype','string',n.origin?NAMES.arcanebackgrounds[n.origin][1]:''],['powerpoints','string',q.pp],['range','string',q.range],['duration','string',q.duration],['notes','string',q.name],...link('powers',rec,'powerdesc')])}
   for(const [id,q] of Object.entries(s.inventory))if(q>0&&G[id]){const x=gearFields(G[id],q);item('inventory/'+id,q,'both',x.list,x.f)}
@@ -141,7 +144,8 @@ function createFG({catalog,races,powers,gear}){
   const write=(key,w,g,only)=>{
    if(!w){if(g?.node)lines.push('X~'+g.node);return}
    if(w.set){for(const x of only||w.set)lines.push('S~'+x[0]+'~'+x[1]+'~'+enc(x[2]));return}
-   const f=key==='arcano'&&!g?[...w.f,['powerpoints','number',w.f.find(x=>x[0]==='powerpointsmax')[2]]]:w.f;
+   // Guardar ou empunhar e escolha feita no FG: so vai na criacao do item.
+   const f=key==='arcano'&&!g?[...w.f,['powerpoints','number',w.f.find(x=>x[0]==='powerpointsmax')[2]]]:g?.node?w.f.filter(x=>x[0]!=='carried'):w.f;
    lines.push('I~'+(g?.node?g.node.split('/')[0]:w.list)+'~'+(g?.node?'#'+g.node.split('/')[1]:'')+'~'+enc(key)+'~'+f.map(field).join(';'));
   };
   for(const key of new Set([...Object.keys(want),...Object.keys(got),...Object.keys(base||{})])){
@@ -168,10 +172,13 @@ function createFG({catalog,races,powers,gear}){
   const one=([n,t,v])=>t==='link'?'<'+n+' type="windowreference"><class>'+x(v[0])+'</class><recordname>'+x(v[1])+'</recordname></'+n+'>':'<'+n+' type="'+t+'">'+x(v)+'</'+n+'>';
   const s=sheet(flat),n=numbers(s),nested={main:[['bennies','number',play.bennies??n.bennies],['wounds','number',-(play.wounds||0)||0],['fatigue','number',-(play.fatigue||0)||0]]},lists={};let out='';
   for(const [key,w] of Object.entries(wanted(flat))){
+   if(key.startsWith('bonus/'))continue;
    for(const f of w.set||[]){const i=f[0].indexOf('.');if(i<0)out+=one(f);else(nested[f[0].slice(0,i)]??=[]).push([f[0].slice(i+1),f[1],f[2]])}
    if(w.list)(lists[w.list]??=[]).push([['forja','string',key],...w.f,...(key==='arcano'?[['powerpoints','number',play.pp??n.pp]]:[])].map(one).join(''));
   }
   for(const [k,v] of Object.entries(nested))out+='<'+k+'>'+v.map(one).join('')+'</'+k+'>';
+  const row=(id,label,v)=>v?'<'+id+'>'+[['name','string',label],['bonus','number',v],['enabled','number',1],['readonly','number',1]].map(one).join('')+'</'+id+'>':'';
+  out+='<bonuslist>'+Object.entries(n.extra).map(([k,v])=>'<'+k+'>'+row('id-00001','Forja',v)+(k==='toughness'?row('id-00002','[Armor]',n.armor):'')+'</'+k+'>').join('')+'</bonuslist>';
   for(const [k,v] of Object.entries(lists))out+='<'+k+'>'+v.map((r,i)=>{const id='id-'+String(i+1).padStart(5,'0');return '<'+id+'>'+r+'</'+id+'>'}).join('')+'</'+k+'>';
   if(flat.characterId)out+='<mesapirata>'+one(['ficha','string',flat.characterId])+'</mesapirata>';
   return '<?xml version="1.0" encoding="utf-8"?>\n<root version="5.1" dataversion="20260124" release="5.20|CoreRPG:8"><character>'+out+'</character></root>';

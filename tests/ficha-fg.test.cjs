@@ -69,3 +69,19 @@ test('XML sai com ferimentos negativos e o código da ficha',()=>{
  const x=fg.xml(flat({arcane:'Magia',edges:{'antecedente-arcano':'free'},selectedPowers:['raio']}),{wounds:2,fatigue:1,bennies:1});
  a.match(x,/<wounds type="number">-2</);a.match(x,/<fatigue type="number">-1</);a.match(x,/<ficha type="string">(ab){16}</);a.match(x,/<powerpoints type="number">10</);a.match(x,/Arcane Background \(Magic\)/);a.match(x,/arcanebackgrounds\.magic@SWADE Player Guide/);
 });
+test('abrir a ficha no FG refaz as contas e dá o mesmo número da Forja',lua,async t=>{
+ const m=await game(t),{w,id}=m,JACKET='inventory/armaduras-modernas-tecido-couro-casaco-grosso-jaqueta-de-couro-tronco-bracos',SWORD='armas-de-combate-corpo-a-corpo-medievais-espada-curta';
+ // O que o ruleset SavageWorlds faz ao abrir a ficha: conta do livro mais as linhas ligadas em "bonuslist".
+ w.run(`function abrir() local n=DB.getChild('charsheet.${id}')
+  local function sum(k) local t=0; for _,r in pairs(DB.getChildren(n,'bonuslist.'..k)) do if DB.getValue(r,'enabled',0)==1 then t=t+DB.getValue(r,'bonus',0) end end return t end
+  local function half(d) return tonumber(d:sub(2))//2 end
+  local fight=0; for _,s in pairs(DB.getChildren(n,'skills')) do if DB.getValue(s,'name')=='Fighting' then fight=half(DB.getValue(s,'skill')[1]) end end
+  DB.setValue(n,'armor','number',sum('armor')); DB.setValue(n,'pace','number',6+sum('pace')); DB.setValue(n,'size','number',sum('size'))
+  DB.setValue(n,'parry','number',2+fight+sum('parry')); DB.setValue(n,'toughness','number',2+half(DB.getValue(n,'vigor')[1])+sum('toughness')) end`);
+ const nums=()=>['armor','pace','size','parry','toughness'].map(k=>w.get(id,k)).join();
+ for(const [k,v] of [['skills/Lutar',8],['edges/bloquear','paid'],['edges/musculoso','paid'],['edges/ligeiro','paid'],[JACKET,1],[JACKET,null],[JACKET,1]]){await m.edit(k,v);await m.settle();const sent=nums();w.run('abrir()');a.equal(nums(),sent,k)}
+ a.equal(nums(),'1,8,1,7,6');
+ // Arma chega em uso, e guardar no FG nao e desfeito quando a quantidade muda na Forja.
+ await m.edit('inventory/'+SWORD,1);await m.settle();const sword=w.items(id,'weaponlist')['inventory/'+SWORD],at='weaponlist.'+sword+'.';a.equal(w.get(id,at+'carried'),2);
+ w.put(id,at+'carried',1);await m.edit('inventory/'+SWORD,2);await m.settle();a.equal(w.get(id,at+'count'),2);a.equal(w.get(id,at+'carried'),1);
+});
