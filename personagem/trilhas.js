@@ -12,7 +12,7 @@ const GROUPS=[
  {cat:'antecedente',name:'Antecedentes',tracks:[3,1],themes:[
   ['Corpo e reflexos',{punho:'brutamontes musculoso furioso ambidestro',vida:'cura-rapida',pe:'ligeiro',raio:'rapido',olho:'prontidao'}],
   ['Sorte e magia',{estrela:'antecedente-arcano sorte impulso',escudo:'resistencia-arcana'}],
-  ['Presença e posses',{fala:'atraente carismatico famoso linguista',moeda:'rico aristocrata',escudo:'corajoso'}]]},
+  ['Presença e posses',{vida:'atraente',fala:'carismatico',estrela:'famoso',livro:'linguista',moeda:'rico aristocrata',escudo:'corajoso'}]]},
  {cat:'combate',name:'Combate',tracks:[1,1,1,1],skills:['Lutar','Atirar','Atletismo'],themes:[
   ['Corpo a corpo',{espada:'arma-predileta atacar-primeiro finta frenesi golpe-poderoso lutar-com-duas-armas varredura contra-ataque matador-de-gigantes impiedoso lutador-improvisador',punho:'artista-marcial brigao'}],
   ['Tiro',{mira:'atirador atirar-com-duas-armas disparo-rapido disparo-duplo rock-and-roll tiro-mortal'}],
@@ -317,12 +317,12 @@ function applySearch(box,bar){
  for(const n of nodes){n.classList.toggle('apaga',!!q&&!keep.has(n.dataset.no));n.classList.toggle('contexto-busca',!!q&&keep.has(n.dataset.no)&&!hits.has(n.dataset.no))}
  for(const f of box.querySelectorAll('.trilha-familia-naval,.trilha-patamar'))f.hidden=!!q&&!f.querySelector('[data-no]:not(.apaga)');
  const none=box.querySelector('.trilhas-nada'),here=!q||group().edges.some(e=>matches(e,q));none.hidden=here;
- const select=box.querySelector('.trilha-seletor select');for(const o of select.options){const g=GROUPS.find(x=>x.cat===o.value),n=q?g.edges.filter(e=>matches(e,q)).length:g.edges.length;o.textContent=g.name+' · '+n+(q?' resultado(s)':' vantagens')}
+ const select=box.querySelector('.trilha-seletor select');for(const o of select.options){const g=GROUPS.find(x=>x.cat===o.value),n=q?g.edges.filter(e=>matches(e,q)).length:g.edges.length;o.textContent=g.name+(q||!mobileLayout()?' ('+n+')':'')}
  renderNavalSoon();
 }
 function draw(k){
  const held=!!document.querySelector('.trilhas')?.contains(document.activeElement);kit=k;goals();const {make}=kit,scroll=document.querySelector('.trilhas-painel')?.dataset.de===sel?document.querySelector('.trilhas-painel').scrollTop:0,side=document.querySelector('.trilhas-ficha')?.scrollTop||0;
- const summaryOpen=document.querySelector('.trilha-resumo')?.open;const box=make('div',{className:'trilhas trilhas-naval-layout'}),search=make('input',{type:'search',value:text,placeholder:'Buscar vantagem ou requisito',aria:{label:'Buscar vantagem ou requisito'},data:{k:'busca-t'},oninput:e=>{text=e.target.value;applySearch(box,null)}});
+ const summaryOpen=!mobileLayout()||!!document.querySelector('.trilha-resumo')?.open;const box=make('div',{className:'trilhas trilhas-naval-layout'}),search=make('input',{type:'search',value:text,placeholder:'Buscar vantagem ou requisito',aria:{label:'Buscar vantagem ou requisito'},data:{k:'busca-t'},oninput:e=>{text=e.target.value;applySearch(box,null)}});
  const map=make('div',{className:'trilhas-mapa trilhas-centro-naval'},make('div',{className:'trilhas-busca'},search),graphNaval());
  box.append(...[leftNaval(summaryOpen),map,detailNaval()].flat().filter(Boolean));applySearch(box,null);
  box.onkeydown=keys;const p=box.querySelector('.trilhas-painel');if(p)p.dataset.de=sel||'';

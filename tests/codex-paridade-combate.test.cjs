@@ -180,7 +180,7 @@ function ui(p, mine=true, raw=combat) {
     ForjaNavalSync:{roomId:()=>String(++id).padStart(8,'0')},confirm:()=>true,
     setTimeout(fn){timers.add(fn);return fn},clearTimeout(fn){timers.delete(fn)}};
   const mode=vm.runInNewContext(script('modo-acao.js')+'\nForjaModoAcao',ctx);
-  mode.attach({mode:'firebase',stamp:100000,id:room,read:()=>({players:{u:{name:'Azul',wounds:1,maxWounds:3}}}),
+  mode.attach({mode:'firebase',subscribe(cb){cb(this.read(),true);return()=>{}},stamp:100000,id:room,read:()=>({players:{u:{name:'Azul',wounds:1,maxWounds:3}}}),
     db:{ref:path=>({on:(_,fn)=>{subs[path]=fn},set:async q=>writes.push([path,{...q}])})}},'u',mine);
   function sync(){
     subs['forjaNaval/rooms/'+room+'/scene']({val:()=>p.scene()||null});
@@ -204,9 +204,9 @@ test('C03, C07, C11 DOM simulado: marcar e atacar antes do ACK conserva alvo, re
   assert.equal(u.byFocus('rolar').disabled,true);
   p.api.answer({id:'id-1',acao:'00000002',code:'ok'});u.sync();
   assert.equal(u.byFocus('rolar').disabled,false);
-  assert.match(u.nodes().find(n=>n.role==='status').textContent,/resultado no Fantasy Grounds/);
+  assert.match(u.nodes().find(n=>n.role==='status').textContent,/confirmada pelo Fantasy Grounds/);
   u.click('ficha');assert.equal(u.dialog().open,false);u.tab.onclick();assert.equal(u.dialog().open,true);
-  p.api.show(rows);u.sync();assert.equal(u.dialog().open,false);
+  p.api.show(rows);u.sync();assert.equal(u.dialog().open,true);assert.ok(u.nodes().some(n=>n.textContent==='Rolagens'));
 });
 test('C10 DOM simulado: ampliação e vítima vêm do acerto, dano não aponta para seleção manual',async()=>{
   const p=panel(),u=ui(p);
@@ -215,7 +215,7 @@ test('C10 DOM simulado: ampliação e vítima vêm do acerto, dano não aponta p
   assert.deepEqual(u.writes.at(-1)[1],query('d','ct.2.hit','-','00000002'));
   await p.ask(u.writes.at(-1)[1]);assert.equal(p.posts[0][1].kind,'d');
   for(const fn of [...u.timers])fn();
-  assert.match(u.nodes().find(n=>n.role==='status').textContent,/tempo/);
+  assert.match(u.nodes().find(n=>n.role==='status').textContent,/Confirmação não recebida/);
   assert.equal(u.byFocus('rolar').disabled,true);
 });
 test('C05 DOM simulado: sem treino abre manualmente fora do CT e manda skill nativa sem penalidade no payload',()=>{

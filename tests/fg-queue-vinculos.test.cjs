@@ -17,6 +17,26 @@ async function setup(opts={}){
  await connect();return {call,poll,photo,links,events,connect};
 }
 const emitted=(body,kind,id=L.id)=>body.split('\n').some(x=>x.startsWith(kind+'~'+id+'~'));
+test('ordens atrasadas da foto anterior não substituem nem cancelam a fila atual',async()=>{
+ const m=await setup();
+ const send=(hash,lines)=>m.call('/ordens',{id:L.id,hash,lines}).then(r=>r.status);
+ const lines=['S~name~string~A'];
+ for(const payload of [lines,[]]){
+  a.equal(await send('8',payload),400,'sem foto');
+  await m.photo('pj3');
+  a.equal((await m.call('/ordens',{id:'pj3',hash:'8',lines:payload})).status,400,'sem vínculo');
+ }
+ await m.call('/fg/ficha?i=pj&h=7&t=1&p=1&d=old');
+ await m.photo();
+ a.equal((await m.call('/ordens',order())).status,200);
+ for(const payload of [[],lines]){
+  a.equal(await send('9',payload),400,'hash desconhecido');
+  a.equal(await send('7',payload),200,'foto superada');
+  a.match(await m.poll(row()),/W~pj~8\nS~name~string~B/);
+ }
+ a.equal(await send('8',[]),200);
+ a.equal(emitted(await m.poll(row()),'W'),false);
+});
 const acks=(events,id=L.id)=>events.filter(([k,v])=>k==='acao'&&v.id===id).map(([,v])=>[v.acao,v.code]);
 test('C35 RED: unlink before poll cancels R, B11 cancels W and refuses new writes',async()=>{
  const m=await setup();await m.photo();a.equal((await m.call('/ordens',order())).status,200);a.equal((await m.call('/acao',action())).status,200);await m.links(L2);

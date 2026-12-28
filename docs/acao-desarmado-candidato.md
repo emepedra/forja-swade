@@ -30,4 +30,4 @@ No Fantasy Grounds, ficha do personagem → Combat → criar ataque nativo chama
 A integração exige nova versão da extensão, pacote/ponte correspondentes e backup, sem incompatibilidade de PP trabalhado em outra frente. Não copiar arquivo Lua inteiro se houver edição concorrente de PP: aplicar somente diferenças deste módulo nas âncoras `local function actions` e `perform`. Não publicar nem instalar esta versão sem nova autorização.
 
 
-Regressão total: Windows Node 24.24.0/Fengari, **205/205**, zero falhas e skips (regressao-desarmado.log). Script de aplicação isolado patch-desarmado.cjs aplica alterações nas âncoras existentes e falha se não encontrá-las; revisão contra patch PP obrigatória.
+Regressão total: Windows Node 24.24.0/Fengari, **205/205**, zero falhas e skips (egressao-desarmado.log). Script de aplicação isolado patch-desarmado.cjs aplica alterações nas âncoras existentes e falha se não encontrá-las; revisão contra patch PP obrigatória.

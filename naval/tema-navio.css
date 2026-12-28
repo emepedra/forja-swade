@@ -104,3 +104,53 @@ body.naval-active #navalPanel .naval-stack:nth-child(2) .naval-card:nth-child(3)
   background-image:url("assets-gemini/H02-papel-caderno-couro-kit.png");background-size:520% 223%;background-position:50.6% 96%;
 }
 body.naval-active #navalPanel button[aria-pressed=true] :is(small,span),body.naval-active #navalPanel button.primary :is(small,span){color:#fff0c8}
+/* UX-NAVIO: hierarquia de sessão, sem alterar a linguagem visual ou controles de outras telas. */
+body.naval-active #navalPanel .naval-wrap{align-items:start}
+body.naval-active #navalPanel .naval-overview{grid-column:1/-1}
+body.naval-active #navalPanel .naval-ship-type{margin:0;color:#fff1cf;font-size:14px;line-height:1.3}
+body.naval-active #navalPanel .naval-notice:empty{min-height:0}
+body.naval-active #navalPanel .naval-overview-note{margin:0 0 10px;color:#493220;font-size:14px;line-height:1.4}
+body.naval-active #navalPanel .naval-resources{grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch}
+body.naval-active #navalPanel .naval-resources .naval-stat{justify-content:flex-start;gap:7px;min-height:112px}
+body.naval-active #navalPanel .naval-resources .naval-stat>strong{font-size:clamp(22px,2.8vw,30px);font-variant-numeric:tabular-nums}
+body.naval-active #navalPanel .naval-stat{min-width:0;overflow-wrap:anywhere}
+body.naval-active #navalPanel .naval-structure{grid-template-columns:repeat(7,minmax(0,1fr));margin-top:10px;align-items:stretch}
+body.naval-active #navalPanel .naval-explain,body.naval-active #navalPanel .naval-help{color:#493220;font:500 13px/1.45 system-ui,sans-serif;overflow-wrap:anywhere}
+body.naval-active #navalPanel .naval-limit{font-size:12px;font-weight:700;color:#613b20}
+body.naval-active #navalPanel .naval-callout{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:1px solid #98582b;background:#fff4cf;border-radius:6px;padding:9px 11px;margin:7px 0}
+body.naval-active #navalPanel .naval-callout .naval-warning{margin:0;flex:1 1 210px;color:#68220f;font-size:14px;line-height:1.35}
+body.naval-active #navalPanel .naval-quick{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+body.naval-active #navalPanel .naval-quick button{flex:1 1 108px}
+body.naval-active #navalPanel button,body.naval-active #navalPanel input,body.naval-active #navalPanel select,body.naval-active #navalPanel summary{min-height:44px;min-width:44px;box-sizing:border-box}
+body.naval-active #navalPanel input,body.naval-active #navalPanel select{font-size:16px;max-width:100%}
+body.naval-active #navalPanel button{white-space:normal;overflow-wrap:anywhere}
+body.naval-active #navalPanel .naval-pair button{height:44px;width:44px;min-width:44px;padding:0;text-align:center;font-size:20px}
+body.naval-active #navalPanel .naval-pair{gap:8px}
+body.naval-active #navalPanel .naval-type-role{display:block;line-height:1.35;overflow-wrap:anywhere;font-size:12px}
+body.naval-active #navalPanel .naval-type{padding:9px 6px;gap:4px}
+body.naval-active #navalPanel .naval-details{grid-column:1/-1;text-align:left;border-top:1px solid #b6996a;margin-top:3px;min-width:0}
+body.naval-active #navalPanel .naval-details summary{cursor:pointer;font-weight:700;color:#3c2a18;padding:12px 5px;line-height:1.3;overflow-wrap:anywhere}
+body.naval-active #navalPanel .naval-details p{margin:4px 4px 8px;color:#493220;font-size:13px;line-height:1.45;overflow-wrap:anywhere}
+body.naval-active #navalPanel .naval-upgrade-head{min-width:0;display:flex;flex-direction:column;gap:3px;overflow-wrap:anywhere}
+body.naval-active #navalPanel .naval-upgrade-head small{color:#493220;font-size:13px;font-weight:600}
+body.naval-active #navalPanel .naval-blocker{grid-column:1/-1;margin:2px 0;color:#68220f;background:#fff1ce;border-radius:4px;padding:6px 8px;font-size:13px;line-height:1.35}
+body.naval-active #navalPanel .naval-upgrade{align-items:start;min-width:0}
+body.naval-active #navalPanel :is(button,input,select,textarea,summary,h3):focus-visible{outline:2px solid #06464d;outline-offset:2px}
+body.naval-active #navalPanel :is(.naval-card h3,input){scroll-margin-top:12px}
+body.naval-active #navalPanel .naval-crew-card{border-left:8px double #8b6038}
+body.naval-active #navalPanel .naval-crew-card h3::before{background-position:78% 34%}
+body.naval-active #navalPanel .naval-repair-card h3::before{background-position:94% 70%}
+@media(max-width:780px){
+ body.naval-active #navalPanel .naval-resources{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body.naval-active #navalPanel .naval-structure{grid-template-columns:repeat(3,minmax(0,1fr))}
+ body.naval-active #navalPanel .naval-overview-note{font-size:13px;margin-bottom:8px}
+ body.naval-active #navalPanel .naval-resources .naval-stat{padding:8px;gap:5px}
+ body.naval-active #navalPanel .naval-quick button{flex:1 1 95px}
+ body.naval-active #navalPanel .naval-card h3{margin-bottom:9px}
+}
+@media(max-width:470px){
+ body.naval-active #navalPanel .naval-structure{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body.naval-active #navalPanel .naval-upgrades{grid-template-columns:1fr}
+ body.naval-active #navalPanel .naval-banner-actions{gap:6px}
+ body.naval-active #navalPanel .naval-resources .naval-stat>span{font-size:13px;line-height:1.22}
+}

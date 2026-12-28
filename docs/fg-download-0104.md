@@ -48,3 +48,4 @@ A tela Mestre tem uma seção nativa expansível “Conectar Fantasy Grounds · 
 4. Só após teste físico e autorização, integrar fontes ao branch e publicar hosting específico da Mesa Pirata; verificar versão, manifesto e download de novo no domínio real. Nenhuma alteração em instalação, campanha, Firebase ou repo remoto realizada por este trabalho.
 
 Estado para Kanban: **pronto localmente / aguardando validação física de Pedra**, não marcar publicado.
+

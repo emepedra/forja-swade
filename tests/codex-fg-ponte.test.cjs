@@ -66,7 +66,7 @@ test('painel e FG na mesma porta, movimento único, ACK correlacionado e origem'
 function npcLines(){
  const w={},lines=[],scenes={['c'.repeat(32)]:{name:'Teste',npcs:{}}};
  for(const [i,faction] of ['friend','friend','foe',undefined].entries())
-  scenes['c'.repeat(32)].npcs[String(i).repeat(32)]={go:true,name:'Teste '+i,faction,wild:!!(i%2),count:1,skills:'Lutar d8',attrs:{agility:6,smarts:6,spirit:6,strength:6,vigor:6}};
+  scenes['c'.repeat(32)].npcs[String(i).repeat(32)]={go:100,name:'Teste '+i,faction,wild:!!(i%2),count:1,skills:'Lutar d8',attrs:{agility:6,smarts:6,spirit:6,strength:6,vigor:6}};
  vm.runInNewContext(read('npcs.js'),{window:w,ForjaMestreRegras:require('../naval/mestre-regras.js'),ForjaFichaFG:require('../personagem/ficha-fg.js')});
  w.PonteNpcs.open({db:{ref:()=>({on:(_,f)=>f({val:()=>scenes})})},online:()=>false,post:async(_,body)=>lines.push(...body.lines)});
  return lines;

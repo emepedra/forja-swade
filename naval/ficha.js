@@ -5,7 +5,7 @@ const X=ForjaSheet,$f=id=>document.getElementById(id),KEEP='forja-fichas-guardad
 const get=k=>{try{return localStorage.getItem(k)}catch{return null}},put=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v);return true}catch{return false}};
 const parse=t=>{try{return JSON.parse(t)}catch{return null}};
 const el=(tag,props={},...kids)=>{const n=Object.assign(document.createElement(tag),props);n.append(...kids);return n};
-let stopFG=null,hooks={},table=null,sync=null,view=null,mine=null,info={},timer,asked='',fgInfo={},exportNote='',exportBusy=false,FG=null,lists=null,problem='',online=false;
+let stopFG=null,hooks={},table=null,sync=null,view=null,mine=null,info={},timer,asked='',fgInfo={},exportNote='',exportBusy=false,FG=null,lists=null,problem='',online=false,returnView=null;
 const uid=()=>table?.uid,base=()=>'forja-ficha-conta-v1:'+table.id+':'+(view||uid());
 const blank=()=>initial();
 // Uma ficha de outra versao pode trazer algo que este catalogo nao conhece. Fica no banco, mas fora da tela.
@@ -30,16 +30,18 @@ function keepHere(s,reason){const all=parse(get(KEEP))||[];all.unshift({at:Date.
 const say=t=>{problem=t||'';status()};
 const failed=e=>say(/permission/i.test(e?.code||e?.message||'')?'Sua conta não pode alterar esta ficha.':'Não guardei a ficha: '+(e?.message||e));
 
-function status(){
+// O retorno contextual não depende da aba lateral antiga (pode estar recolhida no celular).
+function contextReturn(){let bar=$f('mestreRetorno');if(!bar&&returnView){bar=el('div',{id:'mestreRetorno',className:'mestre-retorno'});bar.append(el('button',{type:'button',textContent:returnView.label,onclick:()=>closeView()}));$f('personagemWorkspace').before(bar)}if(bar){bar.hidden=!returnView;if(returnView)bar.firstElementChild.textContent=returnView.label}}
+function status(){contextReturn();
  let box=$f('fichaConta');if(!box){box=el('div',{id:'fichaConta',className:'ficha-conta'});$f('sheetPanel').querySelector('.sheet-heading').after(box)}
- const on=!!sync?.isActive(),waits=on&&(info.sending||sync.pending(S)),text=problem||(!table?'Ficha só neste aparelho.':!on?(info.ready===false||info.ready===undefined?'Procurando a ficha da conta…':'Ficha só neste aparelho.'):!online?'Sem conexão. As mudanças serão enviadas depois.':waits?'Guardando…':'Guardada na conta.');
+ const on=!!sync?.isActive(),waits=on&&(info.sending||sync.pending(S)),text=problem||(!table?'Ficha só neste aparelho.':!on?(info.ready===false||info.ready===undefined?'Procurando a ficha da conta…':'Ficha só neste aparelho. Ainda não vinculada à mesa.'):!online?'Sem conexão. As mudanças serão enviadas depois.':waits?'Guardando…':'Guardada na conta.');
  const line=el('span',{role:'status',textContent:text}),bits=[line];
  if(view)bits.unshift(el('strong',{textContent:'Ficha de '+(S.name||'jogador')}));
- if(view)bits.push(el('button',{textContent:'Voltar para a minha',onclick:closeView}));
- else if(table&&info.ready&&!on&&S.name.trim())bits.push(el('button',{textContent:'Guardar na conta',onclick:()=>hooks.link()}));
+ if(view&&!returnView)bits.push(el('button',{textContent:'Voltar para a minha',onclick:()=>closeView()}));
+ else if(!view&&table&&info.ready&&!on&&S.name.trim())bits.push(el('button',{textContent:'Guardar na conta',title:'Guarda a ficha e vincula o personagem à mesa, sem enviar ao Fantasy Grounds',onclick:()=>hooks.link()}));
  if(on)bits.push(el('button',{textContent:'Versões',onclick:versions}));
  drawExtras();if($f('fgExportStatus')&&$f('fichaDialog')?.open)updateExportStatus();
- const key=JSON.stringify([text,view,bits.length,S.name]);if(box.dataset.key===key)return;box.dataset.key=key;box.classList.toggle('alerta',!!problem||(on&&!online));box.replaceChildren(...bits);
+ const key=JSON.stringify([text,view,returnView?.label,bits.length,S.name]);if(box.dataset.key===key)return;box.dataset.key=key;box.classList.toggle('alerta',!!problem||(on&&!online));box.replaceChildren(...bits);
  const b=$f('fichasDaMesa');if(b)b.hidden=!(table&&ForjaAccess.isAdmin());
 }
 // Itens que o mestre criou no Fantasy Grounds e que o catalogo da Forja nao tem.
@@ -56,9 +58,11 @@ function xmlFile(){
 }
 // A exportação usa a ficha já estruturada na conta; um pedido não é confirmação de importação.
 function exportRecord(){const f=fgInfo||{};if(sync?.remote()?.characterId!==S.characterId)return {};return f.requestedCharacterId&&f.requestedCharacterId!==S.characterId?{}:f}
+function exportLabel(){const f=exportRecord();return f.asked||f.made?'Acompanhar no Fantasy Grounds':'Enviar ao Fantasy Grounds'}
 function updateExportStatus(){
+ const label=exportLabel();for(const b of document.querySelectorAll('#exportFG,#criacao [data-k=exportar],#emJogo [data-p4=fg-export]'))if(b.textContent!==label)b.textContent=label;
  const n=$f('fgExportStatus');if(!n)return;const f=exportRecord();
- n.textContent=exportNote||(exportBusy?'Guardando e enviando a ficha…':!table?'Entre na mesa com seu link individual.':!online?'Sem conexão com a mesa. Conecte-se e tente novamente.':f.error==='identidade'?'O código desta ficha está em uso. O mestre precisa verificar a identidade do personagem.':f.made&&(!f.asked||f.made>=f.asked)?'Personagem confirmado pelo Fantasy Grounds. Os campos continuam sincronizando pela ponte.':f.go?'O pedido está em processamento. Aguarde a confirmação do Fantasy Grounds.':f.asked?'Pedido registrado. Aguardando a ponte do mestre nesta sala. Não é necessário enviar de novo.':'Envie sua ficha para o Fantasy Grounds pela ponte do mestre.');
+ n.textContent=exportNote||(exportBusy?'Guardando e enviando a ficha…':!table?'A ficha não está conectada à mesa. Entre no seu perfil e aguarde a conexão, ou use Menu › Baixar XML.':!online?'Sem conexão com a mesa. Conecte-se e tente novamente.':f.error==='identidade'?'O código desta ficha está em uso. O mestre precisa verificar a identidade do personagem.':f.made&&(!f.asked||f.made>=f.asked)?'Personagem confirmado pelo Fantasy Grounds. Os campos continuam sincronizando pela ponte.':f.go?'O pedido está em processamento. Aguarde a confirmação do Fantasy Grounds.':f.asked?'Pedido registrado. Aguardando a ponte do mestre nesta sala. Não é necessário enviar de novo.':'Envie sua ficha pela ponte do mestre. Se ainda estiver só neste aparelho, ela será guardada na conta e vinculada à mesa.');
 }
 async function sendExport(){
  if(exportBusy||view||!table||!online||!S.name.trim())return;
@@ -79,7 +83,7 @@ async function sendExport(){
 }
 function exportFG(){
  exportNote=view?'Volte à sua própria ficha para exportar.':!S.name.trim()?'Dê um nome ao personagem antes de exportar.':'';
- const n=el('p',{id:'fgExportStatus',role:'status'});dialog('Exportar para Fantasy Grounds',n,el('p',{textContent:'Para importar, o mestre precisa deixar a ponte conectada na mesma sala. Você pode fechar esta janela e consultar o andamento pelo mesmo botão.'}));
+ const n=el('p',{id:'fgExportStatus',role:'status'});dialog(exportLabel(),n,el('p',{textContent:'Guardar na conta mantém a ficha na mesa; enviar ao Fantasy Grounds pede a criação do personagem pela ponte do mestre. Acompanhe aqui até a confirmação, sem precisar repetir o envio.'}));
  updateExportStatus();if(!exportNote)sendExport();
 }
 function canSavePortrait(){return !!table&&online&&!view&&!!sync&&info.ready&&(!sync.remote()?.characterId||sync.remote().characterId===S.characterId)}
@@ -100,7 +104,7 @@ function canSavePortrait(){return !!table&&online&&!view&&!!sync&&info.ready&&(!
 function installAdvanced(){
  const box=$f('fileActions'),d=el('details',{id:'advancedFileActions',className:'ficha-arquivos-avancados'});d.append(el('summary',{textContent:'Opções avançadas'}));
  for(const id of ['importSheet','pdfSheet','export'])if($f(id))d.append($f(id));
- d.append(el('button',{textContent:'Baixar XML manual',onclick:xmlFile}));box.append(d);const primary=$f('exportFG');if(primary){primary.classList.add('primary');box.before(primary)}
+ d.append(el('button',{textContent:'Baixar XML',onclick:xmlFile}));box.append(d);const labels={importSheet:'Importar JSON',pdfSheet:'Salvar PDF',export:'Baixar JSON'};for(const [id,label] of Object.entries(labels))if($f(id))$f(id).textContent=label;const primary=$f('exportFG');if(primary){primary.textContent=exportLabel();primary.classList.add('primary');box.before(primary)}
 }
 function dialog(title,...kids){let d=$f('fichaDialog');if(!d){d=el('dialog',{id:'fichaDialog'});d.setAttribute('aria-labelledby','fichaDialogTitle');document.body.append(d)}
  const x=el('button',{textContent:'×',onclick:()=>d.close()});x.setAttribute('aria-label','Fechar');d.replaceChildren(el('div',{className:'dialog-top'},el('h2',{id:'fichaDialogTitle',textContent:title}),x),...kids);if(!d.open)d.showModal();return d}
@@ -161,17 +165,17 @@ function open(){
 function attach(next,connected){
  online=connected;
  if(next===table||next?.mode!=='firebase'&&!table){status();return}
- if(view)closeView(true);clearTimeout(timer);sync?.close();sync=null;stopFG?.();stopFG=null;stopList();table=next?.mode==='firebase'?next:null;problem='';
+ if(view||returnView)closeView(true);clearTimeout(timer);sync?.close();sync=null;stopFG?.();stopFG=null;stopList();table=next?.mode==='firebase'?next:null;problem='';
  if(table)open();status();
 }
-function openView(who){
- if(who===uid())return closeView();
+function openView(who,context=null){
+ if(who===uid()){if(view){closeView(true);if(table)open()}returnView=context;status();return;}returnView=context;
  clearTimeout(timer);if(!view){store();mine=S}
  view=who;sheetKey='forja-ficha-mesa:'+table.id+':'+who;put(base(),null);selected=null;S=initial();S.characterId='';$f('fichaDialog')?.close();hooks.reset();open();status();
 }
 function closeView(quiet){
- if(!view)return;clearTimeout(timer);const s=sync,last=S;if(s?.isActive())s.push(()=>last).catch(()=>{}).finally(()=>s.close());else s?.close();
- put(sheetKey,null);put(base(),null);view=null;sync=null;sheetKey=MAIN;selected=null;const back=mine;mine=null;hooks.reset();if(table&&quiet!==true)open();showSheet(back);status();
+ const context=returnView;returnView=null;if(!view){status();if(quiet!==true)context?.returnTo?.();return;}clearTimeout(timer);const s=sync,last=S;if(s?.isActive())s.push(()=>last).catch(()=>{}).finally(()=>s.close());else s?.close();
+ put(sheetKey,null);put(base(),null);view=null;sync=null;sheetKey=MAIN;selected=null;const back=mine;mine=null;hooks.reset();if(table&&quiet!==true)open();showSheet(back);status();if(quiet!==true)context?.returnTo?.();
 }
 function stopList(){lists?.();lists=null}
 // Lista do mestre. Mostra so os campos de identificacao; a ficha abre inteira ao tocar.
@@ -202,7 +206,8 @@ function init(h){
  addEventListener('pagehide',()=>{if(sync?.isActive())send()});status();
 }
 return {init,attach,schedule,status,commitProgress,viewing:()=>view,
+ refreshReady:()=>!view&&!problem&&(!table||(sync?.isActive()?online&&info.ready===true&&!info.sending&&!sync.pending(S):info.ready===true)),
  // Chamado ao vincular: a ficha deste aparelho passa a ser a da conta.
  async link(){if(sync&&!view){asked='';await sync.replace(S)}},
- async unlink(){if(sync&&!view)await sync.retire()},openView,closeView,exportFG,advancedFiles,canSavePortrait,savePortrait};
+ async unlink(){if(sync&&!view)await sync.retire()},openView,closeView,exportFG,exportLabel,advancedFiles,canSavePortrait,savePortrait};
 })();

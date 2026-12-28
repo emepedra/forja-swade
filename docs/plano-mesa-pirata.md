@@ -28,8 +28,6 @@ Confira os [PRs abertos](https://github.com/emepedra/forja-swade/pulls) antes de
 
 **Pronto na `mesa-pirata`**
 
-- **P7/P9 — Estado publicado 0.10.4:** login AA e senha do Mestre, grade ancorada e modais legados integrados; [registro da publicação](publicacao-0.10.4.md). Não confundir com FG 0.9.1 em ensaio nem com futuras propostas de auditoria.
-
 - Ficha inteira na conta e nas três vias, com export e importação (P0, P1 e P6). Testada no FG real em 28/12, inclusive com magia ([o que foi conferido](ficha-sincronizada.md#teste-no-fg-real)).
 - Criação guiada, verificador e trilhas com todas as vantagens (P3).
 - Modo ação com um alvo e um dado por ataque (P10), só no FG simulado.
@@ -289,6 +287,3 @@ Respondidas em 27/12: D1 (sincroniza tudo), D2 (os três lados editam) e D3 (o d
 | 03/01 | correções | P7: pacote, publicação e contas |
 | 04/01 | só correções | instalar no PC do mestre e testar a conexão |
 | **05/01** | nada | **ensaio** |
-
-### Atualização 28/12/2026 — 0.10.5
-P2: CAS F27 publicado; P4/P9: header, fidelidade, dados/trilhas/iniciativa e PP publicados (aceite humano PR37 permanece); P7: extensão 0.9.3 baixável, ensaio desarmado e dano físico passou; fila Node simulada. CampaignID/handshake continua pendente de avaliação física, fora desta publicação. [Registro completo](release-0.10.5.md), [T-034](registro-testes.md).

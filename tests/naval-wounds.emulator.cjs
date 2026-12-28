@@ -90,6 +90,13 @@ test('liberações da criação: a mesa lê, só o mestre muda',async()=>{
  const master=await login('mestre6'),ana=await login('ana6'),out=await login('fora6'),at=w=>w.db.ref('forjaNaval/rooms/'+ROOM+'/unlocks');
  await admin('forjaNaval',{ownerLinkUid:'dono',ownerReady:true,access:{[master.uid]:{role:'manager'},[ana.uid]:{role:'player'}},rooms:{[ROOM]:{ship:M.initial('escuna')}}});
  await denied(at(ana).child('arcane').set(true));await at(master).child('arcane').set(true);a.equal((await at(ana).once('value')).val().arcane,true);
+ await denied(at(ana).child('levelUp').set(true));
+ await denied(at(master).child('levelUp').set(false));
+ await at(master).child('levelUp').set(true);
+ a.deepEqual((await at(ana).once('value')).val(),{arcane:true,levelUp:true});
+ await denied(at(ana).child('levelUp').remove());
+ await at(master).child('levelUp').remove();
+ a.deepEqual((await at(ana).once('value')).val(),{arcane:true});
  await denied(at(ana).remove());await denied(at(out).once('value'));for(const bad of [{arcane:1},{arcane:false},{outro:true}])await denied(at(master).set(bad));await at(master).child('arcane').remove();
 });
 

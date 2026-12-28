@@ -210,6 +210,9 @@
           },
           "unlocks": {
             ".write": "((auth != null && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataLink === true && (auth.uid === root.child('forjaNaval/ownerLinkUid').val())) || (auth != null && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataLink === true && root.child('forjaNaval/access').child(auth.uid).child('role').val() === 'manager')) && $room.matches(/^[a-f0-9]{32}$/)",
+            "levelUp": {
+              ".validate": "newData.val() === true"
+            },
             "arcane": {
               ".validate": "newData.val() === true"
             },
