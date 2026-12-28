@@ -60,6 +60,8 @@ Nomes lidos no ruleset SavageWorlds e na campanha de teste, em 28/12/2026. A tab
 4. Abra `http://localhost:47841/`, entre com Google e deixe a aba aberta.
 5. No chat do FG, digite `/ponte on`. No painel, escolha o jogador de cada ficha. Se os totais forem diferentes, escolha por qual começar.
 
+Para testar também a Forja sem publicar o site, use `node naval/fg/ensaio.cjs` com os mesmos argumentos no passo 3. Ele abre a ponte e a Forja deste repositório (`http://localhost:47842/`), as duas na sala fictícia. O site publicado não serve para esse teste, porque entra sempre na sala da campanha. As regras do Firebase precisam estar publicadas.
+
 O painel recusa a sala da campanha de propósito. Ver "Antes de usar na campanha".
 
 ## Limites conhecidos

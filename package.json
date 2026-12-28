@@ -11,6 +11,7 @@
     "test:emulator": "firebase emulators:exec --config firebase.local.json --project demo-forja-naval --only auth,database \"node --test --test-force-exit tests/naval-wounds.emulator.cjs\"",
     "test:e2e": "npm run stage && firebase emulators:exec --config firebase.local.json --project demo-forja-naval --only auth,database \"node tests/naval-fg-e2e.cjs\"",
     "ponte": "node naval/fg/ponte.cjs",
+    "ensaio": "node naval/fg/ensaio.cjs",
     "test:ficha": "npm run stage && firebase emulators:exec --config firebase.local.json --project demo-forja-naval --only auth,database \"node tests/ficha-e2e.cjs\""
   },
   "dependencies": {
