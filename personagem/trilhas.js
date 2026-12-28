@@ -2,7 +2,8 @@
 // Nao decide regra nenhuma: pergunta ao verificador e muda a ficha pelas funcoes da ficha completa.
 globalThis.ForjaTrilhas=(function(){
 'use strict';
-const KEY='forja-trilhas-v1',wide=matchMedia('(min-width:1000px)');
+const KEY='forja-trilhas-v1';
+// Um único layout de trilhas por estágio para todos os tamanhos de tela.
 const WHEN=['na criação','a partir do 4º progresso','a partir do 8º progresso','a partir do 12º progresso','a partir do 16º progresso'];
 const ICONS={espada:'M20 3l1 1-1 5-9 8-4-4 8-9zM5 12l7 7M8 16l-5 5',mira:'M12 5a7 7 0 100 14 7 7 0 000-14zM12 2v6M12 16v6M2 12h6M16 12h6',escudo:'M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z',vida:'M12 20C5 15 3 12 3 8.500A4.500 4.500 0 0112 7a4.500 4.500 0 019 1.500C21 12 19 15 12 20z',pe:'M7 3v11l-3 3v3h16v-3l-7-3V3zM7 8h6',raio:'M13 2L5 14h6l-1 8 9-13h-7z',punho:'M6 11V7a2 2 0 014 0V5a2 2 0 014 0v2a2 2 0 014 0v7a6 6 0 01-6 6h-1a6 6 0 01-6-6v-1a2 2 0 013-2h4',estrela:'M12 3l2.500 6 6.500.5-5 4.200 1.600 6.300L12 16.500 6.400 20 8 13.700 3 9.500 9.500 9z',olho:'M2 12s4-6.500 10-6.500S22 12 22 12s-4 6.500-10 6.500S2 12 2 12zM12 9a3 3 0 100 6 3 3 0 000-6z',moeda:'M12 3a9 9 0 100 18 9 9 0 000-18zM15 9c-1-1.500-6-1.500-6 .7 0 2.600 6 1.700 6 4.300 0 2.400-5 2.400-6 .8M12 6.500v11',bandeira:'M6 22V3M6 4h12l-3 4 3 4H6',livro:'M12 6c-2-2-5-2-9-2v14c4 0 7 0 9 2 2-2 5-2 9-2V4c-4 0-7 0-9 2zM12 6v14',fala:'M4 5h16v11h-9l-5 4v-4H4z',chave:'M8 8a4 4 0 100 8 4 4 0 000-8zM12 12h9M18 12v4M15 12v3',pata:'M12 12c-3 0-5 3-5 5.500S9.500 20 12 20s5 0 5-2.500-2-5.500-5-5.500zM6 9v2M10 5v3M14 5v3M18 9v2'};
 // Um grupo por aba. tracks: quantas colunas cada estagio ocupa no computador. So a raiz de cada familia
@@ -78,7 +79,7 @@ let memory=(()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch{retu
 let kit=null,reveal=false,sel=null,from=null,text='',open=new Set(),took=0,focusPanel=false;
 const remember=()=>{try{localStorage.setItem(KEY,JSON.stringify(memory))}catch{}};
 function goals(){if(memory.ficha!==S.characterId||!Array.isArray(memory.metas)){memory={ficha:S.characterId,metas:[],grupo:memory.grupo};sel=null}return memory.metas=memory.metas.filter((id,i,l)=>all.some(e=>e.id===id)&&l.indexOf(id)===i&&!hasEdge(id))}
-const group=()=>GROUPS.find(g=>g.cat===memory.grupo)||GROUPS[0],shows=(g,id)=>edgeMap[id].cat===g.cat||id===g.gate||wide.matches&&Object.values(g.more).flat().includes(id)||g.families.some(e=>e.id===id);
+const group=()=>GROUPS.find(g=>g.cat===memory.grupo)||GROUPS[0],shows=(g,id)=>edgeMap[id].cat===g.cat||id===g.gate||g.families.some(e=>e.id===id);
 const isSkill=n=>D.skills.some(s=>s.name===n),kindOf=n=>isSkill(n)?'skills':'attrs',value=n=>S[kindOf(n)]?.[n]??0,nextDie=n=>value(n)?value(n)+2:4;
 const blocked=(n,v)=>ForjaRegras.blocked({type:isSkill(n)?'skill':'attribute',name:n,value:v});
 const needs=(e,s=S)=>prereqs(e,s).need,plural=(n,one,many)=>n+' '+(n===1?one:many);
@@ -107,7 +108,7 @@ function status(e){
  return ['',no.every(r=>BUDGET.includes(r.code))?'Faltam pontos':'Bloqueada',''];
 }
 
-function select(id,at){if(id[0]!=='#'&&!shows(group(),id)){memory.grupo=edgeMap[id].cat;text='';remember()}reveal=wide.matches&&id[0]!=='#';sel=id;from=at||null;focusPanel=!wide.matches;kit.render()}
+function select(id,at){if(id[0]!=='#'&&!shows(group(),id)){memory.grupo=edgeMap[id].cat;text='';remember()}reveal=false;sel=id;from=at||null;focusPanel=true;kit.render()}
 function close(){const back=[from,'t-'+sel,'estagio-0'].filter(Boolean);sel=null;from=null;kit.render();for(const k of back){const n=document.querySelector('.trilhas [data-k="'+CSS.escape(k)+'"]');if(n?.checkVisibility()){n.focus({preventScroll:true});return}}}
 const set=(n,v)=>edit(()=>{S[kindOf(n)][n]=v});
 function icon(id){const s=document.createElementNS('http://www.w3.org/2000/svg','svg'),p=document.createElementNS(s.namespaceURI,'path');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');p.setAttribute('d',ICONS[styleOf(id).icon]);s.append(p);return s}
@@ -217,10 +218,10 @@ function edgePanel(e){
    },{className:own||no?'':'primary',disabled:!!no&&!weapon}))];
 }
 function panel(){
- const {make,button}=kit;if(!sel)return wide.matches?make('aside',{className:'trilhas-painel',aria:{label:'Detalhes'}},make('p',{className:'criacao-ajuda',textContent:'Escolha uma vantagem no mapa para ver o que ela faz e o que falta para pegar.'})):null;
- const trait=sel[0]==='#'?sel.slice(1):null,name=trait||edgeMap[sel].name,mobile=!wide.matches,shut=mobile?button('fechar','×',close,{className:'trilha-fechar',aria:{label:'Fechar detalhes'}}):null;
- const body=make('aside',{className:'trilhas-painel',tabIndex:-1,aria:{label:name,...(mobile?{role:'dialog',modal:'true'}:{})}},make('div',{className:'criacao-linha'},make('h3',{textContent:name}),shut),trait?traitPanel(trait):edgePanel(edgeMap[sel]));
- return mobile?[make('div',{className:'trilhas-veu',onclick:close}),body]:body;
+ const {make,button}=kit;if(!sel)return null;
+ const trait=sel[0]==='#'?sel.slice(1):null,name=trait||edgeMap[sel].name,shut=button('fechar','×',close,{className:'trilha-fechar',aria:{label:'Fechar detalhes'}});
+ const body=make('aside',{className:'trilhas-painel',tabIndex:-1,aria:{label:name,role:'dialog',modal:'true'}},make('div',{className:'criacao-linha'},make('h3',{textContent:name}),shut),trait?traitPanel(trait):edgePanel(edgeMap[sel]));
+ return [make('div',{className:'trilhas-veu',onclick:close}),body];
 }
 
 const matches=(e,q)=>key(e.name+' '+e.req+' '+e.effect).includes(q);
@@ -235,8 +236,8 @@ function applySearch(box,bar){
 function draw(k){
  const held=!!document.querySelector('.trilhas')?.contains(document.activeElement);kit=k;goals();const {make}=kit,scroll=document.querySelector('.trilhas-painel')?.dataset.de===sel?document.querySelector('.trilhas-painel').scrollTop:0,side=document.querySelector('.trilhas-ficha')?.scrollTop||0;
  const bar=tabs(),box=make('div',{className:'trilhas'}),search=make('input',{type:'search',value:text,placeholder:'Buscar vantagem ou requisito',aria:{label:'Buscar vantagem ou requisito'},data:{k:'busca-t'},oninput:e=>{text=e.target.value;applySearch(box,bar)}});
- const map=make('div',{className:'trilhas-mapa'},make('div',{className:'trilhas-busca'},search),make('p',{className:'criacao-ajuda trilhas-nada',hidden:true,textContent:'Nada encontrado com essa busca.'}),wide.matches?board():stack());
- box.append(...[wide.matches?sheet():null,map,panel()].flat().filter(Boolean));applySearch(box,bar);
+ const map=make('div',{className:'trilhas-mapa'},make('div',{className:'trilhas-busca'},search),make('p',{className:'criacao-ajuda trilhas-nada',hidden:true,textContent:'Nada encontrado com essa busca.'}),stack());
+ box.append(...[map,panel()].flat().filter(Boolean));applySearch(box,bar);
  box.onkeydown=keys;const p=box.querySelector('.trilhas-painel');if(p)p.dataset.de=sel||'';
  // A criacao guiada troca a tela inteira a cada mudanca. Isto devolve a rolagem dos paineis.
  queueMicrotask(()=>{const on=bar.querySelector('[aria-pressed=true]');if(bar.scrollWidth>bar.clientWidth)bar.scrollLeft=on.offsetLeft-bar.offsetLeft-20;if(reveal){reveal=false;box.querySelector('.trilhas-quadro [data-no="'+sel+'"]')?.scrollIntoView({block:'nearest'})}if(p)p.scrollTop=scroll;const s=box.querySelector('.trilhas-ficha');if(s)s.scrollTop=side;if(focusPanel){focusPanel=false;p?.querySelector('.trilha-fechar')?.focus({preventScroll:true})}
@@ -246,15 +247,15 @@ function draw(k){
  return [bar,box];
 }
 function keys(ev){
- if(ev.key==='Escape'){if(sel&&!wide.matches){ev.preventDefault();close()}return}
+ if(ev.key==='Escape'){if(sel){ev.preventDefault();close()}return}
  // Com o painel do celular aberto, o Tab nao sai dele.
- if(ev.key==='Tab'&&sel&&!wide.matches){const l=[...document.querySelectorAll('.trilhas-painel :is(button,input,select):not(:disabled)')],i=l.indexOf(document.activeElement);if(ev.shiftKey?i<=0:i===l.length-1){ev.preventDefault();l.at(ev.shiftKey?-1:0)?.focus()}return}
+ if(ev.key==='Tab'&&sel){const l=[...document.querySelectorAll('.trilhas-painel :is(button,input,select):not(:disabled)')],i=l.indexOf(document.activeElement);if(ev.shiftKey?i<=0:i===l.length-1){ev.preventDefault();l.at(ev.shiftKey?-1:0)?.focus()}return}
  const n=ev.target.closest?.('.trilhas-quadro [data-no]');if(!n||!/^Arrow/.test(ev.key))return;ev.preventDefault();
  const r=n.getBoundingClientRect(),across=/Left|Right/.test(ev.key),sign=/Right|Down/.test(ev.key)?1:-1;
  const best=[...document.querySelectorAll('.trilhas-quadro [data-no]')].map(x=>{const b=x.getBoundingClientRect(),dx=b.left-r.left,dy=b.top-r.top;return [x,(across?dx:dy)*sign,across?Math.abs(dy)*2:Math.abs(dx)*8]}).filter(x=>x[1]>8).sort((a,b)=>a[1]+a[2]-b[1]-b[2])[0]?.[0];
  if(best){best.focus({preventScroll:true});select(best.dataset.no);document.querySelector('.trilhas-quadro [data-no="'+sel+'"]').scrollIntoView({block:'nearest'})}
 }
-wide.addEventListener('change',()=>{if(!kit)return;if(!wide.matches||sel?.[0]==='#')sel=null;kit.render()});
+
 const leave=()=>{sel=null;text='';from=null};
 return {draw,leave};
 })();
