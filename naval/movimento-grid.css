@@ -34,14 +34,18 @@ body:has(#mg[open]){overflow:hidden}
 }
 #mg[open] :is(.mg-head,.mg-bar) button:not(.swade-ajuda),#mg[open] button.mg-go{
  background:transparent url(assets-uikit/btn-parchment.png) center/100% 100% no-repeat!important;
- color:#39210d!important;text-shadow:none;border:0!important;border-radius:0;min-width:0;
+ color:#39210d!important;text-shadow:none;border:0!important;border-radius:4px;min-width:0;
+ white-space:normal;line-height:1.2;padding:8px 10px;height:auto;min-height:44px
 }
 #mg[open] button[aria-pressed=true]{box-shadow:inset 0 -4px #854115}
 #mg[open] button:disabled:not(.mg-cell){opacity:.55}
-#mg[open] button:focus:not(:focus-visible){outline:none!important}
+#mg[open] button:focus:not(:focus-visible){outline:none!important;box-shadow:none}
 #mg[open] button:focus-visible{outline:3px solid #744119;outline-offset:-3px}
-#mg[open] .mg-bar{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px}
-#mg[open] .mg-bar .swade-par{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px;min-width:0}
+#mg[open] .mg-bar{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;box-sizing:border-box}
+#mg[open] .mg-bar>*{min-width:0}
+#mg[open] .mg-bar .swade-par{display:grid;grid-template-columns:minmax(0,1fr) 26px;align-items:center;gap:4px;min-width:0;width:100%}
 @media(max-width:720px){
- #mg[open] .mg-board{width:min(100%,42dvh);aspect-ratio:1/1;margin-inline:auto}
+ #mg[open]{height:auto;max-height:94dvh;justify-content:flex-start;gap:10px}
+ #mg[open] .mg-board{width:min(100%,42dvh);aspect-ratio:1/1;margin:4px auto}
+ #mg[open] .mg-bar button:not(.swade-ajuda){font-size:12px;padding:8px 6px}
 }

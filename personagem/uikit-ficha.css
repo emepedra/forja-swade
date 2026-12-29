@@ -70,9 +70,22 @@ body[data-tema-mesa=true]:not([data-tema=fantasia]) #emJogo.ej-fiel :is(.ej-flag
 
 
 body #emJogo.ej-fiel :is(.mg-open,.ej-roll-status,.ej-resource,.ej-resource button){
- border:0!important;border-radius:0;box-shadow:inset 0 0 0 1.5px #70482070,inset 0 2px 4px #67370728
+ border:0!important;border-radius:4px;box-shadow:inset 0 0 0 1.5px #70482070,inset 0 2px 4px #67370728
 }
 body #emJogo.ej-fiel :is(.mg-open,.ej-resource-controls button){
  background:transparent url(assets-uikit/btn-parchment.png) center/100% 100% no-repeat;color:#39210d
 }
-body #emJogo.ej-fiel .ej-shaken h3{font-size:12px;letter-spacing:0}
+body #emJogo.ej-fiel .ej-identity h2{word-break:normal;overflow-wrap:normal;font-size:clamp(1.1rem,1.65vw,1.45rem)}
+body #emJogo.ej-fiel .ej-shaken h3{font-size:11px;letter-spacing:0}
+@media(max-width:720px){
+ body[data-tema-mesa=true][data-mobile-header=true] .pirata-fullscreen-toolbar>#toggleFiles{
+  min-height:38px;align-self:center;padding-block:4px!important
+ }
+ body #emJogo.ej-fiel .ej-resources{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(76px,.92fr)!important;gap:4px}
+ body #emJogo.ej-fiel .ej-resource{padding:5px 4px}
+ body #emJogo.ej-fiel .ej-resource h3{font-size:clamp(9.5px,2.4vw,11px);letter-spacing:.01em;white-space:nowrap}
+ body #emJogo.ej-fiel .ej-bottom details.ej-card summary{font-size:12px;white-space:nowrap;padding:4px 6px}
+ body[data-tema=fantasia] #emJogo.ej-fiel .ej-pp-card{padding:6px 10px!important;min-height:0!important}
+ body[data-tema=fantasia] #emJogo.ej-fiel .ej-pp-ring{width:44px!important;height:44px!important}
+ body[data-tema=fantasia] #emJogo.ej-fiel .ej-body{padding-bottom:14px}
+}
