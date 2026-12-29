@@ -50,8 +50,8 @@ body[data-tema-mesa=true] .pirata-fullscreen-toolbar>#fileActions.mobile-visible
 /* C7: a marca vive só na tela de entrada. */
 body .app-tabs>.pirate-brand,body .pirata-fullscreen-toolbar>.pirate-brand{display:none!important}
 
-/* O botao Menu continua clicavel por cima do fundo escurecido. */
-body .pirata-fullscreen-toolbar>#toggleFiles{position:relative;z-index:86}
+/* O botao Menu fica abaixo do fundo escurecido quando a gaveta abre. */
+body .pirata-fullscreen-toolbar>#toggleFiles{position:relative;z-index:42}
 body[data-tema-mesa=true][data-mobile-header=true] .pirata-fullscreen-toolbar>#fileActions:not(.mobile-visible){display:none!important}
 
 /* A moldura acompanha a gaveta em telas estreitas e altas. */
