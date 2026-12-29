@@ -73,7 +73,8 @@ body:has(#mg[open]){overflow:hidden}
  padding:0!important;line-height:1;font-size:min(5cqw,22px);background-image:none!important;
 }
 #mg::backdrop{background:rgba(12,18,22,.76)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
-#mg[open]{height:auto!important;min-height:0!important;max-height:calc(100dvh - 28px)!important;padding:18px 20px!important;gap:8px!important;justify-content:flex-start!important}
+#mg[open]{height:auto!important;min-height:0!important;max-height:calc(100dvh - 28px)!important;padding:18px 20px 24px!important;gap:8px!important;justify-content:flex-start!important}
+#mg[open] .mg-board{width:min(100%,46dvh,430px)!important;aspect-ratio:1/1;margin:2px auto}
 #mg[open] :is(.mg-head,.mg-bar) button:not(.swade-ajuda),#mg[open] button.mg-go{
  background:transparent url(assets-uikit/btn-parchment.png) center/100% 100% no-repeat!important;
  color:#39210d!important;text-shadow:none;border:0!important;border-radius:4px;min-width:0;
@@ -3270,7 +3271,8 @@ body #criacao .criacao-cartao.criacao-dado:not([hidden]){display:grid;grid-templ
   display:flex!important;flex-direction:column!important
  }
  body[data-tema-mesa=true] #criacao .criacao-topo,body[data-tema-mesa=true] #criacao .criacao-saldo{
-  flex:0 0 auto!important;height:auto!important;min-height:0!important;padding:6px 16px!important;flex-wrap:wrap;white-space:normal
+  flex:0 0 auto!important;height:auto!important;min-height:0!important;padding:10px 18px!important;
+  flex-wrap:wrap;white-space:normal;background-color:#f4e7c8!important;color:#2a1b0e!important
  }
  body[data-tema-mesa=true] #criacao .criacao-saldo{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;gap:2px 14px!important}
  body[data-tema-mesa=true] #criacao .criacao-saldo>div{flex:0 1 auto!important;width:auto!important;white-space:normal;line-height:1.25}
@@ -3295,10 +3297,13 @@ body:is([data-tema-mesa=true],[data-tema=fantasia]) #criacao .trilhas-modo butto
 body:is([data-tema-mesa=true],[data-tema=fantasia]) #criacao .trilhas-naval-layout .trilha-no[data-estado]{
  --card:url('assets-uikit/card-locked.png');
  background:var(--card) center/100% 100% no-repeat!important;
- border-color:transparent!important;box-shadow:none;color:#24160b;padding:15px 16px 19px
+ border-color:transparent!important;box-shadow:none;color:#24160b;padding:16px 18px 20px
 }
 body:is([data-tema-mesa=true],[data-tema=fantasia]) #criacao .trilhas-naval-layout .trilha-no[data-estado] .trilha-nome{
- background:transparent!important;box-shadow:none!important;padding:2px 3px;width:calc(100% - 4px)
+ background:rgba(249,240,218,.92)!important;box-shadow:none!important;border-radius:5px;padding:3px 6px;width:calc(100% - 8px);margin-inline:auto
+}
+body:is([data-tema-mesa=true],[data-tema=fantasia]) #criacao .trilhas-naval-layout .trilha-no[data-estado=escolhida] .trilha-nome{
+ background:transparent!important
 }
 body:is([data-tema-mesa=true],[data-tema=fantasia]) #criacao .trilhas-naval-layout .trilha-no[data-estado=escolhida]{--card:url('assets-uikit/card-selected.png');color:#fff2cf}
 body:is([data-tema-mesa=true],[data-tema=fantasia]) #criacao .trilhas-naval-layout .trilha-no[data-estado] .trilha-nome :is(strong,.trilha-estado,.trilha-origem){
@@ -3326,7 +3331,10 @@ body:is([data-tema-mesa=true],[data-tema=fantasia]) #criacao .trilhas-naval-layo
 #criacao .trilhas-cordas-naval .corda-base.ativa{stroke:#166d6b;stroke-width:7}
 body #criacao .trilha-resumo-personagem>div:last-child{min-width:0}
 body #criacao .trilha-resumo-personagem h3{font-size:clamp(12.5px,1vw,14px);line-height:1.2;overflow-wrap:break-word;word-break:normal;white-space:normal}
-body #criacao .trilha-seletor select{width:100%;font-size:12.5px!important;padding:6px 26px 6px 8px!important;text-overflow:ellipsis;box-sizing:border-box}
+body #criacao .trilha-seletor select{width:100%;font-size:12px!important;letter-spacing:0!important;padding:6px 22px 6px 8px!important;text-overflow:ellipsis;box-sizing:border-box}
+@media(min-width:801px){
+ body #criacao .trilhas-naval-layout{grid-template-columns:minmax(254px,268px) minmax(0,1fr) minmax(240px,270px)!important}
+}
 @media(max-width:800px){
  body #criacao .trilhas-naval-layout .trilhas-lateral-naval{grid-template-columns:minmax(0,1fr) auto auto;gap:5px}
  body #criacao .trilhas-lateral-naval .trilha-seletor{grid-column:1/-1;width:100%}
@@ -3507,7 +3515,7 @@ body:is([data-tema-mesa=true],[data-tema=fantasia]) :is(dialog,#guideDrawer,.gui
 body[data-tema-mesa=true] :is(footer,.foot){display:none!important}
 body #guideShell:has(#guideDrawer:not([hidden])){
  position:fixed;inset:0;background:rgba(12,18,22,.74);display:grid;place-items:center;
- padding:20px;z-index:65;box-sizing:border-box
+ padding:20px;z-index:1200!important;box-sizing:border-box
 }
 body #guideShell #guideDrawer:not([hidden]){
  width:min(980px,calc(100vw - 32px));max-height:calc(100dvh - 40px);overflow-y:auto;box-shadow:0 16px 36px rgba(10,6,2,.45)

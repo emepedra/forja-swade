@@ -14,10 +14,13 @@ body:is([data-tema-mesa=true],[data-tema=fantasia]) #criacao .trilhas-modo butto
 body:is([data-tema-mesa=true],[data-tema=fantasia]) #criacao .trilhas-naval-layout .trilha-no[data-estado]{
  --card:url('assets-uikit/card-locked.png');
  background:var(--card) center/100% 100% no-repeat!important;
- border-color:transparent!important;box-shadow:none;color:#24160b;padding:15px 16px 19px
+ border-color:transparent!important;box-shadow:none;color:#24160b;padding:16px 18px 20px
 }
 body:is([data-tema-mesa=true],[data-tema=fantasia]) #criacao .trilhas-naval-layout .trilha-no[data-estado] .trilha-nome{
- background:transparent!important;box-shadow:none!important;padding:2px 3px;width:calc(100% - 4px)
+ background:rgba(249,240,218,.92)!important;box-shadow:none!important;border-radius:5px;padding:3px 6px;width:calc(100% - 8px);margin-inline:auto
+}
+body:is([data-tema-mesa=true],[data-tema=fantasia]) #criacao .trilhas-naval-layout .trilha-no[data-estado=escolhida] .trilha-nome{
+ background:transparent!important
 }
 body:is([data-tema-mesa=true],[data-tema=fantasia]) #criacao .trilhas-naval-layout .trilha-no[data-estado=escolhida]{--card:url('assets-uikit/card-selected.png');color:#fff2cf}
 body:is([data-tema-mesa=true],[data-tema=fantasia]) #criacao .trilhas-naval-layout .trilha-no[data-estado] .trilha-nome :is(strong,.trilha-estado,.trilha-origem){
@@ -45,7 +48,10 @@ body:is([data-tema-mesa=true],[data-tema=fantasia]) #criacao .trilhas-naval-layo
 #criacao .trilhas-cordas-naval .corda-base.ativa{stroke:#166d6b;stroke-width:7}
 body #criacao .trilha-resumo-personagem>div:last-child{min-width:0}
 body #criacao .trilha-resumo-personagem h3{font-size:clamp(12.5px,1vw,14px);line-height:1.2;overflow-wrap:break-word;word-break:normal;white-space:normal}
-body #criacao .trilha-seletor select{width:100%;font-size:12.5px!important;padding:6px 26px 6px 8px!important;text-overflow:ellipsis;box-sizing:border-box}
+body #criacao .trilha-seletor select{width:100%;font-size:12px!important;letter-spacing:0!important;padding:6px 22px 6px 8px!important;text-overflow:ellipsis;box-sizing:border-box}
+@media(min-width:801px){
+ body #criacao .trilhas-naval-layout{grid-template-columns:minmax(254px,268px) minmax(0,1fr) minmax(240px,270px)!important}
+}
 @media(max-width:800px){
  body #criacao .trilhas-naval-layout .trilhas-lateral-naval{grid-template-columns:minmax(0,1fr) auto auto;gap:5px}
  body #criacao .trilhas-lateral-naval .trilha-seletor{grid-column:1/-1;width:100%}

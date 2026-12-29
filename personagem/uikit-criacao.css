@@ -202,7 +202,8 @@ body #criacao .criacao-cartao.criacao-dado:not([hidden]){display:grid;grid-templ
   display:flex!important;flex-direction:column!important
  }
  body[data-tema-mesa=true] #criacao .criacao-topo,body[data-tema-mesa=true] #criacao .criacao-saldo{
-  flex:0 0 auto!important;height:auto!important;min-height:0!important;padding:6px 16px!important;flex-wrap:wrap;white-space:normal
+  flex:0 0 auto!important;height:auto!important;min-height:0!important;padding:10px 18px!important;
+  flex-wrap:wrap;white-space:normal;background-color:#f4e7c8!important;color:#2a1b0e!important
  }
  body[data-tema-mesa=true] #criacao .criacao-saldo{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;gap:2px 14px!important}
  body[data-tema-mesa=true] #criacao .criacao-saldo>div{flex:0 1 auto!important;width:auto!important;white-space:normal;line-height:1.25}

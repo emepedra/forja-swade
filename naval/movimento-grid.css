@@ -33,7 +33,8 @@ body:has(#mg[open]){overflow:hidden}
  padding:0!important;line-height:1;font-size:min(5cqw,22px);background-image:none!important;
 }
 #mg::backdrop{background:rgba(12,18,22,.76)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
-#mg[open]{height:auto!important;min-height:0!important;max-height:calc(100dvh - 28px)!important;padding:18px 20px!important;gap:8px!important;justify-content:flex-start!important}
+#mg[open]{height:auto!important;min-height:0!important;max-height:calc(100dvh - 28px)!important;padding:18px 20px 24px!important;gap:8px!important;justify-content:flex-start!important}
+#mg[open] .mg-board{width:min(100%,46dvh,430px)!important;aspect-ratio:1/1;margin:2px auto}
 #mg[open] :is(.mg-head,.mg-bar) button:not(.swade-ajuda),#mg[open] button.mg-go{
  background:transparent url(assets-uikit/btn-parchment.png) center/100% 100% no-repeat!important;
  color:#39210d!important;text-shadow:none;border:0!important;border-radius:4px;min-width:0;

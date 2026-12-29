@@ -79,7 +79,7 @@ body:is([data-tema-mesa=true],[data-tema=fantasia]) :is(dialog,#guideDrawer,.gui
 body[data-tema-mesa=true] :is(footer,.foot){display:none!important}
 body #guideShell:has(#guideDrawer:not([hidden])){
  position:fixed;inset:0;background:rgba(12,18,22,.74);display:grid;place-items:center;
- padding:20px;z-index:65;box-sizing:border-box
+ padding:20px;z-index:1200!important;box-sizing:border-box
 }
 body #guideShell #guideDrawer:not([hidden]){
  width:min(980px,calc(100vw - 32px));max-height:calc(100dvh - 40px);overflow-y:auto;box-shadow:0 16px 36px rgba(10,6,2,.45)
