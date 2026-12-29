@@ -213,6 +213,9 @@
             "levelUp": {
               ".validate": "newData.val() === true"
             },
+            "partyLevel": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 20 && newData.val() % 1 === 0"
+            },
             "races": {
               ".validate": "newData.val() === true"
             },

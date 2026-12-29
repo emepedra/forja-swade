@@ -90,10 +90,10 @@ body[data-tema=fantasia] #criacao{
 }
 body:not([data-tema=fantasia]) #criacao{
   background:#bc8852 url('assets-uikit/bg-conves-solar-cordas.png') center/cover;
-  font-family:'EB Garamond',Georgia,serif
+  font-family:'Source Serif 4',Georgia,serif
 }
 body:not([data-tema=fantasia]) #criacao :is(h2,h3,h4,.criacao-passos button){
-  font-family:'Cinzel',Georgia,serif
+  font-family:'Almendra',Georgia,serif
 }
 body:not([data-tema=fantasia]) #criacao :is(.criacao-topo,.criacao-saldo,.criacao-passos,.criacao-rodape){
   background:transparent;border-color:transparent;box-shadow:none;

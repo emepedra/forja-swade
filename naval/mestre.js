@@ -58,13 +58,18 @@ function sceneCard([id,c]){
 // O que os jogadores ja podem escolher na criacao. Quem le e aplica e a tela de criacao.
 const releases=[
  ['movimento','movement','Movimento pelo celular','Somente no turno do próprio personagem'],
- ['nivel','levelUp','Liberar Level Up','Evolução dos personagens'],
  ['libera','arcane','Liberar fontes arcanas / magia','Magia e poderes na criação'],
  ['racas','races','Liberar outras raças','Por padrão, a criação começa como humano'],
  ['equipamentos','offEraEquipment','Liberar equipamentos fora de época','Referência histórica de 1710']
 ];
+function partyLevelCard(){
+ const raw=data().unlocks?.partyLevel;
+ const lvl=Number.isInteger(raw)&&raw>=0&&raw<=20?raw:(data().unlocks?.levelUp===true?1:0);
+ const dis=online&&!busy?'':'disabled';
+ return '<article class="ms-card ms-libera ms-party-level"><div><strong>Nível da Party (máx. avanços)</strong><small>Jogadores abaixo deste nível recebem o brilho e o botão de Level Up automaticamente</small></div><div class="ms-party-ctrl" role="group" aria-label="Nível máximo da party"><button type="button" data-ms="partyLevel" data-d="-1" aria-label="Diminuir nível da party" '+(lvl<=0?'disabled':dis)+'>−</button><strong class="ms-party-num" aria-live="polite">'+lvl+'</strong><button type="button" data-ms="partyLevel" data-d="1" aria-label="Aumentar nível da party" '+(lvl>=20?'disabled':dis)+'>+</button></div></article>';
+}
 function unlockCard(){
- return '<section class="ms-unlocks" aria-label="Liberações da Mesa"><h2>Liberações da Mesa</h2>'+releases.map(([action,key,title,desc])=>{
+ return '<section class="ms-unlocks" aria-label="Liberações da Mesa"><h2>Liberações da Mesa</h2>'+partyLevelCard()+releases.map(([action,key,title,desc])=>{
   const on=data().unlocks?.[key]===true;
   return '<article class="ms-card ms-libera"><div><strong>'+title+'</strong><small>'+desc+'</small></div><button type="button" role="switch" aria-label="'+title+'" aria-checked="'+on+'" data-ms="'+action+'" '+(online&&!busy?'':'disabled')+'>'+(on?'Sim':'Não')+'</button></article>';
  }).join('')+'</section>';
@@ -172,6 +177,18 @@ const ACT={
  dano(b){const p=players()[b.id],t=info(b.id)?.tough;ask('Dano em '+esc(p.name),'<p>Quanto o dano passou da Resistência'+(t?' ('+esc(t)+')':'')+'?</p>'+radios('n',[[0,'0 a 3: '+(R.read(p,'shaken')?'1 ferimento, porque já está Abalado':'fica Abalado')],[1,'4 a 7: 1 ferimento e Abalado'],[2,'8 a 11: 2 ferimentos e Abalado'],[3,'12 a 15: 3 ferimentos e Abalado']])+'<p class="ms-sub">Pelo ataque no Fantasy Grounds isso já acontece sozinho. Use aqui para queda, fogo e outros perigos.</p>','Aplicar dano',fd=>table('Dano aplicado em '+p.name+'.',[b.id],()=>G.damage(R,Number(fd.get('n')))))},
  viagem(){ask('Fim de viagem','<p>A moral da tripulação cai 1. Em zero, há motim.</p>','Baixar moral',()=>sail('Fim de viagem: moral −1.',s=>{if(!s.morale)return false;s.morale--}))},
  cpcheio(){sail('Pontos de Tripulação recuperados.',(s,all)=>{const x=G.ship(M,P,s,all);if(!x||s.cp>=x.cp)return false;s.cp=x.cp})},
+ partyLevel(b){
+  const raw=data().unlocks?.partyLevel;
+  const cur=Number.isInteger(raw)&&raw>=0&&raw<=20?raw:(data().unlocks?.levelUp===true?1:0);
+  const next=Math.max(0,Math.min(20,cur+Number(b.d||0)));
+  if(next===cur)return;
+  const base=store.db.ref('forjaNaval/rooms/'+store.id+'/unlocks');
+  const prevRaw=data().unlocks?.partyLevel??null,prevLegacy=data().unlocks?.levelUp??null;
+  save('Nível da party · '+next+(next===1?' avanço':' avanços'),async()=>{
+   await base.update({partyLevel:next,levelUp:null});
+   return ()=>base.update({partyLevel:prevRaw,levelUp:prevLegacy});
+  });
+ },
  ...Object.fromEntries(releases.map(([action,key,title])=>[action,()=>{
   const on=data().unlocks?.[key]===true;
   const ref=store.db.ref('forjaNaval/rooms/'+store.id+'/unlocks/'+key);

@@ -1,7 +1,7 @@
 /* Distribuição explícita dos cartões do mestre. Não contém dados de personagem. */
 (function(root,f){const m=f();if(typeof module==='object'&&module.exports)module.exports=m;else root.ForjaMestreGrid=m})(globalThis,function(){
 'use strict';
-const columns=width=>width>=1380?3:width>520?2:1;
+const columns=width=>width>=1720?4:width>=1380?3:width>520?2:1;
 function layout(ids,expanded,anchor,cols){
  const slots=new Map(),used=new Set(),base=i=>({row:Math.floor(i/cols),col:i%cols,cols});
  const put=(id,row,col,span=1)=>{slots.set(id,{row,col,span,cols});for(let k=col;k<col+span;k++)used.add(row+':'+k)};
