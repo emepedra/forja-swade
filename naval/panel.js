@@ -48,7 +48,7 @@ function personalControls(){let d=$n('derived');if(!d)return;$n('navalPersonalWo
  if(maxPP()||resource('pp'))box.append(pair('pp','Pontos de Poder atuais',resource('pp'),Math.max(maxPP(),resource('pp')),'Gastar um Ponto de Poder','Recuperar um Ponto de Poder'));
  for(let r of ForjaRecursos.LIST.filter(r=>r.flag)){let on=!!resource(r.id),b=document.createElement('button');b.textContent=r.name;b.setAttribute('aria-pressed',String(on));b.disabled=off;b.onclick=()=>changeResource(r.id,{set:on?0:1});flags.append(b)}
  box.append(flags);d.append(box)}
-function activate(which){page=which==='mestre'&&ForjaMestre.allowed()?'mestre':which==='navios'?'navios':'personagens';active=page==='navios';let master=page==='mestre';document.body.classList.toggle('naval-active',active||master);$n('navalPanel').hidden=!active;$n('tabPersonagem').setAttribute('aria-selected',String(!active&&!master));$n('tabNavios').setAttribute('aria-selected',String(active));ForjaMestre.show(master);syncRoute();if(master)return;if(active){render();syncPersonal()}else{requestAnimationFrame(()=>{try{transform()}catch{}})}}
+function activate(which){page=which==='mestre'&&ForjaMestre.allowed()?'mestre':which==='navios'?'navios':'personagens';active=page==='navios';let master=page==='mestre';document.body.classList.toggle('naval-active',active||master);$n('navalPanel').hidden=!active;$n('tabPersonagem').setAttribute('aria-selected',String(!active&&!master));$n('tabNavios').setAttribute('aria-selected',String(active));ForjaMestre.show(master);syncRoute();syncNavalHeader();if(master)return;if(active){render();syncPersonal()}else{requestAnimationFrame(()=>{try{transform()}catch{}})}}
 function track(current,max,hurt=false){let n=Math.min(20,Math.max(1,max||1));return '<div class="naval-track" aria-label="'+current+' de '+max+'">'+Array.from({length:n},(_,i)=>'<i class="'+(i<current?(hurt?'hurt':'fill'):'')+'"></i>').join('')+'</div>'}
 // O retrato novo é uma referência do Storage, não um link de download público.
 function clearPortraitCache(){const urls=new Set([...portraitCache.values()].map(v=>v.url).filter(Boolean));for(const img of document.images)if(urls.has(img.src))img.removeAttribute('src');for(const url of urls)URL.revokeObjectURL(url);portraitCache.clear()}
@@ -167,26 +167,73 @@ function crew(s,d){let range='';if(d.type){let lo=d.operationalMin,ideal=d.ideal
  for(let [id,n] of Object.entries(s.npcs||{})){let sp=M.npcMap[n.specialty];h+='<article class="naval-person">'+photo(n.portrait,'npc',id)+'<input aria-label="Nome do tripulante" data-naval-npc="'+id+'" data-prop="name" maxlength="80" value="'+escN(n.name)+'"><input aria-label="Função de bordo" data-naval-npc="'+id+'" data-prop="role" maxlength="80" value="'+escN(n.role||'')+'" placeholder="Função"><select aria-label="Especialidade" data-naval-npc="'+id+'" data-prop="specialty"><option value="">Sem especialidade</option>'+M.c.specialists.map(x=>'<option value="'+x.id+'" '+(n.specialty===x.id?'selected':'')+'>'+escN(x.name)+'</option>').join('')+'</select>'+(sp?'<div class="naval-muted">'+moneyN(sp.cost)+' · '+sp.share+'% saque</div><details class="naval-details" data-naval-details="npc-'+escN(id)+'"><summary>Benefício da especialidade</summary><p>'+escN(sp.effect)+'</p></details>':'')+'<button data-naval-remove="'+id+'">Remover</button></article>'}
  return h+'</div><p class="naval-muted">O total inclui marinheiros comuns, nomeados e personagens vinculados. Bônus de especialistas com mesma função não acumulam.</p>'}
 
-function render(){if(!active)return;
+let navalModalTab=null;
+function syncNavalHeader(){
+ const bar=document.querySelector('.pirata-fullscreen-toolbar');if(!bar)return;
+ let box=$n('navalHeaderTools');
+ if(!box){
+  box=document.createElement('div');box.id='navalHeaderTools';box.className='naval-header-tools';
+  const menu=$n('toggleFiles');if(menu)menu.before(box);else bar.append(box);
+ }
+ box.hidden=!active;
+ if(!active)return;
+ const ok=store.mode==='firebase'&&connected;
+ const label=store.mode==='firebase'?(connected?'Sincronizado':'Reconectando…'):'Modo local';
+ const canInvite=!!(campaignRoomId||settings)&&store.mode==='firebase';
+ box.innerHTML='<span class="naval-hdr-sync'+(ok?' online':'')+'" title="'+escN(label)+'" aria-label="'+escN(label)+'"><i aria-hidden="true"></i></span>'
+  +(canInvite?'<button type="button" class="naval-hdr-share" data-naval-action="invite" title="Copiar link da página do navio" aria-label="Copiar link da página do navio">🔗</button>':'');
+ const shareBtn=box.querySelector('[data-naval-action="invite"]');
+ if(shareBtn)shareBtn.onclick=()=>action('invite');
+}
+function openNavalModal(tab){
+ navalModalTab=tab==='melhorias'?'melhorias':'embarcacao';
+ renderNavalModal();
+ const d=$n('navalConfigDialog');
+ if(d&&!d.open)d.showModal();
+}
+function renderNavalModal(){
+ let d=$n('navalConfigDialog');
+ if(!d){
+  d=document.createElement('dialog');d.id='navalConfigDialog';d.className='naval-config-dialog';
+  document.body.append(d);
+  d.addEventListener('close',()=>{navalModalTab=null});
+  d.addEventListener('click',e=>{
+   if(e.target.closest('[data-naval-modal-close]')){d.close();return}
+   const tabBtn=e.target.closest('[data-naval-modal-tab]');
+   if(tabBtn){navalModalTab=tabBtn.dataset.navalModalTab;renderNavalModal();return}
+   handleNavalClick(e);
+  });
+  d.addEventListener('change',handleNavalChange);
+ }
+ if(!navalModalTab)return;
+ const s=data.ship,d2=M.derive(s,data.players);
+ const title=navalModalTab==='melhorias'?'Melhorias & Evolução do Navio':'Configurações da Embarcação';
+ d.innerHTML='<div class="dialog-top"><h2>'+title+'</h2><button type="button" data-naval-modal-close aria-label="Fechar">×</button></div>'
+  +'<div class="naval-modal-tabs" role="tablist"><button type="button" role="tab" data-naval-modal-tab="melhorias" aria-selected="'+(navalModalTab==='melhorias')+'">Melhorias navais</button><button type="button" role="tab" data-naval-modal-tab="embarcacao" aria-selected="'+(navalModalTab==='embarcacao')+'">Embarcação e tipo</button></div>'
+  +'<div class="naval-modal-body">'+(navalModalTab==='melhorias'?upgrades(s,d2):shipBasics(s,d2))+'</div>';
+}
+function render(){syncNavalHeader();if(!active)return;
  let root=$n('navalPanel'),s=data.ship,d=M.derive(s,data.players),focus=document.activeElement,keep=focus&&root.contains(focus)&&['INPUT','TEXTAREA'].includes(focus.tagName)&&focus.type!=='file'?{field:focus.dataset.navalField,npc:focus.dataset.navalNpc,prop:focus.dataset.prop,value:focus.value,sel:focus.selectionStart}:null,scroll=root.scrollTop;
  const offsets=Array.from(root.querySelectorAll('.naval-stack'),el=>el.scrollTop);
  const openDetails=new Set([...root.querySelectorAll('details[data-naval-details][open]')].map(e=>e.dataset.navalDetails));
  const focusKey=focus&&root.contains(focus)&&!keep?(focus.closest('summary')?'details:'+focus.closest('details')?.dataset.navalDetails:focus.matches('button,select')?Array.from(focus.attributes).filter(a=>a.name.startsWith('data-')).map(a=>a.name+'='+a.value).join('|'):''):null;
- let status=store.mode==='firebase'?(connected?'Sincronizado':'Reconectando.'):'Modo local · não compartilhado';let controls=campaignRoomId?(store.mode==='firebase'?'<button data-naval-action="invite">Compartilhar página do navio</button>':'<button class="primary" data-naval-action="reconnect">Conectar à mesa compartilhada</button>'):settings?(store.mode==='firebase'?'<button data-naval-action="invite">Compartilhar página do navio</button>':'<span class="naval-muted">Mesa compartilhada indisponível.</span>'):'<span class="naval-muted">Modo local · nenhuma mesa compartilhada.</span>';
- root.innerHTML='<div class="naval-wrap"><div class="naval-banner"><div><h2>'+escN(s.name||'Navio da tripulação')+'</h2><p class="naval-ship-type">'+escN(d.type?.name||'Modelo a definir')+'</p><div class="naval-notice" role="status">'+escN(notice)+'</div></div><div class="naval-banner-actions"><span class="naval-status '+(store.mode==='firebase'&&connected?'online':'')+'">'+status+'</span>'+controls+'</div></div>'+
+ const reconnectBtn=(campaignRoomId&&store.mode!=='firebase')?'<button class="primary" data-naval-action="reconnect">Conectar à mesa</button>':'';
+ root.innerHTML='<div class="naval-wrap"><div class="naval-banner"><div><h2>'+escN(s.name||'Navio da tripulação')+'</h2><p class="naval-ship-type">'+escN(d.type?.name||'Modelo a definir')+'</p><div class="naval-notice" role="status">'+escN(notice)+'</div></div><div class="naval-banner-actions">'+reconnectBtn+'<button type="button" class="primary" data-naval-open="melhorias">Melhorias</button><button type="button" data-naval-open="embarcacao">Configurar navio</button></div></div>'+
   section('Estado e recursos',shipSummary(s,d),'naval-wide naval-summary-card')+
   '<div class="naval-stack">'+section('Controles de bordo',shipState(s,d),'naval-overview','naval-estado')+
-  section('Tripulação',crew(s,d),'naval-crew-card','naval-tripulacao')+section('Reparos',repairs(s),'naval-repair-card','naval-reparos')+section('Economia',economy(s,d),'naval-economy-card','naval-economia')+'</div><div class="naval-stack">'+section('Embarcação',shipBasics(s,d),'naval-ship-card','naval-embarcacao')+section('Melhorias navais',upgrades(s,d),'naval-upgrade-card','naval-melhorias')+'</div></div>';
+  section('Tripulação',crew(s,d),'naval-crew-card','naval-tripulacao')+'</div><div class="naval-stack">'+section('Reparos',repairs(s),'naval-repair-card','naval-reparos')+section('Economia',economy(s,d),'naval-economy-card','naval-economia')+'</div></div>';
  for(const el of root.querySelectorAll('details[data-naval-details]'))el.open=openDetails.has(el.dataset.navalDetails);
+ if($n('navalConfigDialog')?.open)renderNavalModal();
  root.scrollTop=scroll;
  root.querySelectorAll('.naval-stack').forEach((el,i)=>{el.scrollTop=offsets[i]??0});
  if(keep){let choices=[...root.querySelectorAll('input[data-naval-field],textarea[data-naval-field],input[data-naval-npc]')],f=choices.find(e=>keep.field?e.dataset.navalField===keep.field:e.dataset.navalNpc===keep.npc&&e.dataset.prop===keep.prop);if(f){f.value=keep.value;f.focus({preventScroll:true});if(keep.sel!=null)try{f.setSelectionRange(keep.sel,keep.sel)}catch{}}}
  else if(focusKey){const el=focusKey.startsWith('details:')?[...root.querySelectorAll('details[data-naval-details]')].find(e=>'details:'+e.dataset.navalDetails===focusKey)?.querySelector('summary'):[...root.querySelectorAll('button,select')].find(e=>Array.from(e.attributes).filter(a=>a.name.startsWith('data-')).map(a=>a.name+'='+a.value).join('|')===focusKey);if(el&&!el.disabled)el.focus({preventScroll:true})}
 }
 function jumpNaval(to){
+ if(to==='melhorias'||to==='embarcacao'||to==='emOverride')return openNavalModal(to==='embarcacao'?'embarcacao':'melhorias');
  const root=$n('navalPanel');
- const fields=['minOperational','emOverride'];
- const sections=['tripulacao','melhorias','embarcacao','reparos','economia','estado'];
+ const fields=['minOperational'];
+ const sections=['tripulacao','reparos','economia','estado'];
  const el=fields.includes(to)?root.querySelector('[data-naval-field="'+to+'"]'):sections.includes(to)?root.querySelector('#naval-'+to+' h3'):null;
  if(el){el.scrollIntoView({block:'start',behavior:'auto'});el.focus({preventScroll:true})}
 }
@@ -202,8 +249,10 @@ async function action(a){if(['link','unlink'].includes(a)&&ForjaFicha.viewing())
  if(a==='join'){confirmAction=()=>{let str=$n('navalDialogInput').value.trim(),id=str;try{id=new URL(str).searchParams.get('navio')}catch{}if(!N.validRoom(id))return announce('Convite inválido.');connect(id,false)};$n('navalDialogTitle').textContent='Entrar no navio';$n('navalDialogText').textContent='Cole o link ou código da sala.';$n('navalDialogInput').hidden=false;$n('navalDialogInput').value='';$n('navalDialogOK').textContent='Entrar';$n('navalDialog').showModal();return}
  if(a==='invite'){try{await navigator.clipboard.writeText(inviteUrl());announce('Link da página copiado. O acesso depende da autorização da mesa.')}catch{$n('navalDialogTitle').textContent='Página do navio';$n('navalDialogText').textContent='Copie o link. Ele não concede acesso por si só.';$n('navalDialogInput').hidden=false;$n('navalDialogInput').value=inviteUrl();$n('navalDialogOK').textContent='Fechar';confirmAction=null;$n('navalDialog').showModal();$n('navalDialogInput').select()}return}
 }
-$n('navalPanel').addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;let ds=b.dataset;if(ds.navalJump)return jumpNaval(ds.navalJump);if(ds.navalType){if(ds.navalType===data.ship.type)return;let fn=()=>change(s=>M.changeType(s,ds.navalType));if(data.ship.type)confirmN('Trocar modelo','Isto redefine as estatísticas, limites e melhorias do navio. Nome, descrição e tripulação permanecem.',fn);else fn();return}if(ds.navalAdjust)return change((s,p)=>M.adjust(s,ds.navalAdjust,Number(ds.delta),p));if(ds.navalMod)return change(s=>Number(ds.delta)>0?M.addUpgrade(s,ds.navalMod):M.removeUpgrade(s,ds.navalMod));if(ds.navalAction)return action(ds.navalAction);if(ds.navalRemove)return confirmN('Remover tripulante','Retirar o cartão do navio?',()=>change(s=>{if(!s.npcs?.[ds.navalRemove])return false;delete s.npcs[ds.navalRemove]}));if(ds.navalPicture){if(ds.navalPicture==='player'&&ds.id===store.uid)return pickPortrait();pictureTarget={kind:ds.navalPicture,id:ds.id};$n('navalFile').click()}});
-$n('navalPanel').addEventListener('change',e=>{let el=e.target,ds=el.dataset;if(ds.navalField){let v=el.type==='number'?(el.value===''?-1:Number(el.value)):el.value;change((s,p)=>M.setField(s,ds.navalField,v,p))}else if(ds.navalNpc){let v=el.value;change(s=>{let n=s.npcs?.[ds.navalNpc];if(!n)return false;if(ds.prop==='specialty'&&v&&!M.npcMap[v])return false;if(ds.prop==='specialty'&&v==='medico-de-bordo'&&Object.entries(s.npcs).filter(([id,x])=>id!==ds.navalNpc&&x.specialty===v).length>=2)return false;n[ds.prop]=v.slice(0,80);return true})}});
+function handleNavalClick(e){let b=e.target.closest('button');if(!b)return;let ds=b.dataset;if(ds.navalOpen)return openNavalModal(ds.navalOpen);if(ds.navalJump)return jumpNaval(ds.navalJump);if(ds.navalType){if(ds.navalType===data.ship.type)return;let fn=()=>change(s=>M.changeType(s,ds.navalType));if(data.ship.type)confirmN('Trocar modelo','Isto redefine as estatísticas, limites e melhorias do navio. Nome, descrição e tripulação permanecem.',fn);else fn();return}if(ds.navalAdjust)return change((s,p)=>M.adjust(s,ds.navalAdjust,Number(ds.delta),p));if(ds.navalMod)return change(s=>Number(ds.delta)>0?M.addUpgrade(s,ds.navalMod):M.removeUpgrade(s,ds.navalMod));if(ds.navalAction)return action(ds.navalAction);if(ds.navalRemove)return confirmN('Remover tripulante','Retirar o cartão do navio?',()=>change(s=>{if(!s.npcs?.[ds.navalRemove])return false;delete s.npcs[ds.navalRemove]}));if(ds.navalPicture){if(ds.navalPicture==='player'&&ds.id===store.uid)return pickPortrait();pictureTarget={kind:ds.navalPicture,id:ds.id};$n('navalFile').click()}}
+function handleNavalChange(e){let el=e.target,ds=el.dataset;if(ds.navalField){let v=el.type==='number'?(el.value===''?-1:Number(el.value)):el.value;change((s,p)=>M.setField(s,ds.navalField,v,p))}else if(ds.navalNpc){let v=el.value;change(s=>{let n=s.npcs?.[ds.navalNpc];if(!n)return false;if(ds.prop==='specialty'&&v&&!M.npcMap[v])return false;if(ds.prop==='specialty'&&v==='medico-de-bordo'&&Object.entries(s.npcs).filter(([id,x])=>id!==ds.navalNpc&&x.specialty===v).length>=2)return false;n[ds.prop]=v.slice(0,80);return true})}}
+$n('navalPanel').addEventListener('click',handleNavalClick);
+$n('navalPanel').addEventListener('change',handleNavalChange);
 $n('navalFile').onchange=async e=>{let file=e.target.files[0],target=pictureTarget;if(!file||!target)return;if(target.kind==='character'){portraitBusy=true;portraitMessage='';refreshPortraitUI();try{if(store!==target.store||S.characterId!==target.cid||store.uid!==target.uid||!ForjaFicha.canSavePortrait())throw Error('A ficha mudou. Tente novamente.');const blob=await N.imageBlob(file),ref=await target.store.uploadPortrait(blob);if(store!==target.store||S.characterId!==target.cid||!ForjaAccess.isAllowed())throw Error('A ficha mudou. Tente novamente.');await ForjaFicha.savePortrait(ref,target.cid);portraitMessage='Foto salva na conta.'}catch(err){portraitMessage=err.message||'Não foi possível enviar a foto.'}finally{portraitBusy=false;e.target.value='';pictureTarget=null;refreshPortraitUI()}return}try{let blob=await N.imageBlob(file),url=await store.upload(blob);if(target.kind==='ship')await change(s=>{s.portrait=url});else if(target.kind==='npc')await change(s=>{if(!s.npcs?.[target.id])return false;s.npcs[target.id].portrait=url;return true});else if(target.kind==='player'&&target.id===store.uid&&!ForjaFicha.viewing()&&linked()){let p={...personalProjection(),portrait:url};await(store.mode==='firebase'?store.publishProfile(p):store.publish(p));dirty='';announce('Retrato atualizado.')}}catch(err){error(err)}finally{e.target.value='';pictureTarget=null}};
 $n('navalDialogCancel').onclick=()=>{$n('navalDialog').close();confirmAction=null};$n('navalDialogOK').onclick=()=>{let fn=confirmAction;confirmAction=null;$n('navalDialog').close();fn?.()};
 $n('tabPersonagem').onclick=()=>activate('personagens');$n('tabNavios').onclick=()=>activate('navios');

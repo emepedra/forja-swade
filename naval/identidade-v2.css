@@ -894,6 +894,82 @@ body[data-tema-mesa=true] #fileActions.mobile-visible[aria-label=Menu][role=regi
   z-index: 75 !important;
 }
 
+/* Navios: título sempre NO TOPO (acima de Estado e recursos), sync/link no header à direita, modal Melhorias/Config */
+body.naval-active #navalPanel .naval-wrap > .naval-banner {
+  order: -2 !important;
+}
+body.naval-active #navalPanel .naval-wrap > .naval-summary-card {
+  order: -1 !important;
+}
+.naval-header-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  margin-right: 4px;
+}
+.naval-header-tools[hidden] {
+  display: none !important;
+}
+.naval-header-tools + #toggleFiles {
+  margin-left: 0 !important;
+}
+.naval-hdr-sync {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(245, 230, 199, 0.85);
+  border: 1px solid #8a6435;
+}
+.naval-hdr-sync i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #b87c24;
+  display: block;
+}
+.naval-hdr-sync.online i {
+  background: #1b8a5a;
+}
+.naval-hdr-share {
+  min-width: 38px !important;
+  min-height: 36px !important;
+  padding: 4px 8px !important;
+  font-size: 16px !important;
+  border-radius: 6px !important;
+  background: #f5e6c5 !important;
+  border: 1px solid #8a6435 !important;
+  color: #2b1a0c !important;
+  cursor: pointer;
+}
+dialog.naval-config-dialog[open] {
+  width: min(760px, calc(100vw - 24px)) !important;
+  max-height: calc(100svh - 32px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) !important;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.naval-modal-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 8px 0 12px;
+  flex-shrink: 0;
+}
+.naval-modal-tabs button[aria-selected="true"] {
+  background: #15474a !important;
+  color: #fff6df !important;
+  border-color: #c89b4f !important;
+}
+.naval-modal-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: 4px;
+}
+
 /* Navios: Escuna/selecionado mantém moldura 9-slice, padding interno seguro, Descrição sem corte */
 body.naval-active #navalPanel .naval-type {
   padding: 12px 10px 16px !important;
