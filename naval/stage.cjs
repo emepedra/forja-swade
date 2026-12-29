@@ -1,6 +1,6 @@
 const fs=require('node:fs'),path=require('node:path');let root=path.resolve(__dirname,'..'),out=path.join(root,'firebase-public'),vend=path.join(out,'naval','vendor'),sdk=process.env.FIREBASE_SDK_PATH||path.join(root,'node_modules/firebase');let h=fs.readFileSync(path.join(root,'index.html'),'utf8');if(!h.includes('let MANUAL={};'))throw Error('A edição pública não pode conter o manual incorporado');
 // As dicas são incorporadas ao index pelo build. Evite distribuir uma edição antiga.
-for(const file of ['dicas-oficiais.js','dicas-oficiais.css','lote6.css']){
+for(const file of ['dicas-oficiais.js','dicas-oficiais.css','lote6.css','uikit-dialogs.css','../personagem/uikit-criacao.css']){
  const source=fs.readFileSync(path.join(__dirname,file),'utf8').replace(/\r\n/g,'\n');
  if(!h.replace(/\r\n/g,'\n').includes(source))throw Error('Rode node naval/build.cjs antes do stage: '+file);
 }
