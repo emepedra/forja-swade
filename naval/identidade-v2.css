@@ -919,6 +919,11 @@ body[data-tema-mesa=true] #fileActions.mobile-visible[aria-label=Menu][role=regi
 }
 
 /* Navios: título sempre NO TOPO (acima de Estado e recursos), sync/link no header à direita, modal Melhorias/Config */
+@media (min-width: 901px) {
+  body.naval-active[data-tema-mesa=true]:not([data-tema=fantasia]) #navalPanel {
+    background: #0f2b38 url('assets-gemini/H08-mar-horizonte-16x9.jpg') center / cover fixed no-repeat !important;
+  }
+}
 body.naval-active #navalPanel .naval-wrap > .naval-banner {
   order: -2 !important;
 }
