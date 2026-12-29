@@ -45,7 +45,7 @@ function mount(){
   for(const key of ['mobileHeader','playerHeader'])delete doc.body.dataset[key];
   doc.body.dataset[media.matches?'mobileHeader':'playerHeader']='true';
   const items=[exit,sections[0],'glossaryButton','toggleGuide',
-   sections[1],'exportFG','pdfSheet','menuBackup','abrirCriacao','forjaLevelUp','fichasDaMesa',
+   sections[1],'exportFG','pdfSheet','menuBackup','abrirCriacao','forjaLevelUp','forjaLevelUpFallback','fichasDaMesa',
    sections[2],'pirataFullscreen','appUpdateButton',
    'piratePasswordButton','pirateAccessButton','reset','apagarFicha','pirateSignOut'];
   let prev=null;

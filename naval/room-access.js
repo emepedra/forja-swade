@@ -67,7 +67,8 @@ function mount(container,{client,status}){
   view.prepend(roles(perfil==='mestre'));
   const f=node('form',null,'room-access-form'),inp=field(f,'Senha / PIN','password','current-password','room-entry-password');
   inp.required=true;inp.maxLength=128;
-  // Teclado PIN nativo no próprio site: evita abrir o teclado do iOS Safari e quebrar a tela.
+  // Teclado PIN nativo por padrão em toque (iOS/Android); no Desktop começa com teclado físico liberado.
+  const isTouch=typeof matchMedia==='function'&&matchMedia('(pointer: coarse)').matches;
   let nativeKb=false;
   const setPinMode=on=>{
    nativeKb=!on;
@@ -90,7 +91,7 @@ function mount(container,{client,status}){
   const kbToggle=button('Usar teclado do aparelho (letras)',()=>setPinMode(nativeKb),'room-pin-toggle');
   f.append(pad,kbToggle);
   submit(f,'Entrar');back(f);view.append(f);
-  setPinMode(true);
+  setPinMode(isTouch);
   f.onsubmit=ev=>{ev.preventDefault();if(!inp.value)return;const value=inp.value;inp.value='';message('');begin(async()=>{const x=await client.login(perfil,value);if(!x.ok)message(errorText(x))})};
  }
  function create(){
