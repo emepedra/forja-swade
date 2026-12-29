@@ -77,6 +77,7 @@ function render(){
  if(shown&&last?.phase==='creation'&&S.phase==='play'&&last.id===S.characterId)ready=S.characterId;
  if(ready&&(ready!==S.characterId||S.phase!=='play'))ready=null;
  last={phase:S.phase,id:S.characterId};
+ $('toggleGuide').hidden=S.phase==='play';
  const on=active();$('abrirCriacao').hidden=on||S.phase==='play'||!!ForjaFicha.viewing();
  $('voltarCriacaoBar').hidden=on||S.phase!=='creation'||!!ForjaFicha.viewing();
  if(returnSpot&&returnSpot.id!==S.characterId)returnSpot=null;
@@ -277,7 +278,7 @@ function drawReady(){
  part('passos').replaceChildren();part('saldo').replaceChildren();
  part('corpo').replaceChildren(make('div',{className:'criacao-largura criacao-pronto'},make('h2',{textContent:'Personagem pronto'+(S.name?': '+S.name:''),tabIndex:-1}),make('p',{className:'criacao-ajuda',textContent:'Envie a ficha ao Fantasy Grounds pela ponte do mestre. Você também pode abrir sua ficha e enviar mais tarde.'}),
   button('exportar',ForjaFicha.exportLabel(),()=>ForjaFicha.exportFG(),{className:'primary criacao-inteiro'}),stats()));
- part('rodape').replaceChildren(make('span'),button('ficha','Abrir a ficha',()=>{ready=null;render();renderGraph();fit()}));
+ part('rodape').replaceChildren(make('span'),button('ficha','Abrir a ficha',()=>{ready=null;render();window.ForjaEmJogo.render();renderGraph();fit()}));
 }
 function refreshUnlocks(){
  render();

@@ -76,9 +76,15 @@ function pickPortrait(){
 }
 function portraitControl(){
  const box=document.createElement('section');box.className='forja-portrait-control';
- const avatar=document.createElement('div');avatar.className='forja-portrait-avatar';const url=portrait(),ref=portraitRef();
- if(url){const img=document.createElement('img');img.src=url;img.alt='Retrato do personagem';avatar.append(img)}else{const p=document.createElement('span');p.textContent=(S.name||'?').trim().slice(0,1).toUpperCase()||'?';p.setAttribute('aria-label','Sem foto visível');avatar.append(p)}
- box.append(avatar);if(!ForjaFicha.viewing()){const b=document.createElement('button');b.type='button';b.className='forja-portrait-button';b.textContent=ref?'Trocar foto':'Adicionar foto';b.disabled=portraitBusy;b.onclick=pickPortrait;box.append(b)}
+ const editable=!ForjaFicha.viewing(),avatar=document.createElement(editable?'button':'div'),url=portrait();
+ avatar.className='forja-portrait-avatar';
+ if(editable){
+  avatar.type='button';avatar.disabled=portraitBusy;avatar.onclick=pickPortrait;
+  avatar.setAttribute('aria-label',portraitRef()?'Trocar foto':'Adicionar foto');
+ }
+ if(url){const img=document.createElement('img');img.src=url;img.alt='Retrato do personagem';avatar.append(img)}
+ else avatar.textContent=editable?'+ Foto':'Sem foto';
+ box.append(avatar);
  const status=document.createElement('p');status.className='forja-portrait-status';status.setAttribute('role','status');status.textContent=portraitStatus();box.append(status);return box
 }
 function photo(url,kind,id=''){let safe=imageURL(url);return '<div class="naval-photo '+(kind==='ship'?'':'naval-avatar')+'">'+(safe?'<img alt="Retrato" src="'+escN(safe)+'">':'<span>'+(kind==='ship'?'Imagem do navio':'Retrato')+'</span>')+'</div>'+((kind!=='player'||id===store.uid)?'<button class="naval-photo-button" data-naval-picture="'+kind+'" data-id="'+escN(id)+'">'+(safe?'Trocar imagem':'Enviar imagem')+'</button>':'')}

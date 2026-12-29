@@ -160,3 +160,6 @@ T-UIKIT-NODE-20261228 e T-UIKIT-BROWSER-20261228 • Codex, 28/12/2026. 389/389 
 - 29/12/2026 · T-MOV-20261229 · Codex no PC, 411/411 em simulação, aceite visual pendente. [Escopo e evidências](fase6-movimento-mewgenics-20261229.md).
 
 29/12/2026 · T-F7-01 a T-F7-03 · Codex, PC, 9721373 com alterações locais · [Procedimentos, falhas, reteste e hashes](fase7-lote6-hover-mapa-20261229.md). Node 24.24.0, 417/417 com FG simulado. Aceite visual e emuladores pendentes.
+
+
+- T-F9-20261229 • 29/12/2026 • [Fase 9 — corte aprovado por Pedra, execução local por Codex e limites de validação](fase9-corte-legado-20261229.md).

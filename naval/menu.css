@@ -75,3 +75,13 @@ body[data-tema-mesa=true] .pirata-fullscreen-toolbar>#fileActions.mobile-visible
  grid-column:1/-1;min-height:44px;border:1px solid #913e2d;
  color:#6b2016;background:#f7ddc9;box-shadow:none
 }
+
+/* Fase 9. Os controles antigos ainda recebem eventos pelo ID. */
+body #fileActions.mobile-visible #toggleGuide[hidden],
+#fileActions :is(#importManual,#campaignRulesButton,#finalizeSheet,#consultarFicha){display:none!important}
+body.criando #fileActions.mobile-visible #toggleGuide:not([hidden]),
+body #fileActions.mobile-visible #exportFG:not([hidden]){display:block!important}
+#fileActions .menu-backup,#fileActions #pdfSheet{grid-column:1/-1}
+#fileActions .menu-backup{border:10px solid transparent;border-image:url('assets-uikit/panel-frame.png') 130 fill / 12px / 0 stretch;padding:2px 6px;color:var(--mp-tinta)}
+#fileActions .menu-backup summary{cursor:pointer;text-align:center;font:bold 15px/44px Georgia,serif}
+#fileActions .menu-backup button{width:100%;min-height:44px;margin:2px 0;background:#fae8c5;color:#352617;border:1px solid #88663c}

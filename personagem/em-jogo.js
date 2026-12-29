@@ -15,12 +15,7 @@ function mount(){
  observer=new MutationObserver(schedule);observer.observe(d,{childList:true,subtree:true,characterData:true,attributes:true});
  observer.observe(document.body,{attributes:true,attributeFilter:['class','data-tema']});
  observer.observe(account,{childList:true,subtree:true});
- const consult=button('Consultar ficha',()=>{
-  consulta=true;render();
-  shell.querySelector('[data-p4="consulta"]')?.focus();
- });
- consult.id='consultarFicha';consult.hidden=true;
- $('fileActions')?.append(consult);
+
  const media=matchMedia('(max-width:790px)');media.addEventListener?.('change',ev=>{mobile=ev.matches;tab=chooseDefault();signature='';schedule()});return true;
 }
 function catalog(ids,map){return [...new Set(ids)].map(id=>map[id]?.name||id)}
@@ -178,7 +173,6 @@ function draw(s){
 function render(){
  if(!mount())return;const on=S.phase==='play'&&!window.ForjaCriacao?.active()&&!ForjaFicha.viewing();
  const b=document.body;if(b.classList.contains('forja-em-jogo')!==on)b.classList.toggle('forja-em-jogo',on);shell.hidden=!on;
- const consult=$('consultarFicha');if(consult)consult.hidden=!on||b.classList.contains('naval-active');
  if(!on){consulta=false;signature='';identity=null;tab=chooseDefault();if(account.children.length||extras.children.length)document.querySelector('#sheetPanel .sheet-heading')?.after(...account.children,...extras.children);return}
  if(identity!==S.characterId){identity=S.characterId;consulta=false;signature='';tab=chooseDefault();surface.replaceChildren()}
  const info=$('fichaConta'),extra=$('fichaExtras');if(info&&info.parentElement!==account)account.append(info);if(extra&&extra.parentElement!==extras)extras.append(extra);

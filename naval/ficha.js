@@ -99,7 +99,7 @@ function canSavePortrait(){return !!table&&online&&!view&&!!sync&&info.ready&&(!
   }catch(e){if(t===table&&s===sync&&S.characterId===cid){if(old)S.portrait=old;else delete S.portrait;store();status()}throw e}
  }
  function advancedFiles(){
- const d=el('details',{className:'ficha-arquivos-avancados'});d.append(el('summary',{textContent:'Opções avançadas'}));
+ const d=el('details',{className:'menu-backup'});d.append(el('summary',{textContent:'Backup (JSON / XML)'}));
  for(const [id,label] of [['importSheet','Importar ficha'],['pdfSheet','Salvar ficha em PDF'],['export','Exportar ficha JSON']])d.append(el('button',{textContent:label,onclick:()=>$f(id).click()}));
  d.append(el('button',{textContent:'Baixar XML manual',onclick:xmlFile}));return d
 }
@@ -136,9 +136,9 @@ async function deleteCurrent(){
 }
 function installAdvanced(){
  $f('fileActions').append(el('button',{type:'button',id:'apagarFicha',className:'forja-apagar',textContent:'Apagar ficha',onclick:deleteCurrent}));
- const box=$f('fileActions'),d=el('details',{id:'advancedFileActions',className:'ficha-arquivos-avancados'});d.append(el('summary',{textContent:'Opções avançadas'}));
- for(const id of ['importSheet','pdfSheet','export'])if($f(id))d.append($f(id));
- d.append(el('button',{textContent:'Baixar XML',onclick:xmlFile}));box.append(d);const labels={importSheet:'Importar JSON',pdfSheet:'Salvar PDF',export:'Baixar JSON'};for(const [id,label] of Object.entries(labels))if($f(id))$f(id).textContent=label;const primary=$f('exportFG');if(primary){primary.textContent=exportLabel();primary.classList.add('primary');box.before(primary)}
+ const box=$f('fileActions'),d=el('details',{id:'menuBackup',className:'menu-backup'});
+ d.append(el('summary',{textContent:'Backup (JSON / XML)'}));
+ d.append(el('button',{textContent:'Baixar XML',onclick:xmlFile}));d.append($f('export'),$f('importSheet'));box.append(d);const labels={importSheet:'Importar JSON',pdfSheet:'Salvar PDF',export:'Baixar JSON'};for(const [id,label] of Object.entries(labels))if($f(id))$f(id).textContent=label;const primary=$f('exportFG');if(primary){primary.textContent=exportLabel();primary.classList.add('primary');box.before(primary)}
 }
 function dialog(title,...kids){let d=$f('fichaDialog');if(!d){d=el('dialog',{id:'fichaDialog'});d.setAttribute('aria-labelledby','fichaDialogTitle');document.body.append(d)}
  const x=el('button',{textContent:'×',onclick:()=>d.close()});x.setAttribute('aria-label','Fechar');d.replaceChildren(el('div',{className:'dialog-top'},el('h2',{id:'fichaDialogTitle',textContent:title}),x),...kids);if(!d.open)d.showModal();return d}

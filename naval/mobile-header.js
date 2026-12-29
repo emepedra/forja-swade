@@ -44,18 +44,14 @@ function mount(){
  function populate(){
   for(const key of ['mobileHeader','playerHeader'])delete doc.body.dataset[key];
   doc.body.dataset[media.matches?'mobileHeader':'playerHeader']='true';
-  const items=[exit,sections[0],'glossaryButton','toggleGuide','campaignRulesButton','importManual',
-   sections[1],'consultarFicha','exportFG','abrirCriacao','finalizeSheet','forjaLevelUp','fichasDaMesa','importSheet','export','pdfSheet',
-   ...menu.querySelectorAll('#advancedFileActions button'),sections[2],'pirataFullscreen','appUpdateButton',
+  const items=[exit,sections[0],'glossaryButton','toggleGuide',
+   sections[1],'exportFG','pdfSheet','menuBackup','abrirCriacao','forjaLevelUp','fichasDaMesa',
+   sections[2],'pirataFullscreen','appUpdateButton',
    'piratePasswordButton','pirateAccessButton','reset','apagarFicha','pirateSignOut'];
-  // XML não tem id. Conservar o próprio botão quando já saiu de details.
-  const xml=menu.querySelector('button[data-menu-xml]');
-  if(xml)items.splice(items.indexOf(sections[2]),0,xml);
   let prev=null;
   for(const item of items){
    const node=typeof item==='string'?get(item):item;
    if(!node)continue;
-   if(!node.id&&node.tagName==='BUTTON')node.dataset.menuXml='';
    const next=prev?prev.nextElementSibling:menu.firstElementChild;
    if(node!==next)menu.insertBefore(node,next);
    prev=node;

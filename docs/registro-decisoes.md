@@ -107,3 +107,6 @@ D-UIKIT-20261228 • Pedra via Agy, pedido de 28/12/2026. Aprovados kit pintado 
 - 29/12/2026 · D-MOV-20261229 · Liberação pelo Mestre e movimento no próprio turno, pedido de Pedra via agy, implementação local. [Escopo e evidências](fase6-movimento-mewgenics-20261229.md).
 
 29/12/2026 · D-F7-01 a D-F7-03 · Pedra via agy · [Mapa opt-in, Lote 6 e dicas SWADE](fase7-lote6-hover-mapa-20261229.md). Implementação local por Codex, aceite visual pendente.
+
+
+- D-F9-20261229 • 29/12/2026 • [Fase 9 — corte aprovado por Pedra, execução local por Codex e limites de validação](fase9-corte-legado-20261229.md).

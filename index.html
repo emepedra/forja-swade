@@ -2572,6 +2572,16 @@ body[data-tema-mesa=true] .pirata-fullscreen-toolbar>#fileActions.mobile-visible
  color:#6b2016;background:#f7ddc9;box-shadow:none
 }
 
+/* Fase 9. Os controles antigos ainda recebem eventos pelo ID. */
+body #fileActions.mobile-visible #toggleGuide[hidden],
+#fileActions :is(#importManual,#campaignRulesButton,#finalizeSheet,#consultarFicha){display:none!important}
+body.criando #fileActions.mobile-visible #toggleGuide:not([hidden]),
+body #fileActions.mobile-visible #exportFG:not([hidden]){display:block!important}
+#fileActions .menu-backup,#fileActions #pdfSheet{grid-column:1/-1}
+#fileActions .menu-backup{border:10px solid transparent;border-image:url('assets-uikit/panel-frame.png') 130 fill / 12px / 0 stretch;padding:2px 6px;color:var(--mp-tinta)}
+#fileActions .menu-backup summary{cursor:pointer;text-align:center;font:bold 15px/44px Georgia,serif}
+#fileActions .menu-backup button{width:100%;min-height:44px;margin:2px 0;background:#fae8c5;color:#352617;border:1px solid #88663c}
+
 /* A faixa acompanha a largura da mesa. As tachas ficam fora dos controles. */
 body[data-tema-mesa=true]:is([data-player-header=true],[data-mobile-header=true]) .pirata-fullscreen-toolbar {
   --tacha:radial-gradient(circle at 42% 35%,#ffebae 5%,#b88b48 30%,#69411e 49%,transparent 60%);
@@ -3087,6 +3097,8 @@ body:not([data-tema=fantasia]) #criacao .trilhas-lateral-naval .trilha-resumo[op
     top:9px;right:9px
   }
 }
+
+#criacao button.forja-portrait-avatar{width:76px;height:76px;padding:0;border-radius:50%;font-size:16px;cursor:pointer}
 
 #criacao .trilhas-naval-layout [hidden]{display:none!important}
 #criacao .trilhas-naval-layout .trilhas-busca{display:flex;gap:4px;align-items:center}
@@ -4827,7 +4839,7 @@ function canSavePortrait(){return !!table&&online&&!view&&!!sync&&info.ready&&(!
   }catch(e){if(t===table&&s===sync&&S.characterId===cid){if(old)S.portrait=old;else delete S.portrait;store();status()}throw e}
  }
  function advancedFiles(){
- const d=el('details',{className:'ficha-arquivos-avancados'});d.append(el('summary',{textContent:'Opções avançadas'}));
+ const d=el('details',{className:'menu-backup'});d.append(el('summary',{textContent:'Backup (JSON / XML)'}));
  for(const [id,label] of [['importSheet','Importar ficha'],['pdfSheet','Salvar ficha em PDF'],['export','Exportar ficha JSON']])d.append(el('button',{textContent:label,onclick:()=>$f(id).click()}));
  d.append(el('button',{textContent:'Baixar XML manual',onclick:xmlFile}));return d
 }
@@ -4864,9 +4876,9 @@ async function deleteCurrent(){
 }
 function installAdvanced(){
  $f('fileActions').append(el('button',{type:'button',id:'apagarFicha',className:'forja-apagar',textContent:'Apagar ficha',onclick:deleteCurrent}));
- const box=$f('fileActions'),d=el('details',{id:'advancedFileActions',className:'ficha-arquivos-avancados'});d.append(el('summary',{textContent:'Opções avançadas'}));
- for(const id of ['importSheet','pdfSheet','export'])if($f(id))d.append($f(id));
- d.append(el('button',{textContent:'Baixar XML',onclick:xmlFile}));box.append(d);const labels={importSheet:'Importar JSON',pdfSheet:'Salvar PDF',export:'Baixar JSON'};for(const [id,label] of Object.entries(labels))if($f(id))$f(id).textContent=label;const primary=$f('exportFG');if(primary){primary.textContent=exportLabel();primary.classList.add('primary');box.before(primary)}
+ const box=$f('fileActions'),d=el('details',{id:'menuBackup',className:'menu-backup'});
+ d.append(el('summary',{textContent:'Backup (JSON / XML)'}));
+ d.append(el('button',{textContent:'Baixar XML',onclick:xmlFile}));d.append($f('export'),$f('importSheet'));box.append(d);const labels={importSheet:'Importar JSON',pdfSheet:'Salvar PDF',export:'Baixar JSON'};for(const [id,label] of Object.entries(labels))if($f(id))$f(id).textContent=label;const primary=$f('exportFG');if(primary){primary.textContent=exportLabel();primary.classList.add('primary');box.before(primary)}
 }
 function dialog(title,...kids){let d=$f('fichaDialog');if(!d){d=el('dialog',{id:'fichaDialog'});d.setAttribute('aria-labelledby','fichaDialogTitle');document.body.append(d)}
  const x=el('button',{textContent:'×',onclick:()=>d.close()});x.setAttribute('aria-label','Fechar');d.replaceChildren(el('div',{className:'dialog-top'},el('h2',{id:'fichaDialogTitle',textContent:title}),x),...kids);if(!d.open)d.showModal();return d}
@@ -6042,9 +6054,15 @@ function pickPortrait(){
 }
 function portraitControl(){
  const box=document.createElement('section');box.className='forja-portrait-control';
- const avatar=document.createElement('div');avatar.className='forja-portrait-avatar';const url=portrait(),ref=portraitRef();
- if(url){const img=document.createElement('img');img.src=url;img.alt='Retrato do personagem';avatar.append(img)}else{const p=document.createElement('span');p.textContent=(S.name||'?').trim().slice(0,1).toUpperCase()||'?';p.setAttribute('aria-label','Sem foto visível');avatar.append(p)}
- box.append(avatar);if(!ForjaFicha.viewing()){const b=document.createElement('button');b.type='button';b.className='forja-portrait-button';b.textContent=ref?'Trocar foto':'Adicionar foto';b.disabled=portraitBusy;b.onclick=pickPortrait;box.append(b)}
+ const editable=!ForjaFicha.viewing(),avatar=document.createElement(editable?'button':'div'),url=portrait();
+ avatar.className='forja-portrait-avatar';
+ if(editable){
+  avatar.type='button';avatar.disabled=portraitBusy;avatar.onclick=pickPortrait;
+  avatar.setAttribute('aria-label',portraitRef()?'Trocar foto':'Adicionar foto');
+ }
+ if(url){const img=document.createElement('img');img.src=url;img.alt='Retrato do personagem';avatar.append(img)}
+ else avatar.textContent=editable?'+ Foto':'Sem foto';
+ box.append(avatar);
  const status=document.createElement('p');status.className='forja-portrait-status';status.setAttribute('role','status');status.textContent=portraitStatus();box.append(status);return box
 }
 function photo(url,kind,id=''){let safe=imageURL(url);return '<div class="naval-photo '+(kind==='ship'?'':'naval-avatar')+'">'+(safe?'<img alt="Retrato" src="'+escN(safe)+'">':'<span>'+(kind==='ship'?'Imagem do navio':'Retrato')+'</span>')+'</div>'+((kind!=='player'||id===store.uid)?'<button class="naval-photo-button" data-naval-picture="'+kind+'" data-id="'+escN(id)+'">'+(safe?'Trocar imagem':'Enviar imagem')+'</button>':'')}
@@ -6608,6 +6626,7 @@ function render(){
  if(shown&&last?.phase==='creation'&&S.phase==='play'&&last.id===S.characterId)ready=S.characterId;
  if(ready&&(ready!==S.characterId||S.phase!=='play'))ready=null;
  last={phase:S.phase,id:S.characterId};
+ $('toggleGuide').hidden=S.phase==='play';
  const on=active();$('abrirCriacao').hidden=on||S.phase==='play'||!!ForjaFicha.viewing();
  $('voltarCriacaoBar').hidden=on||S.phase!=='creation'||!!ForjaFicha.viewing();
  if(returnSpot&&returnSpot.id!==S.characterId)returnSpot=null;
@@ -6808,7 +6827,7 @@ function drawReady(){
  part('passos').replaceChildren();part('saldo').replaceChildren();
  part('corpo').replaceChildren(make('div',{className:'criacao-largura criacao-pronto'},make('h2',{textContent:'Personagem pronto'+(S.name?': '+S.name:''),tabIndex:-1}),make('p',{className:'criacao-ajuda',textContent:'Envie a ficha ao Fantasy Grounds pela ponte do mestre. Você também pode abrir sua ficha e enviar mais tarde.'}),
   button('exportar',ForjaFicha.exportLabel(),()=>ForjaFicha.exportFG(),{className:'primary criacao-inteiro'}),stats()));
- part('rodape').replaceChildren(make('span'),button('ficha','Abrir a ficha',()=>{ready=null;render();renderGraph();fit()}));
+ part('rodape').replaceChildren(make('span'),button('ficha','Abrir a ficha',()=>{ready=null;render();window.ForjaEmJogo.render();renderGraph();fit()}));
 }
 function refreshUnlocks(){
  render();
@@ -7004,12 +7023,7 @@ function mount(){
  observer=new MutationObserver(schedule);observer.observe(d,{childList:true,subtree:true,characterData:true,attributes:true});
  observer.observe(document.body,{attributes:true,attributeFilter:['class','data-tema']});
  observer.observe(account,{childList:true,subtree:true});
- const consult=button('Consultar ficha',()=>{
-  consulta=true;render();
-  shell.querySelector('[data-p4="consulta"]')?.focus();
- });
- consult.id='consultarFicha';consult.hidden=true;
- $('fileActions')?.append(consult);
+
  const media=matchMedia('(max-width:790px)');media.addEventListener?.('change',ev=>{mobile=ev.matches;tab=chooseDefault();signature='';schedule()});return true;
 }
 function catalog(ids,map){return [...new Set(ids)].map(id=>map[id]?.name||id)}
@@ -7167,7 +7181,6 @@ function draw(s){
 function render(){
  if(!mount())return;const on=S.phase==='play'&&!window.ForjaCriacao?.active()&&!ForjaFicha.viewing();
  const b=document.body;if(b.classList.contains('forja-em-jogo')!==on)b.classList.toggle('forja-em-jogo',on);shell.hidden=!on;
- const consult=$('consultarFicha');if(consult)consult.hidden=!on||b.classList.contains('naval-active');
  if(!on){consulta=false;signature='';identity=null;tab=chooseDefault();if(account.children.length||extras.children.length)document.querySelector('#sheetPanel .sheet-heading')?.after(...account.children,...extras.children);return}
  if(identity!==S.characterId){identity=S.characterId;consulta=false;signature='';tab=chooseDefault();surface.replaceChildren()}
  const info=$('fichaConta'),extra=$('fichaExtras');if(info&&info.parentElement!==account)account.append(info);if(extra&&extra.parentElement!==extras)extras.append(extra);
@@ -7429,18 +7442,14 @@ function mount(){
  function populate(){
   for(const key of ['mobileHeader','playerHeader'])delete doc.body.dataset[key];
   doc.body.dataset[media.matches?'mobileHeader':'playerHeader']='true';
-  const items=[exit,sections[0],'glossaryButton','toggleGuide','campaignRulesButton','importManual',
-   sections[1],'consultarFicha','exportFG','abrirCriacao','finalizeSheet','forjaLevelUp','fichasDaMesa','importSheet','export','pdfSheet',
-   ...menu.querySelectorAll('#advancedFileActions button'),sections[2],'pirataFullscreen','appUpdateButton',
+  const items=[exit,sections[0],'glossaryButton','toggleGuide',
+   sections[1],'exportFG','pdfSheet','menuBackup','abrirCriacao','forjaLevelUp','fichasDaMesa',
+   sections[2],'pirataFullscreen','appUpdateButton',
    'piratePasswordButton','pirateAccessButton','reset','apagarFicha','pirateSignOut'];
-  // XML não tem id. Conservar o próprio botão quando já saiu de details.
-  const xml=menu.querySelector('button[data-menu-xml]');
-  if(xml)items.splice(items.indexOf(sections[2]),0,xml);
   let prev=null;
   for(const item of items){
    const node=typeof item==='string'?get(item):item;
    if(!node)continue;
-   if(!node.id&&node.tagName==='BUTTON')node.dataset.menuXml='';
    const next=prev?prev.nextElementSibling:menu.firstElementChild;
    if(node!==next)menu.insertBefore(node,next);
    prev=node;
