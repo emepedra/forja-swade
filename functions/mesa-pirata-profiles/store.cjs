@@ -4,15 +4,23 @@ const HASH=/^[a-f0-9]{64}$/;
 const empty=()=>({directory:{},records:{},names:{}});
 function state(raw){return {...empty(),...(raw||{})}}
 function createStore({read,cas,finalize,renameGrant,sign,verifyIdentity}){
- async function transaction(f){
-  for(let i=0;i<4;i++){
+ let tail=Promise.resolve();
+ function serialized(fn){
+  const next=tail.then(fn,fn);
+  tail=next.catch(()=>{});
+  return next;
+ }
+ async function transactionUnlocked(f){
+  for(let i=0;i<16;i++){
    const {value,etag}=await read('profileAuth',true);
    if(!etag)throw Error('missing_etag');
    const s=state(value),result=f(s);if(!result.write)return result.value;
    if(await cas('profileAuth',etag,result.write))return result.value;
+   if(i<15)await new Promise(r=>setTimeout(r,Math.min(120,15*(i+1))+Math.floor(Math.random()*25)));
   }
   throw Error('profile contention');
  }
+ const transaction=f=>serialized(()=>transactionUnlocked(f));
  const readRecord=id=>C.UID.test(id)?read('profileAuth/records/'+id).then(x=>x.value):null;
  const readGrant=id=>C.UID.test(id)?read('access/'+id).then(x=>x.value):null;
  return {
@@ -28,38 +36,40 @@ function createStore({read,cas,finalize,renameGrant,sign,verifyIdentity}){
   },
   async createPlayerAtomic({name,key,uid}){
    if(!C.UID.test(uid)||!HASH.test(key)||C.nameInput(name)?.key!==key)throw Error('invalid profile');
-   let orphanId=null;
-   const peek=await read('profileAuth').then(x=>state(x.value));
-   const pre=peek.names[key];
-   if(pre&&!peek.directory[pre]&&peek.records[pre]?.pendingGrant!==true&&!await readGrant(pre))orphanId=pre;
-   const result=await transaction(s=>{
-    const existing=s.names[key];
-    if(existing){
-     if(existing===orphanId&&!s.directory[existing]&&s.records[existing]?.pendingGrant!==true){
-      delete s.records[existing];
-      for(const x of Object.keys(s.names))if(s.names[x]===existing)delete s.names[x];
-     }else{
-      return {value:{existing,pending:s.records[existing]?.pendingGrant===true}};
+   return serialized(async()=>{
+    let orphanId=null;
+    const peek=await read('profileAuth').then(x=>state(x.value));
+    const pre=peek.names[key];
+    if(pre&&!peek.directory[pre]&&peek.records[pre]?.pendingGrant!==true&&!await readGrant(pre))orphanId=pre;
+    const result=await transactionUnlocked(s=>{
+     const existing=s.names[key];
+     if(existing){
+      if(existing===orphanId&&!s.directory[existing]&&s.records[existing]?.pendingGrant!==true){
+       delete s.records[existing];
+       for(const x of Object.keys(s.names))if(s.names[x]===existing)delete s.names[x];
+      }else{
+       return {value:{existing,pending:s.records[existing]?.pendingGrant===true}};
+      }
      }
+     if(s.records[uid]||s.directory[uid])throw Error('duplicate uid');
+     s.records[uid]={uid,role:'player',active:false,pendingGrant:true};
+     s.directory[uid]={name,active:false};s.names[key]=uid;
+     return {write:s,value:{created:uid,pending:true}};
+    });
+    const id=result.created||result.existing;
+    if(result.pending){
+     // Atomic PATCH: mark both records active and create player-only grant.
+     // If concurrent creation has already finalized, verify current grant; never recreate an active revoked grant.
+     const before=await readRecord(id);
+     if(before?.pendingGrant===true){
+      try{await finalize(id)}catch{
+       if(!C.allowedPlayer(await readRecord(id),await readGrant(id),id))throw Error('profile finalize failed');
+      }
+     }
+     if(!C.allowedPlayer(await readRecord(id),await readGrant(id),id))throw Error('profile finalize failed');
     }
-    if(s.records[uid]||s.directory[uid])throw Error('duplicate uid');
-    s.records[uid]={uid,role:'player',active:false,pendingGrant:true};
-    s.directory[uid]={name,active:false};s.names[key]=uid;
-    return {write:s,value:{created:uid,pending:true}};
+    return result.created?{created:result.created}:{existing:result.existing};
    });
-   const id=result.created||result.existing;
-   if(result.pending){
-    // Atomic PATCH: mark both records active and create player-only grant.
-    // If concurrent creation has already finalized, verify current grant; never recreate an active revoked grant.
-    const before=await readRecord(id);
-    if(before?.pendingGrant===true){
-     try{await finalize(id)}catch{
-      if(!C.allowedPlayer(await readRecord(id),await readGrant(id),id))throw Error('profile finalize failed');
-     }
-    }
-    if(!C.allowedPlayer(await readRecord(id),await readGrant(id),id))throw Error('profile finalize failed');
-   }
-   return result.created?{created:result.created}:{existing:result.existing};
   },
   async setPasswordCAS(uid,old,next){
    if(!C.UID.test(uid))return false;
