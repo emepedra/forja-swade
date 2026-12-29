@@ -22,18 +22,18 @@ body.pirate-auth-locked > #pirateLogin:not([hidden]) .pirate-login-card{
  padding:clamp(24px,4vw,36px);border:0;border-radius:0;
  border-image:url('assets-uikit/panel-frame.png') 130 fill / 18px / 0 stretch;
  background:#f5e6c7!important;box-shadow:none;filter:drop-shadow(0 8px 16px #20120680);
- font-family:"EB Garamond",Georgia,serif
+ font-family:'Source Serif 4',Georgia,serif
 }
-#pirateLogin .pirate-login-card :is(h1,h2,h3){font-family:Cinzel,Georgia,serif}
+#pirateLogin .pirate-login-card :is(h1,h2,h3){font-family:Almendra,Georgia,serif}
 #pirateLogin #pirateLoginActions .room-access-gate button{
- font-family:"EB Garamond",Georgia,serif;font-size:17px;
+ font-family:'Source Serif 4',Georgia,serif;font-size:17px;
  background:transparent url('assets-uikit/btn-parchment.png') center/100% 100% no-repeat;
  border:0;color:#352311
 }
 .room-role-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 #pirateLogin #pirateLoginActions .room-role-switch button[aria-pressed]{
  min-width:0;min-height:54px;padding:8px 6px;
- font:700 clamp(13px,3.6vw,16px)/1.2 Cinzel,Georgia,serif;
+ font:700 clamp(13px,3.6vw,16px)/1.2 Almendra,Georgia,serif;
  background:transparent url('assets-uikit/btn-parchment.png') center/100% 100% no-repeat!important;
  border:0!important;color:#352311!important;box-shadow:none
 }

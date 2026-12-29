@@ -62,14 +62,14 @@ body[data-tema-mesa=true] .pirata-fullscreen-toolbar>#fileActions.mobile-visible
  z-index:87;overscroll-behavior:contain;overflow:auto
 }
 body[data-tema-mesa=true] #fileActions.mobile-visible[aria-label=Menu][role=region]::before{
- grid-area:1/1/2/2;font:700 20px/1.2 Cinzel,Georgia,serif;text-align:left;content:"Menu"
+ grid-area:1/1/2/2;font:700 20px/1.2 Almendra,Georgia,serif;text-align:left;content:"Menu"
 }
 body[data-tema-mesa=true] .pirata-fullscreen-toolbar>#fileActions.mobile-visible[aria-label=Menu][role=region]>button#menuClose{
- width:auto;min-width:90px;font:700 16px/1.2 "EB Garamond",Georgia,serif;color:#fff5df;background:#153e40
+ width:auto;min-width:90px;font:700 16px/1.2 'Source Serif 4',Georgia,serif;color:#fff5df;background:#153e40
 }
 body[data-tema-mesa=true] #fileActions.mobile-visible[aria-label=Menu] #menuClose::after{content:none}
 body[data-tema-mesa=true] #fileActions.mobile-visible[aria-label=Menu][role=region]>h3{
- font-family:Cinzel,Georgia,serif
+ font-family:Almendra,Georgia,serif
 }
 body[data-tema-mesa=true] .pirata-fullscreen-toolbar>#fileActions.mobile-visible[aria-label=Menu][role=region]>button:is(#reset,#apagarFicha,#pirateSignOut){
  grid-column:1/-1;min-height:44px;border:1px solid #913e2d;

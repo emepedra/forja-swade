@@ -1,7 +1,7 @@
 /* Histórico. A moldura é desenhada sobre o espaço interno do painel. */
 body[data-tema-mesa=true]:not([data-tema=fantasia]){
-  --uikit-title:'Cinzel',Georgia,serif;
-  --uikit-body:'EB Garamond',Georgia,serif;
+  --uikit-title:'Almendra',Georgia,serif;
+  --uikit-body:'Source Serif 4',Georgia,serif;
   --uikit-deck:url('assets-uikit/bg-conves-solar-cordas.png');
   background:#bc9463 var(--uikit-deck) center/cover fixed;
 }

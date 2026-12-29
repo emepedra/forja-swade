@@ -47,7 +47,7 @@ body.naval-active #navalPanel .naval-stack .naval-overview .naval-structure{grid
 }
 body.naval-active[data-tema-mesa=true]:not([data-tema=fantasia]) #navalPanel:not([hidden]){
   background:#c9a775 url('assets-uikit/bg-conves-solar-cordas.png') center/cover;
-  font-family:'EB Garamond',Georgia,serif;
+  font-family:'Source Serif 4',Georgia,serif;
 }
 body.naval-active:not([data-tema=fantasia]) #navalPanel .naval-wrap .naval-card{
   background:transparent!important;border:2px solid transparent;border-radius:0;
@@ -59,7 +59,7 @@ body.naval-active:not([data-tema=fantasia]) #navalPanel .naval-wrap>.naval-banne
   border-image:url('assets-uikit/bar-frame.png') 96 120 fill / 12px 16px / 0 stretch;
 }
 body.naval-active:not([data-tema=fantasia]) #navalPanel .naval-banner :is(h2,.naval-notice,.naval-muted,.naval-ship-type){color:#302217;text-shadow:none}
-body.naval-active:not([data-tema=fantasia]) #navalPanel .naval-wrap :is(h2,h3,dt){font-family:Cinzel,Georgia,serif}
+body.naval-active:not([data-tema=fantasia]) #navalPanel .naval-wrap :is(h2,h3,dt){font-family:Almendra,Georgia,serif}
 body.naval-active:not([data-tema=fantasia]) #navalPanel .naval-summary dd{color:#06464d}
 body.naval-active:not([data-tema=fantasia]):has(#navalPanel:not([hidden])) .app-tabs #tabNavios[aria-selected=true]{
   background:transparent url('assets-uikit/tab-teal-caret.png') center/100% 100% no-repeat!important;

@@ -28,7 +28,7 @@ body:is([data-tema-mesa=true],[data-tema=fantasia]) #criacao .trilhas-naval-layo
 }
 body:is([data-tema-mesa=true],[data-tema=fantasia]) #criacao .trilha-no[data-estado=escolhida]{--ink-card:#fff2cf}
 body:is([data-tema-mesa=true],[data-tema=fantasia]) #criacao .trilha-no[data-estado=escolhida] .trilha-nome :is(strong,.trilha-estado,.trilha-origem){text-shadow:0 1px 2px rgba(0,0,0,.6)!important}
-body:is([data-tema-mesa=true],[data-tema=fantasia]) #criacao .trilha-no strong{font-family:'Cinzel',Georgia,serif}
+body:is([data-tema-mesa=true],[data-tema=fantasia]) #criacao .trilha-no strong{font-family:'Almendra',Georgia,serif}
 body:is([data-tema-mesa=true],[data-tema=fantasia]) #criacao .trilhas-naval-layout .trilha-no[data-estado=disponivel]{--card:url('assets-uikit/card-available.png')}
 body:is([data-tema-mesa=true],[data-tema=fantasia]) #criacao .trilhas-naval-layout .trilha-medalha{background:none!important;border:none;box-shadow:none}
 body:is([data-tema-mesa=true],[data-tema=fantasia]) #criacao .trilhas-naval-layout .trilha-ribbon{

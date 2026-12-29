@@ -12,8 +12,8 @@ body[data-tema=fantasia]{
 body:is([data-tema-mesa=true],[data-tema=fantasia]) :is(dialog,#guideDrawer,.guide-drawer,#criacao:not(:has(.trilhas-naval-layout))){
   color-scheme:light;
   color:#2a1b0e;
-  font-family:'EB Garamond',Georgia,serif;
-  & :is(h1,h2,h3,h4,legend){font-family:'Cinzel',Georgia,serif;color:#432913}
+  font-family:'Source Serif 4',Georgia,serif;
+  & :is(h1,h2,h3,h4,legend){font-family:'Almendra',Georgia,serif;color:#432913}
   /* O tema antigo encadeia exclusões por ID em :not(). */
   & :is(input:not([type=checkbox],[type=radio],[type=range],[type=color]),textarea,select){
     background-color:#faf2df!important;color:#2a1b0e!important;border:0!important;box-shadow:inset 0 0 0 1.5px #70482073;
@@ -87,7 +87,7 @@ body #guideShell #guideDrawer:not([hidden]){
 body #guideDrawer #guidePanel ol.steps{align-items:stretch}
 body #guideDrawer #guidePanel ol.steps li{display:flex;flex-direction:column}
 body #guideDrawer #guidePanel ol.steps li button{margin-top:auto}
-body #glossaryDialog #glossaryTitle{font-family:Cinzel,serif;text-transform:uppercase}
+body #glossaryDialog #glossaryTitle{font-family:Almendra,serif;text-transform:uppercase}
 body #glossaryDialog :is(#glossarySearch,#glossaryCategory,#glossaryList .glossary-item){
  border:0!important;border-radius:6px!important;box-shadow:inset 0 0 0 1.5px #70482073!important;
  background-color:#faf2df;min-width:0
