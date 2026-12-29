@@ -21,8 +21,9 @@ test('estado e penalidade do cartão',()=>{
  a.equal(G.penalty(R,card(4,{fatigue:1,distracted:1,bound:1},5)),6);
 });
 test('navio usa os provisórios só onde falta resposta',()=>{
- const s=M.initial('nau'),d=G.ship(M,P,s,{u:{wealth:6}});a.deepEqual([d.cp,d.em,d.base],[3,6,10000]);a.deepEqual(d.guess,{cp:true,base:true,em:true,crew:false});
- a.equal(G.ship(M,P,s,{}).cp,0,'sem ninguém');const mine=G.ship(M,P,{...s,minOperational:5,baseValue:500,emOverride:3,commonCrew:4},{});a.deepEqual([mine.cp,mine.em,mine.base,mine.guess.cp,mine.guess.base,mine.guess.em],[0,3,500,false,false,false]);
+ const s=M.initial('nau'),d=G.ship(M,P,{...s,commonCrew:1},{u:{wealth:6}});a.deepEqual([d.cp,d.em,d.base],[3,6,10000]);a.deepEqual(d.guess,{cp:false,base:true,em:true,crew:false});
+ a.equal(G.ship(M,P,s,{u:{wealth:6}}).cp,0,'oficiais nao contam na tripulacao');
+ const mine=G.ship(M,P,{...s,baseValue:500,emOverride:3,commonCrew:0},{});a.deepEqual([mine.cp,mine.em,mine.base,mine.guess.cp,mine.guess.base,mine.guess.em],[0,3,500,false,false,false]);
  a.equal(G.ship(M,P,{...s,commonCrew:40},{}).cp,6);a.equal(G.ship(M,P,M.initial(),{}),null);a.equal(G.ship(M,P,{...M.initial('brig'),morale:0,commonCrew:12},{}).cp,0);
  for(const [id,n] of Object.entries(P.N4.valor))a.equal(M.shipMap[id].maxCrew,n);
 });
