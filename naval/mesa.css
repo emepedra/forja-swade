@@ -1,0 +1,477 @@
+/* Painel do mestre */
+/* A criação guiada força o workspace a ficar visível. Nas outras abas ele precisa sair. */
+body.naval-active>main#personagemWorkspace{display:none!important}
+#mestrePanel{flex:1 1 auto;overflow:auto;min-height:0;overscroll-behavior:contain;--ms-deep:var(--mp-sombra);--ms-panel:#111e29}#mestrePanel[hidden]{display:none!important}
+#mestrePanel *,#mestreJanela *{box-sizing:border-box;min-width:0}
+:is(#mestrePanel,#mestreJanela) :is(p,ul,h1,h2,h3){margin:0}#mestrePanel ul{padding:0;list-style:none}
+:is(#mestrePanel,#mestreJanela,#mestreAviso) button{min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:#172733;color:var(--ink);font-size:15px;font-weight:600;touch-action:manipulation}
+:is(#mestrePanel,#mestreJanela) button:hover:enabled{border-color:var(--gold)}:is(#mestrePanel,#mestreJanela) button:disabled{opacity:.4;cursor:default}
+:is(#mestrePanel,#mestreJanela,#mestreAviso) :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+:is(#mestrePanel,#mestreJanela) button.ms-main{background:var(--gold);color:#17120a;border-color:var(--gold)}
+#mestrePanel svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:is(#mestrePanel,#mestreJanela) small,.ms-sub{font-size:14px;color:var(--muted)}#mestrePanel .ms-nota{margin-bottom:12px}
+.ms-wrap{max-width:1500px;margin:auto;padding:0 14px 90px;font-size:16px;line-height:1.45}
+.ms-cabeca{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:14px 0 12px}.ms-cabeca h1{font:700 25px/1.1 Georgia,serif;color:var(--gold)}
+.ms-abas{display:flex;gap:8px}#mestrePanel .ms-abas [aria-selected=true]{color:var(--gold);border-color:var(--gold);background:#1d2f3b}
+.ms-fg{display:flex;align-items:center;gap:7px;font-size:14px;color:var(--muted);margin-left:auto}.ms-fg::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}.ms-fg.on{color:var(--green)}
+.ms-acoes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+#mestrePanel .ms-acoes button{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}#mestrePanel .ms-acoes svg{width:21px;height:21px}
+.ms-card{background:var(--ms-panel);border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column}.ms-card.aberto{border-color:var(--gold)}
+#mestrePanel button.ms-topo{border-radius:12px;width:100%;text-align:left;font-weight:400;padding:12px;display:block}
+.ms-navio{margin-bottom:12px}#mestrePanel .ms-navio .ms-topo{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px}
+.ms-navio .ms-nome{flex:1 1 210px;display:flex;align-items:center;gap:10px}#mestrePanel .ms-navio .ms-nome svg{width:34px;height:34px;color:var(--gold);stroke-width:1.6}
+.ms-nome strong{display:block;font:700 18px/1.2 Georgia,serif;color:var(--ink);overflow-wrap:anywhere}.ms-nome small{display:block;overflow-wrap:anywhere}
+.ms-med{display:grid;gap:5px;font-size:14px;color:var(--muted)}.ms-med b{color:var(--ink);font-size:16px}
+.ms-meds{display:grid;grid-template-columns:repeat(4,auto);gap:10px 24px;flex:1 1 440px;justify-content:space-between}
+.ms-mesa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#mestrePanel .ms-pc .ms-topo{display:grid;justify-items:center;text-align:center;flex:1;align-content:start}.ms-pc.aberto{grid-column:1/-1}
+.ms-av{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;border:3px solid var(--green);background:var(--ms-deep);font:700 19px Georgia,serif;color:var(--ink);overflow:hidden}.ms-av img{width:100%;height:100%;object-fit:cover}
+.ruim .ms-av{border-color:var(--red)}.alerta .ms-av{border-color:var(--gold)}.fora .ms-av{border-color:#64747e;color:var(--muted)}.fora .ms-av img{filter:grayscale(1)}
+.ms-selo{font-size:14px;font-weight:700;padding:2px 10px;border-radius:99px;background:#163a30;color:#a5ebcb}.ruim .ms-selo{background:#51262c;color:#ffc4c8}.alerta .ms-selo{background:#4a3a1c;color:#ffdca4}.fora .ms-selo{background:#36434c;color:#dfe5e9}
+.ms-so{display:contents}.ms-pips{display:flex;gap:5px;width:100%;max-width:150px}.ms-pips i{flex:1;min-width:4px;height:10px;border-radius:3px;background:#263a47;border:1px solid #3e5768}.ms-pips i.on{background:var(--red);border-color:var(--red)}.ms-pips i.bom{background:var(--green);border-color:var(--green)}
+.ms-rec{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 12px;font-size:14px;color:var(--muted)}.ms-rec span{display:flex;align-items:center;gap:5px}.ms-rec b{color:var(--ink);font-size:16px}.ms-rec .ms-bene{color:var(--gold)}
+.ms-conds{font-size:14px;color:#ffc4c8;line-height:1.3}
+.ms-mais{padding:0 12px 12px;display:grid;gap:12px}.ms-passos{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:0 22px}
+.ms-passo{display:grid;grid-template-columns:minmax(0,1fr) 44px 58px 44px;align-items:center;gap:6px;padding:6px 0;border-top:1px solid var(--line);color:var(--ink)}#mestrePanel .ms-passo button{padding:0;font-size:21px}.ms-passo output{text-align:center;font-weight:700;font-size:18px}
+.ms-chips{display:flex;flex-wrap:wrap;gap:7px}#mestrePanel .ms-chips button{border-radius:99px;font-weight:500;padding:6px 14px}#mestrePanel .ms-chips [aria-pressed=true]{font-weight:700}
+.ms-fatos{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;color:var(--muted)}.ms-fatos b{color:var(--ink)}
+.ms-bots{display:flex;flex-wrap:wrap;gap:8px}.ms-bots button{flex:1 1 130px}
+.ms-prov{display:inline-block;font-size:13px;font-weight:600;color:#ffdca4;border:1px dashed #a98545;border-radius:5px;padding:0 6px;white-space:nowrap}
+#mestrePanel h3{font-size:16px;color:var(--gold);margin-bottom:6px;text-transform:none;letter-spacing:0}.ms-duas{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px 24px}.ms-duas li{padding:7px 0;border-top:1px solid var(--line);font-size:15px;color:var(--ink)}
+.ms-prep{display:grid;gap:12px;margin-bottom:12px}.ms-cena{padding:14px;gap:12px}.ms-cena h2{font:700 21px Georgia,serif;color:var(--ink);overflow-wrap:anywhere}.ms-cab{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.ms-cab h2{flex:1 1 200px}
+.ms-libera{flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:12px 14px;margin-bottom:12px}.ms-libera>div{flex:1 1 200px}.ms-libera :is(strong,small){display:block}.ms-libera strong{color:var(--ink)}
+.ms-npc{display:grid;grid-template-columns:28px minmax(0,1fr) auto auto;gap:4px 10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}.ms-npc label{display:contents;cursor:pointer}.ms-npc>:last-child{grid-column:4}
+:is(#mestrePanel,#mestreJanela) :is(input[type=checkbox],input[type=radio]){width:22px;height:22px;min-height:0;margin:0;padding:0}
+.ms-npc strong{font-size:16px;color:var(--ink);overflow-wrap:anywhere}.ms-npc small{display:block;overflow-wrap:anywhere}.ms-tag{font-size:14px;color:var(--muted);text-align:right}.ms-tag.fila{color:var(--gold)}
+.ms-campo{display:grid;gap:4px;font-size:14px;color:var(--muted);margin:0}
+:is(#mestrePanel,#mestreJanela) :is(input[type=text],input[type=number],select,textarea){width:100%;margin:0;background:var(--mp-sombra);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:16px;line-height:1.4;font-family:inherit;min-height:44px}#mestrePanel textarea{min-height:84px;resize:vertical}
+#mestreJanela{width:min(560px,100%);max-height:92dvh;overflow:auto;background:#111e29;color:var(--ink);font-size:16px;line-height:1.45}#mestreJanela::backdrop{background:#000b}
+#mestreJanela form{display:grid;gap:14px}#mestreJanela h2{font:700 23px Georgia,serif;overflow-wrap:anywhere}#mestreJanela [role=alert]:empty{display:none}
+.ms-opc{display:grid;gap:7px}.ms-opc label{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;align-items:center;min-height:44px;margin:0;padding:8px 12px;border:1px solid var(--line);border-radius:8px;cursor:pointer;color:var(--ink);font-size:16px}.ms-opc label:has(:checked){border-color:var(--gold);background:#1d2f3b}
+.ms-dois{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ms-cinco{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}#mestreJanela .ms-cinco select{padding:8px 2px}
+#mestreAviso{position:fixed;z-index:60;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:calc(100vw - 28px);border-radius:10px;padding:6px 8px 6px 16px;min-height:56px;display:flex;align-items:center;gap:12px;font-size:15px}#mestreAviso[hidden]{display:none}
+@media(max-width:620px){#mestreJanela{margin:auto 0 0;border-radius:16px 16px 0 0}.ms-meds{grid-template-columns:repeat(2,minmax(0,1fr))}.ms-abas{order:3;width:100%}.ms-abas button{flex:1}}
+@media(max-width:480px){.ms-dois{grid-template-columns:1fr}.ms-cinco{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:700px){.ms-acoes{grid-template-columns:repeat(6,minmax(0,1fr))}#mestrePanel .ms-acoes button{flex-direction:row;gap:8px;min-height:48px;font-size:15px}.ms-mesa{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1100px){.ms-mesa{display:flex;align-items:stretch}.ms-pc{flex:1}.ms-pc.aberto{flex:2.6}#mestrePanel .ms-pc .ms-topo{flex:none}.ms-prep{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
+
+.ms-fg-ajuda{flex-basis:100%;margin:0}
+
+/* Estado da fila de NPCs e erro de operação ficam na área do Mestre. */
+#mestrePanel .ms-npc{grid-template-columns:minmax(0,1fr) minmax(100px,.9fr) auto;align-items:start;gap:.6rem}
+#mestrePanel .ms-npc>label{display:flex;align-items:flex-start;gap:.4rem;min-width:0}
+#mestrePanel .ms-npc>label>span,#mestrePanel .ms-npc-state{min-width:0;overflow-wrap:anywhere}
+#mestrePanel .ms-npc-state{display:grid;gap:.25rem;align-content:start}
+#mestrePanel .ms-npc-state .ms-tag{text-align:left;font-weight:700;line-height:1.35;white-space:normal;overflow-wrap:anywhere;color:#3e3428}
+#mestrePanel .ms-npc-state .ms-tag.fila{color:#75480c}
+#mestrePanel .ms-npc-state .ms-tag.ms-queue-alert{color:#8a2424}
+#mestrePanel .ms-npc-detail{font-size:.82rem;color:#443325;line-height:1.4}
+#mestrePanel .ms-npc-actions{grid-column:auto;display:flex;flex-direction:column;gap:.35rem;min-width:0}
+#mestrePanel .ms-npc-actions button{min-height:44px;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+#mestrePanel .ms-feedback{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.75rem;border:1px solid #8a2424;border-radius:6px;background:#fff3e8;color:#6d2020;overflow-wrap:anywhere}
+#mestrePanel .ms-feedback p{margin:0;min-width:0}
+#mestrePanel .ms-feedback button{min-height:44px;flex:none}
+@media(max-width:650px){#mestrePanel .ms-npc{grid-template-columns:minmax(0,1fr)}#mestrePanel .ms-npc-actions{grid-column:1;flex-wrap:wrap;flex-direction:row}#mestrePanel .ms-feedback{align-items:flex-start;flex-direction:column}}
+#mestreRetorno{flex:none;display:flex;justify-content:flex-start;align-items:center;padding:.35rem max(.75rem,env(safe-area-inset-left));background:#f3e4c6;border-bottom:1px solid #987041}
+#mestreRetorno[hidden],body.naval-active #mestreRetorno{display:none!important}
+#mestreRetorno button{min-height:44px;max-width:100%;white-space:normal;overflow-wrap:anywhere;color:#332314;background:#f9edda;border:1px solid #8a6233}
+.ms-unlocks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:8px;margin:16px 0}
+.ms-unlocks h2{grid-column:1/-1;font-size:1.15rem;margin:0}
+.ms-unlocks .ms-libera{margin:0;flex-wrap:nowrap}
+.ms-unlocks .ms-libera>div{min-width:0}
+.ms-unlocks button[role=switch]{min-width:68px;min-height:44px;border-radius:24px}
+.ms-unlocks button[aria-checked=true]{background:#155e4b;color:white;border-color:#57ba98}
+
+/* P4 — a interface em jogo substitui apenas o corpo do personagem finalizado. */
+body.forja-em-jogo:not(.naval-active) #personagemWorkspace{display:block!important;overflow:auto;min-height:0}
+body.forja-em-jogo #personagemWorkspace>:is(#sheetPanel,#sheetGrip,.workspace),
+body.forja-em-jogo header :is(.header-character,.header-rank,#toggleGuide,#finalizeSheet,#forjaLevelUp){display:none!important}
+#emJogo[hidden],body.naval-active #emJogo{display:none!important}
+#emJogo{margin:0 auto;box-sizing:border-box;color:inherit;overflow-wrap:anywhere}
+#emJogo .ej-hero{flex-wrap:wrap}
+#emJogo .ej-avatar{inline-size:3.6rem;block-size:3.6rem}
+#emJogo .ej-hero :is(h2,p){margin:.2rem 0}
+#emJogo .ej-card{border:1px solid currentColor;border-radius:.7rem}
+#emJogo .ej-card h3{margin:0 0 .8rem}
+#emJogo .ej-row{display:flex;align-items:center;gap:.35rem;margin-block:.35rem}
+#emJogo .ej-row span{flex:1}
+#emJogo button,#emJogo summary{min-height:44px;min-width:44px}
+#emJogo summary{cursor:pointer;padding:.6rem 0}
+#emJogo .ej-flags{display:flex;flex-wrap:wrap;gap:.35rem}
+#emJogo .ej-flags [aria-pressed=true]{outline:2px solid currentColor;font-weight:bold}
+#emJogo dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(6rem,1fr));gap:.7rem;margin:0}
+#emJogo dd{margin:0;font-weight:bold}
+#emJogo .ej-consulta{grid-column:1/-1}
+@media print{#emJogo button{display:none}}
+
+body.forja-em-jogo :is(#mobileSheet,#guideDrawer){display:none!important}
+
+.pirata-fullscreen-toolbar{display:flex;flex:none;align-items:stretch;gap:0;background:#0d1822;border-bottom:1px solid var(--line)}
+.pirata-fullscreen-toolbar .app-tabs{flex:1;min-width:0;border-bottom:0;flex-wrap:wrap}
+.pirata-fullscreen-button{flex:none;align-self:flex-end;max-width:45%;min-height:44px;margin:4px 10px 4px 0;padding:7px 12px;border-radius:6px;white-space:normal;font-weight:700;font-size:14px;line-height:1.1}
+.pirata-fullscreen-button[hidden]{display:none}
+.pirata-fullscreen-button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+.pirata-fullscreen-help{width:min(420px,calc(100vw - 28px));max-height:calc(100dvh - 24px);overflow:auto;box-sizing:border-box;line-height:1.45}
+.pirata-fullscreen-help a:not([hidden]){display:block;margin:0 0 12px;color:var(--gold);text-decoration:underline}
+.pirata-fullscreen-help button{display:block;width:100%;min-height:44px;margin-top:14px}
+@media(max-width:600px){.pirata-fullscreen-toolbar .app-tabs{flex:1;min-width:0;padding:6px 4px 6px 10px;gap:4px}.pirata-fullscreen-toolbar .pirate-brand{flex-basis:100%;font-size:15px;white-space:normal}.pirata-fullscreen-toolbar .app-tabs button{padding:7px 8px;font-size:14px;min-height:44px}.pirata-fullscreen-button{margin:4px 8px 4px 0;padding:6px 8px;max-width:33%}}
+
+/* Mesa Pirata – tema histórico da área naval. Somente #navalPanel e corpo naval ativo.
+   Originais Gemini são usados inteiros por sprites, sem recompressão ou rasterização da UI. */
+body.naval-active #navalPanel{
+  --naval-paper:#f1e7ce;--naval-ink:#2c2116;--naval-teal:#06464d;--naval-metal:#8d6635;--naval-shadow:#442e1c;
+  --ink:var(--naval-ink);--muted:#5a432d;--line:#947448;--green:#236746;--gold:#72501f;--red:#a12e22;
+  background:linear-gradient(100deg,rgba(55,35,19,.3),rgba(55,35,19,.12)),url("assets-gemini/H01-fundo-tabuas-horizontal.jpg") center/cover fixed;
+  color:var(--naval-ink);padding:20px;font-size:15px;
+}
+body.naval-active #navalPanel .naval-wrap{max-width:1320px;grid-template-columns:minmax(0,1.02fr) minmax(0,1.15fr);gap:18px}
+body.naval-active #navalPanel .naval-stack{gap:18px}
+body.naval-active #navalPanel .naval-banner{
+  border:2px solid #967348;border-radius:11px;padding:12px 18px;background:linear-gradient(110deg,rgba(4,34,40,.92),rgba(8,49,54,.78)),url("assets-gemini/H08-mar-horizonte-16x9.jpg") center 42%/cover;
+  box-shadow:0 4px 9px #3a2b1d88,inset 0 0 0 1px #d3ae6e;color:var(--mp-papel);
+}
+body.naval-active #navalPanel .naval-banner h2{color:var(--mp-papel);font:700 clamp(23px,2vw,30px)/1.2 Georgia,serif;text-shadow:0 2px #24180d;margin-bottom:4px}
+body.naval-active #navalPanel .naval-banner .naval-notice{color:#ffdf9b}
+body.naval-active #navalPanel .naval-status{background:#123f41;color:#f5ebc9;border-color:#c9a86c}
+body.naval-active #navalPanel .naval-status.online{color:#b4f5ca}
+body.naval-active #navalPanel .naval-card{
+  position:relative;padding:16px;border:2px solid #765334;border-radius:12px;background-color:var(--naval-paper);
+  background-image:linear-gradient(90deg,#f5e7cb28,#fff9e52f,#9d713614),url("assets-gemini/H02-papel-caderno-couro-kit.png");
+  background-size:100% 100%,425% 240%;background-position:center,5.8% 12.2%;background-repeat:no-repeat;
+  box-shadow:0 5px 11px #3b291f88,inset 0 0 0 1px #f8ead0;
+}
+body.naval-active #navalPanel .naval-card h3{display:flex;align-items:center;gap:10px;color:#35271a;border-bottom:1px solid #9e794e;font:700 21px/1.25 Georgia,serif;padding:0 0 9px;margin:0 0 12px}
+body.naval-active #navalPanel .naval-card h3::before{
+  content:"";flex:none;width:30px;height:30px;background:url("assets-gemini/H08-navio-1710-modulos-kit.png") no-repeat;
+  background-size:747% 420%;background-position:61% 6%;
+}
+body.naval-active #navalPanel .naval-stack:nth-child(3) .naval-card:nth-child(1) h3::before{background-position:78% 34%}
+body.naval-active #navalPanel .naval-card h4{color:#63461d;font-family:Georgia,serif;font-size:15px}
+body.naval-active #navalPanel .naval-hero{grid-template-columns:minmax(0,1fr);gap:10px}
+body.naval-active #navalPanel .naval-hero > div:first-child{min-width:0}
+body.naval-active #navalPanel .naval-hero .naval-photo{
+  aspect-ratio:16/10;min-height:150px;background:url("assets-gemini/H08-mar-horizonte-16x9.jpg") center/cover no-repeat;
+  border:4px solid #a87c3b;outline:2px solid #5f4228;outline-offset:-5px;border-radius:15% 15% 12% 12%;
+  box-shadow:0 2px 5px #52402b88,inset 0 0 0 1px #eedba0;overflow:hidden;
+}
+body.naval-active #navalPanel .naval-hero .naval-photo:not(:has(img))::before{
+  content:"";position:absolute;bottom:2%;left:50%;height:96%;aspect-ratio:650/690;transform:translateX(-50%);pointer-events:none;
+  background-image:url("assets-gemini/H08-navio-1710-modulos-kit.png");background-repeat:no-repeat;
+  background-size:206.77% 109.57%;background-position:5.76% 53%;clip-path:polygon(0 0,100% 0,100% 77%,77% 77%,77% 100%,0 100%);
+  filter:drop-shadow(2px 5px 2px #172b35aa);
+}
+body.naval-active #navalPanel .naval-hero .naval-photo span{position:absolute;bottom:6px;right:10px;color:#f9edda;background:#2b271dc9;border-radius:4px;padding:3px 7px;font-size:11px}
+body.naval-active #navalPanel .naval-hero .naval-photo img{object-fit:cover;z-index:1}
+body.naval-active #navalPanel .naval-hero input[data-naval-field="name"]{font:700 20px/1.3 Georgia,serif;width:100%;max-width:none}
+body.naval-active #navalPanel input,body.naval-active #navalPanel textarea,body.naval-active #navalPanel select{
+  color:#2c2116;background:#fff9e9;border:1px solid #9e8158;border-radius:6px;box-shadow:inset 0 1px 2px #946b3022;max-width:100%;box-sizing:border-box;
+}
+body.naval-active #navalPanel input::placeholder,body.naval-active #navalPanel textarea::placeholder{color:#5c4a36;opacity:1}
+body.naval-active #navalPanel button{
+  color:#332411;font-weight:700;background:linear-gradient(#fff0d5,#e4cda2);border:1px solid #927245;border-radius:7px;box-shadow:0 1px 2px #6b4b2e55;
+}
+body.naval-active #navalPanel button:not(:disabled):is(:hover,:focus-visible){background:linear-gradient(#ffefd1,#d9b680);outline:2px solid #32606a;outline-offset:1px}
+body.naval-active #navalPanel button.primary,body.naval-active #navalPanel button[aria-pressed=true]{
+  color:#fff5dc;background:linear-gradient(#15515a,#07353c);border-color:#ae8246;box-shadow:inset 0 0 0 1px #e0ac60,0 1px 2px #50412688
+}
+body.naval-active #navalPanel button:disabled{opacity:.56;box-shadow:none}
+body.naval-active #navalPanel .naval-grid{gap:8px}
+body.naval-active #navalPanel .naval-stat{
+  color:#46321b;background:linear-gradient(160deg,#fdf5e5,#edd6ab);border:1px solid #ae8b58;border-radius:8px;padding:9px;box-shadow:inset 0 0 0 1px #fff8e3;
+}
+body.naval-active #navalPanel .naval-stat strong{font:700 22px/1.1 Georgia,serif;color:#302219}
+body.naval-active #navalPanel .naval-stat span{font-weight:600;color:#594426}
+body.naval-active #navalPanel .naval-track i,body.naval-active #navalPanel .naval-ship-track i{border:1px solid #96744b;background:#e0cda7}
+body.naval-active #navalPanel .naval-track i.fill{background:#084751;border-color:#073c44}
+body.naval-active #navalPanel .naval-track i.hurt,body.naval-active #navalPanel .naval-ship-track i.hurt{background:#9c342a;border-color:#6e2118}
+body.naval-active #navalPanel .naval-person,body.naval-active #navalPanel .naval-upgrade{
+  color:#302219;background:linear-gradient(120deg,#fffaec,#eedcba);border:1px solid #a38450;border-radius:7px;box-shadow:inset 0 0 0 1px #fff8e8;
+}
+body.naval-active #navalPanel .naval-upgrade.active{border:2px solid #225c4a}
+body.naval-active #navalPanel .naval-photo.naval-avatar{border:3px double #956637;border-radius:7px;color:#5d4427;background:#e9d8b6;}
+body.naval-active #navalPanel .naval-pill{color:#1d543c;background:#e8ead0}
+body.naval-active #navalPanel .naval-crew-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr))}
+body.naval-active #navalPanel .naval-warning{color:#8f2418}
+body.naval-active #navalPanel .naval-stack:nth-child(3) .naval-card:first-child{border-left:8px double #8b6038}
+body.naval-active #navalPanel .naval-stack:nth-child(2) .naval-card:nth-child(3){border-left:8px double #8b6038}
+body.naval-active #navalPanel .naval-card h3:focus-visible{outline:2px solid #0d4f59}
+@media(max-width:780px){
+ body.naval-active #navalPanel{padding:11px;background-size:auto,auto 100%;background-attachment:scroll}
+ body.naval-active #navalPanel .naval-wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+ body.naval-active #navalPanel .naval-stack{gap:12px}
+ body.naval-active #navalPanel .naval-banner{padding:9px 12px}
+ body.naval-active #navalPanel .naval-card{padding:11px}
+ body.naval-active #navalPanel .naval-card h3{font-size:19px}
+ body.naval-active #navalPanel .naval-hero .naval-photo{aspect-ratio:4/3;background-image:url("assets-gemini/H08-mar-horizonte-9x16.jpg");background-position:center 55%}
+ body.naval-active #navalPanel .naval-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,110px),1fr))}
+ body.naval-active #navalPanel .naval-pair button{min-height:44px;min-width:44px;padding:4px 7px}
+ body.naval-active #navalPanel .naval-photo-button,body.naval-active #navalPanel .naval-roomrow button,body.naval-active #navalPanel .naval-type{min-height:44px}
+ body.naval-active #navalPanel .naval-type-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body.naval-active #navalPanel .naval-crew-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr))}
+}
+/* Variante só quando a futura decisão de tema explicitar a fase fantástica. */
+body.naval-active[data-tema="fantasia"] #navalPanel .naval-hero .naval-photo:not(:has(img)){background:url("assets-gemini/F10-fantasia-navio-mar-16x9.jpg") center/cover}
+body.naval-active[data-tema="fantasia"] #navalPanel .naval-hero .naval-photo:not(:has(img))::before{content:none}
+
+/* Moldura do retrato, recorte visual sobre o original H03. Retratos continuam livres de escolha. */
+body.naval-active #navalPanel .naval-avatar{overflow:hidden;border:0;background-color:#dfcea6}
+body.naval-active #navalPanel .naval-avatar::after{content:"";position:absolute;inset:0;background:url("assets-gemini/H03-molduras-placas-metal-kit.png") no-repeat;background-size:420% 189%;background-position:4.4% 11.8%;pointer-events:none;z-index:2}
+body.naval-active #navalPanel .naval-banner :is(.naval-muted,.naval-warning){color:#f6e4b5}
+body.naval-active #navalPanel .naval-stack:nth-child(2) .naval-card:nth-child(3) h3::before{
+  background-image:url("assets-gemini/H02-papel-caderno-couro-kit.png");background-size:520% 223%;background-position:50.6% 96%;
+}
+body.naval-active #navalPanel button[aria-pressed=true] :is(small,span),body.naval-active #navalPanel button.primary :is(small,span){color:#fff0c8}
+/* UX-NAVIO: hierarquia de sessão, sem alterar a linguagem visual ou controles de outras telas. */
+body.naval-active #navalPanel .naval-wrap{align-items:start}
+body.naval-active #navalPanel .naval-overview{grid-column:1/-1}
+body.naval-active #navalPanel .naval-ship-type{margin:0;color:var(--mp-papel);font-size:14px;line-height:1.3}
+body.naval-active #navalPanel .naval-notice:empty{min-height:0}
+body.naval-active #navalPanel .naval-overview-note{margin:0 0 10px;color:#493220;font-size:14px;line-height:1.4}
+body.naval-active #navalPanel .naval-resources{grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch}
+body.naval-active #navalPanel .naval-resources .naval-stat{justify-content:flex-start;gap:7px;min-height:112px}
+body.naval-active #navalPanel .naval-resources .naval-stat>strong{font-size:clamp(22px,2.8vw,30px);font-variant-numeric:tabular-nums}
+body.naval-active #navalPanel .naval-stat{min-width:0;overflow-wrap:anywhere}
+body.naval-active #navalPanel .naval-structure{grid-template-columns:repeat(7,minmax(0,1fr));margin-top:10px;align-items:stretch}
+body.naval-active #navalPanel .naval-explain,body.naval-active #navalPanel .naval-help{color:#493220;font:500 13px/1.45 system-ui,sans-serif;overflow-wrap:anywhere}
+body.naval-active #navalPanel .naval-limit{font-size:12px;font-weight:700;color:#613b20}
+body.naval-active #navalPanel .naval-callout{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:1px solid #98582b;background:#fff4cf;border-radius:6px;padding:9px 11px;margin:7px 0}
+body.naval-active #navalPanel .naval-callout .naval-warning{margin:0;flex:1 1 210px;color:#68220f;font-size:14px;line-height:1.35}
+body.naval-active #navalPanel .naval-quick{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+body.naval-active #navalPanel .naval-quick button{flex:1 1 108px}
+body.naval-active #navalPanel button,body.naval-active #navalPanel input,body.naval-active #navalPanel select,body.naval-active #navalPanel summary{min-height:44px;min-width:44px;box-sizing:border-box}
+body.naval-active #navalPanel input,body.naval-active #navalPanel select{font-size:16px;max-width:100%}
+body.naval-active #navalPanel button{white-space:normal;overflow-wrap:anywhere}
+body.naval-active #navalPanel .naval-pair button{height:44px;width:44px;min-width:44px;padding:0;text-align:center;font-size:20px}
+body.naval-active #navalPanel .naval-pair{gap:8px}
+body.naval-active #navalPanel .naval-type-role{display:block;line-height:1.35;overflow-wrap:anywhere;font-size:12px}
+body.naval-active #navalPanel .naval-type{padding:9px 6px;gap:4px}
+body.naval-active #navalPanel .naval-details{grid-column:1/-1;text-align:left;border-top:1px solid #b6996a;margin-top:3px;min-width:0}
+body.naval-active #navalPanel .naval-details summary{cursor:pointer;font-weight:700;color:#3c2a18;padding:12px 5px;line-height:1.3;overflow-wrap:anywhere}
+body.naval-active #navalPanel .naval-details p{margin:4px 4px 8px;color:#493220;font-size:13px;line-height:1.45;overflow-wrap:anywhere}
+body.naval-active #navalPanel .naval-upgrade-head{min-width:0;display:flex;flex-direction:column;gap:3px;overflow-wrap:anywhere}
+body.naval-active #navalPanel .naval-upgrade-head small{color:#493220;font-size:13px;font-weight:600}
+body.naval-active #navalPanel .naval-blocker{grid-column:1/-1;margin:2px 0;color:#68220f;background:#fff1ce;border-radius:4px;padding:6px 8px;font-size:13px;line-height:1.35}
+body.naval-active #navalPanel .naval-upgrade{align-items:start;min-width:0}
+body.naval-active #navalPanel :is(button,input,select,textarea,summary,h3):focus-visible{outline:2px solid #06464d;outline-offset:2px}
+body.naval-active #navalPanel :is(.naval-card h3,input){scroll-margin-top:12px}
+body.naval-active #navalPanel .naval-crew-card{border-left:8px double #8b6038}
+body.naval-active #navalPanel .naval-crew-card h3::before{background-position:78% 34%}
+body.naval-active #navalPanel .naval-repair-card h3::before{background-position:94% 70%}
+@media(max-width:780px){
+ body.naval-active #navalPanel .naval-resources{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body.naval-active #navalPanel .naval-structure{grid-template-columns:repeat(3,minmax(0,1fr))}
+ body.naval-active #navalPanel .naval-overview-note{font-size:13px;margin-bottom:8px}
+ body.naval-active #navalPanel .naval-resources .naval-stat{padding:8px;gap:5px}
+ body.naval-active #navalPanel .naval-quick button{flex:1 1 95px}
+ body.naval-active #navalPanel .naval-card h3{margin-bottom:9px}
+}
+@media(max-width:470px){
+ body.naval-active #navalPanel .naval-structure{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body.naval-active #navalPanel .naval-upgrades{grid-template-columns:1fr}
+ body.naval-active #navalPanel .naval-banner-actions{gap:6px}
+ body.naval-active #navalPanel .naval-resources .naval-stat>span{font-size:13px;line-height:1.22}
+}
+
+/* Mestre: mesa de capitão existente, sem acrescentar controles.
+   URLs relativas ao index.html (esta folha é concatenada por build.cjs).
+   H02/H03/H09 são pranchas originais de 1344x756: recortes CSS, sem alterar originais. */
+:is(#mestrePanel,#mestreJanela,#pirateAdmin,#mestreAviso){
+ --ink:var(--mp-tinta);--muted:#664f37;--gold:#895817;--line:#ab8659;
+ --green:#175e47;--red:#a52c29;--ms-deep:#ebd6ac;--ms-panel:#f3e2bd;
+ --ms-paper:url("assets-gemini/H02-papel-caderno-couro-kit.png");
+ --ms-metal:url("assets-gemini/H03-molduras-placas-metal-kit.png");
+ --ms-station:url("assets-gemini/H09-painel-mestre-estacao.png");
+ --ms-teal:#075461;--ms-copper:#a96d27;
+ color:var(--ink);
+}
+#mestrePanel{
+ background:#71543a url("assets-gemini/H01-fundo-tabuas-horizontal.jpg") center/cover fixed;
+}
+#mestrePanel .ms-wrap{
+ max-width:1500px;padding:10px 14px max(70px,env(safe-area-inset-bottom));
+}
+#mestrePanel .ms-cabeca{
+ background-color:#efd9aa;background-image:var(--ms-paper);background-size:398% 224%;background-position:4.7% 10%;
+}
+#mestrePanel .ms-cabeca h1{background-size:194.5% 215.3%;background-position:7.5% 7.65%;
+}
+#mestrePanel .ms-fg{border-radius:99px;font-weight:700;
+}
+#mestrePanel .ms-fg.on:before{background:#b6ef8b;box-shadow:0 0 6px #e6fba2}
+:is(#mestrePanel,#mestreJanela,#pirateAdmin) button{
+ color:#352516;border:1px solid #91612c;border-radius:7px;
+ background:linear-gradient(#fbecc9,#e3be7e);font-weight:700;
+ box-shadow:0 1px 3px #432b1840,inset 0 0 0 1px #f5dfb588;
+}
+:is(#mestrePanel,#mestreJanela,#pirateAdmin) button:hover:enabled{border-color:#75470f;filter:brightness(1.04)}
+:is(#mestrePanel,#mestreJanela,#pirateAdmin) :focus-visible{outline:3px solid #00626e;outline-offset:2px}
+:is(#mestrePanel,#mestreJanela,#pirateAdmin) button.ms-main,
+#mestrePanel .ms-abas [aria-selected=true]{
+ color:#fff2cf;background-color:#074a55;background-image:linear-gradient(#19717b,#074a55);border:2px solid #bd8a38;
+ box-shadow:0 2px 3px #1b110c77,inset 0 0 0 1px #e1b964;
+}
+#mestrePanel .ms-acoes{
+ background-color:#efd9a9;background-image:var(--ms-paper);background-size:398% 224%;background-position:4.7% 10%;
+}
+#mestrePanel .ms-acoes button:disabled{filter:saturate(.45);opacity:.56}
+#mestrePanel .ms-acoes svg{color:#4a2a12;stroke-width:2}
+#mestrePanel .ms-card,#pirateAdmin .pirate-access-row{
+ border:1px solid #9b703e;border-radius:9px;
+ background-color:#f7e7c4;background-image:var(--ms-paper);background-size:398% 224%;background-position:4.7% 10%;
+ box-shadow:0 3px 6px #1d100a44,inset 0 0 0 2px #e8c88d;
+}
+#mestrePanel .ms-card.aberto{
+ border-color:#0b6370;
+}
+#mestrePanel button.ms-topo{border:0;background:none;box-shadow:none;color:var(--ink)}
+#mestrePanel .ms-nome strong,#mestrePanel .ms-med b,#mestrePanel .ms-rec b,#mestrePanel h3,#mestrePanel .ms-npc strong{color:#322314}
+#mestrePanel .ms-rec .ms-bene,#mestrePanel .ms-navio .ms-nome svg{color:#855017}
+#mestrePanel .ms-mesa{
+ background-color:#ecd3a3;background-image:var(--ms-paper);background-size:398% 224%;background-position:4.7% 10%;
+}
+#mestrePanel .ms-mesa::before{
+ content:"Tripulação";color:#322314;
+}
+#mestrePanel .ms-pc .ms-topo{gap:7px;padding:10px 7px}
+#mestrePanel .ms-av{
+ width:66px;height:76px;border-radius:6px;padding:9px;border:2px solid #8a5d2b;
+ background-color:#6f452c;background-image:var(--ms-metal);background-size:430.7% 192.4%;background-position:4.9% 12.7%;
+ color:#f8e3ba;box-shadow:0 2px 4px #452c1d66;
+}
+#mestrePanel .ms-av img{border-radius:2px;object-fit:cover}
+#mestrePanel .ruim .ms-av{border-color:#a52c29}
+#mestrePanel .alerta .ms-av{border-color:#bc781b}
+#mestrePanel .fora .ms-av{border-color:#77716a;color:#f6dfb9}
+#mestrePanel .ms-selo{background:#d2e5c1;color:#184c32;border:1px solid #749b65}
+#mestrePanel .ruim .ms-selo{background:#f4c9b6;color:#7a251e;border-color:#c17a64}
+#mestrePanel .alerta .ms-selo{background:#f4dfae;color:#714717;border-color:#bc924f}
+#mestrePanel .fora .ms-selo{background:#e0d3bd;color:#665540;border-color:#af9874}
+#mestrePanel .ms-pips i{background:#f9e8c1;border:1px solid #997243;box-shadow:inset 0 1px 2px #e0b779}
+#mestrePanel .ms-pips i.on{background:#ad352b;border-color:#742219}
+#mestrePanel .ms-pips i.bom{background:#10727a;border-color:#074c54}
+:is(#mestrePanel,#mestreJanela) .ms-conds{color:#8f2821;font-weight:600}
+#mestrePanel .ms-prov{color:#73440e;border-color:#8d5a22;background:#ffe8b3}
+#mestrePanel .ms-chips [aria-pressed=true]{background:#943a2e;color:#fff0ce;border-color:#74291b}
+#mestrePanel .ms-passo,#mestrePanel .ms-npc,#mestrePanel .ms-duas li{border-color:#b68b56}
+#mestrePanel .ms-npc .ms-tag.fila{color:#75480c;font-weight:700}
+#mestrePanel .ms-prep .ms-cena{padding:14px;gap:12px}
+#mestrePanel .ms-nota{border-radius:7px;
+}
+:is(#mestrePanel,#mestreJanela,#pirateAdmin) :is(input[type=text],input[type=number],select,textarea){
+ background:#fff1d3;color:#372818;border-color:#9b7548;
+}
+:is(#mestrePanel,#mestreJanela,#pirateAdmin) :is(input,textarea)::placeholder{color:#5c4a36;opacity:1}
+:is(#mestrePanel,#mestreJanela) :is(input[type=checkbox],input[type=radio]){accent-color:#11626e}
+:is(#mestreJanela,#pirateAdmin){
+ background-color:#f4e2ba;background-image:var(--ms-paper);background-size:398% 224%;background-position:4.7% 10%;
+ border:4px solid #9d6a34;color:#352516;box-shadow:0 8px 25px #130b08aa;
+}
+:is(#mestreJanela,#pirateAdmin) h2{color:#533711;font-family:Georgia,serif}
+#mestreJanela .ms-opc label{background:#fff0d0;border-color:#ba8d57}
+#mestreJanela .ms-opc label:has(:checked){background:#dbede0;border-color:#0d7176}
+#pirateAdmin .naval-muted{color:#64492c}
+#pirateAdmin .naval-pill{color:#1a5558;background:#dbebdd;border-color:#729f96}
+#mestreAviso{background:#f1dab0;color:#3f2b15;border:2px solid #93622a;box-shadow:0 4px 8px #35231388}
+#mestreAviso button{background:#07505b;color:#fff0ce;border-color:#be843b}
+@media(min-width:1100px){
+ #mestrePanel .ms-wrap:has(.ms-acoes){
+  display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1.5fr);grid-template-rows:max-content max-content 1fr;gap:12px;align-items:start;
+ }
+ #mestrePanel .ms-wrap:has(.ms-acoes) .ms-cabeca{grid-column:1/-1;margin:0}
+ #mestrePanel .ms-wrap:has(.ms-acoes) .ms-acoes{grid-column:2;grid-row:2;grid-template-columns:repeat(3,minmax(0,1fr));margin:0}
+ #mestrePanel .ms-wrap:has(.ms-acoes) .ms-acoes button{flex-direction:column}
+ #mestrePanel .ms-wrap:has(.ms-acoes) .ms-navio{grid-column:2;grid-row:3;margin:0}
+ #mestrePanel .ms-wrap:has(.ms-acoes) .ms-mesa{grid-column:1;grid-row:2/4;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;align-self:start}
+ #mestrePanel .ms-navio .ms-meds{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:620px){
+ #mestrePanel .ms-wrap{padding:7px 9px 72px}
+ #mestrePanel .ms-cabeca{padding:8px;gap:8px;margin-bottom:9px}
+ #mestrePanel .ms-cabeca h1{font-size:21px;padding:10px 14px}
+ #mestrePanel .ms-fg{font-size:12px;margin-left:0;padding:4px 7px}
+ #mestrePanel .ms-acoes{padding:6px;gap:6px}
+ #mestrePanel .ms-acoes button{font-size:13px;min-height:62px;background-size:790% 933%;padding:8px 4px}
+ #mestrePanel .ms-mesa{padding:6px;gap:7px;border-width:3px}
+ #mestrePanel .ms-mesa::before{font-size:19px;padding:4px}
+ #mestrePanel .ms-av{width:59px;height:67px}
+ #mestrePanel .ms-rec{font-size:13px;gap:3px 6px}
+ #mestrePanel .ms-mais{padding:0 8px 10px}
+ #mestrePanel .ms-passo{grid-template-columns:minmax(0,1fr) 42px 42px 42px;gap:3px}
+}
+@media(prefers-reduced-motion:reduce){
+ #mestrePanel *,#mestreJanela *,#pirateAdmin *{scroll-behavior:auto!important}
+}
+
+@media(min-width:521px){
+ #mestrePanel .ms-pc.aberto .ms-topo{
+  grid-template-columns:75px minmax(0,1fr) auto;grid-template-rows:auto auto auto;
+  justify-items:start;text-align:left;align-items:center;column-gap:12px;row-gap:5px;
+ }
+ #mestrePanel .ms-pc.aberto .ms-topo .ms-av{grid-column:1;grid-row:1/4}
+ #mestrePanel .ms-pc.aberto .ms-topo .ms-nome{grid-column:2;grid-row:1}
+ #mestrePanel .ms-pc.aberto .ms-topo .ms-selo{grid-column:3;grid-row:1;justify-self:end}
+ #mestrePanel .ms-pc.aberto .ms-topo .ms-pips{grid-column:2/4;grid-row:2}
+ #mestrePanel .ms-pc.aberto .ms-topo .ms-rec{grid-column:2/4;grid-row:3;justify-content:flex-start}
+ #mestrePanel .ms-pc.aberto .ms-topo .ms-conds{grid-column:2/4}
+}
+@media(min-width:1380px){
+ #mestrePanel .ms-wrap:has(.ms-acoes) .ms-mesa{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+/* Mesa • ferramentas fixas e uma única lista de tripulantes. */
+body:not([data-tema=fantasia]) #mestrePanel{
+ background:#654730 url('assets-uikit/bg-conves-solar-cordas.png') center/cover;
+}
+#mestrePanel .ms-wrap{font-family:"EB Garamond",Georgia,serif}
+#mestrePanel .ms-cabeca{
+ padding:13px 20px;gap:8px;background:none;
+ border-image:url('assets-uikit/bar-frame.png') 96 120 fill / 12px 16px / 0 stretch;
+}
+#mestrePanel .ms-cabeca h1{margin-right:auto;color:#352516;background:none}
+#mestrePanel :is(h1,h2){font-family:Cinzel,Georgia,serif}
+#mestrePanel h2{font-size:19px;line-height:1.3;color:#352516;margin-bottom:5px}
+#mestrePanel :is(.ms-unlocks,.ms-bridge,.ms-roster){
+ background:none;padding:18px 21px;color:#352516;
+ border-image:url('assets-uikit/panel-frame.png') 130 fill / 18px / 0 stretch;
+}
+#mestrePanel .ms-settings{display:grid;gap:8px;align-content:start}
+#mestrePanel .ms-unlocks{grid-template-columns:1fr;margin:0;gap:2px}
+#mestrePanel .ms-libera{padding:4px 0;background:none;box-shadow:none;border:0;border-bottom:1px solid #73502555;border-radius:0;line-height:1.16}
+#mestrePanel .ms-libera small{color:#5c452c;font-size:14px}
+#mestrePanel .ms-bridge :is(summary,.ms-fg,.ms-sub){color:#44321d;font-size:16px}
+#mestrePanel .ms-bridge summary{cursor:pointer;padding:6px 0}
+#mestrePanel button:not(.ms-topo,[role=switch],[aria-pressed=true]){
+ background:transparent url('assets-uikit/btn-parchment.png') center/100% 100% no-repeat;
+ color:#382513;border:0;box-shadow:none;padding-inline:15px;
+}
+#mestrePanel .ms-abas button[aria-selected=true]:not(.ms-topo){
+ background-image:url('assets-uikit/tab-teal-caret.png');color:#fff3d8;padding-bottom:13px;
+}
+#mestrePanel .ms-unlocks button[aria-checked=true]{background:#13564f;color:white}
+#mestrePanel .ms-roster :is(.forja-apagar,[data-delete-profile]):not(.ms-topo){color:#842317}
+#mestrePanel .ms-roster .ms-mesa::before{content:none}
+#mestrePanel .ms-wrap:has(.ms-acoes) .ms-roster :is(.ms-acoes,.ms-mesa){
+ display:grid;background:none;box-shadow:none;border:none;gap:7px;padding:0;margin:8px 0;
+}
+#mestrePanel .ms-wrap:has(.ms-acoes) .ms-roster .ms-mesa{grid-template-columns:repeat(var(--ms-grid-cols,1),minmax(0,1fr))}
+#mestrePanel .ms-roster .ms-bots{flex-wrap:wrap;justify-content:center;margin:4px}
+#mestrePanel .ms-removed{border-top:1px solid #926c42;margin-top:14px;padding-top:10px}
+#mestrePanel .pirate-access-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
+#mestrePanel .ms-wrap:has(.ms-roster){display:grid;grid-template-columns:1fr;gap:10px;align-items:stretch}
+#mestrePanel .ms-wrap:has(.ms-roster) .ms-cabeca{grid-column:1/-1}
+#mestrePanel .ms-roster .ms-pc{grid-column:var(--ms-grid-column,auto);grid-row:var(--ms-grid-row,auto)}
+#mestrePanel .ms-roster .ms-acoes{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(min-width:960px){
+ body:has(#mestrePanel:not([hidden])){height:100dvh;overflow:hidden}
+ #mestrePanel:has(.ms-roster){overflow:hidden}
+ #mestrePanel .ms-wrap:has(.ms-roster){
+  height:100%;padding:8px 14px;grid-template-columns:minmax(340px,min(38%,420px)) minmax(0,1fr);
+  grid-template-rows:auto minmax(0,1fr);gap:12px;
+ }
+ #mestrePanel .ms-roster{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+ #mestrePanel .ms-settings:has(details[open]){overflow:auto}
+}
+@media(min-width:960px) and (max-height:740px){
+ #mestrePanel .ms-libera small{display:none}
+ #mestrePanel .ms-settings{overflow:auto}
+}

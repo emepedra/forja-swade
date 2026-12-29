@@ -145,3 +145,14 @@ Codex, PC Windows, Node 26.15.1, versão local 0.10.5. Regressão por mudança d
 
 
 28/12/2026 · T26-01 e T26-02 · Codex · Windows, Node 26.15.1 · 355/355, emulador e navegador bloqueados. [Escopo, SHA256, evidências e condições de repetição](fase26-apagar-codex-20261228.md)
+
+- T-FAXINA-20261228 e V-FAXINA-20261228 • Codex no PC, Node 24.24.0, 389/389. Chrome e Edge bloqueados. [Escopo e evidências](faxina-css-js-20261228.md)
+
+
+T-UIKIT-NODE-20261228 e T-UIKIT-BROWSER-20261228 • Codex, 28/12/2026. 389/389 em Node. Falha de abertura Playwright e reteste parcial por CDP. Aceite visual pendente. [Escopo, hash e evidências](fase4-uikit-real-codex-20261228.md).
+
+
+## Fase 5 • 29/12/2026 • Codex • [Candidato e evidências](fase5-plataforma-uikit-20261228.md)
+
+- **T-UIKIT5-NODE-20261229** — Node 24.24.0, FG simulado. Build e `node naval/build.cjs --check` passaram. Com `NODE_OPTIONS=--test-isolation=none`, `node --test tests/*.test.cjs` passou em 389/389 antes e depois do ajuste de tabelas. Evidência local em `node_modules/.check-ui/phase5-final.log`. Repetir se mudar o candidato.
+- **T-UIKIT5-DOM-20261229** — Chromium headless via CDP, ficha sintética, armazenamento em memória, fontes offline e animação por temporizador. Primeiras medições mostraram excesso horizontal a 960 px e rodapé alto no celular. Após ajuste, área da ficha sem excesso externo em 390/430/686/960/1440 × 844. Em 686 a lista do resumo excedeu em 2 px. Ataques e Inventário lado a lado a 960 e 1440. Menu a 390 com três grupos, fechar, consultar e enviar com 44 px. Logs locais `node_modules/.check-ui/{9354,9355,9356}.log`, considerar apenas larguras da mesma faixa inicial, pois mudanças de media query não dispararam de forma confiável.

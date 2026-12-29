@@ -213,18 +213,28 @@ function closeView(quiet){
 }
 function stopList(){lists?.();lists=null}
 // Lista do mestre. Mostra so os campos de identificacao; a ficha abre inteira ao tocar.
+async function eraseSheet(t,who,v,note,active){
+  if(!online||!ForjaAccess.isAdmin()){note.textContent='Verifique a conexão e a permissão de mestre.';return}
+  const name=v.fields?.name||'Sem nome';
+  if(!await X.confirmDelete('Apagar ficha?', 'Apagar “'+name+'” e todas as suas versões nesta sala? O acesso do jogador, o cartão, as cópias nos aparelhos e o Fantasy Grounds permanecem. Não é possível desfazer.', 'Apagar ficha'))return;
+  if(t!==table||!active()||!ForjaAccess.isAdmin()||!online)return;
+  try{await X.deleteSheet(t,who,v.fields?.characterId,v.meta?.at);note.textContent='Ficha apagada da sala.'}
+  catch{note.textContent='Exclusão não confirmada. Confira a versão da ficha, a conexão e as permissões.'}
+ };
+
+async function eraseFromPanel(who,note){
+ const t=table;
+ if(!t||!online||!ForjaAccess.isAdmin())return;
+ try{
+  const v=(await t.db.ref('forjaNaval/sheets/'+t.id+'/'+who).once('value')).val();
+  if(v&&t===table&&note.isConnected)await eraseSheet(t,who,v,note,()=>note.isConnected&&!document.getElementById('mestrePanel').hidden);
+ }catch{note.textContent='Não foi possível consultar a ficha.'}
+}
 async function openList(){
  if(!table||!ForjaAccess.isAdmin())return;
  const rows=el('div',{className:'ficha-lista'},el('p',{textContent:'Carregando…'})),bring=el('button',{className:'primary',textContent:'Importar personagens de jogadores',disabled:true}),note=el('p',{role:'status'}),d=dialog('Fichas da mesa',el('div',{className:'ficha-escolha'},bring),note,rows);stopList();
  const t=table,ref=t.db.ref('forjaNaval/sheets/'+t.id),cards=()=>t.read().players;
- const erase=async(who,v)=>{
-  if(!online||!ForjaAccess.isAdmin()){note.textContent='Verifique a conexão e a permissão de mestre.';return}
-  const name=v.fields?.name||'Sem nome';
-  if(!await X.confirmDelete('Apagar ficha?', 'Apagar “'+name+'” e todas as suas versões nesta sala? O acesso do jogador, o cartão, as cópias nos aparelhos e o Fantasy Grounds permanecem. Não é possível desfazer.', 'Apagar ficha'))return;
-  if(t!==table||!d.open||!ForjaAccess.isAdmin()||!online)return;
-  try{await X.deleteSheet(t,who,v.fields?.characterId,v.meta?.at);note.textContent='Ficha apagada da sala.'}
-  catch{note.textContent='Exclusão não confirmada. Confira a versão da ficha, a conexão e as permissões.'}
- };
+ const erase=(who,v)=>eraseSheet(t,who,v,note,()=>d.open);
  const place=v=>{const f=v.fg||{};return (f.go||0)>(f.made||0)?'Importação pedida':f.made?'No Fantasy Grounds':f.asked?(f.requestedCharacterId?'Aguardando ponte do mestre':'Exportada pelo jogador'):''};
  const draw=s=>{const entries=Object.entries(s.val()||{}),all=entries.filter(([,v])=>v.meta?.active!==false),ready=all.filter(([,v])=>place(v)==='Exportada pelo jogador'&&!v.fg?.requestedCharacterId),going=all.some(([,v])=>place(v)==='Importação pedida');
   bring.disabled=!ready.length;note.textContent=going?'O personagem nasce no Fantasy Grounds quando a ponte e a campanha estiverem abertas.':ready.length?'':'Nenhuma ficha exportada esperando importação.';
@@ -248,7 +258,7 @@ function init(h){
  for(const id of ['name','concept'])$f(id).addEventListener('input',schedule);
  addEventListener('pagehide',()=>{if(sync?.isActive())send()});status();
 }
-return {init,attach,schedule,status,commitProgress,viewing:()=>view,
+return {eraseFromPanel,init,attach,schedule,status,commitProgress,viewing:()=>view,
  refreshReady:()=>!view&&!problem&&(!table||(sync?.isActive()?online&&info.ready===true&&!info.sending&&!sync.pending(S):info.ready===true)),
  // Chamado ao vincular: a ficha deste aparelho passa a ser a da conta.
  async link(){if(sync&&!view){asked='';await sync.replace(S)}},

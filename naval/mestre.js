@@ -31,8 +31,9 @@ const safe=u=>window.ForjaNaval?.imageURL?.(u)||(/^(https:\/\/|http:\/\/127\.0\.
 function playerCard([uid,p]){
  const [tone,word]=G.status(R,p),i=info(uid),on=open===uid,v=id=>R.read(p,id)||0,name=p.name||'Sem nome',others=FLAGS.filter(f=>v(f.id)&&f.name!==word).map(f=>f.name),pen=G.penalty(R,p),b=v('bennies'),initials=name.trim().split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase(),off=!online||busy?'disabled':'';
  const top='<button class="ms-topo" data-ms="abre" data-id="'+esc(uid)+'" aria-expanded="'+on+'"><span class="ms-av" aria-hidden="true">'+(safe(p.portrait)?'<img alt="" src="'+esc(safe(p.portrait))+'">':esc(initials))+'</span><span class="ms-nome"><strong>'+esc(name)+'</strong><small>'+esc(i?.role||'')+'</small></span><span class="ms-selo">'+word+'</span><span role="img" aria-label="Ferimentos: '+p.wounds+' de '+p.maxWounds+'" class="ms-so">'+pips(p.wounds,p.maxWounds)+'</span><span class="ms-rec"><span class="ms-bene">'+icon('bene')+'<b>'+b+'</b> '+(b===1?'bene':'benes')+'</span>'+(v('fatigue')&&!['Fatigado','Exausto'].includes(word)?'<span>Fadiga <b>'+v('fatigue')+'</b></span>':'')+'</span>'+(others.length?'<span class="ms-conds">'+others.join(', ')+'</span>':'')+'</button>';
- const more=!on?'':'<div class="ms-mais"><div class="ms-passos">'+step('Ferimentos',p.wounds,p.maxWounds,'pc',uid,'wounds')+step('Fadiga',v('fatigue'),2,'pc',uid,'fatigue')+step('Benes',b,null,'pc',uid,'bennies')+(R.read(p,'pp')!==null?step('Pontos de Poder',v('pp'),Math.max(i?.mage?.max||0,v('pp')),'pc',uid,'pp'):'')+'</div><div class="ms-chips" role="group" aria-label="Condições de '+esc(name)+'">'+FLAGS.map(f=>'<button data-ms="flag" data-id="'+esc(uid)+'" data-k="'+f.id+'" aria-pressed="'+!!v(f.id)+'" '+off+'>'+f.name+'</button>').join('')+'</div><div class="ms-fatos">'+(pen?'<span>Penalidade nos testes <b>−'+pen+'</b></span>':'')+(i?'<span>Movimentação <b>'+i.pace+'</b></span><span>Aparar <b>'+i.parry+'</b></span><span>Resistência <b>'+i.tough+'</b></span>':'<span>A ficha inteira ainda não está na conta deste jogador.</span>')+'</div><div class="ms-bots"><button data-ms="dano" data-id="'+esc(uid)+'" '+off+'>Aplicar dano</button>'+(i?'<button data-ms="ficha" data-id="'+esc(uid)+'">Abrir ficha completa</button>':'')+'</div></div>';
- return '<article class="ms-card ms-pc '+tone+(on?' aberto':'')+'">'+top+more+'</article>';
+ const more=!on?'':'<div class="ms-mais"><div class="ms-passos">'+step('Ferimentos',p.wounds,p.maxWounds,'pc',uid,'wounds')+step('Fadiga',v('fatigue'),2,'pc',uid,'fatigue')+step('Benes',b,null,'pc',uid,'bennies')+(R.read(p,'pp')!==null?step('Pontos de Poder',v('pp'),Math.max(i?.mage?.max||0,v('pp')),'pc',uid,'pp'):'')+'</div><div class="ms-chips" role="group" aria-label="Condições de '+esc(name)+'">'+FLAGS.map(f=>'<button data-ms="flag" data-id="'+esc(uid)+'" data-k="'+f.id+'" aria-pressed="'+!!v(f.id)+'" '+off+'>'+f.name+'</button>').join('')+'</div><div class="ms-fatos">'+(pen?'<span>Penalidade nos testes <b>−'+pen+'</b></span>':'')+(i?'<span>Movimentação <b>'+i.pace+'</b></span><span>Aparar <b>'+i.parry+'</b></span><span>Resistência <b>'+i.tough+'</b></span>':'<span>A ficha inteira ainda não está na conta deste jogador.</span>')+'</div><div class="ms-bots"><button data-ms="dano" data-id="'+esc(uid)+'" '+off+'>Aplicar dano</button>'+'</div></div>';
+ const actions=i?'<div class="ms-bots"><button data-ms="ficha" data-id="'+esc(uid)+'">Abrir ficha</button><button class="forja-apagar" data-ms="apagar" data-id="'+esc(uid)+'">Apagar ficha</button></div>':'';
+ return '<article class="ms-card ms-pc '+tone+(on?' aberto':'')+'">'+top+actions+more+'</article>';
 }
 function shipCard(){
  const {ship:s,players:all}=data(),d=G.ship(M,P,s,all),on=open==='navio',title='<span class="ms-nome">'+icon('navio')+'<span><strong>'+esc(s.name||'Navio sem nome')+'</strong><small>'+esc(d?d.type.name:'Modelo não escolhido')+'</small></span></span>';
@@ -59,7 +60,7 @@ const releases=[
  ['nivel','levelUp','Liberar Level Up','Evolução dos personagens'],
  ['libera','arcane','Liberar fontes arcanas / magia','Magia e poderes na criação'],
  ['racas','races','Liberar outras raças','Por padrão, a criação começa como humano'],
- ['equipamentos','offEraEquipment','Liberar equipamentos fora de época','Inclui itens modernos e futuristas']
+ ['equipamentos','offEraEquipment','Liberar equipamentos fora de época','Referência histórica de 1710']
 ];
 function unlockCard(){
  return '<section class="ms-unlocks" aria-label="Liberações da Mesa"><h2>Liberações da Mesa</h2>'+releases.map(([action,key,title,desc])=>{
@@ -68,10 +69,11 @@ function unlockCard(){
  }).join('')+'</section>';
 }
 function body(){
- const nav='<header class="ms-cabeca"><h1>Painel do mestre</h1><button type="button" data-ms="fichas">Fichas da mesa</button><button type="button" data-ms="permissoes">Permissões</button><div class="ms-abas" role="tablist" aria-label="Área do painel">'+[['mesa','Mesa'],['prep','Preparar']].map(([k,t])=>'<button role="tab" data-ms="aba" data-v="'+k+'" aria-selected="'+(tab===k)+'">'+t+'</button>').join('')+'</div><span class="ms-fg'+(online&&fg==='on'?' on':'')+'" role="status">'+(!online?'Sem conexão com a mesa':fg==='on'?'Ponte Fantasy Grounds conectada':fg==='denied'?'Não foi possível verificar a ponte':fg===null?'Verificando ponte…':'Ponte não conectada nesta sala')+'</span>'+ '<details class="ms-sub ms-fg-ajuda" id="ms-fg-ajuda"><summary id="ms-fg-summary">Conectar Fantasy Grounds · versão 0.9.4</summary><p>No PC Windows do mestre, extraia o pacote ZIP e abra Abrir-Ponte-Mesa-Pirata.cmd. Entre como Mestre, confira a campanha aberta e conecte a ponte local na mesma sala deste site. No Fantasy Grounds, use /ponte on e confira a identidade da campanha. Se solicitado, use o código temporário do chat do mestre.</p><div class="ms-fg-downloads"><a id="ms-fg-zip" href="/downloads/mesa-pirata-ponte-0.9.4.zip" download>Baixar pacote completo (ZIP)</a><a id="ms-fg-ext" href="/downloads/mesa-pirata-ponte-0.9.4.ext" download>Baixar só extensão (.ext)</a><a id="ms-fg-guia" href="/downloads/guia-ponte-0.9.4.txt" download>Baixar guia de instalação</a><a id="ms-fg-hash" href="/downloads/manifesto-ponte-0.9.4.json" download>Conferir versão e SHA-256</a></div></details>'+'</header>';
+ const nav='<header class="ms-cabeca"><h1>Painel do mestre</h1><button type="button" data-ms="fichas">Fichas da mesa</button><button type="button" data-ms="permissoes">Permissões</button><div class="ms-abas" role="tablist" aria-label="Área do painel">'+[['mesa','Mesa'],['prep','Preparar']].map(([k,t])=>'<button role="tab" data-ms="aba" data-v="'+k+'" aria-selected="'+(tab===k)+'">'+t+'</button>').join('')+'</div></header>';
+ const bridge='<section class="ms-bridge"><h2>Ponte Fantasy Grounds</h2><span class="ms-fg'+(online&&fg==='on'?' on':'')+'" role="status">'+(!online?'Sem conexão com a mesa':fg==='on'?'Ponte Fantasy Grounds conectada':fg==='denied'?'Não foi possível verificar a ponte':fg===null?'Verificando ponte…':'Ponte não conectada nesta sala')+'</span>'+ '<details class="ms-sub ms-fg-ajuda" id="ms-fg-ajuda"><summary id="ms-fg-summary">Conectar Fantasy Grounds · versão 0.9.4</summary><p>No PC Windows do mestre, extraia o pacote ZIP e abra Abrir-Ponte-Mesa-Pirata.cmd. Entre como Mestre, confira a campanha aberta e conecte a ponte local na mesma sala deste site. No Fantasy Grounds, use /ponte on e confira a identidade da campanha. Se solicitado, use o código temporário do chat do mestre.</p><div class="ms-fg-downloads"><a id="ms-fg-zip" href="/downloads/mesa-pirata-ponte-0.9.4.zip" download>Baixar pacote completo (ZIP)</a><a id="ms-fg-ext" href="/downloads/mesa-pirata-ponte-0.9.4.ext" download>Baixar só extensão (.ext)</a><a id="ms-fg-guia" href="/downloads/guia-ponte-0.9.4.txt" download>Baixar guia de instalação</a><a id="ms-fg-hash" href="/downloads/manifesto-ponte-0.9.4.json" download>Conferir versão e SHA-256</a></div></details>'+'</section>';
  const feedback=notice?'<div class="ms-feedback" role="alert"><p>'+esc(notice)+'</p><button data-ms="clearnotice">Dispensar</button></div>':'';
  if(tab==='mesa'){const list=people(),off=!online||busy||!list.length;
-  return nav+feedback+'<div class="ms-init-slot" hidden></div><div class="ms-acoes">'+QUICK.map(([k,t])=>'<button data-ms="'+(k==='volta'?'desfazer':'rapida')+'" data-v="'+k+'" '+((k==='volta'?!history.length||!online||busy:off)?'disabled':'')+'>'+icon(k)+'<span>'+t+'</span></button>').join('')+'</div>'+unlockCard()+shipCard()+'<section class="ms-mesa" aria-label="Personagens">'+(list.map(playerCard).join('')||'<p class="ms-sub">Nenhum personagem na mesa ainda. Eles aparecem aqui quando o jogador guarda a ficha na conta.</p>')+'</section>'}
+  return nav+'<aside class="ms-settings">'+unlockCard()+bridge+'<button data-ms="navios">Abrir Navio</button></aside><section class="ms-roster"><h2>Tripulação &amp; Fichas</h2>'+feedback+'<div class="ms-init-slot" hidden></div><div class="ms-acoes">'+QUICK.map(([k,t])=>'<button data-ms="'+(k==='volta'?'desfazer':'rapida')+'" data-v="'+k+'" '+((k==='volta'?!history.length||!online||busy:off)?'disabled':'')+'>'+icon(k)+'<span>'+t+'</span></button>').join('')+'</div>'+shipCard()+'<section class="ms-mesa" aria-label="Personagens">'+(list.map(playerCard).join('')||'<p class="ms-sub">Nenhum personagem na mesa ainda. Eles aparecem aqui quando o jogador guarda a ficha na conta.</p>')+'</section><section class="ms-removed"><h2>Removidos da Mesa</h2><div class="ms-profiles"></div><p role="status"></p></section></section>'}
  if(refused)return nav+feedback+'<p class="ms-sub">A área privada do mestre ainda não está liberada no Firebase. Falta publicar as regras novas.</p>';
  return nav+feedback+'<p class="ms-sub ms-nota">Só o mestre vê esta parte. Dá para preparar pelo celular; o que você enviar fica na fila até o Fantasy Grounds abrir no PC.</p><div class="ms-prep">'+sorted(scenes).map(sceneCard).join('')+'</div><p><button data-ms="cena" '+(online&&scenes!==null?'':'disabled')+'>Nova cena</button></p>';
 }
@@ -82,10 +84,20 @@ function drawInitiative(previous){
  const node=online&&combatScene?ForjaIniciativa.render(document,combatScene,{players:linked,portrait:safe,resources:R,previous:previous||ForjaIniciativa.snapshot(slot.querySelector('.mp-initiative'))}):null;
  slot.hidden=!node;slot.replaceChildren(...(node?[node]:[]))
 }
+let stopProfiles=null;
+function clearProfiles(){stopProfiles?.();stopProfiles=null}
 function draw(){
  if(!shown||!allowed())return;const html=body();if(html===last){drawInitiative();return}last=html;
  const f=document.activeElement,mine=f&&root.contains(f),key=mine&&f.dataset.ms?JSON.stringify(f.dataset):'',id=mine?f.id:'',sel=id&&f.tagName==='TEXTAREA'?[f.selectionStart,f.selectionEnd,f.scrollTop]:null,top=root.scrollTop;
- const initiative=ForjaIniciativa.snapshot(root.querySelector('.mp-initiative'));root.innerHTML='<div class="ms-wrap">'+html+'</div>';drawInitiative(initiative);crewGrid?.render(open);root.scrollTop=top;crewGrid?.animate();
+ const scroll=root.querySelector('.ms-roster')?.scrollTop||0,removed=root.querySelector('.ms-removed'),expanded=root.querySelector('.ms-fg-ajuda')?.open;
+ const initiative=ForjaIniciativa.snapshot(root.querySelector('.mp-initiative'));root.innerHTML='<div class="ms-wrap">'+html+'</div>';const roster=root.querySelector('.ms-roster');
+ if(roster){
+  const section=roster.querySelector('.ms-removed');
+  if(removed&&stopProfiles)section.replaceWith(removed);
+  else stopProfiles=ForjaAccess.observeProfiles?.(section.querySelector('.ms-profiles'),section.querySelector('p'),()=>section.isConnected&&shown);
+  root.querySelector('.ms-fg-ajuda').open=!!expanded;
+ }else clearProfiles();
+ drawInitiative(initiative);if(roster)roster.scrollTop=scroll;crewGrid?.render(open);root.scrollTop=top;crewGrid?.animate();
  const next=id?$m(id):key?[...root.querySelectorAll('[data-ms]')].find(b=>JSON.stringify(b.dataset)===key):null;if(next){next.focus({preventScroll:true});if(sel){next.setSelectionRange(sel[0],sel[1]);next.scrollTop=sel[2]}}
 }
 function toast(text,can){const a=$m('mestreAviso');a.firstElementChild.textContent=text;a.lastElementChild.hidden=!can;a.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>a.hidden=true,can?7000:5000)}
@@ -148,6 +160,7 @@ function sendNote(id){clearTimeout(timers[id]);const text=notes[id];if(text===un
 
 const ACT={
  aba(b){tab=b.v;draw();tickQueue()},clearnotice(){notice='';draw()},abre(b){const next=open===b.id?'':b.id;crewGrid?.capture(next);open=next;draw()},rapida(b){QUICKLY[b.v]()},fecha(){dlg.close()},desfazer:back,
+ apagar(b){ForjaFicha.eraseFromPanel(b.id,root.querySelector('.ms-removed p'))},
  fichas(){$m('fichasDaMesa')?.click()},
  permissoes(){$m('pirateAccessButton')?.click()},
  navios(){go('navios')},ficha(b){const origin=store,id=b.id;ForjaFicha.openView(id,{label:'Voltar ao painel do mestre',returnTo:()=>{if(store!==origin||!allowed())return;tab='mesa';open=Object.hasOwn(players(),id)?id:'';go('mestre');requestAnimationFrame(()=>{const card=[...root.querySelectorAll('.ms-topo[data-id]')].find(x=>x.dataset.id===id);card?.focus({preventScroll:true});card?.scrollIntoView({block:'nearest'})})}});go('personagens')},
@@ -188,7 +201,7 @@ function build(){
  root.addEventListener('focusout',e=>{if(e.target.dataset.nota)sendNote(e.target.dataset.nota)});
  addEventListener('pagehide',()=>{for(const id of Object.keys(notes))sendNote(id)});
 }
-function detach(){for(const id of Object.keys(notes))sendNote(id);for(const f of stops.splice(0))f();store=null;sheets={};scenes=combatScene=null;fg=null;initSlot=null;initKey='';notice='';clockOffset=0;clearInterval(queueTimer);queueTimer=null;refused=busy=false;history=[];notes={};skip.clear();last='';open='';crewGrid?.clear();if(dlg?.open)dlg.close();if(root)root.innerHTML='';const n=$m('mestreAviso');if(n)n.hidden=true}
+function detach(){clearProfiles();for(const id of Object.keys(notes))sendNote(id);for(const f of stops.splice(0))f();store=null;sheets={};scenes=combatScene=null;fg=null;initSlot=null;initKey='';notice='';clockOffset=0;clearInterval(queueTimer);queueTimer=null;refused=busy=false;history=[];notes={};skip.clear();last='';open='';crewGrid?.clear();if(dlg?.open)dlg.close();if(root)root.innerHTML='';const n=$m('mestreAviso');if(n)n.hidden=true}
 function watch(path,f,bad=()=>{}){const ref=store.db.ref(path),g=s=>{f(s.val());draw();tickQueue()};ref.on('value',g,bad);stops.push(()=>ref.off('value',g))}
 return {
  init(ctx){({model:M,escape:esc,activate:go}=ctx);build();tabButton=document.createElement('button');Object.assign(tabButton,{id:'tabMestre',textContent:'Mestre',hidden:true,onclick:()=>go('mestre')});tabButton.setAttribute('role','tab');tabButton.setAttribute('aria-controls','mestrePanel');tabButton.setAttribute('aria-selected','false');$m('tabNavios').after(tabButton)},
@@ -203,6 +216,6 @@ return {
   for(const uid of Object.keys(players()))if(!(uid in sheets)){sheets[uid]=null;watch('forjaNaval/sheets/'+store.id+'/'+uid+'/fields',v=>sheets[uid]=v?{fields:v}:null)}
   draw();tickQueue();return true;
  },
- allowed,show(on){shown=on;if(!root)return;root.hidden=!on;tabButton.setAttribute('aria-selected',String(on));if(on){last='';draw()}else $m('mestreAviso').hidden=true;tickQueue()}
+ allowed,show(on){shown=on;if(!root)return;root.hidden=!on;tabButton.setAttribute('aria-selected',String(on));if(on){last='';draw()}else {clearProfiles();$m('mestreAviso').hidden=true};tickQueue()}
 };
 })();

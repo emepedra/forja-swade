@@ -1,0 +1,69 @@
+/* Histórico. A moldura é desenhada sobre o espaço interno do painel. */
+body[data-tema-mesa=true]:not([data-tema=fantasia]){
+  --uikit-title:'Cinzel',Georgia,serif;
+  --uikit-body:'EB Garamond',Georgia,serif;
+  --uikit-deck:url('assets-uikit/bg-conves-solar-cordas.png');
+  background:#bc9463 var(--uikit-deck) center/cover fixed;
+}
+body.forja-em-jogo[data-tema-mesa=true]:not([data-tema=fantasia],.naval-active) #personagemWorkspace{
+  background:transparent;
+}
+body[data-tema-mesa=true]:not([data-tema=fantasia]) #emJogo.ej-fiel{
+  font-family:var(--uikit-body);
+}
+body[data-tema-mesa=true]:not([data-tema=fantasia]) #emJogo.ej-fiel :is(.ej-hero,.ej-card){
+  background:transparent;
+  border:2px solid transparent;
+  border-image:url('assets-uikit/panel-frame.png') 130 fill / 18px / 0 stretch;
+  border-radius:0;
+  padding:16px;
+  box-shadow:0 3px 6px #4b301d70;
+}
+body[data-tema-mesa=true]:not([data-tema=fantasia]) #emJogo.ej-fiel :is(h2,h3,h4,.ej-stat-title),
+body[data-tema-mesa=true]:not([data-tema=fantasia]) .pirata-fullscreen-toolbar>.pirate-brand{
+  font-family:var(--uikit-title);
+}
+body[data-tema-mesa=true]:not([data-tema=fantasia]) .pirata-fullscreen-toolbar{
+  border:0;
+  border-image:url('assets-uikit/bar-frame.png') 96 120 fill / 12px 16px / 0 stretch;
+  background:transparent!important;
+}
+body[data-tema-mesa=true]:not([data-tema=fantasia]) #emJogo.ej-fiel .ej-tabs{
+  border:0;
+  background:transparent;
+}
+body[data-tema-mesa=true]:not([data-tema=fantasia]) .pirata-fullscreen-toolbar .app-tabs>button[role=tab],
+body[data-tema-mesa=true]:not([data-tema=fantasia]) #emJogo.ej-fiel .ej-tabs button{
+  font-family:var(--uikit-title);
+  color:#342112;
+  background:url('assets-uikit/btn-parchment.png') center/100% 100% no-repeat!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+body[data-tema-mesa=true]:not([data-tema=fantasia]) .pirata-fullscreen-toolbar .app-tabs>button[role=tab][aria-selected=true],
+body[data-tema-mesa=true]:not([data-tema=fantasia]) #emJogo.ej-fiel .ej-tabs button[aria-pressed=true]{
+  background-image:url('assets-uikit/tab-teal-caret.png')!important;
+  color:#fff2cf;
+  padding-bottom:9px!important;
+}
+body[data-tema-mesa=true]:not([data-tema=fantasia]) .pirata-fullscreen-toolbar .app-tabs>button[role=tab][aria-selected=true]::after,
+body[data-tema-mesa=true]:not([data-tema=fantasia]) #emJogo.ej-fiel .ej-tabs button[aria-pressed=true]::after{
+  content:none;
+}
+body[data-tema-mesa=true]:not([data-tema=fantasia]) #emJogo.ej-fiel .ej-hero{
+  border-image:url('assets-uikit/bar-frame.png') 96 120 fill / 12px 16px / 0 stretch;
+  padding:10px 16px;margin-bottom:6px;
+}
+body[data-tema-mesa=true]:not([data-tema=fantasia]) #emJogo.ej-fiel .ej-card{
+  padding:12px 14px;
+}
+body[data-tema-mesa=true]:not([data-tema=fantasia]) #emJogo.ej-fiel details.ej-card{
+  padding-block:7px;
+}
+body[data-tema-mesa=true]:not([data-tema=fantasia]) #emJogo.ej-fiel :is(.ej-flags button:not([aria-pressed=true]),button[data-p4=consulta]){
+  background:url('assets-uikit/btn-parchment.png') center/100% 100% no-repeat;
+  color:#342112;
+}
+@media(max-height:600px){
+  #emJogo.ej-fiel .ej-hero{max-height:38dvh;overflow:auto}
+}

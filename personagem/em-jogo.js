@@ -105,14 +105,27 @@ function listDetails(title,items,opened,key){const d=node('details',null,'ej-car
 function table(title,head,rows){const sec=card(title,'ej-table-card'),t=node('table'),thead=node('thead'),thr=node('tr');for(const h of head)thr.append(node('th',h));thead.append(thr);const body=node('tbody');for(const row of rows){const tr=node('tr');row.forEach((v,i)=>tr.append(node(i===0?'th':'td',v)));body.append(tr)}t.append(thead,body);sec.append(rows.length?t:node('p','Nenhum item registrado.'));return sec}
 function attackTable(s){
  const weapons=s.gear.filter(g=>g.damage);
- const sec=table('Ataques – Consulta rápida',['Ataque','Dano','Alcance / observações'],weapons.map(g=>[g.name,g.damage,g.range||'Corpo a corpo']));
+ const sec=table('Ataques – Consulta rápida',['Ataque e dano','Alcance'],weapons.map(g=>[g.name,g.range||'Corpo a corpo']));
  sec.querySelectorAll('tbody tr').forEach((tr,i)=>{
   const g=weapons[i],b=button(g.name,()=>inspect('w',g.name,g.damage,g),'attack-'+g.id);
   b.setAttribute('aria-haspopup','dialog');b.className='ej-attack';tr.className='ej-weapon';tr.firstChild.replaceChildren(b);
+  // Rótulo de referência do catálogo. A ação continua abrindo a consulta original.
+  const skill=g.group.includes('CORPO A CORPO')?'Lutar':
+   g.group.includes('DISTÂNCIA')&&!/^(Arco|Besta)/i.test(g.name)?'Atletismo':'Atirar';
+  const badge=node('span',skill+' '+(s.skills.find(([name])=>name===skill)?.[1]||'—'),'ej-skill-badge');
+  const damage=node('span',g.damage,'ej-damage-badge');
+  damage.title='Dano';b.append(badge,damage);
  });
  return sec;
 }
-function inventoryTable(s){const c=table('Inventário – Consulta rápida',['Item','Qtde.','Peso','Observações'],s.gear.map(g=>[g.name,g.qty,g.weight,g.note||g.group.split(' · ')[0]||'—']));if(s.gearNote)c.append(node('p',s.gearNote));return c}
+function inventoryTable(s){
+ const c=table('Inventário – Consulta rápida',['Item','Qtde.','Peso'],s.gear.map(g=>[g.name,g.qty,g.weight]));
+ c.querySelectorAll('tbody th').forEach((th,i)=>{
+  const g=s.gear[i],note=g.note||g.group.split(' · ')[0];
+  if(note)th.append(node('small',note,'ej-gear-note'));
+ });
+ if(s.gearNote)c.append(node('p',s.gearNote));return c;
+}
 function powerTable(s){return table('Poderes – Consulta rápida',['Poder','Custo (PP)','Alcance','Duração'],s.powers.map(p=>[p.name,p.pp,p.range,p.duration]))}
 function draw(s){
  shell.classList.toggle('ej-fantasia',document.body.dataset.tema==='fantasia');shell.classList.toggle('ej-mobile',mobile);
@@ -152,7 +165,8 @@ function draw(s){
  const names=mobile?[['resumo','Resumo'],['pericias','Perícias'],...(s.powers.length?[['poderes','Poderes']]:[]),['inventario','Inventário']]:[['ataques','Ataques'],['inventario','Inventário'],['vantagens','Vantagens'],...(s.powers.length?[['poderes','Poderes']]:[]),['notas','Notas']];
  if(!names.some(([k])=>k===tab))tab=chooseDefault();
  const nav=node('nav',null,'ej-tabs');nav.setAttribute('aria-label','Áreas da ficha');for(const [key,name] of names){if(!mobile&&['resumo','pericias'].includes(key))continue;const b=button(name,()=>{tab=key;render()},'aba-'+key);b.setAttribute('aria-pressed',String(tab===key));nav.append(b)}
- const board=node('div',null,'ej-detail');if(tab==='ataques')board.append(attackTable(s),inventoryTable(s));
+ const board=node('div',null,'ej-detail');board.dataset.tab=tab;
+ if(tab==='ataques')board.append(attackTable(s),inventoryTable(s));
  if(tab==='vantagens')board.append(listDetails('Vantagens',s.edges,new Set(['van-tab']),'van-tab'),listDetails('Complicações',s.hinds,opened,'comp-tab'));
  if(tab==='inventario'){if(mobile)board.append(attackTable(s));board.append(inventoryTable(s))}if(tab==='poderes')board.append(powerTable(s));if(tab==='notas'){const n=card('Notas');n.append(node('p',s.notes||'Nenhuma anotação registrada.'));board.append(n,additional)}
  if(mobile){body.append(nav);if(tab==='resumo')body.append(left);else if(tab==='pericias')body.append(middle);else body.append(board)}

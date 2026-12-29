@@ -4,10 +4,43 @@
 .room-access-profiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
 .room-access-master{display:grid;gap:5px;text-align:center;border:1px solid var(--line,#42505d);padding:9px;border-radius:8px;background:var(--panel2,#182a38)}
 .room-profile-master,.room-profile-button,.room-new-player{width:100%;min-height:44px;overflow-wrap:anywhere}.room-new-player{background:var(--panel2,#182a38)}
-.room-access-form{display:grid;gap:10px;min-width:0;text-align:left}.room-access-field{display:grid;gap:5px;min-width:0}.room-access-field input{min-width:0;width:100%;box-sizing:border-box;padding:10px;border:1px solid var(--line,#435267);border-radius:6px;background:var(--bg,#0a1118);color:var(--text,#ebf2f5)}.room-access-field input::placeholder{color:var(--muted,#aab5c0);opacity:1}.room-access-field input::placeholder{color:var(--muted,#aab5c0);opacity:1}
+.room-access-form{display:grid;gap:10px;min-width:0;text-align:left}.room-access-field{display:grid;gap:5px;min-width:0}.room-access-field input{min-width:0;width:100%;box-sizing:border-box;padding:10px;border:1px solid var(--line,#435267);border-radius:6px;background:var(--bg,#0a1118);color:var(--text,#ebf2f5)}.room-access-field input::placeholder{color:var(--muted,#aab5c0);opacity:1}
 .room-access-dialog{max-width:min(480px,94vw);width:94vw;padding:20px}.room-access-status{min-height:1.2em;font-size:14px}
 .room-secondary{min-height:40px}.room-access-caption,.room-access-master small{color:var(--muted,#aab5c0)}
 #pirateLoginActions .room-access-gate button:focus-visible,.room-access-dialog button:focus-visible,.room-access-field input:focus-visible{outline:2px solid var(--gold,#dfb963);outline-offset:2px}
 #piratePasswordButton[hidden]{display:none!important}
 @media(max-width:480px){.pirate-login-card{padding:18px}.room-access-profiles{grid-template-columns:1fr 1fr}.room-access-form button{width:100%}.room-access-dialog{box-sizing:border-box;padding:16px}}
 .room-access-mount{width:100%;min-width:0}
+
+/* Entrada. O cartão rola apenas quando a lista ou o teclado reduz o espaço útil. */
+body.pirate-auth-locked > section#pirateLogin:not([hidden]){
+ height:100dvh;overflow:hidden;
+ background:#6d5037 url('assets-uikit/bg-conves-solar-cordas.png') center/cover no-repeat!important
+}
+body.pirate-auth-locked > #pirateLogin:not([hidden]) .pirate-login-card{
+ max-height:100%;overflow:auto;overscroll-behavior:contain;box-sizing:border-box;
+ padding:clamp(24px,4vw,36px);border:0;border-radius:0;
+ border-image:url('assets-uikit/panel-frame.png') 130 fill / 18px / 0 stretch;
+ background:#f5e6c7!important;box-shadow:none;filter:drop-shadow(0 8px 16px #20120680);
+ font-family:"EB Garamond",Georgia,serif
+}
+#pirateLogin .pirate-login-card :is(h1,h2,h3){font-family:Cinzel,Georgia,serif}
+#pirateLogin #pirateLoginActions .room-access-gate button{
+ font-family:"EB Garamond",Georgia,serif;font-size:17px;
+ background:transparent url('assets-uikit/btn-parchment.png') center/100% 100% no-repeat;
+ border:0;color:#352311
+}
+.room-role-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#pirateLogin #pirateLoginActions .room-role-switch button[aria-pressed]{
+ min-width:0;min-height:54px;padding:8px 6px;
+ font:700 clamp(13px,3.6vw,16px)/1.2 Cinzel,Georgia,serif;
+ background:transparent url('assets-uikit/btn-parchment.png') center/100% 100% no-repeat!important;
+ border:0!important;color:#352311!important;box-shadow:none
+}
+#pirateLogin #pirateLoginActions .room-role-switch button[aria-pressed=true]{
+ background-image:url('assets-uikit/tab-teal-caret.png')!important;
+ background-color:#164342!important;
+ padding-bottom:15px;color:#fff5df!important;text-shadow:0 1px 2px #112d2e
+}
+#pirateLogin #pirateLoginActions .room-role-switch button:focus-visible{outline:3px solid #0b5356}
+#pirateLogin .room-access-profiles{max-height:32dvh;overflow:auto;padding:5px;overscroll-behavior:contain}

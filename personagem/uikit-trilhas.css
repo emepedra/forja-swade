@@ -1,0 +1,41 @@
+#criacao .trilhas-naval-layout [hidden]{display:none!important}
+#criacao .trilhas-naval-layout .trilhas-busca{display:flex;gap:4px;align-items:center}
+#criacao .trilhas-busca input{flex:1;min-width:0}
+#criacao .trilhas-busca .trilha-estagio{flex:none;font-size:14px;padding:4px 8px;min-height:44px}
+body:not([data-tema=fantasia]) #criacao .trilhas-busca .trilha-estagio{
+ background:url('assets-uikit/btn-parchment.png') center/100% 100% no-repeat;color:#342112;border:0
+}
+#criacao .trilhas-busca .trilha-estagio[aria-pressed=true]{background:#09484b!important;color:white!important;outline:2px solid #c89445}
+#criacao .trilha-medalha img{width:100%;height:100%;object-fit:contain}
+body:not([data-tema=fantasia]) #criacao .trilhas-naval-layout .trilha-no[data-estado]{
+ --card:url('assets-uikit/card-locked.png');
+ background:var(--card) center/100% 100% no-repeat!important;
+ border-color:transparent!important;box-shadow:none;color:#352414;padding:10px 9px
+}
+body:not([data-tema=fantasia]) #criacao .trilhas-naval-layout .trilha-no[data-estado=escolhida]{--card:url('assets-uikit/card-selected.png');color:#fff2cf}
+body:not([data-tema=fantasia]) #criacao .trilhas-naval-layout .trilha-no[data-estado] .trilha-nome :is(strong,.trilha-estado,.trilha-origem){
+ color:var(--ink-card,#352414)!important;text-shadow:none!important
+}
+body:not([data-tema=fantasia]) #criacao .trilha-no[data-estado=escolhida]{--ink-card:#fff2cf}
+body:not([data-tema=fantasia]) #criacao .trilha-no strong{font-family:'Cinzel',Georgia,serif}
+body:not([data-tema=fantasia]) #criacao .trilhas-naval-layout .trilha-no[data-estado=disponivel]{--card:url('assets-uikit/card-available.png')}
+body:not([data-tema=fantasia]) #criacao .trilhas-naval-layout .trilha-medalha{background:none!important;border:none;box-shadow:none}
+body:not([data-tema=fantasia]) #criacao .trilhas-naval-layout .trilha-ribbon{
+ background:url('assets-uikit/ribbon-teal.png') center/100% 100% no-repeat;
+ padding:10px 15%;border:none;text-align:center
+}
+body:not([data-tema=fantasia]) #criacao .trilhas-naval-layout .trilha-ribbon h3{color:#fff2cf}
+body:not([data-tema=fantasia]) #criacao .trilhas-naval-layout .trilha-patamar>h4{
+ background:url('assets-uikit/stage-badge.png') center/100% 100% no-repeat;
+ padding:7px 28px;border:0;text-transform:uppercase
+}
+#criacao .trilhas-cordas-naval path{opacity:.42;transition:opacity .15s ease}
+#criacao .trilhas-cordas-naval path.on,#criacao .trilhas-cordas-naval path.meta,#criacao .trilhas-cordas-naval path.ativa{opacity:1}
+#criacao .trilhas-cordas-naval .corda-base{stroke-width:5}
+#criacao .trilhas-cordas-naval .corda-texture{stroke-width:3}
+#criacao .trilhas-cordas-naval .corda-fiber{stroke-width:1.2}
+#criacao .trilhas-cordas-naval .corda-base.ativa{stroke:#166d6b;stroke-width:7}
+@media(max-width:800px){
+ #criacao .trilhas-naval-layout .trilhas-lateral-naval{grid-template-columns:minmax(0,1fr) minmax(0,1.9fr) 45px 52px;gap:3px}
+ #criacao .trilhas-lateral-naval .trilhas-busca .trilha-estagio{width:61px;min-width:0;font-size:12px;line-height:1.05;padding:1px;white-space:normal}
+}

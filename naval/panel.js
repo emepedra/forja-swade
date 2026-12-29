@@ -92,6 +92,17 @@ const crewLabel=d=>({excedido:'capacidade excedida',ideal:'tripulação ideal',r
 function shipBasics(s,d){let types='<div class="naval-type-grid">'+M.c.ships.map(t=>'<button class="naval-type" data-naval-type="'+t.id+'" aria-pressed="'+(s.type===t.id)+'" title="'+escN(t.role)+'">'+escN(t.name)+'<small>'+t.idealMin+'–'+t.maxCrew+' pessoas</small><small class="naval-type-role">'+escN(t.role)+'</small></button>').join('')+'</div>';
  return '<div class="naval-hero"><div>'+photo(s.portrait,'ship')+'</div><div>'+input('name','Nome do navio',s.name)+'<label class="naval-label">Descrição<textarea data-naval-field="description" maxlength="2500" placeholder="Como é a embarcação?">'+escN(s.description)+'</textarea></label></div></div><h4>Tipo de embarcação</h4>'+types+(d.type?'<p class="naval-muted">'+escN(d.type.role)+'</p>':'<p class="naval-muted">Escolha o modelo para preencher os valores-base.</p>')}
 
+function shipSummary(s,d){
+ // O modelo tem tipo de canhão e capacidade de carga, mas não saldo de provisões.
+ const items=[
+  ['Casco',d.type?s.wounds+' / '+d.woundsMax+' ferimentos':'—'],
+  ['Velocidade',d.move??'—'],
+  ['Canhões',d.cannon?.name||'A definir'],
+  ['Tripulação',d.type?d.crew+' / '+d.maxCrew:d.crew],
+  ['Suprimentos','Sem registro']
+ ];
+ return '<dl class="naval-summary">'+items.map(([label,value])=>'<div><dt>'+label+'</dt><dd>'+escN(value)+'</dd></div>').join('')+'</dl>';
+}
 function shipState(s,d){
  const links='<div class="naval-quick" aria-label="Consultar e editar detalhes do navio">'+jump('tripulacao','Tripulação')+jump('melhorias','Melhorias')+jump('embarcacao','Embarcação')+jump('reparos','Reparos')+jump('economia','Economia')+'</div>';
  if(!d.type)return '<p class="naval-help">Escolha o tipo de navio antes de usar os recursos de bordo.</p>'+jump('embarcacao','Escolher modelo')+links;
@@ -152,14 +163,17 @@ function crew(s,d){let range='';if(d.type){let lo=d.operationalMin,ideal=d.ideal
 
 function render(){if(!active)return;
  let root=$n('navalPanel'),s=data.ship,d=M.derive(s,data.players),focus=document.activeElement,keep=focus&&root.contains(focus)&&['INPUT','TEXTAREA'].includes(focus.tagName)&&focus.type!=='file'?{field:focus.dataset.navalField,npc:focus.dataset.navalNpc,prop:focus.dataset.prop,value:focus.value,sel:focus.selectionStart}:null,scroll=root.scrollTop;
+ const offsets=Array.from(root.querySelectorAll('.naval-stack'),el=>el.scrollTop);
  const openDetails=new Set([...root.querySelectorAll('details[data-naval-details][open]')].map(e=>e.dataset.navalDetails));
  const focusKey=focus&&root.contains(focus)&&!keep?(focus.closest('summary')?'details:'+focus.closest('details')?.dataset.navalDetails:focus.matches('button,select')?Array.from(focus.attributes).filter(a=>a.name.startsWith('data-')).map(a=>a.name+'='+a.value).join('|'):''):null;
  let status=store.mode==='firebase'?(connected?'Sincronizado':'Reconectando.'):'Modo local · não compartilhado';let controls=campaignRoomId?(store.mode==='firebase'?'<button data-naval-action="invite">Compartilhar página do navio</button>':'<button class="primary" data-naval-action="reconnect">Conectar à mesa compartilhada</button>'):settings?(store.mode==='firebase'?'<button data-naval-action="invite">Compartilhar página do navio</button>':'<span class="naval-muted">Mesa compartilhada indisponível.</span>'):'<span class="naval-muted">Modo local · nenhuma mesa compartilhada.</span>';
  root.innerHTML='<div class="naval-wrap"><div class="naval-banner"><div><h2>'+escN(s.name||'Navio da tripulação')+'</h2><p class="naval-ship-type">'+escN(d.type?.name||'Modelo a definir')+'</p><div class="naval-notice" role="status">'+escN(notice)+'</div></div><div class="naval-banner-actions"><span class="naval-status '+(store.mode==='firebase'&&connected?'online':'')+'">'+status+'</span>'+controls+'</div></div>'+
-  section('Estado e recursos',shipState(s,d),'naval-wide naval-overview','naval-estado')+
-  '<div class="naval-stack">'+section('Tripulação',crew(s,d),'naval-crew-card','naval-tripulacao')+section('Reparos',repairs(s),'naval-repair-card','naval-reparos')+section('Economia',economy(s,d),'naval-economy-card','naval-economia')+'</div><div class="naval-stack">'+section('Embarcação',shipBasics(s,d),'naval-ship-card','naval-embarcacao')+section('Melhorias navais',upgrades(s,d),'naval-upgrade-card','naval-melhorias')+'</div></div>';
+  section('Estado e recursos',shipSummary(s,d),'naval-wide naval-summary-card')+
+  '<div class="naval-stack">'+section('Controles de bordo',shipState(s,d),'naval-overview','naval-estado')+
+  section('Tripulação',crew(s,d),'naval-crew-card','naval-tripulacao')+section('Reparos',repairs(s),'naval-repair-card','naval-reparos')+section('Economia',economy(s,d),'naval-economy-card','naval-economia')+'</div><div class="naval-stack">'+section('Embarcação',shipBasics(s,d),'naval-ship-card','naval-embarcacao')+section('Melhorias navais',upgrades(s,d),'naval-upgrade-card','naval-melhorias')+'</div></div>';
  for(const el of root.querySelectorAll('details[data-naval-details]'))el.open=openDetails.has(el.dataset.navalDetails);
  root.scrollTop=scroll;
+ root.querySelectorAll('.naval-stack').forEach((el,i)=>{el.scrollTop=offsets[i]??0});
  if(keep){let choices=[...root.querySelectorAll('input[data-naval-field],textarea[data-naval-field],input[data-naval-npc]')],f=choices.find(e=>keep.field?e.dataset.navalField===keep.field:e.dataset.navalNpc===keep.npc&&e.dataset.prop===keep.prop);if(f){f.value=keep.value;f.focus({preventScroll:true});if(keep.sel!=null)try{f.setSelectionRange(keep.sel,keep.sel)}catch{}}}
  else if(focusKey){const el=focusKey.startsWith('details:')?[...root.querySelectorAll('details[data-naval-details]')].find(e=>'details:'+e.dataset.navalDetails===focusKey)?.querySelector('summary'):[...root.querySelectorAll('button,select')].find(e=>Array.from(e.attributes).filter(a=>a.name.startsWith('data-')).map(a=>a.name+'='+a.value).join('|')===focusKey);if(el&&!el.disabled)el.focus({preventScroll:true})}
 }

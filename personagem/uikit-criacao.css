@@ -1,0 +1,88 @@
+/* A área útil desconta as barras do próprio app. Nas etapas comuns, o
+   controlador guarda e restaura a posição da lista em .criacao-corpo. */
+body.criando:not(.naval-active){height:100dvh;overflow:hidden}
+body.criando[data-mobile-header=true] .pirata-fullscreen-toolbar>#fileActions:not(.mobile-visible){display:none!important}
+body.criando:not(.naval-active) #personagemWorkspace,
+body.criando #criacao{min-height:0;overflow:hidden}
+#criacao .criacao-corpo:has(.trilhas-naval-layout){overflow:hidden}
+#criacao .criacao-largura:has(.trilhas-naval-layout){
+  height:100%;display:flex;flex-direction:column;min-height:0;box-sizing:border-box
+}
+#criacao .trilhas-naval-layout{
+  flex:1 1 0;min-height:0;grid-template-rows:minmax(0,1fr);align-items:stretch
+}
+#criacao .trilhas-naval-layout .trilhas-centro-naval{
+  min-height:0;flex:1 1 0;display:flex;flex-direction:column;overflow:hidden
+}
+#criacao .trilhas-centro-naval .trilhas-busca{flex:none}
+#criacao .trilhas-centro-naval .trilhas-quadro-naval{
+  flex:1 1 0;min-height:0;overflow:auto;overscroll-behavior:contain;
+  scrollbar-width:thin;scroll-padding-block:10px;padding:5px
+}
+@media(prefers-reduced-motion:no-preference){
+  #criacao :is(.criacao-corpo,.trilhas-quadro-naval){scroll-behavior:smooth}
+}
+@media(min-width:801px){
+  #criacao .trilhas-naval-layout :is(.trilhas-lateral-naval,.trilhas-painel-fixo){
+    position:relative;top:auto;min-height:0
+  }
+}
+@media(max-width:800px){
+  #criacao .trilhas-naval-layout .trilhas-lateral-naval{flex:none}
+  #criacao .trilhas-lateral-naval .trilha-resumo[open]{
+    max-height:38dvh;overflow:auto;overscroll-behavior:contain
+  }
+}
+
+body[data-tema=fantasia] #criacao{
+  background:#39757a url('assets-gemini/F10-fantasia-navio-mar-16x9.jpg') center/cover
+}
+body:not([data-tema=fantasia]) #criacao{
+  background:#bc8852 url('assets-uikit/bg-conves-solar-cordas.png') center/cover;
+  font-family:'EB Garamond',Georgia,serif
+}
+body:not([data-tema=fantasia]) #criacao :is(h2,h3,h4,.criacao-passos button){
+  font-family:'Cinzel',Georgia,serif
+}
+body:not([data-tema=fantasia]) #criacao :is(.criacao-topo,.criacao-saldo,.criacao-passos,.criacao-rodape){
+  background:transparent;border-color:transparent;box-shadow:none;
+  border-image:url('assets-uikit/bar-frame.png') 96 120 fill / 12px 16px / 0 stretch;
+  padding-inline:18px
+}
+body:not([data-tema=fantasia]) #criacao :is(.criacao-topo,.criacao-saldo){
+  padding-block:8px
+}
+body:not([data-tema=fantasia]) #criacao .trilha-resumo-personagem h3{
+  font-size:14px;line-height:1.2;overflow-wrap:anywhere
+}
+body:not([data-tema=fantasia]) #criacao :is(.criacao-passos,.criacao-rodape){
+  padding-block:10px
+}
+body:not([data-tema=fantasia]) #criacao .criacao-rodape{
+  padding-bottom:calc(10px + env(safe-area-inset-bottom))
+}
+body:not([data-tema=fantasia]) #criacao .criacao-largura:not(:has(.trilhas-naval-layout)),
+body:not([data-tema=fantasia]) #criacao .trilhas-naval-layout :is(.trilhas-lateral-naval,.trilhas-centro-naval,.trilhas-painel,.trilhas-painel-fixo){
+  background:transparent;box-shadow:none;border-color:transparent;
+  border-image:url('assets-uikit/panel-frame.png') 130 fill / 18px / 0 stretch;
+  padding:16px
+}
+body:not([data-tema=fantasia]) #criacao :is(.criacao-passos,.criacao-rodape,.trilhas-modo,.trilha-acoes) button:not(.primary),
+body:not([data-tema=fantasia]) #criacao .trilhas-lateral-naval .trilha-resumo>summary{
+  background:transparent url('assets-uikit/btn-parchment.png') center/100% 100% no-repeat;
+  border-color:transparent;box-shadow:none;color:#372414
+}
+body:not([data-tema=fantasia]) #criacao :is(.criacao-passos,.trilhas-modo) button:is([aria-current],[aria-pressed=true]),
+body:not([data-tema=fantasia]) #criacao .trilhas-lateral-naval .trilha-resumo[open]>summary{
+  background:transparent url('assets-uikit/tab-teal-caret.png') center/100% 100% no-repeat;
+  border-color:transparent;color:#fff3cd;text-shadow:0 1px 2px #093435;box-shadow:none
+}
+@media(max-width:800px){
+  body:not([data-tema=fantasia]) #criacao .trilhas-naval-layout .trilhas-lateral-naval{
+    padding:9px;background:transparent;
+    border-image:url('assets-uikit/bar-frame.png') 96 120 fill / 12px 16px / 0 stretch
+  }
+  body:not([data-tema=fantasia]) #criacao .trilhas-lateral-naval .trilha-resumo>summary{
+    top:9px;right:9px
+  }
+}

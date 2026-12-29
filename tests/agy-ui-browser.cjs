@@ -21,16 +21,12 @@ const ship=require('../naval/model.js').createModel(require('../naval/catalog.js
 
 function composeHtml(){
  const raw=read('index.html');
- const css='/* NAVAL:CSS:START */\n'
-  +['naval/panel.css','naval/room-access.css','personagem/trilhas.css','naval/equipamento-acao.css','naval/modo-acao.css','personagem/level-up.css','naval/mestre.css','naval/mestre-grid.css','personagem/em-jogo.css','naval/fullscreen.css','naval/tema-navio.css','naval/tema-mestre.css','personagem/tema-criacao.css','personagem/tema-em-jogo.css','personagem/tema-criacao-fiel.css','personagem/tema-ficha-fiel.css','naval/tema-base.css','naval/ui-modal.css'].map(read).join('\n')
-  +'\n/* NAVAL:CSS:END */';
  const js='/* NAVAL:JS:START */\nconst FORJA_NAVAL_CATALOG='
   +JSON.stringify(JSON.parse(read('naval/catalog.json'))).replace(/</g,'\\u003c')+';\n'
   +'const FORJA_NAVAL_PROVISORIOS='+JSON.stringify(JSON.parse(read('naval/provisorios.json'))).replace(/</g,'\\u003c')+';\n'
   +['naval/model.js','naval/regras-navio.js','naval/acoes-navio.js','naval/recursos.js','naval/acao.js','naval/sync.js','naval/sheet.js','personagem/ficha-fg.js','personagem/creation-rules.js','personagem/liberacao.js','naval/room-access.js','naval/access.js','naval/ficha.js','personagem/verificador.js','naval/equipamento-acao.js','naval/modo-acao.js','naval/mestre-regras.js','naval/mestre-grid.js','naval/mestre.js','naval/manual-mesa.js','naval/panel.js','personagem/trilhas.js','personagem/criacao.js','personagem/progresso.js','personagem/level-up.js','personagem/level-up-host.js','personagem/em-jogo.js','naval/fullscreen.js','naval/tema-mesa.js','naval/ui-modal.js'].map(read).join('\n;\n')
   +'\n/* NAVAL:JS:END */\n';
  return raw
-  .replace(/\/\* NAVAL:CSS:START \*\/[\s\S]*?\/\* NAVAL:CSS:END \*\//,()=>css)
   .replace(/\/\* NAVAL:JS:START \*\/[\s\S]*?\/\* NAVAL:JS:END \*\/\n?/,()=>js);
 }
 

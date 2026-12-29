@@ -25,7 +25,7 @@ function mount(){
  const exit=doc.createElement('button');
  exit.type='button';
  exit.id='menuClose';
- exit.textContent='Fechar (×)';
+ exit.textContent='× Fechar';
  const sections=['Referência','Ficha e Arquivos','Conta'].map(label=>{
   const h=doc.createElement('h3');
   h.textContent=label;
