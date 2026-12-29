@@ -139,7 +139,11 @@ function draw(s){
  rollButton.setAttribute('aria-label','Rolagens');
  rollButton.setAttribute('aria-describedby',help.id);
  rollButton.dataset.status=s.sheetStatus;
- rollButton.prepend(node('span',s.sheetStatus+' · ','ej-sync'));
+ rollButton.title='Rolagens · '+s.sheetStatus;
+ const syncDot=node('span',s.sheetStatus+' · ','ej-sync');
+ syncDot.setAttribute('role','img');
+ syncDot.setAttribute('aria-label','Sincronização: '+s.sheetStatus);
+ rollButton.prepend(syncDot);
  rollEntry.append(rollButton,help);
  title.append(rollEntry,account);
  if(s.photoStatus){const status=node('p',s.photoStatus,'forja-portrait-status');status.setAttribute('role','status');title.append(status)}
