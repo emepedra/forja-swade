@@ -38,12 +38,12 @@ async function masterProfileLogin(body,setup){
  }catch{return {status:503,data:{error:'try_later'}}}
 }
 const PROFILE_ERRORS=new Set(['invalid_credentials','password_required','invalid_request','invalid_password','request_denied','try_later']);
-function createBridge({setup={},vendor=null,hold=1000,limit=8000,patience=20000,now=Date.now,mapImageUrl,profileLogin=masterProfileLogin}={}){
+function createBridge({setup={},vendor=null,hold=1000,limit=8000,patience=20000,now=Date.now,fgDataDir,campaignName,profileLogin=masterProfileLogin}={}){
  const campaign=setup.mode==='campaign'?require('./campanha.cjs').createCampaign(resetCampaign,now):null;
  let panelId='';
  const activePanel=id=>!!id&&id===panelId&&usable()&&Date.now()-fgAt<15000;
  const newMovement=()=>createMovement({
-  mapImageUrl,delay:hold,cli:setup.mode!=='campaign',activePanel,
+  fgDataDir,campaignName,delay:hold,cli:setup.mode!=='campaign',activePanel,
   publish:state=>{if(activePanel(panelId))tell('movimento',{...state,panelId})}
  });
  let movement=newMovement();
@@ -209,6 +209,12 @@ function createBridge({setup={},vendor=null,hold=1000,limit=8000,patience=20000,
   const port=server.address().port,url=new URL(req.url,'http://ponte');
   const q=url.searchParams,ticket=req.headers['x-mp-campaign'];
   campaign?.check();
+  if(url.pathname==='/movimento/mapa-imagem'){
+   const id=req.headers['x-mp-painel'];
+   if(!activePanel(id)||req.headers.host!=='localhost:'+port||
+      ((req.method!=='GET'||req.headers.origin)&&req.headers.origin!=='http://localhost:'+port))return reply(res,403,{});
+   return movement.handle(req,res,port,id);
+  }
   if(url.pathname.startsWith('/movimento/')){
    if(campaign&&(!campaign.matches(q.get('sid'))||!campaign.active()||fromBrowser(req.headers)))return reply(res,403,{});
    return movement.handle(req,res,port);
@@ -296,19 +302,6 @@ function createBridge({setup={},vendor=null,hold=1000,limit=8000,patience=20000,
  return {server,state:()=>({sheets,links:[...links.values()],values,online,ready,fgAt})};
 }
 
-// Somente o operador local escolhe a campanha e autoriza o bitmap integral.
-function localMapImage(fgDataDir,campaignName){
- if(!fgDataDir||!campaignName)return;
- const {loadMapImagePayload}=require('./mapa-imagem.cjs');
- let last,until=0,url;
- return ({map})=>{
-  if(last===map&&Date.now()<until)return url;
-  last=map;until=Date.now()+5000;url=undefined;
-  const p=loadMapImagePayload({fgDataDir,campaignName,mapPath:map,maxBytes:700000});
-  if(p.ok)url='data:'+p.mime+';base64,'+p.buffer.toString('base64');
-  return url;
- };
-}
 function load(args){
  const get=k=>args.find(a=>a.startsWith('--'+k+'='))?.slice(k.length+3);
  const web=get('web')||path.join(__dirname,'..','..','firebase-public','naval'),file=get('sala'),campaign=args.includes('--campanha');
@@ -316,7 +309,7 @@ function load(args){
  if(!campaign&&!file)throw Error('Indique o arquivo da sala de teste: --sala=caminho; ou use --campanha para a Mesa Pirata publicada.');
  const room=campaign?undefined:fs.readFileSync(file,'utf8').trim();if(!campaign&&!ROOM.test(room))throw Error('O arquivo da sala não tem um código válido.');
  const text=fs.readFileSync(path.join(web,'firebase-config.js'),'utf8'),{config,accessEndpoint}=JSON.parse(text.slice(text.indexOf('{'),text.lastIndexOf('}')+1));
- return {mapImageUrl:localMapImage(process.env.MP_MAP_DATA,process.env.MP_MAP_CAMPAIGN),setup:{config,mode:campaign?'campaign':'test',...(room?{room}:{}),accessEndpoint},vendor:path.join(web,'vendor')};
+ return {fgDataDir:process.env.MP_MAP_DATA,campaignName:process.env.MP_MAP_CAMPAIGN,setup:{config,mode:campaign?'campaign':'test',...(room?{room}:{}),accessEndpoint},vendor:path.join(web,'vendor')};
 }
 module.exports={createBridge,readSheets,load,PORT};
 if(require.main===module){try{

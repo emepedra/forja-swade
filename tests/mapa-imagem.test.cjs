@@ -26,6 +26,27 @@ function fixture(t,bitmap,layers=false) {
     '</image></id-00001></image></root>');
   return {options,write,tmp};
 }
+test('ponte autoriza somente o bitmap escolhido enquanto o mapa estiver aberto',async t=>{
+  const {options,write}=fixture(t,'a.png');
+  write('images/a.png',png);
+  const {createMovement}=require('../naval/fg/movimento.cjs');
+  let state;
+  const movement=createMovement({...options,delay:0,activePanel:id=>id==='teste',publish:s=>{state=s}});
+  function call(method,url,panel){
+    return new Promise(resolve=>{
+      const req={method,url,headers:{host:'localhost:1'},socket:{remoteAddress:'127.0.0.1'}};
+      movement.handle(req,{writeHead(status){this.status=status},end(){resolve(this.status)}},1,panel);
+    });
+  }
+  const map=options.mapPath,route='/movimento/mapa-imagem?map='+map+'&action=on';
+  const poll=()=>call('GET','/movimento/fg/poll?s=M~'+map+'~60~60~10,M~image.id-00002.image~50~50~10');
+  await poll();
+  assert.equal(state.maps[0].mapImageUrl,undefined);
+  assert.equal(await call('POST',route,'teste'),200);
+  await poll();
+  assert.equal(state.maps[0].mapImageUrl,'data:image/png;base64,'+png.toString('base64'));
+  assert.equal(state.maps[1].mapImageUrl,undefined);
+});
 function zip(entry,content,method) {
   const name = Buffer.from(entry);
   const packed = method ? zlib.deflateRawSync(content) : content;

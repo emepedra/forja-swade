@@ -17,9 +17,9 @@ function mobileMovement({db,room,es,scene,links,players,live,warn}){
   const token=fg.tokens.find(t=>t.ct===actor.id&&t.pc&&t.tokenId);
   const image=token&&fg.maps.find(m=>m.map===token.map);
   if(!image||!(image.grid>0))return;
-  const {map,width,height,grid,mapImageUrl,dataUrl}=image;
+  const {map,width,height,grid,mapImageUrl}=image;
   const board={map,width,height,grid};
-  if(mapImageUrl||dataUrl)board.mapImageUrl=mapImageUrl||dataUrl;
+  if(mapImageUrl)board.mapImageUrl=mapImageUrl;
   // Os nomes brutos da extensão de movimento podem revelar NPCs não identificados.
   const tokens=fg.tokens.filter(t=>t.map===map&&t.tokenId&&Number.isFinite(t.x)&&Number.isFinite(t.y)
    &&t.x>=0&&t.y>=0&&t.x<width&&t.y<height).map(({ct,pc,tokenId,x,y})=>
@@ -38,6 +38,7 @@ function mobileMovement({db,room,es,scene,links,players,live,warn}){
   out.remove().catch(error);
  }
  function publish(c,view,result=null){
+  c.image=view.state.map.mapImageUrl;
   c.key=view.key;
   c.sent=Date.now();
   c.pending=null;
@@ -59,6 +60,11 @@ function mobileMovement({db,room,es,scene,links,players,live,warn}){
   }
   const c=channel,p=c.pending;
   if(p){
+   // A revogação não pode aguardar o recibo do FG. Preserve a revisão.
+   if(c.image&&c.image!==view.state.map.mapImageUrl){
+    c.image=null;
+    c.out.update({'map/mapImageUrl':null}).catch(error);
+   }
    const ack=fg.last,me=view.state.me;
    if(p.failed||Date.now()-p.start>16000)return publish(c,view,{revision:c.revision,ok:false});
    if(p.id&&ack?.id===p.id){

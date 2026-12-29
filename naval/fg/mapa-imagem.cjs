@@ -184,9 +184,7 @@ function copy(p,max) {
   return p.buffer.length > max ? failure('too-large') : {...p,buffer:Buffer.from(p.buffer),
     gridOffset:p.gridOffset && {...p.gridOffset}};
 }
-function setManualMapImage(mapPath, data) {
-  if (typeof mapPath === 'object') { data = mapPath; mapPath = data.mapPath; }
-  if (data === null) return manual.delete(mapPath);
+function manualPayload(mapPath, data) {
   const {buffer,mime,maxBytes} = data || {};
   if (!/^image\.id-\d+\.image$/.test(mapPath) || !Buffer.isBuffer(buffer) || !buffer.length ||
     !Object.values(types).includes(mime)) return failure('unsupported-type');
@@ -194,7 +192,14 @@ function setManualMapImage(mapPath, data) {
   const max = limit(maxBytes);
   if (buffer.length > max) return failure('too-large');
   if (!signature(buffer,mime)) return failure('unsupported-type');
-  manual.set(mapPath,payload(Buffer.from(buffer),mime,'manual'));
+  return payload(Buffer.from(buffer),mime,'manual');
+}
+function setManualMapImage(mapPath, data) {
+  if (typeof mapPath === 'object') { data = mapPath; mapPath = data.mapPath; }
+  if (data === null) return manual.delete(mapPath);
+  const p=manualPayload(mapPath,data);
+  if(!p.ok)return p;
+  manual.set(mapPath,p);
   return getManualMapImage(mapPath);
 }
 function getManualMapImage(mapPath) {
@@ -218,4 +223,4 @@ function loadMapImagePayload(options) {
       heightHint:r.heightHint ?? p.heightHint},max);
   } catch(e) { return failure(e.reason || 'read-error'); }
 }
-module.exports = {resolveMapImage,loadMapImagePayload,setManualMapImage,getManualMapImage};
+module.exports = {resolveMapImage,loadMapImagePayload,setManualMapImage,getManualMapImage,manualPayload};

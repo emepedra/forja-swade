@@ -3079,6 +3079,97 @@ body:not([data-tema=fantasia]) #criacao .trilhas-naval-layout .trilha-patamar>h4
  #criacao .trilhas-lateral-naval .trilhas-busca .trilha-estagio{width:61px;min-width:0;font-size:12px;line-height:1.05;padding:1px;white-space:normal}
 }
 
+/* Lote 6. A moldura ocupa a borda e o preenchimento, sem alterar as grades. */
+body[data-tema=fantasia] #mestrePanel,
+body.naval-active[data-tema=fantasia] #navalPanel {
+  background:#39757a url('assets-gemini/F10-fantasia-navio-mar-16x9.jpg') center/cover;
+}
+body[data-tema=fantasia] #criacao .criacao-largura:not(:has(.trilhas-naval-layout)),
+body[data-tema=fantasia] #criacao .trilhas-naval-layout :is(.trilhas-lateral-naval,.trilhas-centro-naval,.trilhas-painel,.trilhas-painel-fixo) {
+  padding:16px;
+}
+body[data-tema=fantasia] #criacao .criacao-largura:not(:has(.trilhas-naval-layout)),
+body[data-tema=fantasia] #criacao .trilhas-naval-layout :is(.trilhas-lateral-naval,.trilhas-centro-naval,.trilhas-painel,.trilhas-painel-fixo),
+body[data-tema=fantasia] #emJogo.ej-fiel :is(.ej-hero,.ej-card),
+body[data-tema=fantasia] #mestrePanel :is(.ms-unlocks,.ms-bridge,.ms-roster),
+body.naval-active[data-tema=fantasia] #navalPanel .naval-card {
+  border-image:url('assets-uikit/fantasia-panel-frame.png') 130 fill / 13px / 0 stretch;
+}
+body[data-tema=fantasia][data-tema-mesa=true] .pirata-fullscreen-toolbar,
+body[data-tema=fantasia] #criacao :is(.criacao-topo,.criacao-saldo,.criacao-passos,.criacao-rodape),
+body[data-tema=fantasia] #emJogo.ej-fiel .ej-tabs,
+body[data-tema=fantasia] #mestrePanel .ms-cabeca,
+body.naval-active[data-tema=fantasia] #navalPanel .naval-wrap>:is(.naval-summary-card,.naval-banner) {
+  border-image:url('assets-uikit/fantasia-bar-frame.png') 96 120 fill / 8px 14px / 0 stretch;
+  color:#302217;
+}
+body.naval-active[data-tema=fantasia] #navalPanel .naval-banner :is(h2,.naval-notice,.naval-muted,.naval-warning,.naval-ship-type) {
+  color:#302217;text-shadow:none;
+}
+body[data-tema=fantasia] #emJogo.ej-fiel .ej-pp>strong {
+  display:grid;place-items:center;justify-self:center;
+  min-width:58px;min-height:58px;
+  background:url('assets-uikit/fantasia-pp-ring.png') center/contain no-repeat;
+  font:bold 15px/1 Georgia,serif;color:#163e40;text-shadow:0 1px #fff1d5;
+  font-variant-numeric:tabular-nums;
+}
+
+/* A lista de perfis continua rolando dentro do cartão em telas baixas. */
+body.pirate-auth-locked > section#pirateLogin:not([hidden]) {
+  grid-template-rows:minmax(0,1fr);box-sizing:border-box;
+}
+#pirateLogin .pirate-login-card h1::before {
+  content:"";display:block;margin:0 auto 6px;
+  width:clamp(88px,12dvh,104px);aspect-ratio:1;
+  background:url('assets-uikit/login-crest.png') center/contain no-repeat;
+}
+@media(max-height:680px) {
+  #pirateLogin .pirate-login-card h1::before {width:10dvh}
+}
+
+/* Mesma ordem de shipSummary em panel.js. Os rótulos continuam sendo texto. */
+#navalPanel .naval-summary dt {
+  display:flex;align-items:center;justify-content:center;gap:4px;flex-wrap:wrap;
+}
+#navalPanel .naval-summary dt::before {
+  content:"";width:32px;height:32px;
+  background:var(--medalhao) center/contain no-repeat;
+}
+#navalPanel .naval-summary div:nth-child(1) {--medalhao:url('assets-uikit/ship-casco.png')}
+#navalPanel .naval-summary div:nth-child(2) {--medalhao:url('assets-uikit/ship-velocidade.png')}
+#navalPanel .naval-summary div:nth-child(3) {--medalhao:url('assets-uikit/ship-canhoes.png')}
+#navalPanel .naval-summary div:nth-child(4) {--medalhao:url('assets-uikit/ship-tripulacao.png')}
+#navalPanel .naval-summary div:nth-child(5) {--medalhao:url('assets-uikit/ship-suprimentos.png')}
+@media(max-width:650px) {
+  #navalPanel .naval-summary dt {justify-content:flex-start}
+  #navalPanel .naval-summary div:last-child {align-items:center;flex-wrap:wrap}
+}
+
+#dicaSwade {
+ position:fixed;inset:auto;z-index:2147483646;margin:0;box-sizing:border-box;
+ width:min(310px,100vw - 16px);max-height:calc(100dvh - 16px);overflow:auto;
+ overscroll-behavior:contain;overflow-wrap:anywhere;text-align:left;
+ padding:12px 15px;color:#342311;background:linear-gradient(110deg,#eed29a,#fff2cf 55%,#eed6a8);
+ border:1px solid #78532b;border-radius:7px;box-shadow:0 4px 12px #21160955;
+ font:500 15px/1.4 system-ui;
+}
+#dicaSwade strong{display:block;color:#124c51;font:bold 18px/1.3 Georgia,serif;margin-bottom:4px}
+.swade-termo{cursor:help;text-decoration:underline dotted #80562b;text-underline-offset:3px}
+#emJogo.ej-fiel .ej-mini-list li:has(>.swade-ajuda),#mg .swade-par{
+ display:grid;grid-template-columns:minmax(0,1fr) 24px;align-items:center;gap:2px;
+}
+#mg .swade-par>button:first-child{height:100%;padding-inline:3px}
+#emJogo.ej-fiel button.swade-ajuda,#mg .mg-bar button.swade-ajuda{
+ position:relative;z-index:1;display:inline-grid;place-items:center;
+ width:24px;height:30px;min-width:24px;min-height:30px;padding:0;margin:0;
+ background:none;border:0;box-shadow:none;cursor:help;vertical-align:middle;
+}
+#emJogo button.swade-ajuda::before,#mg button.swade-ajuda::before{
+ content:'?';display:block;position:static;width:18px;height:18px;border-radius:50%;
+ color:#fff4d4;background:#245459;font:bold 15px/18px Georgia,serif;text-shadow:none;
+}
+#emJogo.ej-fiel tr.ej-weapon button.ej-attack:has(+.swade-ajuda){display:inline-flex;width:calc(100% - 24px);vertical-align:middle}
+
 /* NAVAL:CSS:END */</style></head><body><nav class="app-tabs" role="tablist" aria-label="Área da Forja"><strong class="pirate-brand">🏴‍☠️ MESA PIRATA AGGHHHH</strong><button role="tab" id="tabPersonagem" aria-selected="true" aria-controls="personagemWorkspace">Personagens</button><button role="tab" id="tabNavios" aria-selected="false" aria-controls="navalPanel">Navios</button></nav><header><div><div class="title-row"><div class="forja-brand"><h1>FORJA DE PERSONAGENS</h1><small>Savage Worlds · Edição Aventura · protótipo v0.10.5</small></div><div class="header-character"><input id="name" aria-label="Nome do personagem" placeholder="Nome do personagem"><button id="race" class="race-button">Escolher raça</button></div><div class="header-rank"><label class="header-rank-label" title="A ficha começa em Novato. Estágios futuros são apenas prévia do mapa, sem conceder progressos.">Estágio (prévia)</label><select id="rank" hidden aria-hidden="true" tabindex="-1"><option>Novato</option><option>Experiente</option><option>Veterano</option><option>Heroico</option><option>Lendário</option></select><div class="rank-control"><button id="rankPrev" aria-label="Estágio anterior">‹</button><strong id="rankLabel" aria-live="polite">Novato</strong><button id="rankNext" aria-label="Próximo estágio">›</button></div><div id="rankSegments" class="rank-segments" aria-label="Estágios de progressão"></div></div></div><div id="raceSummary" hidden></div><dialog id="raceDialog" aria-labelledby="raceTitle"><div class="dialog-top"><h2 id="raceTitle">Escolha sua raça</h2><button id="closeRace" aria-label="Fechar">×</button></div><p class="muted">As raças são exemplos do livro-base. Confirme quais o mestre permite no cenário.</p><div class="race-grid" id="raceCards"></div><div id="racePreview"></div><div class="dialog-actions"><button id="applyRace" class="primary">Aplicar raça</button><button id="resetRace" hidden>Aplicar raça e reiniciar atributos, perícias, complicações e vantagens</button></div><div id="raceError" class="warning"></div></dialog></div><button id="toggleFiles" class="mobile-only" aria-expanded="false">Arquivos</button><div id="fileActions"><button id="glossaryButton">Glossário</button><button id="toggleGuide" aria-expanded="false" aria-controls="guideDrawer">Guia rápido</button><button id="importManual" title="Gerenciar o manual guardado neste navegador">Ler manual local</button><input type="file" id="manualFile" accept=".md,.markdown,text/plain" hidden style="display:none"><input type="file" id="sheetFile" accept=".json,application/json" hidden><button id="importSheet">Importar ficha</button><button id="pdfSheet">Salvar ficha em PDF</button><button id="export">Exportar ficha JSON</button> <button id="exportFG" title="Mandar a ficha para o mestre importar no Fantasy Grounds">Exportar para Fantasy Grounds</button> <button id="campaignRulesButton">Regras da mesa</button> <button id="finalizeSheet" class="primary">Finalizar criação</button> <button id="reset">Criar ficha nova</button></div></header><div id="guideShell"><section class="guide-drawer" id="guideDrawer" aria-label="Guia rápido" hidden><div class="right-panel" id="guidePanel"><ol class="steps"><li><strong>Nome e raça</strong><p>Identifique o personagem e escolha a raça. Os bônus e complicações raciais entram automaticamente.</p></li><li><strong>Complicações</strong><p>Menor +1, Maior +2. Máximo de 4 pontos para gastar na criação.</p><button class="guide-action" id="guideHinds">Ver complicações</button></li><li><strong>Atributos</strong><p>5 pontos-base; subir um dado custa 1. Cada aumento extra custa 2 pontos de complicação.</p></li><li><strong>Perícias</strong><p>12 pontos-base. Subir até o atributo custa 1; acima, 2. Perícias básicas iniciam em d4.</p></li><li><strong>Vantagens</strong><p>Escolha quando os requisitos forem atendidos. Custo de 2 pontos ou uma vantagem gratuita.</p><button class="guide-action" id="guideEdges">Ver disponíveis</button></li><li><strong>Recursos</strong><p>Confira os saldos. Um ponto de complicação compra fundos extras equivalentes ao dobro dos fundos iniciais.</p></li><li><strong>Finalize e salve</strong><p>Escolha poderes, se houver, compre equipamentos, confira estatísticas e exporte a ficha em JSON ou PDF.</p></li></ol><button id="closeGuide" class="guide-close" aria-label="Recolher guia">Recolher ▲</button></div></section></div>
 <dialog id="manualStorageDialog" aria-labelledby="manualStorageTitle"><div class="dialog-top"><h2 id="manualStorageTitle">Manual local</h2><button id="closeManualStorage" aria-label="Fechar">×</button></div><p id="manualStorageStatus" class="muted"></p><p class="muted">O conteúdo fica neste navegador. Não é enviado ao servidor. Se você limpar os dados do site ou trocar de navegador, importe de novo.</p><div class="dialog-actions"><button id="replaceManual" class="primary">Trocar manual</button><button id="forgetManual">Remover cópia salva</button></div></dialog><main id="personagemWorkspace"><aside class="left" id="sheetPanel"><button class="mobile-sheet-close" id="closeSheet">Fechar ficha ×</button><div class="sheet-heading"><h2>Ficha</h2><div class="sheet-sections"><button id="expandSheetAll" aria-label="Expandir todas as seções">Expandir todos</button><button id="collapseSheetAll" aria-label="Recolher todas as seções">Recolher todos</button></div></div><div class="budget" id="budget"></div><div id="warnings"></div><details open><summary><b>Atributos</b></summary><div id="attrs"></div></details><details><summary><b>Perícias</b></summary><div id="skills"></div></details><details open><summary><b>Complicações e vantagens</b></summary><div id="chosen" class="selected-list"></div></details><details id="gearSection"><summary><b>Equipamentos e recursos</b></summary><div id="gearBalance"></div><div class="gear-config"><div class="trait-card gear-field"><button class="trait-label" data-info-kind="derived" data-info-name="Recursos do cenário">Recursos do cenário</button><input type="number" id="baseFunds" min="0" value="500" aria-label="Recursos iniciais do cenário"></div><div class="trait-card gear-field"><button class="trait-label" data-info-kind="derived" data-info-name="Fundos extras">Fundos extras</button><b class="trait-die" id="moneyNum"></b><div class="trait-controls"><button id="moneyMinus" aria-label="Remover compra de fundos extras">−</button><button id="moneyPlus" aria-label="Comprar fundos extras">+</button></div></div><div class="trait-card gear-field"><button class="trait-label" data-info-kind="derived" data-info-name="Gastos manuais">Gastos manuais</button><input type="number" id="spentFunds" min="0" value="0" aria-label="Gastos extras manuais"></div><div class="trait-card gear-field"><button class="trait-label" data-info-kind="derived" data-info-name="Armadura do tronco">Armadura do tronco</button><input type="number" id="armor" min="0" max="20" value="0" aria-label="Armadura adicional do tronco"></div></div><button id="openGear" class="primary gear-open">Abrir catálogo de equipamentos</button><div id="gearList" class="gear-items"></div><details class="gear-notes"><summary>Observações</summary><textarea id="gear" rows="4" placeholder="Itens, armas e observações" aria-label="Observações de equipamentos"></textarea></details></details><div id="powerPanel"></div><dialog id="catalogDialog" aria-labelledby="catalogTitle"><div class="dialog-top catalog-top"><h2 id="catalogTitle"></h2><div id="catalogBalance"></div><button id="closeCatalog" aria-label="Fechar">×</button></div><div class="catalog-controls"><input id="catalogSearch" placeholder="Buscar por nome ou categoria" aria-label="Buscar no catálogo"><select id="catalogFilter" aria-label="Categoria"></select><select id="catalogSort" aria-label="Ordenar catálogo"><option value="default">Ordenar: padrão</option><option value="price-asc">Preço: menor → maior</option><option value="price-desc">Preço: maior → menor</option><option value="name-asc">Nome: A–Z</option><option value="name-desc">Nome: Z–A</option></select></div><div id="catalogList" class="catalog-grid"></div><div id="catalogTooltip" class="catalog-tooltip" role="tooltip" hidden></div></dialog><dialog id="budgetDialog"><div class="dialog-top"><h2 id="budgetTitle"></h2><button id="closeBudget" aria-label="Fechar">×</button></div><div id="budgetDetails"></div></dialog><details id="bioSection" hidden><summary><b>História do personagem</b></summary><label for="concept">Conceito</label><input id="concept" placeholder="Ex.: exploradora arcana"><label for="background">Histórico e objetivos</label><textarea id="background" rows="3" placeholder="Origem, relações, objetivos e motivações"></textarea></details><details id="statsSection" open><summary><b>Estatísticas</b></summary><div id="derived"></div></details></aside>
 <div id="sheetGrip" class="sheet-rail" role="separator" aria-label="Redimensionar ficha" aria-orientation="vertical" tabindex="0"><button id="toggleSheetPanel" aria-label="Recolher ficha" aria-expanded="true" aria-controls="sheetPanel" title="Recolher ficha">‹</button><span class="sheet-drag-handle" aria-hidden="true">⋮</span></div><section class="workspace"><div class="toolbar"><div class="map-search-controls"><div class="map-search-field"><input id="search" placeholder="Buscar nome ou requisito" aria-label="Buscar"><button id="clearSearch" aria-label="Limpar busca" title="Limpar busca" hidden>×</button></div><button id="toggleFilters" class="mobile-only" aria-expanded="false">Filtros</button><select id="category"><option value="all">Todos os grupos</option></select><select id="status"><option value="all">Todos os estados</option><option value="ready">Disponíveis / escolhidos</option><option value="future">Futuros</option></select></div><div id="stageFilter" class="stage-filter stage-boxes" role="group" aria-label="Estágios do mapa"><span id="stageSummary" class="sr-only">Estágios · todos</span><div id="stageChoices"></div><label class="stage-row"><input id="stageHinds" type="checkbox" checked> Complicações</label><div class="stage-actions"><button id="stageAll">Todos</button><button id="stageNone">Nenhum</button></div></div><div class="reach-filter-controls"><button id="hideUnavailable" aria-pressed="false" title="Oculta nós bloqueados e reorganiza o mapa">Ocultar indisponíveis</button><label class="simulate-hinds" title="Simular novas complicações até o limite de 4 pontos, sem editar a ficha"><input type="checkbox" id="simulateHinds" checked> Simular complicações</label></div><div class="map-zoom-controls"><button id="zoomOut" aria-label="Reduzir zoom">−</button><button id="zoomIn" aria-label="Ampliar zoom">+</button><button id="fit">Enquadrar mapa</button></div><div class="map-layout-switch" role="group" aria-label="Layout do mapa"><button data-map-mode="columns" aria-pressed="true">Colunas</button><button data-map-mode="islands" aria-pressed="false">Ilhas</button><button data-map-mode="trail" aria-pressed="false">Trilha</button><button data-map-mode="focus" aria-pressed="false">Foco</button></div><button id="mobileSheet" class="mobile-sheet-toggle" aria-expanded="false">Ficha</button></div><div id="searchResults" class="search-results" hidden><small id="count"></small><div class="list" id="list"></div></div><div id="pathDetails" class="path-details" hidden></div><div class="legend"><span style="--c:#7dd7ae">requisitos atendidos</span><span class="reach-legend" style="--c:#7dd7ae">alcançável</span><span style="--c:#efc27c">escolhido</span><span style="--c:#5a7181">bloqueado</span><span style="--c:#766a9d">estágio futuro</span><span style="--c:#e28b95">complicação</span></div><div class="graphwrap"><svg id="graph" role="img" aria-label="Fluxograma de vantagens e complicações"><g id="world"><g id="hubs"></g><g class="links" id="links"></g><g id="nodes"></g></g></svg></div><small>Arraste o mapa para mover · use a roda ou os botões para dar zoom · clique em um nó para ver as regras. Blocos = categorias; contornos internos = famílias de pré-requisitos. Setas douradas = dependências reais; tracejadas = entre categorias. Setas apagadas = requisito ainda não adquirido.</small></section>
@@ -7314,6 +7405,129 @@ function mount(){
 if(typeof module==='object'&&module.exports)module.exports={createController,checkReady,extractVersion};
 if(root.document){if(root.document.readyState==='loading')root.document.addEventListener('DOMContentLoaded',()=>queueMicrotask(mount),{once:true});else queueMicrotask(mount);}
 })(typeof globalThis!=='undefined'?globalThis:this);
+;
+/* Consultas da ficha e do movimento. Mantém os controles de rolagem independentes. */
+;(()=>{
+'use strict';
+const movimento={
+ Correr:'Some +d6 (d8 com Ligeiro) ao Deslocamento, sem Ás. Aplique -2 nas outras ações deste turno.',
+ 'Terreno difícil':'Cada quadro custa 2× o deslocamento habitual.',
+ Rastejar:'Avance deitado. Cada quadro custa 2× o deslocamento habitual.',
+ Levantar:'Levantar-se consome 2 quadros do seu Deslocamento (-2).',
+ Retirada:'Ao sair do alcance de um inimigo adjacente ativo, você pode sofrer um ataque livre dele.'
+};
+function catalogo(d,poderes,glossario){
+ const termos=new Map(Object.entries({
+  Ferimentos:'Cada Ferimento impõe -1 nos testes de Característica e no Deslocamento, até -3.',
+  Fadiga:'Cada nível impõe -1 nos testes de Característica. Após Exausto, outro nível incapacita.',
+  Benes:'Gaste para repetir um teste permitido ou fazer uma rolagem de Absorção.',
+  Abalado:'Só pode realizar ações livres. Teste Espírito no início do turno para se recuperar ou gaste um Bene.',
+  'Pontos de Poder':'Recurso gasto para ativar poderes e aplicar modificadores.',
+  Carisma:'Não há Carisma como atributo derivado padrão em SWADE. Confira os modificadores de Persuadir da sua ficha.'
+ }));
+ for(const [,nome,texto] of glossario)if(texto)termos.set(nome,texto);
+ termos.set('Deslocamento',termos.get('Movimentação')||'Distância normal que você pode percorrer no turno.');
+ for(const [nome,texto] of Object.entries({...d.attrDescriptions,...movimento}))termos.set(nome,texto);
+ function efeitos(lista){return new Map(lista.filter(x=>x.effect).map(x=>[x.name,x.effect]))}
+ const poderesPorNome=new Map(poderes.map(p=>[p.name,p.effect||p.description||
+  [p.pp&&'Custo em PP: '+p.pp,p.range&&'Alcance: '+p.range,p.duration&&'Duração: '+p.duration].filter(Boolean).join(' · ')]));
+ return {termos,skills:efeitos(d.skills),edges:efeitos(d.edges),hinds:efeitos(d.hinds),powers:poderesPorNome};
+}
+if(typeof module==='object'&&module.exports){module.exports={catalogo};return}
+function instalar(){
+ const dados=catalogo(D,POWERS,GLOSSARY);
+ const caixa=document.createElement('aside');
+ caixa.id='dicaSwade';caixa.setAttribute('role','tooltip');
+ if(caixa.showPopover)caixa.popover='manual';
+ let ativo=null;
+ function fechar(){
+  if(!ativo)return;
+  ativo.removeAttribute('aria-describedby');ativo=null;
+  caixa.remove();
+ }
+ function abrir(el,nome,texto){
+  if(ativo===el)return;
+  fechar();ativo=el;
+  const titulo=document.createElement('strong');titulo.textContent=nome;
+  caixa.replaceChildren(titulo,document.createTextNode(texto));
+  (el.closest('dialog')||document.body).append(caixa);
+  caixa.showPopover?.();
+  el.setAttribute('aria-describedby',caixa.id);
+  const r=el.getBoundingClientRect(),w=caixa.offsetWidth,h=caixa.offsetHeight;
+  caixa.style.left=Math.max(8,Math.min(innerWidth-w-8,r.x+(r.width-w)/2))+'px';
+  caixa.style.top=Math.max(8,r.bottom+h+16<=innerHeight?r.bottom+8:r.top-h-8)+'px';
+ }
+ function ligar(el,nome,texto,consulta){
+  const exibir=()=>abrir(el,nome,texto);
+  el.addEventListener('mouseenter',()=>{if(matchMedia('(hover:hover)').matches)exibir()});
+  el.addEventListener('mouseleave',()=>{if(ativo===el&&matchMedia('(hover:hover)').matches)fechar()});
+  el.addEventListener('focusin',()=>{if(el.matches(':focus-visible'))exibir()});
+  el.addEventListener('focusout',()=>{if(ativo===el)fechar()});
+  if(consulta){
+   el.addEventListener('click',e=>{e.stopPropagation();exibir()});
+   if(el.tagName!=='BUTTON'){
+    el.tabIndex=0;el.classList.add('swade-termo');
+    el.addEventListener('keydown',e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();exibir()}});
+   }
+  }else el.addEventListener('click',fechar);
+ }
+ const vistos=new WeakSet();
+ function preparar(el){
+  if(vistos.has(el))return;
+  let nome=el.textContent.trim(),grupo='termos';
+  if(el.matches('.ej-row')){
+   nome=el.querySelector('.ej-trait-label')?.textContent.trim();
+   if(el.closest('.ej-skills'))grupo='skills';
+  }else if(el.matches('.ej-attack')){
+   nome=el.querySelector('.ej-skill-badge')?.textContent.split(' ')[0];grupo='skills';
+  }else if(el.matches('.ej-simple-list li')){
+   const sec=el.closest('details')?.dataset.group;
+   if(/^van(-tab)?$|^Vantagens$/.test(sec)||nome.startsWith('Vantagem: '))grupo='edges';
+   else if(/^comp(-tab)?$|^Complicações$/.test(sec)||nome.startsWith('Complicação: '))grupo='hinds';
+   else if(['power-summary','Poderes'].includes(sec))grupo='powers';
+   else if(sec!=='stats')return;
+   nome=nome.replace(/^(Vantagem|Complicação): /,'').split(':')[0];
+  }else if(el.matches('th')){
+   if(!el.closest('table')?.querySelector('thead th')?.textContent.startsWith('Poder'))return;
+   grupo='powers';
+  }else if(el.matches('.mg-info')){
+   if(!nome.includes('Retirada'))return;
+   nome='Retirada';
+  }else if(el.matches('.mg-bar button'))nome=nome.split(' (')[0];
+  const texto=dados[grupo].get(nome);
+  if(!texto)return;
+  vistos.add(el);
+  const acao=el.matches('button');
+  ligar(el,nome,texto,!acao);
+  if(!acao)return;
+  const ajuda=document.createElement('button');
+  ajuda.type='button';ajuda.className='swade-ajuda';ajuda.setAttribute('aria-label','Explicar '+nome);
+  ligar(ajuda,nome,texto,true);
+  if(el.closest('.mg-bar')){
+   const par=document.createElement('div');par.className='swade-par';
+   el.replaceWith(par);par.append(el,ajuda);
+  }else el.after(ajuda);
+ }
+ const seletor='.ej-row,.ej-attack,.ej-resource h3,.ej-stat-title,.ej-simple-list li,.ej-table-card tbody th,.mg-bar button:not(.swade-ajuda),.mg-info';
+ function incluir(no){
+  if(no.nodeType!==1)return;
+  if(no.matches(seletor))preparar(no);
+  no.querySelectorAll(seletor).forEach(preparar);
+ }
+ incluir(document.body);
+ new MutationObserver(mudancas=>{
+  if(ativo&&!ativo.isConnected)fechar();
+  for(const m of mudancas)m.addedNodes.forEach(incluir);
+ }).observe(document.body,{childList:true,subtree:true});
+ document.addEventListener('pointerdown',e=>{if(!ativo?.contains(e.target)&&!caixa.contains(e.target))fechar()},true);
+ document.addEventListener('keydown',e=>{if(ativo&&e.key==='Escape'){e.preventDefault();e.stopPropagation();fechar()}},true);
+ document.addEventListener('scroll',e=>{if(e.target!==caixa)fechar()},true);
+ window.addEventListener('resize',fechar);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',instalar);
+else instalar();
+})();
+
 /* NAVAL:JS:END */
 
 

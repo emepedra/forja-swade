@@ -1,0 +1,24 @@
+#dicaSwade {
+ position:fixed;inset:auto;z-index:2147483646;margin:0;box-sizing:border-box;
+ width:min(310px,100vw - 16px);max-height:calc(100dvh - 16px);overflow:auto;
+ overscroll-behavior:contain;overflow-wrap:anywhere;text-align:left;
+ padding:12px 15px;color:#342311;background:linear-gradient(110deg,#eed29a,#fff2cf 55%,#eed6a8);
+ border:1px solid #78532b;border-radius:7px;box-shadow:0 4px 12px #21160955;
+ font:500 15px/1.4 system-ui;
+}
+#dicaSwade strong{display:block;color:#124c51;font:bold 18px/1.3 Georgia,serif;margin-bottom:4px}
+.swade-termo{cursor:help;text-decoration:underline dotted #80562b;text-underline-offset:3px}
+#emJogo.ej-fiel .ej-mini-list li:has(>.swade-ajuda),#mg .swade-par{
+ display:grid;grid-template-columns:minmax(0,1fr) 24px;align-items:center;gap:2px;
+}
+#mg .swade-par>button:first-child{height:100%;padding-inline:3px}
+#emJogo.ej-fiel button.swade-ajuda,#mg .mg-bar button.swade-ajuda{
+ position:relative;z-index:1;display:inline-grid;place-items:center;
+ width:24px;height:30px;min-width:24px;min-height:30px;padding:0;margin:0;
+ background:none;border:0;box-shadow:none;cursor:help;vertical-align:middle;
+}
+#emJogo button.swade-ajuda::before,#mg button.swade-ajuda::before{
+ content:'?';display:block;position:static;width:18px;height:18px;border-radius:50%;
+ color:#fff4d4;background:#245459;font:bold 15px/18px Georgia,serif;text-shadow:none;
+}
+#emJogo.ej-fiel tr.ej-weapon button.ej-attack:has(+.swade-ajuda){display:inline-flex;width:calc(100% - 24px);vertical-align:middle}

@@ -11,7 +11,11 @@ function setup(t){
  const ref=path=>{
   if(!refs.has(path))refs.set(path,{
    on(_,fn){this.fn=fn},off(){this.fn=null},emit(value){this.fn?.({val:()=>value})},
-   async set(value){this.value=value},async update(value){Object.assign(this.value,value);this.beat=true},
+   async set(value){this.value=value},async update(value){
+    if(value['map/mapImageUrl']===null)delete this.value.map.mapImageUrl;
+    else Object.assign(this.value,value);
+    this.beat=true;
+   },
    async remove(){this.value=null},onDisconnect(){return {async remove(){},async cancel(){}}}
   });
   return refs.get(path);
@@ -65,6 +69,8 @@ test('Ponte móvel deduplica, reconstrói o comando e só confirma com ACK e pos
  assert.equal(sent[0].url,'/painel-movimento');
  assert.equal(sent[0].init.headers['X-MP-Painel'],'privado');
  assert.deepEqual(JSON.parse(sent[0].init.body),{op:'move',ct:'ct',tokenId:'1',map:'map',fromX:5,fromY:5,x:25,y:5});
+ delete frame.maps[0].mapImageUrl;send();
+ assert.equal(out.value.map.mapImageUrl,undefined);
  frame.last={id:'ack',code:'ok',after:{x:25,y:5}};send();
  assert.equal(out.value.revision,revision);
  me.x=25;send();

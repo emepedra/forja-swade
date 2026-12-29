@@ -1,5 +1,7 @@
 'use strict';
 const crypto=require('node:crypto');
+const {loadMapImagePayload,manualPayload}=require('./mapa-imagem.cjs');
+const maxBytes=700000; // base64 precisa caber em um campo da sala.
 const PATH=/^[\w.-]{1,180}$/,ID=/^[a-f0-9]{16}$/;
 const validNum=n=>typeof n==='number'&&Number.isFinite(n)&&Math.abs(n)<=1e6;
 const numeric=s=>s==='-'?null:/^-?\d+(?:\.\d+)?$/.test(s)&&validNum(+s)?+s:null;
@@ -26,15 +28,62 @@ function validate(q,s){
  if(q.op==='place'&&(me.tokenId||!me.asset))return 'Combatente já possui token ou não tem imagem atribuída';
  return null;
 }
-function createMovement({mapImageUrl,delay=500,ttl=15000,cli=true,activePanel=()=>false,publish=()=>{}}={}){
+function createMovement({fgDataDir,campaignName,delay=500,ttl=15000,cli=true,activePanel=()=>false,publish=()=>{}}={}){
  let snapshot={maps:[],tokens:[]},lastPoll=0,pending=null,last=null;
  const stale=()=>Date.now()-lastPoll>3000;
  const respond=(r,status,body,type='application/json')=>{r.writeHead(status,{'Content-Type':type,'Cache-Control':'no-store'});r.end(type==='application/json'?JSON.stringify(body):body)};
+ // Um único bitmap autorizado por painel. A troca do arquivo em disco não
+ // deve publicar novas áreas sem uma nova confirmação.
+ let shared=null,version=0;
+ const visible=map=>snapshot.maps.some(m=>m.map===map);
+ function broadcast(){
+  const maps=snapshot.maps.map(m=>shared?.map===m.map?{...m,mapImageUrl:shared.url}:m);
+  publish({...snapshot,maps,pending:pending?.id,last});
+ }
+ function bitmap(req,res,u,panelId){
+  const map=u.searchParams.get('map');
+  if(!panelId||!activePanel(panelId))return respond(res,403,{});
+  if(stale()||!visible(map)||!/^image\.id-\d+\.image$/.test(map))return respond(res,404,{});
+  if(req.method==='GET'){
+   if(shared?.panelId!==panelId||shared.map!==map)return respond(res,403,{});
+   const {mime,buffer,etag}=shared.payload,tag='"'+etag+'"';
+   res.setHeader('ETag',tag);
+   res.setHeader('Cache-Control','private, no-cache');
+   res.setHeader('X-Content-Type-Options','nosniff');
+   if(req.headers['if-none-match']===tag){res.writeHead(304);return res.end()}
+   res.writeHead(200,{'Content-Type':mime,'Content-Length':buffer.length});return res.end(buffer);
+  }
+  if(req.method!=='POST')return respond(res,405,{});
+  const action=u.searchParams.get('action')||'upload';
+  if(!['on','off','upload'].includes(action))return respond(res,400,{});
+  const current=++version;
+  if(action==='off'){
+   shared=null;broadcast();return respond(res,200,{enabled:false});
+  }
+  function enable(payload){
+   if(current!==version||!activePanel(panelId)||stale()||!visible(map))return respond(res,409,{});
+   if(!payload.ok)return respond(res,payload.reason==='too-large'?413:422,payload);
+   shared={panelId,map,payload,url:'data:'+payload.mime+';base64,'+payload.buffer.toString('base64')};
+   broadcast();return respond(res,200,{enabled:true});
+  }
+  if(action==='on')return enable(loadMapImagePayload({fgDataDir,campaignName,mapPath:map,maxBytes}));
+  const chunks=[];let size=0;
+  if(Number(req.headers['content-length'])>maxBytes)return respond(res,413,{});
+  req.on('data',chunk=>{
+   size+=chunk.length;
+   if(size<=maxBytes)chunks.push(chunk);
+   else if(!res.writableEnded)respond(res,413,{});
+  });
+  req.on('end',()=>{
+   if(!res.writableEnded)enable(manualPayload(map,{buffer:Buffer.concat(chunks),mime:req.headers['content-type'],maxBytes}));
+  });
+ }
  function expire(){if(pending&&Date.now()-pending.at>ttl){last={id:pending.id,code:'timeout',note:'Confira o estado atual antes de repetir; não reenviado.'};pending=null}}
  const handle=(req,res,port,panelId)=>{
   if(!['127.0.0.1','::ffff:127.0.0.1'].includes(req.socket.remoteAddress)||![`127.0.0.1:${port}`,`localhost:${port}`].includes(req.headers.host)||(!panelId&&(req.headers.origin||req.headers.referer||req.headers['sec-fetch-site'])))return respond(res,403,{error:'somente a ponte local'});
   let u;try{if((req.url||'').length>32000)throw Error();u=new URL(req.url,'http://localhost')}catch{return respond(res,400,{error:'URL inválida'})}
   expire();
+  if(u.pathname==='/movimento/mapa-imagem')return bitmap(req,res,u,panelId);
   if(req.method==='GET'&&u.pathname==='/movimento/fg/poll'){
    const interrupted=stale();
    snapshot=parseSnapshot(u.searchParams.get('s'));lastPoll=Date.now();const ack=parseAck(u.searchParams.get('a'));
@@ -42,8 +91,8 @@ function createMovement({mapImageUrl,delay=500,ttl=15000,cli=true,activePanel=()
    if(pending&&!pending.sent&&(interrupted||validate(pending.request,snapshot)||(pending.panelId&&!activePanel(pending.panelId)))){
     last={id:pending.id,code:'cancelled'};pending=null;
    }
-   if(mapImageUrl)for(const m of snapshot.maps){try{const url=mapImageUrl(m);if(typeof url==='string'&&/^(https:\/\/|data:image\/(png|jpeg|webp);base64,)/i.test(url))m.mapImageUrl=url}catch{ /* grade sem fundo */ }}
-   publish({...snapshot,pending:pending?.id,last});
+   if(interrupted||shared&&(!visible(shared.map)||!activePanel(shared.panelId))){shared=null;version++}
+   broadcast();
    const command=pending&&!pending.sent?pending.wire:'';if(command)pending.sent=true;
    const owner=pending?.panelId;
    setTimeout(()=>respond(res,200,'MPM1;'+(command&&owner&&!activePanel(owner)?'':command),'text/plain'),command?5:delay);return;

@@ -1,0 +1,65 @@
+/* Lote 6. A moldura ocupa a borda e o preenchimento, sem alterar as grades. */
+body[data-tema=fantasia] #mestrePanel,
+body.naval-active[data-tema=fantasia] #navalPanel {
+  background:#39757a url('assets-gemini/F10-fantasia-navio-mar-16x9.jpg') center/cover;
+}
+body[data-tema=fantasia] #criacao .criacao-largura:not(:has(.trilhas-naval-layout)),
+body[data-tema=fantasia] #criacao .trilhas-naval-layout :is(.trilhas-lateral-naval,.trilhas-centro-naval,.trilhas-painel,.trilhas-painel-fixo) {
+  padding:16px;
+}
+body[data-tema=fantasia] #criacao .criacao-largura:not(:has(.trilhas-naval-layout)),
+body[data-tema=fantasia] #criacao .trilhas-naval-layout :is(.trilhas-lateral-naval,.trilhas-centro-naval,.trilhas-painel,.trilhas-painel-fixo),
+body[data-tema=fantasia] #emJogo.ej-fiel :is(.ej-hero,.ej-card),
+body[data-tema=fantasia] #mestrePanel :is(.ms-unlocks,.ms-bridge,.ms-roster),
+body.naval-active[data-tema=fantasia] #navalPanel .naval-card {
+  border-image:url('assets-uikit/fantasia-panel-frame.png') 130 fill / 13px / 0 stretch;
+}
+body[data-tema=fantasia][data-tema-mesa=true] .pirata-fullscreen-toolbar,
+body[data-tema=fantasia] #criacao :is(.criacao-topo,.criacao-saldo,.criacao-passos,.criacao-rodape),
+body[data-tema=fantasia] #emJogo.ej-fiel .ej-tabs,
+body[data-tema=fantasia] #mestrePanel .ms-cabeca,
+body.naval-active[data-tema=fantasia] #navalPanel .naval-wrap>:is(.naval-summary-card,.naval-banner) {
+  border-image:url('assets-uikit/fantasia-bar-frame.png') 96 120 fill / 8px 14px / 0 stretch;
+  color:#302217;
+}
+body.naval-active[data-tema=fantasia] #navalPanel .naval-banner :is(h2,.naval-notice,.naval-muted,.naval-warning,.naval-ship-type) {
+  color:#302217;text-shadow:none;
+}
+body[data-tema=fantasia] #emJogo.ej-fiel .ej-pp>strong {
+  display:grid;place-items:center;justify-self:center;
+  min-width:58px;min-height:58px;
+  background:url('assets-uikit/fantasia-pp-ring.png') center/contain no-repeat;
+  font:bold 15px/1 Georgia,serif;color:#163e40;text-shadow:0 1px #fff1d5;
+  font-variant-numeric:tabular-nums;
+}
+
+/* A lista de perfis continua rolando dentro do cartão em telas baixas. */
+body.pirate-auth-locked > section#pirateLogin:not([hidden]) {
+  grid-template-rows:minmax(0,1fr);box-sizing:border-box;
+}
+#pirateLogin .pirate-login-card h1::before {
+  content:"";display:block;margin:0 auto 6px;
+  width:clamp(88px,12dvh,104px);aspect-ratio:1;
+  background:url('assets-uikit/login-crest.png') center/contain no-repeat;
+}
+@media(max-height:680px) {
+  #pirateLogin .pirate-login-card h1::before {width:10dvh}
+}
+
+/* Mesma ordem de shipSummary em panel.js. Os rótulos continuam sendo texto. */
+#navalPanel .naval-summary dt {
+  display:flex;align-items:center;justify-content:center;gap:4px;flex-wrap:wrap;
+}
+#navalPanel .naval-summary dt::before {
+  content:"";width:32px;height:32px;
+  background:var(--medalhao) center/contain no-repeat;
+}
+#navalPanel .naval-summary div:nth-child(1) {--medalhao:url('assets-uikit/ship-casco.png')}
+#navalPanel .naval-summary div:nth-child(2) {--medalhao:url('assets-uikit/ship-velocidade.png')}
+#navalPanel .naval-summary div:nth-child(3) {--medalhao:url('assets-uikit/ship-canhoes.png')}
+#navalPanel .naval-summary div:nth-child(4) {--medalhao:url('assets-uikit/ship-tripulacao.png')}
+#navalPanel .naval-summary div:nth-child(5) {--medalhao:url('assets-uikit/ship-suprimentos.png')}
+@media(max-width:650px) {
+  #navalPanel .naval-summary dt {justify-content:flex-start}
+  #navalPanel .naval-summary div:last-child {align-items:center;flex-wrap:wrap}
+}
