@@ -816,16 +816,22 @@ body.pirate-auth-locked > :not(#pirateLogin):not(dialog) {
   width: 10px !important;
   height: 10px !important;
   border-radius: 50% !important;
-  background: #1b8a5a !important;
+  background: #c48218 !important;
   display: inline-block !important;
   margin-right: 6px !important;
   vertical-align: middle !important;
+}
+#emJogo.ej-fiel .ej-roll-entry button[data-status="Sincronizado"] .ej-sync,
+#emJogo.ej-fiel .ej-roll-entry button[data-status="Na conta"] .ej-sync,
+#emJogo.ej-fiel .ej-roll-entry button[data-status="Guardada na conta."] .ej-sync {
+  background: #1b8a5a !important;
 }
 #emJogo.ej-fiel .ej-roll-entry button[data-status="Guardando…"] .ej-sync,
 #emJogo.ej-fiel .ej-roll-entry button[data-status="Buscando ficha"] .ej-sync {
   background: #c48218 !important;
 }
-#emJogo.ej-fiel .ej-roll-entry button[data-status="Sem conexão"] .ej-sync {
+#emJogo.ej-fiel .ej-roll-entry button[data-status="Sem conexão"] .ej-sync,
+#emJogo.ej-fiel .ej-roll-entry button[data-status="Ver conta"] .ej-sync {
   background: #a62b22 !important;
 }
 #emJogo.ej-fiel .ej-roll-entry button[data-status="Só neste aparelho"] .ej-sync {
@@ -952,14 +958,15 @@ body.naval-active #navalPanel .naval-wrap > .naval-summary-card {
   background: #1b8a5a;
 }
 .naval-hdr-share {
+  display: inline-grid !important;
+  place-items: center !important;
   min-width: 44px !important;
   min-height: 44px !important;
   padding: 4px 8px !important;
-  font-size: 17px !important;
   border-radius: 6px !important;
   background: #f5e6c5 !important;
   border: 1px solid #8a6435 !important;
-  color: #2b1a0c !important;
+  color: #231408 !important;
   cursor: pointer;
 }
 dialog.naval-config-dialog[open] {
@@ -1108,8 +1115,8 @@ dialog.naval-config-dialog[open] {
   gap: 6px;
 }
 #navalConfigDialog .naval-upgrade .naval-pair button {
-  min-width: 38px !important;
-  min-height: 38px !important;
+  min-width: 44px !important;
+  min-height: 44px !important;
   font-weight: 800;
   font-size: 18px;
 }
@@ -1160,6 +1167,14 @@ dialog.naval-config-dialog[open] {
   #navalConfigDialog .naval-hero {
     grid-template-columns: 1fr !important;
   }
+  #navalConfigDialog .naval-grid > .naval-stat:nth-child(3):last-child {
+    grid-column: 1 / -1 !important;
+  }
+  #navalConfigDialog .naval-photo:not(:has(img)) {
+    min-height: 96px !important;
+    max-height: 112px !important;
+    aspect-ratio: auto !important;
+  }
 }
 #navalConfigDialog .naval-type-grid {
   display: grid !important;
@@ -1167,13 +1182,13 @@ dialog.naval-config-dialog[open] {
   gap: 8px !important;
 }
 #navalConfigDialog .naval-type {
-  padding: 12px 10px 14px !important;
+  padding: 14px 12px 16px !important;
   background: #fbf3df !important;
   border: 1.5px solid #9d7642 !important;
   border-radius: 8px !important;
   color: #23160a !important;
   text-align: center;
-  line-height: 1.3 !important;
+  line-height: 1.35 !important;
 }
 #navalConfigDialog .naval-type small {
   display: block;
@@ -1334,6 +1349,36 @@ body.naval-active #navalPanel .naval-pill {
     overflow: visible !important;
     margin: auto 0 !important;
     flex: 0 0 auto !important;
+  }
+  /* Compacta o cabeçalho do Login quando o teclado PIN está aberto em telas curtas (402x700) para Entrar caber acima do corte */
+  body.pirate-auth-locked > #pirateLogin.room-pin-open:not([hidden]) {
+    padding-top: max(8px, env(safe-area-inset-top, 6px)) !important;
+    padding-bottom: calc(12px + env(safe-area-inset-bottom, 8px)) !important;
+  }
+  body.pirate-auth-locked > #pirateLogin.room-pin-open:not([hidden]) .pirate-login-card {
+    padding: 12px 14px !important;
+    gap: 6px !important;
+  }
+  body.pirate-auth-locked > #pirateLogin.room-pin-open:not([hidden]) .pirate-login-card h1,
+  body.pirate-auth-locked > #pirateLogin.room-pin-open:not([hidden]) .pirate-login-title {
+    font-size: 24px !important;
+    margin: 0 !important;
+    line-height: 1.05 !important;
+  }
+  body.pirate-auth-locked > #pirateLogin.room-pin-open:not([hidden]) .pirate-login-card > p,
+  body.pirate-auth-locked > #pirateLogin.room-pin-open:not([hidden]) .pirate-login-crest,
+  body.pirate-auth-locked > #pirateLogin.room-pin-open:not([hidden]) .room-access-caption {
+    display: none !important;
+  }
+  body.pirate-auth-locked > #pirateLogin.room-pin-open:not([hidden]) .room-access-heading {
+    font-size: 16px !important;
+    margin: 2px 0 0 !important;
+  }
+  body.pirate-auth-locked > #pirateLogin.room-pin-open:not([hidden]) .room-access-form {
+    gap: 5px !important;
+  }
+  body.pirate-auth-locked > #pirateLogin.room-pin-open:not([hidden]) .room-pin-pad {
+    gap: 5px !important;
   }
 
   /* Botões de Tripulação em Navios com largura uniforme no mobile */

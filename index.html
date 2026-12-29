@@ -4360,16 +4360,22 @@ body.pirate-auth-locked > :not(#pirateLogin):not(dialog) {
   width: 10px !important;
   height: 10px !important;
   border-radius: 50% !important;
-  background: #1b8a5a !important;
+  background: #c48218 !important;
   display: inline-block !important;
   margin-right: 6px !important;
   vertical-align: middle !important;
+}
+#emJogo.ej-fiel .ej-roll-entry button[data-status="Sincronizado"] .ej-sync,
+#emJogo.ej-fiel .ej-roll-entry button[data-status="Na conta"] .ej-sync,
+#emJogo.ej-fiel .ej-roll-entry button[data-status="Guardada na conta."] .ej-sync {
+  background: #1b8a5a !important;
 }
 #emJogo.ej-fiel .ej-roll-entry button[data-status="Guardando…"] .ej-sync,
 #emJogo.ej-fiel .ej-roll-entry button[data-status="Buscando ficha"] .ej-sync {
   background: #c48218 !important;
 }
-#emJogo.ej-fiel .ej-roll-entry button[data-status="Sem conexão"] .ej-sync {
+#emJogo.ej-fiel .ej-roll-entry button[data-status="Sem conexão"] .ej-sync,
+#emJogo.ej-fiel .ej-roll-entry button[data-status="Ver conta"] .ej-sync {
   background: #a62b22 !important;
 }
 #emJogo.ej-fiel .ej-roll-entry button[data-status="Só neste aparelho"] .ej-sync {
@@ -4496,14 +4502,15 @@ body.naval-active #navalPanel .naval-wrap > .naval-summary-card {
   background: #1b8a5a;
 }
 .naval-hdr-share {
+  display: inline-grid !important;
+  place-items: center !important;
   min-width: 44px !important;
   min-height: 44px !important;
   padding: 4px 8px !important;
-  font-size: 17px !important;
   border-radius: 6px !important;
   background: #f5e6c5 !important;
   border: 1px solid #8a6435 !important;
-  color: #2b1a0c !important;
+  color: #231408 !important;
   cursor: pointer;
 }
 dialog.naval-config-dialog[open] {
@@ -4652,8 +4659,8 @@ dialog.naval-config-dialog[open] {
   gap: 6px;
 }
 #navalConfigDialog .naval-upgrade .naval-pair button {
-  min-width: 38px !important;
-  min-height: 38px !important;
+  min-width: 44px !important;
+  min-height: 44px !important;
   font-weight: 800;
   font-size: 18px;
 }
@@ -4704,6 +4711,14 @@ dialog.naval-config-dialog[open] {
   #navalConfigDialog .naval-hero {
     grid-template-columns: 1fr !important;
   }
+  #navalConfigDialog .naval-grid > .naval-stat:nth-child(3):last-child {
+    grid-column: 1 / -1 !important;
+  }
+  #navalConfigDialog .naval-photo:not(:has(img)) {
+    min-height: 96px !important;
+    max-height: 112px !important;
+    aspect-ratio: auto !important;
+  }
 }
 #navalConfigDialog .naval-type-grid {
   display: grid !important;
@@ -4711,13 +4726,13 @@ dialog.naval-config-dialog[open] {
   gap: 8px !important;
 }
 #navalConfigDialog .naval-type {
-  padding: 12px 10px 14px !important;
+  padding: 14px 12px 16px !important;
   background: #fbf3df !important;
   border: 1.5px solid #9d7642 !important;
   border-radius: 8px !important;
   color: #23160a !important;
   text-align: center;
-  line-height: 1.3 !important;
+  line-height: 1.35 !important;
 }
 #navalConfigDialog .naval-type small {
   display: block;
@@ -4878,6 +4893,36 @@ body.naval-active #navalPanel .naval-pill {
     overflow: visible !important;
     margin: auto 0 !important;
     flex: 0 0 auto !important;
+  }
+  /* Compacta o cabeçalho do Login quando o teclado PIN está aberto em telas curtas (402x700) para Entrar caber acima do corte */
+  body.pirate-auth-locked > #pirateLogin.room-pin-open:not([hidden]) {
+    padding-top: max(8px, env(safe-area-inset-top, 6px)) !important;
+    padding-bottom: calc(12px + env(safe-area-inset-bottom, 8px)) !important;
+  }
+  body.pirate-auth-locked > #pirateLogin.room-pin-open:not([hidden]) .pirate-login-card {
+    padding: 12px 14px !important;
+    gap: 6px !important;
+  }
+  body.pirate-auth-locked > #pirateLogin.room-pin-open:not([hidden]) .pirate-login-card h1,
+  body.pirate-auth-locked > #pirateLogin.room-pin-open:not([hidden]) .pirate-login-title {
+    font-size: 24px !important;
+    margin: 0 !important;
+    line-height: 1.05 !important;
+  }
+  body.pirate-auth-locked > #pirateLogin.room-pin-open:not([hidden]) .pirate-login-card > p,
+  body.pirate-auth-locked > #pirateLogin.room-pin-open:not([hidden]) .pirate-login-crest,
+  body.pirate-auth-locked > #pirateLogin.room-pin-open:not([hidden]) .room-access-caption {
+    display: none !important;
+  }
+  body.pirate-auth-locked > #pirateLogin.room-pin-open:not([hidden]) .room-access-heading {
+    font-size: 16px !important;
+    margin: 2px 0 0 !important;
+  }
+  body.pirate-auth-locked > #pirateLogin.room-pin-open:not([hidden]) .room-access-form {
+    gap: 5px !important;
+  }
+  body.pirate-auth-locked > #pirateLogin.room-pin-open:not([hidden]) .room-pin-pad {
+    gap: 5px !important;
   }
 
   /* Botões de Tripulação em Navios com largura uniforme no mobile */
@@ -6206,6 +6251,7 @@ function mount(container,{client,status}){
    inp.setAttribute('inputmode',on?'none':'text');
    pad.hidden=!on;
    kbToggle.textContent=on?'Usar teclado do aparelho (letras)':'Usar teclado PIN do site';
+   view.closest('#pirateLogin')?.classList.toggle('room-pin-open',on);
    if(!on)inp.focus();
   };
   const pad=node('div',null,'room-pin-pad');
@@ -6225,12 +6271,14 @@ function mount(container,{client,status}){
   f.onsubmit=ev=>{ev.preventDefault();if(!inp.value)return;const value=inp.value;inp.value='';message('');begin(async()=>{const x=await client.login(perfil,value);if(!x.ok)message(errorText(x))})};
  }
  function create(){
+  view.closest('#pirateLogin')?.classList.remove('room-pin-open');
   message('');view.replaceChildren(node('h3','Novo jogador','room-access-heading'),node('p','Seu perfil começa aberto: qualquer visitante pode entrar nele. Você pode definir uma senha depois pelo Menu, sem precisar cadastrar e-mail.','room-access-caption'));
   const f=node('form',null,'room-access-form'),inp=field(f,'Nome do jogador','text','nickname','room-new-name');inp.required=true;inp.maxLength=80;submit(f,'Criar e entrar');back(f);view.append(f);inp.focus();
   f.onsubmit=ev=>{ev.preventDefault();const v=inp.value.trim();message('');begin(async()=>{const x=await client.create(v);
     if(!x.ok){message(errorText(x));if(x.error==='profile_exists'&&profileId.test(x.id)&&!f.querySelector('.room-existing')){const b=button('Escolher o perfil existente',()=>{message('');list()},'room-existing room-secondary');f.append(b)}}})};
  }
  async function list(){
+  view.closest('#pirateLogin')?.classList.remove('room-pin-open');
   view.replaceChildren(node('p','Carregando perfis…','room-access-caption'));busy=false;
   const result=await client.list();if(!live())return;
   if(!result.ok){view.replaceChildren(node('p','Não foi possível obter os perfis da mesa.','room-access-caption'),button('Tentar novamente',()=>list()));message(errorText(result));return;}
@@ -7628,6 +7676,14 @@ const moneyN=x=>x==null?'—':'$ '+Number(x).toLocaleString('pt-BR',{maximumFrac
 const readKey=k=>{try{return localStorage.getItem(k)||''}catch{return''}},writeKey=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
 let localUid=readKey('forja-naval-device-v1')||N.roomId();writeKey('forja-naval-device-v1',localUid);
 let store=N.localStore(M,localStorage,localUid),data=store.read(),connected=true,settings=null,unsub,notice='',timer,dirty='',active=false,page='personagens',wish=location.hash==='#mestre',pictureTarget=null,portraitCache=new Map(),portraitBusy=false,portraitMessage='',confirmAction=null,busy=false,campaignRoomId=null,woundsBusy=false;
+const pendingDrafts=new Map();
+const draftValue=(k,fallback)=>pendingDrafts.has(k)?pendingDrafts.get(k):fallback;
+function liveNotice(){
+ if(store.mode==='firebase'&&!connected){
+  return notice&&/sem conexão|reconect|rascunho/i.test(notice)?notice:'Sem conexão — reconectando… Rascunhos em edição serão preservados.';
+ }
+ return notice;
+}
 const linkKey=()=> 'forja-naval-linked-v1:'+ (store.id||'local')+':'+store.uid;
 const ownLinked=()=>readKey(linkKey())===S.characterId;
 // Quando o mestre abre a ficha de um jogador, os controles valem para esse jogador.
@@ -7650,9 +7706,9 @@ async function changeResource(id,what){
  try{await store.changeResources(what.set!=null?{set:{[id]:what.set}}:known?{add:{[id]:what.add}}:{set:{[id]:start+what.add}},who())}catch(e){error(e)}finally{woundsBusy=false;personalControls()}}
 function error(e){notice=e?.message||String(e);render()}
 function announce(s){notice=s;render()}
-async function change(fn){try{if(await store.change(fn)===false)announce('Alteração não permitida pelos limites atuais.');else{notice='';render()}}catch(e){error(e)}}
+async function change(fn,draftKey=''){try{if(await store.change(fn)===false){announce('Alteração não permitida pelos limites atuais.');return false}else{if(draftKey)pendingDrafts.delete(draftKey);notice='';render();return true}}catch(e){error(e);return false}}
 function syncRoute(){if(!campaignRoomId||store.mode!=='firebase')return;let u=new URL(location.href);u.searchParams.delete('navio');u.pathname='/';u.hash=active?'navios':(page==='mestre'||wish?'mestre':'');if(u.href!==location.href)history.replaceState(null,'',u.href)}
-function subscribe(){clearPortraitCache();portraitMessage='';unsub?.();unsub=store.subscribe((v,c)=>{let link=connected!==c,before=JSON.stringify(data.players[who()]?.play),after;data=v;connected=c;globalThis.ForjaTemaMesa?.update(store,data,c);if(link)clearPortraitCache();ForjaFicha.attach(store,c);globalThis.ForjaNivel?.update(store,data,c);acting();mastering();after=JSON.stringify(data.players[who()]?.play);if(pullWounds()||link||before!==after)personalControls();syncRoute();if(active)render();if(c)syncPersonal();if(link)refreshPortraitUI()});refreshPortraitUI()}
+function subscribe(){clearPortraitCache();portraitMessage='';unsub?.();unsub=store.subscribe((v,c)=>{let link=connected!==c,before=JSON.stringify(data.players[who()]?.play),after;data=v;connected=c;if(link&&c&&/sem conexão|reconect/i.test(notice))notice='Navio compartilhado conectado.';globalThis.ForjaTemaMesa?.update(store,data,c);if(link)clearPortraitCache();ForjaFicha.attach(store,c);globalThis.ForjaNivel?.update(store,data,c);acting();mastering();after=JSON.stringify(data.players[who()]?.play);if(pullWounds()||link||before!==after)personalControls();syncRoute();if(active)render();if(c)syncPersonal();if(link)refreshPortraitUI()});refreshPortraitUI()}
 // O painel do mestre so existe para quem e mestre ou dono, com a mesa conectada.
 function mastering(){let ok=ForjaMestre.attach(store,connected);if(ok&&wish){wish=false;activate('mestre')}else if(!ok&&page==='mestre')activate('personagens')}
 const acting=()=>ForjaModoAcao.attach(store,who(),!ForjaFicha.viewing());
@@ -7719,7 +7775,7 @@ function section(title,html,cls='',id=''){return '<section class="naval-card '+c
 function jump(to,label){return '<button type="button" class="naval-jump" data-naval-jump="'+to+'">'+escN(label)+'</button>'}
 const crewLabel=d=>({excedido:'capacidade excedida',ideal:'tripulação ideal',reduzido:'tripulação reduzida',insuficiente:'tripulação insuficiente',indefinido:'mínimo não definido'}[d.crewState]||'Modelo não definido');
 function shipBasics(s,d){let types='<div class="naval-type-grid">'+M.c.ships.map(t=>'<button class="naval-type" data-naval-type="'+t.id+'" aria-pressed="'+(s.type===t.id)+'" title="'+escN(t.role)+'">'+escN(t.name)+'<small>'+t.idealMin+'–'+t.maxCrew+' pessoas</small><small class="naval-type-role">'+escN(t.role)+'</small></button>').join('')+'</div>';
- return '<div class="naval-hero"><div>'+photo(s.portrait,'ship')+'</div><div>'+input('name','Nome do navio',s.name)+'<label class="naval-label">Descrição<textarea data-naval-field="description" maxlength="2500" placeholder="Como é a embarcação?">'+escN(s.description)+'</textarea></label></div></div><h4>Tipo de embarcação</h4>'+types+(d.type?'<p class="naval-muted">'+escN(d.type.role)+'</p>':'<p class="naval-muted">Escolha o modelo para preencher os valores-base.</p>')}
+ return '<div class="naval-hero"><div>'+photo(s.portrait,'ship')+'</div><div>'+input('name','Nome do navio',draftValue('name',s.name))+'<label class="naval-label">Descrição<textarea data-naval-field="description" maxlength="2500" placeholder="Como é a embarcação?">'+escN(draftValue('description',s.description))+'</textarea></label></div></div><h4>Tipo de embarcação</h4>'+types+(d.type?'<p class="naval-muted">'+escN(d.type.role)+'</p>':'<p class="naval-muted">Escolha o modelo para preencher os valores-base.</p>')}
 
 function shipSummary(s,d){
  // O modelo tem tipo de canhão e capacidade de carga, mas não saldo de provisões.
@@ -7751,7 +7807,7 @@ function shipState(s,d){
  out+='<div class="naval-grid naval-structure">'+stat('Resistência (Armadura)',d.toughness+' ('+d.armor+')')+stat('Deslocamento',d.move)+stat('Carga',d.cargo+(d.cargoBonus?' +'+d.cargoBonus+' cat.':''))+stat('CdT — Cadência de tiro',d.rate+' / '+d.type.rateMax)+stat('EM — Espaços de melhoria',d.emUsed+' / '+(d.emMax??'A definir'))+stat('Riqueza coletiva',d.wealth?'d'+d.wealth:'—',s.economyMode==='sum'?'Soma dos jogadores; não debita.':'Valor manual; não debita.')+counter('ignoredWounds','Penalidades ignoradas',s.ignoredWounds,s.wounds,'Máximo: ferimentos registrados')+'</div>';
  return out+links;
 }
-function repairs(s){let r=M.c.repairs.find(x=>x.id===s.repairType)||M.c.repairs[0];return '<div class="naval-controls"><label class="naval-label">Modalidade<select data-naval-field="repairType">'+M.c.repairs.map(x=>'<option value="'+x.id+'" '+(x.id===r.id?'selected':'')+'>'+escN(x.name)+'</option>').join('')+'</select></label><div class="naval-stat"><span>Consertar</span><strong>'+(r.modifier||'0')+'</strong></div></div><div class="naval-grid" style="margin-top:8px">'+stat('Tempo',r.hours==null?'Ação':r.hours+' h')+stat('Materiais',moneyN(r.price))+'</div><p class="naval-muted">'+escN(r.note)+' Nenhuma consequência é aplicada automaticamente.</p><label class="naval-label">Registro de reparos e avarias<textarea data-naval-field="repairNotes" maxlength="2500" placeholder="Registre resultados, tempo, materiais e reparos...">'+escN(s.repairNotes)+'</textarea></label>'}
+function repairs(s){let r=M.c.repairs.find(x=>x.id===s.repairType)||M.c.repairs[0];return '<div class="naval-controls"><label class="naval-label">Modalidade<select data-naval-field="repairType">'+M.c.repairs.map(x=>'<option value="'+x.id+'" '+(x.id===r.id?'selected':'')+'>'+escN(x.name)+'</option>').join('')+'</select></label><div class="naval-stat"><span>Consertar</span><strong>'+(r.modifier||'0')+'</strong></div></div><div class="naval-grid" style="margin-top:8px">'+stat('Tempo',r.hours==null?'Ação':r.hours+' h')+stat('Materiais',moneyN(r.price))+'</div><p class="naval-muted">'+escN(r.note)+' Nenhuma consequência é aplicada automaticamente.</p><label class="naval-label">Registro de reparos e avarias<textarea data-naval-field="repairNotes" maxlength="2500" placeholder="Registre resultados, tempo, materiais e reparos...">'+escN(draftValue('repairNotes',s.repairNotes))+'</textarea></label>'}
 function economy(s,d){let sum='<div class="naval-stat"><span>Riqueza coletiva</span><strong>'+(d.wealth?'d'+d.wealth:'—')+'</strong><span>'+(s.economyMode==='sum'?'Soma dos personagens vinculados':'Valor manual')+'</span></div>';return sum+'<div class="naval-controls"><label class="naval-label">Modo de economia<select data-naval-field="economyMode"><option value="sum" '+(s.economyMode==='sum'?'selected':'')+'>Soma dos dados dos jogadores</option><option value="manual" '+(s.economyMode==='manual'?'selected':'')+'>Dado manual</option></select></label>'+(s.economyMode==='manual'?input('manualWealth','Faces do dado',s.manualWealth,'number'):input('baseValue','Valor base do navio',s.baseValue,'number','A definir'))+'</div>'+(s.economyMode==='manual'?input('baseValue','Valor base do navio',s.baseValue,'number','A definir'):'')+'<div class="naval-grid" style="margin-top:8px">'+stat('Custo das melhorias',moneyN(d.upgradePrice))+stat('Parte do saque NPCs',(d.specialistShare||0)+'%')+'</div><p class="naval-muted">O dado serve aos testes da mesa. Nenhuma Riqueza pessoal ou saldo é debitado.</p>'}
 
 function upgradeMessage(issue,x,remove=false){
@@ -7803,8 +7859,9 @@ function syncNavalHeader(){
  const ok=store.mode==='firebase'&&connected;
  const label=store.mode==='firebase'?(connected?'Sincronizado':'Reconectando…'):'Modo local';
  const canInvite=!!(campaignRoomId||settings)&&store.mode==='firebase';
+ const linkSvg='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>';
  box.innerHTML='<span class="naval-hdr-sync'+(ok?' online':'')+'" title="'+escN(label)+'" aria-label="'+escN(label)+'"><i aria-hidden="true"></i></span>'
-  +(canInvite?'<button type="button" class="naval-hdr-share" data-naval-action="invite" title="Copiar link da página do navio" aria-label="Copiar link da página do navio">🔗</button>':'');
+  +(canInvite?'<button type="button" class="naval-hdr-share" data-naval-action="invite" title="Copiar link da página do navio" aria-label="Copiar link da página do navio">'+linkSvg+'</button>':'');
  const shareBtn=box.querySelector('[data-naval-action="invite"]');
  if(shareBtn)shareBtn.onclick=()=>action('invite');
 }
@@ -7827,35 +7884,40 @@ function renderNavalModal(){
    handleNavalClick(e);
   });
   d.addEventListener('change',handleNavalChange);
+  d.addEventListener('input',handleNavalInput);
  }
  if(!navalModalTab)return;
- // Preserva scroll, details abertos e texto em digitação durante atualizações compartilhadas
+ // Preserva scroll, details abertos, seleção completa, controles focados e rascunhos
  const prevBody=d.querySelector('.naval-modal-body');
  const prevScroll=prevBody?prevBody.scrollTop:0;
  const openDetails=new Set([...d.querySelectorAll('details[data-naval-details][open]')].map(e=>e.dataset.navalDetails));
  const focus=document.activeElement;
- const keep=focus&&d.contains(focus)&&['INPUT','TEXTAREA'].includes(focus.tagName)&&focus.type!=='file'?{field:focus.dataset.navalField,value:focus.value,sel:focus.selectionStart}:null;
- const s=data.ship,d2=M.derive(s,data.players);
+ const keep=focus&&d.contains(focus)&&['INPUT','TEXTAREA'].includes(focus.tagName)&&focus.type!=='file'?{field:focus.dataset.navalField,value:focus.value,selStart:focus.selectionStart,selEnd:focus.selectionEnd}:null;
+ const focusKey=focus&&d.contains(focus)&&!keep?(focus.closest('summary')?'details:'+focus.closest('details')?.dataset.navalDetails:focus.matches('button,select')?Array.from(focus.attributes).filter(a=>a.name.startsWith('data-')).map(a=>a.name+'='+a.value).join('|'):''):null;
+ const s=data.ship,d2=M.derive(s,data.players),msg=liveNotice();
  const title=navalModalTab==='melhorias'?'Melhorias & Evolução do Navio':'Configurações da Embarcação';
  d.innerHTML='<div class="dialog-top"><h2>'+title+'</h2><button type="button" data-naval-modal-close aria-label="Fechar">×</button></div>'
   +'<div class="naval-modal-tabs" role="tablist"><button type="button" role="tab" data-naval-modal-tab="melhorias" aria-selected="'+(navalModalTab==='melhorias')+'">Melhorias navais</button><button type="button" role="tab" data-naval-modal-tab="embarcacao" aria-selected="'+(navalModalTab==='embarcacao')+'">Embarcação e tipo</button></div>'
-  +(notice?'<p class="naval-modal-notice" role="status">'+escN(notice)+'</p>':'')
+  +(msg?'<p class="naval-modal-notice" role="status">'+escN(msg)+'</p>':'')
   +'<div class="naval-modal-body">'+(navalModalTab==='melhorias'?upgrades(s,d2):shipBasics(s,d2))+'</div>';
  for(const el of d.querySelectorAll('details[data-naval-details]'))el.open=openDetails.has(el.dataset.navalDetails);
  const nextBody=d.querySelector('.naval-modal-body');
  if(nextBody)nextBody.scrollTop=prevScroll;
  if(keep){
   const f=d.querySelector('[data-naval-field="'+keep.field+'"]');
-  if(f){f.value=keep.value;f.focus({preventScroll:true});if(keep.sel!=null)try{f.setSelectionRange(keep.sel,keep.sel)}catch{}}
+  if(f){f.value=keep.value;f.focus({preventScroll:true});if(keep.selStart!=null)try{f.setSelectionRange(keep.selStart,keep.selEnd??keep.selStart)}catch{}}
+ }else if(focusKey){
+  const el=focusKey.startsWith('details:')?[...d.querySelectorAll('details[data-naval-details]')].find(e=>'details:'+e.dataset.navalDetails===focusKey)?.querySelector('summary'):[...d.querySelectorAll('button,select')].find(e=>Array.from(e.attributes).filter(a=>a.name.startsWith('data-')).map(a=>a.name+'='+a.value).join('|')===focusKey);
+  if(el&&!el.disabled)el.focus({preventScroll:true});
  }
 }
 function render(){syncNavalHeader();if(!active)return;
- let root=$n('navalPanel'),s=data.ship,d=M.derive(s,data.players),focus=document.activeElement,keep=focus&&root.contains(focus)&&['INPUT','TEXTAREA'].includes(focus.tagName)&&focus.type!=='file'?{field:focus.dataset.navalField,npc:focus.dataset.navalNpc,prop:focus.dataset.prop,value:focus.value,sel:focus.selectionStart}:null,scroll=root.scrollTop;
+ let root=$n('navalPanel'),s=data.ship,d=M.derive(s,data.players),focus=document.activeElement,keep=focus&&root.contains(focus)&&['INPUT','TEXTAREA'].includes(focus.tagName)&&focus.type!=='file'?{field:focus.dataset.navalField,npc:focus.dataset.navalNpc,prop:focus.dataset.prop,value:focus.value,selStart:focus.selectionStart,selEnd:focus.selectionEnd}:null,scroll=root.scrollTop;
  const offsets=Array.from(root.querySelectorAll('.naval-stack'),el=>el.scrollTop);
  const openDetails=new Set([...root.querySelectorAll('details[data-naval-details][open]')].map(e=>e.dataset.navalDetails));
  const focusKey=focus&&root.contains(focus)&&!keep?(focus.closest('summary')?'details:'+focus.closest('details')?.dataset.navalDetails:focus.matches('button,select')?Array.from(focus.attributes).filter(a=>a.name.startsWith('data-')).map(a=>a.name+'='+a.value).join('|'):''):null;
  const reconnectBtn=(campaignRoomId&&store.mode!=='firebase')?'<button class="primary" data-naval-action="reconnect">Conectar à mesa</button>':'';
- root.innerHTML='<div class="naval-wrap"><div class="naval-banner"><div><h2>'+escN(s.name||'Navio da tripulação')+'</h2><p class="naval-ship-type">'+escN(d.type?.name||'Modelo a definir')+'</p><div class="naval-notice" role="status">'+escN(notice)+'</div></div><div class="naval-banner-actions">'+reconnectBtn+'<button type="button" class="primary" data-naval-open="melhorias">Melhorias</button><button type="button" data-naval-open="embarcacao">Configurar navio</button></div></div>'+
+ root.innerHTML='<div class="naval-wrap"><div class="naval-banner"><div><h2>'+escN(s.name||'Navio da tripulação')+'</h2><p class="naval-ship-type">'+escN(d.type?.name||'Modelo a definir')+'</p><div class="naval-notice" role="status">'+escN(liveNotice())+'</div></div><div class="naval-banner-actions">'+reconnectBtn+'<button type="button" class="primary" data-naval-open="melhorias">Melhorias</button><button type="button" data-naval-open="embarcacao">Configurar navio</button></div></div>'+
   section('Estado e recursos',shipSummary(s,d),'naval-wide naval-summary-card')+
   '<div class="naval-stack">'+section('Controles de bordo',shipState(s,d),'naval-overview','naval-estado')+
   section('Tripulação',crew(s,d),'naval-crew-card','naval-tripulacao')+'</div><div class="naval-stack">'+section('Reparos',repairs(s),'naval-repair-card','naval-reparos')+section('Economia',economy(s,d),'naval-economy-card','naval-economia')+'</div></div>';
@@ -7863,7 +7925,7 @@ function render(){syncNavalHeader();if(!active)return;
  if($n('navalConfigDialog')?.open)renderNavalModal();
  root.scrollTop=scroll;
  root.querySelectorAll('.naval-stack').forEach((el,i)=>{el.scrollTop=offsets[i]??0});
- if(keep){let choices=[...root.querySelectorAll('input[data-naval-field],textarea[data-naval-field],input[data-naval-npc]')],f=choices.find(e=>keep.field?e.dataset.navalField===keep.field:e.dataset.navalNpc===keep.npc&&e.dataset.prop===keep.prop);if(f){f.value=keep.value;f.focus({preventScroll:true});if(keep.sel!=null)try{f.setSelectionRange(keep.sel,keep.sel)}catch{}}}
+ if(keep){let choices=[...root.querySelectorAll('input[data-naval-field],textarea[data-naval-field],input[data-naval-npc]')],f=choices.find(e=>keep.field?e.dataset.navalField===keep.field:e.dataset.navalNpc===keep.npc&&e.dataset.prop===keep.prop);if(f){f.value=keep.value;f.focus({preventScroll:true});if(keep.selStart!=null)try{f.setSelectionRange(keep.selStart,keep.selEnd??keep.selStart)}catch{}}}
  else if(focusKey){const el=focusKey.startsWith('details:')?[...root.querySelectorAll('details[data-naval-details]')].find(e=>'details:'+e.dataset.navalDetails===focusKey)?.querySelector('summary'):[...root.querySelectorAll('button,select')].find(e=>Array.from(e.attributes).filter(a=>a.name.startsWith('data-')).map(a=>a.name+'='+a.value).join('|')===focusKey);if(el&&!el.disabled)el.focus({preventScroll:true})}
 }
 function jumpNaval(to){
@@ -7887,8 +7949,10 @@ async function action(a){if(['link','unlink'].includes(a)&&ForjaFicha.viewing())
  if(a==='invite'){try{await navigator.clipboard.writeText(inviteUrl());announce('Link da página copiado. O acesso depende da autorização da mesa.')}catch{$n('navalDialogTitle').textContent='Página do navio';$n('navalDialogText').textContent='Copie o link. Ele não concede acesso por si só.';$n('navalDialogInput').hidden=false;$n('navalDialogInput').value=inviteUrl();$n('navalDialogOK').textContent='Fechar';confirmAction=null;$n('navalDialog').showModal();$n('navalDialogInput').select()}return}
 }
 function handleNavalClick(e){let b=e.target.closest('button');if(!b)return;let ds=b.dataset;if(ds.navalOpen)return openNavalModal(ds.navalOpen);if(ds.navalJump)return jumpNaval(ds.navalJump);if(ds.navalType){if(ds.navalType===data.ship.type)return;let fn=()=>change(s=>M.changeType(s,ds.navalType));if(data.ship.type)confirmN('Trocar modelo','Isto redefine as estatísticas, limites e melhorias do navio. Nome, descrição e tripulação permanecem.',fn);else fn();return}if(ds.navalAdjust)return change((s,p)=>M.adjust(s,ds.navalAdjust,Number(ds.delta),p));if(ds.navalMod)return change(s=>Number(ds.delta)>0?M.addUpgrade(s,ds.navalMod):M.removeUpgrade(s,ds.navalMod));if(ds.navalAction)return action(ds.navalAction);if(ds.navalRemove)return confirmN('Remover tripulante','Retirar o cartão do navio?',()=>change(s=>{if(!s.npcs?.[ds.navalRemove])return false;delete s.npcs[ds.navalRemove]}));if(ds.navalPicture){if(ds.navalPicture==='player'&&ds.id===store.uid)return pickPortrait();pictureTarget={kind:ds.navalPicture,id:ds.id};$n('navalFile').click()}}
-function handleNavalChange(e){let el=e.target,ds=el.dataset;if(ds.navalField){let v=el.type==='number'?(el.value===''?-1:Number(el.value)):el.value;change((s,p)=>M.setField(s,ds.navalField,v,p))}else if(ds.navalNpc){let v=el.value;change(s=>{let n=s.npcs?.[ds.navalNpc];if(!n)return false;if(ds.prop==='specialty'&&v&&!M.npcMap[v])return false;if(ds.prop==='specialty'&&v==='medico-de-bordo'&&Object.entries(s.npcs).filter(([id,x])=>id!==ds.navalNpc&&x.specialty===v).length>=2)return false;n[ds.prop]=v.slice(0,80);return true})}}
+function handleNavalInput(e){let el=e.target,ds=el.dataset;if(ds.navalField&&['INPUT','TEXTAREA'].includes(el.tagName)&&el.type!=='file')pendingDrafts.set(ds.navalField,el.value)}
+function handleNavalChange(e){let el=e.target,ds=el.dataset;if(ds.navalField){let v=el.type==='number'?(el.value===''?-1:Number(el.value)):el.value;if(['INPUT','TEXTAREA'].includes(el.tagName)&&el.type!=='file')pendingDrafts.set(ds.navalField,el.value);change((s,p)=>M.setField(s,ds.navalField,v,p),ds.navalField)}else if(ds.navalNpc){let v=el.value;change(s=>{let n=s.npcs?.[ds.navalNpc];if(!n)return false;if(ds.prop==='specialty'&&v&&!M.npcMap[v])return false;if(ds.prop==='specialty'&&v==='medico-de-bordo'&&Object.entries(s.npcs).filter(([id,x])=>id!==ds.navalNpc&&x.specialty===v).length>=2)return false;n[ds.prop]=v.slice(0,80);return true})}}
 $n('navalPanel').addEventListener('click',handleNavalClick);
+$n('navalPanel').addEventListener('input',handleNavalInput);
 $n('navalPanel').addEventListener('change',handleNavalChange);
 $n('navalFile').onchange=async e=>{let file=e.target.files[0],target=pictureTarget;if(!file||!target)return;if(target.kind==='character'){portraitBusy=true;portraitMessage='';refreshPortraitUI();try{if(store!==target.store||S.characterId!==target.cid||store.uid!==target.uid||!ForjaFicha.canSavePortrait())throw Error('A ficha mudou. Tente novamente.');const blob=await N.imageBlob(file),ref=await target.store.uploadPortrait(blob);if(store!==target.store||S.characterId!==target.cid||!ForjaAccess.isAllowed())throw Error('A ficha mudou. Tente novamente.');await ForjaFicha.savePortrait(ref,target.cid);portraitMessage='Foto salva na conta.'}catch(err){portraitMessage=err.message||'Não foi possível enviar a foto.'}finally{portraitBusy=false;e.target.value='';pictureTarget=null;refreshPortraitUI()}return}try{let blob=await N.imageBlob(file),url=await store.upload(blob);if(target.kind==='ship')await change(s=>{s.portrait=url});else if(target.kind==='npc')await change(s=>{if(!s.npcs?.[target.id])return false;s.npcs[target.id].portrait=url;return true});else if(target.kind==='player'&&target.id===store.uid&&!ForjaFicha.viewing()&&linked()){let p={...personalProjection(),portrait:url};await(store.mode==='firebase'?store.publishProfile(p):store.publish(p));dirty='';announce('Retrato atualizado.')}}catch(err){error(err)}finally{e.target.value='';pictureTarget=null}};
 $n('navalDialogCancel').onclick=()=>{$n('navalDialog').close();confirmAction=null};$n('navalDialogOK').onclick=()=>{let fn=confirmAction;confirmAction=null;$n('navalDialog').close();fn?.()};
@@ -8903,7 +8967,11 @@ function draw(s){
  rollButton.setAttribute('aria-label','Rolagens');
  rollButton.setAttribute('aria-describedby',help.id);
  rollButton.dataset.status=s.sheetStatus;
- rollButton.prepend(node('span',s.sheetStatus+' · ','ej-sync'));
+ rollButton.title='Rolagens · '+s.sheetStatus;
+ const syncDot=node('span',s.sheetStatus+' · ','ej-sync');
+ syncDot.setAttribute('role','img');
+ syncDot.setAttribute('aria-label','Sincronização: '+s.sheetStatus);
+ rollButton.prepend(syncDot);
  rollEntry.append(rollButton,help);
  title.append(rollEntry,account);
  if(s.photoStatus){const status=node('p',s.photoStatus,'forja-portrait-status');status.setAttribute('role','status');title.append(status)}
@@ -9425,6 +9493,7 @@ else instalar();
 })();
 
 /* NAVAL:JS:END */
+
 
 
 

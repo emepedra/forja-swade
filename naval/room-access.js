@@ -76,6 +76,7 @@ function mount(container,{client,status}){
    inp.setAttribute('inputmode',on?'none':'text');
    pad.hidden=!on;
    kbToggle.textContent=on?'Usar teclado do aparelho (letras)':'Usar teclado PIN do site';
+   view.closest('#pirateLogin')?.classList.toggle('room-pin-open',on);
    if(!on)inp.focus();
   };
   const pad=node('div',null,'room-pin-pad');
@@ -95,12 +96,14 @@ function mount(container,{client,status}){
   f.onsubmit=ev=>{ev.preventDefault();if(!inp.value)return;const value=inp.value;inp.value='';message('');begin(async()=>{const x=await client.login(perfil,value);if(!x.ok)message(errorText(x))})};
  }
  function create(){
+  view.closest('#pirateLogin')?.classList.remove('room-pin-open');
   message('');view.replaceChildren(node('h3','Novo jogador','room-access-heading'),node('p','Seu perfil começa aberto: qualquer visitante pode entrar nele. Você pode definir uma senha depois pelo Menu, sem precisar cadastrar e-mail.','room-access-caption'));
   const f=node('form',null,'room-access-form'),inp=field(f,'Nome do jogador','text','nickname','room-new-name');inp.required=true;inp.maxLength=80;submit(f,'Criar e entrar');back(f);view.append(f);inp.focus();
   f.onsubmit=ev=>{ev.preventDefault();const v=inp.value.trim();message('');begin(async()=>{const x=await client.create(v);
     if(!x.ok){message(errorText(x));if(x.error==='profile_exists'&&profileId.test(x.id)&&!f.querySelector('.room-existing')){const b=button('Escolher o perfil existente',()=>{message('');list()},'room-existing room-secondary');f.append(b)}}})};
  }
  async function list(){
+  view.closest('#pirateLogin')?.classList.remove('room-pin-open');
   view.replaceChildren(node('p','Carregando perfis…','room-access-caption'));busy=false;
   const result=await client.list();if(!live())return;
   if(!result.ok){view.replaceChildren(node('p','Não foi possível obter os perfis da mesa.','room-access-caption'),button('Tentar novamente',()=>list()));message(errorText(result));return;}
