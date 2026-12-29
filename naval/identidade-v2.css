@@ -496,10 +496,19 @@ body[data-tema=fantasia] #emJogo.ej-fiel .ej-resource.ej-pp h3 {
 #mestrePanel .ms-party-level {
   border-left: 4px solid #b57b24 !important;
   background-color: #fbf0d3 !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 8px !important;
+  padding: 10px 12px !important;
+  margin-bottom: 6px !important;
+}
+#mestrePanel .ms-party-level > div:first-child {
+  flex: none !important;
+  width: 100% !important;
 }
 #mestrePanel .ms-party-ctrl { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; }
-#mestrePanel .ms-party-ctrl button { min-width: 38px; min-height: 38px; padding: 0; font-size: 20px; font-weight: 800; line-height: 1; border-radius: 6px; }
-#mestrePanel .ms-party-num { min-width: 34px; text-align: center; font-size: 22px; font-weight: 800; color: #5b3100; background: #fff8e6; border: 1px solid #b57b24; border-radius: 6px; padding: 4px 8px; }
+#mestrePanel .ms-party-ctrl button { min-width: 44px; min-height: 44px; padding: 0; font-size: 20px; font-weight: 800; line-height: 1; border-radius: 6px; }
+#mestrePanel .ms-party-num { min-width: 40px; text-align: center; font-size: 22px; font-weight: 800; color: #5b3100; background: #fff8e6; border: 1px solid #b57b24; border-radius: 6px; padding: 6px 10px; }
 #levelUpFallbackDialog .lu-fb-actions { margin: 10px 0 12px; display: flex; gap: 8px; }
 #levelUpFallbackDialog .lu-fb-list { display: grid; gap: 8px; max-height: 46dvh; overflow: auto; }
 
@@ -1168,6 +1177,12 @@ dialog.naval-config-dialog[open] {
   align-items: start;
   margin-bottom: 12px;
 }
+#navalConfigDialog .naval-photo:not(:has(img)) {
+  background: #f1e1be !important;
+  border: 1.5px dashed #9d7642 !important;
+  color: #4b341c !important;
+  border-radius: 8px !important;
+}
 @media (max-width: 620px) {
   #navalConfigDialog .naval-hero {
     grid-template-columns: 1fr !important;
@@ -1302,12 +1317,16 @@ body.naval-active #navalPanel .naval-pill {
   body:not(.pirate-auth-locked) #navalPanel .naval-wrap,
   body:not(.pirate-auth-locked) #navalPanel .naval-wrap > *,
   body:not(.pirate-auth-locked) #mestrePanel,
+  body:not(.pirate-auth-locked) #mestrePanel .ms-settings,
   body:not(.pirate-auth-locked) #mestrePanel .ms-roster {
     height: auto !important;
     max-height: none !important;
     min-height: 0 !important;
     overflow: visible !important;
     position: static !important;
+  }
+  body:not(.pirate-auth-locked) #mestrePanel .ms-settings {
+    background: transparent !important;
   }
 
   /* Outras condições / Outras estatísticas em 1 coluna limpa no celular (sem espremer texto) */
@@ -1370,10 +1389,17 @@ body.naval-active #navalPanel .naval-pill {
     margin: 0 !important;
     line-height: 1.05 !important;
   }
-  body.pirate-auth-locked > #pirateLogin.room-pin-open:not([hidden]) .pirate-login-card > p,
+  body.pirate-auth-locked > #pirateLogin.room-pin-open:not([hidden]) .pirate-login-card > p:not(#pirateLoginStatus):not([role="status"]),
   body.pirate-auth-locked > #pirateLogin.room-pin-open:not([hidden]) .pirate-login-crest,
   body.pirate-auth-locked > #pirateLogin.room-pin-open:not([hidden]) .room-access-caption {
     display: none !important;
+  }
+  body.pirate-auth-locked > #pirateLogin.room-pin-open:not([hidden]) #pirateLoginStatus:not(:empty) {
+    display: block !important;
+    margin: 4px 0 0 !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    color: #7a1812 !important;
   }
   body.pirate-auth-locked > #pirateLogin.room-pin-open:not([hidden]) .room-access-heading {
     font-size: 16px !important;
