@@ -287,3 +287,5 @@ Respondidas em 27/12: D1 (sincroniza tudo), D2 (os três lados editam) e D3 (o d
 | 03/01 | correções | P7: pacote, publicação e contas |
 | 04/01 | só correções | instalar no PC do mestre e testar a conexão |
 | **05/01** | nada | **ensaio** |
+
+- 29/12/2026 · Fase 6 · Movimento local implementado. Próximo passo é validar em sala fictícia e conferir as quatro larguras. [Escopo e evidências](fase6-movimento-mewgenics-20261229.md).

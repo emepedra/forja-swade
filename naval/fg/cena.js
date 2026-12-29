@@ -34,7 +34,7 @@ async function asked(uid,q){
  if(!['x','-'].includes(q.target)&&!now.scene.list.some(c=>c.id===q.target))return finish(uid,q.id,'alvo');
  try{await t.post('/acao',{sheet:link.id,id:q.id,target:q.target,kind:q.kind,item:q.item})}catch{finish(uid,q.id,'perdida')}
 }
-return {refresh,
+return {refresh, scene:()=>now?.scene,
  show(raw){text=raw;now=text?A.read(text,ForjaFichaFG.dec):null;refresh()},
  answer({id,acao,code}){const uid=t&&uidOf(id);if(uid)finish(uid,acao,code)},
  open(ctx){

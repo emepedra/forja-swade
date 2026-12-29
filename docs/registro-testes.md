@@ -134,3 +134,36 @@ Codex, PC Windows, 0.10.5 integrada, 28/12/2026. Evidências, falhas, retestes, 
 ## T-F2-20261228
 
 Claude Code, PC Windows, Node 26.15.1 (projeto pede 24), Chromium local, sem FG nem emulador. **SIM.** `index.html` SHA256 `a68c352a…7637fe`. Build/check PASS; Node 345/345; ficha-fg 12/12; navegador 24/26 sem emulador (`fullscreen-browser` falha igual na base; `mestre-ux-browser` exige emulador). Com emulador (JRE 17, firebase-tools de `forja-p4`): regras 8/8, `test:ficha` 14 PASS, `mestre-ux-browser` e `tema-mesa-browser` PASS, `test:e2e` FAIL após 13 PASS em `naval-fg-e2e.cjs:66`, igual na base. iPhone e FG real PENDENTES. Repetir ao mudar regras, `naval/` ou `personagem/`. Detalhe: [fase2-visual-codex-claude-20261228.md](fase2-visual-codex-claude-20261228.md).
+
+
+## Fase 2.5 | 28/12/2026 | T-CRAFT-25
+
+Codex, PC Windows, Node 26.15.1, versão local 0.10.5. Regressão por mudança de UI. SHA256 final no [handoff](fase25-craft-codex-20261228.md).
+
+- T-CRAFT-25-A. Build e --check passaram. NODE_OPTIONS=--test-isolation=none node --test tests/*.test.cjs passou 345/345 antes e depois do ajuste de cabeçalho móvel. Evidências em .fase25/unit.log e final.log. Repetir se o HTML mudar ou em Node 24.
+- T-CRAFT-25-B. Playwright e npm run test:criacao e test:trilhas bloqueados por spawn EPERM. Chromium direto falhou no canal Mojo, acesso negado. npm run test:ficha e test:e2e pararam na preparação por ausência de firebase-app-compat.js em node_modules/firebase. Logs locais em .fase25/{chrome,criacao,trilhas,ficha,e2e}.log. Repetir com navegador e dependências disponíveis. Sem evidência visual final, celular físico ou FG real.
+
+
+28/12/2026 · T26-01 e T26-02 · Codex · Windows, Node 26.15.1 · 355/355, emulador e navegador bloqueados. [Escopo, SHA256, evidências e condições de repetição](fase26-apagar-codex-20261228.md)
+
+- T-FAXINA-20261228 e V-FAXINA-20261228 • Codex no PC, Node 24.24.0, 389/389. Chrome e Edge bloqueados. [Escopo e evidências](faxina-css-js-20261228.md)
+
+
+T-UIKIT-NODE-20261228 e T-UIKIT-BROWSER-20261228 • Codex, 28/12/2026. 389/389 em Node. Falha de abertura Playwright e reteste parcial por CDP. Aceite visual pendente. [Escopo, hash e evidências](fase4-uikit-real-codex-20261228.md).
+
+
+## Fase 5 • 29/12/2026 • Codex • [Candidato e evidências](fase5-plataforma-uikit-20261228.md)
+
+- **T-UIKIT5-NODE-20261229** — Node 24.24.0, FG simulado. Build e `node naval/build.cjs --check` passaram. Com `NODE_OPTIONS=--test-isolation=none`, `node --test tests/*.test.cjs` passou em 389/389 antes e depois do ajuste de tabelas. Evidência local em `node_modules/.check-ui/phase5-final.log`. Repetir se mudar o candidato.
+- **T-UIKIT5-DOM-20261229** — Chromium headless via CDP, ficha sintética, armazenamento em memória, fontes offline e animação por temporizador. Primeiras medições mostraram excesso horizontal a 960 px e rodapé alto no celular. Após ajuste, área da ficha sem excesso externo em 390/430/686/960/1440 × 844. Em 686 a lista do resumo excedeu em 2 px. Ataques e Inventário lado a lado a 960 e 1440. Menu a 390 com três grupos, fechar, consultar e enviar com 44 px. Logs locais `node_modules/.check-ui/{9354,9355,9356}.log`, considerar apenas larguras da mesma faixa inicial, pois mudanças de media query não dispararam de forma confiável.
+
+- 29/12/2026 · T-MOV-20261229 · Codex no PC, 411/411 em simulação, aceite visual pendente. [Escopo e evidências](fase6-movimento-mewgenics-20261229.md).
+
+29/12/2026 · T-F7-01 a T-F7-03 · Codex, PC, 9721373 com alterações locais · [Procedimentos, falhas, reteste e hashes](fase7-lote6-hover-mapa-20261229.md). Node 24.24.0, 417/417 com FG simulado. Aceite visual e emuladores pendentes.
+
+
+- T-F9-20261229 • 29/12/2026 • [Fase 9 — corte aprovado por Pedra, execução local por Codex e limites de validação](fase9-corte-legado-20261229.md).
+
+## 29/12/2026 • T-F10-BUILD, T-F10-NODE, T-F10-VIS e T-F10-GRADE
+
+[Auditoria visual da fase 10](fase10-fix-auditoria-visual-20261229.md) • Pedra via Agy, Codex no PC, base 06091bb. Candidato local com aceite visual pendente. Escopo, SHA256, procedimentos, falhas, reteste e limites no relatório.

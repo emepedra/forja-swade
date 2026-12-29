@@ -1,0 +1,19 @@
+{
+  "version": "0.9.4",
+  "extension": {
+    "file": "mesa-pirata-ponte-0.9.4.ext",
+    "bytes": 23039,
+    "sha256": "f4ae146c9bc9ad2cd2ec5e007c8bb0de31fa0ce935b057d95dd50e341411276b"
+  },
+  "zip": {
+    "file": "mesa-pirata-ponte-0.9.4.zip",
+    "bytes": 221696,
+    "sha256": "735627d0c1fbcae0e54de6ec8c31b3cb2af16e97d60a28e1cf3b9f46e66d174e"
+  },
+  "guide": {
+    "file": "guia-ponte-0.9.4.txt",
+    "bytes": 1844,
+    "sha256": "7ddf72b21d8915c2b2d393f841bc8d2a01057ebfb266bb69915eaa9a730ee741"
+  },
+  "manifest": "manifesto-ponte-0.9.4.json"
+}

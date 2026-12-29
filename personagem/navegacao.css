@@ -1,0 +1,129 @@
+/* Estado da conta na pílula. A descrição completa e os avisos continuam disponíveis. */
+#emJogo.ej-fiel .ej-account-inline{margin:0;padding:0;border:0}
+#emJogo.ej-fiel .ej-account-inline .ficha-conta button,
+#emJogo.ej-fiel .ej-consulta button[data-p4=consulta]{min-width:44px;min-height:44px}
+#emJogo.ej-fiel .ej-account-inline .ficha-conta [data-sheet-status],
+#emJogo.ej-fiel .ej-roll-status{
+  width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;flex:0 0 1px
+}
+#emJogo.ej-fiel .ej-roll-entry{display:block;margin-top:4px}
+#emJogo.ej-fiel .ej-roll-entry button[data-p4=rolagens]{
+  min-height:44px;max-width:100%;padding:4px 11px;border-radius:24px;
+  background:linear-gradient(#fff2d6aa,#d2b17b55);color:#103f40;border:1px solid #98733d;
+  box-shadow:inset 0 0 0 2px #fff1cbac,0 1px 2px #20120633;
+  font:700 14px/1.25 Georgia,serif;text-transform:none;letter-spacing:0;
+  text-shadow:0 1px #fff5df;white-space:normal
+}
+#emJogo.ej-fiel .ej-roll-entry .ej-sync{font:500 12px/1.25 system-ui;color:#392712}
+#emJogo.ej-fiel .ej-sync::before{
+  content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-inline-end:6px;
+  background:#9c5416;box-shadow:0 0 0 1px #fff4d8,0 0 0 2px #855e2e
+}
+#emJogo.ej-fiel [data-status=Sincronizado] .ej-sync::before{background:#116354}
+#emJogo.ej-fiel .ej-roll-status{position:absolute}
+#emJogo.ej-fiel .ej-roll-entry button:hover{border-color:#154d51}
+#emJogo.ej-fiel .ej-roll-entry button:focus-visible{outline:3px solid #154d51;outline-offset:2px}
+
+/* Moldura de couro, cantoneiras e miolo de pergaminho. */
+body[data-tema-mesa=true] .pirata-fullscreen-toolbar>#fileActions.mobile-visible[aria-label=Menu]{
+  --rebite:radial-gradient(circle,#ffe1a3 0 1px,#bf8947 2px,#5c3415 3px,transparent 4px);
+  --canto:radial-gradient(circle at top left,#deb66a 0 12px,#754322 13px,transparent 14px);
+  border:5px solid #59321f;border-radius:10px;padding:12px;
+  background:var(--rebite) left top/12px 12px no-repeat,
+    var(--rebite) right top/12px 12px no-repeat,
+    var(--rebite) left bottom/12px 12px no-repeat,
+    var(--rebite) right bottom/12px 12px no-repeat,
+    var(--canto),radial-gradient(circle at top right,#deb66a 0 12px,#754322 13px,transparent 14px),
+    radial-gradient(circle at bottom left,#deb66a 0 12px,#754322 13px,transparent 14px),
+    radial-gradient(circle at bottom right,#deb66a 0 12px,#754322 13px,transparent 14px),
+    radial-gradient(ellipse,#fffaed60,#f6e5c640 72%,#ceaa76ad),
+    #f6e5c6 var(--mp-paper,none) center/313px 310px repeat;
+  box-shadow:0 0 0 1px #dfa95c,0 0 0 3px #422413,0 10px 28px #20120699,
+    inset 0 0 0 1px #daa95f,inset 0 0 0 3px #744328,inset 0 0 15px #73481e57;
+  scrollbar-color:#80522d #ead0a0
+}
+body[data-tema-mesa=true] #fileActions.mobile-visible[aria-label=Menu]::before{
+  content:"✥  Menu";grid-area:1/1/2/-1;align-self:center;text-align:center;
+  font:700 22px/1.1 Georgia,serif;color:var(--mp-tinta)
+}
+body[data-tema-mesa=true] .pirata-fullscreen-toolbar>#fileActions.mobile-visible[aria-label=Menu]>button#menuClose{
+  grid-area:1/2/2/3;width:44px;min-width:44px;font-size:0;box-shadow:inset 0 0 0 2px #122b2b,0 2px 3px #20120655
+}
+body[data-tema-mesa=true] #fileActions.mobile-visible #menuClose::after{content:"×";font:700 23px/1 Georgia,serif}
+body[data-tema-mesa=true] .pirata-fullscreen-toolbar>#fileActions.mobile-visible[aria-label=Menu]>h3{
+  text-align:center;font-size:17px;border-image:linear-gradient(to right,transparent,#90602e,transparent) 1
+}
+body[data-tema-mesa=true] .pirata-fullscreen-toolbar>#fileActions.mobile-visible[aria-label=Menu]>h3::before,
+body[data-tema-mesa=true] .pirata-fullscreen-toolbar>#fileActions.mobile-visible[aria-label=Menu]>h3::after{
+  content:"✧";color:#926832;padding-inline:8px
+}
+body[data-tema-mesa=true] .pirata-fullscreen-toolbar>#fileActions.mobile-visible[aria-label=Menu]>button{
+  font:600 14px/1.2 Georgia,serif;border-radius:5px;
+  background:linear-gradient(#fff5de80,#f2dfbca6),#f2dfbc var(--mp-paper,none) center/313px 310px repeat;
+  border:1px solid #704a26;
+  box-shadow:inset 0 0 0 1px #d7a962,inset 0 0 0 2px #906437,0 2px 3px #20120640
+}
+body[data-tema-mesa=true] #fileActions.mobile-visible>#consultarFicha{grid-column:1/-1}
+body[data-tema-mesa=true] .pirata-fullscreen-toolbar>#fileActions.mobile-visible[aria-label=Menu]>button#pirateSignOut{
+  justify-self:center;width:min(100%,180px);color:#fff1d0;font-size:17px;
+  border:2px solid #65351c;text-shadow:0 1px 2px #320e07;
+  background:var(--rebite) left 9px center/12px 12px no-repeat,
+    var(--rebite) right 9px center/12px 12px no-repeat,
+    linear-gradient(#9d402a,#702012);
+  box-shadow:inset 0 0 0 1px var(--mp-areia),inset 0 0 0 3px #662610,0 2px 4px #20120670
+}
+
+/* A etapa continua com título e destino de foco, mesmo sem a faixa acima do mapa. */
+@media (min-width:801px){
+ body[data-tema-mesa=true] #criacao .criacao-largura:has(.trilhas-naval-layout)>h2{
+  position:absolute;clip-path:inset(50%);width:1px;height:1px;margin:0;padding:0;border:none
+ }
+ #criacao .trilhas-centro-naval .trilhas-busca{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px
+ }
+ #criacao .trilhas-centro-naval .trilhas-busca input{min-width:0;min-height:44px}
+ #criacao .trilhas-busca .trilhas-modo{margin:0;gap:4px;position:static}
+ #criacao .trilhas-busca .trilhas-modo button{flex:auto;min-height:44px;min-width:44px;padding-inline:8px}
+ #criacao .trilhas-painel-fixo>.criacao-ajuda:nth-child(2){
+  margin:4px 0 10px;padding:0 0 8px;border-bottom:1px solid #ac864b;
+  font-size:14px;line-height:1.35;color:#533919
+ }
+}
+
+/* A dobra fica atrás da placa central. O título pode quebrar nas categorias longas. */
+body[data-tema-mesa=true] #criacao .trilhas-naval-layout .trilha-ribbon{
+ display:flex;width:fit-content;max-width:calc(100% - 44px);margin:3px auto 6px;padding:4px 18px;
+ border:1px solid #774d20;border-radius:6px;
+ background:linear-gradient(100deg,#103a3b,#226262 48%,#103a3b);
+ box-shadow:inset 0 0 0 1px var(--mp-areia),inset 0 0 0 3px #103b40,inset 0 0 0 4px #b78944,0 3px 4px #20120647
+}
+#criacao .trilhas-naval-layout .trilha-ribbon h3{
+ font:700 clamp(16px,2vw,20px)/1.35 Georgia,serif;text-transform:none;letter-spacing:.02em;
+ text-align:center;text-shadow:0 1px 2px #082828;overflow-wrap:anywhere
+}
+#criacao .trilha-ribbon::before,#criacao .trilha-ribbon::after{
+ content:"";position:absolute;right:100%;top:24%;width:20px;height:83%;
+ background:linear-gradient(#ac7935,var(--mp-areia) 7%,#175253 10%,#0a3537 88%,#c89d54 92%,#70401b);
+ clip-path:polygon(0 0,100% 0,100% 100%,0 100%,28% 50%)
+}
+#criacao .trilha-ribbon::after{left:100%;right:auto;transform:scaleX(-1)}
+#criacao .trilhas-quadro-naval .trilha-mapa-barra{margin:3px 0 5px}
+
+/* A gravura original continua visível por baixo da cor de cada carta. */
+#criacao .trilhas-naval-layout .trilha-patamar-grade button.trilha-no[data-estado="disponivel"]{
+ background-color:#14595a;background-blend-mode:luminosity;
+ box-shadow:inset 0 0 0 2px #f6d58b,inset 0 0 0 5px #155657,0 0 0 1px #714619,0 3px 5px #20120647
+}
+#criacao .trilhas-naval-layout .trilha-no[data-estado="disponivel"] .trilha-nome{
+ background:#124d4e;box-shadow:0 0 0 1px #d5aa5b;padding-block:4px
+}
+#criacao .trilhas-naval-layout .trilha-no[data-estado="disponivel"] .trilha-nome :is(strong,.trilha-estado,.trilha-origem){
+ color:#ffefca
+}
+#criacao .trilhas-naval-layout .trilha-no[data-estado="disponivel"] .trilha-sinal{
+ color:#fff4c9;background:#124d4e;border-color:var(--mp-areia)
+}
+#criacao .trilhas-naval-layout .trilha-patamar-grade button.trilha-no[data-estado="bloqueada"]{
+ background-color:#b3a08b;background-blend-mode:luminosity
+}
+#criacao .trilhas-naval-layout .trilha-no[data-estado="bloqueada"] .trilha-nome{background:#e2cfb2}

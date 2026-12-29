@@ -1,0 +1,107 @@
+/* Pintura compartilhada pelos controles da mesa e da criação comum. */
+body:is([data-tema-mesa=true],[data-tema=fantasia]){
+  --kit-panel:url('assets-uikit/panel-frame.png');
+  --kit-bar:url('assets-uikit/bar-frame.png');
+  --kit-accent:#c89445;
+}
+body[data-tema=fantasia]{
+  --kit-panel:url('assets-uikit/fantasia-panel-frame.png');
+  --kit-bar:url('assets-uikit/fantasia-bar-frame.png');
+  --kit-accent:#2ca59e;
+}
+body:is([data-tema-mesa=true],[data-tema=fantasia]) :is(dialog,#guideDrawer,.guide-drawer,#criacao:not(:has(.trilhas-naval-layout))){
+  color-scheme:light;
+  color:#2a1b0e;
+  font-family:'EB Garamond',Georgia,serif;
+  & :is(h1,h2,h3,h4,legend){font-family:'Cinzel',Georgia,serif;color:#432913}
+  /* O tema antigo encadeia exclusões por ID em :not(). */
+  & :is(input:not([type=checkbox],[type=radio],[type=range],[type=color]),textarea,select){
+    background-color:#faf2df!important;color:#2a1b0e!important;border:0!important;box-shadow:inset 0 0 0 1.5px #70482073;
+    min-width:0;max-width:100%;font-family:inherit;accent-color:#125456
+  }
+  & option{background:#faf2df;color:#2a1b0e}
+  & ::placeholder{color:#68533f;opacity:1}
+  & button:enabled:where(:not(#mg button)):not(.primary,.ms-main,#navalDialogOK,.active,[aria-pressed=true],[aria-selected=true],[aria-current=step]){
+    background:transparent url('assets-uikit/btn-parchment.png') center/100% 100% no-repeat!important;
+    border-color:transparent;color:#2a1b0e!important;text-shadow:none;box-shadow:none
+  }
+  & button:enabled:where(:not(#mg button)):is(.primary,.ms-main,:where(#navalDialogOK),.active,[aria-pressed=true],[aria-selected=true],[aria-current=step]){
+    background:#125456!important;color:#fff6df!important;border:2px solid var(--kit-accent)!important;text-shadow:none;
+    & :is(strong,small,span){color:inherit}
+  }
+  & button:enabled:where(:not(#mg button)):hover{outline:2px solid #986526;outline-offset:-3px}
+  & :focus-visible{outline:3px solid #125456;outline-offset:2px}
+}
+body:is([data-tema-mesa=true],[data-tema=fantasia]) dialog::backdrop{
+ background:rgba(12,18,22,.74)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important
+}
+body:is([data-tema-mesa=true],[data-tema=fantasia]) #guideShell{background:transparent}
+body:is([data-tema-mesa=true],[data-tema=fantasia]) :is(dialog,#guideDrawer,.guide-drawer){
+  box-sizing:border-box;max-inline-size:calc(100vw - 12px);max-height:96dvh;
+  padding:20px;background:#f4e7c8!important;border:1px solid transparent;
+  border-image:var(--kit-panel) 130 fill / 18px / 0 stretch!important;
+  overflow:auto;overscroll-behavior:contain;scrollbar-color:#8b693c #f4e7c8;
+  overflow-wrap:anywhere;
+  & :is(.dialog-top,.dialog-actions,.catalog-controls,.glossary-controls,.catalog-summary,.catalog-row,.manual-markdown,.budget-detail,.right-panel){
+    background:#f4e7c8;color:#2a1b0e;border-color:#b89867
+  }
+  & :is(p,small,strong,label,li,dt,dd,td,th,.muted,.manual-help,.catalog-row span,#catalogBalance){
+    color:#382611;text-shadow:none
+  }
+  & :is(th,blockquote,.manual-markdown details){background:#ead6ae}
+  & a{color:#104e50;text-decoration:underline}
+  & :is(.catalog-card,.glossary-item,.race-preview,#racePreview:not(:empty),.guide-example,ol.steps li,.budget-detail li,#raceCards button:not(.active,[aria-pressed=true])){
+    background:#f8eed6;color:#2a1b0e;border:1px solid #b89867;border-radius:6px;
+    box-shadow:none;min-width:0
+  }
+  & :is(#glossaryList .glossary-item,#catalogList .catalog-card,#guidePanel ol.steps li){
+    background:#f8eed6!important;border-color:#b89867!important
+  }
+  & ol.steps li::before{background:#125456;color:#fff6df}
+  & :is(.guide-action,.guide-close,.dialog-top button,button[aria-label^="Fechar" i],button[id^="close" i]){
+    min-width:44px;min-height:44px;flex-shrink:0
+  }
+  & :is(#glossaryList,#catalogList,#raceCards,#guidePanel){
+    background:#f8eed6;min-height:0;max-height:70dvh;overflow-y:auto;
+    overscroll-behavior:contain;scrollbar-color:#8b693c #f8eed6;padding:5px;
+    border:1px solid #b89867;box-sizing:border-box
+  }
+  &:is(dialog[open],.guide-drawer:not([hidden])):has(:is(#glossaryList,#catalogList,#raceCards,#guidePanel)){
+    display:flex;flex-direction:column;
+    & > :not(#glossaryList,#catalogList,#raceCards,#guidePanel){flex-shrink:0}
+  }
+}
+@media(prefers-reduced-motion:no-preference){
+  body:is([data-tema-mesa=true],[data-tema=fantasia]) :is(#glossaryList,#catalogList,#raceCards,#guidePanel){scroll-behavior:smooth}
+}
+
+
+body[data-tema-mesa=true] :is(footer,.foot){display:none!important}
+body #guideShell:has(#guideDrawer:not([hidden])){
+ position:fixed;inset:0;background:rgba(12,18,22,.74);display:grid;place-items:center;
+ padding:20px;z-index:1200!important;box-sizing:border-box
+}
+body #guideShell #guideDrawer:not([hidden]){
+ width:min(980px,calc(100vw - 32px));max-height:calc(100dvh - 40px);overflow-y:auto;box-shadow:0 16px 36px rgba(10,6,2,.45)
+}
+body #guideDrawer #guidePanel ol.steps{align-items:stretch}
+body #guideDrawer #guidePanel ol.steps li{display:flex;flex-direction:column}
+body #guideDrawer #guidePanel ol.steps li button{margin-top:auto}
+body #glossaryDialog #glossaryTitle{font-family:Cinzel,serif;text-transform:uppercase}
+body #glossaryDialog :is(#glossarySearch,#glossaryCategory,#glossaryList .glossary-item){
+ border:0!important;border-radius:6px!important;box-shadow:inset 0 0 0 1.5px #70482073!important;
+ background-color:#faf2df;min-width:0
+}
+body #glossaryDialog #glossaryList .glossary-item{padding:10px 14px!important;gap:8px}
+body #glossaryDialog #glossaryCategory{
+ appearance:none;padding:8px 34px 8px 12px;
+ background-image:linear-gradient(45deg,transparent 50%,#432913 50%),linear-gradient(135deg,#432913 50%,transparent 50%);
+ background-position:calc(100% - 18px) 50%,calc(100% - 12px) 50%;
+ background-size:6px 6px,6px 6px;background-repeat:no-repeat
+}
+body #glossaryDialog #glossaryList{border-radius:6px;padding:8px 8px 18px;scroll-padding-bottom:16px}
+body #glossaryDialog #glossarySearch:focus{outline:2px solid #80572d!important;outline-offset:-3px}
+@media(max-width:640px){
+ body #glossaryDialog .glossary-controls{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+ body #glossaryDialog .glossary-controls>*{width:100%;box-sizing:border-box;grid-column:1/-1}
+}

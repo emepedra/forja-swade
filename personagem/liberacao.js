@@ -1,6 +1,21 @@
 // Consulta pura. Não filtrar os dados usados para salvar, sincronizar ou exportar.
 (function(root){
 'use strict';
+// Grupos do catálogo SWADE. A seleção só restringe novas compras.
+function gear1710(item){
+ const {group,name}=item;
+ if(group.startsWith('EQUIPAMENTO COMUM · ')){
+  if(/COMPUTADOR E ELETRÔNICOS|ACESSÓRIOS PARA ARMAS DE FOGO|DEFESA|VIGILÂNCIA/.test(group))return false;
+  return !/^(Câmera |Corda, nylon|Isqueiro|Lanterna |Vestuário Camuflado|Refeição Fast Food|RPC )/.test(name);
+ }
+ return group.includes('MEDIEVAIS')||group==='ARMAS DE PÓLVORA NEGRA · PISTOLAS'||group==='ARMAS DE PÓLVORA NEGRA · MOSQUETES';
+}
+function gearAllowed(item,level=root.ForjaNivel){
+ return level?.offEraEquipment?.()===true||gear1710(item);
+}
+function availableGear(items,level=root.ForjaNivel){
+ return level?.offEraEquipment?.()===true?items:items.filter(gear1710);
+}
 function createVisibility(catalog,rules){
  const skills=new Set(['Ciência Estranha','Conjurar','Fé','Foco','Psiônicos']);
  const edges=new Set(['antecedente-arcano']);
@@ -25,6 +40,7 @@ function createVisibility(catalog,rules){
  }
  return {view};
 }
-if(typeof module==='object'&&module.exports)module.exports={createVisibility};
-else root.ForjaLiberacao={createVisibility};
+const api={createVisibility,availableGear,gearAllowed};
+if(typeof module==='object'&&module.exports)module.exports=api;
+else root.ForjaLiberacao=api;
 })(globalThis);

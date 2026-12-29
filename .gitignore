@@ -19,3 +19,6 @@ naval/firebase-config.js
 .firebase-prod/
 firebase.prod.local.json
 redirect-public/
+
+!/assets-uikit/*.png
+!/assets-uikit/edges/*.png

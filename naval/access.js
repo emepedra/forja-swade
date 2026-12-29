@@ -43,10 +43,55 @@ async function start(settings,onAllowed,onDenied){
   });
  }catch{lock('Não foi possível conectar','A Mesa está indisponível.',[['Tentar novamente',()=>location.reload()]])}
 }
-function openAdmin(){if(!(owner||role==='manager'))return;let d=$('pirateAdmin');$('pirateAdminStatus').textContent='';d.showModal();let gr=session.db.ref('forjaNaval/access');let cb=s=>{grants=s.val()||{};renderAdmin()};gr.on('value',cb,()=>$('pirateAdminStatus').textContent='Não foi possível consultar a lista.');modalOff=()=>gr.off('value',cb)}
+const directoryPath='forjaNaval/profileAuth/directory';
+function openAdmin(){
+ if(!(owner||role==='manager')||$('pirateAdmin').open)return;
+ const status=$('pirateAdminStatus'),rows=$('pirateAdminRows'),gen=generation;
+ status.textContent='';rows.textContent='Carregando…';$('pirateAdmin').showModal();
+ modalOff=observeProfiles(rows,status,()=>$('pirateAdmin').open,false);
+}
+function observeProfiles(rows,status,active,inline=true){
+ if(!(owner||role==='manager')||!session)return;
+ const gen=generation;
+ const access=session.db.ref('forjaNaval/access'),directory=session.db.ref(directoryPath);
+ let profiles={},ready=false;
+ const removed=id=>/^mp-link-[a-f0-9]{32}$/.test(id)&&id!==currentUser?.uid&&profiles[id]?.active===true&&!Object.hasOwn(grants,id);
+ function draw(){
+  if(!ready||gen!==generation)return;
+  if(inline)rows.textContent="";else renderAdmin();
+  const ids=Object.keys(profiles).filter(removed);
+  if(!ids.length){if(inline)rows.textContent='Nenhum perfil removido.';return}
+  rows.insertAdjacentHTML('beforeend',(inline?'':'<h3>Acesso revogado</h3>')+ids.map(id=>'<div class="pirate-access-row"><strong>'+e(profiles[id].name)+'</strong><button type="button" data-delete-profile="'+id+'">Apagar da lista</button></div>').join(''));
+  for(const b of rows.querySelectorAll('[data-delete-profile]'))b.onclick=async()=>{
+   const id=b.dataset.deleteProfile,name=profiles[id]?.name;
+   if(!name||!removed(id))return;
+   b.disabled=true;
+   try{
+    if(!await ForjaSheet.confirmDelete('Apagar da lista?', 'O perfil revogado de '+name+' e a reserva do nome serão apagados desta mesa. A ficha e os demais jogadores serão preservados.', 'Apagar da lista'))return;
+    if(gen!==generation||!active()||!removed(id)||profiles[id].name!==name||!(owner||role==='manager'))return;
+    if(owner&&currentUser?.getIdToken&&typeof fetch==='function'&&accessEndpoint){
+     const token=await currentUser.getIdToken();
+     const r=await fetch(accessEndpoint,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({acao:'apagarPerfil',perfil:id})});
+     if(r.ok){status.textContent='Perfil e reserva de nome apagados.';return}
+     if(r.status===409){status.textContent='O perfil ainda está ativo ou mudou. Confira a lista.';return}
+     throw Error('delete_failed');
+    }
+    // Fallback para gerente sem token de proprietário: remove apenas do diretório.
+    const result=await directory.child(id).transaction(p=>p?.active===true&&p.name===name?null:undefined,undefined,false);
+    status.textContent=result.committed?'Perfil removido da lista.':'O perfil mudou. Confira a lista.';
+   }catch{status.textContent='Não foi possível apagar o perfil. Confira as permissões e tente de novo.'}
+   finally{b.disabled=false}
+  };
+ }
+ const readAccess=s=>{grants=s.val()||{};ready=true;draw()};
+ const readProfiles=s=>{profiles=s.val()||{};draw()};
+ access.on('value',readAccess,()=>{ready=false;rows.textContent='';status.textContent='Não foi possível consultar a lista.'});
+ directory.on('value',readProfiles,()=>{profiles={};draw();status.textContent='Não foi possível consultar os perfis revogados.'});
+ return ()=>{access.off('value',readAccess);directory.off('value',readProfiles)};
+}
 function renderAdmin(){const uids=Object.keys(grants).filter(id=>grants[id]?.role==='player');$('pirateAdminRows').innerHTML=uids.length?uids.map(id=>{const g=grants[id],self=id===currentUser?.uid;return '<div class="pirate-access-row"><div><strong>'+e(g.name||'Jogador')+'</strong><span class="naval-pill">'+(g.role==='manager'?'Mestre':'Jogador')+'</span></div><div class="pirate-access-actions">'+(!self&&(g.role==='player'||owner)?'<button data-access-uid="'+e(id)+'" data-access-role="revoke">Revogar</button>'+(owner&&g.role==='player'&&/^mp-link-[a-f0-9]{32}$/.test(id)?'<button data-access-uid="'+e(id)+'" data-access-role="reset-password">Remover senha</button>':''):'')+'</div></div>'}).join(''):'<p class="naval-muted">Nenhum outro perfil autorizado.</p>';
  for(const b of $('pirateAdminRows').querySelectorAll('[data-access-uid]'))b.onclick=async()=>{const id=b.dataset.accessUid,action=b.dataset.accessRole,ref=session.db.ref('forjaNaval/access/'+id);if(action==='reset-password'){ForjaRoomAccess.openReset({client:roomClient,profile:id,name:grants[id]?.name});return}b.disabled=true;try{if(action!=='revoke')return;await ref.remove();$('pirateAdminStatus').textContent=action==='revoke'?'Acesso revogado. Solicite a desativação da credencial para bloquear imagens.':'Permissão atualizada.'}catch{$('pirateAdminStatus').textContent='Não foi possível alterar a permissão.';b.disabled=false}}
 }
-root.ForjaAccess={start,lock,getSession:()=>session,isAllowed:()=>allowed,isAdmin:()=>owner||role==='manager',isOwner:()=>owner};
+root.ForjaAccess={observeProfiles,start,lock,getSession:()=>session,isAllowed:()=>allowed,isAdmin:()=>owner||role==='manager',isOwner:()=>owner};
 })(globalThis);
 

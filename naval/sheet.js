@@ -139,5 +139,33 @@ function createSync({ref,me,stamp,now=Date.now,newId,load,save,clean=x=>x,initia
   close(){closed=true;active=false;metaRef.off('value',onM);fieldsRef.off('value',onF)}
  };
 }
-return {flatten,unflatten,fromTree,toTree,diff,apply,merge,isBlank,keepVersion,createSync,progressChanged,progressBasis,basisEqual,SCALARS,MAPS};
+// A transação revalida o alvo inclusive se o Firebase repetir a operação.
+async function deleteSheet(table,who,cid,at){
+ if(!who||/[.#$\[\]\/]/.test(who)||!cid||!Number.isFinite(at))throw Error('Ficha sem identificação ou versão.');
+ const ref=table.db.ref('forjaNaval/sheets/'+table.id+'/'+who);
+ let hold;
+ try{
+ await new Promise((resolve,reject)=>{hold=()=>resolve();ref.on('value',hold,reject)});
+ const result=await ref.transaction(value=>{
+  if(value?.fields?.characterId===cid&&value.meta?.at===at)return null;
+ },undefined,false);
+ if(!result.committed)throw Error('A ficha mudou ou já foi apagada. Confira a lista.');
+ }finally{ref.off('value',hold)}
+}
+function confirmDelete(title,message,label){
+ return new Promise(resolve=>{
+  const d=document.createElement('dialog');
+  d.className='forja-confirmar-exclusao';
+  d.setAttribute('aria-label',title);
+  const add=(tag,text)=>{const n=document.createElement(tag);n.textContent=text;d.append(n);return n};
+  add('h2',title);add('p',message);
+  const cancel=add('button','Cancelar'),ok=add('button',label);
+  cancel.autofocus=true;ok.className='forja-apagar';
+  cancel.onclick=()=>d.close();
+  ok.onclick=()=>d.close('apagar');
+  d.addEventListener('close',()=>{d.remove();resolve(d.returnValue==='apagar')},{once:true});
+  document.body.append(d);d.showModal();cancel.focus();
+ });
+}
+return {confirmDelete,deleteSheet,flatten,unflatten,fromTree,toTree,diff,apply,merge,isBlank,keepVersion,createSync,progressChanged,progressBasis,basisEqual,SCALARS,MAPS};
 });

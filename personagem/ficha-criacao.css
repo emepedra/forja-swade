@@ -1,0 +1,416 @@
+/* MESA PIRATA - ensaio de assets Gemini: tema Criacao/Trilhas/Level Up, somente CSS; imagens recortadas por background-position. */
+#criacao,.forja-level-up{--ink:#34271a;--muted:#5b4835;--gold:#15565a;--line:#a4804d;--panel:#f2dfb8;--bg:#f7e7c7;--green:#27663e;--red:#9b3127;color:var(--ink);color-scheme:light}
+#criacao{background:#bf9360 url("assets-gemini/H01-fundo-tabuas-horizontal.jpg") center top/cover fixed}
+#criacao .criacao-topo,#criacao .criacao-passos,#criacao .criacao-saldo,#criacao .criacao-rodape{background:#edd6ae;background-image:url("assets-gemini/H02-papel-caderno-couro-kit.png");background-size:448.000% 257.143%;background-position:6.226% 13.853%;background-repeat:no-repeat;border-color:#9d7441;box-shadow:inset 0 1px 0 var(--mp-papel)}
+#criacao .criacao-corpo{padding-top:12px}
+#criacao .criacao-largura{background:#f3dfb7;background-image:url("assets-gemini/H02-papel-caderno-couro-kit.png");background-size:448.000% 257.143%;background-position:6.226% 13.853%;background-repeat:no-repeat;box-shadow:0 3px 10px #43290f88,inset 0 0 0 2px #f9ecce;border:2px solid #9a733d;border-radius:12px;padding:clamp(12px,2.2vw,24px);max-width:1220px}
+#criacao .criacao-largura>h2{display:table;font:700 24px/1.2 Georgia,serif;padding:5px 20px 8px;background-image:url("assets-gemini/H02-papel-caderno-couro-kit.png");background-size:234.146% 956.962%;background-position:93.117% 40.620%;background-repeat:no-repeat;color:#392919;margin-bottom:6px}
+#criacao h3,#criacao h4,#criacao .trilha-nome strong{font-family:Georgia,serif}
+#criacao .criacao-cartao,#criacao .criacao-numeros div{background:#f6e8c8;border-color:#b28b50;box-shadow:inset 0 0 0 1px var(--mp-papel),0 2px 3px #60401f24}
+#criacao .criacao-cartao.escolhido{background:#d3d9b3;border-color:#33736d}
+#criacao .criacao-cartao p,#criacao .criacao-cartao ul{color:var(--ink)}
+#criacao button,.forja-level-up button{color:var(--ink);background:#f7e7c3;border-color:#a5844d;box-shadow:inset 0 1px 0 #fff3d4}
+#criacao button.primary,#criacao .criacao-passos [aria-current],#criacao [aria-pressed=true],.forja-level-up .primary{color:var(--mp-papel);background-color:#15565a;background-image:linear-gradient(#2c777a,#124c50);border-color:#ae8245;box-shadow:inset 0 0 0 2px #d2af65;font-weight:bold}
+#criacao input,#criacao select,.forja-level-up select{color:var(--ink);background:#fff0d0;border-color:#b28d50}
+#criacao input::placeholder,#criacao textarea::placeholder{color:#5c4a36;opacity:1}
+#criacao .criacao-passos button{font-family:Georgia,serif;font-weight:bold}
+#criacao .criacao-motivo,#criacao .criacao-cartao .criacao-motivo{color:var(--red)}
+#criacao button:focus-visible,.forja-level-up :focus-visible{outline:3px solid #177b82!important;outline-offset:2px}
+#criacao .trilha-familia{gap:25px}
+#criacao .trilhas button.trilha-no{background-image:url("assets-gemini/H04-cartas-medalhoes-trilha-kit.png");background-size:471.579% 264.336%;background-position:4.721% 8.085%;background-repeat:no-repeat;background-color:transparent;box-shadow:none;border:0;border-radius:7px;gap:5px;color:#352514;justify-content:center}
+#criacao .trilhas button.trilha-no:is([aria-current=true],:hover){background-image:url("assets-gemini/H04-cartas-medalhoes-trilha-kit.png");background-size:471.579% 264.336%;background-position:4.721% 8.085%;background-repeat:no-repeat;box-shadow:0 0 0 2px #287f80;background-color:#e6cf9b}
+#criacao .trilhas button.trilha-no.fut{filter:saturate(.7)}
+#criacao .trilha-medalha{width:56px;height:56px;background-image:url("assets-gemini/H04-cartas-medalhoes-trilha-kit.png");background-size:640.000% 360.000%;background-position:33.510% 24.176%;background-repeat:no-repeat;border:0;border-radius:50%;box-shadow:none;color:#3e2c13}
+#criacao .trilha-medalha svg{stroke:#2b2112;fill:none;filter:drop-shadow(0 1px 0 #e2c575);width:25px;height:25px}
+#criacao .trilha-no.pode .trilha-medalha{background-image:url("assets-gemini/H04-cartas-medalhoes-trilha-kit.png");background-size:630.986% 354.930%;background-position:54.200% 24.125%;background-repeat:no-repeat;border:0}
+#criacao .trilha-no.tem .trilha-medalha{background-image:url("assets-gemini/H04-cartas-medalhoes-trilha-kit.png");background-size:630.986% 354.930%;background-position:54.200% 24.125%;background-repeat:no-repeat;border:0;outline:2px solid #206c60}
+#criacao .trilha-no.fut .trilha-medalha{background-image:url("assets-gemini/H04-cartas-medalhoes-trilha-kit.png");background-size:640.000% 360.000%;background-position:95.591% 23.993%;background-repeat:no-repeat;border:0}
+#criacao .trilha-no:not(.pode,.tem,.fut) .trilha-medalha{background-image:url("assets-gemini/H04-cartas-medalhoes-trilha-kit.png");background-size:646.154% 363.462%;background-position:75.000% 23.905%;background-repeat:no-repeat;border:0}
+#criacao .trilha-no.trilha-meta .trilha-medalha{background-image:url("assets-gemini/H04-cartas-medalhoes-trilha-kit.png");background-size:584.348% 328.696%;background-position:42.460% 77.947%;background-repeat:no-repeat;border:0;box-shadow:0 0 12px 3px #e5aa3a;text-shadow:none}
+#criacao .trilha-no.trilha-meta-requisito .trilha-medalha{background-image:url("assets-gemini/H04-cartas-medalhoes-trilha-kit.png");background-size:608.145% 342.081%;background-position:64.737% 76.636%;background-repeat:no-repeat;border:0;box-shadow:0 0 10px 3px #57bcb1}
+#criacao .trilha-no.trilha-meta{outline:3px solid #c68e1b!important;filter:none}
+#criacao .trilha-no.trilha-meta-requisito{outline:3px solid #167a77!important;filter:none}
+#criacao .trilha-no[aria-current=true]{outline:2px solid #236965}
+#criacao .trilha-medalha i{background:#fff1bf;border:1px solid #825c2b;color:#3f2a10}
+#criacao .trilha-nome strong{font-size:14px;line-height:1.15;overflow-wrap:anywhere}
+#criacao .trilha-nome small{color:#55432d;font-size:12px}
+#criacao .trilha-no.pode small,#criacao .trilha-no.tem small{color:#245738;font-weight:650}
+#criacao .trilhas .trilha-origem{color:#15565a;text-decoration:underline}
+#criacao .trilha-familia .trilha-no+.trilha-no::before{content:"";position:absolute;left:calc(50% - 5px);top:-28px;width:10px;height:29px;border:0;background-image:url("assets-gemini/C04-corda-canhamo-modular.png");background-size:1678.689% 360.563%;background-position:49.637% 4.730%;background-repeat:no-repeat;filter:drop-shadow(0 1px 1px #523313)}
+#criacao .trilha-familia .trilha-no+.trilha-no::after{content:"";width:16px;height:16px;position:absolute;top:-12px;left:calc(50% - 8px);background-image:url("assets-gemini/C04-corda-canhamo-modular.png");background-size:527.835% 525.128%;background-position:50.120% 73.462%;background-repeat:no-repeat;;pointer-events:none}
+#criacao .trilha-familia.on .trilha-no+.trilha-no::before,#criacao .trilha-familia .trilha-no.trilha-meta+.trilha-no::before{filter:sepia(.2) brightness(1.25) drop-shadow(0 0 3px #eac56e)}
+#criacao .leque>button.trilha-no,#criacao .trilhas-porta>button.trilha-no{min-height:76px;padding:10px 12px;background-image:url("assets-gemini/H04-cartas-medalhoes-trilha-kit.png");background-size:471.579% 264.336%;background-position:4.721% 8.085%;background-repeat:no-repeat;;background-color:#ead3a5}
+#criacao .trilhas-veu{background:#422a15a6}
+#criacao .trilhas-painel{background:#f3dfb9;background-image:url("assets-gemini/H02-papel-caderno-couro-kit.png");background-size:448.000% 257.143%;background-position:6.226% 13.853%;background-repeat:no-repeat;;border:2px solid #9b7337;color:#322618;box-shadow:0 16px 45px #4a301b88}
+#criacao .trilha-acoes{background:#e8d0a5}
+#criacao .trilha-requisitos li{border-color:#b99a63}
+#criacao .trilha-requisitos li.trilha-requisito-meta{border-left-color:#287c79;background:#d9e0b680}
+#criacao .trilhas .trilha-dado button{box-shadow:none}
+.forja-level-up{background:#f2deb5;background-image:url("assets-gemini/H02-papel-caderno-couro-kit.png");background-size:448.000% 257.143%;background-position:6.226% 13.853%;background-repeat:no-repeat;;border:3px double #b28c4f;color:#362719;box-shadow:0 20px 55px #422910ba,inset 0 0 0 2px #ffedcc}
+.forja-level-up h2,.forja-level-up h3{font-family:Georgia,serif;color:#3f2d1b}
+.forja-level-up .lu-head small{color:#15565a}
+.forja-level-up .lu-grid button{background:#f7e6c3;padding:12px 10px 12px 64px;min-height:82px;position:relative;color:#3d2e1b}
+.forja-level-up .lu-grid button::before{content:"";position:absolute;width:46px;height:46px;top:50%;left:10px;transform:translateY(-50%);border-radius:50%}
+.forja-level-up .lu-grid button:nth-child(1)::before{background-image:url("assets-gemini/H05-gravuras-medalhoes-categorias.png");background-size:445.217% 445.217%;background-position:3.149% 90.932%;background-repeat:no-repeat;}
+.forja-level-up .lu-grid button:nth-child(2)::before{background-image:url("assets-gemini/H05-gravuras-medalhoes-categorias.png");background-size:445.217% 445.217%;background-position:34.635% 90.932%;background-repeat:no-repeat;}
+.forja-level-up .lu-grid button:nth-child(3)::before{background-image:url("assets-gemini/H05-gravuras-medalhoes-categorias.png");background-size:445.217% 445.217%;background-position:34.635% 9.572%;background-repeat:no-repeat;}
+.forja-level-up .lu-grid button:nth-child(4)::before{background-image:url("assets-gemini/H05-gravuras-medalhoes-categorias.png");background-size:445.217% 445.217%;background-position:97.355% 50.126%;background-repeat:no-repeat;}
+.forja-level-up .lu-grid button:nth-child(5)::before{background-image:url("assets-gemini/H05-gravuras-medalhoes-categorias.png");background-size:445.217% 445.217%;background-position:97.355% 90.932%;background-repeat:no-repeat;}
+.forja-level-up .lu-grid button:hover{background:#e8d2a7;border-color:#1b6768}
+.forja-level-up .lu-grid small{color:#5b4831}
+.forja-level-up [aria-current=step]{border-color:#206a66;color:#15565a}
+.forja-level-up .lu-status{color:#16574e}
+@media(max-width:720px){#criacao .criacao-largura{padding:10px;border-radius:8px}#criacao .criacao-corpo{padding:8px}#criacao .criacao-largura>h2{font-size:21px}#criacao .trilhas button.trilha-no .trilha-nome strong{font-size:13px}#criacao .trilhas-painel{inset:auto 0 0}#criacao .leque>button.trilha-no{min-height:74px;padding:9px 12px}}
+
+/* Insets: conteúdo fica dentro da janela do pergaminho, não sobre o aro físico. */
+#criacao .trilhas button.trilha-no{padding:15px 16px 17px;min-height:142px}
+#criacao .trilha-nome{width:100%;min-width:0}
+#criacao .trilha-nome small{overflow-wrap:anywhere}
+#criacao .trilhas .leque>button.trilha-no,#criacao .trilhas .trilhas-porta>button.trilha-no{width:auto;min-height:90px;padding:14px 27px}
+@media(max-width:720px){#criacao .trilhas button.trilha-no{padding:15px 13px 17px;min-height:145px}#criacao .trilhas button.trilha-no .trilha-medalha{width:45px;height:45px}#criacao .trilhas .leque>button.trilha-no,#criacao .trilhas .trilhas-porta>button.trilha-no{min-height:86px;padding:13px 20px}#criacao .trilha-nome small{font-size:11.5px}}
+
+/* Mesa Pirata | prova visual com os originais do Gemini. Escopo: ficha finalizada e modo ação. */
+#emJogo,#modoAcao{
+ --ej-ink:#2e2118;--ej-muted:#674f32;--ej-teal:#15545c;--ej-teal-dark:#103c46;--ej-metal:#936a37;
+ --ej-paper:url("assets-gemini/H02-papel-caderno-couro-kit.png");
+ --ej-frame:url("assets-gemini/H03-molduras-placas-metal-kit.png");
+ --ej-cards:url("assets-gemini/H07-ficha-acao-iniciativa-kit.png");
+ --ej-fantasy:url("assets-gemini/F10-fantasia-base-molduras-cartas.png");
+ color:var(--ej-ink);font-family:Georgia,"Times New Roman",serif;
+}
+body.forja-em-jogo:not(.naval-active) #personagemWorkspace,#modoAcao{background-color:#ae8a61;background-image:url("assets-gemini/H01-fundo-tabuas-horizontal.jpg");background-size:820px auto;background-repeat:repeat}
+#emJogo{width:min(100%,86rem);padding:clamp(.6rem,2vw,1.2rem);font-size:16px;line-height:1.45}
+#emJogo .ej-hero,#emJogo .ej-card,#emJogo .ej-account,#modoAcao .acao-acoes>section,#modoAcao .acao-ordem{
+ background-color:#f3e4c5;background-image:var(--ej-paper);background-size:414.8% 233.3%;background-position:5.5% 12.5%;
+ border:2px solid #986f3b;border-radius:9px;box-shadow:0 2px 0 #3d261a,0 5px 11px #27150955,inset 0 0 0 2px #fcf2da;
+}
+#emJogo .ej-hero{padding:clamp(.65rem,1.5vw,1.2rem);gap:1rem;margin-bottom:.85rem;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center}
+#emJogo .ej-avatar{position:relative;display:grid;place-items:center;width:110px;height:140px;border:0;border-radius:0;background-image:var(--ej-frame);background-size:432.15% 192.36%;background-position:4.74% 12.67%;background-color:transparent;overflow:hidden;color:var(--ej-muted);font-size:36px;font-weight:700;text-shadow:0 1px #fff7e5}
+#emJogo .ej-avatar img{position:absolute;inset:13.5% 17.3% 13.5%;width:65.4%;height:73%;object-fit:cover}
+#emJogo .ej-hero h2{font-size:clamp(1.5rem,3vw,2.5rem);line-height:1.08;font-weight:800;overflow-wrap:anywhere;letter-spacing:-.02em;color:#21150e}
+#emJogo .ej-hero small{color:var(--ej-muted);font-size:.9rem;font-weight:bold}
+#emJogo .ej-hero p{color:#554027;font-size:1rem;margin:.5em 0}
+#emJogo .ej-hero>div:nth-child(2){min-width:0}
+#emJogo button,#modoAcao button{font-family:inherit;border:1px solid #8c6637;border-radius:6px;background:#f7e7c8;color:#2e2118;text-shadow:none;box-shadow:inset 0 0 0 1px #fffbeb88}
+#emJogo button:focus-visible,#modoAcao button:focus-visible,#emJogo summary:focus-visible{outline:3px solid #0a6672;outline-offset:2px}
+#emJogo button:disabled,#modoAcao button:disabled{opacity:.55;cursor:not-allowed}
+#modoAcao .acao-topo button,#modoAcao .acao-rodape button{background:var(--ej-teal-dark);border:2px solid var(--mp-latao);color:#ffefce;box-shadow:inset 0 0 0 1px #ddac64aa,0 2px 3px #291a12aa;font-weight:700;padding:.6rem .9rem}
+#emJogo .ej-card{padding:.85rem;color:var(--ej-ink);min-width:0}
+#emJogo .ej-card h3,#modoAcao .acao-acoes h3,#modoAcao .acao-ordem h3{font-family:Georgia,serif;color:#392819;font-size:clamp(1rem,1.8vw,1.25rem);border-bottom:1px solid #9e744d;padding:.05rem 0 .5rem;margin:0 0 .65rem;display:flex;gap:.5rem;align-items:center}
+#emJogo .ej-card h3::before,#modoAcao .acao-acoes h3::before,#modoAcao .acao-ordem h3::before{content:"";display:inline-block;width:29px;height:29px;flex:0 0 29px;background-image:var(--ej-cards)}
+#emJogo .ej-card:nth-child(2) h3::before{background-position:35.5% 49.9%}
+#emJogo .ej-card:nth-child(3) h3::before{background-image:var(--ej-cards);background-size:1018% 540%;background-position:96.45% 75.3%}
+#emJogo .ej-row{padding:.35rem 0;border-bottom:1px solid #a67e4a55;flex-wrap:wrap;justify-content:flex-end}
+#emJogo .ej-row span{min-width:6rem;font-weight:700}
+#emJogo .ej-row button{min-width:44px}
+#emJogo .ej-flags button[aria-pressed="true"],#modoAcao button[aria-pressed="true"]{background-color:#15545c;color:#fff8db;border-color:#b58a46;box-shadow:0 0 0 2px #194e56;outline:none;font-weight:bold}
+#emJogo .ej-card dl{gap:.5rem}
+#emJogo dl>div{background:#f6e5bf;border:1px solid #987041;box-shadow:0 1px 1px #573b2d66;border-radius:6px;overflow:hidden;min-width:0;text-align:center}
+#emJogo dl dt{background:#174c55;color:#ffefc8;border-bottom:1px solid #9f7135;font-size:.85rem;padding:.35rem .18rem;font-weight:700}
+#emJogo dl dd{font-size:1.6rem;padding:.4rem .1rem;line-height:1.05;color:#2b1b10}
+#emJogo .ej-consulta{grid-column:1/-1}
+#emJogo .ej-mini-list{list-style:none;margin:0;padding:0}
+#emJogo .ej-mini-list li{display:flex;gap:.5rem;justify-content:space-between;align-items:center;border-bottom:1px solid #ad895766;padding:.55rem 0;font-size:1rem}
+#emJogo .ej-mini-list li strong{background:#174c55;color:#fff5d9;padding:.18rem .45rem;border:1px solid #987041;border-radius:4px;white-space:nowrap}
+#emJogo .ej-account{padding:.65rem;margin-top:.9rem}
+#emJogo .ej-account:empty{display:none}
+#emJogo .ej-consulta details{border-bottom:1px solid #ad895766}
+#emJogo .ej-consulta summary{font-weight:700}
+#modoAcao .acao-topo,#modoAcao .acao-rodape{background:var(--ej-teal-dark);color:#fff3d5;border-color:var(--mp-latao)}
+#modoAcao .acao-topo h2,#modoAcao .acao-topo small{color:#fff3d5}
+#modoAcao .acao-topo>strong{background:#d3a759;color:#24170f}
+#modoAcao .acao-corpo{gap:16px;grid-template-columns:minmax(230px,300px) minmax(0,960px);padding:14px}
+#modoAcao .acao-acoes,#modoAcao .acao-ordem{min-width:0}
+#modoAcao .acao-ordem{padding:.85rem;align-self:start}
+#modoAcao .acao-acoes>section{padding:.8rem;min-width:0}
+#modoAcao .acao-acoes{gap:12px}
+#modoAcao .acao-grade{grid-template-columns:repeat(auto-fill,minmax(min(100%,148px),1fr));gap:.7rem}
+#modoAcao .acao-corpo button{position:relative;padding:.65rem .85rem;min-height:58px;font-size:.98rem;color:#2a2016;overflow-wrap:anywhere}
+#modoAcao .acao-corpo button[data-foco^="w:"],#modoAcao .acao-corpo button[data-foco^="p:"],#modoAcao .acao-corpo button[data-foco^="d:"]{background-image:var(--ej-cards);background-size:698% 285%;background-position:38.5% 9.5%;min-height:94px;padding:1.1rem .9rem;justify-content:center}
+#modoAcao .acao-corpo button[data-foco^="w:"][aria-pressed="true"],#modoAcao .acao-corpo button[data-foco^="p:"][aria-pressed="true"],#modoAcao .acao-corpo button[data-foco^="d:"][aria-pressed="true"]{background-image:var(--ej-cards);background-size:689% 285%;background-position:57.4% 9.5%;color:#2c1808;outline:3px solid #125c68;outline-offset:1px}
+#modoAcao .acao-alvo.inimigo b{color:#8e202a}
+#modoAcao .acao-alvo.aliado b{color:#17613d}
+#modoAcao .acao-alvo[aria-pressed="true"] b{color:#fff4cd}
+#modoAcao .acao-corpo small{color:#63432c;font-size:.87rem}
+#modoAcao .acao-alvo[aria-pressed="true"] small{color:#fff3d7}
+#modoAcao .acao-turno p{margin:.35rem 0 .8rem;font-weight:700;font-size:1rem}
+#modoAcao .acao-turno button{display:inline-flex;width:auto;margin:0 .5rem .4rem 0;min-height:44px}
+#modoAcao .acao-equipamentos article{border-color:#987041;background:#f5e3c4;min-width:0}
+#modoAcao .acao-rodape{padding:.6rem .8rem calc(.6rem + env(safe-area-inset-bottom));box-shadow:0 -3px 12px #25150c44}
+#modoAcao.acao-fora-combate .acao-corpo{grid-template-columns:minmax(0,960px)}
+/* Apenas personagens com acesso arcano comprovado pelo próprio estado da ficha. */
+#emJogo.ej-fantasia .ej-hero,#emJogo.ej-fantasia .ej-card,body[data-tema="fantasia"] #modoAcao .acao-acoes>section{border-color:#337a88;box-shadow:0 3px 8px #102f3baa,inset 0 0 0 2px #e1bd72}
+#emJogo.ej-fantasia .ej-avatar{background-image:var(--ej-fantasy);background-size:607% 251%;background-position:62.4% 7.4%}
+#emJogo.ej-fantasia .ej-avatar img{inset:16% 22% 19%;width:56%;height:65%;border-radius:48% 48% 35% 35%}
+body[data-tema="fantasia"] #modoAcao button[data-foco^="p:"]{background-image:var(--ej-fantasy);background-size:666% 273%;background-position:34.2% 75.1%}
+@media(max-width:600px){#emJogo{padding:.6rem;font-size:15px}#emJogo .ej-hero{grid-template-columns:auto minmax(0,1fr);padding:.7rem;gap:.6rem}#emJogo .ej-avatar{width:84px;height:106px;font-size:28px}#emJogo .ej-card{padding:.7rem}#modoAcao .acao-corpo{grid-template-columns:minmax(0,1fr);gap:12px;padding:.7rem}#modoAcao .acao-grade{grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}#modoAcao .acao-topo{gap:.45rem;padding:.65rem}#modoAcao .acao-topo>strong{padding:.3rem;font-size:.78rem}#modoAcao .acao-corpo button{padding:.55rem;min-height:58px}#modoAcao .acao-corpo button[data-foco^="w:"],#modoAcao .acao-corpo button[data-foco^="p:"],#modoAcao .acao-corpo button[data-foco^="d:"]{padding:1rem .85rem}#modoAcao .acao-turno button{min-width:100%;margin:0 0 .5rem}}
+/* Ajustes após leitura das capturas: recorte de medalhão, cabeçalhos que não partem palavras, ações visíveis de cara. */
+#emJogo .ej-card h3::before,#modoAcao .acao-acoes h3::before,#modoAcao .acao-ordem h3::before{background-size:1545% 869%;background-position:52.9% 49.8%}
+#modoAcao .acao-ordem h3::before{background-size:954% 540%;background-position:96.05% 73.8%}
+#modoAcao .acao-turno h3::before{background-size:525% 285%;background-position:23.6% 93.8%}
+#emJogo .ej-card dl{grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}
+#emJogo .ej-card dl dt{overflow-wrap:normal;word-break:normal;font-size:.8rem;line-height:1.1;min-height:2rem;display:grid;place-items:center}
+#modoAcao .acao-acoes{grid-template-columns:repeat(2,minmax(0,1fr))}
+#modoAcao .acao-acoes>.acao-turno{grid-column:1/-1}
+#modoAcao .acao-acoes>.acao-equipamentos{grid-column:1/-1}
+#modoAcao .acao-acoes>.acao-acertos{grid-column:1/-1}
+#modoAcao .acao-acoes>section{align-self:start}
+#modoAcao .acao-acoes>.acao-turno{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem}
+#modoAcao .acao-acoes>.acao-turno h3{width:100%;flex-basis:100%;margin:0}
+#modoAcao .acao-acoes>.acao-turno p,#modoAcao .acao-acoes>.acao-turno button{margin:0}
+@media(max-width:720px){#modoAcao .acao-acoes{grid-template-columns:minmax(0,1fr)}#modoAcao .acao-acoes>.acao-turno{display:block}#modoAcao .acao-acoes>.acao-turno p{margin:.5rem 0}#modoAcao .acao-acoes>.acao-turno button{margin:0 0 .35rem}#emJogo .ej-row{margin:0;padding:.15rem 0}}
+
+/* Card de poder: moldura permanece no exterior e o texto ocupa miolo opaco simétrico. */
+#modoAcao .acao-corpo button.acao-poder[data-foco^='p:']{min-width:0;min-height:96px;height:100%;padding:10px;align-items:center;justify-content:center;text-align:center;box-sizing:border-box;overflow:hidden}
+#modoAcao .acao-poder-miolo{display:flex;flex:1 1 auto;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:100%;min-width:0;min-height:72px;padding:9px 8px;box-sizing:border-box;border:1px solid #936e3b;border-radius:5px;background:#fff3d8;color:#2a2016;text-align:center;overflow-wrap:anywhere;word-break:normal}
+#modoAcao .acao-poder-miolo :is(b,small){display:block;max-width:100%;min-width:0;text-align:center;line-height:1.25;overflow-wrap:anywhere;word-break:normal}
+#modoAcao .acao-poder-miolo small{color:#5b3c24;font:600 .83rem/1.25 system-ui,sans-serif;font-variant-numeric:lining-nums tabular-nums}
+#modoAcao .acao-poder[aria-pressed='true'] .acao-poder-miolo{background:#e4efe8;border-color:#15545c;color:#203c3f}
+#modoAcao .acao-poder[aria-pressed='true'] .acao-poder-miolo small{color:#274448}
+@media(max-width:600px){#modoAcao .acao-corpo button.acao-poder[data-foco^='p:']{padding:8px}#modoAcao .acao-poder-miolo{padding:8px 6px;min-height:70px}}
+
+/* Estrutura de criação fiel ao mockup náutico: apenas no preview. */
+#criacao .criacao-largura:has(.trilhas-naval-layout){max-width:1420px;background:transparent;border:none;box-shadow:none;padding:6px}
+#criacao .criacao-largura:has(.trilhas-naval-layout)>h2{background:#f0ddb6;border:2px solid #a47b40;border-radius:7px;box-shadow:inset 0 0 0 2px #ffedc6;display:inline-block;padding:5px 16px;margin:0 10px 7px 0}
+#criacao .criacao-largura:has(.trilhas-naval-layout)>p.criacao-ajuda{display:inline;color:#34271a;background:#f6e4c3d9;border-radius:6px;padding:5px 8px}
+#criacao .trilhas-modo:has(+.trilhas-naval-layout){justify-content:flex-end;gap:5px}
+#criacao .trilhas-naval-layout{display:grid;grid-template-columns:minmax(175px,235px) minmax(320px,1fr) minmax(235px,300px);gap:9px;align-items:start;position:relative}
+#criacao .trilhas-lateral-naval,#criacao .trilhas-centro-naval,#criacao .trilhas-painel-fixo{min-width:0;border:2px solid #957040;border-radius:10px;background:#f4e2bb;box-shadow:inset 0 0 0 2px #fdf1d2,0 3px 7px #442b1677;padding:11px}
+#criacao .trilhas-lateral-naval,#criacao .trilhas-painel-fixo{position:sticky;top:4px;max-height:calc(100dvh - 295px);overflow:auto;scrollbar-width:thin}
+#criacao .trilhas-lateral-naval>h3,#criacao .trilhas-painel-fixo h3{margin:0 0 9px;color:#39291a;font-family:Georgia,serif;font-size:23px;border-bottom:1px solid #ab8851;padding:0 0 8px}
+#criacao .trilha-seletor{display:grid;gap:4px;font-weight:700;color:#44311c;margin:8px 0 12px}
+#criacao .trilha-seletor select{color:#fff2cf;background:#15575c;border:2px solid #b28b4c;width:100%;font-weight:700;min-height:44px;padding:5px 9px;box-shadow:inset 0 0 0 1px #f0cd86;border-radius:7px}
+#criacao .trilha-seletor select option{background:#f5e3bf;color:#362719}
+#criacao .trilha-resumo{border-top:1px solid #b39560;padding-top:6px}
+#criacao .trilha-resumo>summary{cursor:pointer;display:block;line-height:1.4;padding:6px;border:1px solid #b08c56;border-radius:6px;background:#e8d2a9}
+#criacao .trilha-resumo>summary small{display:block;font-size:12px;color:#5f4b28}
+#criacao .trilha-resumo-personagem{display:flex;align-items:center;gap:9px;margin:10px 0}
+#criacao .trilha-resumo-personagem h3{font-family:Georgia,serif;margin:0;font-size:17px;color:#342618}
+#criacao .trilha-resumo-personagem p{margin:0;font-size:12px}
+#criacao .trilha-resumo-retrato{width:61px;height:61px;flex:none;border:3px solid #8a5d29;border-radius:6px}
+#criacao .trilhas-ficha{position:static;width:auto;display:block;padding:0;overflow:visible;background:none;max-height:none}
+#criacao .trilhas-ficha h3{font-size:17px;color:#3a2a1a;margin:12px 0 4px;display:flex;align-items:center;justify-content:space-between;gap:4px;border-bottom:1px solid #b1915c;padding-bottom:4px}
+#criacao .trilhas-ficha h3 span{font:11px system-ui;color:#61472b}
+#criacao .trilhas-ficha h3 span b{color:#15565a;font-size:14px}
+#criacao .trilhas-ficha .trilha-dado>span{font-size:12px}
+#criacao .trilhas-ficha .trilha-dado button{min-height:33px}
+#criacao .trilhas-ficha .trilha-item{display:block;width:100%;text-align:left;margin:4px 0}
+#criacao .trilhas-centro-naval{padding:10px;background:#dbbf92}
+#criacao .trilhas-centro-naval .trilhas-busca{margin:0 0 8px}
+#criacao .trilhas-centro-naval input{min-height:43px;width:100%;border-color:#ac864b;color:#372819;background:#faedcd}
+#criacao .trilhas-quadro-naval{position:relative;margin:0;display:block!important}
+#criacao .trilha-ribbon{position:relative;display:flex;align-items:center;justify-content:center;gap:15px;background-color:#0f454a;background-image:linear-gradient(#1d686b,#0f454a);color:var(--mp-papel);border:4px double #c49746;border-radius:9px;padding:7px 12px;box-shadow:0 3px 5px #65431b6e}
+#criacao .trilha-ribbon h3{margin:0;font-size:27px;color:var(--mp-papel);font-family:Georgia,serif}
+#criacao .trilha-ribbon span{font-size:20px;color:var(--mp-papel)}
+#criacao .trilha-mapa-sub{margin:8px 0 10px;text-align:center;color:#3f2d1b;font-size:12px}
+#criacao .trilha-familia-naval{position:relative;margin:8px 0 13px;padding:9px;border:2px solid #aa844a;border-radius:9px;background:#f3ddafd1}
+#criacao .trilha-familia-naval[hidden],#criacao .trilha-patamar[hidden]{display:none!important}
+#criacao .trilha-familia-titulo{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;text-align:center;color:#5b3d20;font:700 15px Georgia,serif;margin:2px 0 8px;gap:6px}
+#criacao .trilha-familia-titulo:before,#criacao .trilha-familia-titulo:after{content:"";height:1px;background:#ad8a55;flex:1}
+#criacao .trilha-patamar{position:relative;z-index:2;padding:5px 0 14px}
+#criacao .trilha-patamar>h4{position:relative;z-index:3;display:table;margin:1px auto 9px;padding:4px 17px;border:2px solid #b68b4c;border-radius:14px;color:#402a17;font:700 17px Georgia,serif;text-transform:uppercase}
+#criacao .trilha-patamar-grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px, min(30%,154px)));gap:19px 13px;justify-content:center;align-items:start}
+#criacao .trilhas-naval-layout .trilha-patamar-grade button.trilha-no{position:relative;z-index:3;width:100%;padding:14px 14px 17px;justify-content:center}
+#criacao .trilhas-naval-layout .trilha-patamar-grade .trilha-familia{gap:12px}
+#criacao .trilha-familia-naval .trilha-no[data-rope-in=true]::before,#criacao .trilha-familia-naval .trilha-no[data-rope-out=true]::after{position:absolute;content:"";z-index:4;left:calc(50% - 9px);width:18px;height:18px;background-image:url('assets-gemini/C04-corda-canhamo-modular.png');background-size:527.835% 525.128%;background-position:50.12% 73.46%;background-repeat:no-repeat;pointer-events:none;border:0}
+#criacao .trilha-familia-naval .trilha-no[data-rope-in=true]::before{top:-7px}
+#criacao .trilha-familia-naval .trilha-no[data-rope-out=true]::after{bottom:-7px}
+#criacao .trilhas-cordas-naval{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:1;pointer-events:none}
+#criacao .trilhas-cordas-naval path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+#criacao .trilhas-cordas-naval .corda-base{stroke:#865724;stroke-width:9;filter:drop-shadow(0 1px 1px #62421f)}
+#criacao .trilhas-cordas-naval .corda-texture{stroke:url(#trilhaCordaTextura);stroke-width:7}
+#criacao .trilhas-cordas-naval .corda-fiber{stroke:#ddbb7b;stroke-width:3;stroke-dasharray:2.2 3.3;stroke-linecap:butt}
+#criacao .trilhas-cordas-naval .corda-base.meta{stroke:#278982;stroke-width:11;filter:drop-shadow(0 0 4px #7fdac9)}
+#criacao .trilhas-cordas-naval .corda-fiber.meta{stroke:#d2edd4}
+#criacao .trilhas-cordas-naval .corda-base.on{stroke:#c58b29}
+#criacao .trilhas-cordas-naval .corda-fiber.on{stroke:#ffeaba}
+#criacao .trilhas-naval-layout .trilha-no.contexto-busca{opacity:.82}
+#criacao .trilhas-painel-fixo.trilhas-painel{position:sticky;inset:auto;top:4px;transform:none;width:auto;margin:0;border:2px solid #957040;border-radius:10px;max-height:calc(100dvh - 295px);padding:13px;z-index:3;background:#f4e3bb;box-shadow:inset 0 0 0 2px #fff0cd,0 3px 7px #442b1677}
+#criacao .trilhas-painel-fixo .trilha-fechar{min-height:38px;width:38px}
+#criacao .trilhas-painel-fixo h3{font-size:22px}
+#criacao .trilhas-painel-fixo .trilha-acoes{display:grid;position:static;background:transparent}
+#criacao .trilha-contexto-medalha{margin:5px auto 13px;width:90px;height:90px;display:grid;place-items:center;border-radius:50%}
+#criacao .trilha-contexto-medalha svg{width:45px;height:45px;fill:none;stroke-width:1.6}
+#criacao .trilha-contexto-arte{width:98px;height:98px;margin:15px auto;background:url('assets-gemini/H05-gravuras-medalhoes-categorias.png') 3.148% 9.571% / 445.21% 445.21% no-repeat;border-radius:50%}
+#criacao .trilha-legenda{display:grid;gap:0;font-size:13px;margin-top:10px;border-top:1px solid #ae8a53;padding-top:4px}
+#criacao .trilha-legenda p{margin:4px 0}
+@media(max-width:1050px) and (min-width:801px){#criacao .trilhas-naval-layout{grid-template-columns:minmax(158px,190px) minmax(260px,1fr) minmax(190px,235px)}#criacao .trilha-patamar-grade{grid-template-columns:repeat(auto-fit,minmax(92px,min(47%,125px)));gap:17px 9px}#criacao .trilha-nome small{font-size:11px}}
+@media(max-width:800px){#criacao .criacao-largura:has(.trilhas-naval-layout){padding:1px}#criacao .criacao-largura:has(.trilhas-naval-layout)>p.criacao-ajuda{display:none}#criacao .trilhas-naval-layout{display:flex;flex-direction:column;align-items:stretch;gap:7px}#criacao .trilhas-lateral-naval,#criacao .trilhas-centro-naval{position:static;max-height:none;padding:8px}#criacao .trilhas-lateral-naval>h3{font-size:19px;margin:0;padding-bottom:4px}#criacao .trilha-seletor{margin:4px 0 7px}#criacao .trilha-resumo>summary{font-size:13px;padding:4px 8px;min-height:36px}#criacao .trilha-patamar-grade{grid-template-columns:repeat(auto-fit,minmax(88px,min(31%,110px)));gap:19px 9px}#criacao .trilha-familia-naval{padding:7px 4px;margin-bottom:10px}#criacao .trilha-patamar>h4{font-size:15px;padding:4px 14px}#criacao .trilhas-naval-layout .trilha-patamar-grade button.trilha-no{min-height:139px;padding:12px 11px 15px}#criacao .trilha-ribbon h3{font-size:22px}#criacao .trilha-ribbon{padding:4px 10px}#criacao .trilhas-painel-fixo.trilha-sem-detalhe{display:none}#criacao .trilha-contexto-medalha{width:67px;height:67px}#criacao .trilha-contexto-medalha svg{width:35px;height:35px}}
+
+/* Patamares em faixas lado a lado: três famílias simples podem compartilhar a largura. */
+#criacao .criacao-largura:has(.trilhas-naval-layout){position:relative}
+#criacao .criacao-largura:has(.trilhas-naval-layout)>h2{margin-bottom:10px}
+#criacao .criacao-largura:has(.trilhas-naval-layout)>p.criacao-ajuda{max-width:calc(100% - 430px);font-size:12px}
+#criacao .trilhas-modo:has(+.trilhas-naval-layout){position:absolute;right:7px;top:5px;margin:0}
+#criacao .trilhas-modo:has(+.trilhas-naval-layout) button{min-height:37px;max-width:92px;flex:0 1 92px}
+#criacao .trilha-familias-naval{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;align-items:start;margin-bottom:9px}
+#criacao .trilha-familias-naval .trilha-familia-naval{margin:0;min-width:0;padding:7px 5px}
+#criacao .trilha-familias-naval [data-lanes="1"]{grid-column:span 1}
+#criacao .trilha-familias-naval [data-lanes="2"]{grid-column:span 2}
+#criacao .trilha-familias-naval [data-lanes="3"]{grid-column:1/-1}
+#criacao .trilha-familias-naval [data-lanes="1"] .trilha-patamar-grade{grid-template-columns:minmax(0,150px)}
+#criacao .trilha-familias-naval [data-lanes="2"] .trilha-patamar-grade{grid-template-columns:repeat(auto-fit,minmax(95px,min(47%,150px)))}
+#criacao .trilha-familias-naval [data-lanes="1"] .trilha-familia-titulo{font-size:14px}
+#criacao .trilha-familias-naval [data-lanes="1"] .trilha-patamar>h4{font-size:14px;padding:3px 8px}
+#criacao .trilha-patamar+.trilha-patamar{padding-top:14px}
+@media(max-width:800px){#criacao .criacao-largura:has(.trilhas-naval-layout)>h2{margin-bottom:8px}#criacao .trilhas-modo:has(+.trilhas-naval-layout){top:2px;right:2px}#criacao .trilhas-modo:has(+.trilhas-naval-layout) button{min-height:40px;min-width:66px;font-size:12px}#criacao .trilha-familias-naval [data-lanes="1"] .trilha-familia-titulo{font-size:11.5px;line-height:1.1;min-height:25px;overflow-wrap:anywhere}#criacao .trilha-familias-naval [data-lanes="1"] .trilha-patamar>h4{font-size:10px;padding:3px 5px}#criacao .trilha-familias-naval [data-lanes="2"] .trilha-patamar-grade{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#criacao .trilha-familias-naval [data-lanes="1"] .trilha-patamar-grade button.trilha-no{min-height:134px;padding:10px 9px 14px}#criacao .trilha-familias-naval [data-lanes="1"] .trilha-nome strong{font-size:12px;line-height:1.15}}
+
+
+/* Compactar os controles existentes no espaço útil sem remover nenhuma ação. */
+#criacao .trilha-contexto-medalha{background:#e3c17d url('assets-gemini/H04-cartas-medalhoes-trilha-kit.png') 54.4% 23.7% / 631% 354% no-repeat;border:0;box-shadow:none}
+#criacao .trilha-contexto-medalha svg{filter:drop-shadow(0 1px 1px #efc87e);stroke:#3b2a13}
+body.criando:has(.trilhas-naval-layout)>header{padding-block:4px;min-height:40px}
+body.criando:has(.trilhas-naval-layout)>header .forja-brand h1{font-size:18px}
+body.criando:has(.trilhas-naval-layout)>header .forja-brand small{display:none}
+@media(min-width:801px){
+ body.criando:has(.trilhas-naval-layout) #criacao{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto;grid-template-areas:"top saldo" "passos passos" "corpo corpo" "rodape rodape"}
+ #criacao:has(.trilhas-naval-layout) .criacao-topo{grid-area:top;padding:3px 12px}
+ #criacao:has(.trilhas-naval-layout) .criacao-saldo{grid-area:saldo;padding:3px 12px;justify-content:center;border-left:1px solid #b69461;align-content:center}
+ #criacao:has(.trilhas-naval-layout) .criacao-passos{grid-area:passos;padding-block:4px;justify-content:center}
+ #criacao:has(.trilhas-naval-layout) .criacao-corpo{grid-area:corpo;padding:6px 10px}
+ #criacao:has(.trilhas-naval-layout) .criacao-rodape{grid-area:rodape;padding-block:5px}
+ #criacao .trilhas-lateral-naval,#criacao .trilhas-painel-fixo,#criacao .trilhas-painel-fixo.trilhas-painel{max-height:calc(100dvh - 220px)}
+ #criacao .trilha-familias-naval [data-lanes="1"] .trilha-patamar-grade button.trilha-no{min-height:130px}
+}
+@media(max-width:800px){
+ body.criando:has(.trilhas-naval-layout)>header{padding-block:3px;min-height:35px}
+ body.criando:has(.trilhas-naval-layout)>header .forja-brand h1{font-size:15px}
+ #criacao:has(.trilhas-naval-layout) .criacao-topo,#criacao:has(.trilhas-naval-layout) .criacao-saldo{padding-block:3px}
+ #criacao:has(.trilhas-naval-layout) .criacao-passos{padding-block:4px}
+ #criacao:has(.trilhas-naval-layout) .criacao-rodape{padding-block:5px}
+ #criacao:has(.trilhas-naval-layout) .criacao-corpo{padding-block:4px}
+}
+
+
+#criacao .trilhas-ficha .trilha-dado-titulo{min-width:0;text-align:left;white-space:normal;border:0;background:transparent;box-shadow:none;padding:2px 0;font-size:12px;font-weight:600;color:#3f2d1c}
+#criacao .trilhas-ficha .trilha-dado-titulo small{display:block;font-size:11px;color:#20634d}
+@media(max-width:800px){#criacao .trilhas-ficha .trilha-dado{min-height:44px}#criacao .trilhas-ficha .trilha-dado button,#criacao .trilhas-ficha .trilha-item{min-height:44px}#criacao .trilhas-painel .trilha-dado button{min-height:44px}}
+
+
+#criacao .trilhas-ficha h3{flex-wrap:wrap;letter-spacing:0;line-height:1.18;overflow-wrap:anywhere}
+#criacao .trilhas-ficha h3 span{min-width:0;white-space:normal}
+#criacao .trilhas-ficha .trilha-dado-titulo{overflow-wrap:anywhere}
+#criacao .trilha-familia-naval .trilha-no[data-rope-out-side="right"]::after{left:auto;right:-7px;top:calc(50% - 9px);bottom:auto}
+#criacao .trilha-familia-naval .trilha-no[data-rope-out-side="left"]::after{left:-7px;right:auto;top:calc(50% - 9px);bottom:auto}
+#criacao .trilha-familia-naval .trilha-no[data-rope-in-side="right"]::before{left:auto;right:-7px;top:calc(50% - 9px)}
+#criacao .trilha-familia-naval .trilha-no[data-rope-in-side="left"]::before{left:-7px;right:auto;top:calc(50% - 9px)}
+
+#criacao .trilha-familia-naval .trilha-no[data-rope-out-side="right"]::after,#criacao .trilha-familia-naval .trilha-no[data-rope-in-side="right"]::before{right:0}#criacao .trilha-familia-naval .trilha-no[data-rope-out-side="left"]::after,#criacao .trilha-familia-naval .trilha-no[data-rope-in-side="left"]::before{left:0}
+#criacao .trilhas-ficha .trilha-dado.quer .trilha-dado-titulo{color:#155e57;outline:2px solid #2b9b8c;box-shadow:0 0 7px #62b9ab66;border-radius:4px}
+
+/* Estrutura dos mockups histórico/fantasia da ficha em jogo (somente). */
+body.forja-em-jogo:not(.naval-active) #personagemWorkspace{padding:0;background:#bda078 url("assets-gemini/H01-fundo-tabuas-horizontal.jpg") center/cover fixed}
+body.forja-em-jogo:not(.naval-active)>header .forja-brand{display:none}
+body.forja-em-jogo:not(.naval-active)>header{padding:4px 12px;border-bottom:1px solid #876237}
+#emJogo.ej-fiel{width:min(100%,1480px);max-width:none;padding:12px 14px 14px;font:16px Georgia,"Times New Roman",serif;color:#302014}
+#emJogo.ej-fiel .ej-hero,#emJogo.ej-fiel .ej-card{
+ color:#312116;background-color:#f4e5c8;background-image:linear-gradient(90deg,#fff9e622,#f1e2c22a),url("assets-gemini/H02-papel-caderno-couro-kit.png");
+ background-size:100% 100%,425% 240%;background-position:center,5.8% 12.2%;border:2px solid #99713d;box-shadow:0 3px 6px #4b301d90,inset 0 0 0 2px #f3dba5;border-radius:11px
+}
+#emJogo.ej-fiel .ej-hero{display:grid;grid-template-columns:minmax(245px,1fr) minmax(355px,1.42fr) minmax(260px,1fr);gap:10px;align-items:center;margin:0 0 12px;padding:10px}
+#emJogo.ej-fiel .ej-hero.ej-with-pp{grid-template-columns:minmax(220px,1fr) minmax(320px,1.45fr) minmax(80px,.38fr) minmax(245px,1fr)}
+#emJogo.ej-fiel .ej-hero.ej-with-pp .ej-pp{grid-column:3;grid-row:1}
+#emJogo.ej-fiel .ej-hero.ej-with-pp .ej-metrics{grid-column:4;grid-row:1}
+#emJogo.ej-fiel .ej-identity{display:grid;grid-template-columns:105px minmax(0,1fr);gap:10px;align-items:center;min-width:0}
+#emJogo.ej-fiel .ej-avatar{width:105px;height:125px;border-radius:0;box-shadow:none;margin:0}
+#emJogo.ej-fiel .ej-title h2{font-size:clamp(20px,2.1vw,32px);line-height:1.05;margin:0 0 4px}
+#emJogo.ej-fiel .ej-title .ej-rank{font-size:17px;font-weight:700;font-style:italic;color:#3f2e20;margin:2px 0 7px}
+#emJogo.ej-fiel .ej-title .ej-concept{display:block;font-size:13px;font-weight:400}
+#emJogo.ej-fiel .ej-account-inline{font:12px/1.2 system-ui,sans-serif;color:#514126;background:none;border-top:2px solid #24595a;border-radius:0;box-shadow:none}
+#emJogo.ej-fiel .ej-account-inline .ficha-conta{font-size:11px;color:#514126;margin:0;gap:3px}
+#emJogo.ej-fiel .ej-account-inline .ficha-conta button{min-height:32px;padding:3px 5px;font:11px system-ui}
+#emJogo.ej-fiel .ej-resources{grid-template-columns:repeat(4,minmax(0,1fr));min-width:0}
+#emJogo.ej-fiel .ej-resource{min-width:0;min-height:114px;padding:5px 3px;border:1px solid #b39360;border-radius:7px;background:linear-gradient(140deg,#fcf0d9,#e6d1aa);box-shadow:0 1px 3px #83634355;text-align:center;display:flex;flex-direction:column;align-items:center;gap:3px}
+#emJogo.ej-fiel .ej-resource h3{font:700 15px/1.2 Georgia,serif;margin:1px 0;color:#2b2018;overflow-wrap:normal}
+#emJogo.ej-fiel .ej-resource>strong{font:800 25px/1.1 Georgia,serif}
+#emJogo.ej-fiel .ej-slots{display:flex;justify-content:center;width:100%;flex-wrap:wrap}
+#emJogo.ej-fiel .ej-slots i{border:1px solid #8e6e44;border-radius:3px;background:#f0dcb6}
+#emJogo.ej-fiel .ej-slots i.filled{background:#17616a;border-color:#08424a;box-shadow:inset 0 0 0 1px #65a5a4}
+#emJogo.ej-fiel .ej-wounds .ej-slots i.filled{background:#a63b2a;border-color:#71251b;box-shadow:inset 0 0 0 1px #cf7a5e}
+#emJogo.ej-fiel .ej-resource-controls{display:flex;gap:3px;justify-content:center;margin-top:auto;width:100%}
+#emJogo.ej-fiel .ej-resource-controls button{flex:1;min-width:24px;max-width:36px;min-height:32px;padding:0;font:700 17px system-ui;background:#f8e9c9;color:#392515;border:1px solid #ae8e5d}
+#emJogo.ej-fiel .ej-shaken-box{margin:auto;min-width:38px;min-height:38px;border:1px solid #90714c;background:#f2e1bf;color:#59432b;line-height:1;padding:2px}
+#emJogo.ej-fiel .ej-shaken-box[aria-pressed=true]{background:#145761;color:white;border-color:#9c7136}
+#emJogo.ej-fiel .ej-pp{background:linear-gradient(#1b7176,#10424d);color:#fff0ca;min-height:114px}
+#emJogo.ej-fiel .ej-pp h3{color:#fff4d9}
+#emJogo.ej-fiel .ej-metrics{display:grid;gap:6px}
+#emJogo.ej-fiel .ej-stat{min-width:0;background:#f6e5c3;text-align:center}
+#emJogo.ej-fiel .ej-stat-title{background:#155861;color:#fff3d9;display:flex;align-items:center;justify-content:center;font:bold clamp(12px,1.05vw,15px)/1.2 Georgia,serif;min-height:31px;padding:4px 2px}
+#emJogo.ej-fiel .ej-stat strong{line-height:1.05;display:block;padding:11px 2px}
+#emJogo.ej-fiel .ej-layout{display:grid;grid-template-columns:minmax(190px,.82fr) minmax(190px,.82fr) minmax(420px,1.8fr);gap:11px;align-items:start}
+#emJogo.ej-fiel :is(.ej-left,.ej-middle,.ej-right,.ej-detail){display:grid;gap:8px;min-width:0;align-content:start}
+#emJogo.ej-fiel :is(.ej-card,.ej-fold){padding:8px 11px;min-width:0}
+#emJogo.ej-fiel .ej-card h3,#emJogo.ej-fiel .ej-fold summary{text-transform:none;letter-spacing:0;font-weight:800;font-size:20px;margin:0 0 2px;padding:4px 0 6px;color:#342418}
+#emJogo.ej-fiel .ej-attributes h3::before,#emJogo.ej-fiel .ej-skills h3::before{background-image:none;content:'✥';width:auto;height:auto;font-size:23px;color:#175d5e}
+#emJogo.ej-fiel .ej-mini-list{margin:0;padding:0;list-style:none}
+#emJogo.ej-fiel .ej-mini-list li{border-bottom:1px solid #ab8a5a77;font-weight:700;font-size:18px;justify-content:space-between;align-items:center;gap:6px}
+#emJogo.ej-fiel .ej-trait-label{display:flex;align-items:center;gap:9px;min-width:0}
+#emJogo.ej-fiel .ej-trait-label i{font:normal 22px/1 Georgia,serif;width:24px;text-align:center;color:#28383a;flex:none}
+#emJogo.ej-fiel .ej-mini-list li strong{min-width:41px;text-align:center;border:1px solid #9a7540;color:#fff7de;background:#175b62;font-size:17px;line-height:1.2;border-radius:5px;padding:4px 7px}
+#emJogo.ej-fiel .ej-fold summary{cursor:pointer;min-height:32px;margin:0;list-style:none;display:flex;justify-content:space-between;align-items:center}
+#emJogo.ej-fiel .ej-fold summary::after{content:'⌄';font-size:24px}#emJogo.ej-fiel .ej-fold[open] summary::after{content:'⌃'}
+#emJogo.ej-fiel .ej-simple-list{margin:2px 0;padding:3px 8px 3px 20px}
+#emJogo.ej-fiel .ej-tabs{display:flex;gap:3px;flex-wrap:wrap;min-width:0;padding:4px;border:2px solid #9d7540;border-radius:8px;background:#eedbb3}
+#emJogo.ej-fiel .ej-tabs button{flex:1;min-width:auto;font:bold 15px Georgia,serif;padding:5px 6px;background:linear-gradient(#f8eacb,#e7d0a5);border:1px solid #9e794b;color:#3a2b1d}
+#emJogo.ej-fiel .ej-tabs button[aria-pressed=true]{background:#15545c;color:var(--mp-papel);border:2px solid #ad8446;box-shadow:0 1px 2px #71482b,inset 0 0 0 1px #dfbc72}
+#emJogo.ej-fiel .ej-table-card{padding:8px 10px}
+#emJogo.ej-fiel .ej-table-card h3{font-size:19px;padding-bottom:3px;border:0}
+#emJogo.ej-fiel .ej-table-card h3::before{display:none}
+#emJogo.ej-fiel table{width:100%;border-collapse:collapse;table-layout:auto;font-size:14px;line-height:1.35;color:#322317;text-align:left}
+#emJogo.ej-fiel thead th{background:#e1c79e;text-align:left;font:bold 13px Georgia;border-bottom:1px solid #a98b5b;padding:4px}
+#emJogo.ej-fiel tbody :is(th,td){font-size:14px;padding:5px 4px;border-bottom:1px solid #ad8f6566;text-align:left;overflow-wrap:anywhere}
+#emJogo.ej-fiel tbody th{font-weight:bold}
+#emJogo.ej-fiel .ej-bottom{display:grid;gap:10px;margin-top:10px;align-items:start}
+#emJogo.ej-fiel .ej-other-conditions summary{min-height:30px;padding:4px;cursor:pointer;color:#412d1f;font-weight:bold}
+#emJogo.ej-fiel .ej-level{background:#135861!important;color:#ffefc9!important;border:2px solid #b78b4b!important;box-shadow:inset 0 0 0 1px #d1af6b,0 3px 4px #4a2f1c77!important;font-size:20px}
+#emJogo.ej-fiel .ej-consulta{grid-column:1/-1}
+#emJogo.ej-fiel .ej-account-extras{color:#493722;font-size:13px}
+#emJogo.ej-fiel .ej-account-extras:empty{display:none}
+#emJogo.ej-fiel :is(button,summary):focus-visible{outline:3px solid #297e85;outline-offset:2px}
+body.forja-em-jogo[data-tema="fantasia"] #personagemWorkspace{background-image:linear-gradient(90deg,#173f4c44,#1f637144),url("assets-gemini/F10-fantasia-navio-mar-16x9.jpg")}
+#emJogo.ej-fiel.ej-fantasia :is(.ej-hero,.ej-card){border-color:#4a8b8f}
+#emJogo.ej-fiel.ej-fantasia .ej-hero,#emJogo.ej-fiel.ej-fantasia .ej-card{background-color:#eff0d7;background-image:linear-gradient(120deg,#b7ddd346,#fff2c317),url("assets-gemini/H02-papel-caderno-couro-kit.png")}
+@media(max-width:1100px) and (min-width:791px){
+ #emJogo.ej-fiel .ej-hero,#emJogo.ej-fiel .ej-hero.ej-with-pp{grid-template-columns:minmax(220px,.9fr) minmax(300px,1.3fr);gap:8px}
+ #emJogo.ej-fiel .ej-metrics,#emJogo.ej-fiel .ej-hero.ej-with-pp .ej-metrics{grid-column:1/-1;grid-row:auto}
+ #emJogo.ej-fiel .ej-hero.ej-with-pp .ej-pp{grid-column:1/-1;grid-row:auto;min-height:auto}
+ #emJogo.ej-fiel .ej-layout{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #emJogo.ej-fiel .ej-right{grid-column:1/-1}
+}
+@media(max-width:790px){
+ #emJogo.ej-fiel{padding:8px 9px 12px;font-size:15px}
+ #emJogo.ej-fiel .ej-hero,#emJogo.ej-fiel .ej-hero.ej-with-pp{grid-template-columns:minmax(0,1fr);gap:7px;padding:8px;margin-bottom:8px}
+ #emJogo.ej-fiel .ej-title .ej-rank{font-size:15px;margin:2px 0}
+ #emJogo.ej-fiel .ej-resources{gap:4px}
+ #emJogo.ej-fiel .ej-resource{padding:3px 2px;gap:2px}
+ #emJogo.ej-fiel .ej-resource>strong{font-size:21px}
+ #emJogo.ej-fiel .ej-resource-controls button{min-height:33px;min-width:26px;font-size:16px}
+ #emJogo.ej-fiel .ej-slots i{width:12px;height:12px}
+ #emJogo.ej-fiel .ej-stat-title{min-height:25px;padding:3px 1px}
+ #emJogo.ej-fiel .ej-hero.ej-with-pp .ej-metrics,#emJogo.ej-fiel .ej-hero.ej-with-pp .ej-pp{grid-column:auto;grid-row:auto}
+ #emJogo.ej-fiel .ej-hero.ej-with-pp .ej-pp{flex-direction:row;justify-content:space-between;padding:5px 8px}
+ #emJogo.ej-fiel .ej-pp .ej-resource-controls{width:auto;margin:0;flex:none}
+ #emJogo.ej-fiel .ej-layout{grid-template-columns:minmax(0,1fr);gap:8px}
+ #emJogo.ej-fiel .ej-tabs{padding:3px;gap:3px}
+ #emJogo.ej-fiel .ej-tabs button{font-size:13px;min-height:40px;padding:2px}
+ #emJogo.ej-fiel .ej-card h3,#emJogo.ej-fiel .ej-fold summary{font-size:19px}
+ #emJogo.ej-fiel .ej-mini-list li{font-size:17px;padding:5px 2px}
+ #emJogo.ej-fiel .ej-mini-list li strong{font-size:16px}
+ #emJogo.ej-fiel .ej-card{padding:7px 9px}
+ #emJogo.ej-fiel .ej-bottom{display:grid;gap:7px}
+ #emJogo.ej-fiel table,#emJogo.ej-fiel tbody :is(th,td){font-size:12px}
+ #emJogo.ej-fiel thead th{font-size:11px}
+}
+
+/* Correções de contraste/medida: as labels cabem numa linha sem cortar dígitos. */
+#emJogo.ej-fiel .ej-resource h3{text-transform:none;letter-spacing:0;max-width:100%;white-space:normal}
+#emJogo.ej-fiel .ej-stat-title{word-break:normal}
+#emJogo.ej-fiel .ej-mark{font-size:14px}
+#emJogo.ej-fiel .ej-trait-label i{font-family:"Segoe UI Symbol",Georgia,serif}
+body.forja-em-jogo:not(.naval-active)>header button:not(.primary){color:#382515;background:#f4e5c6;border-color:#9e7d49}
+body.forja-em-jogo:not(.naval-active)>footer{color:#3a2b1d;background:#eee1c5;border-color:#936e42}
+@media(max-width:790px){
+ #emJogo.ej-fiel .ej-resource h3{font-size:12px}
+ #emJogo.ej-fiel .ej-mark{font-size:13px}
+}
+@media(max-width:790px){#emJogo.ej-fiel .ej-tabs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);grid-template-columns:none}}

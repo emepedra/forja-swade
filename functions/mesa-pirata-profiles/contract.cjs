@@ -112,4 +112,13 @@ async function resetPassword(body,u,s){
  if(!obj(row)||row.uid!==body.perfil||row.role!=='player')return {status:404,error:'profile_missing'};
  return await s.setPasswordCAS(body.perfil,row.passwordHash??null,null)?{status:200,ok:true}:{status:409,error:'profile_changed'};
 }
-module.exports={UID,MASTER,nameInput,validPassword,hashPassword,verifyPassword,ownerUid,publicProfiles,allowedPlayer,login,createPlayer,validSession,protect,alterMasterPassword,rename,resetPassword};
+async function deleteProfile(body,u,s){
+ if(!validSession(u)||u.uid!==await s.readOwner()||!ownerUid(u.uid))return {status:403,error:'request_denied'};
+ if(!only(body,['perfil'])||!UID.test(body.perfil))return {status:400,error:'invalid_request'};
+ if(await s.readGrant(body.perfil))return {status:409,error:'profile_active'};
+ const r=await s.deleteRevokedProfileAtomic(body.perfil);
+ if(r?.deleted)return {status:200,ok:true};
+ if(r?.active||r?.pending)return {status:409,error:'profile_changed'};
+ return {status:404,error:'profile_missing'};
+}
+module.exports={UID,MASTER,nameInput,validPassword,hashPassword,verifyPassword,ownerUid,publicProfiles,allowedPlayer,login,createPlayer,validSession,protect,alterMasterPassword,rename,resetPassword,deleteProfile};

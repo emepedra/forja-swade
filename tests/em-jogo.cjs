@@ -19,7 +19,10 @@ const index=pathToFileURL(process.env.FORJA_TEST_INDEX||path.resolve(__dirname,'
    await key('Adicionar ferimento do personagem').click();await p.waitForFunction(()=>S.currentWounds===1);
    await key('Marcar Abalado').click();await p.waitForFunction(()=>S.recursos?.shaken===1);
    assert.equal(await key('Gastar um Ponto de Poder').count(),0);
-   await key('Consultar ficha').click();await game.locator('summary').filter({hasText:'Equipamentos'}).click();
+   assert.equal(await key('Consultar ficha').count(),0);
+   await p.locator('#toggleFiles').click();
+   await p.locator('#fileActions').getByRole('button',{name:'Consultar ficha',exact:true}).click();
+   await game.locator('summary').filter({hasText:'Equipamentos'}).click();
    assert.equal(await game.locator('.ej-consulta details[open]').count(),1);assert.equal(await game.locator('.ej-consulta input,.ej-consulta select').count(),0);
    await key('Voltar ao resumo').click();assert.equal(await game.locator('.ej-consulta').count(),0);
    await p.locator('#toggleFiles').click();await p.locator('#fileActions #forjaLevelUp').click();const dial=p.locator('dialog.forja-level-up[open]');await dial.waitFor();

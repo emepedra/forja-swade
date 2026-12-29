@@ -45,8 +45,26 @@ function mount(container,{client,status}){
  function setBusy(v){busy=v;for(const c of view.querySelectorAll('button,input'))c.disabled=v;}
  function begin(f){if(busy)return;setBusy(true);Promise.resolve(f()).catch(()=>message(errorText({error:'try_later'}))).finally(()=>{if(live())setBusy(false)});}
  function back(form){form.append(button('Voltar aos perfis',()=>{message('');list()},'room-secondary'))}
+ function roles(isMaster){
+  const group=node('div',null,'room-role-switch');
+  group.setAttribute('role','group');
+  group.setAttribute('aria-label','Tipo de acesso');
+  const player=button('Jogador',()=>{if(isMaster){message('');list()}},'room-profile-player');
+  const master=button('Mestre',()=>{if(!isMaster){message('');password('mestre','Mestre')}},'room-profile-master');
+  // Preserva os nomes acessíveis dos papéis na troca de painel.
+  for(const role of [player,master]){
+   const prefix=node('span','Sou ');
+   prefix.setAttribute('aria-hidden','true');
+   role.prepend(prefix);
+  }
+  player.setAttribute('aria-pressed',String(!isMaster));
+  master.setAttribute('aria-pressed',String(isMaster));
+  group.append(player,master);
+  return group;
+ }
  function password(perfil,name){
   view.replaceChildren(node('h3',name,'room-access-heading'),node('p',perfil==='mestre'?'Digite a senha do mestre.':'Digite a senha deste perfil. Esqueceu? Fale com o mestre.','room-access-caption'));
+  view.prepend(roles(perfil==='mestre'));
   const f=node('form',null,'room-access-form'),inp=field(f,'Senha','password','current-password','room-entry-password');inp.required=true;inp.maxLength=128;submit(f,'Entrar');back(f);view.append(f);inp.focus();
   f.onsubmit=ev=>{ev.preventDefault();if(!inp.value)return;const value=inp.value;inp.value='';message('');begin(async()=>{const x=await client.login(perfil,value);if(!x.ok)message(errorText(x))})};
  }
@@ -61,7 +79,7 @@ function mount(container,{client,status}){
   const result=await client.list();if(!live())return;
   if(!result.ok){view.replaceChildren(node('p','Não foi possível obter os perfis da mesa.','room-access-caption'),button('Tentar novamente',()=>list()));message(errorText(result));return;}
   view.replaceChildren(node('p','Senha opcional para jogadores. Qualquer visitante pode entrar em um perfil sem senha; depois de entrar, proteja o seu em Menu › Senha do perfil.','room-access-caption'));
-  const master=node('div',null,'room-access-master');master.append(button('Mestre',()=>{message('');password('mestre','Mestre')},'room-profile-master'),node('small','Acesso protegido por senha'));view.append(master);
+  view.prepend(roles(false));
   const h=node('h3','Jogadores','room-access-heading');view.append(h);
   const profiles=node('div',null,'room-access-profiles');for(const p of result.perfis){if(p.id==='mestre')continue;profiles.append(button(p.name,()=>{message('');begin(async()=>{const x=await client.login(p.id);if(x.error==='password_required'){password(p.id,p.name);return}if(!x.ok)message(errorText(x))})},'room-profile-button'))}
   if(!profiles.children.length)profiles.append(node('p','Nenhum jogador cadastrado ainda.','room-access-caption'));view.append(profiles,button('Novo jogador',create,'room-new-player'));

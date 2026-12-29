@@ -141,13 +141,13 @@ test('A11 publicação de perfil limita ferimentos e preserva recursos da mesa, 
 // Interrompe no construtor EventSource, antes de carregar outros serviços.
 async function campaign(owner=true){
   const dom={},opened=[],calls=[];
-  let authChanged,grant,live=false,current=room;
+  let authChanged,grant,live=false,connected=true,current=room;
   const get=id=>dom[id]??={};
   const session={
-    auth:{onAuthStateChanged:fn=>{authChanged=fn}},
+    auth:{currentUser:{uid},onAuthStateChanged:fn=>{authChanged=fn}},
     db:{ref:path=>({
-      on:(_,fn)=>{grant=fn},off(){},
-      once:async()=>snap(path.endsWith('ownerReady')?owner:current)
+      on:(_,fn)=>{if(path.includes("/access/"))grant=fn},off(){},
+      once:async()=>snap(path.endsWith('ownerReady')?owner:path==='.info/connected'?connected:current)
     })}
   };
   browser('fg/painel.js',{
@@ -158,6 +158,9 @@ async function campaign(owner=true){
       calls.push(path);
       if(path==='/setup')return result({mode:'campaign'});
       if(path==='/presenca')return result({fg:live});
+      if(path==='/campanha/iniciar')return result({attempt:'synthetic-attempt'});
+      if(path==='/campanha/confirmar')return result({once:'synthetic-once'});
+      if(path==='/campanha/sair')return result({ok:true});
       throw Error('rota inesperada');
     },
     localStorage:{getItem:()=>null},
@@ -167,7 +170,7 @@ async function campaign(owner=true){
   await authChanged({uid});
   live=true;
   await grant(snap({role:'manager'}));
-  return {dom,opened,calls,disconnect(){live=false},switchRoom(){current='f'.repeat(32)}};
+  return {dom,opened,calls,disconnect(){live=false;connected=false},switchRoom(){current='f'.repeat(32)}};
 }
 test('A14 campanha recusa manager sem owner antes de consultar presença',async()=>{
   const {dom,opened,calls}=await campaign(false);
@@ -185,10 +188,14 @@ for(const outcome of ['disconnect','switchRoom','confirmed']){
     assert.equal(button.disabled,true);
     name.value='Qualquer nome fictício';
     name.oninput();
+    assert.equal(button.disabled,true);
+    name.value='12345678';
+    name.oninput();
     assert.equal(button.disabled,false);
     if(outcome!=='confirmed')f[outcome]();
     await button.onclick();
-    assert.deepEqual(f.calls,['/setup','/presenca','/presenca']);
-    assert.deepEqual(f.opened,outcome==='confirmed'?['/eventos']:[]);
+    assert.deepEqual(f.calls.slice(0,3),['/setup','/presenca','/campanha/iniciar']);
+    assert.equal(f.calls.includes('/campanha/confirmar'),outcome==='confirmed');
+    assert.deepEqual(f.opened,outcome==='confirmed'?['/eventos?once=synthetic-once']:[]);
   });
 }

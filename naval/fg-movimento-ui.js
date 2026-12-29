@@ -49,6 +49,39 @@ function mount(root,source){
   label('Conferi o turno, o caminho e o deslocamento no FG. A ponte não verifica paredes nem o limite de movimento.',check),row(move));
  root.replaceChildren(make('h2','Movimento no Fantasy Grounds'),info,controls,result);
  let state,signature,timer,waiting='',sending=false,closed=false;
+ const share=Object.assign(make('input'),{type:'checkbox'});
+ const file=Object.assign(make('input'),{type:'file',accept:'image/png,image/jpeg,image/webp'});
+ const notice=make('p'),imageControls=make('div');
+ notice.setAttribute('role','status');
+ imageControls.append(make('strong','A imagem do FG não traz névoa de guerra — ligue só quando não houver salas secretas'),
+  label('Imagem manual opcional para o Vault (até 700 KB)',file),
+  row(label('Enviar imagem do mapa',share)),notice);
+ controls.append(imageControls);
+ let busy=false,chosen='';
+ function imageState(){
+  const active=state?.maps.find(m=>m.mapImageUrl);
+  if(chosen!==map.value){chosen=map.value;file.value='';notice.textContent=''}
+  imageControls.hidden=!active&&!map.value;
+  share.disabled=busy;share.checked=!!active;
+  file.disabled=busy||!!active;
+  if(active)notice.textContent='Enviando '+active.map+'. Desligue antes de trocar a imagem.';
+ }
+ share.onchange=async()=>{
+  if(!state||busy)return;
+  const active=state.maps.find(m=>m.mapImageUrl),selected=active?.map||map.value;
+  const upload=!active&&file.files?.[0];
+  const action=active?'off':upload?'upload':'on';
+  busy=true;share.disabled=file.disabled=true;
+  try{
+   const r=await fetch('/movimento/mapa-imagem?map='+encodeURIComponent(selected)+'&action='+action,
+    {method:'POST',headers:{'X-MP-Painel':state.panelId},body:upload||null});
+   if(!r.ok)throw Error(r.status===413?'Imagem acima de 700 KB. Escolha uma menor.':
+    'Imagem indisponível. Confira a campanha ou selecione um PNG, JPEG ou WebP e ligue novamente.');
+   notice.textContent=active?'Envio desligado.':'Enviando '+selected+'.';
+   file.value='';
+  }catch(e){notice.textContent=e.message}
+  finally{busy=false;imageState()}
+ };
  function choices(select,entries,preferred){
   select.replaceChildren(...entries.map(([value,name])=>Object.assign(make('option',name),{value})));
   if(entries.some(([v])=>v===preferred))select.value=preferred;
@@ -62,13 +95,14 @@ function mount(root,source){
  function draw(){
   check.checked=false;x.value=y.value='';
   controls.hidden=!state;
-  if(!state){info.textContent='Aguardando mapa e extensão 0.9.3. Use /ponte on.';buttons();return}
+  if(!state){info.textContent='Aguardando mapa e extensão 0.9.4. Use /ponte on.';buttons();return}
   const {tokens,maps}=state;
   const ctKey=t=>{const p=/combatantgroups\.([^.]+)\.combatants\.([^.]+)$/.exec(t.ct);return p?p[1]+'/'+p[2]:t.ct};
   const title=t=>(t.pc?'PJ ':'NPC ')+(t.name||'Combatente')+' · '+ctKey(t);
   const me=tokens.find(t=>t.ct===actor.value)||tokens[0];
   choices(map,maps.filter(m=>!me?.tokenId||m.map===me.map).map(m=>[m.map,m.map]),map.value);
   const image=maps.find(m=>m.map===map.value);
+  imageState();
   const onMap=t=>!!t.tokenId&&t.map===map.value;
   const where=t=>!t.tokenId?'fora do mapa (sem token)'+(!t.asset?' · atribua imagem no FG':''):onMap(t)?'no mapa':'em outro mapa';
   choices(actor,tokens.map(t=>[t.ct,title(t)+' — '+where(t)]),me?.ct);

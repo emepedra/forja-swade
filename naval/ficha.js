@@ -33,9 +33,11 @@ const failed=e=>say(/permission/i.test(e?.code||e?.message||'')?'Sua conta não 
 // O retorno contextual não depende da aba lateral antiga (pode estar recolhida no celular).
 function contextReturn(){let bar=$f('mestreRetorno');if(!bar&&returnView){bar=el('div',{id:'mestreRetorno',className:'mestre-retorno'});bar.append(el('button',{type:'button',textContent:returnView.label,onclick:()=>closeView()}));$f('personagemWorkspace').before(bar)}if(bar){bar.hidden=!returnView;if(returnView)bar.firstElementChild.textContent=returnView.label}}
 function status(){contextReturn();
+ const erase=$f('apagarFicha');if(erase)erase.hidden=!!view;
  let box=$f('fichaConta');if(!box){box=el('div',{id:'fichaConta',className:'ficha-conta'});$f('sheetPanel').querySelector('.sheet-heading').after(box)}
  const on=!!sync?.isActive(),waits=on&&(info.sending||sync.pending(S)),text=problem||(!table?'Ficha só neste aparelho.':!on?(info.ready===false||info.ready===undefined?'Procurando a ficha da conta…':'Ficha só neste aparelho. Ainda não vinculada à mesa.'):!online?'Sem conexão. As mudanças serão enviadas depois.':waits?'Guardando…':'Guardada na conta.');
  const line=el('span',{role:'status',textContent:text}),bits=[line];
+ if(!problem)line.dataset.sheetStatus=!table?'Só neste aparelho':!on?(info.ready?'Só neste aparelho':'Buscando ficha'):!online?'Sem conexão':waits?'Guardando…':'Sincronizado';
  if(view)bits.unshift(el('strong',{textContent:'Ficha de '+(S.name||'jogador')}));
  if(view&&!returnView)bits.push(el('button',{textContent:'Voltar para a minha',onclick:()=>closeView()}));
  else if(!view&&table&&info.ready&&!on&&S.name.trim())bits.push(el('button',{textContent:'Guardar na conta',title:'Guarda a ficha e vincula o personagem à mesa, sem enviar ao Fantasy Grounds',onclick:()=>hooks.link()}));
@@ -97,14 +99,46 @@ function canSavePortrait(){return !!table&&online&&!view&&!!sync&&info.ready&&(!
   }catch(e){if(t===table&&s===sync&&S.characterId===cid){if(old)S.portrait=old;else delete S.portrait;store();status()}throw e}
  }
  function advancedFiles(){
- const d=el('details',{className:'ficha-arquivos-avancados'});d.append(el('summary',{textContent:'Opções avançadas'}));
+ const d=el('details',{className:'menu-backup'});d.append(el('summary',{textContent:'Backup (JSON / XML)'}));
  for(const [id,label] of [['importSheet','Importar ficha'],['pdfSheet','Salvar ficha em PDF'],['export','Exportar ficha JSON']])d.append(el('button',{textContent:label,onclick:()=>$f(id).click()}));
  d.append(el('button',{textContent:'Baixar XML manual',onclick:xmlFile}));return d
 }
+async function deleteCurrent(){
+ const button=$f('apagarFicha');
+ if(view||sheetKey!==MAIN||button.disabled)return;
+ const t=table,s=sync,who=uid(),cid=S.characterId,at=info.meta?.at;
+ const local=JSON.stringify(S),stored=get(MAIN),remote=s?.remote()?.characterId;
+ const shared=!!cid&&remote===cid;
+ const unchanged=()=>!view&&sheetKey===MAIN&&table===t&&uid()===who&&sync===s&&JSON.stringify(S)===local&&get(MAIN)===stored;
+ const ready=()=>!exportBusy&&(!t||online&&info.ready&&!info.sending);
+ const warn=text=>dialog('Apagar ficha',el('p',{role:'alert',textContent:text}));
+ if(!ready())return warn('Aguarde a conexão e o fim da sincronização antes de apagar.');
+ const scope=shared?'deste aparelho e da sua conta nesta sala, incluindo todas as versões da conta nesta sala':'somente deste aparelho';
+ button.disabled=true;
+ try{
+  if(!await X.confirmDelete('Apagar ficha?', 'Apagar “'+(S.name.trim()||'Sem nome')+'” '+scope+'? O cartão da mesa, as cópias arquivadas neste aparelho e o Fantasy Grounds permanecem. Não é possível desfazer.', 'Apagar ficha'))return;
+  if(!unchanged()||!ready()||remote!==s?.remote()?.characterId||at!==info.meta?.at)return warn('A ficha ou a conexão mudou. Confira antes de tentar de novo.');
+  if(shared){
+   try{await X.deleteSheet(t,who,cid,at)}
+   catch{return warn('Não foi possível apagar na sala. A ficha local foi preservada. Confira sua conexão e a ficha atual.')}
+   if(!unchanged())return warn('A ficha foi apagada na sala. A ficha local mudou e foi preservada.');
+  }
+  clearTimeout(timer);s?.pause();
+  if(shared)put(base(),null);
+  if(hooks.ownLinked())hooks.saveLink('');
+  hooks.reset();asked='';problem='';exportNote='';
+  const removed=put(MAIN,null);
+  // Reutiliza a criação padrão para reiniciar seleção, trilhas e identidade sem sair da conta.
+  $f('confirmNewSheet').onclick();
+  hooks.refresh();status();
+  if(!removed&&parse(get(MAIN))?.characterId===cid)warn('Não consegui remover a cópia do armazenamento deste aparelho.');
+ }finally{button.disabled=false}
+}
 function installAdvanced(){
- const box=$f('fileActions'),d=el('details',{id:'advancedFileActions',className:'ficha-arquivos-avancados'});d.append(el('summary',{textContent:'Opções avançadas'}));
- for(const id of ['importSheet','pdfSheet','export'])if($f(id))d.append($f(id));
- d.append(el('button',{textContent:'Baixar XML',onclick:xmlFile}));box.append(d);const labels={importSheet:'Importar JSON',pdfSheet:'Salvar PDF',export:'Baixar JSON'};for(const [id,label] of Object.entries(labels))if($f(id))$f(id).textContent=label;const primary=$f('exportFG');if(primary){primary.textContent=exportLabel();primary.classList.add('primary');box.before(primary)}
+ $f('fileActions').append(el('button',{type:'button',id:'apagarFicha',className:'forja-apagar',textContent:'Apagar ficha',onclick:deleteCurrent}));
+ const box=$f('fileActions'),d=el('details',{id:'menuBackup',className:'menu-backup'});
+ d.append(el('summary',{textContent:'Backup (JSON / XML)'}));
+ d.append(el('button',{textContent:'Baixar XML',onclick:xmlFile}));d.append($f('export'),$f('importSheet'));box.append(d);const labels={importSheet:'Importar JSON',pdfSheet:'Salvar PDF',export:'Baixar JSON'};for(const [id,label] of Object.entries(labels))if($f(id))$f(id).textContent=label;const primary=$f('exportFG');if(primary){primary.textContent=exportLabel();primary.classList.add('primary');box.before(primary)}
 }
 function dialog(title,...kids){let d=$f('fichaDialog');if(!d){d=el('dialog',{id:'fichaDialog'});d.setAttribute('aria-labelledby','fichaDialogTitle');document.body.append(d)}
  const x=el('button',{textContent:'×',onclick:()=>d.close()});x.setAttribute('aria-label','Fechar');d.replaceChildren(el('div',{className:'dialog-top'},el('h2',{id:'fichaDialogTitle',textContent:title}),x),...kids);if(!d.open)d.showModal();return d}
@@ -130,7 +164,7 @@ async function send(){
 }
 function arrived(remote){
  if(!sync||remote===undefined)return;
- if(sync.isActive()){if(!remote){sync.pause();return}
+ if(sync.isActive()){if(!remote){clearTimeout(timer);sync.pause();if(!view&&hooks.ownLinked())hooks.saveLink('');return}
   if(remote.characterId!==S.characterId){if(view||sync.base()?.characterId===S.characterId){sync.start(remote);showSheet(wounds(sync.read({json:JSON.stringify(remote)}),null));if(!view)hooks.saveLink(S.characterId)}return}
   const next=sync.pull(S);if(next)showSheet(wounds(next,S));schedule();return}
  decide();
@@ -179,15 +213,34 @@ function closeView(quiet){
 }
 function stopList(){lists?.();lists=null}
 // Lista do mestre. Mostra so os campos de identificacao; a ficha abre inteira ao tocar.
+async function eraseSheet(t,who,v,note,active){
+  if(!online||!ForjaAccess.isAdmin()){note.textContent='Verifique a conexão e a permissão de mestre.';return}
+  const name=v.fields?.name||'Sem nome';
+  if(!await X.confirmDelete('Apagar ficha?', 'Apagar “'+name+'” e todas as suas versões nesta sala? O acesso do jogador, o cartão, as cópias nos aparelhos e o Fantasy Grounds permanecem. Não é possível desfazer.', 'Apagar ficha'))return;
+  if(t!==table||!active()||!ForjaAccess.isAdmin()||!online)return;
+  try{await X.deleteSheet(t,who,v.fields?.characterId,v.meta?.at);note.textContent='Ficha apagada da sala.'}
+  catch{note.textContent='Exclusão não confirmada. Confira a versão da ficha, a conexão e as permissões.'}
+ };
+
+async function eraseFromPanel(who,note){
+ const t=table;
+ if(!t||!online||!ForjaAccess.isAdmin())return;
+ try{
+  const v=(await t.db.ref('forjaNaval/sheets/'+t.id+'/'+who).once('value')).val();
+  if(v&&t===table&&note.isConnected)await eraseSheet(t,who,v,note,()=>note.isConnected&&!document.getElementById('mestrePanel').hidden);
+ }catch{note.textContent='Não foi possível consultar a ficha.'}
+}
 async function openList(){
+ if(!table||!ForjaAccess.isAdmin())return;
  const rows=el('div',{className:'ficha-lista'},el('p',{textContent:'Carregando…'})),bring=el('button',{className:'primary',textContent:'Importar personagens de jogadores',disabled:true}),note=el('p',{role:'status'}),d=dialog('Fichas da mesa',el('div',{className:'ficha-escolha'},bring),note,rows);stopList();
  const t=table,ref=t.db.ref('forjaNaval/sheets/'+t.id),cards=()=>t.read().players;
+ const erase=(who,v)=>eraseSheet(t,who,v,note,()=>d.open);
  const place=v=>{const f=v.fg||{};return (f.go||0)>(f.made||0)?'Importação pedida':f.made?'No Fantasy Grounds':f.asked?(f.requestedCharacterId?'Aguardando ponte do mestre':'Exportada pelo jogador'):''};
- const draw=s=>{const all=Object.entries(s.val()||{}).filter(([,v])=>v.meta?.active!==false),ready=all.filter(([,v])=>place(v)==='Exportada pelo jogador'&&!v.fg?.requestedCharacterId),going=all.some(([,v])=>place(v)==='Importação pedida');
+ const draw=s=>{const entries=Object.entries(s.val()||{}),all=entries.filter(([,v])=>v.meta?.active!==false),ready=all.filter(([,v])=>place(v)==='Exportada pelo jogador'&&!v.fg?.requestedCharacterId),going=all.some(([,v])=>place(v)==='Importação pedida');
   bring.disabled=!ready.length;note.textContent=going?'O personagem nasce no Fantasy Grounds quando a ponte e a campanha estiverem abertas.':ready.length?'':'Nenhuma ficha exportada esperando importação.';
   bring.onclick=()=>Promise.all(ready.map(([who])=>ref.child(who+'/fg/go').set(t.stamp))).catch(e=>{note.textContent=/permission/i.test(e.code||e.message)?'Sua conta não pode importar.':e.message});
-  rows.replaceChildren(...all.map(([who,v])=>el('div',{className:'ficha-linha'},el('div',{},el('strong',{textContent:v.fields?.name||'Sem nome'}),el('small',{textContent:[v.fields?.concept,cards()[who]?'Ferimentos '+cards()[who].wounds+' / '+cards()[who].maxWounds:'',place(v),'Alterada em '+when(v.meta?.at)].filter(Boolean).join(' · ')})),el('button',{textContent:who===uid()?'Minha ficha':'Abrir',onclick:()=>{d.close();openView(who)}}))));
-  if(!all.length)rows.replaceChildren(el('p',{textContent:'Nenhum jogador guardou a ficha na conta ainda.'}))};
+  rows.replaceChildren(...entries.map(([who,v])=>el('div',{className:'ficha-linha'},el('div',{},el('strong',{textContent:v.fields?.name||'Sem nome'}),el('small',{textContent:[v.meta?.active===false?'Ficha desativada':'',v.fields?.concept,cards()[who]?'Ferimentos '+cards()[who].wounds+' / '+cards()[who].maxWounds:'',place(v),'Alterada em '+when(v.meta?.at)].filter(Boolean).join(' · ')})),el('button',{disabled:v.meta?.active===false,textContent:who===uid()?'Minha ficha':'Abrir',onclick:()=>{d.close();openView(who)}}),el('button',{className:'forja-apagar',textContent:'Apagar ficha',onclick:()=>erase(who,v)}))));
+  if(!entries.length)rows.replaceChildren(el('p',{textContent:'Nenhum jogador guardou a ficha na conta ainda.'}))};
  ref.on('value',draw,()=>rows.replaceChildren(el('p',{textContent:'Sua conta não pode ver as fichas da mesa.'})));lists=()=>ref.off('value',draw);d.addEventListener('close',stopList,{once:true});
 }
 async function versions(){
@@ -205,7 +258,7 @@ function init(h){
  for(const id of ['name','concept'])$f(id).addEventListener('input',schedule);
  addEventListener('pagehide',()=>{if(sync?.isActive())send()});status();
 }
-return {init,attach,schedule,status,commitProgress,viewing:()=>view,
+return {eraseFromPanel,init,attach,schedule,status,commitProgress,viewing:()=>view,
  refreshReady:()=>!view&&!problem&&(!table||(sync?.isActive()?online&&info.ready===true&&!info.sending&&!sync.pending(S):info.ready===true)),
  // Chamado ao vincular: a ficha deste aparelho passa a ser a da conta.
  async link(){if(sync&&!view){asked='';await sync.replace(S)}},

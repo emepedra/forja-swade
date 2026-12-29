@@ -10,8 +10,8 @@ test('modos exclusivos, configuração e sala fictícias em memória',t=>{
  a.equal(live.mode,'campaign');a.equal('room' in live,false);
  a.equal(load(['--sala=sala']).setup.room,'a'.repeat(32));
 });
-async function bridge(t){
- const b=createBridge({hold:5,setup:{mode:'campaign',emulator:true}});
+async function bridge(t,options={}){
+ const b=createBridge({...options,hold:5,setup:{mode:'campaign',emulator:true}});
  await new Promise((ok,no)=>b.server.once('error',no).listen(0,'127.0.0.1',ok));
  t.after(()=>{b.server.closeAllConnections();b.server.close()});
  const origin='http://localhost:'+b.server.address().port;
@@ -19,8 +19,14 @@ async function bridge(t){
  const fg=p=>new Promise((ok,no)=>require('node:http').get(origin.replace('localhost','127.0.0.1')+p,r=>{
   let body='';r.on('data',d=>body+=d);r.on('end',()=>r.statusCode===200?ok(body):no(Error('FG HTTP '+r.statusCode)));
  }).on('error',no));
- const post=(p,q,id='',site=origin)=>fetch(origin+p,{method:'POST',headers:{Origin:site,'Content-Type':'application/json','X-MP-Painel':id},body:JSON.stringify(q)});
- const stream=await get('/eventos'),reader=stream.body.pipeThrough(new TextDecoderStream()).getReader();
+ let attempt='';
+ const post=(p,q,id='',site=origin)=>fetch(origin+p,{method:'POST',headers:{Origin:site,'Content-Type':'application/json','X-MP-Painel':id,'X-MP-Campaign':attempt},body:JSON.stringify(q)});
+ a.deepEqual(await get('/presenca').then(r=>r.json()),{fg:false});
+ const sid=(await fg('/fg/sync?hello=1')).split('~')[1];
+ attempt=(await (await post('/campanha/iniciar',{})).json()).attempt;
+ const code=(await fg('/fg/sync?sid='+sid)).split('~')[1];
+ const {once}=await (await post('/campanha/confirmar',{code})).json();
+ const stream=await get('/eventos?once='+once),reader=stream.body.pipeThrough(new TextDecoderStream()).getReader();
  t.after(()=>reader.cancel().catch(()=>{}));
  let buffer='';
  async function next(){
@@ -30,12 +36,42 @@ async function bridge(t){
    const {value,done}=await reader.read();a.ok(!done);buffer+=value;
   }
  }
- return {fg,get,post,next};
+ return {origin,fg:p=>fg(p+'&sid='+sid),get,post,next};
 }
+test('mapa só sai com painel ativo e consentimento por mapa, inclusive no envio manual', {timeout:5000},async t=>{
+ const {fg,post,next,origin}=await bridge(t);
+ await post('/vinculos',{links:[]});await post('/valores',{online:true,players:{}});
+ await fg('/fg/sync?f=pj~0~x~1~x~4142');
+ const map='image.id-00001.image',other='image.id-00002.image';
+ const poll=async(m=map)=>{await fg('/movimento/fg/poll?s=M~'+m+'~600~600~50');return next()};
+ const first=await poll();
+ a.equal(first.maps[0].mapImageUrl,undefined);
+ const path=origin+'/movimento/mapa-imagem?map=';
+ const headers={Origin:origin,'X-MP-Painel':first.panelId,'Content-Type':'image/jpeg'};
+ const get=(extra={})=>fetch(path+map,{headers:{...headers,...extra}});
+ const upload=(body,m=map,extra={})=>fetch(path+m,{method:'POST',headers:{...headers,...extra},body});
+ const bytes=Buffer.from('ffd8ff0102','hex');
+ a.equal((await get()).status,403);
+ a.equal((await upload(bytes,other)).status,404);
+ a.equal((await upload(bytes,map,{'X-MP-Painel':'x'})).status,403);
+ a.equal((await upload(bytes,map,{Origin:'https://fora.invalid'})).status,403);
+ a.equal((await upload('invalido')).status,422);
+ a.equal((await upload(Buffer.alloc(700001))).status,413);
+ a.equal((await upload(bytes)).status,200);
+ a.equal((await next()).maps[0].mapImageUrl,'data:image/jpeg;base64,'+bytes.toString('base64'));
+ const response=await get();
+ a.deepEqual(Buffer.from(await response.arrayBuffer()),bytes);
+ a.equal((await get({'If-None-Match':response.headers.get('etag')})).status,304);
+ a.equal((await upload(null,map+'&action=off')).status,200);
+ a.equal((await next()).maps[0].mapImageUrl,undefined);
+ a.equal((await get()).status,403);
+ await upload(bytes);await next();
+ a.equal((await poll(other)).maps[0].mapImageUrl,undefined);
+ a.equal((await poll()).maps[0].mapImageUrl,undefined);
+});
 test('painel e FG na mesma porta, movimento único, ACK correlacionado e origem', {timeout:5000},async t=>{
  const {fg,get,post,next}=await bridge(t);
  const presence=()=>get('/presenca').then(r=>r.json());
- a.deepEqual(await presence(),{fg:false});
  a.equal((await get('/fg-movimento-ui.js')).status,200);
  a.equal((await post('/painel-movimento',{})).status,403);
  a.equal((await get('/movimento/status')).status,403);

@@ -183,7 +183,7 @@ test('M16 sem configuração não gera pacote e rejeita campo desconhecido',()=>
 test('M17 pacote em memória tem manifesto coerente, XML e dez scripts recuperáveis',t=>{
   const config=Object.fromEntries(['apiKey','appId','authDomain','databaseURL','projectId','storageBucket'].map(k=>[k,'fixture']));
   const {manifest:m,files}=stage({config});
-  assert.equal(m.version,'0.9.3');
+  assert.equal(m.version,'0.9.4');
   assert.equal(files.size,4);
   assert.deepEqual(JSON.parse(files.get(m.manifest)),JSON.parse(JSON.stringify(m)));
   for(const meta of [m.extension,m.guide,m.zip]) {

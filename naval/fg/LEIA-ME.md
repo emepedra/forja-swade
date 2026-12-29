@@ -2,12 +2,12 @@
 
 ## Luiz, como ligar a ponte
 
-Use o pacote preparado pela Stella com Node 24, a configuração web, o SDK e a extensão **Mesa Pirata - Ponte com a Forja 0.9.3** desta entrega. A versão 0.9 anterior não é a mesma build. Para primeira instalação, prefira o ZIP completo disponibilizado em Mestre; a extensão avulsa é apenas atualização com a ponte correspondente.
+Use o pacote preparado pela Stella com Node 24, a configuração web, o SDK e a extensão **Mesa Pirata - Ponte com a Forja 0.9.4** desta entrega. A versão 0.9 anterior não é a mesma build. Para primeira instalação, prefira o ZIP completo disponibilizado em Mestre; a extensão avulsa é apenas atualização com a ponte correspondente.
 
 1. Com o FG fechado, guarde a extensão antiga fora da pasta de extensões. Copie o arquivo `.ext` novo para `extensions` na pasta de dados do FG. Ative só esta extensão da Mesa Pirata na campanha Savage Worlds. Deixe a prova de movimento separada desligada.
 2. **Para ensaiar**, use a sala fictícia e o [procedimento de teste](#usar-com-a-sala-de-teste). O atalho abaixo conecta à mesa publicada e pode processar exportações pendentes.
 3. **Só para jogar na campanha autorizada**, feche a ponte de ensaio. Dê dois cliques em `Abrir-Ponte-Mesa-Pirata.cmd`. Se o navegador não abrir, entre em http://localhost:47841/ no mesmo PC. Digite a senha do mestre apenas no painel.
-4. Confira a campanha aberta no FG e digite `/ponte on` no chat. Quando o painel avisar que o FG responde, digite o nome que você conferiu e clique em **Conectar campanha publicada**. Essa conferência é sua. O FG não envia o nome para comparação.
+4. Confira a campanha aberta no FG e digite `/ponte on` no chat. Com a ponte e a extensão do ajuste A14, digite no painel o código de oito dígitos do chat do mestre e clique em **Conectar campanha publicada**. O código confirma só esta sessão e vence em até 60 segundos. Se o painel pedir o nome, pare e confira as versões com a Stella.
 5. Deixe o painel e a janela da ponte abertos. Confira as indicações de Firebase e FG conectados. Antes de vincular fichas antigas, confira o personagem, o jogador e de qual lado copiar os valores. Os pedidos de exportação dos jogadores entram automaticamente.
 6. Antes de trocar de campanha ou encerrar, digite `/ponte off`, clique em **Sair** e feche a janela da ponte. Se faltar configuração ou a porta estiver ocupada, peça à Stella para conferir o pacote e se outra ponte está aberta.
 

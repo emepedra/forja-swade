@@ -14,6 +14,8 @@ function mount(){
  surface=node('div');account=node('div',null,'ej-account ej-account-inline');extras=node('div',null,'ej-account ej-account-extras');shell.append(surface,account,extras);main.prepend(shell);
  observer=new MutationObserver(schedule);observer.observe(d,{childList:true,subtree:true,characterData:true,attributes:true});
  observer.observe(document.body,{attributes:true,attributeFilter:['class','data-tema']});
+ observer.observe(account,{childList:true,subtree:true});
+
  const media=matchMedia('(max-width:790px)');media.addEventListener?.('change',ev=>{mobile=ev.matches;tab=chooseDefault();signature='';schedule()});return true;
 }
 function catalog(ids,map){return [...new Set(ids)].map(id=>map[id]?.name||id)}
@@ -98,14 +100,27 @@ function listDetails(title,items,opened,key){const d=node('details',null,'ej-car
 function table(title,head,rows){const sec=card(title,'ej-table-card'),t=node('table'),thead=node('thead'),thr=node('tr');for(const h of head)thr.append(node('th',h));thead.append(thr);const body=node('tbody');for(const row of rows){const tr=node('tr');row.forEach((v,i)=>tr.append(node(i===0?'th':'td',v)));body.append(tr)}t.append(thead,body);sec.append(rows.length?t:node('p','Nenhum item registrado.'));return sec}
 function attackTable(s){
  const weapons=s.gear.filter(g=>g.damage);
- const sec=table('Ataques – Consulta rápida',['Ataque','Dano','Alcance / observações'],weapons.map(g=>[g.name,g.damage,g.range||'Corpo a corpo']));
+ const sec=table('Ataques – Consulta rápida',['Ataque e dano','Alcance'],weapons.map(g=>[g.name,g.range||'Corpo a corpo']));
  sec.querySelectorAll('tbody tr').forEach((tr,i)=>{
   const g=weapons[i],b=button(g.name,()=>inspect('w',g.name,g.damage,g),'attack-'+g.id);
   b.setAttribute('aria-haspopup','dialog');b.className='ej-attack';tr.className='ej-weapon';tr.firstChild.replaceChildren(b);
+  // Rótulo de referência do catálogo. A ação continua abrindo a consulta original.
+  const skill=g.group.includes('CORPO A CORPO')?'Lutar':
+   g.group.includes('DISTÂNCIA')&&!/^(Arco|Besta)/i.test(g.name)?'Atletismo':'Atirar';
+  const badge=node('span',skill+' '+(s.skills.find(([name])=>name===skill)?.[1]||'—'),'ej-skill-badge');
+  const damage=node('span',g.damage,'ej-damage-badge');
+  damage.title='Dano';b.append(badge,damage);
  });
  return sec;
 }
-function inventoryTable(s){const c=table('Inventário – Consulta rápida',['Item','Qtde.','Peso','Observações'],s.gear.map(g=>[g.name,g.qty,g.weight,g.note||g.group.split(' · ')[0]||'—']));if(s.gearNote)c.append(node('p',s.gearNote));return c}
+function inventoryTable(s){
+ const c=table('Inventário – Consulta rápida',['Item','Qtde.','Peso'],s.gear.map(g=>[g.name,g.qty,g.weight]));
+ c.querySelectorAll('tbody th').forEach((th,i)=>{
+  const g=s.gear[i],note=g.note||g.group.split(' · ')[0];
+  if(note)th.append(node('small',note,'ej-gear-note'));
+ });
+ if(s.gearNote)c.append(node('p',s.gearNote));return c;
+}
 function powerTable(s){return table('Poderes – Consulta rápida',['Poder','Custo (PP)','Alcance','Duração'],s.powers.map(p=>[p.name,p.pp,p.range,p.duration]))}
 function draw(s){
  shell.classList.toggle('ej-fantasia',document.body.dataset.tema==='fantasia');shell.classList.toggle('ej-mobile',mobile);
@@ -116,17 +131,31 @@ function draw(s){
  title.append(node('h2',s.name),node('p',[s.rank,s.race].filter(Boolean).join(' · '),'ej-rank'));
  globalThis.ForjaNivel?.decorate(title.querySelector('h2'));
  if(s.concept)title.append(node('small',s.concept,'ej-concept'));
- title.append(account);if(s.photoStatus){const status=node('p',s.photoStatus,'forja-portrait-status');status.setAttribute('role','status');title.append(status)}const rollEntry=node('div',null,'ej-roll-entry');const rollButton=button('Rolagens',()=>ForjaModoAcao.open(),'rolagens');rollButton.setAttribute('aria-haspopup','dialog');rollEntry.append(rollButton,node('small',s.rollStatus,'ej-roll-status'));title.append(rollEntry);identityBox.append(avatar,title);
+ const rollEntry=node('div',null,'ej-roll-entry'),rollButton=button('Rolagens',()=>ForjaModoAcao.open(),'rolagens');
+ const help=node('span',s.rollStatus,'ej-roll-status');
+ help.id='ejRollHelp';
+ rollButton.setAttribute('aria-haspopup','dialog');
+ rollButton.setAttribute('aria-label','Rolagens');
+ rollButton.setAttribute('aria-describedby',help.id);
+ rollButton.dataset.status=s.sheetStatus;
+ rollButton.prepend(node('span',s.sheetStatus+' · ','ej-sync'));
+ rollEntry.append(rollButton,help);
+ title.append(rollEntry,account);
+ if(s.photoStatus){const status=node('p',s.photoStatus,'forja-portrait-status');status.setAttribute('role','status');title.append(status)}
+ identityBox.append(avatar,title);
  const resources=node('div',null,'ej-resources'),flags=s.resources.find(g=>g.buttons.some(b=>b.p!==null))?.buttons||[],rows=s.resources.filter(g=>!g.buttons.some(b=>b.p!==null)),power=rows.find(g=>g.name.startsWith('Pontos de Poder'));
  for(const row of rows.filter(g=>g!==power))resources.append(resourceCard(row,s));resources.append(flagsCard(flags));
  const metrics=node('div',null,'ej-metrics');metrics.append(headingMetric(s,'Movimentação','Deslocamento'),headingMetric(s,'Aparar','Aparar'),headingMetric(s,'Resistência','Resistência'));
- hero.append(identityBox,resources,metrics);if(power)hero.classList.add('ej-with-pp'),hero.append(resourceCard(power,s));
+ hero.append(identityBox,resources,metrics);
+ if(power||document.body.dataset.tema==='fantasia'||s.powers.length||hasEdge('antecedente-arcano')){
+  hero.classList.add('ej-with-pp');
+  hero.append(resourceCard(power||{name:'Pontos de Poder atuais: —',buttons:[]},s));
+ }
  const body=node('div',null,'ej-layout'),left=node('div',null,'ej-left'),middle=node('div',null,'ej-middle'),right=node('div',null,'ej-right');
- rollEntry.insertBefore(button(consulta?'Voltar ao resumo':'Consultar ficha',()=>{consulta=!consulta;render()},'consulta'),rollEntry.lastChild);
  const extraFlags=node('details',null,'ej-card ej-other-conditions');extraFlags.dataset.group='condicoes';extraFlags.open=opened.has('condicoes');const sum=node('summary','Outras condições');extraFlags.append(sum);const flagRow=node('div',null,'ej-flags');for(const d of flags.filter(f=>f.t!=='Abalado'))flagRow.append(nativeButton(d));extraFlags.append(flagRow);
  const additional=listDetails('Outras estatísticas',s.metrics.filter(([n])=>!['Movimentação','Aparar','Resistência'].includes(n)).map(([k,v])=>k+': '+v),opened,'stats');
  if(consulta){const c=card('Consulta da ficha','ej-consulta'),groups=[['Vantagens',s.edges],['Complicações',s.hinds],['Equipamentos',s.gear.map(g=>g.name+' × '+g.qty)]];
- c.append(traits('Atributos',s.attributes,'ej-attributes'),traits('Perícias',s.skills,'ej-skills'),attackTable(s));
+ c.append(button('Voltar ao resumo',()=>{consulta=false;render();shell.querySelector('[data-p4="rolagens"]')?.focus()},'consulta'),traits('Atributos',s.attributes,'ej-attributes'),traits('Perícias',s.skills,'ej-skills'),attackTable(s));
  if(s.powers.length)groups.push(['Poderes',s.powers.map(p=>p.name)]);for(const [k,items] of groups)c.append(listDetails(k,items,opened,k));body.append(c);
  }else{
  left.append(traits('Atributos',s.attributes,'ej-attributes'));if(!mobile)left.append(listDetails('Vantagens',s.edges,opened,'van'),listDetails('Complicações',s.hinds,opened,'comp'));
@@ -135,7 +164,8 @@ function draw(s){
  const names=mobile?[['resumo','Resumo'],['pericias','Perícias'],...(s.powers.length?[['poderes','Poderes']]:[]),['inventario','Inventário']]:[['ataques','Ataques'],['inventario','Inventário'],['vantagens','Vantagens'],...(s.powers.length?[['poderes','Poderes']]:[]),['notas','Notas']];
  if(!names.some(([k])=>k===tab))tab=chooseDefault();
  const nav=node('nav',null,'ej-tabs');nav.setAttribute('aria-label','Áreas da ficha');for(const [key,name] of names){if(!mobile&&['resumo','pericias'].includes(key))continue;const b=button(name,()=>{tab=key;render()},'aba-'+key);b.setAttribute('aria-pressed',String(tab===key));nav.append(b)}
- const board=node('div',null,'ej-detail');if(tab==='ataques')board.append(attackTable(s),inventoryTable(s));
+ const board=node('div',null,'ej-detail');board.dataset.tab=tab;
+ if(tab==='ataques')board.append(attackTable(s),inventoryTable(s));
  if(tab==='vantagens')board.append(listDetails('Vantagens',s.edges,new Set(['van-tab']),'van-tab'),listDetails('Complicações',s.hinds,opened,'comp-tab'));
  if(tab==='inventario'){if(mobile)board.append(attackTable(s));board.append(inventoryTable(s))}if(tab==='poderes')board.append(powerTable(s));if(tab==='notas'){const n=card('Notas');n.append(node('p',s.notes||'Nenhuma anotação registrada.'));board.append(n,additional)}
  if(mobile){body.append(nav);if(tab==='resumo')body.append(left);else if(tab==='pericias')body.append(middle);else body.append(board)}
@@ -150,7 +180,9 @@ function render(){
  if(!on){consulta=false;signature='';identity=null;tab=chooseDefault();if(account.children.length||extras.children.length)document.querySelector('#sheetPanel .sheet-heading')?.after(...account.children,...extras.children);return}
  if(identity!==S.characterId){identity=S.characterId;consulta=false;signature='';tab=chooseDefault();surface.replaceChildren()}
  const info=$('fichaConta'),extra=$('fichaExtras');if(info&&info.parentElement!==account)account.append(info);if(extra&&extra.parentElement!==extras)extras.append(extra);
- const s=projection(),sig=JSON.stringify([consulta,tab,mobile,document.body.dataset.tema,s]);if(sig!==signature){draw(s);signature=sig}
+ const s=projection();
+ s.sheetStatus=info?.querySelector('[role=status]')?.dataset.sheetStatus||'Ver conta';
+ const sig=JSON.stringify([consulta,tab,mobile,document.body.dataset.tema,s]);if(sig!==signature){draw(s);signature=sig}
 }
 render();return {render};
 })();

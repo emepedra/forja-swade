@@ -1,0 +1,155 @@
+/* Fase 2 (C1, C2, C8, C10, V1, V3, G2). Carrega depois dos temas anteriores. */
+
+/* C1: retrato clicável; dica discreta quando vazio. */
+#emJogo.ej-fiel button.ej-avatar{cursor:pointer}
+#emJogo.ej-fiel button.ej-avatar>span{position:relative;z-index:1;font:600 13px/1.2 system-ui,sans-serif;color:#4d3420;padding:0 4px}
+
+/* V1: ícones vetoriais em tinta, sem glifos Unicode. */
+#emJogo.ej-fiel svg.ej-mark{width:20px;height:20px;flex:0 0 20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#emJogo.ej-fiel .ej-mini-list svg.ej-mark{color:#2b1e12}
+#emJogo.ej-fiel .ej-stat-title svg.ej-mark{width:16px;height:16px;flex-basis:16px;color:inherit}
+#emJogo.ej-fiel :is(.ej-attributes,.ej-skills) h3::before{
+  content:"";width:21px;height:21px;flex:0 0 21px;background:#175d5e;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1l3 8 8 3-8 3-3 8-3-8-8-3 8-3z'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1l3 8 8 3-8 3-3 8-3-8-8-3 8-3z'/%3E%3C/svg%3E") center/contain no-repeat
+}
+#emJogo.ej-fiel :is(.ej-fold,.ej-other-conditions,.ficha-arquivos-avancados)>summary::after{
+  content:""!important;flex:0 0 8px;width:8px;height:8px;margin:0 4px 4px auto;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)
+}
+#emJogo.ej-fiel :is(.ej-fold,.ej-other-conditions,.ficha-arquivos-avancados)[open]>summary::after{transform:rotate(225deg);margin-bottom:-4px}
+#emJogo .ej-flags [aria-pressed=true]::before{content:none}
+
+/* C8 + C10: linha inteira clicável, guia pontilhada entre o nome e o dado. */
+#emJogo.ej-fiel .ej-mini-list li{display:block;padding:0;min-height:44px}
+#emJogo.ej-fiel .ej-mini-list li>button.ej-row{
+  display:flex;flex-wrap:nowrap;justify-content:flex-start;align-items:center;gap:6px;width:100%;min-height:44px;margin:0;padding:3px 4px;
+  border:0;border-radius:5px;background:transparent;box-shadow:none;color:inherit;font:inherit;text-align:left;cursor:pointer
+}
+#emJogo.ej-fiel button.ej-row>.ej-trait-label{min-width:0}
+#emJogo.ej-fiel button.ej-row>.ej-leader{flex:1 1 12px;min-width:12px;align-self:center;border-bottom:2px dotted #8d6c43}
+#emJogo.ej-fiel button.ej-row>strong{flex:none}
+#emJogo.ej-fiel button.ej-row span{min-width:0}
+#emJogo.ej-fiel button.ej-row:hover{background:#dfc58f66}
+#emJogo.ej-fiel button.ej-row:focus-visible{outline:3px solid #0a6672;outline-offset:-2px}
+
+#emJogo.ej-fiel tr.ej-weapon{position:relative;height:44px;cursor:pointer}
+#emJogo.ej-fiel tr.ej-weapon:is(:hover,:focus-within){background:#dfc58f66}
+#emJogo.ej-fiel button.ej-attack{min-height:44px;width:100%;padding:2px 0;border:0;background:transparent;box-shadow:none;color:inherit;font:inherit;font-weight:700;text-align:left}
+#emJogo.ej-fiel button.ej-attack::after{content:"";position:absolute;inset:0;cursor:pointer}
+/* Mantém o topo e as condições à vista. Cada lista ocupa o saldo de altura. */
+body.forja-em-jogo:not(.naval-active,.pirate-auth-locked){
+  height:100dvh;min-height:0;overflow:hidden;display:flex;flex-direction:column
+}
+body.forja-em-jogo:not(.naval-active)>.foot{display:none}
+body.forja-em-jogo:not(.naval-active)>main#personagemWorkspace{
+  flex:1 1 0;min-height:0;overflow:hidden;height:auto
+}
+#emJogo.ej-fiel:not([hidden]){
+  height:100%;min-height:0;display:flex;flex-direction:column;margin:auto;padding-bottom:max(8px,env(safe-area-inset-bottom))
+}
+#emJogo.ej-fiel>div:first-child{
+  flex:1;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto
+}
+#emJogo.ej-fiel .ej-layout{
+  min-height:0;align-items:stretch;grid-template-rows:minmax(0,1fr);
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,2.6fr)
+}
+#emJogo.ej-fiel .ej-right{
+  grid-column:auto;min-height:0;grid-template-rows:auto minmax(0,1fr);align-content:stretch
+}
+#emJogo.ej-fiel :is(.ej-left,.ej-middle,.ej-detail,.ej-consulta){
+  min-height:0;overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere
+}
+@media(prefers-reduced-motion:no-preference){
+  #emJogo.ej-fiel :is(.ej-left,.ej-middle,.ej-detail,.ej-table-card){scroll-behavior:smooth}
+}
+#emJogo.ej-fiel .ej-bottom{margin-top:6px;max-height:25dvh;overflow:auto}
+#emJogo.ej-fiel .ej-tabs button{min-width:0;white-space:normal;overflow-wrap:anywhere}
+#emJogo.ej-fiel .ej-table-card table{width:100%;table-layout:fixed}
+#emJogo.ej-fiel .ej-table-card :is(th,td){padding:4px;overflow-wrap:anywhere}
+#emJogo.ej-fiel .ej-gear-note{display:block;font:400 13px/1.25 Georgia,serif;margin-top:3px}
+#emJogo.ej-fiel .ej-table-card:has(.ej-gear-note,.ej-weapon) thead th:first-child{width:60%}
+#emJogo.ej-fiel .ej-table-card:has(.ej-gear-note) thead th:not(:first-child){font-size:12px;padding-inline:1px}
+#emJogo.ej-fiel button.ej-attack{display:flex;align-items:center;flex-wrap:wrap;gap:4px;min-width:44px}
+#emJogo.ej-fiel :is(.ej-skill-badge,.ej-damage-badge){
+  padding:3px 6px;border-radius:4px;background:#155657;color:#fff5d7;font:600 13px/1.2 Georgia,serif
+}
+#emJogo.ej-fiel .ej-damage-badge{background:#74371e}
+@media(min-width:960px){
+  #emJogo.ej-fiel .ej-detail[data-tab=ataques]{
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;
+    grid-template-rows:minmax(0,1fr);align-content:stretch
+  }
+  #emJogo.ej-fiel .ej-detail[data-tab=ataques]>.ej-table-card{
+    min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain
+  }
+}
+@media(max-width:790px){
+  #emJogo.ej-fiel .ej-layout:not(:has(.ej-consulta)){grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+  #emJogo.ej-fiel .ej-bottom{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+  #emJogo.ej-fiel .ej-bottom summary{font-size:14px;overflow-wrap:anywhere}
+}
+#emJogo.ej-fiel button.ej-attack:focus-visible{outline:none}
+#emJogo.ej-fiel tr.ej-weapon:has(.ej-attack:focus-visible){outline:3px solid #0a6672;outline-offset:-3px}
+
+.ej-inspect{box-sizing:border-box;width:min(26rem,calc(100vw - 2rem));max-height:85dvh;overflow:auto;padding:18px;border:3px solid #986f3b;border-radius:10px;background:#f4e5c8;color:#2e2118;font:16px/1.45 Georgia,serif}
+.ej-inspect::backdrop{background:#1a0f06a8}
+.ej-inspect h2{margin:0 0 8px;font-size:22px;color:#21150e}
+.ej-inspect .ej-link-state{font-size:14px;color:#4d3622}
+.ej-inspect button{min-height:44px;margin:6px 8px 0 0;padding:6px 14px;border:2px solid #8c6637;border-radius:6px;background:#f7e7c8;color:#2e2118;font:700 15px Georgia,serif}
+
+/* C2 / C8: colunas de traços contidas; o espaço sobra para Ataques + Inventário. */
+#emJogo.ej-fiel .ej-bottom{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:600px) and (max-width:790px){
+  #emJogo.ej-fiel .ej-mini-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px}
+}
+
+/* V3: moldura F10 legível e controles de Pontos de Poder com contraste. */
+#emJogo.ej-fiel.ej-fantasia :is(.ej-hero,.ej-card){border-width:12px}
+@media(max-width:790px){#emJogo.ej-fiel.ej-fantasia :is(.ej-hero,.ej-card){border-width:9px}}
+#emJogo.ej-fiel .ej-pp .ej-resource-controls button{
+  min-width:44px;max-width:52px;min-height:44px;opacity:1;font:800 24px/1 system-ui,sans-serif
+}
+#emJogo.ej-fiel .ej-pp .ej-resource-controls button:disabled{opacity:1;border-style:dashed}
+
+#emJogo.ej-fiel .ej-roll-entry button[data-p4="consulta"]{background:#f5e7c9;color:#49351f;border:1px solid #927349;min-height:44px}
+
+/* Cada coluna reserva espaço para seu ícone e rótulo. */
+#emJogo.ej-fiel .ej-metrics{grid-template-columns:repeat(3,minmax(max-content,1fr))}
+#emJogo.ej-fiel .ej-stat-title{gap:3px;padding-inline:2px;white-space:nowrap}
+
+/* C8: nomes longos quebram entre palavras, nunca no meio. */
+#emJogo.ej-fiel .ej-mini-list li>button.ej-row{overflow-wrap:normal;word-break:normal}
+#emJogo.ej-fiel button.ej-row>.ej-trait-label{flex:0 1 auto;overflow-wrap:normal;word-break:normal;hyphens:manual;text-align:left}
+#emJogo.ej-fiel button.ej-row .ej-trait-label{min-width:0;overflow-wrap:anywhere}
+#emJogo.ej-fiel :is(.ej-attributes,.ej-skills,.ej-mini-list){min-width:0}
+@media(max-width:1100px){
+  #emJogo.ej-fiel .ej-mini-list li>button.ej-row{font-size:14px;gap:3px;padding-inline:0}
+}
+@media(min-width:380px) and (max-width:599px){
+  #emJogo.ej-fiel .ej-attributes .ej-mini-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:10px}
+}
+@media(min-width:1101px){
+  #emJogo.ej-fiel .ej-layout{grid-template-columns:minmax(210px,270px) minmax(260px,320px) minmax(430px,1fr)}
+}
+#emJogo.ej-fiel tr.ej-weapon>:is(th,td){padding-block:0;vertical-align:middle}
+
+/* Abalado: uma caixa so; a marca aparece quando ligado. */
+#emJogo.ej-fiel .ej-shaken-box{font-size:0;width:44px;height:44px;position:relative}
+#emJogo.ej-fiel .ej-shaken-box[aria-pressed=true]::after{content:"";position:absolute;left:15px;top:9px;width:9px;height:18px;border:solid currentColor;border-width:0 3px 3px 0;transform:rotate(45deg)}
+
+
+#emJogo.ej-fiel .ej-mini-list button.ej-row>.ej-trait-label{
+ white-space:nowrap;word-break:normal;overflow-wrap:normal;flex:none
+}
+#emJogo.ej-fiel button.ej-row>.ej-leader{min-width:0}
+@media(max-width:790px){
+ #emJogo.ej-fiel :is(.ej-attributes,.ej-skills) .ej-mini-list{grid-template-columns:minmax(0,1fr)}
+}
+@media(min-width:791px){
+ #emJogo.ej-fiel .ej-layout{grid-template-columns:minmax(200px,1fr) minmax(290px,1.3fr) minmax(0,2fr)}
+}
+@media(min-width:791px) and (max-width:1040px){
+ #emJogo.ej-fiel .ej-layout{grid-template-columns:minmax(210px,1fr) minmax(290px,1.3fr)}
+ #emJogo.ej-fiel .ej-layout>:nth-child(3){grid-column:1/-1}
+}

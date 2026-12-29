@@ -28,8 +28,20 @@ function createStore({read,cas,finalize,renameGrant,sign,verifyIdentity}){
   },
   async createPlayerAtomic({name,key,uid}){
    if(!C.UID.test(uid)||!HASH.test(key)||C.nameInput(name)?.key!==key)throw Error('invalid profile');
+   let orphanId=null;
+   const peek=await read('profileAuth').then(x=>state(x.value));
+   const pre=peek.names[key];
+   if(pre&&!peek.directory[pre]&&peek.records[pre]?.pendingGrant!==true&&!await readGrant(pre))orphanId=pre;
    const result=await transaction(s=>{
-    const existing=s.names[key];if(existing){return {value:{existing,pending:s.records[existing]?.pendingGrant===true}}}
+    const existing=s.names[key];
+    if(existing){
+     if(existing===orphanId&&!s.directory[existing]&&s.records[existing]?.pendingGrant!==true){
+      delete s.records[existing];
+      for(const x of Object.keys(s.names))if(s.names[x]===existing)delete s.names[x];
+     }else{
+      return {value:{existing,pending:s.records[existing]?.pendingGrant===true}};
+     }
+    }
     if(s.records[uid]||s.directory[uid])throw Error('duplicate uid');
     s.records[uid]={uid,role:'player',active:false,pendingGrant:true};
     s.directory[uid]={name,active:false};s.names[key]=uid;
@@ -69,6 +81,19 @@ function createStore({read,cas,finalize,renameGrant,sign,verifyIdentity}){
    });
    if(result.renamed&&renameGrant)await renameGrant(uid,name);
    return result;
+  },
+  async deleteRevokedProfileAtomic(uid){
+   if(!C.UID.test(uid))return {};
+   if(await readGrant(uid))return {active:true};
+   return transaction(s=>{
+    if(s.records[uid]?.pendingGrant===true)return {value:{pending:true}};
+    const hasName=Object.keys(s.names).some(k=>s.names[k]===uid);
+    if(!s.directory[uid]&&!s.records[uid]&&!hasName)return {value:{missing:true}};
+    delete s.directory[uid];
+    delete s.records[uid];
+    for(const k of Object.keys(s.names))if(s.names[k]===uid)delete s.names[k];
+    return {write:s,value:{deleted:true}};
+   });
   }
  }
 }
