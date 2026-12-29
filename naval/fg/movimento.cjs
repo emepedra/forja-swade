@@ -26,7 +26,7 @@ function validate(q,s){
  if(q.op==='place'&&(me.tokenId||!me.asset))return 'Combatente já possui token ou não tem imagem atribuída';
  return null;
 }
-function createMovement({delay=500,ttl=15000,cli=true,activePanel=()=>false,publish=()=>{}}={}){
+function createMovement({mapImageUrl,delay=500,ttl=15000,cli=true,activePanel=()=>false,publish=()=>{}}={}){
  let snapshot={maps:[],tokens:[]},lastPoll=0,pending=null,last=null;
  const stale=()=>Date.now()-lastPoll>3000;
  const respond=(r,status,body,type='application/json')=>{r.writeHead(status,{'Content-Type':type,'Cache-Control':'no-store'});r.end(type==='application/json'?JSON.stringify(body):body)};
@@ -42,6 +42,7 @@ function createMovement({delay=500,ttl=15000,cli=true,activePanel=()=>false,publ
    if(pending&&!pending.sent&&(interrupted||validate(pending.request,snapshot)||(pending.panelId&&!activePanel(pending.panelId)))){
     last={id:pending.id,code:'cancelled'};pending=null;
    }
+   if(mapImageUrl)for(const m of snapshot.maps){try{const url=mapImageUrl(m);if(typeof url==='string'&&/^(https:\/\/|data:image\/(png|jpeg|webp);base64,)/i.test(url))m.mapImageUrl=url}catch{ /* grade sem fundo */ }}
    publish({...snapshot,pending:pending?.id,last});
    const command=pending&&!pending.sent?pending.wire:'';if(command)pending.sent=true;
    const owner=pending?.panelId;

@@ -4,7 +4,7 @@ const panel='<section id="navalPanel" role="tabpanel" aria-labelledby="tabNavios
 const read=f=>fs.readFileSync(path.join(dir,f),'utf8').replace(/^\uFEFF/,'').replace(/\r\n/g,'\n');
 // Ordem da cascata compartilhada com a página gerada.
 const folhas=[
-  'panel.css',
+  'movimento-grid.css','panel.css',
   'room-access.css',
   '../personagem/trilhas.css',
   'acoes.css',
@@ -23,7 +23,7 @@ const folhas=[
   '../personagem/uikit-trilhas.css'
 ];
 const css='/* NAVAL:CSS:START */\n'+folhas.map(read).join('\n')+'\n/* NAVAL:CSS:END */';
-const js='/* NAVAL:JS:START */\nconst FORJA_NAVAL_CATALOG='+JSON.stringify(JSON.parse(read('catalog.json'))).replace(/</g,'\\u003c')+';\nconst FORJA_NAVAL_PROVISORIOS='+JSON.stringify(JSON.parse(read('provisorios.json'))).replace(/</g,'\\u003c')+';\n'+['model.js','regras-navio.js','acoes-navio.js','recursos.js','acao.js','sync.js','sheet.js','../personagem/ficha-fg.js','../personagem/creation-rules.js','../personagem/liberacao.js','room-access.js','access.js','ficha.js','../personagem/verificador.js','equipamento-acao.js','iniciativa.js','modo-acao.js','mestre-regras.js','mestre-grid.js','nivel.js','mestre.js','manual-mesa.js','panel.js','../personagem/dados-visuais.js','../personagem/trilhas.js','../personagem/criacao.js','../personagem/progresso.js','../personagem/level-up.js','../personagem/level-up-host.js','../personagem/em-jogo.js','fullscreen.js','tema-mesa.js','ui-modal.js','mobile-header.js','app-update.js'].map(read).join('\n;\n')+'\n/* NAVAL:JS:END */\n';
+const js='/* NAVAL:JS:START */\nconst FORJA_NAVAL_CATALOG='+JSON.stringify(JSON.parse(read('catalog.json'))).replace(/</g,'\\u003c')+';\nconst FORJA_NAVAL_PROVISORIOS='+JSON.stringify(JSON.parse(read('provisorios.json'))).replace(/</g,'\\u003c')+';\n'+['model.js','regras-navio.js','acoes-navio.js','recursos.js','acao.js','sync.js','sheet.js','../personagem/ficha-fg.js','../personagem/creation-rules.js','../personagem/liberacao.js','room-access.js','access.js','ficha.js','../personagem/verificador.js','equipamento-acao.js','iniciativa.js','modo-acao.js','mestre-regras.js','mestre-grid.js','movimento-regras.js','movimento-grid.js','nivel.js','mestre.js','manual-mesa.js','panel.js','../personagem/dados-visuais.js','../personagem/trilhas.js','../personagem/criacao.js','../personagem/progresso.js','../personagem/level-up.js','../personagem/level-up-host.js','../personagem/em-jogo.js','fullscreen.js','tema-mesa.js','ui-modal.js','mobile-header.js','app-update.js'].map(read).join('\n;\n')+'\n/* NAVAL:JS:END */\n';
 // --check nao grava: so confere se o index.html traz a versao atual dos arquivos.
 const check=process.argv.includes('--check');
 function update(f){

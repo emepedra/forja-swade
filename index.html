@@ -38,6 +38,32 @@ main{--sheet-width:320px;display:grid!important;grid-template-columns:var(--shee
 
 .map-search-field{grid-column:1/-1;position:relative;min-width:0}.map-search-field #search{padding-right:27px}.map-search-field #clearSearch{position:absolute;right:3px;top:2px;padding:1px 6px;border:0;background:transparent;color:var(--muted);font-size:17px;line-height:24px}.map-search-field #clearSearch[hidden]{display:none!important}.map-search-field #clearSearch:hover{color:var(--ink)}.links path.conflict-link{fill:none;stroke:#f18c92;stroke-width:3;stroke-dasharray:6 4;opacity:.94}.conflict-heading{fill:#f18c92}@media(max-width:720px){.map-search-field{grid-column:1}}
 /* NAVAL:CSS:START */
+body:has(#mg[open]){overflow:hidden}
+#mg[open]{box-sizing:border-box;width:min(100vw,640px);height:min(100dvh,900px);max-width:100vw;max-height:100dvh;margin:auto;padding:clamp(12px,3vw,22px);border:2px solid transparent;border-image:url(assets-uikit/panel-frame.png) 130 fill / 16px / 0 stretch;background:#ecd6a6;color:#312514;display:flex;flex-direction:column;gap:6px;overflow:auto;font:600 14px/1.2 system-ui;text-align:center;overscroll-behavior:contain}
+#mg::backdrop{background:#061c22dc}
+#mg .mg-head{display:flex;align-items:center;justify-content:space-between;font-size:17px}
+#mg .mg-bar{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+#mg button,#emJogo .mg-open{font:700 14px/1.15 system-ui;min-height:42px;padding:5px 9px;cursor:pointer;color:#35220f;background:#e4c685 url(assets-uikit/btn-parchment.png) center/100% 100%;border:0;border-radius:6px}
+#emJogo .mg-open{margin-left:6px;min-height:32px}
+#mg .mg-go,#mg button[aria-pressed=true]{background:#124c51 url(assets-uikit/tab-teal-caret.png) center/100% 100%;color:#fff2ce;text-shadow:0 1px 2px #000}
+#mg button:disabled{opacity:.58;cursor:default}
+#mg .mg-alert{color:#822c19}
+#mg .mg-board{width:min(100%,max(260px,100dvh - 320px));aspect-ratio:1;flex:none;margin:auto;position:relative;overflow:hidden;background:#e6cd95;display:grid;grid-template-columns:repeat(13,1fr);grid-template-rows:repeat(13,1fr);outline:2px solid #69442a;box-shadow:0 3px 9px #49250655}
+#mg .mg-board img{position:absolute;opacity:.54;max-width:none;pointer-events:none}
+#mg .mg-cell{position:relative;min-width:0;min-height:0;padding:0;background:transparent;border-radius:0;border:1px solid #533d231e;color:#183539;opacity:1;font-size:clamp(14px,4vw,22px);touch-action:manipulation}
+#mg .reach{background:#00647299}
+#mg .danger{box-shadow:inset 0 0 0 2px #af382c}
+#mg .path{background:#ffcc55}
+#mg .friend{color:#085124;background:#9fc78b}
+#mg .foe{color:#fff4d3;background:#992f24}
+#mg .self{background:#063f4b;color:#ffdb77;outline:2px solid #ffe699;z-index:1}
+#mg .mg-info{min-height:2.4em;display:grid;place-items:center}
+@media(max-height:560px) and (orientation:landscape){
+ #mg[open]{display:grid;width:100vw;grid-template-columns:min(48vw,90dvh) 1fr;align-content:center;gap:3px}
+ #mg .mg-board{grid-column:1;grid-row:1/8;width:95%}
+ #mg button:not(.mg-cell){min-height:34px;font-size:12px}
+}
+
 /* FORJA NAVAL - isolated styles */
 /* Navios — a faixa fica à vista durante a edição das duas listas de cartões. */
 body.naval-active:has(#navalPanel:not([hidden])) .pirate-brand{display:none!important}
@@ -5182,6 +5208,234 @@ return {columns,layout,create};
 });
 
 ;
+globalThis.MovimentoRegras=(()=>{
+ 'use strict';
+ const has=(list,id)=>Array.isArray(list)?list.includes(id):!!list?.[id];
+ const edge=(s,id)=>has(s.edges,id)||has(s.r?.edges,id);
+ function pace(s={}){
+  const value=s.pace??s.derived?.pace;
+  if(Number.isFinite(value))return Math.max(0,Math.floor(value));
+  const hind=id=>s.hinds?.[id]||s.r?.hinds?.[id]||has(s.hindrances,id);
+  return Math.max(0,6+(s.r?.pace||0)+(edge(s,'ligeiro')?2:0)
+   -(hind('manco')?2:0)-(hind('idoso')?1:0)-(hind('obeso')?1:0)-Number(hind('lento')));
+ }
+ function createTurnMovement(sheet={},turn,previous){
+  if(previous&&turn===previous.turn)return previous;
+  const base=pace(sheet);
+  return {turn,pace:base,remaining:base,runDie:edge(sheet,'ligeiro')?8:6,run:0,
+   runningPenalty:0,prone:!!(sheet.prone??sheet.play?.prone),history:[]};
+ }
+ function rollRun(state,random=Math.random){
+  if(state.run)return state;
+  const result=random();
+  if(!(result>=0&&result<1))return state;
+  const run=1+Math.floor(result*state.runDie);
+  return {...state,run,runningPenalty:-2,remaining:state.remaining+run};
+ }
+ function applyStep(state,cost=1){
+  if(!Number.isSafeInteger(cost)||cost<=0||cost>state.remaining)return state;
+  return {...state,remaining:state.remaining-cost,history:[...state.history,cost]};
+ }
+ function standUp(state){
+  return state.prone&&state.remaining>=2?{...state,remaining:state.remaining-2,prone:false}:state;
+ }
+ function undoStep(state){
+  const cost=state.history.at(-1);
+  return cost?{...state,remaining:state.remaining+cost,history:state.history.slice(0,-1)}:state;
+ }
+ const key=p=>p.gx+','+p.gy;
+ const adjacent=(a,b)=>Math.max(Math.abs(a.gx-b.gx),Math.abs(a.gy-b.gy))<=1;
+ function board({width,height,grid,map,me,tokens=[],remaining,difficult,crawl,sheet={}}){
+  if(!me||![width,height,grid].every(v=>Number.isFinite(v)&&v>0)||
+     !Number.isSafeInteger(remaining)||remaining<0)return null;
+  const inside=p=>p&&Number.isSafeInteger(p.gx)&&Number.isSafeInteger(p.gy)
+   &&p.gx>=0&&p.gy>=0&&(p.gx+1)*grid<=width&&(p.gy+1)*grid<=height;
+  const cell=t=>({gx:Math.floor(t.x/grid),gy:Math.floor(t.y/grid)});
+  const placed=t=>t&&Number.isFinite(t.x)&&Number.isFinite(t.y)&&(!t.map||t.map===(map??me.map));
+  if(!placed(me)||!inside(cell(me)))return null;
+  const enemies=tokens.filter(t=>placed(t)&&t!==me&&!t.pc&&t.visible!==false).map(cell).filter(inside);
+  const blocked=new Set(enemies.map(key));
+  const safe=edge(sheet,'retirada')||edge(sheet,'retirada-aprimorada');
+  const leaving=(a,b)=>!safe&&enemies.some(e=>adjacent(e,a)&&!adjacent(e,b));
+  return {start:cell(me),step:difficult||crawl?2:1,leaving,valid:p=>inside(p)&&!blocked.has(key(p))};
+ }
+ // Busca em largura nas oito direções. Cada casa custa o mesmo neste trecho.
+ function search(b,start,budget,goal){
+  const queue=[{p:start,cost:0}],seen=new Set([key(start)]);
+  for(const node of queue){
+   const {p,cost}=node;
+   if(goal&&key(p)===key(goal))return node;
+   if(cost+b.step>budget)continue;
+   const next=[];
+   for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++){
+    const q={gx:p.gx+dx,gy:p.gy+dy};
+    if(!b.valid(q)||seen.has(key(q)))continue;
+    seen.add(key(q));
+    next.push(q);
+   }
+   // Entre caminhos de mesmo custo, favoreça a direção do destino.
+   if(goal){
+    const dist=q=>(goal.gx-q.gx)**2+(goal.gy-q.gy)**2;
+    next.sort((a,b)=>dist(a)-dist(b));
+   }
+   for(const q of next)queue.push({p:q,cost:cost+b.step,parent:node});
+  }
+  return goal?null:queue.slice(1).map(n=>n.p);
+ }
+ function reachableCells(options){
+  const b=board(options);
+  return b?search(b,b.start,options.remaining):[];
+ }
+ function planPath(options,waypoints){
+  const b=board(options);
+  if(!b||!Array.isArray(waypoints)||!waypoints.length)return null;
+  const cells=[];
+  let from=b.start,cost=0,warning=false;
+  for(const goal of waypoints){
+   if(!b.valid(goal)||key(goal)===key(from))return null;
+   let node=search(b,from,options.remaining-cost,goal);
+   if(!node)return null;
+   cost+=node.cost;
+   const segment=[];
+   while(node.parent){
+    segment.push(node.p);
+    warning=warning||b.leaving(node.parent.p,node.p);
+    node=node.parent;
+   }
+   cells.push(...segment.reverse());
+   from=goal;
+  }
+  return {cells,cost,warning,x:(from.gx+0.5)*options.grid,y:(from.gy+0.5)*options.grid};
+ }
+ return {pace,createTurnMovement,applyStep,rollRun,standUp,undoStep,reachableCells,planPath};
+})();
+if(typeof module!=='undefined'&&module.exports)module.exports=globalThis.MovimentoRegras;
+
+;
+globalThis.MovimentoGrid=(()=>{
+ 'use strict';
+ const R=globalThis.MovimentoRegras;
+ let dialog,identity='',session='',off=()=>{},ref,remote,offset=0,preview,turn,practice,points=[],hard=false,pending,message='',armed=false;
+ const sheet=()=>({...S,r:typeof raceRules==='function'?raceRules():S.r});
+ const demo=()=>{
+  const me={pc:true,x:625,y:625,ct:'eu'};
+  return {turn:'demo',me,map:{grid:50,width:1250,height:1250},tokens:[me,{x:725,y:575,pc:false},{x:525,y:675,pc:true}]};
+ };
+ function reset(){points=[];armed=false;message=''}
+ function receive(b){
+  if(pending&&b?.result?.revision===pending.revision){
+   if(b.result.ok&&turn?.turn===b.turn){
+    turn=R.applyStep(turn,pending.cost);
+    message='Movimento confirmado.';
+   }else message='Movimento recusado. Confira a posição no mapa.';
+   pending=null;points=[];armed=false;
+  }else if(remote?.revision!==b?.revision)reset();
+  remote=b;
+  if(b&&turn?.turn!==b.turn){pending=null;turn=R.createTurnMovement(sheet(),b.turn);hard=false}
+  draw();
+ }
+ function connect(store,enabled){
+  const id=[store.mode,store.id,store.uid,S.characterId,enabled].join('/');
+  if(session===id)return;
+  off();off=()=>{};session=id;remote=ref=null;reset();offset=0;
+  const who=JSON.stringify([store.id,store.uid,S.characterId]);
+  if(identity!==who){identity=who;turn=pending=null;dialog?.close()}
+  if(dialog)draw();
+  if(!session.startsWith('firebase/')||!enabled||!store.db)return;
+  ref=store.db.ref('forjaNaval/actions/'+store.id+'/'+store.uid);
+  const state=ref.child('movement'),clock=store.db.ref('.info/serverTimeOffset');
+  const read=s=>receive(s.val()),time=s=>{offset=s.val()||0};
+  state.on('value',read,()=>receive(null));clock.on('value',time);
+  off=()=>{state.off('value',read);clock.off('value',time)};
+ }
+ function decorate(name){
+  const host=name.parentElement;
+  if(!host||host.querySelector('.mg-open')||ForjaFicha.viewing())return;
+  const b=document.createElement('button');
+  b.type='button';b.textContent='Mover';b.className='mg-open';b.onclick=open;
+  (host.querySelector('.ej-rank')||host).append(b);
+ }
+ function open(){
+  if(dialog||ForjaFicha.viewing())return;
+  dialog=document.createElement('dialog');dialog.id='mg';dialog.setAttribute('aria-label','Movimento tático');
+  document.body.append(dialog);
+  preview=demo();practice=R.createTurnMovement(sheet(),'demo');reset();
+  if(pending&&Date.now()-pending.at>21000)pending=null;
+  const timer=setInterval(()=>{
+   if(remote&&!fresh())receive(null);
+   if(pending&&Date.now()-pending.at>21000){pending=null;message='Sem confirmação. Confira no FG.';draw()}
+  },1000);
+  dialog.onclose=()=>{clearInterval(timer);dialog.remove();dialog=null};
+  draw();dialog.showModal();
+ }
+ const fresh=()=>remote&&Math.abs(Date.now()+offset-remote.at)<10000;
+ const key=p=>p.gx+','+p.gy;
+ function draw(){
+  if(!dialog)return;
+  if(ForjaFicha.viewing()){dialog.close();return}
+  const live=fresh(),b=live?remote:preview,s=live?turn:practice;
+  const {me,map,tokens}=b,g=map.grid,locked=!!pending;
+  const options={...map,me,tokens,remaining:s.remaining,difficult:hard,crawl:s.prone,sheet:sheet()};
+  const route=R.planPath(options,points);
+  const available=new Set(R.reachableCells(options).map(key)),path=new Set(route?.cells.map(key));
+  dialog.replaceChildren();
+  function add(parent,tag,cls,label=''){
+   const e=document.createElement(tag);e.className=cls;e.textContent=label;parent.append(e);return e;
+  }
+  function button(parent,label,fn,disabled=false,cls=''){
+   const e=add(parent,'button',cls,label);e.type='button';e.disabled=disabled;e.onclick=fn;return e;
+  }
+  const head=add(dialog,'div','mg-head');
+  add(head,'strong','','Deslocamento: '+s.remaining+' / '+(s.pace+s.run));
+  button(head,'Fechar',()=>dialog.close());
+  add(dialog,'div','mg-status',live?'Seu turno · Confira paredes no FG.':'Demonstração local · Aguarde a ponte do Mestre no seu turno.');
+  const grid=add(dialog,'div','mg-board'),cx=Math.floor(me.x/g),cy=Math.floor(me.y/g);
+  const url=map.mapImageUrl||map.dataUrl;
+  if(url&&/^(https:\/\/|data:image\/(png|jpeg|webp);base64,)/i.test(url)){
+   const img=add(grid,'img','');img.alt='';img.src=url;img.referrerPolicy='no-referrer';
+   Object.assign(img.style,{width:100*map.width/(13*g)+'%',height:100*map.height/(13*g)+'%',left:(6-cx)*100/13+'%',top:(6-cy)*100/13+'%'});
+  }
+  for(let gy=cy-6;gy<=cy+6;gy++)for(let gx=cx-6;gx<=cx+6;gx++){
+   const p={gx,gy},k=key(p),can=available.has(k);
+   const distance=t=>Math.max(Math.abs(Math.floor(t.x/g)-gx),Math.abs(Math.floor(t.y/g)-gy));
+   const mine=gx===cx&&gy===cy,t=tokens.find(t=>!distance(t));
+   const threat=tokens.some(t=>!t.pc&&distance(t)===1);
+   const label=mine?'◆':t?t.pc?'●':'▲':path.has(k)?'•':'';
+   const cell=button(grid,label,()=>{
+
+    const next=[...points,p];
+    if(R.planPath(options,next)){points=next;message=''}else message='Sem saldo para esse trecho. Desfaça um ponto.';
+    armed=false;draw();
+   },!can||locked,'mg-cell');
+   cell.setAttribute('aria-label','Casa '+k+(mine?' você':t?t.pc?' aliado':' inimigo':''));
+   cell.classList.toggle('reach',can);cell.classList.toggle('danger',threat);
+   cell.classList.toggle('path',path.has(k));
+   if(mine||t)cell.classList.add(mine?'self':t.pc?'friend':'foe');
+  }
+  const info=add(dialog,'div','mg-info',locked?'Aguardando confirmação do FG…':route?'Custo '+route.cost+(route.warning?' · Retirada! Risco de ataque livre.':' · Toque para adicionar outro ponto.'):message||'◆ Você   ● Aliado   ▲ Inimigo   ·   Toque no destino');
+  info.setAttribute('role','status');
+  if(s.run)add(dialog,'strong','mg-alert','Corrida +'+s.run+' · -2 nas outras ações deste turno');
+  const bar=add(dialog,'div','mg-bar');
+  function change(next){if(live)turn=next;else practice=next;reset();draw()}
+  button(bar,'Correr (+d'+s.runDie+', -2 ações)',()=>change(R.rollRun(s)),locked||!!s.run);
+  button(bar,'Terreno difícil (2×)',()=>{hard=!hard;reset();draw()},locked).setAttribute('aria-pressed',hard);
+  button(bar,s.prone?'Levantar (-2)':'Rastejar (2×)',()=>change(s.prone?R.standUp(s):{...s,prone:true}),locked||s.prone&&s.remaining<2);
+  button(bar,'Desfazer passo',()=>{points.pop();armed=false;message='';draw()},locked||!points.length);
+  button(dialog,armed?'Confirmar retirada':live?'Mover agora':'Mover agora · simular',()=>{
+   if(route.warning&&!armed){armed=true;draw();return}
+   if(!live){Object.assign(me,{x:route.x,y:route.y});change(R.applyStep(s,route.cost));return}
+   if(!fresh()||b!==remote||!ref||pending||ForjaFicha.viewing())return;
+   const job=pending={revision:b.revision,cost:route.cost,at:Date.now()};
+   draw();
+   ref.child('moveAsk').set({...points.at(-1),revision:b.revision,at:{'.sv':'timestamp'}}).catch(()=>{
+    if(pending===job){pending=null;reset();message='Pedido recusado pela mesa.';draw()}
+   });
+  },locked||!route,'mg-go');
+ }
+ return {connect,decorate,open};
+})();
+
+;
 // A desconexão temporária de uma sala não transforma a ficha em ficha local.
 globalThis.ForjaNivel=(function(){
  'use strict';
@@ -5191,6 +5445,7 @@ globalThis.ForjaNivel=(function(){
  const allowed=()=>local()||enabled();
  function decorate(name){
   if(!name)return;
+  globalThis.MovimentoGrid?.decorate(name);
   const on=enabled(),previous=name.querySelector('.ej-level-icon');
   name.classList.toggle('ej-level-ready',on);
   if(!on){previous?.remove();return}
@@ -5205,6 +5460,7 @@ globalThis.ForjaNivel=(function(){
  }
  function update(store,data,online){
   mode=store.mode;
+  globalThis.MovimentoGrid?.connect(store,online===true&&data?.unlocks?.movement===true);
   released=mode==='firebase'&&online===true&&data?.unlocks?.levelUp===true;
   const connected=mode==='firebase'&&online===true&&ForjaAccess.isAllowed();
   const nextRaces=connected&&data?.unlocks?.races===true;
@@ -5279,6 +5535,7 @@ function sceneCard([id,c]){
 }
 // O que os jogadores ja podem escolher na criacao. Quem le e aplica e a tela de criacao.
 const releases=[
+ ['movimento','movement','Movimento pelo celular','Somente no turno do próprio personagem'],
  ['nivel','levelUp','Liberar Level Up','Evolução dos personagens'],
  ['libera','arcane','Liberar fontes arcanas / magia','Magia e poderes na criação'],
  ['racas','races','Liberar outras raças','Por padrão, a criação começa como humano'],

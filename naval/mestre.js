@@ -57,6 +57,7 @@ function sceneCard([id,c]){
 }
 // O que os jogadores ja podem escolher na criacao. Quem le e aplica e a tela de criacao.
 const releases=[
+ ['movimento','movement','Movimento pelo celular','Somente no turno do próprio personagem'],
  ['nivel','levelUp','Liberar Level Up','Evolução dos personagens'],
  ['libera','arcane','Liberar fontes arcanas / magia','Magia e poderes na criação'],
  ['racas','races','Liberar outras raças','Por padrão, a criação começa como humano'],

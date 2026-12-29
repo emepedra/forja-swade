@@ -6,7 +6,7 @@ const WEB_KEYS=new Set(['apiKey','appId','authDomain','databaseURL','projectId',
 const VENDOR=['app','auth','database','storage'];
 const BRIDGE_FILES=[
  'Abrir-Ponte-Mesa-Pirata.cmd','naval/fg/ponte.cjs','naval/fg/campanha.cjs','naval/fg/movimento.cjs','naval/fg/painel.html','naval/fg/painel.js',
- 'naval/fg/cena.js','naval/fg/fichas.js','naval/fg/npcs.js','naval/fg-movimento-ui.js',
+ 'naval/fg/mapa-imagem.cjs','naval/fg/celular.js','naval/fg/cena.js','naval/fg/fichas.js','naval/fg/npcs.js','naval/fg-movimento-ui.js',
  'naval/sync.js','naval/room-access.js','naval/recursos.js','naval/acao.js','naval/mestre-regras.js','naval/sheet.js',
  'personagem/ficha-fg.js','catalogo.json','racas.json','poderes.json','equipamentos.json'
 ];

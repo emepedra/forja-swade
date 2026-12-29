@@ -7,6 +7,7 @@ globalThis.ForjaNivel=(function(){
  const allowed=()=>local()||enabled();
  function decorate(name){
   if(!name)return;
+  globalThis.MovimentoGrid?.decorate(name);
   const on=enabled(),previous=name.querySelector('.ej-level-icon');
   name.classList.toggle('ej-level-ready',on);
   if(!on){previous?.remove();return}
@@ -21,6 +22,7 @@ globalThis.ForjaNivel=(function(){
  }
  function update(store,data,online){
   mode=store.mode;
+  globalThis.MovimentoGrid?.connect(store,online===true&&data?.unlocks?.movement===true);
   released=mode==='firebase'&&online===true&&data?.unlocks?.levelUp===true;
   const connected=mode==='firebase'&&online===true&&ForjaAccess.isAllowed();
   const nextRaces=connected&&data?.unlocks?.races===true;

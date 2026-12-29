@@ -1,0 +1,25 @@
+body:has(#mg[open]){overflow:hidden}
+#mg[open]{box-sizing:border-box;width:min(100vw,640px);height:min(100dvh,900px);max-width:100vw;max-height:100dvh;margin:auto;padding:clamp(12px,3vw,22px);border:2px solid transparent;border-image:url(assets-uikit/panel-frame.png) 130 fill / 16px / 0 stretch;background:#ecd6a6;color:#312514;display:flex;flex-direction:column;gap:6px;overflow:auto;font:600 14px/1.2 system-ui;text-align:center;overscroll-behavior:contain}
+#mg::backdrop{background:#061c22dc}
+#mg .mg-head{display:flex;align-items:center;justify-content:space-between;font-size:17px}
+#mg .mg-bar{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+#mg button,#emJogo .mg-open{font:700 14px/1.15 system-ui;min-height:42px;padding:5px 9px;cursor:pointer;color:#35220f;background:#e4c685 url(assets-uikit/btn-parchment.png) center/100% 100%;border:0;border-radius:6px}
+#emJogo .mg-open{margin-left:6px;min-height:32px}
+#mg .mg-go,#mg button[aria-pressed=true]{background:#124c51 url(assets-uikit/tab-teal-caret.png) center/100% 100%;color:#fff2ce;text-shadow:0 1px 2px #000}
+#mg button:disabled{opacity:.58;cursor:default}
+#mg .mg-alert{color:#822c19}
+#mg .mg-board{width:min(100%,max(260px,100dvh - 320px));aspect-ratio:1;flex:none;margin:auto;position:relative;overflow:hidden;background:#e6cd95;display:grid;grid-template-columns:repeat(13,1fr);grid-template-rows:repeat(13,1fr);outline:2px solid #69442a;box-shadow:0 3px 9px #49250655}
+#mg .mg-board img{position:absolute;opacity:.54;max-width:none;pointer-events:none}
+#mg .mg-cell{position:relative;min-width:0;min-height:0;padding:0;background:transparent;border-radius:0;border:1px solid #533d231e;color:#183539;opacity:1;font-size:clamp(14px,4vw,22px);touch-action:manipulation}
+#mg .reach{background:#00647299}
+#mg .danger{box-shadow:inset 0 0 0 2px #af382c}
+#mg .path{background:#ffcc55}
+#mg .friend{color:#085124;background:#9fc78b}
+#mg .foe{color:#fff4d3;background:#992f24}
+#mg .self{background:#063f4b;color:#ffdb77;outline:2px solid #ffe699;z-index:1}
+#mg .mg-info{min-height:2.4em;display:grid;place-items:center}
+@media(max-height:560px) and (orientation:landscape){
+ #mg[open]{display:grid;width:100vw;grid-template-columns:min(48vw,90dvh) 1fr;align-content:center;gap:3px}
+ #mg .mg-board{grid-column:1;grid-row:1/8;width:95%}
+ #mg button:not(.mg-cell){min-height:34px;font-size:12px}
+}

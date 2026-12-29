@@ -124,6 +124,7 @@ async function open(stillAllowed=()=>true,once='',fail){
   $('estado').textContent='Sessão de campanha confirmada.';
  }
  stops.push(()=>clearTimeout(timer));
+ if(typeof mobileMovement==='function')stops.push(mobileMovement({db:session.db,room,es,scene:()=>cena().scene(),links:()=>links,players:()=>players,live:()=>source===es&&online&&alive&&stillAllowed(),warn}));
  stops.push(window.ForjaFGMovimento.mount($('movimento'),es));
  const connected=()=>{later(()=>post('/vinculos',{links}));sendValues();draw()};
  if(once)connected();else es.onopen=connected;

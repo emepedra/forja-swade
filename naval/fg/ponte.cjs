@@ -38,12 +38,12 @@ async function masterProfileLogin(body,setup){
  }catch{return {status:503,data:{error:'try_later'}}}
 }
 const PROFILE_ERRORS=new Set(['invalid_credentials','password_required','invalid_request','invalid_password','request_denied','try_later']);
-function createBridge({setup={},vendor=null,hold=1000,limit=8000,patience=20000,now=Date.now,profileLogin=masterProfileLogin}={}){
+function createBridge({setup={},vendor=null,hold=1000,limit=8000,patience=20000,now=Date.now,mapImageUrl,profileLogin=masterProfileLogin}={}){
  const campaign=setup.mode==='campaign'?require('./campanha.cjs').createCampaign(resetCampaign,now):null;
  let panelId='';
  const activePanel=id=>!!id&&id===panelId&&usable()&&Date.now()-fgAt<15000;
  const newMovement=()=>createMovement({
-  delay:hold,cli:setup.mode!=='campaign',activePanel,
+  mapImageUrl,delay:hold,cli:setup.mode!=='campaign',activePanel,
   publish:state=>{if(activePanel(panelId))tell('movimento',{...state,panelId})}
  });
  let movement=newMovement();
@@ -203,7 +203,7 @@ function createBridge({setup={},vendor=null,hold=1000,limit=8000,patience=20000,
    }
    return true}
  };
- const files={'/fg-movimento-ui.js':['../fg-movimento-ui.js','text/javascript'],'/':['painel.html','text/html'],'/painel.js':['painel.js','text/javascript'],'/sync.js':['../sync.js','text/javascript'],'/room-access.js':['../room-access.js','text/javascript'],'/recursos.js':['../recursos.js','text/javascript'],'/acao.js':['../acao.js','text/javascript'],'/cena.js':['cena.js','text/javascript'],'/mestre-regras.js':['../mestre-regras.js','text/javascript'],'/npcs.js':['npcs.js','text/javascript'],'/sheet.js':['../sheet.js','text/javascript'],'/ficha-fg.js':['../../personagem/ficha-fg.js','text/javascript'],'/fichas.js':['fichas.js','text/javascript'],'/catalogo.json':['../../catalogo.json','application/json'],'/racas.json':['../../racas.json','application/json'],'/poderes.json':['../../poderes.json','application/json'],'/equipamentos.json':['../../equipamentos.json','application/json']};
+ const files={'/celular.js':['celular.js','text/javascript'],'/fg-movimento-ui.js':['../fg-movimento-ui.js','text/javascript'],'/':['painel.html','text/html'],'/painel.js':['painel.js','text/javascript'],'/sync.js':['../sync.js','text/javascript'],'/room-access.js':['../room-access.js','text/javascript'],'/recursos.js':['../recursos.js','text/javascript'],'/acao.js':['../acao.js','text/javascript'],'/cena.js':['cena.js','text/javascript'],'/mestre-regras.js':['../mestre-regras.js','text/javascript'],'/npcs.js':['npcs.js','text/javascript'],'/sheet.js':['../sheet.js','text/javascript'],'/ficha-fg.js':['../../personagem/ficha-fg.js','text/javascript'],'/fichas.js':['fichas.js','text/javascript'],'/catalogo.json':['../../catalogo.json','application/json'],'/racas.json':['../../racas.json','application/json'],'/poderes.json':['../../poderes.json','application/json'],'/equipamentos.json':['../../equipamentos.json','application/json']};
 
  const server=http.createServer(async(req,res)=>{try{
   const port=server.address().port,url=new URL(req.url,'http://ponte');
@@ -296,6 +296,19 @@ function createBridge({setup={},vendor=null,hold=1000,limit=8000,patience=20000,
  return {server,state:()=>({sheets,links:[...links.values()],values,online,ready,fgAt})};
 }
 
+// Somente o operador local escolhe a campanha e autoriza o bitmap integral.
+function localMapImage(fgDataDir,campaignName){
+ if(!fgDataDir||!campaignName)return;
+ const {loadMapImagePayload}=require('./mapa-imagem.cjs');
+ let last,until=0,url;
+ return ({map})=>{
+  if(last===map&&Date.now()<until)return url;
+  last=map;until=Date.now()+5000;url=undefined;
+  const p=loadMapImagePayload({fgDataDir,campaignName,mapPath:map,maxBytes:700000});
+  if(p.ok)url='data:'+p.mime+';base64,'+p.buffer.toString('base64');
+  return url;
+ };
+}
 function load(args){
  const get=k=>args.find(a=>a.startsWith('--'+k+'='))?.slice(k.length+3);
  const web=get('web')||path.join(__dirname,'..','..','firebase-public','naval'),file=get('sala'),campaign=args.includes('--campanha');
@@ -303,7 +316,7 @@ function load(args){
  if(!campaign&&!file)throw Error('Indique o arquivo da sala de teste: --sala=caminho; ou use --campanha para a Mesa Pirata publicada.');
  const room=campaign?undefined:fs.readFileSync(file,'utf8').trim();if(!campaign&&!ROOM.test(room))throw Error('O arquivo da sala não tem um código válido.');
  const text=fs.readFileSync(path.join(web,'firebase-config.js'),'utf8'),{config,accessEndpoint}=JSON.parse(text.slice(text.indexOf('{'),text.lastIndexOf('}')+1));
- return {setup:{config,mode:campaign?'campaign':'test',...(room?{room}:{}),accessEndpoint},vendor:path.join(web,'vendor')};
+ return {mapImageUrl:localMapImage(process.env.MP_MAP_DATA,process.env.MP_MAP_CAMPAIGN),setup:{config,mode:campaign?'campaign':'test',...(room?{room}:{}),accessEndpoint},vendor:path.join(web,'vendor')};
 }
 module.exports={createBridge,readSheets,load,PORT};
 if(require.main===module){try{

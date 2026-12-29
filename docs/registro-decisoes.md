@@ -103,3 +103,5 @@ D-UIKIT-20261228 • Pedra via Agy, pedido de 28/12/2026. Aprovados kit pintado 
 ## Fase 5 • 29/12/2026 • Codex • [Candidato e evidências](fase5-plataforma-uikit-20261228.md)
 
 - **D-UIKIT5-20261229** — Pedido de Pedra via agy. Aplicado o kit à ficha, ao Mestre sem feed, a Navios, Login e Menu. A perícia exibida no ataque é uma indicação pelo grupo e nome da arma, sem alterar a rolagem. O modelo não fornece suprimentos. Restaurar acesso continua pendente, pois a escrita do Mestre exige concessão existente (`naval/database.rules.json`, linha 247).
+
+- 29/12/2026 · D-MOV-20261229 · Liberação pelo Mestre e movimento no próprio turno, pedido de Pedra via agy, implementação local. [Escopo e evidências](fase6-movimento-mewgenics-20261229.md).
