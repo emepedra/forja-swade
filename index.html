@@ -4288,9 +4288,67 @@ button, [role="button"], [role="tab"] {
 }
 
 @media (max-width: 900px) {
-  /* Dynamic Island / barra de status no topo */
+  /* Scroll nativo no documento (WebKit HIG): permite que a barra inferior do Safari recolha
+     ao rolar e impede o conflito de gesto que arrastava o dock/barra em vez do conteúdo. */
+  html:has(body:not(.pirate-auth-locked)),
+  body:not(.pirate-auth-locked):is([data-tema-mesa=true],[data-tema=fantasia]) {
+    height: auto !important;
+    min-height: 100dvh !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  body.naval-active:not(.pirate-auth-locked):has(#navalPanel:not([hidden])),
+  body:not(.pirate-auth-locked):has(#mestrePanel:not([hidden])) {
+    height: auto !important;
+    min-height: 100dvh !important;
+    overflow-y: auto !important;
+  }
+
+  body:not(.pirate-auth-locked) #personagemWorkspace,
+  body:not(.pirate-auth-locked) #navalPanel,
+  body:not(.pirate-auth-locked) #mestrePanel {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+
+  /* Barra superior fixa no topo com respiro da Dynamic Island */
   body:is([data-tema-mesa=true],[data-tema=fantasia]) .pirata-fullscreen-toolbar {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 40 !important;
     padding-top: max(6px, env(safe-area-inset-top, 0px)) !important;
+  }
+
+  /* Gaveta do Menu: cabe 100% dentro de 100svh (incluindo botão Sair) com scroll interno */
+  body[data-tema-mesa=true] .pirata-fullscreen-toolbar > #fileActions.mobile-visible[aria-label=Menu][role=region] {
+    max-height: calc(100svh - 76px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) !important;
+    padding-bottom: calc(24px + env(safe-area-inset-bottom, 12px)) !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain !important;
+  }
+
+  /* Hero mobile mais compacto: Versões inline ao lado de Rolagens + moldura visível em + Foto */
+  #emJogo .ej-title {
+    gap: 4px !important;
+  }
+  #emJogo .ej-avatar {
+    border: 2px solid #8a6435 !important;
+    border-image: url('assets-uikit/lote7/wanted-portrait-frame.png') 105 fill / 12px / 0 stretch !important;
+  }
+  #emJogo .ej-title > .ej-roll-entry,
+  #emJogo .ej-title > .ej-account {
+    display: inline-flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 6px !important;
+  }
+  #emJogo .ej-title > .ej-account button {
+    min-height: 36px !important;
+    padding: 4px 10px !important;
+    font-size: 13px !important;
   }
 
   /* Login: usa 100svh + safe-area para Novo jogador nunca sumir atrás da barra do Safari */
@@ -4307,17 +4365,17 @@ button, [role="button"], [role="tab"] {
 
   /* Ficha, Criação, Navios, Mestre e Ação: folga real para Home Indicator + barra flutuante Safari */
   body #emJogo.ej-fiel {
-    padding-bottom: calc(44px + env(safe-area-inset-bottom, 16px)) !important;
+    padding-bottom: calc(64px + env(safe-area-inset-bottom, 20px)) !important;
   }
   #criacao .criacao-rodape {
-    padding-bottom: calc(14px + env(safe-area-inset-bottom, 16px)) !important;
+    padding-bottom: calc(16px + env(safe-area-inset-bottom, 16px)) !important;
   }
   #modoAcao .acao-rodape {
-    padding-bottom: calc(14px + env(safe-area-inset-bottom, 16px)) !important;
+    padding-bottom: calc(16px + env(safe-area-inset-bottom, 16px)) !important;
   }
   #navalPanel,
   #mestrePanel {
-    padding-bottom: calc(44px + env(safe-area-inset-bottom, 16px)) !important;
+    padding-bottom: calc(64px + env(safe-area-inset-bottom, 20px)) !important;
   }
   body:is([data-tema-mesa=true],[data-tema=fantasia]) dialog[open]:not(#modoAcao) {
     max-height: calc(100svh - 24px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) !important;
@@ -8756,6 +8814,7 @@ else instalar();
 })();
 
 /* NAVAL:JS:END */
+
 
 
 
