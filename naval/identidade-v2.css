@@ -833,8 +833,49 @@ body.pirate-auth-locked > :not(#pirateLogin):not(dialog) {
   border-radius: 5px !important;
 }
 
-/* Menu (Desktop & Mobile): grid limpo sem botões órfãos, Sair full-width, Backup de Nível integrado */
-body[data-tema-mesa=true] #fileActions.mobile-visible[aria-label=Menu][role=region] > :is(#toggleGuide, #toggleGlossary, #piratePasswordButton, #forjaLevelUpFallback, #pirateSignOut, #reset, #apagarFicha) {
+/* Elimina flash da interface escura antiga v0.10.5 durante o boot antes do JS */
+body[data-tema-mesa=true] > header:not(.pirata-fullscreen-toolbar),
+body[data-tema-mesa=true] #personagemWorkspace > :is(#sheetPanel, #sheetGrip, .workspace),
+body[data-tema-mesa=true] > .foot {
+  display: none !important;
+}
+
+/* Teclado PIN nativo no Login (evita teclado do iOS Safari quebrar a tela) */
+#pirateLogin .room-pin-pad {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 4px 0;
+}
+#pirateLogin .room-pin-pad[hidden] {
+  display: none !important;
+}
+#pirateLogin .room-pin-key {
+  min-height: 48px !important;
+  font-family: var(--mp-font-ui) !important;
+  font-size: 20px !important;
+  font-weight: 800 !important;
+  font-variant-numeric: tabular-nums;
+  padding: 6px !important;
+}
+#pirateLogin .room-pin-key.room-pin-aux {
+  font-size: 14px !important;
+  font-weight: 700 !important;
+}
+#pirateLogin .room-pin-toggle {
+  min-height: 36px !important;
+  font-family: var(--mp-font-ui) !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  background: transparent !important;
+  border: 1px dashed #8a6435 !important;
+  color: #462e14 !important;
+  border-radius: 6px !important;
+  padding: 6px 10px !important;
+}
+
+/* Menu (Desktop & Mobile): Glossário centralizado/full-width, sem botões órfãos, Sair full-width */
+body[data-tema-mesa=true] #fileActions.mobile-visible[aria-label=Menu][role=region] > :is(#glossaryButton, #toggleGuide, #piratePasswordButton, #forjaLevelUpFallback, #pirateSignOut, #reset, #apagarFicha) {
   grid-column: 1 / -1 !important;
   width: 100% !important;
   text-shadow: none !important;
