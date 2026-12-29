@@ -7,14 +7,14 @@ function createModel(c){
  function derive(s,players={}){
   let t=shipMap[s.type],u=s.upgrades||{},npcs=Object.values(s.npcs||{}),pcs=Object.values(players||{});
   const count=id=>int(u[id],0,999),wealth=s.economyMode==='manual'?int(s.manualWealth,0,1000):pcs.reduce((a,p)=>a+int(p.wealth,0,12),0);
-  if(!t)return {crew:pcs.length+npcs.length+int(s.commonCrew,0,10000),wealth,emMax:null,emUsed:0,upgradePrice:null,rate:0,cpLimit:null,woundsMax:0,crewState:'selecione'};
+  if(!t)return {crew:int(s.commonCrew,0,10000),wealth,emMax:null,emUsed:0,upgradePrice:null,rate:0,cpLimit:null,woundsMax:0,crewState:'selecione'};
   let emMax=s.emOverride>=0?s.emOverride:t.em,emUsed=0,pct=0,rate=t.rateMin;
   for(let [id,v] of Object.entries(u)){let x=upgradeMap[id];if(x){let q=int(v,0,999);emUsed+=x.em*q;pct+=x.percent*q;if(x.from!==undefined&&q)rate++}}
   let cannon=c.cannons.find(x=>x.id===s.cannon);if(cannon)pct+=cannon.percent*rate;
-  let maxCrew=Math.floor(t.maxCrew*(count('alojamentos-ampliados')?1.2:1)),crew=int(s.commonCrew,0,10000)+npcs.length+pcs.length,
-  idealMin=t.idealMin,operationalMin=s.minOperational>=0&&s.minOperational<=idealMin?s.minOperational:null,
-  cpMax=t.cp+count('alojamentos-ampliados'),crewState=crew>maxCrew?'excedido':crew>=idealMin?'ideal':operationalMin==null?'indefinido':crew>=operationalMin?'reduzido':'insuficiente',
-  cpLimit=s.morale===0?0:crew>=idealMin?cpMax:operationalMin==null?null:crew>=operationalMin?Math.floor(cpMax/2):0;
+  let maxCrew=Math.floor(t.maxCrew*(count('alojamentos-ampliados')?1.2:1)),crew=int(s.commonCrew,0,10000),
+  idealMin=t.idealMin,operationalMin=1,
+  cpMax=t.cp+count('alojamentos-ampliados'),crewState=crew>maxCrew?'excedido':crew>=idealMin?'ideal':crew>=1?'reduzido':'insuficiente',
+  cpLimit=s.morale===0?0:crew>=idealMin?cpMax:crew>=1?Math.floor(cpMax/2):0;
   let cargoLevels=['Muito baixa','Baixa','Média','Boa','Grande','Enorme'],cargoIdx=cargoLevels.indexOf(t.cargo),cargo=cargoIdx<0?t.cargo:cargoLevels[Math.min(cargoLevels.length-1,cargoIdx+count('porao-ampliado'))];
   // Cargo category sequence has not been defined in the Doc; keep its base value and show addition separately.
   return {type:t,wealth,crew,idealMin,maxCrew,operationalMin,crewState,cpMax,cpLimit,emMax,emUsed,rate,pct,upgradePrice:s.baseValue>=0?Math.round(s.baseValue*pct)/100:null,woundsMax:t.wounds+count('estrutura-reforcada'),toughness:t.toughness+count('casco-reforcado')+count('blindagem-adicional'),armor:t.armor+count('blindagem-adicional'),move:t.move+5*count('velas-aprimoradas'),cargo:t.cargo,cargoBonus:count('porao-ampliado'),specialistShare:npcs.reduce((a,n)=>a+(npcMap[n.specialty]?.share||0),0),cannon};

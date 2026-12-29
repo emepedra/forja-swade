@@ -6,6 +6,7 @@ const readKey=k=>{try{return localStorage.getItem(k)||''}catch{return''}},writeK
 let localUid=readKey('forja-naval-device-v1')||N.roomId();writeKey('forja-naval-device-v1',localUid);
 let store=N.localStore(M,localStorage,localUid),data=store.read(),connected=true,settings=null,unsub,notice='',timer,dirty='',active=false,page='personagens',wish=location.hash==='#mestre',pictureTarget=null,portraitCache=new Map(),portraitBusy=false,portraitMessage='',confirmAction=null,busy=false,campaignRoomId=null,woundsBusy=false;
 const pendingDrafts=new Map();
+let draftSeq=0;
 const serverFieldValue=k=>{const v=data.ship?.[k];return v===-1||v==null?'':String(v)};
 const draftValue=(k,fallback)=>pendingDrafts.has(k)?pendingDrafts.get(k).value:fallback;
 function liveNotice(){
@@ -15,18 +16,45 @@ function liveNotice(){
  if(pendingDrafts.size>0)return 'Há rascunho(s) não salvo(s). Saia do campo ou aguarde a sincronização.';
  return notice;
 }
+function syncLiveNotices(){
+ const msg=liveNotice();
+ const mainNotice=$n('navalPanel')?.querySelector('.naval-notice');
+ if(mainNotice)mainNotice.textContent=msg;
+ const dlg=$n('navalConfigDialog');
+ if(dlg?.open){
+  let mn=dlg.querySelector('.naval-modal-notice');
+  if(msg){
+   if(!mn){
+    mn=document.createElement('p');mn.className='naval-modal-notice';mn.setAttribute('role','status');
+    dlg.querySelector('.naval-modal-tabs')?.after(mn);
+   }
+   mn.textContent=msg;
+  }else if(mn)mn.remove();
+ }
+}
 let flushingDrafts=false;
-async function commitDraftField(field,rawValue,type){
- const v=type==='number'?(rawValue===''?-1:Number(rawValue)):rawValue;
- return change((s,p)=>M.setField(s,field,v,p),field);
+async function commitDraftField(field){
+ const entry=pendingDrafts.get(field);
+ if(!entry||entry.sendingSeq===entry.seq)return false;
+ const sentSeq=entry.seq;
+ entry.sendingSeq=sentSeq;
+ const v=entry.type==='number'?(entry.value===''?-1:Number(entry.value)):entry.value;
+ try{
+  return await change((s,p)=>M.setField(s,field,v,p),field,sentSeq);
+ }finally{
+  const cur=pendingDrafts.get(field);
+  if(cur&&cur.sendingSeq===sentSeq)cur.sendingSeq=0;
+ }
 }
 async function flushPendingDrafts(){
  if(flushingDrafts||!connected||!pendingDrafts.size)return;
  flushingDrafts=true;
  try{
-  for(const [field,entry] of [...pendingDrafts.entries()]){
+  const activeField=document.activeElement?.dataset?.navalField||'';
+  for(const field of [...pendingDrafts.keys()]){
    if(!connected)break;
-   await commitDraftField(field,entry.value,entry.type);
+   if(field===activeField)continue;
+   await commitDraftField(field);
   }
  }finally{flushingDrafts=false}
 }
@@ -52,7 +80,7 @@ async function changeResource(id,what){
  try{await store.changeResources(what.set!=null?{set:{[id]:what.set}}:known?{add:{[id]:what.add}}:{set:{[id]:start+what.add}},who())}catch(e){error(e)}finally{woundsBusy=false;personalControls()}}
 function error(e){notice=e?.message||String(e);render()}
 function announce(s){notice=s;render()}
-async function change(fn,draftKey=''){try{if(await store.change(fn)===false){announce('Alteração não permitida pelos limites atuais.');return false}else{if(draftKey)pendingDrafts.delete(draftKey);notice='';render();return true}}catch(e){error(e);return false}}
+async function change(fn,draftKey='',sentSeq=null){try{if(await store.change(fn)===false){announce('Alteração não permitida pelos limites atuais.');return false}else{if(draftKey){const cur=pendingDrafts.get(draftKey);if(cur&&(sentSeq==null||cur.seq===sentSeq))pendingDrafts.delete(draftKey)}notice='';render();return true}}catch(e){error(e);return false}}
 function syncRoute(){if(!campaignRoomId||store.mode!=='firebase')return;let u=new URL(location.href);u.searchParams.delete('navio');u.pathname='/';u.hash=active?'navios':(page==='mestre'||wish?'mestre':'');if(u.href!==location.href)history.replaceState(null,'',u.href)}
 function subscribe(){clearPortraitCache();portraitMessage='';unsub?.();unsub=store.subscribe((v,c)=>{let link=connected!==c,before=JSON.stringify(data.players[who()]?.play),after;data=v;connected=c;if(link&&c&&/sem conexão|reconect/i.test(notice))notice=pendingDrafts.size?'':'Navio compartilhado conectado.';globalThis.ForjaTemaMesa?.update(store,data,c);if(link)clearPortraitCache();ForjaFicha.attach(store,c);globalThis.ForjaNivel?.update(store,data,c);acting();mastering();after=JSON.stringify(data.players[who()]?.play);if(pullWounds()||link||before!==after)personalControls();syncRoute();if(active)render();if(c){syncPersonal();if(link&&pendingDrafts.size)flushPendingDrafts()}if(link)refreshPortraitUI()});refreshPortraitUI()}
 // O painel do mestre so existe para quem e mestre ou dono, com a mesa conectada.
@@ -119,7 +147,7 @@ function counter(k,label,value,max,notes='',short=label,showMax=true){let atMax=
 function stat(label,value,tip=''){return '<div class="naval-stat"><span>'+escN(label)+'</span><strong>'+escN(value)+'</strong>'+(tip?'<small class="naval-explain">'+escN(tip)+'</small>':'')+'</div>'}
 function section(title,html,cls='',id=''){return '<section class="naval-card '+cls+'"'+(id?' id="'+id+'"':'')+'><h3 tabindex="-1">'+escN(title)+'</h3>'+html+'</section>'}
 function jump(to,label){return '<button type="button" class="naval-jump" data-naval-jump="'+to+'">'+escN(label)+'</button>'}
-const crewLabel=d=>({excedido:'capacidade excedida',ideal:'tripulação ideal',reduzido:'tripulação reduzida',insuficiente:'tripulação insuficiente',indefinido:'mínimo não definido'}[d.crewState]||'Modelo não definido');
+const crewLabel=d=>({excedido:'capacidade excedida',ideal:'tripulação completa',reduzido:'tripulação reduzida',insuficiente:'sem tripulação',indefinido:'sem tripulação'}[d.crewState]||'Modelo não definido');
 function shipBasics(s,d){let types='<div class="naval-type-grid">'+M.c.ships.map(t=>'<button class="naval-type" data-naval-type="'+t.id+'" aria-pressed="'+(s.type===t.id)+'" title="'+escN(t.role)+'">'+escN(t.name)+'<small>'+t.idealMin+'–'+t.maxCrew+' pessoas</small><small class="naval-type-role">'+escN(t.role)+'</small></button>').join('')+'</div>';
  return '<div class="naval-hero"><div>'+photo(s.portrait,'ship')+'</div><div>'+input('name','Nome do navio',draftValue('name',s.name))+'<label class="naval-label">Descrição<textarea data-naval-field="description" maxlength="2500" placeholder="Como é a embarcação?">'+escN(draftValue('description',s.description))+'</textarea></label></div></div><h4>Tipo de embarcação</h4>'+types+(d.type?'<p class="naval-muted">'+escN(d.type.role)+'</p>':'<p class="naval-muted">Escolha o modelo para preencher os valores-base.</p>')}
 
@@ -137,19 +165,18 @@ function shipSummary(s,d){
 function shipState(s,d){
  const links='<div class="naval-quick" aria-label="Consultar e editar detalhes do navio">'+jump('tripulacao','Tripulação')+jump('melhorias','Melhorias')+jump('embarcacao','Embarcação')+jump('reparos','Reparos')+jump('economia','Economia')+'</div>';
  if(!d.type)return '<p class="naval-help">Escolha o tipo de navio antes de usar os recursos de bordo.</p>'+jump('embarcacao','Escolher modelo')+links;
- const cpText=d.cpLimit==null?'Limite disponível a definir; teto estrutural '+d.cpMax+'.':('Limite disponível '+d.cpLimit+' · teto estrutural '+d.cpMax+'.');
+ const cpText='Limite disponível '+d.cpLimit+' · teto estrutural '+d.cpMax+'.';
  const morale=['Amotinados','Descontentes','Confiáveis','Leais'][s.morale];
  let out='<p class="naval-overview-note">'+(store.mode==='firebase'?'Registro compartilhado da tripulação.':'Registro local neste aparelho.')+' Atualize conforme decisões da mesa.</p><div class="naval-grid naval-resources">'+
   counter('wounds','Ferimentos',s.wounds,d.woundsMax,'Registro de dano do navio')+
   counter('cp','CP — Pontos de tripulação',s.cp,d.cpLimit??d.cpMax,cpText,'CP')+
   counter('morale','Moral',s.morale,3,morale)+
-  '<div class="naval-stat"><span>Tripulação</span><strong>'+d.crew+' / '+d.maxCrew+'</strong><small class="naval-explain">'+escN(crewLabel(d))+' · ideal '+d.idealMin+'–'+d.maxCrew+'</small>'+jump('tripulacao','Editar tripulação')+'</div></div>'+
+  '<div class="naval-stat"><span>Tripulação (extras)</span><strong>'+d.crew+' / '+d.maxCrew+'</strong><small class="naval-explain">'+escN(crewLabel(d))+' · completa '+d.idealMin+'–'+d.maxCrew+'</small>'+jump('tripulacao','Editar tripulação')+'</div></div>'+
   '<div class="naval-ship-track" aria-label="Ferimentos do navio: '+s.wounds+' de '+d.woundsMax+'">'+Array.from({length:d.woundsMax},(_,i)=>'<i class="'+(i<s.wounds?'hurt':'')+'"></i>').join('')+'</div>';
- if(d.cpLimit==null)out+='<div class="naval-callout"><p class="naval-warning">Limite de CP indefinido. Informe o mínimo operacional; o teto do modelo não é o limite disponível.</p>'+jump('minOperational','Definir mínimo operacional')+'</div>';
- else if(s.cp>d.cpLimit)out+='<div class="naval-callout"><p class="naval-warning">CP registrados acima do limite: '+s.cp+' de '+d.cpLimit+'. Use − no contador CP para ajustar; o valor não é apagado automaticamente.</p></div>';
+ if(s.cp>d.cpLimit)out+='<div class="naval-callout"><p class="naval-warning">CP registrados acima do limite: '+s.cp+' de '+d.cpLimit+'. Use − no contador CP para ajustar; o valor não é apagado automaticamente.</p></div>';
  if(s.wounds>d.woundsMax)out+='<div class="naval-callout"><p class="naval-warning">Ferimentos registrados acima da capacidade: ajuste manualmente no contador Ferimentos.</p></div>';
- if(d.crewState==='excedido')out+='<div class="naval-callout"><p class="naval-warning">Capacidade excedida em '+(d.crew-d.maxCrew)+' tripulante(s). Confira os comuns e os nomes cadastrados.</p>'+jump('tripulacao','Revisar tripulação')+'</div>';
- if(d.crewState==='insuficiente'||d.cpLimit===0)out+='<p class="naval-help">CP indisponíveis quando a moral chega a 0 ou a tripulação fica insuficiente. Decisões e consequências continuam com a mesa.</p>';
+ if(d.crewState==='excedido')out+='<div class="naval-callout"><p class="naval-warning">Capacidade excedida em '+(d.crew-d.maxCrew)+' extra(s). Ajuste os marinheiros comuns na aba Tripulação.</p>'+jump('tripulacao','Revisar tripulação')+'</div>';
+ if(d.crewState==='insuficiente'||d.cpLimit===0)out+='<p class="naval-help">CP indisponíveis quando a moral chega a 0 ou o navio está sem tripulação (0 extras). Decisões e consequências continuam com a mesa.</p>';
  out+='<div class="naval-grid naval-structure">'+stat('Resistência (Armadura)',d.toughness+' ('+d.armor+')')+stat('Deslocamento',d.move)+stat('Carga',d.cargo+(d.cargoBonus?' +'+d.cargoBonus+' cat.':''))+stat('CdT — Cadência de tiro',d.rate+' / '+d.type.rateMax)+stat('EM — Espaços de melhoria',d.emUsed+' / '+(d.emMax??'A definir'))+stat('Riqueza coletiva',d.wealth?'d'+d.wealth:'—',s.economyMode==='sum'?'Soma dos jogadores; não debita.':'Valor manual; não debita.')+counter('ignoredWounds','Penalidades ignoradas',s.ignoredWounds,s.wounds,'Máximo: ferimentos registrados')+'</div>';
  return out+links;
 }
@@ -186,11 +213,11 @@ function upgrades(s,d){if(!d.type)return '<p class="naval-help">Escolha um navio
    '<details class="naval-details" data-naval-details="upgrade-'+x.id+'"><summary>Efeito e requisitos</summary><p>'+escN(x.effect)+'</p><p>'+escN(upgradeRequirements(x))+'</p></details></article>';
  }).join('')+'</div>';return h;
 }
-function crew(s,d){let range='';if(d.type){let lo=d.operationalMin,ideal=d.idealMin,max=d.maxCrew;range='<div class="naval-crew-range" aria-label="Faixa da tripulação">'+(lo!=null?'<span class="insuff" style="width:'+(lo/max*100)+'%"></span><span class="reduced" style="width:'+((ideal-lo)/max*100)+'%"></span>':'<span class="reduced" style="width:'+(ideal/max*100)+'%"></span>')+'<span class="ideal" style="width:'+((max-ideal)/max*100)+'%"></span></div><div class="naval-grid">'+stat('Mínimo operacional',lo??'A definir')+stat('Faixa ideal',ideal+'–'+max)+stat('Máximo',max)+stat('Tripulantes',d.crew)+'</div>'+input('minOperational','Mínimo operacional (mestre)',draftValue('minOperational',s.minOperational),'number','Sem valor definido',ideal)+'<p class="naval-help">De 0 até '+ideal+'. Valor definido pela mesa; não altera a permissão de edição.</p>'+'<p class="'+(d.crewState==='excedido'||d.crewState==='insuficiente'?'naval-warning':'naval-muted')+'">Situação: '+({excedido:'capacidade excedida',ideal:'tripulação ideal',reduzido:'tripulação reduzida',insuficiente:'tripulação insuficiente',indefinido:'mínimo não definido'}[d.crewState]||'—')+'</p>'}
- let h=range+'<div class="naval-grid">'+counter('commonCrew','Marinheiros comuns',s.commonCrew,10000,'Sem incluir personagens ou nomeados','Marinheiros comuns',false)+stat('Nomeados',Object.keys(s.npcs||{}).length)+stat('Jogadores',Object.keys(data.players).length)+'</div><div class="naval-roomrow" style="margin:12px 0"><button data-naval-action="npc">+ Tripulante nomeado</button><button data-naval-action="link" '+(linked()?'disabled':'')+'>'+(linked()?'Minha ficha vinculada':'Vincular minha ficha')+'</button>'+(data.players[store.uid]?'<button data-naval-action="unlink">Desvincular minha ficha</button>':'')+'</div><div class="naval-crew-grid">';
+function crew(s,d){let range='';if(d.type){let ideal=d.idealMin,max=d.maxCrew;range='<div class="naval-crew-range" aria-label="Faixa da tripulação"><span class="reduced" style="width:'+(Math.max(0,ideal-1)/max*100)+'%"></span><span class="ideal" style="width:'+((max-Math.max(0,ideal-1))/max*100)+'%"></span></div><div class="naval-grid">'+stat('Reduzida','1–'+Math.max(1,ideal-1))+stat('Completa',ideal+'–'+max)+stat('Máximo',max)+stat('Tripulação (extras)',d.crew)+'</div><p class="'+(d.crewState==='excedido'||d.crewState==='insuficiente'?'naval-warning':'naval-muted')+'">Situação: '+({excedido:'capacidade excedida',ideal:'tripulação completa',reduzido:'tripulação reduzida',insuficiente:'sem tripulação'}[d.crewState]||'—')+'</p>'}
+ let h=range+'<div class="naval-grid">'+counter('commonCrew','Tripulação (extras)',s.commonCrew,10000,'Apenas extras (oficiais não contam)','Tripulação',false)+stat('Oficiais nomeados',Object.keys(s.npcs||{}).length)+stat('Jogadores (oficiais)',Object.keys(data.players).length)+'</div><div class="naval-roomrow" style="margin:12px 0"><button data-naval-action="npc">+ Oficial / nomeado</button><button data-naval-action="link" '+(linked()?'disabled':'')+'>'+(linked()?'Minha ficha vinculada':'Vincular minha ficha')+'</button>'+(data.players[store.uid]?'<button data-naval-action="unlink">Desvincular minha ficha</button>':'')+'</div><div class="naval-crew-grid">';
  for(let [id,p] of Object.entries(data.players))h+='<article class="naval-person" data-player="'+escN(id)+'">'+photo(p.portrait,'player',id)+'<h4>'+escN(p.name||'Sem nome')+'</h4><span class="naval-pill">Jogador'+(id===store.uid?' · você':'')+'</span><p>Riqueza: <b>'+(p.wealth?'d'+p.wealth:'Falido')+'</b></p><span class="naval-muted">Ferimentos '+p.wounds+' / '+p.maxWounds+'</span>'+track(p.wounds,p.maxWounds,true)+'</article>';
  for(let [id,n] of Object.entries(s.npcs||{})){let sp=M.npcMap[n.specialty];h+='<article class="naval-person">'+photo(n.portrait,'npc',id)+'<input aria-label="Nome do tripulante" data-naval-npc="'+id+'" data-prop="name" maxlength="80" value="'+escN(n.name)+'"><input aria-label="Função de bordo" data-naval-npc="'+id+'" data-prop="role" maxlength="80" value="'+escN(n.role||'')+'" placeholder="Função"><select aria-label="Especialidade" data-naval-npc="'+id+'" data-prop="specialty"><option value="">Sem especialidade</option>'+M.c.specialists.map(x=>'<option value="'+x.id+'" '+(n.specialty===x.id?'selected':'')+'>'+escN(x.name)+'</option>').join('')+'</select>'+(sp?'<div class="naval-muted">'+moneyN(sp.cost)+' · '+sp.share+'% saque</div><details class="naval-details" data-naval-details="npc-'+escN(id)+'"><summary>Benefício da especialidade</summary><p>'+escN(sp.effect)+'</p></details>':'')+'<button data-naval-remove="'+id+'">Remover</button></article>'}
- return h+'</div><p class="naval-muted">O total inclui marinheiros comuns, nomeados e personagens vinculados. Bônus de especialistas com mesma função não acumulam.</p>'}
+ return h+'</div><p class="naval-muted">A tripulação conta apenas os extras (marinheiros comuns): 0 = sem tripulação, 1 a '+(d.type?Math.max(1,d.idealMin-1):'mínimo−1')+' = reduzida, faixa ideal = completa. Oficiais (jogadores e nomeados como capitão e navegador) não entram na contagem. Bônus de especialistas com mesma função não acumulam.</p>'}
 
 let navalModalTab=null,modalOpener=null;
 const modalScroll={melhorias:0,embarcacao:0};
@@ -212,6 +239,7 @@ function syncNavalHeader(){
   +(canInvite?'<button type="button" class="naval-hdr-share" data-naval-action="invite" title="Copiar link da página do navio" aria-label="Copiar link da página do navio">'+linkSvg+'</button>':'');
  const shareBtn=box.querySelector('[data-naval-action="invite"]');
  if(shareBtn)shareBtn.onclick=()=>action('invite');
+ syncLiveNotices();
 }
 function openNavalModal(tab){
  const targetTab=tab==='melhorias'?'melhorias':'embarcacao';
@@ -315,19 +343,22 @@ function handleNavalClick(e){let b=e.target.closest('button');if(!b)return;let d
 function handleNavalInput(e){
  let el=e.target,ds=el.dataset;
  if(ds.navalField&&['INPUT','TEXTAREA'].includes(el.tagName)&&el.type!=='file'){
-  if(el.value===serverFieldValue(ds.navalField))pendingDrafts.delete(ds.navalField);
-  else pendingDrafts.set(ds.navalField,{value:el.value,type:el.type});
+  if(el.value===serverFieldValue(ds.navalField)){
+   pendingDrafts.delete(ds.navalField);
+   if(/rascunho/i.test(notice))notice='';
+  }else{
+   pendingDrafts.set(ds.navalField,{value:el.value,type:el.type,seq:++draftSeq,sendingSeq:0});
+  }
   syncNavalHeader();
  }
 }
 function handleNavalFocusOut(e){
  let el=e.target,ds=el.dataset;
  if(ds.navalField&&pendingDrafts.has(ds.navalField)&&['INPUT','TEXTAREA'].includes(el.tagName)&&el.type!=='file'){
-  const entry=pendingDrafts.get(ds.navalField);
-  commitDraftField(ds.navalField,entry.value,entry.type);
+  commitDraftField(ds.navalField);
  }
 }
-function handleNavalChange(e){let el=e.target,ds=el.dataset;if(ds.navalField){let v=el.type==='number'?(el.value===''?-1:Number(el.value)):el.value;if(['INPUT','TEXTAREA'].includes(el.tagName)&&el.type!=='file'){if(el.value===serverFieldValue(ds.navalField)){pendingDrafts.delete(ds.navalField);syncNavalHeader();return}pendingDrafts.set(ds.navalField,{value:el.value,type:el.type})}change((s,p)=>M.setField(s,ds.navalField,v,p),ds.navalField)}else if(ds.navalNpc){let v=el.value;change(s=>{let n=s.npcs?.[ds.navalNpc];if(!n)return false;if(ds.prop==='specialty'&&v&&!M.npcMap[v])return false;if(ds.prop==='specialty'&&v==='medico-de-bordo'&&Object.entries(s.npcs).filter(([id,x])=>id!==ds.navalNpc&&x.specialty===v).length>=2)return false;n[ds.prop]=v.slice(0,80);return true})}}
+function handleNavalChange(e){let el=e.target,ds=el.dataset;if(ds.navalField){if(['INPUT','TEXTAREA'].includes(el.tagName)&&el.type!=='file'){if(el.value===serverFieldValue(ds.navalField)){pendingDrafts.delete(ds.navalField);if(/rascunho/i.test(notice))notice='';syncNavalHeader();return}if(!pendingDrafts.has(ds.navalField)||pendingDrafts.get(ds.navalField).value!==el.value)pendingDrafts.set(ds.navalField,{value:el.value,type:el.type,seq:++draftSeq,sendingSeq:0});commitDraftField(ds.navalField);return}let v=el.type==='number'?(el.value===''?-1:Number(el.value)):el.value;change((s,p)=>M.setField(s,ds.navalField,v,p),ds.navalField)}else if(ds.navalNpc){let v=el.value;change(s=>{let n=s.npcs?.[ds.navalNpc];if(!n)return false;if(ds.prop==='specialty'&&v&&!M.npcMap[v])return false;if(ds.prop==='specialty'&&v==='medico-de-bordo'&&Object.entries(s.npcs).filter(([id,x])=>id!==ds.navalNpc&&x.specialty===v).length>=2)return false;n[ds.prop]=v.slice(0,80);return true})}}
 $n('navalPanel').addEventListener('click',handleNavalClick);
 $n('navalPanel').addEventListener('input',handleNavalInput);
 $n('navalPanel').addEventListener('change',handleNavalChange);
