@@ -37,11 +37,15 @@ body:is([data-tema-mesa=true],[data-tema=fantasia]) {
 
 #pirateLogin .pirate-login-card h1 { font-size: clamp(26px, 4.2vw, 36px) !important; }
 #emJogo .ej-title h2 {
-  font-size: clamp(22px, 2.3vw, 32px) !important;
-  display: inline-flex;
+  font-size: clamp(24px, 2.5vw, 33px) !important;
+  display: flex !important;
   align-items: center;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 8px;
+  width: 100%;
+  margin: 0 0 4px !important;
+  font-synthesis: none !important;
+  -webkit-font-smoothing: antialiased;
 }
 #mestrePanel .ms-cabeca h1 { font-size: clamp(24px, 2.8vw, 32px) !important; }
 
@@ -708,21 +712,21 @@ body:is([data-tema-mesa=true],[data-tema=fantasia]) #criacao .trilhas-modo butto
 }
 
 /* ==========================================================================
-   12. Camada iOS Safari / Mobile Native (WebKit HIG + Dynamic Island + Liquid Glass)
-   - viewport-fit=cover habilita env(safe-area-inset-*) no iPhone 17 Pro.
-   - 100svh em modais/login garante que nada fique sob a barra expandida do Safari.
-   - overscroll-behavior-y: none evita rubber-band arrastando elementos fixos.
-   - font-size: 16px em inputs touch elimina o auto-zoom irreversível do iOS Safari.
+   12. Correções Reais de Hardware (iPhone 17 Pro / Safari iOS + Desktop)
+   - Fundo de MAR contínuo via ::before fixed (iOS ignora background-attachment:fixed).
+   - 1 único scroll nativo no celular (zero sub-scroll preso em Outras condições/Navios).
+   - Login z-index 950 + esconde fundo (zero "?" vazando) + rola limpo com teclado iOS.
+   - Hero enxuto (Sincronizado vira bolinha discreta + Rolagens/Versões compactos).
+   - Menu com cabeçalho fixo, sem botões órfãos, Sair/Backup de Nível alinhados.
+   - Navios: Escuna com moldura, padding seguro, textarea auto-altura, Tripulação alinhada.
    ========================================================================== */
 html {
   -webkit-tap-highlight-color: transparent;
   -webkit-text-size-adjust: 100%;
-  overscroll-behavior-y: none;
   scroll-padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
 }
 
 body {
-  overscroll-behavior-y: none;
   padding-left: env(safe-area-inset-left, 0px);
   padding-right: env(safe-area-inset-right, 0px);
 }
@@ -743,11 +747,176 @@ button, [role="button"], [role="tab"] {
   }
 }
 
+/* Zera vazamento de ícones "?" ou qualquer elemento da ficha por cima do Login */
+body.pirate-auth-locked > #pirateLogin:not([hidden]) {
+  z-index: 950 !important;
+}
+body.pirate-auth-locked > :not(#pirateLogin):not(dialog) {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* Corrige seta dupla (v / ^) nos accordions <details> em iOS Safari e Desktop */
+#emJogo.ej-fiel details > summary {
+  list-style: none !important;
+}
+#emJogo.ej-fiel details > summary::marker,
+#emJogo.ej-fiel details > summary::-webkit-details-marker {
+  display: none !important;
+  content: '' !important;
+}
+#emJogo.ej-fiel :is(.ej-fold, .ej-other-conditions, .ficha-arquivos-avancados) > summary::after {
+  content: '▾' !important;
+  border: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  transform: none !important;
+  font-size: 16px !important;
+  line-height: 1 !important;
+  color: #4a3118 !important;
+  margin-left: auto;
+}
+#emJogo.ej-fiel :is(.ej-fold, .ej-other-conditions, .ficha-arquivos-avancados)[open] > summary::after {
+  content: '▴' !important;
+  transform: none !important;
+}
+
+/* Hero mais enxuto: bolinha discreta de sync + Rolagens/Versões compactos na mesma linha */
+#emJogo.ej-fiel .ej-title {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 4px !important;
+}
+#emJogo.ej-fiel .ej-title .ej-rank {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  margin: 0 !important;
+}
+#emJogo.ej-fiel .ej-roll-entry {
+  display: inline-flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 6px !important;
+}
+#emJogo.ej-fiel .ej-roll-entry button[data-p4="rolagens"] {
+  padding: 4px 10px !important;
+  min-height: 32px !important;
+  font-size: 13px !important;
+  border-radius: 999px !important;
+}
+#emJogo.ej-fiel .ej-roll-entry .ej-sync {
+  font-size: 0 !important;
+  width: 9px !important;
+  height: 9px !important;
+  border-radius: 50% !important;
+  background: #1b8a5a !important;
+  display: inline-block !important;
+  margin-right: 6px !important;
+  vertical-align: middle !important;
+}
+#emJogo.ej-fiel .ej-roll-entry button[data-status="Só neste aparelho"] .ej-sync {
+  background: #b87c24 !important;
+}
+#emJogo.ej-fiel .ej-title > .ficha-conta,
+#emJogo.ej-fiel .ej-title > div:has(button) {
+  display: inline-flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+#emJogo.ej-fiel .ej-title button:not(.ej-level-icon):not(.mg-open):not([data-p4="rolagens"]) {
+  padding: 3px 9px !important;
+  min-height: 30px !important;
+  font-size: 12.5px !important;
+  border-radius: 5px !important;
+}
+
+/* Menu (Desktop & Mobile): grid limpo sem botões órfãos, Sair full-width, Backup de Nível integrado */
+body[data-tema-mesa=true] #fileActions.mobile-visible[aria-label=Menu][role=region] > :is(#toggleGuide, #toggleGlossary, #piratePasswordButton, #forjaLevelUpFallback, #pirateSignOut, #reset, #apagarFicha) {
+  grid-column: 1 / -1 !important;
+  width: 100% !important;
+  text-shadow: none !important;
+}
+body[data-tema-mesa=true] #fileActions.mobile-visible[aria-label=Menu][role=region] > #forjaLevelUpFallback {
+  background: #fae8c5 !important;
+  color: #352617 !important;
+  border: 1px solid #88663c !important;
+  min-height: 42px !important;
+  font-weight: 700 !important;
+}
+/* Toast de aviso fica ABAIXO da gaveta de Menu (z-index 87) */
+.app-update-feedback,
+#regrasAviso,
+#mestreAviso {
+  z-index: 75 !important;
+}
+
+/* Navios: Escuna/selecionado mantém moldura 9-slice, padding interno seguro, Descrição sem corte */
+body.naval-active #navalPanel .naval-type {
+  padding: 12px 10px 16px !important;
+  box-sizing: border-box !important;
+  line-height: 1.3 !important;
+}
+body.naval-active #navalPanel .naval-type[aria-pressed=true] {
+  border: 0 !important;
+  border-image: url('assets-uikit/panel-frame.png') 130 fill / 12px / 0 stretch !important;
+  background: linear-gradient(180deg, #165558, #0d3a3d) !important;
+  color: #fff4d6 !important;
+  box-shadow: inset 0 0 0 2px #d7b264 !important;
+}
+body.naval-active #navalPanel .naval-type[aria-pressed=true] small {
+  color: #e6f0ec !important;
+}
+body.naval-active #navalPanel textarea {
+  min-height: 112px !important;
+  line-height: 1.45 !important;
+  resize: vertical;
+}
+body.naval-active #navalPanel .naval-pill {
+  background: #e9d9b4 !important;
+  color: #164849 !important;
+  border: 1px solid #8c6b3e !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  padding: 4px 10px !important;
+  min-height: 0 !important;
+}
+
+/* ==========================================================================
+   MOBILE & IPHONE SAFARI (<= 900px)
+   ========================================================================== */
 @media (max-width: 900px) {
-  /* Scroll nativo no documento (WebKit HIG): permite que a barra inferior do Safari recolha
-     ao rolar e impede o conflito de gesto que arrastava o dock/barra em vez do conteúdo. */
-  html:has(body:not(.pirate-auth-locked)),
-  body:not(.pirate-auth-locked):is([data-tema-mesa=true],[data-tema=fantasia]) {
+  /* Fundo de MAR contínuo ponta a ponta atrás da Dynamic Island, teclado e barra Liquid Glass */
+  body:is([data-tema-mesa=true],[data-tema=fantasia])::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: #0f2b38 url('assets-gemini/H08-mar-horizonte-9x16.jpg') center / cover no-repeat;
+    pointer-events: none;
+  }
+  body[data-tema=fantasia]::before {
+    background: #0a1f25 url('assets-uikit/lote7/bg-fantasia-magia.png') center / cover no-repeat;
+  }
+  body:is([data-tema-mesa=true],[data-tema=fantasia]) {
+    background: #0f2b38 !important;
+    background-image: none !important;
+  }
+  body[data-tema=fantasia] {
+    background: #0a1f25 !important;
+    background-image: none !important;
+  }
+  body.pirate-auth-locked > section#pirateLogin:not([hidden]) {
+    background: transparent !important;
+  }
+
+  /* 1 ÚNICO scroll nativo no documento (exceto Login e Modo Ação) */
+  html,
+  body:not(.pirate-auth-locked):is([data-tema-mesa=true],[data-tema=fantasia]),
+  body.naval-active:not(.pirate-auth-locked):has(#navalPanel:not([hidden])),
+  body:not(.pirate-auth-locked):has(#mestrePanel:not([hidden])) {
     height: auto !important;
     min-height: 100dvh !important;
     overflow-y: auto !important;
@@ -755,22 +924,34 @@ button, [role="button"], [role="tab"] {
     -webkit-overflow-scrolling: touch;
   }
 
-  body.naval-active:not(.pirate-auth-locked):has(#navalPanel:not([hidden])),
-  body:not(.pirate-auth-locked):has(#mestrePanel:not([hidden])) {
-    height: auto !important;
-    min-height: 100dvh !important;
-    overflow-y: auto !important;
-  }
-
+  /* Desliga TODOS os sub-scrolls presos e headers gigantes na Ficha e Navios */
   body:not(.pirate-auth-locked) #personagemWorkspace,
+  body:not(.pirate-auth-locked) #emJogo.ej-fiel,
+  body:not(.pirate-auth-locked) #emJogo.ej-fiel .ej-body,
+  body:not(.pirate-auth-locked) #emJogo.ej-fiel .ej-layout,
+  body:not(.pirate-auth-locked) #emJogo.ej-fiel .ej-right,
+  body:not(.pirate-auth-locked) #emJogo.ej-fiel .ej-bottom,
   body:not(.pirate-auth-locked) #navalPanel,
-  body:not(.pirate-auth-locked) #mestrePanel {
+  body:not(.pirate-auth-locked) #navalPanel .naval-wrap,
+  body:not(.pirate-auth-locked) #navalPanel .naval-wrap > *,
+  body:not(.pirate-auth-locked) #mestrePanel,
+  body:not(.pirate-auth-locked) #mestrePanel .ms-roster {
     height: auto !important;
+    max-height: none !important;
     min-height: 0 !important;
     overflow: visible !important;
+    position: static !important;
   }
 
-  /* Barra superior fixa no topo com respiro da Dynamic Island */
+  /* Outras condições / Outras estatísticas em 1 coluna limpa no celular (sem espremer texto) */
+  #emJogo.ej-fiel .ej-bottom {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 8px !important;
+    margin-top: 10px !important;
+  }
+
+  /* Apenas a barra fina Personagem | Navios | Menu fica fixa no topo */
   body:is([data-tema-mesa=true],[data-tema=fantasia]) .pirata-fullscreen-toolbar {
     position: sticky !important;
     top: 0 !important;
@@ -778,62 +959,55 @@ button, [role="button"], [role="tab"] {
     padding-top: max(6px, env(safe-area-inset-top, 0px)) !important;
   }
 
-  /* Gaveta do Menu: cabe 100% dentro de 100svh (incluindo botão Sair) com scroll interno */
+  /* Gaveta do Menu: cabeçalho sticky + conteúdo recortado dentro da moldura */
   body[data-tema-mesa=true] .pirata-fullscreen-toolbar > #fileActions.mobile-visible[aria-label=Menu][role=region] {
-    max-height: calc(100svh - 76px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) !important;
-    padding-bottom: calc(24px + env(safe-area-inset-bottom, 12px)) !important;
+    top: calc(56px + env(safe-area-inset-top, 0px)) !important;
+    max-height: calc(100svh - 72px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) !important;
+    padding-top: 18px !important;
+    padding-bottom: calc(24px + env(safe-area-inset-bottom, 16px)) !important;
     overflow-y: auto !important;
     overscroll-behavior: contain !important;
   }
 
-  /* Hero mobile mais compacto: Versões inline ao lado de Rolagens + moldura visível em + Foto */
-  #emJogo .ej-title {
-    gap: 4px !important;
-  }
-  #emJogo .ej-avatar {
-    border: 2px solid #8a6435 !important;
-    border-image: url('assets-uikit/lote7/wanted-portrait-frame.png') 105 fill / 12px / 0 stretch !important;
-  }
-  #emJogo .ej-title > .ej-roll-entry,
-  #emJogo .ej-title > .ej-account {
-    display: inline-flex !important;
-    flex-wrap: wrap !important;
-    align-items: center !important;
-    gap: 6px !important;
-  }
-  #emJogo .ej-title > .ej-account button {
-    min-height: 36px !important;
-    padding: 4px 10px !important;
-    font-size: 13px !important;
-  }
-
-  /* Login: usa 100svh + safe-area para Novo jogador nunca sumir atrás da barra do Safari */
-  body.pirate-auth-locked,
+  /* Login com teclado iOS (IMG_5330): scroll livre dentro do overlay, sem cortar Senha/Entrar */
   body.pirate-auth-locked > section#pirateLogin:not([hidden]) {
-    height: 100dvh !important;
-    min-height: 100svh !important;
-    padding-top: max(12px, env(safe-area-inset-top, 0px)) !important;
-    padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px)) !important;
+    position: fixed !important;
+    inset: 0 !important;
+    height: 100% !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: safe center !important;
+    padding: max(16px, env(safe-area-inset-top, 12px)) 12px calc(24px + env(safe-area-inset-bottom, 16px)) !important;
   }
   body.pirate-auth-locked > #pirateLogin:not([hidden]) .pirate-login-card {
-    max-height: calc(100svh - 28px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) !important;
+    max-height: none !important;
+    overflow: visible !important;
+    margin: auto 0 !important;
+    flex: 0 0 auto !important;
   }
 
-  /* Ficha, Criação, Navios, Mestre e Ação: folga real para Home Indicator + barra flutuante Safari */
+  /* Botões de Tripulação em Navios com largura uniforme no mobile */
+  body.naval-active #navalPanel .naval-actions button,
+  body.naval-active #navalPanel .naval-crew-actions button {
+    width: 100% !important;
+  }
+
+  /* Folga generosa no rodapé para Home Indicator + barra flutuante do Safari */
   body #emJogo.ej-fiel {
-    padding-bottom: calc(64px + env(safe-area-inset-bottom, 20px)) !important;
-  }
-  #criacao .criacao-rodape {
-    padding-bottom: calc(16px + env(safe-area-inset-bottom, 16px)) !important;
-  }
-  #modoAcao .acao-rodape {
-    padding-bottom: calc(16px + env(safe-area-inset-bottom, 16px)) !important;
+    padding-bottom: calc(88px + env(safe-area-inset-bottom, 24px)) !important;
   }
   #navalPanel,
   #mestrePanel {
-    padding-bottom: calc(64px + env(safe-area-inset-bottom, 20px)) !important;
+    padding-bottom: calc(88px + env(safe-area-inset-bottom, 24px)) !important;
+  }
+  #criacao .criacao-rodape,
+  #modoAcao .acao-rodape {
+    padding-bottom: calc(18px + env(safe-area-inset-bottom, 16px)) !important;
   }
   body:is([data-tema-mesa=true],[data-tema=fantasia]) dialog[open]:not(#modoAcao) {
-    max-height: calc(100svh - 24px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) !important;
+    max-height: calc(100svh - 28px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) !important;
   }
 }

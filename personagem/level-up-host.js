@@ -55,7 +55,7 @@ globalThis.ForjaLevelUpHost=(function(){
  }
  function render(){const fin=document.getElementById('finalizeSheet');if(!fin)return;
   if(!button){button=document.createElement('button');button.id='forjaLevelUp';button.type='button';button.textContent='Level up';button.setAttribute('aria-haspopup','dialog');button.onclick=open;button.dataset.levelLocal='';fin.before(button);}
-  if(!fallbackBtn){fallbackBtn=document.createElement('button');fallbackBtn.id='forjaLevelUpFallback';fallbackBtn.type='button';fallbackBtn.textContent='Fallback Level Up';fallbackBtn.title='Salvar ou restaurar backup antes de um Level Up';fallbackBtn.setAttribute('aria-haspopup','dialog');fallbackBtn.onclick=openFallback;fin.before(fallbackBtn);}
+  if(!fallbackBtn){fallbackBtn=document.createElement('button');fallbackBtn.id='forjaLevelUpFallback';fallbackBtn.type='button';fallbackBtn.textContent='Backup de Nível';fallbackBtn.title='Salvar ou restaurar backup antes de um Level Up';fallbackBtn.setAttribute('aria-haspopup','dialog');fallbackBtn.onclick=openFallback;fin.before(fallbackBtn);}
   button.hidden=S.phase!=='play'||!globalThis.ForjaNivel?.local();
   fallbackBtn.hidden=S.phase!=='play';
  }
