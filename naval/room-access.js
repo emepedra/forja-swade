@@ -63,9 +63,34 @@ function mount(container,{client,status}){
   return group;
  }
  function password(perfil,name){
-  view.replaceChildren(node('h3',name,'room-access-heading'),node('p',perfil==='mestre'?'Digite a senha do mestre.':'Digite a senha deste perfil. Esqueceu? Fale com o mestre.','room-access-caption'));
+  view.replaceChildren(node('h3',name,'room-access-heading'),node('p',perfil==='mestre'?'Digite o PIN ou senha do mestre.':'Digite a senha deste perfil. Esqueceu? Fale com o mestre.','room-access-caption'));
   view.prepend(roles(perfil==='mestre'));
-  const f=node('form',null,'room-access-form'),inp=field(f,'Senha','password','current-password','room-entry-password');inp.required=true;inp.maxLength=128;submit(f,'Entrar');back(f);view.append(f);inp.focus();
+  const f=node('form',null,'room-access-form'),inp=field(f,'Senha / PIN','password','current-password','room-entry-password');
+  inp.required=true;inp.maxLength=128;
+  // Teclado PIN nativo no próprio site: evita abrir o teclado do iOS Safari e quebrar a tela.
+  let nativeKb=false;
+  const setPinMode=on=>{
+   nativeKb=!on;
+   inp.readOnly=on;
+   inp.setAttribute('inputmode',on?'none':'text');
+   pad.hidden=!on;
+   kbToggle.textContent=on?'Usar teclado do aparelho (letras)':'Usar teclado PIN do site';
+   if(!on)inp.focus();
+  };
+  const pad=node('div',null,'room-pin-pad');
+  pad.setAttribute('role','group');pad.setAttribute('aria-label','Teclado numérico PIN');
+  for(const k of ['1','2','3','4','5','6','7','8','9','Limpar','0','⌫']){
+   const b=button(k,()=>{
+    if(k==='Limpar')inp.value='';
+    else if(k==='⌫')inp.value=inp.value.slice(0,-1);
+    else if(inp.value.length<128)inp.value+=k;
+   },'room-pin-key'+(k==='Limpar'||k==='⌫'?' room-pin-aux':''));
+   pad.append(b);
+  }
+  const kbToggle=button('Usar teclado do aparelho (letras)',()=>setPinMode(nativeKb),'room-pin-toggle');
+  f.append(pad,kbToggle);
+  submit(f,'Entrar');back(f);view.append(f);
+  setPinMode(true);
   f.onsubmit=ev=>{ev.preventDefault();if(!inp.value)return;const value=inp.value;inp.value='';message('');begin(async()=>{const x=await client.login(perfil,value);if(!x.ok)message(errorText(x))})};
  }
  function create(){

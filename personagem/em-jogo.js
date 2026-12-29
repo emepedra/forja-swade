@@ -40,11 +40,12 @@ function metric(s,key){return s.metrics.find(([n])=>n===key)?.[1]||'—'}
 function headingMetric(s,k,title){const n=node('div',null,'ej-stat'),head=node('span',null,'ej-stat-title');head.append(mark(title),document.createTextNode(title));n.append(head,node('strong',metric(s,k)));return n}
 const resLabel={'Ferimentos atuais':'Ferimentos','Fadiga':'Fadiga','Benes atuais':'Benes','Pontos de Poder atuais':'Pontos de Poder'};
 function resourceCard(g,s){
- const [raw,value='—']=g.name.split(/:\s*/,2),title=resLabel[raw]||raw,power=raw==='Pontos de Poder atuais';
- let [num,max]=value.split(/\s*\/\s*/).map(Number);if(raw==='Benes atuais')max=Number(metric(s,'Benes por sessão'));
- const n=node('section',null,'ej-resource '+(power?'ej-pp':'')+(raw==='Ferimentos atuais'?' ej-wounds':'')),v=node('strong',Number.isFinite(num)?String(num)+(Number.isFinite(max)&&max>0?'/'+max:''):value);
+ const [raw,value='—']=g.name.split(/:\s*/,2),title=resLabel[raw]||raw,power=raw==='Pontos de Poder atuais',isBennies=raw==='Benes atuais';
+ let [num,max]=value.split(/\s*\/\s*/).map(Number);if(isBennies)max=NaN;
+ const n=node('section',null,'ej-resource '+(power?'ej-pp':'')+(raw==='Ferimentos atuais'?' ej-wounds':'')+(isBennies?' ej-bennies':'')),v=node('strong',Number.isFinite(num)?String(num)+(Number.isFinite(max)&&max>0?'/'+max:''):value);
  n.append(node('h3',title),v);
- if(!power&&Number.isInteger(max)&&max>0&&max<=8){const track=node('div',null,'ej-slots');track.setAttribute('aria-hidden','true');for(let i=0;i<max;i++)track.append(node('i',null,i<num?'filled':''));n.append(track)}
+ if(isBennies&&Number.isFinite(num)&&num>0){const track=node('div',null,'ej-slots');track.setAttribute('aria-hidden','true');const shown=Math.min(num,6);for(let i=0;i<shown;i++)track.append(node('i',null,'filled'));n.append(track)}
+ else if(!power&&Number.isInteger(max)&&max>0&&max<=8){const track=node('div',null,'ej-slots');track.setAttribute('aria-hidden','true');for(let i=0;i<max;i++)track.append(node('i',null,i<num?'filled':''));n.append(track)}
  const controls=node('div',null,'ej-resource-controls');for(const d of g.buttons)controls.append(nativeButton(d));n.append(controls);return n;
 }
 function flagsCard(list){const n=node('section',null,'ej-resource ej-shaken'),d=list.find(f=>f.t==='Abalado');n.append(node('h3','Abalado'));
