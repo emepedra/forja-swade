@@ -137,3 +137,19 @@ body.forja-em-jogo:not(.naval-active)>main#personagemWorkspace{
 /* Abalado: uma caixa so; a marca aparece quando ligado. */
 #emJogo.ej-fiel .ej-shaken-box{font-size:0;width:44px;height:44px;position:relative}
 #emJogo.ej-fiel .ej-shaken-box[aria-pressed=true]::after{content:"";position:absolute;left:15px;top:9px;width:9px;height:18px;border:solid currentColor;border-width:0 3px 3px 0;transform:rotate(45deg)}
+
+
+#emJogo.ej-fiel .ej-mini-list button.ej-row>.ej-trait-label{
+ white-space:nowrap;word-break:normal;overflow-wrap:normal;flex:none
+}
+#emJogo.ej-fiel button.ej-row>.ej-leader{min-width:0}
+@media(max-width:790px){
+ #emJogo.ej-fiel :is(.ej-attributes,.ej-skills) .ej-mini-list{grid-template-columns:minmax(0,1fr)}
+}
+@media(min-width:791px){
+ #emJogo.ej-fiel .ej-layout{grid-template-columns:minmax(200px,1fr) minmax(290px,1.3fr) minmax(0,2fr)}
+}
+@media(min-width:791px) and (max-width:1040px){
+ #emJogo.ej-fiel .ej-layout{grid-template-columns:minmax(210px,1fr) minmax(290px,1.3fr)}
+ #emJogo.ej-fiel .ej-layout>:nth-child(3){grid-column:1/-1}
+}

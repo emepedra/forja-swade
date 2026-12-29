@@ -214,7 +214,7 @@ body[data-tema-mesa=true] dialog:not(#modoAcao):not(.room-access-dialog):not(#me
  color:var(--mp-perigo);background:#fff1e1;border:1px solid #a66d63;border-radius:6px;padding:8px 10px;font-weight:600;
 }
 body[data-tema-mesa=true] dialog:not(#modoAcao):not(.room-access-dialog):not(#mestreJanela):not(.forja-level-up) [role=alert]:empty{display:none}
-body[data-tema-mesa=true] dialog:not(#modoAcao):not(.room-access-dialog):not(#mestreJanela):not(.forja-level-up) :is(.glossary-item,.campaign-rule-list,.ficha-linha,.ficha-escolha button){
+body[data-tema-mesa=true] dialog:not(#modoAcao,#mg):not(.room-access-dialog):not(#mestreJanela):not(.forja-level-up) :is(.glossary-item,.campaign-rule-list,.ficha-linha,.ficha-escolha button){
  background:#fbf0d8;border-color:#a78249;color:var(--mp-tinta);
 }
 body[data-tema-mesa=true] dialog:not(#modoAcao):not(.room-access-dialog):not(#mestreJanela):not(.forja-level-up) :is(input:not([type=checkbox]):not([type=radio]),textarea,select){
@@ -223,13 +223,13 @@ body[data-tema-mesa=true] dialog:not(#modoAcao):not(.room-access-dialog):not(#me
 body[data-tema-mesa=true] dialog:not(#modoAcao):not(.room-access-dialog):not(#mestreJanela):not(.forja-level-up) :is(input,textarea)::placeholder{
  color:#5c4a36;opacity:1;
 }
-body[data-tema-mesa=true] dialog:not(#modoAcao):not(.room-access-dialog):not(#mestreJanela):not(.forja-level-up) button{
+body[data-tema-mesa=true] dialog:not(#modoAcao,#mg):not(.room-access-dialog):not(#mestreJanela):not(.forja-level-up) button{
  color:#2e2213;background-color:#fef3d9;background-image:linear-gradient(#fff6e0,#ecd5a5);border:1px solid #76552b;border-radius:7px;font-weight:700;min-height:44px;padding:8px 14px;text-shadow:none;
 }
-body[data-tema-mesa=true] dialog:not(#modoAcao):not(.room-access-dialog):not(#mestreJanela):not(.forja-level-up) button.primary{
+body[data-tema-mesa=true] dialog:not(#modoAcao,#mg):not(.room-access-dialog):not(#mestreJanela):not(.forja-level-up) button.primary{
  background-color:var(--mp-mar);background-image:linear-gradient(#1b6062,#123e40);color:#fff5df;border:2px solid #153b3d;
 }
-body[data-tema-mesa=true] dialog:not(#modoAcao):not(.room-access-dialog):not(#mestreJanela):not(.forja-level-up) button:disabled{
+body[data-tema-mesa=true] dialog:not(#modoAcao,#mg):not(.room-access-dialog):not(#mestreJanela):not(.forja-level-up) button:disabled{
  opacity:1;background:#d9c7aa;color:#493b2b;border-color:#8a7152;cursor:not-allowed;
 }
 body[data-tema-mesa=true] dialog.ui-modal-blocked{
@@ -301,11 +301,11 @@ body dialog button.forja-apagar{color:#ffb7af;border-color:#b96d67;background:#4
  }
  body[data-tema-mesa=true][data-mobile-header=true] #criacao .criacao-passos{grid-area:passos;padding-block:3px;min-height:50px}
  body[data-tema-mesa=true][data-mobile-header=true] #criacao .criacao-topo{
-  grid-area:topo;min-height:30px;min-width:0;padding:3px 6px!important;border-right:1px solid #ba985d;
+  grid-area:topo;min-width:0;
   display:flex;align-items:center;justify-content:flex-start
  }
  body[data-tema-mesa=true][data-mobile-header=true] #criacao .criacao-saldo{
-  grid-area:saldo;min-width:0;padding:3px 7px!important;min-height:30px;display:flex;align-items:center;flex-wrap:wrap;gap:3px 8px
+  grid-area:saldo;min-width:0;display:flex;align-items:center;flex-wrap:wrap;gap:3px 8px
  }
  body[data-tema-mesa=true][data-mobile-header=true] #criacao .criacao-saldo>div{flex:1 1 100px;min-width:0;font-size:12px;line-height:1.2}
  body[data-tema-mesa=true][data-mobile-header=true] #criacao .criacao-saldo>div strong{font-size:15px}

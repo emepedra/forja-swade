@@ -163,3 +163,7 @@ T-UIKIT-NODE-20261228 e T-UIKIT-BROWSER-20261228 • Codex, 28/12/2026. 389/389 
 
 
 - T-F9-20261229 • 29/12/2026 • [Fase 9 — corte aprovado por Pedra, execução local por Codex e limites de validação](fase9-corte-legado-20261229.md).
+
+## 29/12/2026 • T-F10-BUILD, T-F10-NODE, T-F10-VIS e T-F10-GRADE
+
+[Auditoria visual da fase 10](fase10-fix-auditoria-visual-20261229.md) • Pedra via Agy, Codex no PC, base 06091bb. Candidato local com aceite visual pendente. Escopo, SHA256, procedimentos, falhas, reteste e limites no relatório.

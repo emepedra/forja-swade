@@ -259,7 +259,7 @@ function detailNaval(){
  return mobile?[make('div',{className:'trilhas-veu',onclick:close}),body]:body
 }
 function leftNaval(summaryOpen){
- const {make}=kit,b=ForjaRegras.budget(),mobile=mobileLayout(),summary=make('details',{className:'trilha-resumo',open:summaryOpen??!mobile},make('summary',{},make('strong',{textContent:S.name||'Personagem sem nome'}),make('small',{textContent:' · '+ranks[0]+' · '+b.attributes.left+' pontos de atributo'+(goalPaths().traits.size?' · '+goalPaths().traits.size+' requisitos de meta':'')})),make('div',{className:'trilha-resumo-personagem'},make('div',{className:'trilha-resumo-retrato'},window.ForjaNaval?.portrait?.()?make('img',{src:ForjaNaval.portrait(),alt:'Retrato do personagem'}):make('span',{textContent:(S.name||'?').trim().slice(0,1).toUpperCase()||'?',aria:{label:'Sem retrato'}})),make('div',{},make('h3',{textContent:S.name||'Personagem'}),make('p',{textContent:ranks[0]+' · '+(RACAS[S.race]?.name||'Humano')}))),sheet());
+ const {make}=kit,b=ForjaRegras.budget(),mobile=mobileLayout(),summary=make('details',{className:'trilha-resumo',data:mobile?{mobile:'true'}:{},open:summaryOpen??!mobile},make('summary',{},make('strong',{textContent:S.name||'Personagem sem nome'}),make('small',{textContent:' · '+ranks[0]+' · '+b.attributes.left+' pontos de atributo'+(goalPaths().traits.size?' · '+goalPaths().traits.size+' requisitos de meta':'')})),make('div',{className:'trilha-resumo-personagem'},make('div',{className:'trilha-resumo-retrato'},window.ForjaNaval?.portrait?.()?make('img',{src:ForjaNaval.portrait(),alt:'Retrato do personagem'}):make('span',{textContent:(S.name||'?').trim().slice(0,1).toUpperCase()||'?',aria:{label:'Sem retrato'}})),make('div',{},make('h3',{textContent:S.name||'Personagem'}),make('p',{textContent:ranks[0]+' · '+(RACAS[S.race]?.name||'Humano')}))),sheet());
  return make('aside',{className:'trilhas-lateral-naval'},make('h3',{textContent:'Vantagens'}),selectorGroup(),summary)
 }
 function applySearch(box,bar){
@@ -276,7 +276,8 @@ function applySearch(box,bar){
 }
 function draw(k){
  const held=!!document.querySelector('.trilhas')?.contains(document.activeElement);kit=k;goals();const {make}=kit,scroll=document.querySelector('.trilhas-painel')?.dataset.de===sel?document.querySelector('.trilhas-painel').scrollTop:0,side=document.querySelector('.trilhas-ficha')?.scrollTop||0;
- const summaryOpen=!mobileLayout()||!!document.querySelector('.trilha-resumo')?.open;const box=make('div',{className:'trilhas trilhas-naval-layout'}),search=make('input',{type:'search',value:text,placeholder:'Buscar vantagem ou requisito',aria:{label:'Buscar vantagem ou requisito'},data:{k:'busca-t'},oninput:e=>{text=e.target.value;applySearch(box,null)}});
+ const summaryOpen=mobileLayout()?document.querySelector('.trilha-resumo[data-mobile]')?.open:true;
+ const box=make('div',{className:'trilhas trilhas-naval-layout'}),search=make('input',{type:'search',value:text,placeholder:'Buscar vantagem ou requisito',aria:{label:'Buscar vantagem ou requisito'},data:{k:'busca-t'},oninput:e=>{text=e.target.value;applySearch(box,null)}});
  const previous=document.querySelector('.trilhas-quadro-naval');
  const offset=previous?.dataset.category===category?previous.scrollTop:0;
  const toggle=kit.button('estagio-atual','Só estágio atual',()=>{

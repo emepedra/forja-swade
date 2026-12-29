@@ -110,3 +110,7 @@ D-UIKIT-20261228 • Pedra via Agy, pedido de 28/12/2026. Aprovados kit pintado 
 
 
 - D-F9-20261229 • 29/12/2026 • [Fase 9 — corte aprovado por Pedra, execução local por Codex e limites de validação](fase9-corte-legado-20261229.md).
+
+## 29/12/2026 • D-F10-20261229
+
+[Auditoria visual da fase 10](fase10-fix-auditoria-visual-20261229.md) • Pedra via Agy, Codex no PC, base 06091bb. Candidato local com aceite visual pendente. Escopo, SHA256, procedimentos, falhas, reteste e limites no relatório.

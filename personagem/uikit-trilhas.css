@@ -39,3 +39,13 @@ body:not([data-tema=fantasia]) #criacao .trilhas-naval-layout .trilha-patamar>h4
  #criacao .trilhas-naval-layout .trilhas-lateral-naval{grid-template-columns:minmax(0,1fr) minmax(0,1.9fr) 45px 52px;gap:3px}
  #criacao .trilhas-lateral-naval .trilhas-busca .trilha-estagio{width:61px;min-width:0;font-size:12px;line-height:1.05;padding:1px;white-space:normal}
 }
+
+
+body #criacao .trilha-resumo-personagem>div:last-child{min-width:0}
+body #criacao .trilha-resumo-personagem h3{overflow-wrap:anywhere;white-space:normal}
+@media(max-width:800px){
+ body #criacao .trilhas-naval-layout .trilhas-lateral-naval{grid-template-columns:minmax(0,1fr) auto auto;gap:5px}
+ body #criacao .trilhas-lateral-naval .trilha-seletor{grid-column:1/-1;width:100%}
+ body #criacao .trilhas-lateral-naval .trilha-resumo:not([open]){grid-column:auto}
+ body #criacao .trilhas-lateral-naval .trilha-resumo>summary{position:static;width:auto;min-width:56px;box-sizing:border-box}
+}

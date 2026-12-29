@@ -114,7 +114,9 @@ function render(){
 
 // Mantem a etapa atual inteira na tela, mexendo so na rolagem do proprio stepper.
 function centrarEtapa(){
- requestAnimationFrame(()=>{const nav=part('passos'),b=nav.querySelector('[aria-current]');if(!b)return;const a=b.getBoundingClientRect(),o=nav.getBoundingClientRect();
+ requestAnimationFrame(()=>{const nav=part('passos'),b=nav.querySelector('[aria-current]');if(!b)return;
+  if(matchMedia('(max-width:720px)').matches){b.scrollIntoView({inline:'center',block:'nearest',behavior:'instant'});return}
+  const a=b.getBoundingClientRect(),o=nav.getBoundingClientRect();
   if(a.left<o.left+18||a.right>o.right-18)nav.scrollTo({left:nav.scrollLeft+a.left-o.left-(o.width-a.width)/2,behavior:'instant'})});
 }
 
@@ -151,7 +153,8 @@ function balance(id,b){
 function drawRace(){
  const name=make('input',{id:'criacaoNome',value:S.name,placeholder:'Ex.: Ana Bonny',maxLength:80,data:{k:'nome'},oninput:e=>{S.name=e.target.value;$('name').value=S.name;store()}});
  const concept=make('input',{id:'criacaoConceito',value:S.concept,placeholder:'Ex.: navegadora endividada',data:{k:'conceito'},oninput:e=>{S.concept=e.target.value;$('concept').value=S.concept;store()}});
- if(!raceSelection())return [ForjaNaval.portraitControl(),make('label',{htmlFor:'criacaoNome',textContent:'Nome do personagem'}),name,make('label',{htmlFor:'criacaoConceito',textContent:'Conceito, em poucas palavras (opcional)'}),concept];
+ if(!raceSelection())return [make('div',{className:'criacao-identidade'},ForjaNaval.portraitControl(),
+  make('div',{className:'criacao-campos'},make('label',{htmlFor:'criacaoNome',textContent:'Nome do personagem'}),name,make('label',{htmlFor:'criacaoConceito',textContent:'Conceito, em poucas palavras (opcional)'}),concept))];
  const pick=(race,heritage='human',reset=false)=>{
   const id=S.characterId,enemy=race==='rakashan'?S.enemyRace||'':'';
   if(changeRace(race,heritage,enemy,reset)){S.characterId=id;raceError=null}else raceError={race,heritage,text:lines(raceWhy||[])};

@@ -16,20 +16,20 @@ body:is([data-tema-mesa=true],[data-tema=fantasia]) :is(dialog,#guideDrawer,.gui
   & :is(h1,h2,h3,h4,legend){font-family:'Cinzel',Georgia,serif;color:#432913}
   /* O tema antigo encadeia exclusões por ID em :not(). */
   & :is(input:not([type=checkbox],[type=radio],[type=range],[type=color]),textarea,select){
-    background-color:#faf2df!important;color:#2a1b0e!important;border:1px solid #8b693c!important;
+    background-color:#faf2df!important;color:#2a1b0e!important;border:0!important;box-shadow:inset 0 0 0 1.5px #70482073;
     min-width:0;max-width:100%;font-family:inherit;accent-color:#125456
   }
   & option{background:#faf2df;color:#2a1b0e}
   & ::placeholder{color:#68533f;opacity:1}
-  & button:enabled:not(.primary,.ms-main,#navalDialogOK,.active,[aria-pressed=true],[aria-selected=true],[aria-current=step]){
+  & button:enabled:where(:not(#mg button)):not(.primary,.ms-main,#navalDialogOK,.active,[aria-pressed=true],[aria-selected=true],[aria-current=step]){
     background:transparent url('assets-uikit/btn-parchment.png') center/100% 100% no-repeat!important;
     border-color:transparent;color:#2a1b0e!important;text-shadow:none;box-shadow:none
   }
-  & button:enabled:is(.primary,.ms-main,:where(#navalDialogOK),.active,[aria-pressed=true],[aria-selected=true],[aria-current=step]){
+  & button:enabled:where(:not(#mg button)):is(.primary,.ms-main,:where(#navalDialogOK),.active,[aria-pressed=true],[aria-selected=true],[aria-current=step]){
     background:#125456!important;color:#fff6df!important;border:2px solid var(--kit-accent)!important;text-shadow:none;
     & :is(strong,small,span){color:inherit}
   }
-  & button:enabled:hover{outline:2px solid #986526;outline-offset:-3px}
+  & button:enabled:where(:not(#mg button)):hover{outline:2px solid #986526;outline-offset:-3px}
   & :focus-visible{outline:3px solid #125456;outline-offset:2px}
 }
 body:is([data-tema-mesa=true],[data-tema=fantasia]) dialog::backdrop{background:rgba(12,18,22,.72)!important}
@@ -71,4 +71,21 @@ body:is([data-tema-mesa=true],[data-tema=fantasia]) :is(dialog,#guideDrawer,.gui
 }
 @media(prefers-reduced-motion:no-preference){
   body:is([data-tema-mesa=true],[data-tema=fantasia]) :is(#glossaryList,#catalogList,#raceCards,#guidePanel){scroll-behavior:smooth}
+}
+
+
+body[data-tema-mesa=true] :is(footer,.foot){display:none!important}
+body #guideShell:has(#guideDrawer:not([hidden])){
+ position:fixed;inset:56px 16px auto;max-height:calc(100dvh - 80px);overflow-y:auto;
+ z-index:65;box-shadow:0 16px 36px rgba(10,6,2,.45)
+}
+body #glossaryDialog #glossaryTitle{font-family:Cinzel,serif;text-transform:uppercase}
+body #glossaryDialog :is(#glossarySearch,#glossaryCategory,#glossaryList .glossary-item){
+ border:0!important;border-radius:0!important;box-shadow:inset 0 0 0 1.5px #70482073!important;
+ background-color:#faf2df;min-width:0
+}
+body #glossaryDialog #glossarySearch:focus{outline:2px solid #80572d!important;outline-offset:-3px}
+@media(max-width:640px){
+ body #glossaryDialog .glossary-controls{display:grid;grid-template-columns:minmax(0,1fr)}
+ body #glossaryDialog .glossary-controls>*{width:100%;box-sizing:border-box;grid-column:1/-1}
 }

@@ -43,7 +43,7 @@ body.naval-active #navalPanel .naval-stack .naval-overview .naval-structure{grid
 @media(max-width:650px){
   #navalPanel .naval-summary{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:6px;text-align:left}
   #navalPanel .naval-summary div:nth-child(odd){border:0}
-  #navalPanel .naval-summary div:last-child{grid-column:1/-1;display:flex;align-items:baseline;gap:8px}
+  #navalPanel .naval-summary div:last-child{grid-column:1/-1;display:block}
 }
 body.naval-active[data-tema-mesa=true]:not([data-tema=fantasia]) #navalPanel:not([hidden]){
   background:#c9a775 url('assets-uikit/bg-conves-solar-cordas.png') center/cover;
@@ -156,3 +156,15 @@ body.criando #personagemWorkspace{display:block!important}body.criando #personag
 body.criando header #exportFG,body.forja-em-jogo header #exportFG{display:none!important}
 
 .forja-portrait-control{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;margin-bottom:1rem}.forja-portrait-avatar{width:76px;height:76px;flex:none;display:grid;place-items:center;border:1px solid currentColor;border-radius:50%;overflow:hidden;font-weight:bold;font-size:1.7rem}.forja-portrait-avatar img{width:100%;height:100%;object-fit:cover}.forja-portrait-button{min-height:44px}.forja-portrait-status{margin:0;font-size:.85rem;overflow-wrap:anywhere;max-width:100%}
+
+
+body.naval-active #navalPanel :is(input:not([type=checkbox],[type=radio],[type=file]),textarea,select){
+ background:rgba(250,242,223,.92)!important;color:#39210d;border:0!important;
+ box-shadow:inset 0 0 0 1.5px rgba(110,74,38,.45)
+}
+body.naval-active #navalPanel button{
+ border:0!important;border-radius:0;box-shadow:inset 0 0 0 1.5px rgba(110,74,38,.45),inset 0 2px 5px #58330929
+}
+body.naval-active #navalPanel .naval-type-grid button.naval-type:not([aria-pressed=true]){
+ background:transparent url(assets-uikit/btn-parchment.png) center/100% 100% no-repeat;color:#39210d
+}

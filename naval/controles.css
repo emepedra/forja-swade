@@ -608,9 +608,9 @@ body[data-tema-mesa=true] dialog:not(#modoAcao):not(.room-access-dialog) :is(h1,
 body[data-tema-mesa=true] dialog:not(#modoAcao):not(.room-access-dialog) :is(.dialog-top,.catalog-top){background:#f4e5c7 url('assets-gemini/skin-papel-granulado.jpg') 0 0/313px 310px repeat;border-bottom:1px solid #a78249;color:var(--mp-tinta)}
 body[data-tema-mesa=true] dialog:not(#modoAcao):not(.room-access-dialog) :is(input:not([type=checkbox]):not([type=radio]),select,textarea){background-color:#fff8e8;color:var(--mp-tinta);min-height:44px;border:1px solid #76552b}
 body[data-tema-mesa=true] dialog:not(#modoAcao):not(.room-access-dialog) :is(input,textarea)::placeholder{color:#5c4a36;opacity:1}
-body[data-tema-mesa=true] dialog:not(#modoAcao):not(.room-access-dialog) button:not(.primary):not(.ms-main):not(#navalDialogOK){background:#f7e9c9;color:#332416;border-color:#88643b;opacity:1;min-height:44px;text-shadow:none}
+body[data-tema-mesa=true] dialog:not(#modoAcao,#mg):not(.room-access-dialog) button:not(.primary):not(.ms-main):not(#navalDialogOK){background:#f7e9c9;color:#332416;border-color:#88643b;opacity:1;min-height:44px;text-shadow:none}
 body[data-tema-mesa=true] dialog:not(#modoAcao):not(.room-access-dialog) :is(button.primary,button.ms-main,#navalDialogOK){background:var(--mp-mar);color:#fff5df;border-color:#94723e;opacity:1;min-height:44px;text-shadow:none}
-body[data-tema-mesa=true] dialog:not(#modoAcao):not(.room-access-dialog) button:disabled{background:#d9c7aa!important;color:#493b2b!important;border-color:#8a7152!important;opacity:1!important}
+body[data-tema-mesa=true] dialog:not(#modoAcao,#mg):not(.room-access-dialog) button:disabled{background:#d9c7aa!important;color:#493b2b!important;border-color:#8a7152!important;opacity:1!important}
 body[data-tema-mesa=true] dialog:not(#modoAcao):not(.room-access-dialog) :focus-visible{outline:3px solid #0b5356!important;outline-offset:2px}
 body[data-tema-mesa=true] dialog:not(#modoAcao):not(.room-access-dialog) :is([role=alert]:not(:empty),[data-modal-feedback]){color:#7b231d;background:#fff1df;border:1px solid #9a5f50;border-radius:6px;padding:8px 10px;font-weight:600}
 body[data-tema-mesa=true] dialog:not(#modoAcao):not(.room-access-dialog) [data-modal-feedback]{font-size:13px;margin:8px 0 0}

@@ -475,3 +475,13 @@ body:not([data-tema=fantasia]) #mestrePanel{
  #mestrePanel .ms-libera small{display:none}
  #mestrePanel .ms-settings{overflow:auto}
 }
+
+
+body.naval-active #navalPanel .naval-hero .naval-photo:not(.naval-avatar){
+ border:0!important;border-radius:0;box-shadow:0 3px 10px #28140666
+}
+body.naval-active #navalPanel .naval-hero .naval-photo:not(.naval-avatar)::after{
+ content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+ border:12px solid transparent;border-image:url(assets-uikit/panel-frame.png) 130 stretch
+}
+body.naval-active #navalPanel .naval-hero .naval-photo:not(.naval-avatar)>span{display:none}

@@ -48,7 +48,7 @@ body:has(#mg[open]){overflow:hidden}
 #mg .mg-go,#mg button[aria-pressed=true]{background:#124c51 url(assets-uikit/tab-teal-caret.png) center/100% 100%;color:#fff2ce;text-shadow:0 1px 2px #000}
 #mg button:disabled{opacity:.58;cursor:default}
 #mg .mg-alert{color:#822c19}
-#mg .mg-board{width:min(100%,max(260px,100dvh - 320px));aspect-ratio:1;flex:none;margin:auto;position:relative;overflow:hidden;background:#e6cd95;display:grid;grid-template-columns:repeat(13,1fr);grid-template-rows:repeat(13,1fr);outline:2px solid #69442a;box-shadow:0 3px 9px #49250655}
+#mg .mg-board{width:min(100%,max(260px,100dvh - 320px));aspect-ratio:1;flex:none;margin:auto;position:relative;overflow:hidden;background:#e6cd95;display:grid;grid-template-columns:repeat(var(--mg-cols,13),minmax(0,1fr));grid-template-rows:repeat(var(--mg-cols,13),minmax(0,1fr));outline:2px solid #69442a;box-shadow:0 3px 9px #49250655}
 #mg .mg-board img{position:absolute;opacity:.54;max-width:none;pointer-events:none}
 #mg .mg-cell{position:relative;min-width:0;min-height:0;padding:0;background:transparent;border-radius:0;border:1px solid #533d231e;color:#183539;opacity:1;font-size:clamp(14px,4vw,22px);touch-action:manipulation}
 #mg .reach{background:#00647299}
@@ -62,6 +62,28 @@ body:has(#mg[open]){overflow:hidden}
  #mg[open]{display:grid;width:100vw;grid-template-columns:min(48vw,90dvh) 1fr;align-content:center;gap:3px}
  #mg .mg-board{grid-column:1;grid-row:1/8;width:95%}
  #mg button:not(.mg-cell){min-height:34px;font-size:12px}
+}
+
+
+#mg[open] .mg-board{
+ container-type:inline-size;
+}
+#mg[open] .mg-board button.mg-cell{
+ min-width:0!important;min-height:0!important;width:100%;height:100%;box-sizing:border-box;
+ padding:0!important;line-height:1;font-size:min(5cqw,22px);background-image:none!important;
+}
+#mg[open] :is(.mg-head,.mg-bar) button:not(.swade-ajuda),#mg[open] button.mg-go{
+ background:transparent url(assets-uikit/btn-parchment.png) center/100% 100% no-repeat!important;
+ color:#39210d!important;text-shadow:none;border:0!important;border-radius:0;min-width:0;
+}
+#mg[open] button[aria-pressed=true]{box-shadow:inset 0 -4px #854115}
+#mg[open] button:disabled:not(.mg-cell){opacity:.55}
+#mg[open] button:focus:not(:focus-visible){outline:none!important}
+#mg[open] button:focus-visible{outline:3px solid #744119;outline-offset:-3px}
+#mg[open] .mg-bar{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px}
+#mg[open] .mg-bar .swade-par{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px;min-width:0}
+@media(max-width:720px){
+ #mg[open] .mg-board{width:min(100%,42dvh);aspect-ratio:1/1;margin-inline:auto}
 }
 
 /* FORJA NAVAL - isolated styles */
@@ -109,7 +131,7 @@ body.naval-active #navalPanel .naval-stack .naval-overview .naval-structure{grid
 @media(max-width:650px){
   #navalPanel .naval-summary{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:6px;text-align:left}
   #navalPanel .naval-summary div:nth-child(odd){border:0}
-  #navalPanel .naval-summary div:last-child{grid-column:1/-1;display:flex;align-items:baseline;gap:8px}
+  #navalPanel .naval-summary div:last-child{grid-column:1/-1;display:block}
 }
 body.naval-active[data-tema-mesa=true]:not([data-tema=fantasia]) #navalPanel:not([hidden]){
   background:#c9a775 url('assets-uikit/bg-conves-solar-cordas.png') center/cover;
@@ -222,6 +244,18 @@ body.criando #personagemWorkspace{display:block!important}body.criando #personag
 body.criando header #exportFG,body.forja-em-jogo header #exportFG{display:none!important}
 
 .forja-portrait-control{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;margin-bottom:1rem}.forja-portrait-avatar{width:76px;height:76px;flex:none;display:grid;place-items:center;border:1px solid currentColor;border-radius:50%;overflow:hidden;font-weight:bold;font-size:1.7rem}.forja-portrait-avatar img{width:100%;height:100%;object-fit:cover}.forja-portrait-button{min-height:44px}.forja-portrait-status{margin:0;font-size:.85rem;overflow-wrap:anywhere;max-width:100%}
+
+
+body.naval-active #navalPanel :is(input:not([type=checkbox],[type=radio],[type=file]),textarea,select){
+ background:rgba(250,242,223,.92)!important;color:#39210d;border:0!important;
+ box-shadow:inset 0 0 0 1.5px rgba(110,74,38,.45)
+}
+body.naval-active #navalPanel button{
+ border:0!important;border-radius:0;box-shadow:inset 0 0 0 1.5px rgba(110,74,38,.45),inset 0 2px 5px #58330929
+}
+body.naval-active #navalPanel .naval-type-grid button.naval-type:not([aria-pressed=true]){
+ background:transparent url(assets-uikit/btn-parchment.png) center/100% 100% no-repeat;color:#39210d
+}
 
 /* Profile gate, independent of application theme and form internals. */
 .room-access-gate{display:grid;gap:12px;width:100%;min-width:0;text-align:left}
@@ -816,6 +850,16 @@ body:not([data-tema=fantasia]) #mestrePanel{
  #mestrePanel .ms-libera small{display:none}
  #mestrePanel .ms-settings{overflow:auto}
 }
+
+
+body.naval-active #navalPanel .naval-hero .naval-photo:not(.naval-avatar){
+ border:0!important;border-radius:0;box-shadow:0 3px 10px #28140666
+}
+body.naval-active #navalPanel .naval-hero .naval-photo:not(.naval-avatar)::after{
+ content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+ border:12px solid transparent;border-image:url(assets-uikit/panel-frame.png) 130 stretch
+}
+body.naval-active #navalPanel .naval-hero .naval-photo:not(.naval-avatar)>span{display:none}
 
 /* MESA PIRATA - ensaio de assets Gemini: tema Criacao/Trilhas/Level Up, somente CSS; imagens recortadas por background-position. */
 #criacao,.forja-level-up{--ink:#34271a;--muted:#5b4835;--gold:#15565a;--line:#a4804d;--panel:#f2dfb8;--bg:#f7e7c7;--green:#27663e;--red:#9b3127;color:var(--ink);color-scheme:light}
@@ -1450,7 +1494,7 @@ body[data-tema-mesa=true] dialog:not(#modoAcao):not(.room-access-dialog):not(#me
  color:var(--mp-perigo);background:#fff1e1;border:1px solid #a66d63;border-radius:6px;padding:8px 10px;font-weight:600;
 }
 body[data-tema-mesa=true] dialog:not(#modoAcao):not(.room-access-dialog):not(#mestreJanela):not(.forja-level-up) [role=alert]:empty{display:none}
-body[data-tema-mesa=true] dialog:not(#modoAcao):not(.room-access-dialog):not(#mestreJanela):not(.forja-level-up) :is(.glossary-item,.campaign-rule-list,.ficha-linha,.ficha-escolha button){
+body[data-tema-mesa=true] dialog:not(#modoAcao,#mg):not(.room-access-dialog):not(#mestreJanela):not(.forja-level-up) :is(.glossary-item,.campaign-rule-list,.ficha-linha,.ficha-escolha button){
  background:#fbf0d8;border-color:#a78249;color:var(--mp-tinta);
 }
 body[data-tema-mesa=true] dialog:not(#modoAcao):not(.room-access-dialog):not(#mestreJanela):not(.forja-level-up) :is(input:not([type=checkbox]):not([type=radio]),textarea,select){
@@ -1459,13 +1503,13 @@ body[data-tema-mesa=true] dialog:not(#modoAcao):not(.room-access-dialog):not(#me
 body[data-tema-mesa=true] dialog:not(#modoAcao):not(.room-access-dialog):not(#mestreJanela):not(.forja-level-up) :is(input,textarea)::placeholder{
  color:#5c4a36;opacity:1;
 }
-body[data-tema-mesa=true] dialog:not(#modoAcao):not(.room-access-dialog):not(#mestreJanela):not(.forja-level-up) button{
+body[data-tema-mesa=true] dialog:not(#modoAcao,#mg):not(.room-access-dialog):not(#mestreJanela):not(.forja-level-up) button{
  color:#2e2213;background-color:#fef3d9;background-image:linear-gradient(#fff6e0,#ecd5a5);border:1px solid #76552b;border-radius:7px;font-weight:700;min-height:44px;padding:8px 14px;text-shadow:none;
 }
-body[data-tema-mesa=true] dialog:not(#modoAcao):not(.room-access-dialog):not(#mestreJanela):not(.forja-level-up) button.primary{
+body[data-tema-mesa=true] dialog:not(#modoAcao,#mg):not(.room-access-dialog):not(#mestreJanela):not(.forja-level-up) button.primary{
  background-color:var(--mp-mar);background-image:linear-gradient(#1b6062,#123e40);color:#fff5df;border:2px solid #153b3d;
 }
-body[data-tema-mesa=true] dialog:not(#modoAcao):not(.room-access-dialog):not(#mestreJanela):not(.forja-level-up) button:disabled{
+body[data-tema-mesa=true] dialog:not(#modoAcao,#mg):not(.room-access-dialog):not(#mestreJanela):not(.forja-level-up) button:disabled{
  opacity:1;background:#d9c7aa;color:#493b2b;border-color:#8a7152;cursor:not-allowed;
 }
 body[data-tema-mesa=true] dialog.ui-modal-blocked{
@@ -1537,11 +1581,11 @@ body dialog button.forja-apagar{color:#ffb7af;border-color:#b96d67;background:#4
  }
  body[data-tema-mesa=true][data-mobile-header=true] #criacao .criacao-passos{grid-area:passos;padding-block:3px;min-height:50px}
  body[data-tema-mesa=true][data-mobile-header=true] #criacao .criacao-topo{
-  grid-area:topo;min-height:30px;min-width:0;padding:3px 6px!important;border-right:1px solid #ba985d;
+  grid-area:topo;min-width:0;
   display:flex;align-items:center;justify-content:flex-start
  }
  body[data-tema-mesa=true][data-mobile-header=true] #criacao .criacao-saldo{
-  grid-area:saldo;min-width:0;padding:3px 7px!important;min-height:30px;display:flex;align-items:center;flex-wrap:wrap;gap:3px 8px
+  grid-area:saldo;min-width:0;display:flex;align-items:center;flex-wrap:wrap;gap:3px 8px
  }
  body[data-tema-mesa=true][data-mobile-header=true] #criacao .criacao-saldo>div{flex:1 1 100px;min-width:0;font-size:12px;line-height:1.2}
  body[data-tema-mesa=true][data-mobile-header=true] #criacao .criacao-saldo>div strong{font-size:15px}
@@ -2326,9 +2370,9 @@ body[data-tema-mesa=true] dialog:not(#modoAcao):not(.room-access-dialog) :is(h1,
 body[data-tema-mesa=true] dialog:not(#modoAcao):not(.room-access-dialog) :is(.dialog-top,.catalog-top){background:#f4e5c7 url('assets-gemini/skin-papel-granulado.jpg') 0 0/313px 310px repeat;border-bottom:1px solid #a78249;color:var(--mp-tinta)}
 body[data-tema-mesa=true] dialog:not(#modoAcao):not(.room-access-dialog) :is(input:not([type=checkbox]):not([type=radio]),select,textarea){background-color:#fff8e8;color:var(--mp-tinta);min-height:44px;border:1px solid #76552b}
 body[data-tema-mesa=true] dialog:not(#modoAcao):not(.room-access-dialog) :is(input,textarea)::placeholder{color:#5c4a36;opacity:1}
-body[data-tema-mesa=true] dialog:not(#modoAcao):not(.room-access-dialog) button:not(.primary):not(.ms-main):not(#navalDialogOK){background:#f7e9c9;color:#332416;border-color:#88643b;opacity:1;min-height:44px;text-shadow:none}
+body[data-tema-mesa=true] dialog:not(#modoAcao,#mg):not(.room-access-dialog) button:not(.primary):not(.ms-main):not(#navalDialogOK){background:#f7e9c9;color:#332416;border-color:#88643b;opacity:1;min-height:44px;text-shadow:none}
 body[data-tema-mesa=true] dialog:not(#modoAcao):not(.room-access-dialog) :is(button.primary,button.ms-main,#navalDialogOK){background:var(--mp-mar);color:#fff5df;border-color:#94723e;opacity:1;min-height:44px;text-shadow:none}
-body[data-tema-mesa=true] dialog:not(#modoAcao):not(.room-access-dialog) button:disabled{background:#d9c7aa!important;color:#493b2b!important;border-color:#8a7152!important;opacity:1!important}
+body[data-tema-mesa=true] dialog:not(#modoAcao,#mg):not(.room-access-dialog) button:disabled{background:#d9c7aa!important;color:#493b2b!important;border-color:#8a7152!important;opacity:1!important}
 body[data-tema-mesa=true] dialog:not(#modoAcao):not(.room-access-dialog) :focus-visible{outline:3px solid #0b5356!important;outline-offset:2px}
 body[data-tema-mesa=true] dialog:not(#modoAcao):not(.room-access-dialog) :is([role=alert]:not(:empty),[data-modal-feedback]){color:#7b231d;background:#fff1df;border:1px solid #9a5f50;border-radius:6px;padding:8px 10px;font-weight:600}
 body[data-tema-mesa=true] dialog:not(#modoAcao):not(.room-access-dialog) [data-modal-feedback]{font-size:13px;margin:8px 0 0}
@@ -2493,6 +2537,22 @@ body.forja-em-jogo:not(.naval-active)>main#personagemWorkspace{
 /* Abalado: uma caixa so; a marca aparece quando ligado. */
 #emJogo.ej-fiel .ej-shaken-box{font-size:0;width:44px;height:44px;position:relative}
 #emJogo.ej-fiel .ej-shaken-box[aria-pressed=true]::after{content:"";position:absolute;left:15px;top:9px;width:9px;height:18px;border:solid currentColor;border-width:0 3px 3px 0;transform:rotate(45deg)}
+
+
+#emJogo.ej-fiel .ej-mini-list button.ej-row>.ej-trait-label{
+ white-space:nowrap;word-break:normal;overflow-wrap:normal;flex:none
+}
+#emJogo.ej-fiel button.ej-row>.ej-leader{min-width:0}
+@media(max-width:790px){
+ #emJogo.ej-fiel :is(.ej-attributes,.ej-skills) .ej-mini-list{grid-template-columns:minmax(0,1fr)}
+}
+@media(min-width:791px){
+ #emJogo.ej-fiel .ej-layout{grid-template-columns:minmax(200px,1fr) minmax(290px,1.3fr) minmax(0,2fr)}
+}
+@media(min-width:791px) and (max-width:1040px){
+ #emJogo.ej-fiel .ej-layout{grid-template-columns:minmax(210px,1fr) minmax(290px,1.3fr)}
+ #emJogo.ej-fiel .ej-layout>:nth-child(3){grid-column:1/-1}
+}
 
 #emJogo .ej-title h2.ej-level-ready {
   text-shadow: 0 0 3px #ffdf8b, 0 0 10px #cf8b10aa;
@@ -2958,6 +3018,15 @@ body[data-tema-mesa=true]:not([data-tema=fantasia]) #emJogo.ej-fiel :is(.ej-flag
   #emJogo.ej-fiel .ej-hero{max-height:38dvh;overflow:auto}
 }
 
+
+body #emJogo.ej-fiel :is(.mg-open,.ej-roll-status,.ej-resource,.ej-resource button){
+ border:0!important;border-radius:0;box-shadow:inset 0 0 0 1.5px #70482070,inset 0 2px 4px #67370728
+}
+body #emJogo.ej-fiel :is(.mg-open,.ej-resource-controls button){
+ background:transparent url(assets-uikit/btn-parchment.png) center/100% 100% no-repeat;color:#39210d
+}
+body #emJogo.ej-fiel .ej-shaken h3{font-size:12px;letter-spacing:0}
+
 /* A área útil desconta as barras do próprio app. Nas etapas comuns, o
    controlador guarda e restaura a posição da lista em .criacao-corpo. */
 body.criando:not(.naval-active){height:100dvh;overflow:hidden}
@@ -3100,6 +3169,37 @@ body:not([data-tema=fantasia]) #criacao .trilhas-lateral-naval .trilha-resumo[op
 
 #criacao button.forja-portrait-avatar{width:76px;height:76px;padding:0;border-radius:50%;font-size:16px;cursor:pointer}
 
+
+body[data-tema-mesa=true] .regras-error,
+body #criacao :is(.criacao-recusa,.criacao-motivo):not(:empty){
+ background:#f6ecd6!important;color:#5c1a12!important;border:0!important;
+ box-shadow:inset 0 0 0 1.5px rgba(138,43,35,.55),0 3px 10px rgba(0,0,0,.22);
+ padding:10px 18px;box-sizing:border-box
+}
+body[data-tema-mesa=true] #criacao .criacao-topo,body[data-tema-mesa=true] #criacao .criacao-saldo{
+ min-height:44px;padding:10px 26px!important;line-height:1.35;box-sizing:border-box;height:auto
+}
+body #criacao .criacao-passos{padding-inline:16px!important}
+body #criacao .criacao-largura :is(h2,h3){background:transparent;border-image:none}
+body #criacao :is(.criacao-cartao,.criacao-busca input){
+ border:0;box-shadow:inset 0 0 0 1.5px #70482070
+}
+body #criacao .criacao-cartao:not([hidden]){display:flex;flex-direction:column;justify-content:space-between}
+#criacao .criacao-identidade{display:grid;grid-template-columns:160px minmax(0,1fr);gap:20px;align-items:start}
+#criacao .criacao-identidade .forja-portrait-control{
+ width:100%;max-width:160px;min-height:0;height:auto;display:grid;justify-items:center;margin:0 auto;
+ background:none;border:0;box-shadow:none;padding:0
+}
+#criacao .criacao-identidade .forja-portrait-avatar{width:112px;height:112px}
+#criacao .criacao-campos{display:grid;gap:8px;min-width:0}
+@media(max-width:720px){
+ body[data-tema-mesa=true] #criacao .criacao-topo,body[data-tema-mesa=true] #criacao .criacao-saldo{
+  height:auto;min-height:40px;padding:10px 20px!important;flex-wrap:wrap;white-space:normal
+ }
+ body #criacao :is(.criacao-topo,.criacao-saldo) span{white-space:normal}
+ #criacao .criacao-identidade{grid-template-columns:minmax(0,1fr);gap:10px}
+}
+
 #criacao .trilhas-naval-layout [hidden]{display:none!important}
 #criacao .trilhas-naval-layout .trilhas-busca{display:flex;gap:4px;align-items:center}
 #criacao .trilhas-busca input{flex:1;min-width:0}
@@ -3142,6 +3242,16 @@ body:not([data-tema=fantasia]) #criacao .trilhas-naval-layout .trilha-patamar>h4
  #criacao .trilhas-lateral-naval .trilhas-busca .trilha-estagio{width:61px;min-width:0;font-size:12px;line-height:1.05;padding:1px;white-space:normal}
 }
 
+
+body #criacao .trilha-resumo-personagem>div:last-child{min-width:0}
+body #criacao .trilha-resumo-personagem h3{overflow-wrap:anywhere;white-space:normal}
+@media(max-width:800px){
+ body #criacao .trilhas-naval-layout .trilhas-lateral-naval{grid-template-columns:minmax(0,1fr) auto auto;gap:5px}
+ body #criacao .trilhas-lateral-naval .trilha-seletor{grid-column:1/-1;width:100%}
+ body #criacao .trilhas-lateral-naval .trilha-resumo:not([open]){grid-column:auto}
+ body #criacao .trilhas-lateral-naval .trilha-resumo>summary{position:static;width:auto;min-width:56px;box-sizing:border-box}
+}
+
 /* Lote 6. A moldura ocupa a borda e o preenchimento, sem alterar as grades. */
 body[data-tema=fantasia] #mestrePanel,
 body.naval-active[data-tema=fantasia] #navalPanel {
@@ -3169,7 +3279,7 @@ body.naval-active[data-tema=fantasia] #navalPanel .naval-wrap>:is(.naval-summary
 body.naval-active[data-tema=fantasia] #navalPanel .naval-banner :is(h2,.naval-notice,.naval-muted,.naval-warning,.naval-ship-type) {
   color:#302217;text-shadow:none;
 }
-body[data-tema=fantasia] #emJogo.ej-fiel .ej-pp>strong {
+body #emJogo.ej-fiel .ej-pp>strong {
   display:grid;place-items:center;justify-self:center;
   min-width:58px;min-height:58px;
   background:url('assets-uikit/fantasia-pp-ring.png') center/contain no-repeat;
@@ -3205,7 +3315,7 @@ body.pirate-auth-locked > section#pirateLogin:not([hidden]) {
 #navalPanel .naval-summary div:nth-child(5) {--medalhao:url('assets-uikit/ship-suprimentos.png')}
 @media(max-width:650px) {
   #navalPanel .naval-summary dt {justify-content:flex-start}
-  #navalPanel .naval-summary div:last-child {align-items:center;flex-wrap:wrap}
+
 }
 
 #dicaSwade {
@@ -3251,20 +3361,20 @@ body:is([data-tema-mesa=true],[data-tema=fantasia]) :is(dialog,#guideDrawer,.gui
   & :is(h1,h2,h3,h4,legend){font-family:'Cinzel',Georgia,serif;color:#432913}
   /* O tema antigo encadeia exclusões por ID em :not(). */
   & :is(input:not([type=checkbox],[type=radio],[type=range],[type=color]),textarea,select){
-    background-color:#faf2df!important;color:#2a1b0e!important;border:1px solid #8b693c!important;
+    background-color:#faf2df!important;color:#2a1b0e!important;border:0!important;box-shadow:inset 0 0 0 1.5px #70482073;
     min-width:0;max-width:100%;font-family:inherit;accent-color:#125456
   }
   & option{background:#faf2df;color:#2a1b0e}
   & ::placeholder{color:#68533f;opacity:1}
-  & button:enabled:not(.primary,.ms-main,#navalDialogOK,.active,[aria-pressed=true],[aria-selected=true],[aria-current=step]){
+  & button:enabled:where(:not(#mg button)):not(.primary,.ms-main,#navalDialogOK,.active,[aria-pressed=true],[aria-selected=true],[aria-current=step]){
     background:transparent url('assets-uikit/btn-parchment.png') center/100% 100% no-repeat!important;
     border-color:transparent;color:#2a1b0e!important;text-shadow:none;box-shadow:none
   }
-  & button:enabled:is(.primary,.ms-main,:where(#navalDialogOK),.active,[aria-pressed=true],[aria-selected=true],[aria-current=step]){
+  & button:enabled:where(:not(#mg button)):is(.primary,.ms-main,:where(#navalDialogOK),.active,[aria-pressed=true],[aria-selected=true],[aria-current=step]){
     background:#125456!important;color:#fff6df!important;border:2px solid var(--kit-accent)!important;text-shadow:none;
     & :is(strong,small,span){color:inherit}
   }
-  & button:enabled:hover{outline:2px solid #986526;outline-offset:-3px}
+  & button:enabled:where(:not(#mg button)):hover{outline:2px solid #986526;outline-offset:-3px}
   & :focus-visible{outline:3px solid #125456;outline-offset:2px}
 }
 body:is([data-tema-mesa=true],[data-tema=fantasia]) dialog::backdrop{background:rgba(12,18,22,.72)!important}
@@ -3306,6 +3416,23 @@ body:is([data-tema-mesa=true],[data-tema=fantasia]) :is(dialog,#guideDrawer,.gui
 }
 @media(prefers-reduced-motion:no-preference){
   body:is([data-tema-mesa=true],[data-tema=fantasia]) :is(#glossaryList,#catalogList,#raceCards,#guidePanel){scroll-behavior:smooth}
+}
+
+
+body[data-tema-mesa=true] :is(footer,.foot){display:none!important}
+body #guideShell:has(#guideDrawer:not([hidden])){
+ position:fixed;inset:56px 16px auto;max-height:calc(100dvh - 80px);overflow-y:auto;
+ z-index:65;box-shadow:0 16px 36px rgba(10,6,2,.45)
+}
+body #glossaryDialog #glossaryTitle{font-family:Cinzel,serif;text-transform:uppercase}
+body #glossaryDialog :is(#glossarySearch,#glossaryCategory,#glossaryList .glossary-item){
+ border:0!important;border-radius:0!important;box-shadow:inset 0 0 0 1.5px #70482073!important;
+ background-color:#faf2df;min-width:0
+}
+body #glossaryDialog #glossarySearch:focus{outline:2px solid #80572d!important;outline-offset:-3px}
+@media(max-width:640px){
+ body #glossaryDialog .glossary-controls{display:grid;grid-template-columns:minmax(0,1fr)}
+ body #glossaryDialog .glossary-controls>*{width:100%;box-sizing:border-box;grid-column:1/-1}
 }
 
 /* NAVAL:CSS:END */</style></head><body><nav class="app-tabs" role="tablist" aria-label="Área da Forja"><strong class="pirate-brand">🏴‍☠️ MESA PIRATA AGGHHHH</strong><button role="tab" id="tabPersonagem" aria-selected="true" aria-controls="personagemWorkspace">Personagens</button><button role="tab" id="tabNavios" aria-selected="false" aria-controls="navalPanel">Navios</button></nav><header><div><div class="title-row"><div class="forja-brand"><h1>FORJA DE PERSONAGENS</h1><small>Savage Worlds · Edição Aventura · protótipo v0.10.5</small></div><div class="header-character"><input id="name" aria-label="Nome do personagem" placeholder="Nome do personagem"><button id="race" class="race-button">Escolher raça</button></div><div class="header-rank"><label class="header-rank-label" title="A ficha começa em Novato. Estágios futuros são apenas prévia do mapa, sem conceder progressos.">Estágio (prévia)</label><select id="rank" hidden aria-hidden="true" tabindex="-1"><option>Novato</option><option>Experiente</option><option>Veterano</option><option>Heroico</option><option>Lendário</option></select><div class="rank-control"><button id="rankPrev" aria-label="Estágio anterior">‹</button><strong id="rankLabel" aria-live="polite">Novato</strong><button id="rankNext" aria-label="Próximo estágio">›</button></div><div id="rankSegments" class="rank-segments" aria-label="Estágios de progressão"></div></div></div><div id="raceSummary" hidden></div><dialog id="raceDialog" aria-labelledby="raceTitle"><div class="dialog-top"><h2 id="raceTitle">Escolha sua raça</h2><button id="closeRace" aria-label="Fechar">×</button></div><p class="muted">As raças são exemplos do livro-base. Confirme quais o mestre permite no cenário.</p><div class="race-grid" id="raceCards"></div><div id="racePreview"></div><div class="dialog-actions"><button id="applyRace" class="primary">Aplicar raça</button><button id="resetRace" hidden>Aplicar raça e reiniciar atributos, perícias, complicações e vantagens</button></div><div id="raceError" class="warning"></div></dialog></div><button id="toggleFiles" class="mobile-only" aria-expanded="false">Arquivos</button><div id="fileActions"><button id="glossaryButton">Glossário</button><button id="toggleGuide" aria-expanded="false" aria-controls="guideDrawer">Guia rápido</button><button id="importManual" title="Gerenciar o manual guardado neste navegador">Ler manual local</button><input type="file" id="manualFile" accept=".md,.markdown,text/plain" hidden style="display:none"><input type="file" id="sheetFile" accept=".json,application/json" hidden><button id="importSheet">Importar ficha</button><button id="pdfSheet">Salvar ficha em PDF</button><button id="export">Exportar ficha JSON</button> <button id="exportFG" title="Mandar a ficha para o mestre importar no Fantasy Grounds">Exportar para Fantasy Grounds</button> <button id="campaignRulesButton">Regras da mesa</button> <button id="finalizeSheet" class="primary">Finalizar criação</button> <button id="reset">Criar ficha nova</button></div></header><div id="guideShell"><section class="guide-drawer" id="guideDrawer" aria-label="Guia rápido" hidden><div class="right-panel" id="guidePanel"><ol class="steps"><li><strong>Nome e raça</strong><p>Identifique o personagem e escolha a raça. Os bônus e complicações raciais entram automaticamente.</p></li><li><strong>Complicações</strong><p>Menor +1, Maior +2. Máximo de 4 pontos para gastar na criação.</p><button class="guide-action" id="guideHinds">Ver complicações</button></li><li><strong>Atributos</strong><p>5 pontos-base; subir um dado custa 1. Cada aumento extra custa 2 pontos de complicação.</p></li><li><strong>Perícias</strong><p>12 pontos-base. Subir até o atributo custa 1; acima, 2. Perícias básicas iniciam em d4.</p></li><li><strong>Vantagens</strong><p>Escolha quando os requisitos forem atendidos. Custo de 2 pontos ou uma vantagem gratuita.</p><button class="guide-action" id="guideEdges">Ver disponíveis</button></li><li><strong>Recursos</strong><p>Confira os saldos. Um ponto de complicação compra fundos extras equivalentes ao dobro dos fundos iniciais.</p></li><li><strong>Finalize e salve</strong><p>Escolha poderes, se houver, compre equipamentos, confira estatísticas e exporte a ficha em JSON ou PDF.</p></li></ol><button id="closeGuide" class="guide-close" aria-label="Recolher guia">Recolher ▲</button></div></section></div>
@@ -6497,7 +6624,7 @@ function detailNaval(){
  return mobile?[make('div',{className:'trilhas-veu',onclick:close}),body]:body
 }
 function leftNaval(summaryOpen){
- const {make}=kit,b=ForjaRegras.budget(),mobile=mobileLayout(),summary=make('details',{className:'trilha-resumo',open:summaryOpen??!mobile},make('summary',{},make('strong',{textContent:S.name||'Personagem sem nome'}),make('small',{textContent:' · '+ranks[0]+' · '+b.attributes.left+' pontos de atributo'+(goalPaths().traits.size?' · '+goalPaths().traits.size+' requisitos de meta':'')})),make('div',{className:'trilha-resumo-personagem'},make('div',{className:'trilha-resumo-retrato'},window.ForjaNaval?.portrait?.()?make('img',{src:ForjaNaval.portrait(),alt:'Retrato do personagem'}):make('span',{textContent:(S.name||'?').trim().slice(0,1).toUpperCase()||'?',aria:{label:'Sem retrato'}})),make('div',{},make('h3',{textContent:S.name||'Personagem'}),make('p',{textContent:ranks[0]+' · '+(RACAS[S.race]?.name||'Humano')}))),sheet());
+ const {make}=kit,b=ForjaRegras.budget(),mobile=mobileLayout(),summary=make('details',{className:'trilha-resumo',data:mobile?{mobile:'true'}:{},open:summaryOpen??!mobile},make('summary',{},make('strong',{textContent:S.name||'Personagem sem nome'}),make('small',{textContent:' · '+ranks[0]+' · '+b.attributes.left+' pontos de atributo'+(goalPaths().traits.size?' · '+goalPaths().traits.size+' requisitos de meta':'')})),make('div',{className:'trilha-resumo-personagem'},make('div',{className:'trilha-resumo-retrato'},window.ForjaNaval?.portrait?.()?make('img',{src:ForjaNaval.portrait(),alt:'Retrato do personagem'}):make('span',{textContent:(S.name||'?').trim().slice(0,1).toUpperCase()||'?',aria:{label:'Sem retrato'}})),make('div',{},make('h3',{textContent:S.name||'Personagem'}),make('p',{textContent:ranks[0]+' · '+(RACAS[S.race]?.name||'Humano')}))),sheet());
  return make('aside',{className:'trilhas-lateral-naval'},make('h3',{textContent:'Vantagens'}),selectorGroup(),summary)
 }
 function applySearch(box,bar){
@@ -6514,7 +6641,8 @@ function applySearch(box,bar){
 }
 function draw(k){
  const held=!!document.querySelector('.trilhas')?.contains(document.activeElement);kit=k;goals();const {make}=kit,scroll=document.querySelector('.trilhas-painel')?.dataset.de===sel?document.querySelector('.trilhas-painel').scrollTop:0,side=document.querySelector('.trilhas-ficha')?.scrollTop||0;
- const summaryOpen=!mobileLayout()||!!document.querySelector('.trilha-resumo')?.open;const box=make('div',{className:'trilhas trilhas-naval-layout'}),search=make('input',{type:'search',value:text,placeholder:'Buscar vantagem ou requisito',aria:{label:'Buscar vantagem ou requisito'},data:{k:'busca-t'},oninput:e=>{text=e.target.value;applySearch(box,null)}});
+ const summaryOpen=mobileLayout()?document.querySelector('.trilha-resumo[data-mobile]')?.open:true;
+ const box=make('div',{className:'trilhas trilhas-naval-layout'}),search=make('input',{type:'search',value:text,placeholder:'Buscar vantagem ou requisito',aria:{label:'Buscar vantagem ou requisito'},data:{k:'busca-t'},oninput:e=>{text=e.target.value;applySearch(box,null)}});
  const previous=document.querySelector('.trilhas-quadro-naval');
  const offset=previous?.dataset.category===category?previous.scrollTop:0;
  const toggle=kit.button('estagio-atual','Só estágio atual',()=>{
@@ -6663,7 +6791,9 @@ function render(){
 
 // Mantem a etapa atual inteira na tela, mexendo so na rolagem do proprio stepper.
 function centrarEtapa(){
- requestAnimationFrame(()=>{const nav=part('passos'),b=nav.querySelector('[aria-current]');if(!b)return;const a=b.getBoundingClientRect(),o=nav.getBoundingClientRect();
+ requestAnimationFrame(()=>{const nav=part('passos'),b=nav.querySelector('[aria-current]');if(!b)return;
+  if(matchMedia('(max-width:720px)').matches){b.scrollIntoView({inline:'center',block:'nearest',behavior:'instant'});return}
+  const a=b.getBoundingClientRect(),o=nav.getBoundingClientRect();
   if(a.left<o.left+18||a.right>o.right-18)nav.scrollTo({left:nav.scrollLeft+a.left-o.left-(o.width-a.width)/2,behavior:'instant'})});
 }
 
@@ -6700,7 +6830,8 @@ function balance(id,b){
 function drawRace(){
  const name=make('input',{id:'criacaoNome',value:S.name,placeholder:'Ex.: Ana Bonny',maxLength:80,data:{k:'nome'},oninput:e=>{S.name=e.target.value;$('name').value=S.name;store()}});
  const concept=make('input',{id:'criacaoConceito',value:S.concept,placeholder:'Ex.: navegadora endividada',data:{k:'conceito'},oninput:e=>{S.concept=e.target.value;$('concept').value=S.concept;store()}});
- if(!raceSelection())return [ForjaNaval.portraitControl(),make('label',{htmlFor:'criacaoNome',textContent:'Nome do personagem'}),name,make('label',{htmlFor:'criacaoConceito',textContent:'Conceito, em poucas palavras (opcional)'}),concept];
+ if(!raceSelection())return [make('div',{className:'criacao-identidade'},ForjaNaval.portraitControl(),
+  make('div',{className:'criacao-campos'},make('label',{htmlFor:'criacaoNome',textContent:'Nome do personagem'}),name,make('label',{htmlFor:'criacaoConceito',textContent:'Conceito, em poucas palavras (opcional)'}),concept))];
  const pick=(race,heritage='human',reset=false)=>{
   const id=S.characterId,enemy=race==='rakashan'?S.enemyRace||'':'';
   if(changeRace(race,heritage,enemy,reset)){S.characterId=id;raceError=null}else raceError={race,heritage,text:lines(raceWhy||[])};
@@ -7154,7 +7285,11 @@ function draw(s){
  const resources=node('div',null,'ej-resources'),flags=s.resources.find(g=>g.buttons.some(b=>b.p!==null))?.buttons||[],rows=s.resources.filter(g=>!g.buttons.some(b=>b.p!==null)),power=rows.find(g=>g.name.startsWith('Pontos de Poder'));
  for(const row of rows.filter(g=>g!==power))resources.append(resourceCard(row,s));resources.append(flagsCard(flags));
  const metrics=node('div',null,'ej-metrics');metrics.append(headingMetric(s,'Movimentação','Deslocamento'),headingMetric(s,'Aparar','Aparar'),headingMetric(s,'Resistência','Resistência'));
- hero.append(identityBox,resources,metrics);if(power)hero.classList.add('ej-with-pp'),hero.append(resourceCard(power,s));
+ hero.append(identityBox,resources,metrics);
+ if(power||document.body.dataset.tema==='fantasia'||s.powers.length||hasEdge('antecedente-arcano')){
+  hero.classList.add('ej-with-pp');
+  hero.append(resourceCard(power||{name:'Pontos de Poder atuais: —',buttons:[]},s));
+ }
  const body=node('div',null,'ej-layout'),left=node('div',null,'ej-left'),middle=node('div',null,'ej-middle'),right=node('div',null,'ej-right');
  const extraFlags=node('details',null,'ej-card ej-other-conditions');extraFlags.dataset.group='condicoes';extraFlags.open=opened.has('condicoes');const sum=node('summary','Outras condições');extraFlags.append(sum);const flagRow=node('div',null,'ej-flags');for(const d of flags.filter(f=>f.t!=='Abalado'))flagRow.append(nativeButton(d));extraFlags.append(flagRow);
  const additional=listDetails('Outras estatísticas',s.metrics.filter(([n])=>!['Movimentação','Aparar','Resistência'].includes(n)).map(([k,v])=>k+': '+v),opened,'stats');

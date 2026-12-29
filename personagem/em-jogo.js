@@ -146,7 +146,11 @@ function draw(s){
  const resources=node('div',null,'ej-resources'),flags=s.resources.find(g=>g.buttons.some(b=>b.p!==null))?.buttons||[],rows=s.resources.filter(g=>!g.buttons.some(b=>b.p!==null)),power=rows.find(g=>g.name.startsWith('Pontos de Poder'));
  for(const row of rows.filter(g=>g!==power))resources.append(resourceCard(row,s));resources.append(flagsCard(flags));
  const metrics=node('div',null,'ej-metrics');metrics.append(headingMetric(s,'Movimentação','Deslocamento'),headingMetric(s,'Aparar','Aparar'),headingMetric(s,'Resistência','Resistência'));
- hero.append(identityBox,resources,metrics);if(power)hero.classList.add('ej-with-pp'),hero.append(resourceCard(power,s));
+ hero.append(identityBox,resources,metrics);
+ if(power||document.body.dataset.tema==='fantasia'||s.powers.length||hasEdge('antecedente-arcano')){
+  hero.classList.add('ej-with-pp');
+  hero.append(resourceCard(power||{name:'Pontos de Poder atuais: —',buttons:[]},s));
+ }
  const body=node('div',null,'ej-layout'),left=node('div',null,'ej-left'),middle=node('div',null,'ej-middle'),right=node('div',null,'ej-right');
  const extraFlags=node('details',null,'ej-card ej-other-conditions');extraFlags.dataset.group='condicoes';extraFlags.open=opened.has('condicoes');const sum=node('summary','Outras condições');extraFlags.append(sum);const flagRow=node('div',null,'ej-flags');for(const d of flags.filter(f=>f.t!=='Abalado'))flagRow.append(nativeButton(d));extraFlags.append(flagRow);
  const additional=listDetails('Outras estatísticas',s.metrics.filter(([n])=>!['Movimentação','Aparar','Resistência'].includes(n)).map(([k,v])=>k+': '+v),opened,'stats');

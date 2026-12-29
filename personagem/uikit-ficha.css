@@ -67,3 +67,12 @@ body[data-tema-mesa=true]:not([data-tema=fantasia]) #emJogo.ej-fiel :is(.ej-flag
 @media(max-height:600px){
   #emJogo.ej-fiel .ej-hero{max-height:38dvh;overflow:auto}
 }
+
+
+body #emJogo.ej-fiel :is(.mg-open,.ej-roll-status,.ej-resource,.ej-resource button){
+ border:0!important;border-radius:0;box-shadow:inset 0 0 0 1.5px #70482070,inset 0 2px 4px #67370728
+}
+body #emJogo.ej-fiel :is(.mg-open,.ej-resource-controls button){
+ background:transparent url(assets-uikit/btn-parchment.png) center/100% 100% no-repeat;color:#39210d
+}
+body #emJogo.ej-fiel .ej-shaken h3{font-size:12px;letter-spacing:0}

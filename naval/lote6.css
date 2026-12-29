@@ -25,7 +25,7 @@ body.naval-active[data-tema=fantasia] #navalPanel .naval-wrap>:is(.naval-summary
 body.naval-active[data-tema=fantasia] #navalPanel .naval-banner :is(h2,.naval-notice,.naval-muted,.naval-warning,.naval-ship-type) {
   color:#302217;text-shadow:none;
 }
-body[data-tema=fantasia] #emJogo.ej-fiel .ej-pp>strong {
+body #emJogo.ej-fiel .ej-pp>strong {
   display:grid;place-items:center;justify-self:center;
   min-width:58px;min-height:58px;
   background:url('assets-uikit/fantasia-pp-ring.png') center/contain no-repeat;
@@ -61,5 +61,5 @@ body.pirate-auth-locked > section#pirateLogin:not([hidden]) {
 #navalPanel .naval-summary div:nth-child(5) {--medalhao:url('assets-uikit/ship-suprimentos.png')}
 @media(max-width:650px) {
   #navalPanel .naval-summary dt {justify-content:flex-start}
-  #navalPanel .naval-summary div:last-child {align-items:center;flex-wrap:wrap}
+
 }
