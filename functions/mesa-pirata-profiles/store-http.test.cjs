@@ -48,7 +48,7 @@ test('Master password CAS isolated, ETag stale rejected and owner transition inv
  a.equal(r.filter(Boolean).length,1);a.deepEqual(writes,['profileMasterPassword']);
  owner='novo-dono';a.equal(await store.setMasterPasswordCAS('dono',hash,next1),false);
 });
-test('HTTP Mestre password update uses Bearer and shares master password throttle with login',async()=>{
+ test('HTTP Mestre password update uses Bearer and shares master password throttle with login',async()=>{
  const keys=[];
  const services={readOwner:async()=> 'dono',readMasterHash:async()=>C.hashPassword('ficticio-antigo'),setMasterPasswordCAS:async()=>true,verifyIdentity:async()=>({uid:'dono',mesaPirataLink:true,firebase:{sign_in_provider:'custom'}})};
  const h=handler({services,origins:originSet(['https://mesa-pirata.web.app']),allow:()=>true,allowPassword:key=>{keys.push(key);return keys.length<=2}});
@@ -57,4 +57,15 @@ test('HTTP Mestre password update uses Bearer and shares master password throttl
  s=res();await h(req('POST',body,{auth:'Bearer fake.id.token'}),s);a.equal(s.code,200);
  s=res();await h(req('POST',{acao:'login',perfil:'mestre',senha:'ficticio-antigo'}),s);a.equal(s.code,429);
  a.deepEqual(keys,['fake-ip|mestre','fake-ip|mestre','fake-ip|mestre']);
+});
+test('15 simultaneous players on the same IP create profiles without 429 or 503 contention',async()=>{
+ const {store}=fake();
+ const h=handler({services:store,origins:originSet(['https://mesa-pirata.web.app'])});
+ const tasks=Array.from({length:15},async(_,i)=>{
+  const g=res();await h(req('GET'),g);a.equal(g.code,200);
+  const c=res();await h(req('POST',{acao:'criar',nome:'Marujo '+String(i+1).padStart(2,'0')}),c);
+  return c.code;
+ });
+ const codes=await Promise.all(tasks);
+ a.equal(codes.filter(c=>c===201).length,15);
 });

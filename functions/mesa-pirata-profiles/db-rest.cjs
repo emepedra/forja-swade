@@ -42,7 +42,7 @@ function createDb({databaseURL,apiKey,mint,fetcher=globalThis.fetch,now=Date.now
  }
  const read=(path,etag=false)=>{
   const list=['ownerLinkUid','profileMasterPassword','profileAuth/directory'];
-  if((path==='profileAuth'||path==='profileMasterPassword')&&etag)return call(path,{write:true,etag:true});
+  if(path==='profileAuth'||(path==='profileMasterPassword'&&etag))return call(path,{write:true,etag:Boolean(etag)});
   if(list.includes(path)||/^profileAuth\/records\/mp-link-[a-f0-9]{32}$/.test(path)||/^access\/mp-link-[a-f0-9]{32}$/.test(path))return call(path);
   throw Error('read path denied');
  };
