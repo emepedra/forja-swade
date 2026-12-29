@@ -84,8 +84,10 @@ body #emJogo.ej-fiel .ej-shaken h3{font-size:11px;letter-spacing:0}
  body #emJogo.ej-fiel .ej-resources{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(76px,.92fr)!important;gap:4px}
  body #emJogo.ej-fiel .ej-resource{padding:5px 4px}
  body #emJogo.ej-fiel .ej-resource h3{font-size:clamp(9.5px,2.4vw,11px);letter-spacing:.01em;white-space:nowrap}
+ body #emJogo.ej-fiel .ej-bottom{background:rgba(16,28,34,.92);padding:6px;border-radius:6px;z-index:5}
  body #emJogo.ej-fiel .ej-bottom details.ej-card summary{font-size:12px;white-space:nowrap;padding:4px 6px}
- body[data-tema=fantasia] #emJogo.ej-fiel .ej-pp-card{padding:6px 10px!important;min-height:0!important}
- body[data-tema=fantasia] #emJogo.ej-fiel .ej-pp-ring{width:44px!important;height:44px!important}
- body[data-tema=fantasia] #emJogo.ej-fiel .ej-body{padding-bottom:14px}
+ body[data-tema=fantasia] .pirata-fullscreen-toolbar .app-tabs>button[role=tab]{border-style:solid!important}
+ body[data-tema=fantasia] #emJogo.ej-fiel .ej-pp-card{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;padding:4px 12px!important;min-height:0!important;gap:8px}
+ body[data-tema=fantasia] #emJogo.ej-fiel .ej-pp-ring{width:40px!important;height:40px!important;margin:0!important}
+ body[data-tema=fantasia] #emJogo.ej-fiel .ej-body{padding-bottom:18px;overflow-y:auto}
 }

@@ -32,6 +32,8 @@ body:has(#mg[open]){overflow:hidden}
  min-width:0!important;min-height:0!important;width:100%;height:100%;box-sizing:border-box;
  padding:0!important;line-height:1;font-size:min(5cqw,22px);background-image:none!important;
 }
+#mg::backdrop{background:rgba(12,18,22,.76)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#mg[open]{height:auto!important;min-height:0!important;max-height:calc(100dvh - 28px)!important;padding:18px 20px!important;gap:8px!important;justify-content:flex-start!important}
 #mg[open] :is(.mg-head,.mg-bar) button:not(.swade-ajuda),#mg[open] button.mg-go{
  background:transparent url(assets-uikit/btn-parchment.png) center/100% 100% no-repeat!important;
  color:#39210d!important;text-shadow:none;border:0!important;border-radius:4px;min-width:0;
@@ -39,13 +41,14 @@ body:has(#mg[open]){overflow:hidden}
 }
 #mg[open] button[aria-pressed=true]{box-shadow:inset 0 -4px #854115}
 #mg[open] button:disabled:not(.mg-cell){opacity:.55}
-#mg[open] button:focus:not(:focus-visible){outline:none!important;box-shadow:none}
-#mg[open] button:focus-visible{outline:3px solid #744119;outline-offset:-3px}
-#mg[open] .mg-bar{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;box-sizing:border-box}
+#mg[open] button:focus{outline:none!important}
+#mg[open] button:focus-visible:not(.mg-close){outline:2px solid #744119!important;outline-offset:-3px}
+#mg[open] .mg-bar{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;box-sizing:border-box;align-items:stretch}
 #mg[open] .mg-bar>*{min-width:0}
+#mg[open] .mg-bar>button{width:calc(100% - 30px);justify-self:start}
 #mg[open] .mg-bar .swade-par{display:grid;grid-template-columns:minmax(0,1fr) 26px;align-items:center;gap:4px;min-width:0;width:100%}
 @media(max-width:720px){
- #mg[open]{height:auto;max-height:94dvh;justify-content:flex-start;gap:10px}
- #mg[open] .mg-board{width:min(100%,42dvh);aspect-ratio:1/1;margin:4px auto}
- #mg[open] .mg-bar button:not(.swade-ajuda){font-size:12px;padding:8px 6px}
+ #mg[open]{max-height:calc(100dvh - 20px)!important;padding:14px 14px!important;gap:8px!important}
+ #mg[open] .mg-board{width:min(100%,42dvh);aspect-ratio:1/1;margin:2px auto}
+ #mg[open] .mg-bar button:not(.swade-ajuda){font-size:11.5px;padding:8px 5px;white-space:nowrap}
 }

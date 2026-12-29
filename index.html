@@ -72,6 +72,8 @@ body:has(#mg[open]){overflow:hidden}
  min-width:0!important;min-height:0!important;width:100%;height:100%;box-sizing:border-box;
  padding:0!important;line-height:1;font-size:min(5cqw,22px);background-image:none!important;
 }
+#mg::backdrop{background:rgba(12,18,22,.76)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#mg[open]{height:auto!important;min-height:0!important;max-height:calc(100dvh - 28px)!important;padding:18px 20px!important;gap:8px!important;justify-content:flex-start!important}
 #mg[open] :is(.mg-head,.mg-bar) button:not(.swade-ajuda),#mg[open] button.mg-go{
  background:transparent url(assets-uikit/btn-parchment.png) center/100% 100% no-repeat!important;
  color:#39210d!important;text-shadow:none;border:0!important;border-radius:4px;min-width:0;
@@ -79,15 +81,16 @@ body:has(#mg[open]){overflow:hidden}
 }
 #mg[open] button[aria-pressed=true]{box-shadow:inset 0 -4px #854115}
 #mg[open] button:disabled:not(.mg-cell){opacity:.55}
-#mg[open] button:focus:not(:focus-visible){outline:none!important;box-shadow:none}
-#mg[open] button:focus-visible{outline:3px solid #744119;outline-offset:-3px}
-#mg[open] .mg-bar{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;box-sizing:border-box}
+#mg[open] button:focus{outline:none!important}
+#mg[open] button:focus-visible:not(.mg-close){outline:2px solid #744119!important;outline-offset:-3px}
+#mg[open] .mg-bar{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;box-sizing:border-box;align-items:stretch}
 #mg[open] .mg-bar>*{min-width:0}
+#mg[open] .mg-bar>button{width:calc(100% - 30px);justify-self:start}
 #mg[open] .mg-bar .swade-par{display:grid;grid-template-columns:minmax(0,1fr) 26px;align-items:center;gap:4px;min-width:0;width:100%}
 @media(max-width:720px){
- #mg[open]{height:auto;max-height:94dvh;justify-content:flex-start;gap:10px}
- #mg[open] .mg-board{width:min(100%,42dvh);aspect-ratio:1/1;margin:4px auto}
- #mg[open] .mg-bar button:not(.swade-ajuda){font-size:12px;padding:8px 6px}
+ #mg[open]{max-height:calc(100dvh - 20px)!important;padding:14px 14px!important;gap:8px!important}
+ #mg[open] .mg-board{width:min(100%,42dvh);aspect-ratio:1/1;margin:2px auto}
+ #mg[open] .mg-bar button:not(.swade-ajuda){font-size:11.5px;padding:8px 5px;white-space:nowrap}
 }
 
 /* FORJA NAVAL - isolated styles */
@@ -3055,10 +3058,12 @@ body #emJogo.ej-fiel .ej-shaken h3{font-size:11px;letter-spacing:0}
  body #emJogo.ej-fiel .ej-resources{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(76px,.92fr)!important;gap:4px}
  body #emJogo.ej-fiel .ej-resource{padding:5px 4px}
  body #emJogo.ej-fiel .ej-resource h3{font-size:clamp(9.5px,2.4vw,11px);letter-spacing:.01em;white-space:nowrap}
+ body #emJogo.ej-fiel .ej-bottom{background:rgba(16,28,34,.92);padding:6px;border-radius:6px;z-index:5}
  body #emJogo.ej-fiel .ej-bottom details.ej-card summary{font-size:12px;white-space:nowrap;padding:4px 6px}
- body[data-tema=fantasia] #emJogo.ej-fiel .ej-pp-card{padding:6px 10px!important;min-height:0!important}
- body[data-tema=fantasia] #emJogo.ej-fiel .ej-pp-ring{width:44px!important;height:44px!important}
- body[data-tema=fantasia] #emJogo.ej-fiel .ej-body{padding-bottom:14px}
+ body[data-tema=fantasia] .pirata-fullscreen-toolbar .app-tabs>button[role=tab]{border-style:solid!important}
+ body[data-tema=fantasia] #emJogo.ej-fiel .ej-pp-card{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;padding:4px 12px!important;min-height:0!important;gap:8px}
+ body[data-tema=fantasia] #emJogo.ej-fiel .ej-pp-ring{width:40px!important;height:40px!important;margin:0!important}
+ body[data-tema=fantasia] #emJogo.ej-fiel .ej-body{padding-bottom:18px;overflow-y:auto}
 }
 
 /* A área útil desconta as barras do próprio app. Nas etapas comuns, o
@@ -3229,7 +3234,10 @@ body[data-tema-mesa=true] #criacao:has(.trilhas-naval-layout) .regras.regras-err
  padding:6px 16px;margin:0 0 6px;border-image:var(--kit-bar) 96 120 fill / 8px 14px / 0 stretch;box-shadow:none;font-size:12.5px
 }
 body[data-tema-mesa=true] #criacao:has(.trilhas-naval-layout) .regras.regras-error ul{
- display:flex;flex-wrap:wrap;gap:2px 16px;margin:2px 0 0
+ display:flex;flex-wrap:wrap;gap:4px 20px;margin:2px 0 0;list-style:none;padding-left:0
+}
+body[data-tema-mesa=true] #criacao:has(.trilhas-naval-layout) .regras.regras-error li::before{
+ content:'• ';color:#8a2b23;font-weight:700
 }
 body[data-tema-mesa=true] #criacao .regras li{text-wrap:pretty}
 body[data-tema-mesa=true] #criacao .criacao-topo,body[data-tema-mesa=true] #criacao .criacao-saldo{
@@ -3240,7 +3248,9 @@ body #criacao .criacao-corpo{padding-bottom:24px;scroll-padding-bottom:24px}
 body #criacao :is(.criacao-cartao,.criacao-busca input){
  border:0;box-shadow:inset 0 0 0 1.5px #70482070;border-radius:7px
 }
-body #criacao .criacao-cartao:not(.criacao-dado,[hidden]){display:flex;flex-direction:column;justify-content:flex-start;gap:6px}
+body #criacao .criacao-lista{align-items:stretch}
+body #criacao .criacao-cartao:not(.criacao-dado,[hidden]){display:flex;flex-direction:column;justify-content:flex-start;gap:6px;height:100%;box-sizing:border-box}
+body #criacao .criacao-cartao .criacao-opcoes{margin-top:auto}
 body #criacao .criacao-cartao.criacao-dado:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
 #criacao .criacao-identidade{display:grid;grid-template-columns:160px minmax(0,1fr);gap:20px;align-items:center}
 #criacao .criacao-identidade .forja-portrait-control{
@@ -3257,16 +3267,15 @@ body #criacao .criacao-cartao.criacao-dado:not([hidden]){display:grid;grid-templ
 }
 @media(max-width:720px){
  body[data-tema-mesa=true][data-mobile-header=true].criando #criacao{
-  grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto minmax(0,1fr) auto;
-  grid-template-areas:"passos" "topo" "saldo" "corpo" "rodape"
+  display:flex!important;flex-direction:column!important
  }
  body[data-tema-mesa=true] #criacao .criacao-topo,body[data-tema-mesa=true] #criacao .criacao-saldo{
-  height:auto;min-height:36px;padding:7px 16px!important;flex-wrap:wrap;white-space:normal
+  flex:0 0 auto!important;height:auto!important;min-height:0!important;padding:6px 16px!important;flex-wrap:wrap;white-space:normal
  }
- body[data-tema-mesa=true] #criacao .criacao-saldo{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
- body[data-tema-mesa=true] #criacao .criacao-saldo>div{flex:none;width:100%;white-space:normal;line-height:1.25}
+ body[data-tema-mesa=true] #criacao .criacao-saldo{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;gap:2px 14px!important}
+ body[data-tema-mesa=true] #criacao .criacao-saldo>div{flex:0 1 auto!important;width:auto!important;white-space:normal;line-height:1.25}
  body #criacao :is(.criacao-topo,.criacao-saldo) span{white-space:normal}
- #criacao .criacao-passos{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent 100%);mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent 100%);padding-right:26px!important}
+ #criacao .criacao-passos{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 22px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 22px),transparent 100%);padding-inline:16px!important}
  #criacao .criacao-identidade{grid-template-columns:minmax(0,1fr);gap:10px}
 }
 
@@ -3317,6 +3326,7 @@ body:is([data-tema-mesa=true],[data-tema=fantasia]) #criacao .trilhas-naval-layo
 #criacao .trilhas-cordas-naval .corda-base.ativa{stroke:#166d6b;stroke-width:7}
 body #criacao .trilha-resumo-personagem>div:last-child{min-width:0}
 body #criacao .trilha-resumo-personagem h3{font-size:clamp(12.5px,1vw,14px);line-height:1.2;overflow-wrap:break-word;word-break:normal;white-space:normal}
+body #criacao .trilha-seletor select{width:100%;font-size:12.5px!important;padding:6px 26px 6px 8px!important;text-overflow:ellipsis;box-sizing:border-box}
 @media(max-width:800px){
  body #criacao .trilhas-naval-layout .trilhas-lateral-naval{grid-template-columns:minmax(0,1fr) auto auto;gap:5px}
  body #criacao .trilhas-lateral-naval .trilha-seletor{grid-column:1/-1;width:100%}
@@ -3450,7 +3460,9 @@ body:is([data-tema-mesa=true],[data-tema=fantasia]) :is(dialog,#guideDrawer,.gui
   & button:enabled:where(:not(#mg button)):hover{outline:2px solid #986526;outline-offset:-3px}
   & :focus-visible{outline:3px solid #125456;outline-offset:2px}
 }
-body:is([data-tema-mesa=true],[data-tema=fantasia]) dialog::backdrop{background:rgba(12,18,22,.72)!important}
+body:is([data-tema-mesa=true],[data-tema=fantasia]) dialog::backdrop{
+ background:rgba(12,18,22,.74)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important
+}
 body:is([data-tema-mesa=true],[data-tema=fantasia]) #guideShell{background:transparent}
 body:is([data-tema-mesa=true],[data-tema=fantasia]) :is(dialog,#guideDrawer,.guide-drawer){
   box-sizing:border-box;max-inline-size:calc(100vw - 12px);max-height:96dvh;
@@ -3494,22 +3506,28 @@ body:is([data-tema-mesa=true],[data-tema=fantasia]) :is(dialog,#guideDrawer,.gui
 
 body[data-tema-mesa=true] :is(footer,.foot){display:none!important}
 body #guideShell:has(#guideDrawer:not([hidden])){
- position:fixed;inset:56px 16px auto;max-height:calc(100dvh - 80px);overflow-y:auto;
- z-index:65;box-shadow:0 16px 36px rgba(10,6,2,.45)
+ position:fixed;inset:0;background:rgba(12,18,22,.74);display:grid;place-items:center;
+ padding:20px;z-index:65;box-sizing:border-box
 }
-body #guideDrawer #guidePanel ol.steps{align-items:start}
+body #guideShell #guideDrawer:not([hidden]){
+ width:min(980px,calc(100vw - 32px));max-height:calc(100dvh - 40px);overflow-y:auto;box-shadow:0 16px 36px rgba(10,6,2,.45)
+}
+body #guideDrawer #guidePanel ol.steps{align-items:stretch}
+body #guideDrawer #guidePanel ol.steps li{display:flex;flex-direction:column}
+body #guideDrawer #guidePanel ol.steps li button{margin-top:auto}
 body #glossaryDialog #glossaryTitle{font-family:Cinzel,serif;text-transform:uppercase}
 body #glossaryDialog :is(#glossarySearch,#glossaryCategory,#glossaryList .glossary-item){
  border:0!important;border-radius:6px!important;box-shadow:inset 0 0 0 1.5px #70482073!important;
  background-color:#faf2df;min-width:0
 }
+body #glossaryDialog #glossaryList .glossary-item{padding:10px 14px!important;gap:8px}
 body #glossaryDialog #glossaryCategory{
  appearance:none;padding:8px 34px 8px 12px;
  background-image:linear-gradient(45deg,transparent 50%,#432913 50%),linear-gradient(135deg,#432913 50%,transparent 50%);
  background-position:calc(100% - 18px) 50%,calc(100% - 12px) 50%;
  background-size:6px 6px,6px 6px;background-repeat:no-repeat
 }
-body #glossaryDialog #glossaryList{border-radius:6px;padding:8px 8px 16px;scroll-padding-bottom:14px}
+body #glossaryDialog #glossaryList{border-radius:6px;padding:8px 8px 18px;scroll-padding-bottom:16px}
 body #glossaryDialog #glossarySearch:focus{outline:2px solid #80572d!important;outline-offset:-3px}
 @media(max-width:640px){
  body #glossaryDialog .glossary-controls{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}

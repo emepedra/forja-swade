@@ -45,6 +45,7 @@ body:is([data-tema-mesa=true],[data-tema=fantasia]) #criacao .trilhas-naval-layo
 #criacao .trilhas-cordas-naval .corda-base.ativa{stroke:#166d6b;stroke-width:7}
 body #criacao .trilha-resumo-personagem>div:last-child{min-width:0}
 body #criacao .trilha-resumo-personagem h3{font-size:clamp(12.5px,1vw,14px);line-height:1.2;overflow-wrap:break-word;word-break:normal;white-space:normal}
+body #criacao .trilha-seletor select{width:100%;font-size:12.5px!important;padding:6px 26px 6px 8px!important;text-overflow:ellipsis;box-sizing:border-box}
 @media(max-width:800px){
  body #criacao .trilhas-naval-layout .trilhas-lateral-naval{grid-template-columns:minmax(0,1fr) auto auto;gap:5px}
  body #criacao .trilhas-lateral-naval .trilha-seletor{grid-column:1/-1;width:100%}
