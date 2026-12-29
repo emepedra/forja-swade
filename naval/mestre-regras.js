@@ -31,7 +31,7 @@ function ship(M,P,s,players){
  const base=s.baseValue>=0?s.baseValue:P.N1.valor,room=d.emMax??P.N2.valor[d.type.id]??null;
  const cp=d.cpLimit??(d.crew<=P.N3.valor.zeroAte?0:Math.floor(d.cpMax*P.N3.valor.fracao));
  return {...d,cp,base,em:room,guess:{cp:d.cpLimit==null,base:s.baseValue<0,em:d.emMax==null&&room!=null,crew:d.type.id in P.N4.valor},
-  crewText:d.crew>d.maxCrew?'Acima da lotação':d.crew>=d.idealMin?'Completa':'Abaixo do ideal'};
+  crewText:d.crew>d.maxCrew?'Acima da lotação':d.crew>=d.idealMin?'Tripulação completa':d.crew>=1?'Tripulação reduzida':'Sem tripulação'};
 }
 
 // NPC preparado no site.
