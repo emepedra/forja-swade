@@ -1,7 +1,7 @@
 'use strict';
 const C=require('./contract.cjs');
 const {createThrottle,originSet}=require('./http-utils.cjs');
-function handler({services,origins,allow=createThrottle({perSource:24,globalLimit:80}),allowPassword=createThrottle({perSource:6,globalLimit:35})}){
+function handler({services,origins,allow=createThrottle({perSource:80,globalLimit:200}),allowPassword=createThrottle({perSource:8,globalLimit:45})}){
  return async(req,res)=>{
   res.set('Cache-Control','no-store, max-age=0');res.set('Pragma','no-cache');res.set('X-Content-Type-Options','nosniff');res.set('Vary','Origin');
   const origin=req.get('origin');
