@@ -4003,7 +4003,8 @@ body[data-tema=fantasia] .pirata-fullscreen-toolbar {
   border: 0 !important;
   border-image: url('assets-uikit/fantasia-bar-frame.png') 96 120 fill / 10px 14px / 0 stretch !important;
   background: transparent !important;
-  filter: drop-shadow(0 4px 10px rgba(2, 16, 20, 0.5));
+  filter: none !important;
+  box-shadow: 0 4px 10px rgba(2, 16, 20, 0.5);
 }
 body[data-tema=fantasia] .pirata-fullscreen-toolbar .app-tabs > button[role=tab] {
   border: 0 !important;
@@ -4350,18 +4351,29 @@ body.pirate-auth-locked > :not(#pirateLogin):not(dialog) {
   font-size: 13px !important;
   border-radius: 999px !important;
 }
+#emJogo.ej-fiel .ej-roll-entry button[data-p4="rolagens"]::before {
+  content: none !important;
+  display: none !important;
+}
 #emJogo.ej-fiel .ej-roll-entry .ej-sync {
   font-size: 0 !important;
-  width: 9px !important;
-  height: 9px !important;
+  width: 10px !important;
+  height: 10px !important;
   border-radius: 50% !important;
   background: #1b8a5a !important;
   display: inline-block !important;
   margin-right: 6px !important;
   vertical-align: middle !important;
 }
+#emJogo.ej-fiel .ej-roll-entry button[data-status="Guardando…"] .ej-sync,
+#emJogo.ej-fiel .ej-roll-entry button[data-status="Buscando ficha"] .ej-sync {
+  background: #c48218 !important;
+}
+#emJogo.ej-fiel .ej-roll-entry button[data-status="Sem conexão"] .ej-sync {
+  background: #a62b22 !important;
+}
 #emJogo.ej-fiel .ej-roll-entry button[data-status="Só neste aparelho"] .ej-sync {
-  background: #b87c24 !important;
+  background: #7a6246 !important;
 }
 #emJogo.ej-fiel .ej-title > .ficha-conta,
 #emJogo.ej-fiel .ej-title > div:has(button) {
@@ -4384,38 +4396,44 @@ body[data-tema-mesa=true] > .foot {
   display: none !important;
 }
 
-/* Teclado PIN nativo no Login (evita teclado do iOS Safari quebrar a tela) */
+/* Teclado PIN nativo no Login (compacto no iPhone 402x700 para Entrar caber junto) */
 #pirateLogin .room-pin-pad {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-  margin: 4px 0;
+  gap: 6px;
+  margin: 2px 0;
 }
 #pirateLogin .room-pin-pad[hidden] {
   display: none !important;
 }
 #pirateLogin .room-pin-key {
-  min-height: 48px !important;
+  min-height: 44px !important;
   font-family: var(--mp-font-ui) !important;
-  font-size: 20px !important;
+  font-size: 19px !important;
   font-weight: 800 !important;
   font-variant-numeric: tabular-nums;
-  padding: 6px !important;
+  padding: 4px !important;
 }
 #pirateLogin .room-pin-key.room-pin-aux {
-  font-size: 14px !important;
+  font-size: 13.5px !important;
   font-weight: 700 !important;
 }
 #pirateLogin .room-pin-toggle {
   min-height: 36px !important;
   font-family: var(--mp-font-ui) !important;
-  font-size: 13.5px !important;
+  font-size: 13px !important;
   font-weight: 600 !important;
   background: transparent !important;
   border: 1px dashed #8a6435 !important;
   color: #462e14 !important;
   border-radius: 6px !important;
-  padding: 6px 10px !important;
+  padding: 4px 10px !important;
+}
+#pirateLogin .room-access-form {
+  gap: 7px !important;
+}
+#pirateLogin .pirate-login-card {
+  overflow: auto !important;
 }
 
 /* Menu (Desktop & Mobile): Glossário centralizado/full-width, sem botões órfãos, Sair full-width */
@@ -4478,10 +4496,10 @@ body.naval-active #navalPanel .naval-wrap > .naval-summary-card {
   background: #1b8a5a;
 }
 .naval-hdr-share {
-  min-width: 38px !important;
-  min-height: 36px !important;
+  min-width: 44px !important;
+  min-height: 44px !important;
   padding: 4px 8px !important;
-  font-size: 16px !important;
+  font-size: 17px !important;
   border-radius: 6px !important;
   background: #f5e6c5 !important;
   border: 1px solid #8a6435 !important;
@@ -4489,11 +4507,13 @@ body.naval-active #navalPanel .naval-wrap > .naval-summary-card {
   cursor: pointer;
 }
 dialog.naval-config-dialog[open] {
-  width: min(760px, calc(100vw - 24px)) !important;
+  width: min(820px, calc(100vw - 24px)) !important;
   max-height: calc(100svh - 32px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) !important;
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  background: #f5e6c7 !important;
+  color: #23160a !important;
 }
 .naval-modal-tabs {
   display: grid;
@@ -4507,11 +4527,211 @@ dialog.naval-config-dialog[open] {
   color: #fff6df !important;
   border-color: #c89b4f !important;
 }
+.naval-modal-notice {
+  margin: 0 0 10px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: #fff3d6;
+  border: 1px solid #a77c3b;
+  color: #3a240e;
+  font-weight: 700;
+  font-size: 13.5px;
+}
 .naval-modal-body {
   flex: 1 1 auto;
   overflow-y: auto;
   overscroll-behavior: contain;
   padding-right: 4px;
+  color: #23160a !important;
+}
+/* P0-02 & P0-03 FIX: Contraste AAA (> 9:1) e grid legível dentro de #navalConfigDialog */
+#navalConfigDialog .naval-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)) !important;
+  gap: 10px !important;
+  margin-bottom: 12px !important;
+}
+#navalConfigDialog .naval-stat {
+  background: #fbf2db !important;
+  border: 1px solid #b48b53 !important;
+  border-radius: 8px !important;
+  padding: 10px 12px !important;
+  color: #23160a !important;
+  text-align: center;
+}
+#navalConfigDialog .naval-stat span {
+  display: block;
+  font-family: var(--mp-font-ui) !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  color: #4b341c !important;
+}
+#navalConfigDialog .naval-stat strong {
+  display: block;
+  font-family: var(--mp-font-ui) !important;
+  font-size: 20px !important;
+  font-weight: 800 !important;
+  color: #124447 !important;
+  margin-top: 2px;
+}
+#navalConfigDialog .naval-stat small,
+#navalConfigDialog .naval-muted,
+#navalConfigDialog .naval-help {
+  color: #4b341c !important;
+  font-size: 13px !important;
+  line-height: 1.4 !important;
+}
+#navalConfigDialog .naval-label {
+  display: grid;
+  gap: 5px;
+  color: #23160a !important;
+  font-weight: 700;
+  font-size: 14px;
+  margin: 10px 0;
+}
+#navalConfigDialog :is(input, select, textarea) {
+  background: #fff9eb !important;
+  color: #23160a !important;
+  border: 1.5px solid #8a6435 !important;
+  border-radius: 6px !important;
+  padding: 9px 11px !important;
+  font-family: var(--mp-font-body) !important;
+}
+#navalConfigDialog textarea {
+  min-height: 120px !important;
+  line-height: 1.45 !important;
+  resize: vertical;
+}
+#navalConfigDialog h4 {
+  margin: 16px 0 8px !important;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #c59f66;
+  color: #23160a !important;
+  font-size: 17px !important;
+}
+#navalConfigDialog .naval-upgrades {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)) !important;
+  gap: 10px !important;
+}
+#navalConfigDialog .naval-upgrade {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto !important;
+  align-items: start !important;
+  gap: 8px 10px !important;
+  padding: 12px 14px !important;
+  background: #fbf3df !important;
+  border: 1.5px solid #a8824c !important;
+  border-radius: 8px !important;
+  color: #23160a !important;
+  word-break: normal !important;
+  overflow-wrap: break-word !important;
+}
+#navalConfigDialog .naval-upgrade.active {
+  background: #e6f1ee !important;
+  border-color: #16595b !important;
+  box-shadow: inset 0 0 0 1px #16595b;
+}
+#navalConfigDialog .naval-upgrade-head strong {
+  display: block;
+  font-family: var(--mp-font-title) !important;
+  font-size: 16px !important;
+  color: #1e1207 !important;
+  line-height: 1.25 !important;
+}
+#navalConfigDialog .naval-upgrade-head small {
+  display: block;
+  font-family: var(--mp-font-ui) !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  color: #144d50 !important;
+  margin-top: 2px;
+}
+#navalConfigDialog .naval-upgrade .naval-pair {
+  display: inline-flex;
+  gap: 6px;
+}
+#navalConfigDialog .naval-upgrade .naval-pair button {
+  min-width: 38px !important;
+  min-height: 38px !important;
+  font-weight: 800;
+  font-size: 18px;
+}
+#navalConfigDialog .naval-blocker,
+#navalConfigDialog .naval-details {
+  grid-column: 1 / -1 !important;
+}
+#navalConfigDialog .naval-blocker {
+  margin: 0 !important;
+  padding: 6px 10px !important;
+  border-radius: 5px !important;
+  background: #f8e3de !important;
+  border: 1px solid #b55444 !important;
+  color: #6b1a12 !important;
+  font-family: var(--mp-font-ui) !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  line-height: 1.35 !important;
+}
+#navalConfigDialog .naval-details {
+  background: rgba(235, 217, 179, 0.45) !important;
+  border: 1px solid #c9a66b !important;
+  border-radius: 6px !important;
+  padding: 6px 10px !important;
+  color: #2c1c0e !important;
+}
+#navalConfigDialog .naval-details summary {
+  cursor: pointer;
+  font-family: var(--mp-font-ui) !important;
+  font-weight: 700 !important;
+  font-size: 13.5px !important;
+  color: #15474a !important;
+}
+#navalConfigDialog .naval-details p {
+  margin: 6px 0 0 !important;
+  font-size: 13.5px !important;
+  line-height: 1.45 !important;
+  color: #2c1c0e !important;
+}
+#navalConfigDialog .naval-hero {
+  display: grid !important;
+  grid-template-columns: minmax(140px, 200px) minmax(0, 1fr) !important;
+  gap: 14px !important;
+  align-items: start;
+  margin-bottom: 12px;
+}
+@media (max-width: 620px) {
+  #navalConfigDialog .naval-hero {
+    grid-template-columns: 1fr !important;
+  }
+}
+#navalConfigDialog .naval-type-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)) !important;
+  gap: 8px !important;
+}
+#navalConfigDialog .naval-type {
+  padding: 12px 10px 14px !important;
+  background: #fbf3df !important;
+  border: 1.5px solid #9d7642 !important;
+  border-radius: 8px !important;
+  color: #23160a !important;
+  text-align: center;
+  line-height: 1.3 !important;
+}
+#navalConfigDialog .naval-type small {
+  display: block;
+  color: #4b341c !important;
+  font-size: 12.5px !important;
+  margin-top: 3px;
+}
+#navalConfigDialog .naval-type[aria-pressed="true"] {
+  background: linear-gradient(180deg, #165558, #0d3a3d) !important;
+  border: 2px solid #d7b264 !important;
+  color: #fff6df !important;
+}
+#navalConfigDialog .naval-type[aria-pressed="true"] small {
+  color: #e6f5f0 !important;
 }
 
 /* Navios: Escuna/selecionado mantém moldura 9-slice, padding interno seguro, Descrição sem corte */
@@ -4573,16 +4793,26 @@ body.naval-active #navalPanel .naval-pill {
     background: transparent !important;
   }
 
-  /* 1 ÚNICO scroll nativo no documento (exceto Login e Modo Ação) */
-  html,
+  /* 1 ÚNICO scroll nativo no viewport (sem overflow-y:auto duplo que quebrava sticky no iOS) */
+  html {
+    height: auto !important;
+    overflow-x: clip !important;
+    overflow-y: visible !important;
+  }
   body:not(.pirate-auth-locked):is([data-tema-mesa=true],[data-tema=fantasia]),
   body.naval-active:not(.pirate-auth-locked):has(#navalPanel:not([hidden])),
   body:not(.pirate-auth-locked):has(#mestrePanel:not([hidden])) {
     height: auto !important;
     min-height: 100dvh !important;
-    overflow-y: auto !important;
-    overflow-x: hidden !important;
+    overflow-x: clip !important;
+    overflow-y: visible !important;
     -webkit-overflow-scrolling: touch;
+  }
+  /* Deixa o fundo de MAR aparecer também em Navios e Mestre no celular */
+  body.naval-active:not([data-tema=fantasia]) #navalPanel,
+  body:not([data-tema=fantasia]) #mestrePanel {
+    background: transparent !important;
+    background-image: none !important;
   }
 
   /* Desliga TODOS os sub-scrolls presos e headers gigantes na Ficha e Navios */
@@ -5967,7 +6197,8 @@ function mount(container,{client,status}){
   view.prepend(roles(perfil==='mestre'));
   const f=node('form',null,'room-access-form'),inp=field(f,'Senha / PIN','password','current-password','room-entry-password');
   inp.required=true;inp.maxLength=128;
-  // Teclado PIN nativo no próprio site: evita abrir o teclado do iOS Safari e quebrar a tela.
+  // Teclado PIN nativo por padrão em toque (iOS/Android); no Desktop começa com teclado físico liberado.
+  const isTouch=typeof matchMedia==='function'&&matchMedia('(pointer: coarse)').matches;
   let nativeKb=false;
   const setPinMode=on=>{
    nativeKb=!on;
@@ -5990,7 +6221,7 @@ function mount(container,{client,status}){
   const kbToggle=button('Usar teclado do aparelho (letras)',()=>setPinMode(nativeKb),'room-pin-toggle');
   f.append(pad,kbToggle);
   submit(f,'Entrar');back(f);view.append(f);
-  setPinMode(true);
+  setPinMode(isTouch);
   f.onsubmit=ev=>{ev.preventDefault();if(!inp.value)return;const value=inp.value;inp.value='';message('');begin(async()=>{const x=await client.login(perfil,value);if(!x.ok)message(errorText(x))})};
  }
  function create(){
@@ -7420,7 +7651,7 @@ async function changeResource(id,what){
 function error(e){notice=e?.message||String(e);render()}
 function announce(s){notice=s;render()}
 async function change(fn){try{if(await store.change(fn)===false)announce('Alteração não permitida pelos limites atuais.');else{notice='';render()}}catch(e){error(e)}}
-function syncRoute(){if(!campaignRoomId||store.mode!=='firebase')return;let u=new URL(location.href);u.searchParams.delete('navio');u.pathname=active?'/navios/'+N.shipSlug(data.ship.name):'/';u.hash=page==='mestre'||wish?'mestre':'';if(u.href!==location.href)history.replaceState(null,'',u.href)}
+function syncRoute(){if(!campaignRoomId||store.mode!=='firebase')return;let u=new URL(location.href);u.searchParams.delete('navio');u.pathname='/';u.hash=active?'navios':(page==='mestre'||wish?'mestre':'');if(u.href!==location.href)history.replaceState(null,'',u.href)}
 function subscribe(){clearPortraitCache();portraitMessage='';unsub?.();unsub=store.subscribe((v,c)=>{let link=connected!==c,before=JSON.stringify(data.players[who()]?.play),after;data=v;connected=c;globalThis.ForjaTemaMesa?.update(store,data,c);if(link)clearPortraitCache();ForjaFicha.attach(store,c);globalThis.ForjaNivel?.update(store,data,c);acting();mastering();after=JSON.stringify(data.players[who()]?.play);if(pullWounds()||link||before!==after)personalControls();syncRoute();if(active)render();if(c)syncPersonal();if(link)refreshPortraitUI()});refreshPortraitUI()}
 // O painel do mestre so existe para quem e mestre ou dono, com a mesa conectada.
 function mastering(){let ok=ForjaMestre.attach(store,connected);if(ok&&wish){wish=false;activate('mestre')}else if(!ok&&page==='mestre')activate('personagens')}
@@ -7598,11 +7829,25 @@ function renderNavalModal(){
   d.addEventListener('change',handleNavalChange);
  }
  if(!navalModalTab)return;
+ // Preserva scroll, details abertos e texto em digitação durante atualizações compartilhadas
+ const prevBody=d.querySelector('.naval-modal-body');
+ const prevScroll=prevBody?prevBody.scrollTop:0;
+ const openDetails=new Set([...d.querySelectorAll('details[data-naval-details][open]')].map(e=>e.dataset.navalDetails));
+ const focus=document.activeElement;
+ const keep=focus&&d.contains(focus)&&['INPUT','TEXTAREA'].includes(focus.tagName)&&focus.type!=='file'?{field:focus.dataset.navalField,value:focus.value,sel:focus.selectionStart}:null;
  const s=data.ship,d2=M.derive(s,data.players);
  const title=navalModalTab==='melhorias'?'Melhorias & Evolução do Navio':'Configurações da Embarcação';
  d.innerHTML='<div class="dialog-top"><h2>'+title+'</h2><button type="button" data-naval-modal-close aria-label="Fechar">×</button></div>'
   +'<div class="naval-modal-tabs" role="tablist"><button type="button" role="tab" data-naval-modal-tab="melhorias" aria-selected="'+(navalModalTab==='melhorias')+'">Melhorias navais</button><button type="button" role="tab" data-naval-modal-tab="embarcacao" aria-selected="'+(navalModalTab==='embarcacao')+'">Embarcação e tipo</button></div>'
+  +(notice?'<p class="naval-modal-notice" role="status">'+escN(notice)+'</p>':'')
   +'<div class="naval-modal-body">'+(navalModalTab==='melhorias'?upgrades(s,d2):shipBasics(s,d2))+'</div>';
+ for(const el of d.querySelectorAll('details[data-naval-details]'))el.open=openDetails.has(el.dataset.navalDetails);
+ const nextBody=d.querySelector('.naval-modal-body');
+ if(nextBody)nextBody.scrollTop=prevScroll;
+ if(keep){
+  const f=d.querySelector('[data-naval-field="'+keep.field+'"]');
+  if(f){f.value=keep.value;f.focus({preventScroll:true});if(keep.sel!=null)try{f.setSelectionRange(keep.sel,keep.sel)}catch{}}
+ }
 }
 function render(){syncNavalHeader();if(!active)return;
  let root=$n('navalPanel'),s=data.ship,d=M.derive(s,data.players),focus=document.activeElement,keep=focus&&root.contains(focus)&&['INPUT','TEXTAREA'].includes(focus.tagName)&&focus.type!=='file'?{field:focus.dataset.navalField,npc:focus.dataset.navalNpc,prop:focus.dataset.prop,value:focus.value,sel:focus.selectionStart}:null,scroll=root.scrollTop;
@@ -7630,7 +7875,7 @@ function jumpNaval(to){
  if(el){el.scrollIntoView({block:'start',behavior:'auto'});el.focus({preventScroll:true})}
 }
 function confirmN(title,body,fn){confirmAction=fn;$n('navalDialogTitle').textContent=title;$n('navalDialogText').textContent=body;$n('navalDialogInput').hidden=true;$n('navalDialogOK').textContent='Confirmar';$n('navalDialog').showModal()}
-function inviteUrl(){if(campaignRoomId){let u=new URL(location.href);if(u.hostname==='mesa-pirata-agghhhh.web.app')u.hostname='mesa-pirata.web.app';u.pathname='/navios/'+N.shipSlug(data.ship.name);u.searchParams.delete('navio');u.hash='';return u.href}let u=new URL(location.href);u.searchParams.set('navio',store.id);u.hash='navios';return u.href}
+function inviteUrl(){if(campaignRoomId){let u=new URL(location.href);u.searchParams.delete('navio');u.pathname='/';u.hash='navios';return u.href}let u=new URL(location.href);u.pathname='/';u.searchParams.set('navio',store.id);u.hash='navios';return u.href}
 async function connect(id,create){if(busy)return;busy=true;notice='Conectando…';render();try{let next=await N.firebaseStore(M,settings,id,{create,draft:create?data.ship:null});if(!ForjaAccess.isAllowed()){next.close();return}store.close();store=next;dirty='';subscribe();if(campaignRoomId)syncRoute();else{let u=new URL(location.href);u.searchParams.set('navio',id);if(active)u.hash='navios';history.replaceState(null,'',u.href)}notice='Navio compartilhado conectado.';render()}catch(e){error(e)}finally{busy=false}}
 function switchLocal(){store.close();store=N.localStore(M,localStorage,localUid);dirty='';subscribe();let u=new URL(location.href);u.searchParams.delete('navio');u.hash='navios';history.replaceState(null,'',u.href);notice='Modo local.';render()}
 async function action(a){if(['link','unlink'].includes(a)&&ForjaFicha.viewing())return announce('Volte para a sua ficha antes.');if(a==='reconnect'&&campaignRoomId)return connect(campaignRoomId,false);if(a==='npc'){let id=N.roomId();return change(s=>{s.npcs={...s.npcs,[id]:{name:'Novo tripulante',role:'',specialty:'',portrait:''}}})}
@@ -8959,7 +9204,7 @@ function mount(){
   for(const key of ['mobileHeader','playerHeader'])delete doc.body.dataset[key];
   doc.body.dataset[media.matches?'mobileHeader':'playerHeader']='true';
   const items=[exit,sections[0],'glossaryButton','toggleGuide',
-   sections[1],'exportFG','pdfSheet','menuBackup','abrirCriacao','forjaLevelUp','fichasDaMesa',
+   sections[1],'exportFG','pdfSheet','menuBackup','abrirCriacao','forjaLevelUp','forjaLevelUpFallback','fichasDaMesa',
    sections[2],'pirataFullscreen','appUpdateButton',
    'piratePasswordButton','pirateAccessButton','reset','apagarFicha','pirateSignOut'];
   let prev=null;
@@ -9180,6 +9425,7 @@ else instalar();
 })();
 
 /* NAVAL:JS:END */
+
 
 
 

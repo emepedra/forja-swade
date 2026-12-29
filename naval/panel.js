@@ -28,7 +28,7 @@ async function changeResource(id,what){
 function error(e){notice=e?.message||String(e);render()}
 function announce(s){notice=s;render()}
 async function change(fn){try{if(await store.change(fn)===false)announce('Alteração não permitida pelos limites atuais.');else{notice='';render()}}catch(e){error(e)}}
-function syncRoute(){if(!campaignRoomId||store.mode!=='firebase')return;let u=new URL(location.href);u.searchParams.delete('navio');u.pathname=active?'/navios/'+N.shipSlug(data.ship.name):'/';u.hash=page==='mestre'||wish?'mestre':'';if(u.href!==location.href)history.replaceState(null,'',u.href)}
+function syncRoute(){if(!campaignRoomId||store.mode!=='firebase')return;let u=new URL(location.href);u.searchParams.delete('navio');u.pathname='/';u.hash=active?'navios':(page==='mestre'||wish?'mestre':'');if(u.href!==location.href)history.replaceState(null,'',u.href)}
 function subscribe(){clearPortraitCache();portraitMessage='';unsub?.();unsub=store.subscribe((v,c)=>{let link=connected!==c,before=JSON.stringify(data.players[who()]?.play),after;data=v;connected=c;globalThis.ForjaTemaMesa?.update(store,data,c);if(link)clearPortraitCache();ForjaFicha.attach(store,c);globalThis.ForjaNivel?.update(store,data,c);acting();mastering();after=JSON.stringify(data.players[who()]?.play);if(pullWounds()||link||before!==after)personalControls();syncRoute();if(active)render();if(c)syncPersonal();if(link)refreshPortraitUI()});refreshPortraitUI()}
 // O painel do mestre so existe para quem e mestre ou dono, com a mesa conectada.
 function mastering(){let ok=ForjaMestre.attach(store,connected);if(ok&&wish){wish=false;activate('mestre')}else if(!ok&&page==='mestre')activate('personagens')}
@@ -206,11 +206,25 @@ function renderNavalModal(){
   d.addEventListener('change',handleNavalChange);
  }
  if(!navalModalTab)return;
+ // Preserva scroll, details abertos e texto em digitação durante atualizações compartilhadas
+ const prevBody=d.querySelector('.naval-modal-body');
+ const prevScroll=prevBody?prevBody.scrollTop:0;
+ const openDetails=new Set([...d.querySelectorAll('details[data-naval-details][open]')].map(e=>e.dataset.navalDetails));
+ const focus=document.activeElement;
+ const keep=focus&&d.contains(focus)&&['INPUT','TEXTAREA'].includes(focus.tagName)&&focus.type!=='file'?{field:focus.dataset.navalField,value:focus.value,sel:focus.selectionStart}:null;
  const s=data.ship,d2=M.derive(s,data.players);
  const title=navalModalTab==='melhorias'?'Melhorias & Evolução do Navio':'Configurações da Embarcação';
  d.innerHTML='<div class="dialog-top"><h2>'+title+'</h2><button type="button" data-naval-modal-close aria-label="Fechar">×</button></div>'
   +'<div class="naval-modal-tabs" role="tablist"><button type="button" role="tab" data-naval-modal-tab="melhorias" aria-selected="'+(navalModalTab==='melhorias')+'">Melhorias navais</button><button type="button" role="tab" data-naval-modal-tab="embarcacao" aria-selected="'+(navalModalTab==='embarcacao')+'">Embarcação e tipo</button></div>'
+  +(notice?'<p class="naval-modal-notice" role="status">'+escN(notice)+'</p>':'')
   +'<div class="naval-modal-body">'+(navalModalTab==='melhorias'?upgrades(s,d2):shipBasics(s,d2))+'</div>';
+ for(const el of d.querySelectorAll('details[data-naval-details]'))el.open=openDetails.has(el.dataset.navalDetails);
+ const nextBody=d.querySelector('.naval-modal-body');
+ if(nextBody)nextBody.scrollTop=prevScroll;
+ if(keep){
+  const f=d.querySelector('[data-naval-field="'+keep.field+'"]');
+  if(f){f.value=keep.value;f.focus({preventScroll:true});if(keep.sel!=null)try{f.setSelectionRange(keep.sel,keep.sel)}catch{}}
+ }
 }
 function render(){syncNavalHeader();if(!active)return;
  let root=$n('navalPanel'),s=data.ship,d=M.derive(s,data.players),focus=document.activeElement,keep=focus&&root.contains(focus)&&['INPUT','TEXTAREA'].includes(focus.tagName)&&focus.type!=='file'?{field:focus.dataset.navalField,npc:focus.dataset.navalNpc,prop:focus.dataset.prop,value:focus.value,sel:focus.selectionStart}:null,scroll=root.scrollTop;
@@ -238,7 +252,7 @@ function jumpNaval(to){
  if(el){el.scrollIntoView({block:'start',behavior:'auto'});el.focus({preventScroll:true})}
 }
 function confirmN(title,body,fn){confirmAction=fn;$n('navalDialogTitle').textContent=title;$n('navalDialogText').textContent=body;$n('navalDialogInput').hidden=true;$n('navalDialogOK').textContent='Confirmar';$n('navalDialog').showModal()}
-function inviteUrl(){if(campaignRoomId){let u=new URL(location.href);if(u.hostname==='mesa-pirata-agghhhh.web.app')u.hostname='mesa-pirata.web.app';u.pathname='/navios/'+N.shipSlug(data.ship.name);u.searchParams.delete('navio');u.hash='';return u.href}let u=new URL(location.href);u.searchParams.set('navio',store.id);u.hash='navios';return u.href}
+function inviteUrl(){if(campaignRoomId){let u=new URL(location.href);u.searchParams.delete('navio');u.pathname='/';u.hash='navios';return u.href}let u=new URL(location.href);u.pathname='/';u.searchParams.set('navio',store.id);u.hash='navios';return u.href}
 async function connect(id,create){if(busy)return;busy=true;notice='Conectando…';render();try{let next=await N.firebaseStore(M,settings,id,{create,draft:create?data.ship:null});if(!ForjaAccess.isAllowed()){next.close();return}store.close();store=next;dirty='';subscribe();if(campaignRoomId)syncRoute();else{let u=new URL(location.href);u.searchParams.set('navio',id);if(active)u.hash='navios';history.replaceState(null,'',u.href)}notice='Navio compartilhado conectado.';render()}catch(e){error(e)}finally{busy=false}}
 function switchLocal(){store.close();store=N.localStore(M,localStorage,localUid);dirty='';subscribe();let u=new URL(location.href);u.searchParams.delete('navio');u.hash='navios';history.replaceState(null,'',u.href);notice='Modo local.';render()}
 async function action(a){if(['link','unlink'].includes(a)&&ForjaFicha.viewing())return announce('Volte para a sua ficha antes.');if(a==='reconnect'&&campaignRoomId)return connect(campaignRoomId,false);if(a==='npc'){let id=N.roomId();return change(s=>{s.npcs={...s.npcs,[id]:{name:'Novo tripulante',role:'',specialty:'',portrait:''}}})}
