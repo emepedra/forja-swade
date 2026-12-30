@@ -6,7 +6,7 @@ const FLAGS=R.LIST.filter(r=>r.flag),NOTE_WAIT=700;
 const ICONS={bene:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/>',cond:'<path d="M12 3 22 20H2Z"/><path d="M12 10v4M12 17v.01"/>',paz:'<path d="M5 4l14 16M19 4 5 20"/><path d="M4 15l5 5M20 15l-5 5"/>',sono:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',nova:'<path d="M5 21V4M5 5h13l-3 4 3 4H5"/>',volta:'<path d="M9 7 4 12l5 5"/><path d="M4 12h10a5 5 0 0 1 0 10h-2"/>',navio:'<path d="M2 17h20l-3 5H6Z"/><path d="M11 17V2M11 4c5 1 7 5 7 9h-7M11 6c-4 1-6 4-6 7h6"/>'};
 const QUICK=[['bene','Dar bene'],['cond','Condição'],['paz','Fim da luta'],['sono','Descanso 1 h'],['nova','Nova sessão'],['volta','Desfazer']];
 const ATTR={agility:'Agilidade',smarts:'Astúcia',spirit:'Espírito',strength:'Força',vigor:'Vigor'};
-let M,esc,go,store=null,online=false,shown=false,tab='mesa',open='',stops=[],sheets={},scenes=null,combatScene=null,fg=null,refused=false,skip=new Set(),notes={},timers={},history=[],busy=false,last='',root=null,dlg=null,tabButton=null,toastTimer,accept=null,numbers=null,crewGrid=null,initSlot=null,initKey='',notice='',clockOffset=0,queueTimer=null;
+let M,esc,go,store=null,online=false,shown=false,tab='mesa',open='',stops=[],sheets={},scenes=null,combatScene=null,fg=null,refused=false,skip=new Set(),collapsedScenes=new Set(),notes={},timers={},history=[],busy=false,last='',root=null,dlg=null,libDlg=null,tabButton=null,toastTimer,accept=null,numbers=null,crewGrid=null,initSlot=null,initKey='',notice='',clockOffset=0,queueTimer=null;
 const icon=n=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+ICONS[n]+'</svg>';
 const allowed=()=>!!store&&store.mode==='firebase'&&ForjaAccess.isAdmin();
 const data=()=>store.read(),players=()=>data().players,first=n=>String(n||'').trim().split(/\s+/)[0];
@@ -25,14 +25,14 @@ const start=uid=>info(uid)?.bennies??3;
 
 // ---- Tela
 const pips=(n,m,c='on')=>'<span class="ms-pips">'+Array.from({length:Math.min(m,20)},(_,i)=>'<i class="'+(i<n?c:'')+'"></i>').join('')+'</span>';
-const guess='<span class="ms-prov">provisório</span>';
+const guess='';
 function step(name,v,max,kind,id,key,extra=''){const off=!online||busy;return '<div class="ms-passo"><span>'+name+' '+extra+'</span><button data-ms="passo" data-k="'+key+'" data-t="'+kind+'" data-id="'+esc(id)+'" data-d="-1" aria-label="Diminuir '+name+'" '+(v<=0||off?'disabled':'')+'>−</button><output>'+v+(max==null?'':' / '+max)+'</output><button data-ms="passo" data-k="'+key+'" data-t="'+kind+'" data-id="'+esc(id)+'" data-d="1" aria-label="Aumentar '+name+'" '+(max!=null&&v>=max||off?'disabled':'')+'>+</button></div>'}
 const safe=u=>window.ForjaNaval?.imageURL?.(u)||(/^(https:\/\/|http:\/\/127\.0\.0\.1:9199\/)/.test(u||'')?u:'');
 function playerCard([uid,p]){
  const [tone,word]=G.status(R,p),i=info(uid),on=open===uid,v=id=>R.read(p,id)||0,name=p.name||'Sem nome',others=FLAGS.filter(f=>v(f.id)&&f.name!==word).map(f=>f.name),pen=G.penalty(R,p),b=v('bennies'),initials=name.trim().split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase(),off=!online||busy?'disabled':'';
  const top='<button class="ms-topo" data-ms="abre" data-id="'+esc(uid)+'" aria-expanded="'+on+'"><span class="ms-av" aria-hidden="true">'+(safe(p.portrait)?'<img alt="" src="'+esc(safe(p.portrait))+'">':esc(initials))+'</span><span class="ms-nome"><strong>'+esc(name)+'</strong><small>'+esc(i?.role||'')+'</small></span><span class="ms-selo">'+word+'</span><span role="img" aria-label="Ferimentos: '+p.wounds+' de '+p.maxWounds+'" class="ms-so">'+pips(p.wounds,p.maxWounds)+'</span><span class="ms-rec"><span class="ms-bene">'+icon('bene')+'<b>'+b+'</b> '+(b===1?'bene':'benes')+'</span>'+(v('fatigue')&&!['Fatigado','Exausto'].includes(word)?'<span>Fadiga <b>'+v('fatigue')+'</b></span>':'')+'</span>'+(others.length?'<span class="ms-conds">'+others.join(', ')+'</span>':'')+'</button>';
  const more=!on?'':'<div class="ms-mais"><div class="ms-passos">'+step('Ferimentos',p.wounds,p.maxWounds,'pc',uid,'wounds')+step('Fadiga',v('fatigue'),2,'pc',uid,'fatigue')+step('Benes',b,null,'pc',uid,'bennies')+(R.read(p,'pp')!==null?step('Pontos de Poder',v('pp'),Math.max(i?.mage?.max||0,v('pp')),'pc',uid,'pp'):'')+'</div><div class="ms-chips" role="group" aria-label="Condições de '+esc(name)+'">'+FLAGS.map(f=>'<button data-ms="flag" data-id="'+esc(uid)+'" data-k="'+f.id+'" aria-pressed="'+!!v(f.id)+'" '+off+'>'+f.name+'</button>').join('')+'</div><div class="ms-fatos">'+(pen?'<span>Penalidade nos testes <b>−'+pen+'</b></span>':'')+(i?'<span>Movimentação <b>'+i.pace+'</b></span><span>Aparar <b>'+i.parry+'</b></span><span>Resistência <b>'+i.tough+'</b></span>':'<span>A ficha inteira ainda não está na conta deste jogador.</span>')+'</div><div class="ms-bots"><button data-ms="dano" data-id="'+esc(uid)+'" '+off+'>Aplicar dano</button>'+'</div></div>';
- const actions=i?'<div class="ms-bots"><button data-ms="ficha" data-id="'+esc(uid)+'">Abrir ficha</button><button class="forja-apagar" data-ms="apagar" data-id="'+esc(uid)+'">Apagar ficha</button></div>':'';
+ const actions=i?'<div class="ms-bots"><button data-ms="ficha" data-id="'+esc(uid)+'">Abrir ficha</button><button class="forja-apagar" data-ms="apagar" data-id="'+esc(uid)+'">Apagar ficha</button></div>':'<div class="ms-bots"><button class="forja-apagar" data-ms="removercard" data-id="'+esc(uid)+'" '+off+'>Remover da mesa</button></div>';
  return '<article class="ms-card ms-pc '+tone+(on?' aberto':'')+'">'+top+actions+more+'</article>';
 }
 function shipCard(){
@@ -51,14 +51,15 @@ const delayed=n=>!!n.go&&!n.made&&online&&fg==='on'&&Date.now()+clockOffset-Numb
 function npcState(n){if(n.made)return {word:'No FG',detail:'Importação confirmada.',tone:'',retry:false};if(!n.go)return {word:'Pronto para enviar',detail:'',tone:'',retry:false};if(!online)return {word:'Na fila',detail:'Sem conexão com a mesa. O envio fica guardado.',tone:'fila',retry:false};if(fg==='denied')return {word:'Conexão não verificada',detail:'Entre novamente como Mestre e confira a conexão da ponte.',tone:'ms-queue-alert',retry:false};if(fg===null)return {word:'Verificando ponte',detail:'Aguarde a confirmação de conexão.',tone:'fila',retry:false};if(fg!=='on')return {word:'Aguardando ponte',detail:'Abra o painel local da ponte nesta sala e use /ponte on no Fantasy Grounds.',tone:'fila',retry:false};if(delayed(n))return {word:'Sem confirmação do FG',detail:'Confira o encontro no Fantasy Grounds. Se não foi importado, tente novamente.',tone:'ms-queue-alert',retry:true};return {word:'Na fila',detail:'Aguardando confirmação do Fantasy Grounds.',tone:'fila',retry:false}}
 function tickQueue(){clearInterval(queueTimer);queueTimer=null;if(shown&&allowed()&&online&&tab==='prep'&&Object.values(scenes||{}).some(c=>Object.values(c.npcs||{}).some(n=>n.go&&!n.made)))queueTimer=setInterval(draw,2000)}
 function sceneCard([id,c]){
- const npcs=sorted(c.npcs),n=amount(npcs.filter(waiting)),off=online&&!busy?'':'disabled';
+ const npcs=sorted(c.npcs),n=amount(npcs.filter(waiting)),off=online&&!busy?'':'disabled',col=collapsedScenes.has(id);
  const rows=npcs.map(([nid,x])=>{const st=npcState(x),sent=!!(x.made||x.go);return '<div class="ms-npc"><label><input type="checkbox" id="ms-ck-'+nid+'" data-ck="'+nid+'" '+(skip.has(nid)&&!sent?'':'checked')+' '+(sent?'disabled':'')+'><span><strong>'+(x.count>1?x.count+' × ':'')+esc(x.name)+'</strong><small>'+(x.wild?'Carta Selvagem':'Extra')+'. '+esc(G.describe(x,F.SKILLS))+'</small></span></label><div class="ms-npc-state"><span class="ms-tag '+st.tone+'">'+st.word+'</span>'+(st.detail?'<small class="ms-npc-detail">'+st.detail+'</small>':'')+'</div><div class="ms-npc-actions">'+(st.retry?'<button data-ms="retry" data-id="'+id+'" data-n="'+nid+'" '+off+'>Tentar novamente</button>':'')+'<button data-ms="npc" data-id="'+id+'" data-n="'+nid+'" aria-label="'+(sent?'Ver ':'Editar ')+esc(x.name)+'" '+off+'>'+(sent?'Ver':'Editar')+'</button></div></div>'}).join('');
- return '<article class="ms-card ms-cena"><div class="ms-cab"><h2>'+esc(c.name)+'</h2><button data-ms="npc" data-id="'+id+'" '+off+'>Novo NPC</button><button data-ms="cena" data-id="'+id+'" '+off+'>Editar cena</button></div><label class="ms-campo">Anotações<textarea id="ms-nota-'+id+'" data-nota="'+id+'" maxlength="5000">'+esc(notes[id]??c.notes??'')+'</textarea></label><div>'+(rows||'<p class="ms-sub">Nenhum NPC nesta cena.</p>')+'</div><button class="ms-main" data-ms="enviar" data-id="'+id+'" '+(n&&online&&!busy?'':'disabled')+'>'+(n?'Enviar '+n+' ao Fantasy Grounds':'Nada para enviar')+'</button></article>';
+ const bodyHtml=col?'':'<label class="ms-campo">Anotações<textarea id="ms-nota-'+id+'" data-nota="'+id+'" maxlength="5000">'+esc(notes[id]??c.notes??'')+'</textarea></label><div>'+(rows||'<p class="ms-sub">Nenhum NPC nesta cena.</p>')+'</div><button class="ms-main" data-ms="enviar" data-id="'+id+'" '+(n&&online&&!busy?'':'disabled')+'>'+(n?'Enviar '+n+' ao Fantasy Grounds':'Nada para enviar')+'</button>';
+ return '<article class="ms-card ms-cena'+(col?' recolhida':'')+'"><div class="ms-cab"><h2>'+esc(c.name)+'</h2><button type="button" class="ms-cena-toggle" data-ms="togglescena" data-id="'+id+'" aria-expanded="'+(!col)+'">'+(col?'Expandir ('+npcs.length+')':'Recolher')+'</button>'+(col?'':'<button data-ms="npc" data-id="'+id+'" '+off+'>Novo NPC</button><button data-ms="cena" data-id="'+id+'" '+off+'>Editar cena</button>')+'</div>'+bodyHtml+'</article>';
 }
 // O que os jogadores ja podem escolher na criacao. Quem le e aplica e a tela de criacao.
 const releases=[
- ['movimento','movement','Movimento pelo celular','Somente no turno do próprio personagem'],
- ['libera','arcane','Liberar fontes arcanas / magia','Magia e poderes na criação'],
+ ['movimento','movement','Movimento pelo celular',''],
+ ['libera','arcane','Liberar fontes arcanas / magia',''],
  ['racas','races','Liberar outras raças','Por padrão, a criação começa como humano'],
  ['equipamentos','offEraEquipment','Liberar equipamentos fora de época','Referência histórica de 1710']
 ];
@@ -66,20 +67,28 @@ function partyLevelCard(){
  const raw=data().unlocks?.partyLevel;
  const lvl=Number.isInteger(raw)&&raw>=0&&raw<=20?raw:(data().unlocks?.levelUp===true?1:0);
  const dis=online&&!busy?'':'disabled';
- return '<article class="ms-card ms-libera ms-party-level"><div><strong>Nível da Party (máx. avanços)</strong><small>Jogadores abaixo deste nível recebem o brilho e o botão de Level Up automaticamente</small></div><div class="ms-party-ctrl" role="group" aria-label="Nível máximo da party"><button type="button" data-ms="partyLevel" data-d="-1" aria-label="Diminuir nível da party" '+(lvl<=0?'disabled':dis)+'>−</button><strong class="ms-party-num" aria-live="polite">'+lvl+'</strong><button type="button" data-ms="partyLevel" data-d="1" aria-label="Aumentar nível da party" '+(lvl>=20?'disabled':dis)+'>+</button></div></article>';
+ return '<article class="ms-card ms-libera ms-party-level"><div class="ms-party-title"><span class="ms-lvl-spark" aria-hidden="true">✦</span><strong>Nível da Party</strong></div><div class="ms-party-ctrl" role="group" aria-label="Nível da Party"><button type="button" data-ms="partyLevel" data-d="-1" aria-label="Diminuir nível da party" '+(lvl<=0?'disabled':dis)+'>−</button><strong class="ms-party-num" aria-live="polite">'+lvl+'</strong><button type="button" data-ms="partyLevel" data-d="1" aria-label="Aumentar nível da party" '+(lvl>=20?'disabled':dis)+'>+</button></div></article>';
 }
 function unlockCard(){
- return '<section class="ms-unlocks" aria-label="Liberações da Mesa"><h2>Liberações da Mesa</h2>'+partyLevelCard()+releases.map(([action,key,title,desc])=>{
+ const dis=online&&!busy?'':'disabled';
+ return '<section class="ms-unlocks" aria-label="Liberações da Mesa">'+partyLevelCard()+releases.map(([action,key,title,desc])=>{
   const on=data().unlocks?.[key]===true;
-  return '<article class="ms-card ms-libera"><div><strong>'+title+'</strong><small>'+desc+'</small></div><button type="button" role="switch" aria-label="'+title+'" aria-checked="'+on+'" data-ms="'+action+'" '+(online&&!busy?'':'disabled')+'>'+(on?'Sim':'Não')+'</button></article>';
+  if(key==='movement'){
+   return '<article class="ms-card ms-libera ms-mov-row"><div><strong>'+title+'</strong></div><div class="ms-seg" role="group" aria-label="'+title+'"><button type="button" data-ms="movimento" data-mode="turno" aria-pressed="'+(!on)+'" '+dis+'>Modo Turno</button><button type="button" data-ms="movimento" data-mode="livre" aria-pressed="'+on+'" '+dis+'>Modo Livre</button></div></article>';
+  }
+  return '<article class="ms-card ms-libera"><div><strong>'+title+'</strong>'+(desc?'<small>'+desc+'</small>':'')+'</div><button type="button" role="switch" aria-label="'+title+'" aria-checked="'+on+'" data-ms="'+action+'" '+dis+'>'+(on?'Sim':'Não')+'</button></article>';
  }).join('')+'</section>';
 }
+function renderLiberacoesDialog(){
+ if(!libDlg||!libDlg.open)return;
+ libDlg.innerHTML='<div class="dialog-top"><h2 id="mestreLiberacoesTitulo">Liberações da Mesa</h2><button type="button" data-ms="fechalib" aria-label="Fechar">×</button></div>'+unlockCard()+'<div class="ms-bots"><button type="button" class="ms-main" data-ms="fechalib">Fechar</button></div>';
+}
 function body(){
- const nav='<header class="ms-cabeca"><h1>Painel do mestre</h1><button type="button" data-ms="fichas">Fichas da mesa</button><button type="button" data-ms="permissoes">Permissões</button><div class="ms-abas" role="tablist" aria-label="Área do painel">'+[['mesa','Mesa'],['prep','Preparar']].map(([k,t])=>'<button role="tab" data-ms="aba" data-v="'+k+'" aria-selected="'+(tab===k)+'">'+t+'</button>').join('')+'</div></header>';
- const bridge='<section class="ms-bridge"><h2>Ponte Fantasy Grounds</h2><span class="ms-fg'+(online&&fg==='on'?' on':'')+'" role="status">'+(!online?'Sem conexão com a mesa':fg==='on'?'Ponte Fantasy Grounds conectada':fg==='denied'?'Não foi possível verificar a ponte':fg===null?'Verificando ponte…':'Ponte não conectada nesta sala')+'</span>'+ '<details class="ms-sub ms-fg-ajuda" id="ms-fg-ajuda"><summary id="ms-fg-summary">Conectar Fantasy Grounds · versão 0.9.4</summary><p>No PC Windows do mestre, extraia o pacote ZIP e abra Abrir-Ponte-Mesa-Pirata.cmd. Entre como Mestre, confira a campanha aberta e conecte a ponte local na mesma sala deste site. No Fantasy Grounds, use /ponte on e confira a identidade da campanha. Se solicitado, use o código temporário do chat do mestre.</p><div class="ms-fg-downloads"><a id="ms-fg-zip" href="/downloads/mesa-pirata-ponte-0.9.4.zip" download>Baixar pacote completo (ZIP)</a><a id="ms-fg-ext" href="/downloads/mesa-pirata-ponte-0.9.4.ext" download>Baixar só extensão (.ext)</a><a id="ms-fg-guia" href="/downloads/guia-ponte-0.9.4.txt" download>Baixar guia de instalação</a><a id="ms-fg-hash" href="/downloads/manifesto-ponte-0.9.4.json" download>Conferir versão e SHA-256</a></div></details>'+'</section>';
+ const nav='<header class="ms-cabeca"><h1>Painel do mestre</h1><button type="button" data-ms="liberacoes">Liberações da Mesa</button><button type="button" data-ms="permissoes">Permissões</button><div class="ms-abas" role="tablist" aria-label="Área do painel">'+[['mesa','Mesa'],['prep','Preparar']].map(([k,t])=>'<button role="tab" data-ms="aba" data-v="'+k+'" aria-selected="'+(tab===k)+'">'+t+'</button>').join('')+'</div></header>';
+ const bridge='<section class="ms-bridge"><h2>Ponte Fantasy Grounds</h2><span class="ms-fg'+(online&&fg==='on'?' on':'')+'" role="status">'+(!online?'Sem conexão com a mesa':fg==='on'?'Ponte Fantasy Grounds conectada':fg==='denied'?'Não foi possível verificar a ponte':fg===null?'Verificando ponte…':'Ponte não conectada nesta sala')+'</span>'+ '<details class="ms-sub ms-fg-ajuda" id="ms-fg-ajuda"><summary id="ms-fg-summary">Conectar Fantasy Grounds · versão 0.9.4</summary><ol class="ms-fg-steps"><li>Baixe e extraia o pacote ZIP no PC Windows do mestre.</li><li>Abra <b>Abrir-Ponte-Mesa-Pirata.cmd</b> e entre como Mestre na mesma sala deste site.</li><li>No Fantasy Grounds, digite <b>/ponte on</b> e confirme a campanha aberta.</li><li>Se solicitado, digite o código temporário exibido no chat do mestre.</li></ol><div class="ms-fg-downloads"><a id="ms-fg-zip" href="/downloads/mesa-pirata-ponte-0.9.4.zip" download>Baixar pacote completo (ZIP)</a><a id="ms-fg-ext" href="/downloads/mesa-pirata-ponte-0.9.4.ext" download>Baixar só extensão (.ext)</a><a id="ms-fg-guia" href="/downloads/guia-ponte-0.9.4.txt" download>Baixar guia de instalação</a><a id="ms-fg-hash" href="/downloads/manifesto-ponte-0.9.4.json" download>Conferir versão e SHA-256</a></div></details>'+'</section>';
  const feedback=notice?'<div class="ms-feedback" role="alert"><p>'+esc(notice)+'</p><button data-ms="clearnotice">Dispensar</button></div>':'';
  if(tab==='mesa'){const list=people(),off=!online||busy||!list.length;
-  return nav+'<aside class="ms-settings">'+unlockCard()+bridge+'<button data-ms="navios">Abrir Navio</button></aside><section class="ms-roster"><h2>Tripulação &amp; Fichas</h2>'+feedback+'<div class="ms-init-slot" hidden></div><div class="ms-acoes">'+QUICK.map(([k,t])=>'<button data-ms="'+(k==='volta'?'desfazer':'rapida')+'" data-v="'+k+'" '+((k==='volta'?!history.length||!online||busy:off)?'disabled':'')+'>'+icon(k)+'<span>'+t+'</span></button>').join('')+'</div>'+shipCard()+'<section class="ms-mesa" aria-label="Personagens">'+(list.map(playerCard).join('')||'<p class="ms-sub">Nenhum personagem na mesa ainda. Eles aparecem aqui quando o jogador guarda a ficha na conta.</p>')+'</section><section class="ms-removed"><h2>Removidos da Mesa</h2><div class="ms-profiles"></div><p role="status"></p></section></section>'}
+  return nav+'<aside class="ms-settings">'+bridge+'</aside><section class="ms-roster"><h2>Tripulação &amp; Fichas</h2>'+feedback+'<div class="ms-init-slot" hidden></div><div class="ms-acoes">'+QUICK.map(([k,t])=>'<button data-ms="'+(k==='volta'?'desfazer':'rapida')+'" data-v="'+k+'" '+((k==='volta'?!history.length||!online||busy:off)?'disabled':'')+'>'+icon(k)+'<span>'+t+'</span></button>').join('')+'</div>'+shipCard()+'<section class="ms-mesa" aria-label="Personagens">'+(list.map(playerCard).join('')||'<p class="ms-sub">Nenhum personagem na mesa ainda. Eles aparecem aqui quando o jogador guarda a ficha na conta.</p>')+'</section><section class="ms-removed"><h2>Removidos da Mesa</h2><div class="ms-profiles"></div><p role="status"></p></section></section>'}
  if(refused)return nav+feedback+'<p class="ms-sub">A área privada do mestre ainda não está liberada no Firebase. Falta publicar as regras novas.</p>';
  return nav+feedback+'<p class="ms-sub ms-nota">Só o mestre vê esta parte. Dá para preparar pelo celular; o que você enviar fica na fila até o Fantasy Grounds abrir no PC.</p><div class="ms-prep">'+sorted(scenes).map(sceneCard).join('')+'</div><p><button data-ms="cena" '+(online&&scenes!==null?'':'disabled')+'>Nova cena</button></p>';
 }
@@ -93,7 +102,9 @@ function drawInitiative(previous){
 let stopProfiles=null;
 function clearProfiles(){stopProfiles?.();stopProfiles=null}
 function draw(){
- if(!shown||!allowed())return;const html=body();if(html===last){drawInitiative();return}last=html;
+ if(!shown||!allowed())return;
+ renderLiberacoesDialog();
+ const html=body();if(html===last){drawInitiative();return}last=html;
  const f=document.activeElement,mine=f&&root.contains(f),key=mine&&f.dataset.ms?JSON.stringify(f.dataset):'',id=mine?f.id:'',sel=id&&f.tagName==='TEXTAREA'?[f.selectionStart,f.selectionEnd,f.scrollTop]:null,top=root.scrollTop;
  const scroll=root.querySelector('.ms-roster')?.scrollTop||0,removed=root.querySelector('.ms-removed'),expanded=root.querySelector('.ms-fg-ajuda')?.open;
  const initiative=ForjaIniciativa.snapshot(root.querySelector('.mp-initiative'));root.innerHTML='<div class="ms-wrap">'+html+'</div>';const roster=root.querySelector('.ms-roster');
@@ -130,7 +141,7 @@ const sail=(text,fn)=>run(text,async keep=>{
  const s=store;let diff={};const ok=await s.change((ship,all)=>{const old={...ship};if(fn(ship,all)===false)return false;diff=Object.fromEntries(['wounds','cp','morale','commonCrew'].filter(k=>ship[k]!==old[k]).map(k=>[k,old[k]-ship[k]]))});
  if(ok&&Object.keys(diff).length)keep(()=>s.change(ship=>{for(const [k,v] of Object.entries(diff))ship[k]=Math.max(0,ship[k]+v)}));
 });
-const save=(text,job)=>run(text,async keep=>keep(await job()));
+const save=(text,job)=>run(text,async keep=>{keep(await job())});
 
 // ---- Janelas
 const who=(marked=true)=>'<div class="ms-opc" role="group" aria-label="Quem recebe">'+people().map(([uid,p])=>'<label><input type="checkbox" name="q" value="'+esc(uid)+'" '+(marked?'checked':'')+'><span>'+esc(p.name||'Sem nome')+'</span></label>').join('')+'</div>';
@@ -155,17 +166,34 @@ function sceneForm(id){
   save(c?'Cena salva.':'Cena criada.',async()=>{if(!c){await area('/scenes/'+key).set({name,notes:'',at:store.stamp});return ()=>area('/scenes/'+key).remove()}if(name===c.name)return;await area('/scenes/'+key+'/name').set(name);return ()=>area('/scenes/'+key+'/name').set(c.name)});
  },{check:fd=>fd.get('nome').trim()?'':'Dê um nome à cena.',extra:c?'<button type="button" data-ms="apagacena" data-id="'+id+'">Excluir cena</button>':''});
 }
+let npcSkillsDraft=[];
+function renderNpcSkillsUI(sent){
+ const hid=dlg?.querySelector('#msNpcSkillsHidden'),box=dlg?.querySelector('#msNpcSkillChips');
+ if(!hid||!box)return;
+ hid.value=npcSkillsDraft.map(s=>s.name+' d'+s.die+(s.mod?'+'+s.mod:'')).join(', ');
+ box.innerHTML=npcSkillsDraft.length?npcSkillsDraft.map((s,idx)=>'<span class="ms-skill-chip"><b>'+esc(s.name)+'</b> d'+s.die+(s.mod?'+'+s.mod:'')+(sent?'':'<button type="button" data-ms="remskill" data-idx="'+idx+'" aria-label="Remover '+esc(s.name)+'">×</button>')+'</span>').join(''):'<span class="ms-sub">Nenhuma perícia adicionada.</span>';
+}
 function npcForm(sid,nid){
  const c=scenes[sid],n=nid?c?.npcs?.[nid]:null,sent=!!(n?.go||n?.made),off=sent?' disabled':'',sel=(v,t,on)=>'<option value="'+v+'" '+(on?'selected':'')+'>'+t+'</option>';if(!c)return;
- ask(n?esc(n.name):'Novo NPC',(sent?'<p>'+(n.made?'Este NPC já está no Fantasy Grounds. Depois de importado, edite lá.':'Este NPC está na fila. Tire da fila para editar.')+'</p>':'')+field('Nome','<input type="text" name="nome" required maxlength="80" value="'+esc(n?.name||'')+'"'+off+'>')+'<div class="ms-dois">'+field('Tipo','<select name="cs"'+off+'>'+sel('','Extra (cai com 1 ferimento)',!n?.wild)+sel('1','Carta Selvagem',n?.wild)+'</select>')+field('Quantidade','<input type="number" name="q" min="1" max="30" value="'+(n?.count||1)+'" required'+off+'>')+'</div><div class="ms-cinco">'+G.ATTRS.map(a=>field(ATTR[a],'<select name="'+a+'"'+off+'>'+[4,6,8,10,12].map(d=>sel(d,'d'+d,(n?.attrs?.[a]||6)===d)).join('')+'</select>')).join('')+'</div>'+field('Perícias','<input type="text" name="p" value="'+esc(n?n.skills||'':'Lutar d6, Perceber d6')+'" maxlength="300"'+off+'>'),sent?'':'Salvar NPC',fd=>{
+ const initialStr=n?n.skills||'':'Lutar d6, Perceber d6';
+ npcSkillsDraft=G.skills(initialStr,F.SKILLS).list.map(s=>({name:s.name,die:s.die,mod:s.mod||0}));
+ const skillNames=Object.keys(F.SKILLS).sort((a,b)=>a.localeCompare(b,'pt-BR'));
+ const skillPicker='<div class="ms-campo"><span>Perícias</span><input type="hidden" name="p" id="msNpcSkillsHidden" value="'+esc(initialStr)+'"><div class="ms-skill-chips" id="msNpcSkillChips"></div>'+(sent?'':'<div class="ms-skill-add"><select id="msNpcSkillName" aria-label="Escolher perícia">'+skillNames.map(k=>sel(k,k,k==='Atirar')).join('')+'</select><select id="msNpcSkillDie" aria-label="Dado da perícia">'+[4,6,8,10,12].map(d=>sel(d,'d'+d,d===6)).join('')+'</select><button type="button" data-ms="addskill">+ Adicionar</button></div>')+'</div>';
+ ask(n?esc(n.name):'Novo NPC',(sent?'<p>'+(n.made?'Este NPC já está no Fantasy Grounds. Depois de importado, edite lá.':'Este NPC está na fila. Tire da fila para editar.')+'</p>':'')+field('Nome','<input type="text" name="nome" required maxlength="80" value="'+esc(n?.name||'')+'"'+off+'>')+'<div class="ms-dois">'+field('Tipo','<select name="cs"'+off+'>'+sel('','Extra (cai com 1 ferimento)',!n?.wild)+sel('1','Carta Selvagem',n?.wild)+'</select>')+field('Quantidade','<input type="number" name="q" min="1" max="30" value="'+(n?.count||1)+'" required'+off+'>')+'</div><div class="ms-cinco">'+G.ATTRS.map(a=>field(ATTR[a],'<select name="'+a+'"'+off+'>'+[4,6,8,10,12].map(d=>sel(d,'d'+d,(n?.attrs?.[a]||6)===d)).join('')+'</select>')).join('')+'</div>'+skillPicker,sent?'':'Salvar NPC',fd=>{
   const next={name:fd.get('nome').trim(),wild:!!fd.get('cs'),count:Math.min(30,Math.max(1,Math.round(Number(fd.get('q')))||1)),attrs:Object.fromEntries(G.ATTRS.map(a=>[a,Number(fd.get(a))])),skills:fd.get('p').trim(),at:n?.at||store.stamp},key=nid||newId();
   save('NPC salvo.',async()=>{const ref=area('/scenes/'+sid+'/npcs/'+key);await ref.set(next);return ()=>n?ref.set(n):ref.remove()});
  },{check:fd=>{if(!fd.get('nome').trim())return 'Dê um nome ao NPC.';const {bad}=G.skills(fd.get('p'),F.SKILLS);return bad.length?'Falta o dado em "'+esc(bad[0])+'". Escreva como Lutar d6.':''},extra:!n?'':n.go&&!n.made?'<button type="button" data-ms="tirafila" data-id="'+sid+'" data-n="'+nid+'">Tirar da fila</button>':'<button type="button" data-ms="apaganpc" data-id="'+sid+'" data-n="'+nid+'">'+(n.made?'Tirar daqui':'Excluir')+'</button>'});
+ renderNpcSkillsUI(sent);
 }
 function sendNote(id){clearTimeout(timers[id]);const text=notes[id];if(text===undefined||!online||!scenes?.[id])return;area('/scenes/'+id+'/notes').set(text).then(()=>{if(notes[id]===text)delete notes[id]},e=>toast('Não guardei a anotação. '+failText(e),false))}
 
 const ACT={
- aba(b){tab=b.v;draw();tickQueue()},clearnotice(){notice='';draw()},abre(b){const next=open===b.id?'':b.id;crewGrid?.capture(next);open=next;draw()},rapida(b){QUICKLY[b.v]()},fecha(){dlg.close()},desfazer:back,
+ aba(b){tab=b.v;draw();tickQueue()},clearnotice(){notice='';draw()},abre(b){const next=open===b.id?'':b.id;crewGrid?.capture(next);open=next;draw()},rapida(b){QUICKLY[b.v]()},fecha(){dlg.close()},fechalib(){libDlg?.close()},desfazer:back,
+ liberacoes(){if(!libDlg)return;if(!libDlg.open)libDlg.showModal();renderLiberacoesDialog()},
+ togglescena(b){collapsedScenes.has(b.id)?collapsedScenes.delete(b.id):collapsedScenes.add(b.id);draw()},
+ addskill(){const nEl=dlg?.querySelector('#msNpcSkillName'),dEl=dlg?.querySelector('#msNpcSkillDie');if(!nEl||!dEl)return;const name=nEl.value,die=Number(dEl.value)||6,idx=npcSkillsDraft.findIndex(s=>s.name===name);if(idx>=0)npcSkillsDraft[idx]={name,die,mod:0};else npcSkillsDraft.push({name,die,mod:0});renderNpcSkillsUI(false)},
+ remskill(b){const idx=Number(b.idx);if(Number.isInteger(idx)&&idx>=0&&idx<npcSkillsDraft.length){npcSkillsDraft.splice(idx,1);renderNpcSkillsUI(false)}},
+ removercard(b){const p=players()[b.id];if(!p)return;ask('Remover cartão da mesa','<p>Remover <b>'+esc(p.name||'Sem nome')+'</b> da lista da mesa? Esse cartão ainda não tem ficha completa vinculada nesta conta.</p>','Remover',()=>{const old=p,ref=store.db.ref('forjaNaval/rooms/'+store.id+'/players/'+b.id);save('Cartão removido: '+(old.name||'Sem nome')+'.',async()=>{await ref.remove();return ()=>ref.set(old)})})},
  apagar(b){ForjaFicha.eraseFromPanel(b.id,root.querySelector('.ms-removed p'))},
  fichas(){$m('fichasDaMesa')?.click()},
  permissoes(){$m('pirateAccessButton')?.click()},
@@ -189,8 +217,17 @@ const ACT={
    return ()=>base.update({partyLevel:prevRaw,levelUp:prevLegacy});
   });
  },
- ...Object.fromEntries(releases.map(([action,key,title])=>[action,()=>{
+ ...Object.fromEntries(releases.map(([action,key,title])=>[action,(b)=>{
   const on=data().unlocks?.[key]===true;
+  if(key==='movement'){
+   const wantLivre=b?.mode?b.mode==='livre':!on;
+   if(wantLivre===on)return;
+   const ref=store.db.ref('forjaNaval/rooms/'+store.id+'/unlocks/'+key);
+   return save('Movimento pelo celular · '+(wantLivre?'Modo Livre':'Modo Turno'),async()=>{
+    await ref.set(wantLivre?true:null);
+    return ()=>ref.set(wantLivre?null:true);
+   });
+  }
   const ref=store.db.ref('forjaNaval/rooms/'+store.id+'/unlocks/'+key);
   const go=()=>save(title+' · '+(on?'Não':'Sim'),async()=>{
    await ref.set(on?null:true);
@@ -211,15 +248,16 @@ const ACT={
 };
 function build(){
  root=document.createElement('section');root.id='mestrePanel';root.hidden=true;root.setAttribute('role','tabpanel');root.setAttribute('aria-labelledby','tabMestre');$m('navalPanel').after(root);crewGrid=typeof ForjaMestreGrid!=='undefined'?ForjaMestreGrid.create(root):null;if(crewGrid)addEventListener('resize',()=>crewGrid.resize());dlg=document.createElement('dialog');dlg.id='mestreJanela';dlg.setAttribute('aria-labelledby','mestreJanelaTitulo');
- const note=document.createElement('div');note.id='mestreAviso';note.hidden=true;note.setAttribute('role','status');note.innerHTML='<span></span><button data-ms="desfazer">Desfazer</button>';document.body.append(dlg,note);
- const click=e=>{const b=e.target.closest('[data-ms]');if(b&&!b.disabled&&allowed())ACT[b.dataset.ms]({...b.dataset})};for(const x of [root,dlg,note])x.addEventListener('click',click);
+ libDlg=document.createElement('dialog');libDlg.id='mestreLiberacoesDialog';libDlg.setAttribute('aria-labelledby','mestreLiberacoesTitulo');
+ const note=document.createElement('div');note.id='mestreAviso';note.hidden=true;note.setAttribute('role','status');note.innerHTML='<span></span><button data-ms="desfazer">Desfazer</button>';document.body.append(dlg,libDlg,note);
+ const click=e=>{const b=e.target.closest('[data-ms]');if(b&&!b.disabled&&allowed())ACT[b.dataset.ms]({...b.dataset})};for(const x of [root,dlg,libDlg,note])x.addEventListener('click',click);
  dlg.addEventListener('submit',e=>{const fd=new FormData(e.target),f=accept;if(e.submitter?.value!=='ok')return;const text=f.check?.(fd);if(text){e.preventDefault();e.target.querySelector('[role=alert]').innerHTML=text;return}setTimeout(()=>f.done(fd))});
  root.addEventListener('change',e=>{const id=e.target.dataset.ck;if(!id)return;e.target.checked?skip.delete(id):skip.add(id);draw()});
  root.addEventListener('input',e=>{const id=e.target.dataset.nota;if(!id)return;notes[id]=e.target.value;clearTimeout(timers[id]);timers[id]=setTimeout(()=>sendNote(id),NOTE_WAIT)});
  root.addEventListener('focusout',e=>{if(e.target.dataset.nota)sendNote(e.target.dataset.nota)});
  addEventListener('pagehide',()=>{for(const id of Object.keys(notes))sendNote(id)});
 }
-function detach(){clearProfiles();for(const id of Object.keys(notes))sendNote(id);for(const f of stops.splice(0))f();store=null;sheets={};scenes=combatScene=null;fg=null;initSlot=null;initKey='';notice='';clockOffset=0;clearInterval(queueTimer);queueTimer=null;refused=busy=false;history=[];notes={};skip.clear();last='';open='';crewGrid?.clear();if(dlg?.open)dlg.close();if(root)root.innerHTML='';const n=$m('mestreAviso');if(n)n.hidden=true}
+function detach(){clearProfiles();for(const id of Object.keys(notes))sendNote(id);for(const f of stops.splice(0))f();store=null;sheets={};scenes=combatScene=null;fg=null;initSlot=null;initKey='';notice='';clockOffset=0;clearInterval(queueTimer);queueTimer=null;refused=busy=false;history=[];notes={};skip.clear();collapsedScenes.clear();last='';open='';crewGrid?.clear();if(dlg?.open)dlg.close();if(libDlg?.open)libDlg.close();if(root)root.innerHTML='';const n=$m('mestreAviso');if(n)n.hidden=true}
 function watch(path,f,bad=()=>{}){const ref=store.db.ref(path),g=s=>{f(s.val());draw();tickQueue()};ref.on('value',g,bad);stops.push(()=>ref.off('value',g))}
 return {
  init(ctx){({model:M,escape:esc,activate:go}=ctx);build();tabButton=document.createElement('button');Object.assign(tabButton,{id:'tabMestre',textContent:'Mestre',hidden:true,onclick:()=>go('mestre')});tabButton.setAttribute('role','tab');tabButton.setAttribute('aria-controls','mestrePanel');tabButton.setAttribute('aria-selected','false');$m('tabNavios').after(tabButton)},

@@ -6,7 +6,7 @@ const val=(R,card,id)=>R.read(card,id)||0;
 // Um estado so por cartao: o que mais limita o personagem agora.
 function status(R,card){
  const v=id=>val(R,card,id);
- return v('incapacitated')?['fora','Incapacitado']:v('stunned')?['alerta','Atordoado']:v('shaken')?['alerta','Abalado']:v('wounds')?['ruim','Ferido']:v('fatigue')?['alerta',v('fatigue')>1?'Exausto':'Fatigado']:['ok','Bem'];
+ return v('incapacitated')?['fora','Incapacitado']:v('shaken')?['alerta','Abalado']:v('wounds')?['ruim','Ferido']:v('fatigue')?['alerta',v('fatigue')>1?'Exausto':'Fatigado']:['ok','Bem'];
 }
 const penalty=(R,card)=>Math.min(3,val(R,card,'wounds'))+val(R,card,'fatigue')+(LIMITS.some(id=>val(R,card,id))?2:0);
 // Mudanca pronta para ForjaRecursos.apply. raises: 0 = so Abalado, 1 a 3 = ferimentos.
