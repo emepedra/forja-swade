@@ -5259,9 +5259,11 @@ dialog.criacao-rule-dialog p {
   gap: 12px !important;
 }
 
-/* Catálogo de Equipamentos: alinhado no topo (não estica vizinhos), descrição visível, stepper limpo */
+/* Catálogo de Equipamentos: 2 colunas confortáveis (zero palavra quebrada), descrição visível, stepper limpo */
 #catalogDialog #catalogList {
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)) !important;
   align-items: start !important;
+  gap: 10px !important;
 }
 #catalogDialog .gear-catalog-card {
   display: flex !important;
@@ -5285,6 +5287,13 @@ dialog.criacao-rule-dialog p {
   font-size: 15.5px !important;
   color: #23160a !important;
   line-height: 1.2;
+  word-break: normal !important;
+  overflow-wrap: break-word !important;
+}
+#catalogDialog .gear-catalog-price,
+#catalogDialog .gear-qty-label,
+#catalogDialog #gearTotal {
+  white-space: nowrap !important;
 }
 #catalogDialog .gear-card-desc {
   margin: 0 !important;
@@ -8960,9 +8969,19 @@ function render(){
  const on=active();$('abrirCriacao').hidden=on||S.phase==='play'||!!ForjaFicha.viewing();
  $('voltarCriacaoBar').hidden=on||S.phase!=='creation'||!!ForjaFicha.viewing();
  if(returnSpot&&returnSpot.id!==S.characterId)returnSpot=null;
- const account=$('fichaConta'),extras=$('fichaExtras'),hdrConta=$('criacaoHeaderConta');
+ const account=$('fichaConta'),extras=$('fichaExtras');
+ let hdrConta=$('criacaoHeaderConta');
+ if(!hdrConta){
+  const bar=document.querySelector('.pirata-fullscreen-toolbar');
+  if(bar){
+   hdrConta=make('div',{id:'criacaoHeaderConta',className:'criacao-header-conta',hidden:true});
+   const menu=$('toggleFiles');if(menu)menu.before(hdrConta);else bar.append(hdrConta);
+  }
+ }
  if(on!==shown){shown=on;document.body.classList.toggle('criando',on);shell.hidden=!on;moved=on}
  if(hdrConta)hdrConta.hidden=!on;
+ const topoEl=part('topo');
+ if(topoEl)topoEl.hidden=!!hdrConta;
  const contaHost=hdrConta||$('criacaoConta');
  if(account){if(on&&account.parentNode!==contaHost)contaHost.append(...[account,extras].filter(Boolean));if(!on&&account.parentNode===contaHost)document.querySelector('#sheetPanel .sheet-heading').after(...[account,extras].filter(Boolean))}
  shell.hidden=!on;if(!on)return;
@@ -10072,6 +10091,7 @@ else instalar();
 })();
 
 /* NAVAL:JS:END */
+
 
 
 
