@@ -1,7 +1,7 @@
 // Ficha guardada na conta: a mesma no celular, no computador e na tela do mestre.
 const ForjaFicha=(function(){
 'use strict';
-const X=ForjaSheet,$f=id=>document.getElementById(id),KEEP='forja-fichas-guardadas-v1',MAIN='swade-forja-v01';
+const X=ForjaSheet,$f=id=>document.getElementById(id),KEEP='forja-fichas-guardadas-v1',MAIN='swade-forja-v01',LAST_UID='forja-last-uid-v1';
 const get=k=>{try{return localStorage.getItem(k)}catch{return null}},put=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v);return true}catch{return false}};
 const parse=t=>{try{return JSON.parse(t)}catch{return null}};
 const el=(tag,props={},...kids)=>{const n=Object.assign(document.createElement(tag),props);n.append(...kids);return n};
@@ -173,8 +173,21 @@ function arrived(remote){
 function decide(){
  const remote=sync.remote();
  if(view){if(remote)takeRemote();return}
- // Quem so vinculou nome e ferimentos ainda nao aceitou enviar a ficha inteira: espera o botao.
- if(!remote)return;
+ const me=uid(),prevUid=get(LAST_UID);
+ // Novo jogador entrando num navegador que tinha ficha de outra pessoa: abre direto na criacao limpa.
+ if(!remote){
+  if(me&&prevUid&&prevUid!==me&&!hooks.ownLinked()&&(!X.isBlank(S,blank())||S.phase==='play'||S.name.trim())){
+   keepHere(S,'Antes de trocar de perfil');
+   const fresh=blank();
+   put(LAST_UID,me);
+   showSheet(fresh);
+   hooks.refresh();
+   return;
+  }
+  if(me)put(LAST_UID,me);
+  return;
+ }
+ if(me)put(LAST_UID,me);
  if(info.meta?.active===false)return;
  if(remote.characterId===S.characterId){
   // Sem ponto de partida guardado, o que difere aqui e antigo, nao novo. Vale a conta, e a daqui fica em Versoes.

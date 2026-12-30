@@ -8,7 +8,7 @@ const R=()=>rules??=ForjaCreationRules.createRules({catalog:D,races:RACAS,powers
 const make=(tag,props={},...kids)=>{const n=Object.assign(document.createElement(tag),props);n.append(...kids);return n};
 // O mestre com a ficha de um jogador aberta pode sair das regras: a ficha aceita e avisa.
 const master=()=>!!ForjaFicha.viewing();
-const line=i=>i.message+(i.page?' (p. '+i.page+')':'');
+const line=i=>i.message;
 const list=items=>make('ul',{},...items.map(i=>make('li',{textContent:line(i)})));
 
 function show(title,items){

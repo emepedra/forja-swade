@@ -52,12 +52,18 @@ const why=text=>make('p',{className:'criacao-motivo',textContent:text});
 
 function build(){
  shell=make('section',{id:'criacao',aria:{label:'Criação guiada'}},
-  make('div',{className:'criacao-topo'},make('div',{id:'criacaoConta'})),
+  make('div',{className:'criacao-topo',hidden:true},make('div',{id:'criacaoConta'})),
   make('nav',{className:'criacao-passos',aria:{label:'Etapas da criação'}}),
   make('div',{className:'criacao-saldo',aria:{role:'status'}}),
   make('div',{className:'criacao-corpo'}),
   make('div',{className:'criacao-rodape'}));
  const main=$('personagemWorkspace');main.prepend(shell);
+ // Move status de conta/versões para o header principal (evita faixa extra pulando na criação)
+ const bar=document.querySelector('.pirata-fullscreen-toolbar');
+ if(bar&&!$('criacaoHeaderConta')){
+  const hc=make('div',{id:'criacaoHeaderConta',className:'criacao-header-conta',hidden:true});
+  const menu=$('toggleFiles');if(menu)menu.before(hc);else bar.append(hc);
+ }
  // A volta precisa estar fora do menu Arquivos (recolhido no celular) e fora de qualquer painel que sobreponha o mapa.
  const back=make('div',{id:'voltarCriacaoBar',hidden:true},make('button',{id:'voltarCriacao',type:'button',className:'primary',textContent:'← Voltar à criação guiada',onclick:()=>mode(true)}));
  document.querySelector('header').after(back);
@@ -81,9 +87,11 @@ function render(){
  const on=active();$('abrirCriacao').hidden=on||S.phase==='play'||!!ForjaFicha.viewing();
  $('voltarCriacaoBar').hidden=on||S.phase!=='creation'||!!ForjaFicha.viewing();
  if(returnSpot&&returnSpot.id!==S.characterId)returnSpot=null;
- const account=$('fichaConta'),extras=$('fichaExtras');
+ const account=$('fichaConta'),extras=$('fichaExtras'),hdrConta=$('criacaoHeaderConta');
  if(on!==shown){shown=on;document.body.classList.toggle('criando',on);shell.hidden=!on;moved=on}
- if(account){if(on&&account.parentNode!==$('criacaoConta'))$('criacaoConta').append(...[account,extras].filter(Boolean));if(!on&&account.parentNode===$('criacaoConta'))document.querySelector('#sheetPanel .sheet-heading').after(...[account,extras].filter(Boolean))}
+ if(hdrConta)hdrConta.hidden=!on;
+ const contaHost=hdrConta||$('criacaoConta');
+ if(account){if(on&&account.parentNode!==contaHost)contaHost.append(...[account,extras].filter(Boolean));if(!on&&account.parentNode===contaHost)document.querySelector('#sheetPanel .sheet-heading').after(...[account,extras].filter(Boolean))}
  shell.hidden=!on;if(!on)return;
  const f=document.activeElement,focus=shell.contains(f)&&f.dataset.k?{k:f.dataset.k,at:f.selectionStart}:null,body=part('corpo'),top=body.scrollTop;
  // O resumo móvel recebe os próprios controles, preservando eventos e IDs.
@@ -173,7 +181,7 @@ function drawRace(){
 
 // Busca que troca so a lista, sem mexer no campo em que a pessoa digita.
 function searchable(k,label,options,fill){
- const box=make('div',{className:'criacao-lista'}),draw=()=>box.replaceChildren(...[fill(key(search.text||''),search.group||'')].flat(2).filter(Boolean));
+ const box=make('div',{className:'criacao-lista'}),draw=()=>box.replaceChildren(...[fill(key(search.text||''),search.group||'')].flat(Infinity).filter(Boolean));
  const text=make('input',{type:'search',value:search.text||'',placeholder:label,aria:{label},data:{k:'busca-'+k},oninput:e=>{search.text=e.target.value;draw()}});
  const select=options.length?make('select',{aria:{label:'Grupo'},data:{k:'grupo-'+k},onchange:e=>{search.group=e.target.value;draw()}},make('option',{value:'',textContent:'Todos os grupos'}),options.map(o=>make('option',{value:o,textContent:o[0].toUpperCase()+o.slice(1),selected:search.group===o}))):null;
  draw();return [make('div',{className:'criacao-busca'},text,select),box];
@@ -192,16 +200,24 @@ function drawHindrances(){
  };
  return searchable('h','Buscar complicação',[],q=>{
   const all=D.hinds.filter(h=>!q||key(h.name+' '+h.effect).includes(q)),mine=all.filter(h=>S.hinds[h.id]||racial[h.id]),rest=all.filter(h=>!mine.includes(h));
-  return [mine.length?[heading('Escolhidas'),mine.map(card),heading('Todas')]:null,rest.map(card),all.length?null:nothing()].filter(Boolean);
+  return [mine.length?[heading('Escolhidas'),...mine.map(card),heading('Todas')]:null,...rest.map(card),all.length?null:nothing()].filter(Boolean);
  });
 }
 
+function showRuleHelp(title,body){
+ let d=$('criacaoRuleDialog');
+ if(!d){d=make('dialog',{id:'criacaoRuleDialog',className:'criacao-rule-dialog'});document.body.append(d)}
+ d.replaceChildren(make('div',{className:'dialog-top'},make('h2',{textContent:title}),button('fechar-regra','×',()=>d.close(),{aria:{label:'Fechar'}})),make('p',{textContent:body}));
+ if(!d.open)d.showModal();
+}
 function trait(kind,name,effect,tag,cost){
  const now=S[kind][name],next=now===0?4:now+2,min=baseTrait(kind,name),no=reasons({type:kind==='attrs'?'attribute':'skill',name,value:next}),money=no?.every(r=>BUDGET.includes(r.code));
+ const maxBlocked=no?.some(r=>r.code==='trait-above-max');
+ const note=no&&!money?make('div',{className:'criacao-motivo-row'},why(lines(no)),maxBlocked?button('regra-max-'+name,'Entender regra',()=>showRuleHelp('Limite máximo de '+name,'Na criação de personagem (Savage Worlds), atributos e perícias começam no máximo em d12. Para ultrapassar d12 (ex.: d12+1), é preciso evoluir em jogo com vantagens avançadas ou características especiais da mesa.'),{className:'criacao-regra-btn'}):null):null;
  return make('article',{className:'criacao-cartao criacao-dado'},make('div',{},make('strong',{textContent:name}),tag?make('small',{textContent:' '+tag}):null,make('p',{textContent:effect}),kind==='skills'?manual('s',key(name),name):null),
   make('div',{className:'criacao-contador'},button('menos-'+name,'−',()=>changeTrait(kind,name,-2),{disabled:now<=min,aria:{label:'Diminuir '+name}}),ForjaDadosVisual.decorate(make('b',{textContent:die(now),aria:{label:now?die(now):'sem treino'}}),die(now)),button('mais-'+name,'+',()=>changeTrait(kind,name,2),{disabled:!!no,aria:{label:'Aumentar '+name}}),
-   make('small',{className:no?'criacao-motivo':'',textContent:!no?cost(next):money?'Faltam pontos':''})),
-  no&&!money?why(lines(no)):null);
+   make('small',{className:no?'criacao-motivo':'',textContent:!no?cost(next):money?'Faltam pontos':maxBlocked?'Máximo (d12)':''})),
+  note);
 }
 function drawAttributes(b){
  return make('div',{className:'criacao-lista'},D.attrs.map(n=>trait('attrs',n,D.attrDescriptions[n],'',()=>b.attributes.left?'custa 1':'custa 2 de complicação')));
@@ -211,11 +227,11 @@ function drawSkills(){
   return list.length?[ForjaDadosVisual.decorate(make('h3',{textContent:a+' '+die(S.attrs[a])}),die(S.attrs[a])),make('div',{className:'criacao-lista'},list.map(s=>trait('skills',s.name,s.effect,s.base?'básica':'',next=>'custa '+(next<=S.attrs[a]?1:2))))]:null}).filter(Boolean).flat();
 }
 
-// As mesmas vantagens em trilhas, por grupo, ou em uma lista so.
+// As mesmas vantagens em trilhas ou lista, sempre dentro do mesmo layout 3 colunas com laterais preservadas.
 function drawEdges(){
  const list=memory.vantagens==='lista',pick=v=>()=>{memory.vantagens=v;ForjaTrilhas.leave();remember();render()};
  return [make('div',{className:'trilhas-modo',aria:{role:'group',label:'Como ver as vantagens'}},button('ver-trilhas','Trilhas',pick('trilhas'),{aria:{pressed:String(!list)}}),button('ver-lista','Lista',pick('lista'),{aria:{pressed:String(list)}})),
-  ...(list?drawEdgeList():ForjaTrilhas.draw({make,button,render,go,manual,weapon:weaponPicker}))];
+  ...ForjaTrilhas.draw({make,button,render,go,manual,weapon:weaponPicker,mode:list?'lista':'trilhas'})];
 }
 const weaponPicker=e=>{const o=S.edgeOptions[e.id]||{};return make('div',{className:'criacao-busca'},make('input',{value:o.weaponName||'',placeholder:'Nome da arma',aria:{label:'Nome da arma predileta'},data:{k:'arma'},oninput:x=>{S.edgeOptions[e.id]={...(S.edgeOptions[e.id]||{}),weaponName:x.target.value};store()}}),
  make('select',{aria:{label:'Perícia da arma'},data:{k:'arma-pericia'},onchange:x=>edit(()=>{S.edgeOptions[e.id]={...(S.edgeOptions[e.id]||{}),weaponSkill:x.target.value}})},make('option',{value:'',textContent:'Perícia da arma'}),['Atirar','Atletismo','Lutar'].map(n=>make('option',{value:n,textContent:n+' '+die(S.skills[n]),selected:o.weaponSkill===n}))))};
@@ -258,7 +274,7 @@ function drawGear(){
  return [button('catalogo','Abrir catálogo de equipamentos',()=>openCatalog('gear'),{className:'primary criacao-inteiro'}),
   make('div',{className:'criacao-lista'},items.map(([id,q])=>{const x=gearMap[id],poor=fundsAvailable()<x.price;return make('article',{className:'criacao-cartao criacao-dado'},make('div',{},make('strong',{textContent:x.name}),make('p',{textContent:moneyFmt(x.price*q)})),make('div',{className:'criacao-contador'},button('g-menos-'+id,'−',()=>purchaseGear(id,-1),{aria:{label:'Tirar '+x.name}}),make('b',{textContent:q}),button('g-mais-'+id,'+',()=>purchaseGear(id,1),{disabled:poor,aria:{label:'Comprar mais '+x.name}}),make('small',{className:poor?'criacao-motivo':'',textContent:poor?'Falta dinheiro':''})))})),
   items.length?null:make('p',{className:'criacao-ajuda',textContent:'Nada comprado ainda.'}),
-  heading('Mais dinheiro'),make('article',{className:'criacao-cartao criacao-dado'},make('div',{},make('strong',{textContent:'Fundos extras'}),make('p',{textContent:'Troque pontos de complicação por dinheiro: '+moneyFmt(2*Number(S.baseFunds??500))+' por ponto.'})),
+  heading('Mais dinheiro'),make('article',{className:'criacao-cartao criacao-dado'},make('div',{},make('strong',{textContent:'Fundos extras'}),make('p',{textContent:'Regra: você pode gastar pontos de Complicação para começar com mais dinheiro. Cada 1 ponto de complicação rende +'+moneyFmt(2*Number(S.baseFunds??500))+' extras para gastar em equipamentos.'})),
    make('div',{className:'criacao-contador'},button('d-menos','−',()=>edit(()=>S.money=Math.max(0,S.money-1)),{disabled:S.money<=0,aria:{label:'Desfazer troca por dinheiro'}}),make('b',{textContent:S.money}),button('d-mais','+',()=>edit(()=>S.money++),{disabled:!!no,aria:{label:'Trocar um ponto por dinheiro'}}),make('small',{className:no?'criacao-motivo':'',textContent:no?'Faltam pontos':'custa 1'})))].filter(Boolean);
 }
 
@@ -269,19 +285,31 @@ function summary(){
   edges:join([...(r.edges||[]).map(id=>edgeMap[id]?.name||id),...names(S.edges,edgeMap)]),powers:(S.arcane||'Sem origem')+(S.selectedPowers.length?': '+S.selectedPowers.map(id=>powerMap[id]?.name||id).join(', '):''),
   gear:join(Object.entries(S.inventory).map(([id,q])=>(q>1?q+' × ':'')+(gearMap[id]?.name||id)))};
 }
-const stats=()=>make('dl',{className:'criacao-numeros'},[...document.querySelectorAll('#derived .metric')].map(m=>make('div',{},make('dt',{textContent:m.querySelector('small').textContent}),make('dd',{textContent:m.querySelector('strong').textContent}))));
+const stats=()=>make('dl',{className:'criacao-numeros'},[...document.querySelectorAll('#derived .metric')].map(m=>{
+ const label=m.querySelector('small').textContent,val=m.querySelector('strong').textContent;
+ const btn=make('button',{type:'button',className:'criacao-num-btn',data:{infoKind:'derived',infoName:label},aria:{label:label+': '+val+'. Clique para explicação.'}},make('dt',{textContent:label}),make('dd',{textContent:val}),make('span',{className:'criacao-num-q',textContent:'?',aria:{hidden:'true'}}));
+ btn.onpointerenter=ev=>{if(ev.pointerType!=='touch'&&typeof traitTooltip==='function')traitTooltip('derived',label,btn)};
+ btn.onpointerleave=()=>{if(typeof hideTooltip==='function')hideTooltip()};
+ btn.onclick=()=>{if(typeof traitTooltip==='function')traitTooltip('derived',label,btn)};
+ return make('div',{},btn);
+}));
 function drawReview(b,list){
- const text=summary(),left=list.filter(i=>i.severity!=='notice').length;
- return [make('p',{className:left?'criacao-motivo':'criacao-certo',textContent:left?'Ainda há '+plural(left,'item','itens')+' para ver. Toque em Mudar para ir até lá.':'Tudo certo: a ficha segue as regras e não falta nada.'}),
+ const text=summary(),pendingItems=list.filter(i=>i.severity!=='notice'),left=pendingItems.length;
+ const summaryLine=left?'Falta concluir: '+pendingItems.map(i=>ForjaRegras.line(i)).join(' · '):'Tudo certo: a ficha segue as regras e não falta nada.';
+ return [make('p',{className:left?'criacao-motivo':'criacao-certo',textContent:summaryLine}),
   make('div',{className:'criacao-lista'},steps().filter(s=>s.id!=='review').map(s=>{const mine=list.filter(i=>i.step===s.id);return make('article',{className:'criacao-cartao'},make('div',{className:'criacao-linha'},make('strong',{textContent:s.name}),button('mudar-'+s.id,'Mudar',()=>go(s.id),{aria:{label:'Mudar '+s.name}})),make('p',{textContent:text[s.id]}),...mine.filter(i=>i.severity!=='notice').map(i=>why(ForjaRegras.line(i))),...mine.filter(i=>i.severity==='notice').map(i=>make('p',{className:'criacao-ajuda',textContent:'Confira com o mestre: '+ForjaRegras.line(i)})))})),
-  heading('Números de jogo'),stats(),
+  heading('Números de jogo (passe o mouse ou clique para ver o que cada um significa)'),stats(),
   S.campaignRules===false?make('p',{className:'criacao-ajuda',textContent:'Com as regras padrão, a ficha não tem o passo de finalizar. Ela já pode ser exportada.'}):null].filter(Boolean);
 }
 function drawReady(){
  part('passos').replaceChildren();part('saldo').replaceChildren();
- part('corpo').replaceChildren(make('div',{className:'criacao-largura criacao-pronto'},make('h2',{textContent:'Personagem pronto'+(S.name?': '+S.name:''),tabIndex:-1}),make('p',{className:'criacao-ajuda',textContent:'Envie a ficha ao Fantasy Grounds pela ponte do mestre. Você também pode abrir sua ficha e enviar mais tarde.'}),
-  button('exportar',ForjaFicha.exportLabel(),()=>ForjaFicha.exportFG(),{className:'primary criacao-inteiro'}),stats()));
- part('rodape').replaceChildren(make('span'),button('ficha','Abrir a ficha',()=>{ready=null;render();window.ForjaEmJogo.render();renderGraph();fit()}));
+ const openSheet=()=> {ready=null;render();window.ForjaEmJogo.render();renderGraph();fit()};
+ part('corpo').replaceChildren(make('div',{className:'criacao-largura criacao-pronto'},make('h2',{textContent:'Personagem pronto'+(S.name?': '+S.name:''),tabIndex:-1}),make('p',{className:'criacao-ajuda',textContent:'Seu personagem está pronto para jogar! Envie a ficha ao Fantasy Grounds pela ponte do mestre ou abra sua ficha agora.'}),
+  make('div',{className:'criacao-pronto-acoes'},
+   button('exportar',ForjaFicha.exportLabel(),()=>ForjaFicha.exportFG(),{className:'primary criacao-pronto-btn'}),
+   button('ficha-pronta','Abrir a ficha',openSheet,{className:'criacao-pronto-btn'})
+  ),stats()));
+ part('rodape').replaceChildren(make('span'),button('ficha','Abrir a ficha',openSheet));
 }
 function refreshUnlocks(){
  render();
