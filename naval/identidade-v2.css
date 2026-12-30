@@ -1912,3 +1912,261 @@ dialog.criacao-rule-dialog p {
     filter: drop-shadow(0 4px 10px rgba(18, 68, 71, 0.28)) brightness(1.02);
   }
 }
+
+/* ==========================================================================
+   15. Revisão 1 iPhone 17 Pro Safari — P0 Vantagens 0px, Catálogo 2 cols, UX
+   ========================================================================== */
+
+/* Esconde aba Navios durante a criação guiada do personagem */
+body.criando #tabNavios {
+  display: none !important;
+}
+
+/* Botões Trocar + Remover foto lado a lado em Nome e conceito */
+#criacao .forja-portrait-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+#criacao .forja-portrait-change,
+#criacao .forja-portrait-remove {
+  margin-top: 0 !important;
+  padding: 5px 10px !important;
+  min-height: 34px !important;
+  font-family: var(--mp-font-ui) !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  background: transparent url('assets-uikit/btn-parchment.png') center/100% 100% no-repeat !important;
+  border: 0 !important;
+  cursor: pointer;
+}
+#criacao .forja-portrait-remove {
+  color: #7e1c14 !important;
+}
+
+/* Complicações: cabeçalho com ícone ! vermelho clicável + strip de 4 escolhidas lado a lado */
+#criacao .criacao-titulo-alerta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#criacao .criacao-alerta-ico {
+  width: 28px !important;
+  height: 28px !important;
+  min-width: 28px !important;
+  min-height: 28px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  background: #8e1e16 !important;
+  color: #fff6df !important;
+  border: 2px solid #f5d8a8 !important;
+  font-family: var(--mp-font-ui) !important;
+  font-weight: 900 !important;
+  font-size: 16px !important;
+  line-height: 1 !important;
+  cursor: pointer;
+}
+#criacao .criacao-hind-strip {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 8px;
+}
+@media (max-width: 460px) {
+  #criacao .criacao-hind-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+#criacao .criacao-hind-chip {
+  position: relative;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 2px;
+  padding: 10px 6px !important;
+  min-height: 62px !important;
+  text-align: center;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  border-image: url('assets-uikit/lote8/card-hindrance-frame.png') 62 fill / 12px / 0 stretch !important;
+  color: #5e1811 !important;
+  cursor: pointer;
+}
+#criacao .criacao-hind-chip strong {
+  font-family: var(--mp-font-title) !important;
+  font-size: 13.5px !important;
+  line-height: 1.15;
+  color: #5e1811 !important;
+}
+#criacao .criacao-hind-chip small {
+  font-size: 11px !important;
+  color: #6b3c2c !important;
+}
+#criacao .criacao-hind-badge {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #8e1e16;
+}
+#criacao .criacao-chip-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+/* Atributos: ícone pintado ao lado do nome + Máximo (d12) clicável sem bloco gigante */
+#criacao .criacao-trait-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+#criacao .criacao-attr-ico {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  flex: none;
+  filter: drop-shadow(0 1px 2px rgba(34, 18, 6, 0.25));
+}
+#criacao .criacao-max-pill {
+  padding: 3px 8px !important;
+  min-height: 26px !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  background: #f5e2c6 !important;
+  border: 1px solid #8e2b20 !important;
+  border-radius: 999px !important;
+  color: #7c1c14 !important;
+  cursor: pointer;
+}
+
+/* Fundos extras no celular: stepper vertical para liberar largura do texto */
+@media (max-width: 720px) {
+  #criacao .criacao-fundos-card .criacao-contador {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 4px !important;
+  }
+  #criacao .criacao-fundos-card .criacao-fundos-info {
+    align-items: flex-start;
+  }
+  #criacao .criacao-fundos-card strong {
+    white-space: nowrap;
+  }
+}
+
+/* P0 FIX: Vantagens NUNCA colapsa para 0px no celular (desliga overflow:hidden + height:100% em <=900px) */
+@media (max-width: 900px) {
+  body.criando:not(.naval-active),
+  body.criando:not(.naval-active) #personagemWorkspace,
+  body.criando #criacao,
+  #criacao .criacao-corpo:has(.trilhas-naval-layout),
+  #criacao .criacao-largura:has(.trilhas-naval-layout),
+  #criacao .trilhas-naval-layout,
+  #criacao .trilhas-naval-layout .trilhas-centro-naval,
+  #criacao .trilhas-centro-naval .trilhas-quadro-naval {
+    height: auto !important;
+    max-height: none !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    flex: none !important;
+  }
+  #criacao .trilhas-naval-layout {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+  }
+  /* Rodapé com Próximo sempre fixo/sticky na base da tela no celular */
+  body.criando #criacao > .criacao-rodape {
+    position: sticky !important;
+    bottom: 0 !important;
+    z-index: 35 !important;
+  }
+  /* Login lista de jogadores com indicação clara de rolagem */
+  #pirateLogin .room-access-profiles {
+    max-height: 36dvh !important;
+    overflow-y: auto !important;
+    scrollbar-width: thin !important;
+    box-shadow: inset 0 -14px 12px -12px rgba(58, 36, 16, 0.35);
+    padding-bottom: 6px !important;
+  }
+}
+
+/* P0 FIX: Catálogo de Equipamentos no celular (2 colunas compactas, zero tooltip preto antigo, botão disabled tematizado) */
+#catalogTooltip {
+  background: #f8ecd2 !important;
+  color: #23160a !important;
+  border: 2px solid #8a6232 !important;
+  box-shadow: 0 8px 24px rgba(20, 12, 4, 0.38) !important;
+}
+#catalogTooltip :is(strong, dt, dd, p, small) {
+  color: #23160a !important;
+}
+#catalogDialog button:disabled {
+  background: transparent url('assets-uikit/btn-parchment.png') center/100% 100% no-repeat !important;
+  border: 0 !important;
+  color: #6b553b !important;
+  opacity: 0.55 !important;
+}
+@media (max-width: 680px) {
+  #catalogDialog #catalogList {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  #catalogDialog .gear-catalog-card {
+    padding: 12px 10px !important;
+  }
+  #catalogDialog .gear-card-top {
+    grid-template-columns: 26px minmax(0, 1fr) !important;
+    row-gap: 4px !important;
+  }
+  #catalogDialog .gear-cat-ico {
+    width: 26px !important;
+    height: 26px !important;
+  }
+  #catalogDialog .gear-catalog-price {
+    grid-column: 1 / -1;
+    font-size: 13px !important;
+    font-weight: 800;
+    color: #144d50 !important;
+  }
+  #catalogDialog .gear-card-top button[data-gear-buy] {
+    grid-column: 1 / -1;
+    width: 100% !important;
+    min-height: 36px !important;
+  }
+  #catalogDialog .gear-catalog-card.gear-buying {
+    grid-column: 1 / -1 !important;
+  }
+  #catalogDialog .gear-card-desc {
+    display: none;
+  }
+  #catalogDialog .gear-catalog-card.gear-buying .gear-card-desc,
+  #catalogDialog .gear-catalog-card:focus-within .gear-card-desc {
+    display: block !important;
+  }
+}
+
+/* Modal Finalizar criação? com moldura pintada (zero bege chapado antigo) */
+dialog#finalizeDialog[open] {
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  border-image: url('assets-uikit/lote8/card-parchment-frame.png') 66 fill / 20px / 0 stretch !important;
+  padding: 24px 26px !important;
+  color: #23160a !important;
+}
+dialog#finalizeDialog #finalizeCheck {
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  border-image: url('assets-uikit/lote8/banner-warning-scroll.png') 36 44 fill / 12px 16px / 0 stretch !important;
+  padding: 14px 20px !important;
+  margin: 12px 0 !important;
+  color: #462312 !important;
+}

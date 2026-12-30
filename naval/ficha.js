@@ -41,7 +41,6 @@ function status(){contextReturn();
  if(view)bits.unshift(el('strong',{textContent:'Ficha de '+(S.name||'jogador')}));
  if(view&&!returnView)bits.push(el('button',{textContent:'Voltar para a minha',onclick:()=>closeView()}));
  else if(!view&&table&&info.ready&&!on&&S.name.trim())bits.push(el('button',{textContent:'Guardar na conta',title:'Guarda a ficha e vincula o personagem à mesa, sem enviar ao Fantasy Grounds',onclick:()=>hooks.link()}));
- if(on)bits.push(el('button',{textContent:'Versões',onclick:versions}));
  drawExtras();if($f('fgExportStatus')&&$f('fichaDialog')?.open)updateExportStatus();
  const key=JSON.stringify([text,view,returnView?.label,bits.length,S.name]);if(box.dataset.key===key)return;box.dataset.key=key;box.classList.toggle('alerta',!!problem||(on&&!online));box.replaceChildren(...bits);
  const b=$f('fichasDaMesa');if(b)b.hidden=!(table&&ForjaAccess.isAdmin());
@@ -64,7 +63,7 @@ function exportLabel(){const f=exportRecord();return f.asked||f.made?'Acompanhar
 function updateExportStatus(){
  const label=exportLabel();for(const b of document.querySelectorAll('#exportFG,#criacao [data-k=exportar],#emJogo [data-p4=fg-export]'))if(b.textContent!==label)b.textContent=label;
  const n=$f('fgExportStatus');if(!n)return;const f=exportRecord();
- n.textContent=exportNote||(exportBusy?'Guardando e enviando a ficha…':!table?'A ficha não está conectada à mesa. Entre no seu perfil e aguarde a conexão, ou use Menu › Baixar XML.':!online?'Sem conexão com a mesa. Conecte-se e tente novamente.':f.error==='identidade'?'O código desta ficha está em uso. O mestre precisa verificar a identidade do personagem.':f.made&&(!f.asked||f.made>=f.asked)?'Personagem confirmado pelo Fantasy Grounds. Os campos continuam sincronizando pela ponte.':f.go?'O pedido está em processamento. Aguarde a confirmação do Fantasy Grounds.':f.asked?'Pedido registrado. Aguardando a ponte do mestre nesta sala. Não é necessário enviar de novo.':'Envie sua ficha pela ponte do mestre. Se ainda estiver só neste aparelho, ela será guardada na conta e vinculada à mesa.');
+ n.textContent=exportNote||(exportBusy?'Enviando a ficha para o mestre…':!table?'A ficha não está conectada à mesa. Entre no seu perfil e aguarde a conexão, ou use Menu › Baixar XML.':!online?'Sem conexão com a mesa. Conecte-se e tente novamente.':f.error==='identidade'?'O código desta ficha está em uso. O mestre precisa verificar a identidade do personagem.':f.made&&(!f.asked||f.made>=f.asked)?'Personagem importado no Fantasy Grounds.':f.go||f.asked?'Ficha enviada para o mestre. Aguarde importação.':'Ficha enviada para o mestre. Aguarde importação.');
 }
 async function sendExport(){
  if(exportBusy||view||!table||!online||!S.name.trim())return;
@@ -85,8 +84,14 @@ async function sendExport(){
 }
 function exportFG(){
  exportNote=view?'Volte à sua própria ficha para exportar.':!S.name.trim()?'Dê um nome ao personagem antes de exportar.':'';
- const n=el('p',{id:'fgExportStatus',role:'status'});dialog(exportLabel(),n,el('p',{textContent:'Guardar na conta mantém a ficha na mesa; enviar ao Fantasy Grounds pede a criação do personagem pela ponte do mestre. Acompanhe aqui até a confirmação, sem precisar repetir o envio.'}));
+ const n=el('p',{id:'fgExportStatus',role:'status'});dialog(exportLabel(),n);
  updateExportStatus();if(!exportNote)sendExport();
+}
+async function removePortrait(){
+ if(view||!S.portrait)return;
+ delete S.portrait;store();
+ if(sync?.isActive()){clearTimeout(timer);try{await sync.push(()=>S)}catch{}}
+ hooks.publish();hooks.refresh();status();
 }
 function canSavePortrait(){return !!table&&online&&!view&&!!sync&&info.ready&&(!sync.remote()?.characterId||sync.remote().characterId===S.characterId)}
  async function savePortrait(path,cid){
@@ -275,5 +280,5 @@ return {eraseFromPanel,init,attach,schedule,status,commitProgress,viewing:()=>vi
  refreshReady:()=>!view&&!problem&&(!table||(sync?.isActive()?online&&info.ready===true&&!info.sending&&!sync.pending(S):info.ready===true)),
  // Chamado ao vincular: a ficha deste aparelho passa a ser a da conta.
  async link(){if(sync&&!view){asked='';await sync.replace(S)}},
- async unlink(){if(sync&&!view)await sync.retire()},openView,closeView,exportFG,exportLabel,advancedFiles,canSavePortrait,savePortrait};
+ async unlink(){if(sync&&!view)await sync.retire()},openView,closeView,exportFG,exportLabel,advancedFiles,canSavePortrait,savePortrait,removePortrait};
 })();

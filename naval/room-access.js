@@ -1,9 +1,9 @@
 (function(root){
 'use strict';
-const allowedErrors={password_required:'Este perfil tem senha.',invalid_credentials:'Senha incorreta ou perfil indisponível.',invalid_request:'Confira os dados e tente novamente.',profile_exists:'Já existe um jogador com esse nome.',invalid_name:'Digite um nome válido para seu perfil.',invalid_password:'A senha precisa ter de 8 a 128 bytes.',request_denied:'Sua sessão não permite esta ação. Entre novamente.',profile_changed:'O perfil foi alterado. Atualize e tente novamente.',profile_missing:'Esse perfil não está mais disponível.',try_later:'Não foi possível agora. Tente novamente em instantes.'};
+const allowedErrors={password_required:'Este perfil tem PIN.',invalid_credentials:'PIN incorreto ou perfil indisponível.',invalid_request:'Confira os dados e tente novamente.',profile_exists:'Já existe um jogador com esse nome.',invalid_name:'Digite um nome válido para seu perfil.',invalid_password:'O PIN precisa ter exatamente 4 dígitos.',request_denied:'Sua sessão não permite esta ação. Entre novamente.',profile_changed:'O perfil foi alterado. Atualize e tente novamente.',profile_missing:'Esse perfil não está mais disponível.',try_later:'Não foi possível agora. Tente novamente em instantes.'};
 const profileId=/^mp-link-[a-f0-9]{32}$/;
 const validName=n=>typeof n==='string'&&n.trim().length>=1&&n.trim().length<=80&&!/[\x00-\x1f\x7f]/.test(n);
-const validPassword=p=>typeof p==='string'&&new TextEncoder().encode(p).length>=8&&new TextEncoder().encode(p).length<=128;
+const validPassword=p=>typeof p==='string'&&/^\d{4}$/.test(p);
 const errorText=r=>allowedErrors[r?.error]||'Não foi possível concluir. Tente novamente.';
 const node=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
 function button(text,fn,cls){const b=node('button',text,cls);b.type='button';b.onclick=fn;return b}
@@ -63,19 +63,17 @@ function mount(container,{client,status}){
   return group;
  }
  function password(perfil,name){
-  view.replaceChildren(node('h3',name,'room-access-heading'),node('p',perfil==='mestre'?'Digite o PIN ou senha do mestre.':'Digite a senha deste perfil. Esqueceu? Fale com o mestre.','room-access-caption'));
+  view.replaceChildren(node('h3',name,'room-access-heading'),node('p',perfil==='mestre'?'Digite o PIN de 4 dígitos do mestre.':'Digite o PIN de 4 dígitos deste perfil. Esqueceu? Fale com o mestre.','room-access-caption'));
   view.prepend(roles(perfil==='mestre'));
-  const f=node('form',null,'room-access-form'),inp=field(f,'Senha / PIN','password','current-password','room-entry-password');
-  inp.required=true;inp.maxLength=128;
-  // Teclado PIN nativo por padrão em toque (iOS/Android); no Desktop começa com teclado físico liberado.
+  const f=node('form',null,'room-access-form'),inp=field(f,'PIN (4 dígitos)','password','current-password','room-entry-password');
+  inp.required=true;inp.maxLength=4;inp.placeholder='••••';
+  inp.oninput=()=>{inp.value=inp.value.replace(/\D/g,'').slice(0,4)};
+  // Teclado PIN nativo por padrão em toque (iOS/Android); no Desktop aceita digitar os 4 dígitos direto.
   const isTouch=typeof matchMedia==='function'&&matchMedia('(pointer: coarse)').matches;
-  let nativeKb=false;
   const setPinMode=on=>{
-   nativeKb=!on;
    inp.readOnly=on;
-   inp.setAttribute('inputmode',on?'none':'text');
+   inp.setAttribute('inputmode',on?'none':'numeric');
    pad.hidden=!on;
-   kbToggle.textContent=on?'Usar teclado do aparelho (letras)':'Usar teclado PIN do site';
    view.closest('#pirateLogin')?.classList.toggle('room-pin-open',on);
    if(!on)inp.focus();
   };
@@ -85,12 +83,11 @@ function mount(container,{client,status}){
    const b=button(k,()=>{
     if(k==='Limpar')inp.value='';
     else if(k==='⌫')inp.value=inp.value.slice(0,-1);
-    else if(inp.value.length<128)inp.value+=k;
+    else if(inp.value.length<4)inp.value+=k;
    },'room-pin-key'+(k==='Limpar'||k==='⌫'?' room-pin-aux':''));
    pad.append(b);
   }
-  const kbToggle=button('Usar teclado do aparelho (letras)',()=>setPinMode(nativeKb),'room-pin-toggle');
-  f.append(pad,kbToggle);
+  f.append(pad);
   submit(f,'Entrar');back(f);view.append(f);
   setPinMode(isTouch);
   f.onsubmit=ev=>{ev.preventDefault();if(!inp.value)return;const value=inp.value;inp.value='';message('');begin(async()=>{const x=await client.login(perfil,value);if(!x.ok)message(errorText(x))})};
@@ -121,9 +118,11 @@ function showDialog(title,description){
  const head=node('div',null,'dialog-top');head.append(node('h2',title),button('Fechar',()=>d.close(),'room-secondary'));const status=node('p','','room-access-status');status.setAttribute('role','status');d.append(head,node('p',description),status);document.body.append(d);d.addEventListener('close',()=>{for(const i of d.querySelectorAll('input[type=password]'))i.value='';d.remove()},{once:true});d.showModal();return{d,status}
 }
 function openPassword({client,owner=false}){
- const {d,status}=owner?showDialog('Alterar senha do Mestre','Informe a senha atual e escolha uma nova senha para entrar como mestre.'):showDialog('Senha do seu perfil','A senha é opcional e protege os próximos acessos. Sessões já abertas continuam conectadas. Se esquecer a senha, fale com o mestre: ele pode removê-la e o perfil volta a ficar aberto. Se já tiver senha, informe a atual.');
- const f=node('form',null,'room-access-form'),old=field(f,owner?'Senha atual':'Senha atual, se já houver','password','current-password','room-current-password'),pass=field(f,'Nova senha','password','new-password','room-new-password'),again=field(f,'Confirme a nova senha','password','new-password','room-repeat-password');old.required=owner;pass.required=again.required=true;const go=submit(f,'Salvar senha');d.insertBefore(f,status);
- f.onsubmit=async ev=>{ev.preventDefault();let current=old.value,newP=pass.value,repeat=again.value;if(newP!==repeat){status.textContent='As senhas novas não coincidem.';return}if(!validPassword(newP)||(owner&&!validPassword(current))){status.textContent=allowedErrors.invalid_password;return}old.value=pass.value=again.value='';go.disabled=true;const x=owner?await client.alterMaster(newP,current):await client.protect(newP,current);current=newP=repeat='';go.disabled=false;status.textContent=x.ok?'Senha salva.':errorText(x)};
+ const {d,status}=owner?showDialog('Alterar PIN do Mestre','Informe o PIN atual (4 dígitos) e escolha um novo PIN de 4 dígitos.'):showDialog('PIN do seu perfil','O PIN de 4 dígitos é opcional e protege os próximos acessos. Se esquecer, o mestre pode removê-lo.');
+ const f=node('form',null,'room-access-form'),old=field(f,owner?'PIN atual (4 dígitos)':'PIN atual, se já houver','password','current-password','room-current-password'),pass=field(f,'Novo PIN (4 dígitos)','password','new-password','room-new-password'),again=field(f,'Confirme o novo PIN','password','new-password','room-repeat-password');
+ for(const i of [old,pass,again]){i.maxLength=4;i.setAttribute('inputmode','numeric');i.oninput=()=>{i.value=i.value.replace(/\D/g,'').slice(0,4)}}
+ old.required=owner;pass.required=again.required=true;const go=submit(f,'Salvar PIN');d.insertBefore(f,status);
+ f.onsubmit=async ev=>{ev.preventDefault();let current=old.value,newP=pass.value,repeat=again.value;if(newP!==repeat){status.textContent='Os novos PINs não coincidem.';return}if(!validPassword(newP)||(owner&&!validPassword(current))){status.textContent=allowedErrors.invalid_password;return}old.value=pass.value=again.value='';go.disabled=true;const x=owner?await client.alterMaster(newP,current):await client.protect(newP,current);current=newP=repeat='';go.disabled=false;status.textContent=x.ok?'PIN salvo.':errorText(x)};
 }
 function openReset({client,profile,name}){
  const {d,status}=showDialog('Remover senha','Ao remover a senha de '+String(name||'este jogador')+', o perfil ficará aberto até o jogador definir outra. Nenhuma senha será exibida.');

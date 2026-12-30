@@ -5458,6 +5458,264 @@ dialog.criacao-rule-dialog p {
   }
 }
 
+/* ==========================================================================
+   15. Revisão 1 iPhone 17 Pro Safari — P0 Vantagens 0px, Catálogo 2 cols, UX
+   ========================================================================== */
+
+/* Esconde aba Navios durante a criação guiada do personagem */
+body.criando #tabNavios {
+  display: none !important;
+}
+
+/* Botões Trocar + Remover foto lado a lado em Nome e conceito */
+#criacao .forja-portrait-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+#criacao .forja-portrait-change,
+#criacao .forja-portrait-remove {
+  margin-top: 0 !important;
+  padding: 5px 10px !important;
+  min-height: 34px !important;
+  font-family: var(--mp-font-ui) !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  background: transparent url('assets-uikit/btn-parchment.png') center/100% 100% no-repeat !important;
+  border: 0 !important;
+  cursor: pointer;
+}
+#criacao .forja-portrait-remove {
+  color: #7e1c14 !important;
+}
+
+/* Complicações: cabeçalho com ícone ! vermelho clicável + strip de 4 escolhidas lado a lado */
+#criacao .criacao-titulo-alerta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#criacao .criacao-alerta-ico {
+  width: 28px !important;
+  height: 28px !important;
+  min-width: 28px !important;
+  min-height: 28px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  background: #8e1e16 !important;
+  color: #fff6df !important;
+  border: 2px solid #f5d8a8 !important;
+  font-family: var(--mp-font-ui) !important;
+  font-weight: 900 !important;
+  font-size: 16px !important;
+  line-height: 1 !important;
+  cursor: pointer;
+}
+#criacao .criacao-hind-strip {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 8px;
+}
+@media (max-width: 460px) {
+  #criacao .criacao-hind-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+#criacao .criacao-hind-chip {
+  position: relative;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 2px;
+  padding: 10px 6px !important;
+  min-height: 62px !important;
+  text-align: center;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  border-image: url('assets-uikit/lote8/card-hindrance-frame.png') 62 fill / 12px / 0 stretch !important;
+  color: #5e1811 !important;
+  cursor: pointer;
+}
+#criacao .criacao-hind-chip strong {
+  font-family: var(--mp-font-title) !important;
+  font-size: 13.5px !important;
+  line-height: 1.15;
+  color: #5e1811 !important;
+}
+#criacao .criacao-hind-chip small {
+  font-size: 11px !important;
+  color: #6b3c2c !important;
+}
+#criacao .criacao-hind-badge {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #8e1e16;
+}
+#criacao .criacao-chip-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+/* Atributos: ícone pintado ao lado do nome + Máximo (d12) clicável sem bloco gigante */
+#criacao .criacao-trait-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+#criacao .criacao-attr-ico {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  flex: none;
+  filter: drop-shadow(0 1px 2px rgba(34, 18, 6, 0.25));
+}
+#criacao .criacao-max-pill {
+  padding: 3px 8px !important;
+  min-height: 26px !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  background: #f5e2c6 !important;
+  border: 1px solid #8e2b20 !important;
+  border-radius: 999px !important;
+  color: #7c1c14 !important;
+  cursor: pointer;
+}
+
+/* Fundos extras no celular: stepper vertical para liberar largura do texto */
+@media (max-width: 720px) {
+  #criacao .criacao-fundos-card .criacao-contador {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 4px !important;
+  }
+  #criacao .criacao-fundos-card .criacao-fundos-info {
+    align-items: flex-start;
+  }
+  #criacao .criacao-fundos-card strong {
+    white-space: nowrap;
+  }
+}
+
+/* P0 FIX: Vantagens NUNCA colapsa para 0px no celular (desliga overflow:hidden + height:100% em <=900px) */
+@media (max-width: 900px) {
+  body.criando:not(.naval-active),
+  body.criando:not(.naval-active) #personagemWorkspace,
+  body.criando #criacao,
+  #criacao .criacao-corpo:has(.trilhas-naval-layout),
+  #criacao .criacao-largura:has(.trilhas-naval-layout),
+  #criacao .trilhas-naval-layout,
+  #criacao .trilhas-naval-layout .trilhas-centro-naval,
+  #criacao .trilhas-centro-naval .trilhas-quadro-naval {
+    height: auto !important;
+    max-height: none !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    flex: none !important;
+  }
+  #criacao .trilhas-naval-layout {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+  }
+  /* Rodapé com Próximo sempre fixo/sticky na base da tela no celular */
+  body.criando #criacao > .criacao-rodape {
+    position: sticky !important;
+    bottom: 0 !important;
+    z-index: 35 !important;
+  }
+  /* Login lista de jogadores com indicação clara de rolagem */
+  #pirateLogin .room-access-profiles {
+    max-height: 36dvh !important;
+    overflow-y: auto !important;
+    scrollbar-width: thin !important;
+    box-shadow: inset 0 -14px 12px -12px rgba(58, 36, 16, 0.35);
+    padding-bottom: 6px !important;
+  }
+}
+
+/* P0 FIX: Catálogo de Equipamentos no celular (2 colunas compactas, zero tooltip preto antigo, botão disabled tematizado) */
+#catalogTooltip {
+  background: #f8ecd2 !important;
+  color: #23160a !important;
+  border: 2px solid #8a6232 !important;
+  box-shadow: 0 8px 24px rgba(20, 12, 4, 0.38) !important;
+}
+#catalogTooltip :is(strong, dt, dd, p, small) {
+  color: #23160a !important;
+}
+#catalogDialog button:disabled {
+  background: transparent url('assets-uikit/btn-parchment.png') center/100% 100% no-repeat !important;
+  border: 0 !important;
+  color: #6b553b !important;
+  opacity: 0.55 !important;
+}
+@media (max-width: 680px) {
+  #catalogDialog #catalogList {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  #catalogDialog .gear-catalog-card {
+    padding: 12px 10px !important;
+  }
+  #catalogDialog .gear-card-top {
+    grid-template-columns: 26px minmax(0, 1fr) !important;
+    row-gap: 4px !important;
+  }
+  #catalogDialog .gear-cat-ico {
+    width: 26px !important;
+    height: 26px !important;
+  }
+  #catalogDialog .gear-catalog-price {
+    grid-column: 1 / -1;
+    font-size: 13px !important;
+    font-weight: 800;
+    color: #144d50 !important;
+  }
+  #catalogDialog .gear-card-top button[data-gear-buy] {
+    grid-column: 1 / -1;
+    width: 100% !important;
+    min-height: 36px !important;
+  }
+  #catalogDialog .gear-catalog-card.gear-buying {
+    grid-column: 1 / -1 !important;
+  }
+  #catalogDialog .gear-card-desc {
+    display: none;
+  }
+  #catalogDialog .gear-catalog-card.gear-buying .gear-card-desc,
+  #catalogDialog .gear-catalog-card:focus-within .gear-card-desc {
+    display: block !important;
+  }
+}
+
+/* Modal Finalizar criação? com moldura pintada (zero bege chapado antigo) */
+dialog#finalizeDialog[open] {
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  border-image: url('assets-uikit/lote8/card-parchment-frame.png') 66 fill / 20px / 0 stretch !important;
+  padding: 24px 26px !important;
+  color: #23160a !important;
+}
+dialog#finalizeDialog #finalizeCheck {
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  border-image: url('assets-uikit/lote8/banner-warning-scroll.png') 36 44 fill / 12px 16px / 0 stretch !important;
+  padding: 14px 20px !important;
+  margin: 12px 0 !important;
+  color: #462312 !important;
+}
+
 /* NAVAL:CSS:END */</style></head><body data-tema-mesa="true"><nav class="app-tabs" role="tablist" aria-label="Área da Forja"><strong class="pirate-brand">🏴‍☠️ MESA PIRATA AGGHHHH</strong><button role="tab" id="tabPersonagem" aria-selected="true" aria-controls="personagemWorkspace">Personagens</button><button role="tab" id="tabNavios" aria-selected="false" aria-controls="navalPanel">Navios</button></nav><header><div><div class="title-row"><div class="forja-brand"><h1>FORJA DE PERSONAGENS</h1><small>Savage Worlds · Edição Aventura · protótipo v0.10.5</small></div><div class="header-character"><input id="name" aria-label="Nome do personagem" placeholder="Nome do personagem"><button id="race" class="race-button">Escolher raça</button></div><div class="header-rank"><label class="header-rank-label" title="A ficha começa em Novato. Estágios futuros são apenas prévia do mapa, sem conceder progressos.">Estágio (prévia)</label><select id="rank" hidden aria-hidden="true" tabindex="-1"><option>Novato</option><option>Experiente</option><option>Veterano</option><option>Heroico</option><option>Lendário</option></select><div class="rank-control"><button id="rankPrev" aria-label="Estágio anterior">‹</button><strong id="rankLabel" aria-live="polite">Novato</strong><button id="rankNext" aria-label="Próximo estágio">›</button></div><div id="rankSegments" class="rank-segments" aria-label="Estágios de progressão"></div></div></div><div id="raceSummary" hidden></div><dialog id="raceDialog" aria-labelledby="raceTitle"><div class="dialog-top"><h2 id="raceTitle">Escolha sua raça</h2><button id="closeRace" aria-label="Fechar">×</button></div><p class="muted">As raças são exemplos do livro-base. Confirme quais o mestre permite no cenário.</p><div class="race-grid" id="raceCards"></div><div id="racePreview"></div><div class="dialog-actions"><button id="applyRace" class="primary">Aplicar raça</button><button id="resetRace" hidden>Aplicar raça e reiniciar atributos, perícias, complicações e vantagens</button></div><div id="raceError" class="warning"></div></dialog></div><button id="toggleFiles" class="mobile-only" aria-expanded="false">Arquivos</button><div id="fileActions"><button id="glossaryButton">Glossário</button><button id="toggleGuide" aria-expanded="false" aria-controls="guideDrawer">Guia rápido</button><button id="importManual" title="Gerenciar o manual guardado neste navegador">Ler manual local</button><input type="file" id="manualFile" accept=".md,.markdown,text/plain" hidden style="display:none"><input type="file" id="sheetFile" accept=".json,application/json" hidden><button id="importSheet">Importar ficha</button><button id="pdfSheet">Salvar ficha em PDF</button><button id="export">Exportar ficha JSON</button> <button id="exportFG" title="Mandar a ficha para o mestre importar no Fantasy Grounds">Exportar para Fantasy Grounds</button> <button id="campaignRulesButton">Regras da mesa</button> <button id="finalizeSheet" class="primary">Finalizar criação</button> <button id="reset">Criar ficha nova</button></div></header><div id="guideShell"><section class="guide-drawer" id="guideDrawer" aria-label="Guia rápido" hidden><div class="right-panel" id="guidePanel"><ol class="steps"><li><strong>Nome e raça</strong><p>Identifique o personagem e escolha a raça. Os bônus e complicações raciais entram automaticamente.</p></li><li><strong>Complicações</strong><p>Menor +1, Maior +2. Máximo de 4 pontos para gastar na criação.</p><button class="guide-action" id="guideHinds">Ver complicações</button></li><li><strong>Atributos</strong><p>5 pontos-base; subir um dado custa 1. Cada aumento extra custa 2 pontos de complicação.</p></li><li><strong>Perícias</strong><p>12 pontos-base. Subir até o atributo custa 1; acima, 2. Perícias básicas iniciam em d4.</p></li><li><strong>Vantagens</strong><p>Escolha quando os requisitos forem atendidos. Custo de 2 pontos ou uma vantagem gratuita.</p><button class="guide-action" id="guideEdges">Ver disponíveis</button></li><li><strong>Recursos</strong><p>Confira os saldos. Um ponto de complicação compra fundos extras equivalentes ao dobro dos fundos iniciais.</p></li><li><strong>Finalize e salve</strong><p>Escolha poderes, se houver, compre equipamentos, confira estatísticas e exporte a ficha em JSON ou PDF.</p></li></ol><button id="closeGuide" class="guide-close" aria-label="Recolher guia">Recolher ▲</button></div></section></div>
 <dialog id="manualStorageDialog" aria-labelledby="manualStorageTitle"><div class="dialog-top"><h2 id="manualStorageTitle">Manual local</h2><button id="closeManualStorage" aria-label="Fechar">×</button></div><p id="manualStorageStatus" class="muted"></p><p class="muted">O conteúdo fica neste navegador. Não é enviado ao servidor. Se você limpar os dados do site ou trocar de navegador, importe de novo.</p><div class="dialog-actions"><button id="replaceManual" class="primary">Trocar manual</button><button id="forgetManual">Remover cópia salva</button></div></dialog><main id="personagemWorkspace"><aside class="left" id="sheetPanel"><button class="mobile-sheet-close" id="closeSheet">Fechar ficha ×</button><div class="sheet-heading"><h2>Ficha</h2><div class="sheet-sections"><button id="expandSheetAll" aria-label="Expandir todas as seções">Expandir todos</button><button id="collapseSheetAll" aria-label="Recolher todas as seções">Recolher todos</button></div></div><div class="budget" id="budget"></div><div id="warnings"></div><details open><summary><b>Atributos</b></summary><div id="attrs"></div></details><details><summary><b>Perícias</b></summary><div id="skills"></div></details><details open><summary><b>Complicações e vantagens</b></summary><div id="chosen" class="selected-list"></div></details><details id="gearSection"><summary><b>Equipamentos e recursos</b></summary><div id="gearBalance"></div><div class="gear-config"><div class="trait-card gear-field"><button class="trait-label" data-info-kind="derived" data-info-name="Recursos do cenário">Recursos do cenário</button><input type="number" id="baseFunds" min="0" value="500" aria-label="Recursos iniciais do cenário"></div><div class="trait-card gear-field"><button class="trait-label" data-info-kind="derived" data-info-name="Fundos extras">Fundos extras</button><b class="trait-die" id="moneyNum"></b><div class="trait-controls"><button id="moneyMinus" aria-label="Remover compra de fundos extras">−</button><button id="moneyPlus" aria-label="Comprar fundos extras">+</button></div></div><div class="trait-card gear-field"><button class="trait-label" data-info-kind="derived" data-info-name="Gastos manuais">Gastos manuais</button><input type="number" id="spentFunds" min="0" value="0" aria-label="Gastos extras manuais"></div><div class="trait-card gear-field"><button class="trait-label" data-info-kind="derived" data-info-name="Armadura do tronco">Armadura do tronco</button><input type="number" id="armor" min="0" max="20" value="0" aria-label="Armadura adicional do tronco"></div></div><button id="openGear" class="primary gear-open">Abrir catálogo de equipamentos</button><div id="gearList" class="gear-items"></div><details class="gear-notes"><summary>Observações</summary><textarea id="gear" rows="4" placeholder="Itens, armas e observações" aria-label="Observações de equipamentos"></textarea></details></details><div id="powerPanel"></div><dialog id="catalogDialog" aria-labelledby="catalogTitle"><div class="dialog-top catalog-top"><h2 id="catalogTitle"></h2><div id="catalogBalance"></div><button id="closeCatalog" aria-label="Fechar">×</button></div><div class="catalog-controls"><input id="catalogSearch" placeholder="Buscar por nome ou categoria" aria-label="Buscar no catálogo"><select id="catalogFilter" aria-label="Categoria"></select><select id="catalogSort" aria-label="Ordenar catálogo"><option value="default">Ordenar: padrão</option><option value="price-asc">Preço: menor → maior</option><option value="price-desc">Preço: maior → menor</option><option value="name-asc">Nome: A–Z</option><option value="name-desc">Nome: Z–A</option></select></div><div id="catalogList" class="catalog-grid"></div><div id="catalogTooltip" class="catalog-tooltip" role="tooltip" hidden></div></dialog><dialog id="budgetDialog"><div class="dialog-top"><h2 id="budgetTitle"></h2><button id="closeBudget" aria-label="Fechar">×</button></div><div id="budgetDetails"></div></dialog><details id="bioSection" hidden><summary><b>História do personagem</b></summary><label for="concept">Conceito</label><input id="concept" placeholder="Ex.: exploradora arcana"><label for="background">Histórico e objetivos</label><textarea id="background" rows="3" placeholder="Origem, relações, objetivos e motivações"></textarea></details><details id="statsSection" open><summary><b>Estatísticas</b></summary><div id="derived"></div></details></aside>
 <div id="sheetGrip" class="sheet-rail" role="separator" aria-label="Redimensionar ficha" aria-orientation="vertical" tabindex="0"><button id="toggleSheetPanel" aria-label="Recolher ficha" aria-expanded="true" aria-controls="sheetPanel" title="Recolher ficha">‹</button><span class="sheet-drag-handle" aria-hidden="true">⋮</span></div><section class="workspace"><div class="toolbar"><div class="map-search-controls"><div class="map-search-field"><input id="search" placeholder="Buscar nome ou requisito" aria-label="Buscar"><button id="clearSearch" aria-label="Limpar busca" title="Limpar busca" hidden>×</button></div><button id="toggleFilters" class="mobile-only" aria-expanded="false">Filtros</button><select id="category"><option value="all">Todos os grupos</option></select><select id="status"><option value="all">Todos os estados</option><option value="ready">Disponíveis / escolhidos</option><option value="future">Futuros</option></select></div><div id="stageFilter" class="stage-filter stage-boxes" role="group" aria-label="Estágios do mapa"><span id="stageSummary" class="sr-only">Estágios · todos</span><div id="stageChoices"></div><label class="stage-row"><input id="stageHinds" type="checkbox" checked> Complicações</label><div class="stage-actions"><button id="stageAll">Todos</button><button id="stageNone">Nenhum</button></div></div><div class="reach-filter-controls"><button id="hideUnavailable" aria-pressed="false" title="Oculta nós bloqueados e reorganiza o mapa">Ocultar indisponíveis</button><label class="simulate-hinds" title="Simular novas complicações até o limite de 4 pontos, sem editar a ficha"><input type="checkbox" id="simulateHinds" checked> Simular complicações</label></div><div class="map-zoom-controls"><button id="zoomOut" aria-label="Reduzir zoom">−</button><button id="zoomIn" aria-label="Ampliar zoom">+</button><button id="fit">Enquadrar mapa</button></div><div class="map-layout-switch" role="group" aria-label="Layout do mapa"><button data-map-mode="columns" aria-pressed="true">Colunas</button><button data-map-mode="islands" aria-pressed="false">Ilhas</button><button data-map-mode="trail" aria-pressed="false">Trilha</button><button data-map-mode="focus" aria-pressed="false">Foco</button></div><button id="mobileSheet" class="mobile-sheet-toggle" aria-expanded="false">Ficha</button></div><div id="searchResults" class="search-results" hidden><small id="count"></small><div class="list" id="list"></div></div><div id="pathDetails" class="path-details" hidden></div><div class="legend"><span style="--c:#7dd7ae">requisitos atendidos</span><span class="reach-legend" style="--c:#7dd7ae">alcançável</span><span style="--c:#efc27c">escolhido</span><span style="--c:#5a7181">bloqueado</span><span style="--c:#766a9d">estágio futuro</span><span style="--c:#e28b95">complicação</span></div><div class="graphwrap"><svg id="graph" role="img" aria-label="Fluxograma de vantagens e complicações"><g id="world"><g id="hubs"></g><g class="links" id="links"></g><g id="nodes"></g></g></svg></div><small>Arraste o mapa para mover · use a roda ou os botões para dar zoom · clique em um nó para ver as regras. Blocos = categorias; contornos internos = famílias de pré-requisitos. Setas douradas = dependências reais; tracejadas = entre categorias. Setas apagadas = requisito ainda não adquirido.</small></section>
@@ -6684,10 +6942,10 @@ else root.ForjaLiberacao=api;
 ;
 (function(root){
 'use strict';
-const allowedErrors={password_required:'Este perfil tem senha.',invalid_credentials:'Senha incorreta ou perfil indisponível.',invalid_request:'Confira os dados e tente novamente.',profile_exists:'Já existe um jogador com esse nome.',invalid_name:'Digite um nome válido para seu perfil.',invalid_password:'A senha precisa ter de 8 a 128 bytes.',request_denied:'Sua sessão não permite esta ação. Entre novamente.',profile_changed:'O perfil foi alterado. Atualize e tente novamente.',profile_missing:'Esse perfil não está mais disponível.',try_later:'Não foi possível agora. Tente novamente em instantes.'};
+const allowedErrors={password_required:'Este perfil tem PIN.',invalid_credentials:'PIN incorreto ou perfil indisponível.',invalid_request:'Confira os dados e tente novamente.',profile_exists:'Já existe um jogador com esse nome.',invalid_name:'Digite um nome válido para seu perfil.',invalid_password:'O PIN precisa ter exatamente 4 dígitos.',request_denied:'Sua sessão não permite esta ação. Entre novamente.',profile_changed:'O perfil foi alterado. Atualize e tente novamente.',profile_missing:'Esse perfil não está mais disponível.',try_later:'Não foi possível agora. Tente novamente em instantes.'};
 const profileId=/^mp-link-[a-f0-9]{32}$/;
 const validName=n=>typeof n==='string'&&n.trim().length>=1&&n.trim().length<=80&&!/[\x00-\x1f\x7f]/.test(n);
-const validPassword=p=>typeof p==='string'&&new TextEncoder().encode(p).length>=8&&new TextEncoder().encode(p).length<=128;
+const validPassword=p=>typeof p==='string'&&/^\d{4}$/.test(p);
 const errorText=r=>allowedErrors[r?.error]||'Não foi possível concluir. Tente novamente.';
 const node=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
 function button(text,fn,cls){const b=node('button',text,cls);b.type='button';b.onclick=fn;return b}
@@ -6747,19 +7005,17 @@ function mount(container,{client,status}){
   return group;
  }
  function password(perfil,name){
-  view.replaceChildren(node('h3',name,'room-access-heading'),node('p',perfil==='mestre'?'Digite o PIN ou senha do mestre.':'Digite a senha deste perfil. Esqueceu? Fale com o mestre.','room-access-caption'));
+  view.replaceChildren(node('h3',name,'room-access-heading'),node('p',perfil==='mestre'?'Digite o PIN de 4 dígitos do mestre.':'Digite o PIN de 4 dígitos deste perfil. Esqueceu? Fale com o mestre.','room-access-caption'));
   view.prepend(roles(perfil==='mestre'));
-  const f=node('form',null,'room-access-form'),inp=field(f,'Senha / PIN','password','current-password','room-entry-password');
-  inp.required=true;inp.maxLength=128;
-  // Teclado PIN nativo por padrão em toque (iOS/Android); no Desktop começa com teclado físico liberado.
+  const f=node('form',null,'room-access-form'),inp=field(f,'PIN (4 dígitos)','password','current-password','room-entry-password');
+  inp.required=true;inp.maxLength=4;inp.placeholder='••••';
+  inp.oninput=()=>{inp.value=inp.value.replace(/\D/g,'').slice(0,4)};
+  // Teclado PIN nativo por padrão em toque (iOS/Android); no Desktop aceita digitar os 4 dígitos direto.
   const isTouch=typeof matchMedia==='function'&&matchMedia('(pointer: coarse)').matches;
-  let nativeKb=false;
   const setPinMode=on=>{
-   nativeKb=!on;
    inp.readOnly=on;
-   inp.setAttribute('inputmode',on?'none':'text');
+   inp.setAttribute('inputmode',on?'none':'numeric');
    pad.hidden=!on;
-   kbToggle.textContent=on?'Usar teclado do aparelho (letras)':'Usar teclado PIN do site';
    view.closest('#pirateLogin')?.classList.toggle('room-pin-open',on);
    if(!on)inp.focus();
   };
@@ -6769,12 +7025,11 @@ function mount(container,{client,status}){
    const b=button(k,()=>{
     if(k==='Limpar')inp.value='';
     else if(k==='⌫')inp.value=inp.value.slice(0,-1);
-    else if(inp.value.length<128)inp.value+=k;
+    else if(inp.value.length<4)inp.value+=k;
    },'room-pin-key'+(k==='Limpar'||k==='⌫'?' room-pin-aux':''));
    pad.append(b);
   }
-  const kbToggle=button('Usar teclado do aparelho (letras)',()=>setPinMode(nativeKb),'room-pin-toggle');
-  f.append(pad,kbToggle);
+  f.append(pad);
   submit(f,'Entrar');back(f);view.append(f);
   setPinMode(isTouch);
   f.onsubmit=ev=>{ev.preventDefault();if(!inp.value)return;const value=inp.value;inp.value='';message('');begin(async()=>{const x=await client.login(perfil,value);if(!x.ok)message(errorText(x))})};
@@ -6805,9 +7060,11 @@ function showDialog(title,description){
  const head=node('div',null,'dialog-top');head.append(node('h2',title),button('Fechar',()=>d.close(),'room-secondary'));const status=node('p','','room-access-status');status.setAttribute('role','status');d.append(head,node('p',description),status);document.body.append(d);d.addEventListener('close',()=>{for(const i of d.querySelectorAll('input[type=password]'))i.value='';d.remove()},{once:true});d.showModal();return{d,status}
 }
 function openPassword({client,owner=false}){
- const {d,status}=owner?showDialog('Alterar senha do Mestre','Informe a senha atual e escolha uma nova senha para entrar como mestre.'):showDialog('Senha do seu perfil','A senha é opcional e protege os próximos acessos. Sessões já abertas continuam conectadas. Se esquecer a senha, fale com o mestre: ele pode removê-la e o perfil volta a ficar aberto. Se já tiver senha, informe a atual.');
- const f=node('form',null,'room-access-form'),old=field(f,owner?'Senha atual':'Senha atual, se já houver','password','current-password','room-current-password'),pass=field(f,'Nova senha','password','new-password','room-new-password'),again=field(f,'Confirme a nova senha','password','new-password','room-repeat-password');old.required=owner;pass.required=again.required=true;const go=submit(f,'Salvar senha');d.insertBefore(f,status);
- f.onsubmit=async ev=>{ev.preventDefault();let current=old.value,newP=pass.value,repeat=again.value;if(newP!==repeat){status.textContent='As senhas novas não coincidem.';return}if(!validPassword(newP)||(owner&&!validPassword(current))){status.textContent=allowedErrors.invalid_password;return}old.value=pass.value=again.value='';go.disabled=true;const x=owner?await client.alterMaster(newP,current):await client.protect(newP,current);current=newP=repeat='';go.disabled=false;status.textContent=x.ok?'Senha salva.':errorText(x)};
+ const {d,status}=owner?showDialog('Alterar PIN do Mestre','Informe o PIN atual (4 dígitos) e escolha um novo PIN de 4 dígitos.'):showDialog('PIN do seu perfil','O PIN de 4 dígitos é opcional e protege os próximos acessos. Se esquecer, o mestre pode removê-lo.');
+ const f=node('form',null,'room-access-form'),old=field(f,owner?'PIN atual (4 dígitos)':'PIN atual, se já houver','password','current-password','room-current-password'),pass=field(f,'Novo PIN (4 dígitos)','password','new-password','room-new-password'),again=field(f,'Confirme o novo PIN','password','new-password','room-repeat-password');
+ for(const i of [old,pass,again]){i.maxLength=4;i.setAttribute('inputmode','numeric');i.oninput=()=>{i.value=i.value.replace(/\D/g,'').slice(0,4)}}
+ old.required=owner;pass.required=again.required=true;const go=submit(f,'Salvar PIN');d.insertBefore(f,status);
+ f.onsubmit=async ev=>{ev.preventDefault();let current=old.value,newP=pass.value,repeat=again.value;if(newP!==repeat){status.textContent='Os novos PINs não coincidem.';return}if(!validPassword(newP)||(owner&&!validPassword(current))){status.textContent=allowedErrors.invalid_password;return}old.value=pass.value=again.value='';go.disabled=true;const x=owner?await client.alterMaster(newP,current):await client.protect(newP,current);current=newP=repeat='';go.disabled=false;status.textContent=x.ok?'PIN salvo.':errorText(x)};
 }
 function openReset({client,profile,name}){
  const {d,status}=showDialog('Remover senha','Ao remover a senha de '+String(name||'este jogador')+', o perfil ficará aberto até o jogador definir outra. Nenhuma senha será exibida.');
@@ -6826,8 +7083,8 @@ function ensureUI(){
  if($('pirateLogin'))return;
  const gate=document.createElement('section');gate.id='pirateLogin';gate.hidden=true;gate.innerHTML='<div class="pirate-login-card"><h1>🏴‍☠️ MESA PIRATA AGGHHHH</h1><h2 id="pirateLoginTitle">Acesso à mesa</h2><p id="pirateLoginText"></p><div id="pirateLoginActions"></div><p id="pirateLoginStatus" role="status"></p></div>';document.body.append(gate);
  let nav=$('tabNavios').parentElement,b=document.createElement('button');b.id='pirateAccessButton';b.hidden=true;b.textContent='Permissões';b.onclick=openAdmin;nav.append(b);
- const passwordButton=document.createElement('button');passwordButton.id='piratePasswordButton';passwordButton.hidden=true;passwordButton.textContent='Senha do perfil';passwordButton.onclick=()=>roomClient&&ForjaRoomAccess.openPassword({client:roomClient,owner});nav.append(passwordButton);
- const out=document.createElement('button');out.id='pirateSignOut';out.hidden=true;out.textContent='Sair';out.onclick=()=>session?.auth.signOut();nav.append(out);
+ const passwordButton=document.createElement('button');passwordButton.id='piratePasswordButton';passwordButton.hidden=true;passwordButton.textContent='PIN do perfil';passwordButton.onclick=()=>roomClient&&ForjaRoomAccess.openPassword({client:roomClient,owner});nav.append(passwordButton);
+ const out=document.createElement('button');out.id='pirateSignOut';out.hidden=true;out.textContent='Trocar de usuário';out.onclick=()=>session?.auth.signOut();nav.append(out);
  const d=document.createElement('dialog');d.id='pirateAdmin';d.innerHTML='<div class="dialog-top"><h2>Permissões da mesa</h2><button id="pirateAdminClose" aria-label="Fechar">×</button></div><p>Administre os perfis da mesa. Remover a senha de um jogador torna seu perfil aberto; nenhuma senha pode ser consultada. Revogar acesso bloqueia a ficha compartilhada.</p><div id="pirateAdminRows"></div><p id="pirateAdminStatus" role="status"></p>';
  document.body.append(d);$('pirateAdminClose').onclick=()=>d.close();d.addEventListener('close',()=>{modalOff?.();modalOff=null});
 }
@@ -6836,10 +7093,10 @@ function lock(title,text,actions=[],msg=''){
  const a=$('pirateLoginActions');a.replaceChildren();for(const [label,fn] of actions){const b=document.createElement('button');b.textContent=label;b.onclick=()=>Promise.resolve(fn()).catch(()=>{$('pirateLoginStatus').textContent='Não foi possível concluir. Tente novamente.'});a.append(b)}
 }
 function gate(title='Escolha seu perfil',text='',msg=''){
- lock(title,text,[...(session?.auth.currentUser?[['Sair',()=>session.auth.signOut()]]:[])],msg);
+ lock(title,text,[...(session?.auth.currentUser?[['Trocar de usuário',()=>session.auth.signOut()]]:[])],msg);
  if(roomClient){const mount=document.createElement('div');mount.className='room-access-mount';$('pirateLoginActions').prepend(mount);ForjaRoomAccess.mount(mount,{client:roomClient,status:$('pirateLoginStatus')})}
 }
-function unlock(){document.body.classList.remove('pirate-auth-locked');$('pirateLogin').hidden=true;$('pirateAccessButton').hidden=!(owner||role==='manager');$('pirateSignOut').hidden=false;$('piratePasswordButton').hidden=!owner&&role!=='player';$('piratePasswordButton').textContent=owner?'Alterar senha':'Senha do perfil'}
+function unlock(){document.body.classList.remove('pirate-auth-locked');$('pirateLogin').hidden=true;$('pirateAccessButton').hidden=!(owner||role==='manager');$('pirateSignOut').hidden=false;$('piratePasswordButton').hidden=!owner&&role!=='player';$('piratePasswordButton').textContent=owner?'Alterar PIN':'PIN do perfil'}
 async function evaluateAccess(u,snapshot,gen,serial){
  if(gen!==generation||serial!==grantSerial)return;const nextRole=snapshot?.val()?.role||null;let nextOwner=false;
  try{nextOwner=(await session.db.ref('forjaNaval/ownerReady').once('value')).val()===true}catch{}if(gen!==generation||serial!==grantSerial)return;role=nextRole;owner=nextOwner;
@@ -6959,7 +7216,6 @@ function status(){contextReturn();
  if(view)bits.unshift(el('strong',{textContent:'Ficha de '+(S.name||'jogador')}));
  if(view&&!returnView)bits.push(el('button',{textContent:'Voltar para a minha',onclick:()=>closeView()}));
  else if(!view&&table&&info.ready&&!on&&S.name.trim())bits.push(el('button',{textContent:'Guardar na conta',title:'Guarda a ficha e vincula o personagem à mesa, sem enviar ao Fantasy Grounds',onclick:()=>hooks.link()}));
- if(on)bits.push(el('button',{textContent:'Versões',onclick:versions}));
  drawExtras();if($f('fgExportStatus')&&$f('fichaDialog')?.open)updateExportStatus();
  const key=JSON.stringify([text,view,returnView?.label,bits.length,S.name]);if(box.dataset.key===key)return;box.dataset.key=key;box.classList.toggle('alerta',!!problem||(on&&!online));box.replaceChildren(...bits);
  const b=$f('fichasDaMesa');if(b)b.hidden=!(table&&ForjaAccess.isAdmin());
@@ -6982,7 +7238,7 @@ function exportLabel(){const f=exportRecord();return f.asked||f.made?'Acompanhar
 function updateExportStatus(){
  const label=exportLabel();for(const b of document.querySelectorAll('#exportFG,#criacao [data-k=exportar],#emJogo [data-p4=fg-export]'))if(b.textContent!==label)b.textContent=label;
  const n=$f('fgExportStatus');if(!n)return;const f=exportRecord();
- n.textContent=exportNote||(exportBusy?'Guardando e enviando a ficha…':!table?'A ficha não está conectada à mesa. Entre no seu perfil e aguarde a conexão, ou use Menu › Baixar XML.':!online?'Sem conexão com a mesa. Conecte-se e tente novamente.':f.error==='identidade'?'O código desta ficha está em uso. O mestre precisa verificar a identidade do personagem.':f.made&&(!f.asked||f.made>=f.asked)?'Personagem confirmado pelo Fantasy Grounds. Os campos continuam sincronizando pela ponte.':f.go?'O pedido está em processamento. Aguarde a confirmação do Fantasy Grounds.':f.asked?'Pedido registrado. Aguardando a ponte do mestre nesta sala. Não é necessário enviar de novo.':'Envie sua ficha pela ponte do mestre. Se ainda estiver só neste aparelho, ela será guardada na conta e vinculada à mesa.');
+ n.textContent=exportNote||(exportBusy?'Enviando a ficha para o mestre…':!table?'A ficha não está conectada à mesa. Entre no seu perfil e aguarde a conexão, ou use Menu › Baixar XML.':!online?'Sem conexão com a mesa. Conecte-se e tente novamente.':f.error==='identidade'?'O código desta ficha está em uso. O mestre precisa verificar a identidade do personagem.':f.made&&(!f.asked||f.made>=f.asked)?'Personagem importado no Fantasy Grounds.':f.go||f.asked?'Ficha enviada para o mestre. Aguarde importação.':'Ficha enviada para o mestre. Aguarde importação.');
 }
 async function sendExport(){
  if(exportBusy||view||!table||!online||!S.name.trim())return;
@@ -7003,8 +7259,14 @@ async function sendExport(){
 }
 function exportFG(){
  exportNote=view?'Volte à sua própria ficha para exportar.':!S.name.trim()?'Dê um nome ao personagem antes de exportar.':'';
- const n=el('p',{id:'fgExportStatus',role:'status'});dialog(exportLabel(),n,el('p',{textContent:'Guardar na conta mantém a ficha na mesa; enviar ao Fantasy Grounds pede a criação do personagem pela ponte do mestre. Acompanhe aqui até a confirmação, sem precisar repetir o envio.'}));
+ const n=el('p',{id:'fgExportStatus',role:'status'});dialog(exportLabel(),n);
  updateExportStatus();if(!exportNote)sendExport();
+}
+async function removePortrait(){
+ if(view||!S.portrait)return;
+ delete S.portrait;store();
+ if(sync?.isActive()){clearTimeout(timer);try{await sync.push(()=>S)}catch{}}
+ hooks.publish();hooks.refresh();status();
 }
 function canSavePortrait(){return !!table&&online&&!view&&!!sync&&info.ready&&(!sync.remote()?.characterId||sync.remote().characterId===S.characterId)}
  async function savePortrait(path,cid){
@@ -7193,7 +7455,7 @@ return {eraseFromPanel,init,attach,schedule,status,commitProgress,viewing:()=>vi
  refreshReady:()=>!view&&!problem&&(!table||(sync?.isActive()?online&&info.ready===true&&!info.sending&&!sync.pending(S):info.ready===true)),
  // Chamado ao vincular: a ficha deste aparelho passa a ser a da conta.
  async link(){if(sync&&!view){asked='';await sync.replace(S)}},
- async unlink(){if(sync&&!view)await sync.retire()},openView,closeView,exportFG,exportLabel,advancedFiles,canSavePortrait,savePortrait};
+ async unlink(){if(sync&&!view)await sync.retire()},openView,closeView,exportFG,exportLabel,advancedFiles,canSavePortrait,savePortrait,removePortrait};
 })();
 
 ;
@@ -8338,10 +8600,15 @@ function portraitControl(){
  else avatar.textContent=editable?'+ Foto':'Sem foto';
  box.append(avatar);
  if(editable&&url){
+  const actions=document.createElement('div');actions.className='forja-portrait-actions';
   const changeBtn=document.createElement('button');
   changeBtn.type='button';changeBtn.className='forja-portrait-change';changeBtn.disabled=portraitBusy;
   changeBtn.textContent='Trocar foto';changeBtn.onclick=pickPortrait;
-  box.append(changeBtn);
+  const removeBtn=document.createElement('button');
+  removeBtn.type='button';removeBtn.className='forja-portrait-remove';removeBtn.disabled=portraitBusy;
+  removeBtn.textContent='Remover foto';removeBtn.onclick=()=>ForjaFicha.removePortrait?.();
+  actions.append(changeBtn,removeBtn);
+  box.append(actions);
  }
  const status=document.createElement('p');status.className='forja-portrait-status';status.setAttribute('role','status');status.textContent=portraitStatus();box.append(status);return box
 }
@@ -8991,8 +9258,8 @@ const raceSelection=()=>globalThis.ForjaNivel?.races?.()===true;
 const STEPS=[
  {id:'race',get name(){return raceSelection()?'Nome e raça':'Nome e conceito'},get help(){return raceSelection()?'Dê um nome e escolha a raça. Os bônus dela entram sozinhos.':'Dê um nome e descreva em poucas palavras quem é o personagem.'},draw:drawRace},
  {id:'hindrances',name:'Complicações',help:'São opcionais. Cada uma dá pontos para gastar nas próximas etapas: Menor dá 1, Maior dá 2. Até 4 pontos contam.',draw:drawHindrances},
- {id:'attributes',name:'Atributos',help:'Todos começam em d4. Cada passo custa 1 ponto. Eles também definem até onde as perícias sobem barato.',draw:drawAttributes},
- {id:'skills',name:'Perícias',help:'Cada passo custa 1 ponto até o dado do atributo ligado a ela, e 2 pontos acima dele. As básicas já começam em d4.',draw:drawSkills},
+ {id:'attributes',name:'Atributos',help:'Todos começam em d4 (1 ponto por passo). Alguns atributos são pré-requisitos para vantagens específicas e definem o custo das perícias.',draw:drawAttributes},
+ {id:'skills',name:'Perícias',help:'1 ponto por passo até o atributo ligado (2 acima). Algumas perícias são pré-requisitos para vantagens específicas.',draw:drawSkills},
  {id:'edges',name:'Vantagens',help:'Cada vantagem custa 2 pontos de complicação, a não ser que a ficha tenha uma gratuita. São opcionais.',draw:drawEdges},
  {id:'powers',name:'Poderes',help:'Escolha a origem da magia e os poderes iniciais.',draw:drawPowers,when:()=>hasEdge('antecedente-arcano')},
  {id:'gear',name:'Equipamento',help:'Compre com o dinheiro inicial. O que sobrar vira Riqueza quando você finalizar, se a mesa usa essa regra.',draw:drawGear},
@@ -9121,9 +9388,12 @@ function draw(){
  }));
  const b=ForjaRegras.budget();part('saldo').replaceChildren(...balance(now.id,b).map(([value,text,empty])=>make('div',{className:empty?'vazio':''},make('strong',{textContent:value}),make('span',{textContent:text}))));
  const mine=list.filter(x=>x.step===now.id&&x.severity!=='pending');
+ const overCap=now.id==='hindrances'?mine.filter(i=>i.code==='points-over-cap'):[];
+ const otherNotes=now.id==='hindrances'?mine.filter(i=>i.code!=='points-over-cap'):mine;
+ const headRow=overCap.length?make('div',{className:'criacao-titulo-alerta'},make('h2',{textContent:now.name,tabIndex:-1}),button('alerta-comp','!',()=>showRuleHelp('Limite de pontos de Complicação',overCap.map(ForjaRegras.line).join(' ')),{className:'criacao-alerta-ico',title:overCap.map(ForjaRegras.line).join(' '),aria:{label:'Aviso sobre pontos de complicação'}})):make('h2',{textContent:now.name,tabIndex:-1});
  part('corpo').replaceChildren(make('div',{className:'criacao-largura'},
-  make('h2',{textContent:now.name,tabIndex:-1}),make('p',{className:'criacao-ajuda',textContent:now.help}),
-  now.id==='review'?null:notes(mine),now.draw(b,list)));
+  headRow,make('p',{className:'criacao-ajuda',textContent:now.help}),
+  now.id==='review'?null:notes(otherNotes),now.draw(b,list)));
  const before=all[at-1],next=all[at+1];
  part('rodape').replaceChildren(...[before?button('voltar','Voltar',()=>go(before.id)):make('span'),make('small',{textContent:(at+1)+' de '+all.length}),
   next?button('proximo','Próximo: '+next.name,()=>go(next.id),{className:'primary'}):S.campaignRules===false?button('exportar',ForjaFicha.exportLabel(),()=>ForjaFicha.exportFG(),{className:'primary'}):button('finalizar','Finalizar criação',()=>$('finalizeSheet').click(),{className:'primary'})]);
@@ -9176,6 +9446,25 @@ const heading=text=>make('h3',{textContent:text});
 
 function drawHindrances(){
  const racial=raceRules().hinds||{};
+ const chip=h=>{
+  const now=S.hinds[h.id],fixed=racial[h.id],lvl=fixed||now;
+  return button('chip-h-'+h.id,'',()=>{
+   let d=$('criacaoRuleDialog');
+   if(!d){d=make('dialog',{id:'criacaoRuleDialog',className:'criacao-rule-dialog'});document.body.append(d)}
+   d.replaceChildren(
+    make('div',{className:'dialog-top'},make('h2',{textContent:h.name+' ('+level(lvl)+')'}),button('fechar-regra','×',()=>d.close(),{aria:{label:'Fechar'}})),
+    make('p',{textContent:h.effect}),
+    make('div',{className:'criacao-chip-acoes'},
+     fixed?make('small',{textContent:'Concedida pela raça.'}):button('rm-h-'+h.id,'Remover complicação',()=>{chooseH(h.id,now);d.close()},{className:'primary'}),
+     fullText('h',h.id)?button('man-h-'+h.id,'Ler no manual',()=>{d.close();showManual('h',h.id,h.name)}):null
+    )
+   );
+   if(!d.open)d.showModal();
+  },{className:'criacao-hind-chip',aria:{label:h.name+' '+level(lvl)+'. Toque para ver ou remover.'},title:h.effect},
+   make('span',{className:'criacao-hind-badge',textContent:lvl===2?'+2':'+1'}),
+   make('strong',{textContent:h.name}),
+   make('small',{textContent:level(lvl)}));
+ };
  const card=h=>{
   const now=S.hinds[h.id],fixed=racial[h.id],blocked=fixed?[]:h.levels.filter(v=>v!==now).map(v=>[v,reasons({type:'hindrance',id:h.id,level:v})]).filter(([,r])=>r);
   return make('article',{className:'criacao-cartao'+(now||fixed?' escolhido':'')},make('div',{className:'criacao-linha'},make('strong',{textContent:h.name}),fixed?make('small',{textContent:'Da raça · '+level(fixed)}):null),
@@ -9184,10 +9473,12 @@ function drawHindrances(){
  };
  return searchable('h','Buscar complicação',[],q=>{
   const all=D.hinds.filter(h=>!q||key(h.name+' '+h.effect).includes(q)),mine=all.filter(h=>S.hinds[h.id]||racial[h.id]),rest=all.filter(h=>!mine.includes(h));
-  return [mine.length?[heading('Escolhidas'),...mine.map(card),heading('Todas')]:null,...rest.map(card),all.length?null:nothing()].filter(Boolean);
+  const chosenStrip=mine.length?make('div',{className:'criacao-hind-strip'},...mine.map(chip)):null;
+  return [mine.length?[heading('Escolhidas ('+mine.length+')'),chosenStrip,heading('Todas')]:null,...rest.map(card),all.length?null:nothing()].filter(Boolean);
  });
 }
 
+const ATTR_ICONS={Agilidade:'agility',Astúcia:'smarts',Espírito:'spirit',Força:'strength',Vigor:'vigor'};
 function showRuleHelp(title,body){
  let d=$('criacaoRuleDialog');
  if(!d){d=make('dialog',{id:'criacaoRuleDialog',className:'criacao-rule-dialog'});document.body.append(d)}
@@ -9197,11 +9488,13 @@ function showRuleHelp(title,body){
 function trait(kind,name,effect,tag,cost){
  const now=S[kind][name],next=now===0?4:now+2,min=baseTrait(kind,name),no=reasons({type:kind==='attrs'?'attribute':'skill',name,value:next}),money=no?.every(r=>BUDGET.includes(r.code));
  const maxBlocked=no?.some(r=>r.code==='trait-above-max');
- const note=no&&!money?make('div',{className:'criacao-motivo-row'},why(lines(no)),maxBlocked?button('regra-max-'+name,'Entender regra',()=>showRuleHelp('Limite máximo de '+name,'Na criação de personagem (Savage Worlds), atributos e perícias começam no máximo em d12. Para ultrapassar d12 (ex.: d12+1), é preciso evoluir em jogo com vantagens avançadas ou características especiais da mesa.'),{className:'criacao-regra-btn'}):null):null;
- return make('article',{className:'criacao-cartao criacao-dado'},make('div',{},make('strong',{textContent:name}),tag?make('small',{textContent:' '+tag}):null,make('p',{textContent:effect}),kind==='skills'?manual('s',key(name),name):null),
+ const attrIco=kind==='attrs'&&ATTR_ICONS[name]?make('img',{src:'assets-uikit/lote7/icon-'+ATTR_ICONS[name]+'.png',alt:'',className:'criacao-attr-ico',aria:{hidden:'true'}}):null;
+ const titleRow=make('div',{className:'criacao-trait-head'},attrIco,make('strong',{textContent:name}),tag?make('small',{textContent:' '+tag}):null);
+ const maxHint=maxBlocked?button('regra-max-'+name,'Máximo (d12) ?',()=>showRuleHelp('Limite máximo de '+name,'Na criação de personagem (Savage Worlds), atributos e perícias começam no máximo em d12. Só vantagens especiais ou progressos avançados elevam acima disso.'),{className:'criacao-max-pill',title:'Na criação, o máximo é d12. Clique para ver a regra.'}):null;
+ return make('article',{className:'criacao-cartao criacao-dado'},make('div',{},titleRow,make('p',{textContent:effect}),kind==='skills'?manual('s',key(name),name):null),
   make('div',{className:'criacao-contador'},button('menos-'+name,'−',()=>changeTrait(kind,name,-2),{disabled:now<=min,aria:{label:'Diminuir '+name}}),ForjaDadosVisual.decorate(make('b',{textContent:die(now),aria:{label:now?die(now):'sem treino'}}),die(now)),button('mais-'+name,'+',()=>changeTrait(kind,name,2),{disabled:!!no,aria:{label:'Aumentar '+name}}),
-   make('small',{className:no?'criacao-motivo':'',textContent:!no?cost(next):money?'Faltam pontos':maxBlocked?'Máximo (d12)':''})),
-  note);
+   maxHint||make('small',{className:no?'criacao-motivo':'',textContent:!no?cost(next):money?'Faltam pontos':''})),
+  no&&!money&&!maxBlocked?why(lines(no)):null);
 }
 function drawAttributes(b){
  return make('div',{className:'criacao-lista'},D.attrs.map(n=>trait('attrs',n,D.attrDescriptions[n],'',()=>b.attributes.left?'custa 1':'custa 2 de complicação')));
@@ -10183,6 +10476,7 @@ else instalar();
 })();
 
 /* NAVAL:JS:END */
+
 
 
 

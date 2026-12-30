@@ -31,7 +31,7 @@ test('A03 sem sessão, reset e alteração ficam locais, falha de rede vira try_
   let calls=0;
   const c=client(async()=>{calls++;throw Error('offline')});
   assert.equal((await c.reset(uid)).error,'request_denied');
-  assert.equal((await c.alterMaster('x'.repeat(8),'y'.repeat(8))).error,'request_denied');
+  assert.equal((await c.alterMaster('1234','0000')).error,'request_denied');
   assert.equal((await c.login('inexistente')).error,'invalid_request');
   assert.equal(calls,0);
   assert.equal((await c.login(uid)).error,'try_later');
