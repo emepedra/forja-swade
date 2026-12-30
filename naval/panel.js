@@ -4,7 +4,7 @@ const M=ForjaNavalModel.createModel(FORJA_NAVAL_CATALOG),N=ForjaNavalSync,$n=id=
 const moneyN=x=>x==null?'—':'$ '+Number(x).toLocaleString('pt-BR',{maximumFractionDigits:2}),loc=location,roomParam=new URLSearchParams(loc.search).get('navio'),navalRoute=/^\/navios(?:\/|$)/.test(loc.pathname);
 const readKey=k=>{try{return localStorage.getItem(k)||''}catch{return''}},writeKey=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
 let localUid=readKey('forja-naval-device-v1')||N.roomId();writeKey('forja-naval-device-v1',localUid);
-let store=N.localStore(M,localStorage,localUid),data=store.read(),connected=true,settings=null,unsub,notice='',timer,dirty='',active=false,page='personagens',wish=location.hash==='#mestre',pictureTarget=null,portraitCache=new Map(),portraitBusy=false,portraitMessage='',confirmAction=null,busy=false,campaignRoomId=null,woundsBusy=false;
+let store=N.localStore(M,localStorage,localUid),data=store.read(),connected=true,settings=null,unsub,notice='',timer,dirty='',active=false,page='personagens',wish=location.hash==='#mestre',masterAutoOpened=false,pictureTarget=null,portraitCache=new Map(),portraitBusy=false,portraitMessage='',confirmAction=null,busy=false,campaignRoomId=null,woundsBusy=false;
 const pendingDrafts=new Map();
 let draftSeq=0;
 const serverFieldValue=k=>{const v=data.ship?.[k];return v===-1||v==null?'':String(v)};
@@ -90,7 +90,7 @@ async function change(fn,draftKey='',sentSeq=null){try{if(await store.change(fn)
 function syncRoute(){if(!campaignRoomId||store.mode!=='firebase')return;let u=new URL(location.href);u.searchParams.delete('navio');u.pathname='/';u.hash=active?'navios':(page==='mestre'||wish?'mestre':'');if(u.href!==location.href)history.replaceState(null,'',u.href)}
 function subscribe(){clearPortraitCache();portraitMessage='';unsub?.();unsub=store.subscribe((v,c)=>{let link=connected!==c,before=JSON.stringify(data.players[who()]?.play),after;data=v;connected=c;if(link&&c&&/sem conexão|reconect/i.test(notice))notice=pendingDrafts.size?'':'Navio compartilhado conectado.';globalThis.ForjaTemaMesa?.update(store,data,c);if(link)clearPortraitCache();ForjaFicha.attach(store,c);globalThis.ForjaNivel?.update(store,data,c);acting();mastering();after=JSON.stringify(data.players[who()]?.play);if(pullWounds()||link||before!==after)personalControls();syncRoute();if(active)render();if(c){syncPersonal();if(link&&pendingDrafts.size)flushPendingDrafts()}if(link)refreshPortraitUI()});refreshPortraitUI()}
 // O painel do mestre so existe para quem e mestre ou dono, com a mesa conectada.
-function mastering(){let ok=ForjaMestre.attach(store,connected);if(ok&&wish){wish=false;activate('mestre')}else if(!ok&&page==='mestre')activate('personagens')}
+function mastering(){let ok=ForjaMestre.attach(store,connected);if(!ok){masterAutoOpened=false;if(page==='mestre')activate('personagens')}else if(wish||(!masterAutoOpened&&!active&&!navalRoute&&!roomParam&&location.hash!=='#navios')){wish=false;masterAutoOpened=true;activate('mestre')}}
 const acting=()=>ForjaModoAcao.attach(store,who(),!ForjaFicha.viewing());
 function saveLink(v){writeKey(linkKey(),v)}
 async function linkForExport(){if(store.mode!=='firebase'||ForjaFicha.viewing()||!S.name.trim())throw Error('Ficha indisponível.');const p={...personalProjection(),play:freshPlay()},cid=S.characterId,current=store;await current.publishProfile(p);if(store!==current||S.characterId!==cid)throw Error('Ficha mudou.');saveLink(cid);await ForjaFicha.link();dirty=JSON.stringify(p)}
