@@ -5003,6 +5003,11 @@ body.criando:not([data-tema=fantasia]) {
   background: #654730 url('assets-uikit/bg-conves-solar-cordas.png') center / cover fixed no-repeat !important;
 }
 
+/* Elimina barra vazia .criacao-topo quando o status foi para o header principal */
+#criacao .criacao-topo[hidden] {
+  display: none !important;
+}
+
 /* Status de conta/versões integrado no header principal (sem faixa extra pulando) */
 .criacao-header-conta {
   display: inline-flex;
@@ -5076,13 +5081,38 @@ body.criando:not([data-tema=fantasia]) {
   cursor: pointer;
 }
 
-/* Cartões de Criação em pergaminho emoldurado (elimina CSS chapado em Atributos, Perícias, Revisão) */
+/* Cartões de Criação com MOLDURA PINTADA 9-slice (Lote 8 — zero retângulo CSS chapado!) */
 body:is([data-tema-mesa=true],[data-tema=fantasia]) #criacao .criacao-cartao {
-  background: linear-gradient(180deg, #fbf3df 0%, #f1e1bc 100%) !important;
-  border: 1.5px solid #9d7640 !important;
-  border-radius: 8px !important;
-  box-shadow: inset 0 1px 0 rgba(255, 250, 235, 0.85), 0 2px 6px rgba(40, 22, 8, 0.14) !important;
-  padding: 12px 14px !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  border-image: url('assets-uikit/lote8/card-parchment-frame.png') 66 fill / 18px / 0 stretch !important;
+  box-shadow: none !important;
+  filter: drop-shadow(0 3px 6px rgba(34, 18, 6, 0.22));
+  padding: 20px 22px !important;
+}
+body:is([data-tema-mesa=true],[data-tema=fantasia]) #criacao .criacao-cartao.criacao-dado {
+  padding: 18px 20px !important;
+}
+#criacao .criacao-fundos-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+#criacao .criacao-ico-pintado {
+  width: 48px;
+  height: 48px;
+  flex: none;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 3px rgba(34, 18, 6, 0.25));
+}
+#criacao .criacao-pronto-selo {
+  width: 88px;
+  height: 88px;
+  margin: 0 auto 10px;
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 8px rgba(34, 18, 6, 0.3));
 }
 body:is([data-tema-mesa=true],[data-tema=fantasia]) #criacao .criacao-contador button,
 body:is([data-tema-mesa=true],[data-tema=fantasia]) #criacao .criacao-manual,
@@ -5101,35 +5131,36 @@ body:is([data-tema-mesa=true],[data-tema=fantasia]) #criacao .criacao-manual {
   font-size: 13px !important;
 }
 
-/* Complicações: identidade visual de penalidade/evento negativo (carmesim náutico, não buff) */
+/* Complicações: MOLDURA PINTADA DE PENALIDADE (ferro escurecido + selos carmesim — Lote 8) */
 body:is([data-tema-mesa=true],[data-tema=fantasia]) #criacao .criacao-largura:has([data-k="busca-h"]) .criacao-cartao {
-  background: linear-gradient(180deg, #faf0e4 0%, #f0ddd0 100%) !important;
-  border: 1.5px solid #a86454 !important;
-  border-top: 3px solid #8a241b !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-image: url('assets-uikit/lote8/card-hindrance-frame.png') 62 fill / 18px / 0 stretch !important;
+  box-shadow: none !important;
+  filter: drop-shadow(0 3px 6px rgba(56, 14, 10, 0.25));
+  padding: 20px 22px !important;
 }
 body:is([data-tema-mesa=true],[data-tema=fantasia]) #criacao .criacao-largura:has([data-k="busca-h"]) .criacao-cartao strong {
   color: #5e1811 !important;
   font-family: var(--mp-font-title) !important;
-  font-size: 17px !important;
+  font-size: 18px !important;
 }
 body:is([data-tema-mesa=true],[data-tema=fantasia]) #criacao .criacao-largura:has([data-k="busca-h"]) .criacao-cartao.escolhido {
-  background: linear-gradient(180deg, #f7e1d5 0%, #edd0c0 100%) !important;
-  border-color: #8a241b !important;
-  box-shadow: inset 0 0 0 2px #8a241b, 0 3px 8px rgba(94, 24, 17, 0.18) !important;
+  filter: drop-shadow(0 0 8px rgba(138, 36, 27, 0.5)) drop-shadow(0 3px 6px rgba(56, 14, 10, 0.3)) !important;
 }
 
-/* Avisos de regra em placa de pergaminho (sem barra lateral chapada de banner de notícia) */
+/* Avisos de regra em PLACA PINTADA 9-slice com nós náuticos (Lote 8) */
 body:is([data-tema-mesa=true],[data-tema=fantasia]) #criacao .regras.regras-notice,
 body:is([data-tema-mesa=true],[data-tema=fantasia]) #criacao .regras.regras-error,
 body:is([data-tema-mesa=true],[data-tema=fantasia]) #criacao .criacao-motivo:not(:empty),
 body:is([data-tema-mesa=true],[data-tema=fantasia]) #criacao .criacao-cartao .criacao-motivo:not(:empty) {
-  background: linear-gradient(180deg, #faf0d8, #f2e0ba) !important;
-  border: 1.5px solid #9f6a34 !important;
-  border-left: 1.5px solid #9f6a34 !important;
-  border-radius: 7px !important;
-  box-shadow: inset 0 1px 0 rgba(255, 250, 235, 0.8), 0 1px 4px rgba(45, 24, 10, 0.12) !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  border-image: url('assets-uikit/lote8/banner-warning-scroll.png') 36 44 fill / 12px 16px / 0 stretch !important;
+  box-shadow: none !important;
   color: #5e1b12 !important;
-  padding: 8px 12px !important;
+  padding: 12px 22px !important;
 }
 #criacao .criacao-motivo-row {
   grid-column: 1 / -1;
@@ -5234,11 +5265,13 @@ dialog.criacao-rule-dialog p {
   letter-spacing: 0.01em;
 }
 #criacao .trilha-familia-naval {
-  background: linear-gradient(180deg, rgba(251, 243, 223, 0.92), rgba(240, 224, 188, 0.88)) !important;
-  border: 1.5px solid #9d7640 !important;
-  border-radius: 10px !important;
-  box-shadow: inset 0 1px 0 rgba(255, 250, 235, 0.85), 0 3px 8px rgba(42, 24, 10, 0.14) !important;
-  padding: 12px 14px !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  border-image: url('assets-uikit/lote8/card-parchment-frame.png') 66 fill / 18px / 0 stretch !important;
+  box-shadow: none !important;
+  filter: drop-shadow(0 3px 6px rgba(38, 22, 8, 0.2));
+  padding: 20px 22px !important;
 }
 #criacao .trilha-patamar-nivel + .trilha-patamar-nivel {
   margin-top: 22px !important;
@@ -5259,28 +5292,36 @@ dialog.criacao-rule-dialog p {
   gap: 12px !important;
 }
 
-/* Catálogo de Equipamentos: 2 colunas confortáveis (zero palavra quebrada), descrição visível, stepper limpo */
+/* Catálogo de Equipamentos: MOLDURA PINTADA 9-slice + ícones pintados (Lote 8) */
 #catalogDialog #catalogList {
-  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)) !important;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)) !important;
   align-items: start !important;
-  gap: 10px !important;
+  gap: 12px !important;
 }
 #catalogDialog .gear-catalog-card {
   display: flex !important;
   flex-direction: column !important;
   gap: 6px !important;
-  padding: 11px 12px !important;
-  background: linear-gradient(180deg, #fbf3df, #f1e1bc) !important;
-  border: 1.5px solid #9d7640 !important;
-  border-radius: 8px !important;
-  box-shadow: inset 0 1px 0 rgba(255, 250, 235, 0.85), 0 2px 5px rgba(40, 22, 8, 0.12) !important;
+  padding: 18px 20px !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  border-image: url('assets-uikit/lote8/card-parchment-frame.png') 66 fill / 16px / 0 stretch !important;
+  box-shadow: none !important;
+  filter: drop-shadow(0 2px 5px rgba(38, 22, 8, 0.18));
   color: #23160a !important;
 }
 #catalogDialog .gear-card-top {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-columns: 34px minmax(0, 1fr) auto auto;
   align-items: center;
   gap: 8px;
+}
+#catalogDialog .gear-cat-ico {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  filter: drop-shadow(0 1px 2px rgba(34, 18, 6, 0.25));
 }
 #catalogDialog .gear-card-top b {
   font-family: var(--mp-font-title) !important;
@@ -5425,7 +5466,7 @@ function wealthPurchaseAllowed(cost,outcome,s=S){if(!wealthMode(s))return cost<=
 function choosePower(id){if(!powerMap[id])return false;let i=S.selectedPowers.indexOf(id);if(i>=0)S.selectedPowers.splice(i,1);else{if(!ForjaRegras.master()&&(!hasEdge('antecedente-arcano')||powerMap[id].rank!=='N'||S.selectedPowers.length>=powerLimit())){ForjaRegras.explain({type:'power',id});return false}let old=JSON.parse(JSON.stringify(S));S.selectedPowers.push(id);let why=ForjaRegras.refuse(old,S);if(why){S=old;ForjaRegras.refused(why);return false}}render();if($('catalogDialog').open)renderCatalog();return true}
 function rankLabel(r){return ({N:'Novato',E:'Experiente',V:'Veterano',H:'Heroico',L:'Lendário'})[r]||r}
 function openCatalog(mode){gearPendingId=null;gearPendingQty=1;catalogMode=mode;$('catalogSort').hidden=mode!=='gear';$('catalogSort').value='default';$('catalogTitle').textContent=mode==='gear'?'Catálogo de equipamentos':'Catálogo de poderes';$('catalogSearch').value='';$('catalogFilter').innerHTML='<option value="">Todas as categorias</option>'+(mode==='gear'?[...new Set(ForjaLiberacao.availableGear(GEAR).map(x=>x.category))]:['N','E','V','H']).map(x=>'<option value="'+esc(x)+'">'+esc(mode==='gear'?x:rankLabel(x))+'</option>').join('');$('catalogDialog').showModal();renderCatalog()}
-const GEAR_NOTES={"Alabarda":"Alcance 1; exige as duas mãos.","Bastão":"Aparar +1, alcance 1, uso com duas mãos.","Espada Grande":"Requer as duas mãos.","Katana":"Uso com duas mãos.","Lança":"Alcance 1; +1 Aparar com uso de duas mãos.","Lança de Cavalaria":"Exige montaria; alcance 2, PA 2 numa investida.","Machado Grande":"PA 2; Aparar −1; ocupa as duas mãos.","Malho":"Uso com duas mãos; +2 ao dano contra objetos.","Mangual":"Desconsidera o bônus do escudo.","Martelo de Guerra":"PA 1.","Pique":"Alcance 2; duas mãos.","Rapieira":"Bônus de +1 em Aparar.","Baioneta":"No jogo, quando acoplada: For+d6, Aparar +1, alcance 1; duas mãos.","Bastão de Disparo":"Recarga de uma ação no jogo.","Canivete":"Quando oculto, −2 às rolagens de Perceber para encontrá-lo.","Faca de Sobrevivência":"Seus acessórios básicos conferem +1 em Sobrevivência.","Motoserra":"Falha Crítica causa dano ao usuário, conforme o manual.","Soqueiras":"Não evitam a regra de Defensor Desarmado.","Espada Laser":"PA 12.","Espada Molecular":"PA 4.","Faca Molecular":"PA 2; não permite arremesso."};const GEAR_STAT_LABELS={"PESO":"Peso", "ARMADURA":"Armadura", "FOR. MIN.":"Força mínima", "FORÇA MIN.":"Força mínima", "APARAR":"Bônus de Aparar", "COBERTURA":"Cobertura", "DANO":"Dano (jogo)", "DIST.":"Distância (jogo)", "CDT":"Cadência de tiro (jogo)", "PA":"Penetração de armadura (jogo)", "TIROS":"Capacidade (jogo)"};let gearPendingId=null,gearPendingQty=1;function hideCatalogTooltip(){$('catalogTooltip').hidden=true}function showGearTooltip(x,card){let tip=$('catalogTooltip');if(!x||gearPendingId===x.id)return;let type=x.category==='Armaduras'?'Proteção corporal; a armadura de tronco entra na Resistência quando aplicável.':x.category==='Escudos'?'Proteção defensiva; confira Aparar e cobertura indicados.':x.category==='Armas (jogo)'?'Estatísticas de equipamento para as regras de combate de SWADE.':'Item de equipamento comum; utilizado conforme as condições da aventura.';tip.innerHTML='<strong>'+esc(x.name)+'</strong><small>'+esc(x.group)+'</small><p>'+esc(GEAR_NOTES[x.name]||type)+'</p><dl><div><dt>Preço unitário</dt><dd>'+moneyFmt(x.price)+'</dd></div>'+Object.entries(x.stats).map(([k,v])=>'<div><dt>'+esc(GEAR_STAT_LABELS[k]||k)+'</dt><dd>'+esc(String(v))+'</dd></div>').join('')+'</dl>';tip.hidden=false;let box=card.getBoundingClientRect(),r=tip.getBoundingClientRect(),dlg=$('catalogDialog').getBoundingClientRect(),left=box.right+10;if(left+r.width>dlg.right-8)left=box.left-r.width-10;if(left<dlg.left+8)left=box.left;let top=box.bottom+7;if(top+r.height>dlg.bottom-7)top=box.top-r.height-7;tip.style.left=Math.max(dlg.left+8,Math.min(left,dlg.right-r.width-8))+'px';tip.style.top=Math.max(dlg.top+8,Math.min(top,dlg.bottom-r.height-8))+'px'}function gearPurchasePanel(x){if(gearPendingId!==x.id)return '';let total=x.price*gearPendingQty,mode=wealthMode(),ok=mode?total<=10*S.wealthDie&&S.wealthDie>=4:total<=fundsAvailable();return '<div class="gear-quantity"><div class="gear-quantity-row"><span class="gear-qty-label">Qtd.</span><div class="gear-stepper"><button type="button" data-qty-step="-1" aria-label="Diminuir quantidade">−</button><input id="gearQty" type="number" min="1" max="100000" value="'+gearPendingQty+'" aria-label="Quantidade de '+esc(x.name)+'"><button type="button" data-qty-step="1" aria-label="Aumentar quantidade">+</button></div><strong id="gearTotal">'+moneyFmt(total)+'</strong></div>'+(mode?'<div class="wealth-purchase-note"><small>Riqueza '+wealthText()+' · limiar banal '+moneyFmt(10*S.wealthDie)+' · Fama +'+wealthBonus()+'</small><label for="wealthOutcome">Resultado definido pela mesa</label><select id="wealthOutcome"><option value="">Selecione o resultado</option><option value="trivial" '+(ok?'selected':'disabled')+'>Compra banal (sem teste)</option><option value="raise">Ampliação (sem redução)</option><option value="success">Sucesso (reduz um dado)</option><option value="failure-buy">Falha (comprar e ficar falido)</option></select></div>':'')+'<div class="gear-confirm-row"><button type="button" id="cancelGearPurchase">Cancelar</button><button type="button" id="confirmGearPurchase" class="'+(ok?'primary':'')+'" '+(!ok?'disabled':'')+'>Confirmar</button></div></div>'}function updateGearQty(value){gearPendingQty=Math.max(1,Math.min(100000,Math.floor(Number(value)||1)));let x=gearMap[gearPendingId],btn=$('confirmGearPurchase');if(!x||!btn)return;$('gearQty').value=gearPendingQty;$('gearTotal').textContent=moneyFmt(x.price*gearPendingQty);let outcome=$('wealthOutcome'),cost=x.price*gearPendingQty;if(outcome){let opt=outcome.querySelector('option[value=trivial]');opt.disabled=cost>10*S.wealthDie;if(opt.disabled&&outcome.value==='trivial')outcome.value=''}let ok=wealthPurchaseAllowed(cost,outcome?.value||'');btn.disabled=!ok;btn.classList.toggle('primary',ok)}function bindGearCatalog(){let list=$('catalogList');list.onscroll=hideCatalogTooltip;list.querySelectorAll('[data-gear-card]').forEach(card=>{let x=gearMap[card.dataset.gearCard],show=()=>showGearTooltip(x,card);card.onpointerenter=e=>{if(e.pointerType!=='touch')show()};card.onpointerleave=hideCatalogTooltip;card.onfocusin=show;card.onfocusout=e=>{if(!card.contains(e.relatedTarget))hideCatalogTooltip()};card.onclick=e=>{if(!e.target.closest('button,input'))show()}});list.querySelectorAll('[data-gear-buy]').forEach(b=>b.onclick=()=>{gearPendingId=b.dataset.gearBuy;gearPendingQty=1;renderCatalog();$('gearQty')?.focus()});if($('gearQty')){$('gearQty').oninput=e=>updateGearQty(e.target.value);if($('wealthOutcome'))$('wealthOutcome').onchange=()=>updateGearQty(gearPendingQty);list.querySelectorAll('[data-qty-step]').forEach(b=>b.onclick=()=>updateGearQty(gearPendingQty+Number(b.dataset.qtyStep)));list.querySelectorAll('[data-qty-reset]').forEach(b=>b.onclick=()=>updateGearQty(1));$('cancelGearPurchase').onclick=()=>{gearPendingId=null;gearPendingQty=1;renderCatalog()};$('confirmGearPurchase').onclick=()=>{let id=gearPendingId,qty=gearPendingQty,x=gearMap[id];let outcome=$('wealthOutcome')?.value||'';if(!x||!wealthPurchaseAllowed(x.price*qty,outcome))return;gearPendingId=null;gearPendingQty=1;purchaseGear(id,qty,outcome)}}}function renderCatalog(){hideCatalogTooltip();let q=key($('catalogSearch').value),f=$('catalogFilter').value,gear=catalogMode==='gear';$('catalogBalance').innerHTML='<div class="catalog-summary">'+(gear?(wealthMode()?'Riqueza: <b>'+wealthText()+'</b> · bônus de fama +'+wealthBonus():'Saldo de compra: <b>'+moneyFmt(fundsAvailable())+'</b> · inventário '+moneyFmt(inventoryCost())):'<b>'+S.selectedPowers.length+' / '+powerLimit()+' poderes</b> · '+esc(S.arcane)+' · '+((arcaneCounts[S.arcane]?.[1]||0)+(hasEdge('pontos-de-poder')?5:0))+' PP. O custo em PP é de conjuração, não de aprendizado. Só Novato na criação. Confirme restrições do cenário.')+'</div>';let data=(gear?ForjaLiberacao.availableGear(GEAR):POWERS).filter(x=>(!f||(gear?x.category:x.rank)===f)&&(!q||key(x.name+' '+(x.group||'')).includes(q)));if(gear){let order=$('catalogSort').value;if(order==='price-asc')data.sort((a,b)=>a.price-b.price||a.name.localeCompare(b.name,'pt-BR'));else if(order==='price-desc')data.sort((a,b)=>b.price-a.price||a.name.localeCompare(b.name,'pt-BR'));else if(order==='name-asc')data.sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'));else if(order==='name-desc')data.sort((a,b)=>b.name.localeCompare(a.name,'pt-BR'))}$('catalogList').innerHTML=data.map(x=>{let have=gear?(S.inventory[x.id]||0):S.selectedPowers.includes(x.id);let blocked=gear?(wealthMode()?S.wealthDie<4:fundsAvailable()<x.price):!have&&!ForjaRegras.master()&&(x.rank!=='N'||S.selectedPowers.length>=powerLimit());if(gear){let statLine=Object.entries(x.stats||{}).slice(0,3).map(([k,v])=>(GEAR_STAT_LABELS[k]||k).replace(/ \(jogo\)/g,'')+': '+v).join(' · ');let note=GEAR_NOTES[x.name]||(x.group?x.group+(statLine?' · '+statLine:''):statLine);return '<article class="catalog-card gear-catalog-card'+(gearPendingId===x.id?' gear-buying':'')+'" tabindex="0" data-gear-card="'+esc(x.id)+'" aria-label="'+esc(x.name+', '+moneyFmt(x.price))+'"><div class="gear-card-top"><b>'+esc(x.name)+'</b><span class="gear-catalog-price">'+moneyFmt(x.price)+'</span><button type="button" data-gear-buy="'+esc(x.id)+'" data-catalog-id="'+esc(x.id)+'" aria-label="Comprar '+esc(x.name)+'" '+(blocked?'disabled':'')+'>'+(have?'Comprar ('+have+')':'Comprar')+'</button></div>'+(note?'<p class="gear-card-desc">'+esc(note)+'</p>':'')+gearPurchasePanel(x)+'</article>'}return '<article class="catalog-card"><b>'+esc(x.name)+'</b><small>'+esc(gear?x.group:rankLabel(x.rank))+'</small><p>'+esc(gear?moneyFmt(x.price)+' · '+Object.entries(x.stats).map(([n,v])=>n+': '+v).join(' · '):'PP '+x.pp+' · Dist. '+x.range+' · duração '+x.duration)+'</p>'+(gear?'': '<button data-power-text="'+x.id+'">Texto integral (manual local)</button>')+'<button data-catalog-id="'+x.id+'" '+(blocked?'disabled':'')+'>'+ (gear?'Comprar '+(have?'(possui '+have+')':''):have?'Remover poder':'Aprender poder')+'</button></article>'}).join('')||'<p>Nenhum resultado.</p>';if(gear)bindGearCatalog();else $('catalogList').querySelectorAll('[data-catalog-id]').forEach(b=>b.onclick=()=>choosePower(b.dataset.catalogId));$('catalogList').querySelectorAll('[data-power-text]').forEach(b=>b.onclick=()=>{let old=b.parentElement.querySelector('.power-inline');if(old){old.remove();b.textContent='Texto integral (manual local)';return}let box=document.createElement('div');box.className='power-inline';box.classList.add('manual-markdown');let t=fullText('p',b.dataset.powerText);box.innerHTML=t?markdownHtml(t):'<p>Carregue seu manual Markdown para ler o poder integralmente.</p>';b.after(box);b.textContent='Recolher texto integral'})}
+const GEAR_NOTES={"Alabarda":"Alcance 1; exige as duas mãos.","Bastão":"Aparar +1, alcance 1, uso com duas mãos.","Espada Grande":"Requer as duas mãos.","Katana":"Uso com duas mãos.","Lança":"Alcance 1; +1 Aparar com uso de duas mãos.","Lança de Cavalaria":"Exige montaria; alcance 2, PA 2 numa investida.","Machado Grande":"PA 2; Aparar −1; ocupa as duas mãos.","Malho":"Uso com duas mãos; +2 ao dano contra objetos.","Mangual":"Desconsidera o bônus do escudo.","Martelo de Guerra":"PA 1.","Pique":"Alcance 2; duas mãos.","Rapieira":"Bônus de +1 em Aparar.","Baioneta":"No jogo, quando acoplada: For+d6, Aparar +1, alcance 1; duas mãos.","Bastão de Disparo":"Recarga de uma ação no jogo.","Canivete":"Quando oculto, −2 às rolagens de Perceber para encontrá-lo.","Faca de Sobrevivência":"Seus acessórios básicos conferem +1 em Sobrevivência.","Motoserra":"Falha Crítica causa dano ao usuário, conforme o manual.","Soqueiras":"Não evitam a regra de Defensor Desarmado.","Espada Laser":"PA 12.","Espada Molecular":"PA 4.","Faca Molecular":"PA 2; não permite arremesso."};const GEAR_STAT_LABELS={"PESO":"Peso", "ARMADURA":"Armadura", "FOR. MIN.":"Força mínima", "FORÇA MIN.":"Força mínima", "APARAR":"Bônus de Aparar", "COBERTURA":"Cobertura", "DANO":"Dano (jogo)", "DIST.":"Distância (jogo)", "CDT":"Cadência de tiro (jogo)", "PA":"Penetração de armadura (jogo)", "TIROS":"Capacidade (jogo)"};let gearPendingId=null,gearPendingQty=1;function hideCatalogTooltip(){$('catalogTooltip').hidden=true}function showGearTooltip(x,card){let tip=$('catalogTooltip');if(!x||gearPendingId===x.id)return;let type=x.category==='Armaduras'?'Proteção corporal; a armadura de tronco entra na Resistência quando aplicável.':x.category==='Escudos'?'Proteção defensiva; confira Aparar e cobertura indicados.':x.category==='Armas (jogo)'?'Estatísticas de equipamento para as regras de combate de SWADE.':'Item de equipamento comum; utilizado conforme as condições da aventura.';tip.innerHTML='<strong>'+esc(x.name)+'</strong><small>'+esc(x.group)+'</small><p>'+esc(GEAR_NOTES[x.name]||type)+'</p><dl><div><dt>Preço unitário</dt><dd>'+moneyFmt(x.price)+'</dd></div>'+Object.entries(x.stats).map(([k,v])=>'<div><dt>'+esc(GEAR_STAT_LABELS[k]||k)+'</dt><dd>'+esc(String(v))+'</dd></div>').join('')+'</dl>';tip.hidden=false;let box=card.getBoundingClientRect(),r=tip.getBoundingClientRect(),dlg=$('catalogDialog').getBoundingClientRect(),left=box.right+10;if(left+r.width>dlg.right-8)left=box.left-r.width-10;if(left<dlg.left+8)left=box.left;let top=box.bottom+7;if(top+r.height>dlg.bottom-7)top=box.top-r.height-7;tip.style.left=Math.max(dlg.left+8,Math.min(left,dlg.right-r.width-8))+'px';tip.style.top=Math.max(dlg.top+8,Math.min(top,dlg.bottom-r.height-8))+'px'}function gearPurchasePanel(x){if(gearPendingId!==x.id)return '';let total=x.price*gearPendingQty,mode=wealthMode(),ok=mode?total<=10*S.wealthDie&&S.wealthDie>=4:total<=fundsAvailable();return '<div class="gear-quantity"><div class="gear-quantity-row"><span class="gear-qty-label">Qtd.</span><div class="gear-stepper"><button type="button" data-qty-step="-1" aria-label="Diminuir quantidade">−</button><input id="gearQty" type="number" min="1" max="100000" value="'+gearPendingQty+'" aria-label="Quantidade de '+esc(x.name)+'"><button type="button" data-qty-step="1" aria-label="Aumentar quantidade">+</button></div><strong id="gearTotal">'+moneyFmt(total)+'</strong></div>'+(mode?'<div class="wealth-purchase-note"><small>Riqueza '+wealthText()+' · limiar banal '+moneyFmt(10*S.wealthDie)+' · Fama +'+wealthBonus()+'</small><label for="wealthOutcome">Resultado definido pela mesa</label><select id="wealthOutcome"><option value="">Selecione o resultado</option><option value="trivial" '+(ok?'selected':'disabled')+'>Compra banal (sem teste)</option><option value="raise">Ampliação (sem redução)</option><option value="success">Sucesso (reduz um dado)</option><option value="failure-buy">Falha (comprar e ficar falido)</option></select></div>':'')+'<div class="gear-confirm-row"><button type="button" id="cancelGearPurchase">Cancelar</button><button type="button" id="confirmGearPurchase" class="'+(ok?'primary':'')+'" '+(!ok?'disabled':'')+'>Confirmar</button></div></div>'}function updateGearQty(value){gearPendingQty=Math.max(1,Math.min(100000,Math.floor(Number(value)||1)));let x=gearMap[gearPendingId],btn=$('confirmGearPurchase');if(!x||!btn)return;$('gearQty').value=gearPendingQty;$('gearTotal').textContent=moneyFmt(x.price*gearPendingQty);let outcome=$('wealthOutcome'),cost=x.price*gearPendingQty;if(outcome){let opt=outcome.querySelector('option[value=trivial]');opt.disabled=cost>10*S.wealthDie;if(opt.disabled&&outcome.value==='trivial')outcome.value=''}let ok=wealthPurchaseAllowed(cost,outcome?.value||'');btn.disabled=!ok;btn.classList.toggle('primary',ok)}function bindGearCatalog(){let list=$('catalogList');list.onscroll=hideCatalogTooltip;list.querySelectorAll('[data-gear-card]').forEach(card=>{let x=gearMap[card.dataset.gearCard],show=()=>showGearTooltip(x,card);card.onpointerenter=e=>{if(e.pointerType!=='touch')show()};card.onpointerleave=hideCatalogTooltip;card.onfocusin=show;card.onfocusout=e=>{if(!card.contains(e.relatedTarget))hideCatalogTooltip()};card.onclick=e=>{if(!e.target.closest('button,input'))show()}});list.querySelectorAll('[data-gear-buy]').forEach(b=>b.onclick=()=>{gearPendingId=b.dataset.gearBuy;gearPendingQty=1;renderCatalog();$('gearQty')?.focus()});if($('gearQty')){$('gearQty').oninput=e=>updateGearQty(e.target.value);if($('wealthOutcome'))$('wealthOutcome').onchange=()=>updateGearQty(gearPendingQty);list.querySelectorAll('[data-qty-step]').forEach(b=>b.onclick=()=>updateGearQty(gearPendingQty+Number(b.dataset.qtyStep)));list.querySelectorAll('[data-qty-reset]').forEach(b=>b.onclick=()=>updateGearQty(1));$('cancelGearPurchase').onclick=()=>{gearPendingId=null;gearPendingQty=1;renderCatalog()};$('confirmGearPurchase').onclick=()=>{let id=gearPendingId,qty=gearPendingQty,x=gearMap[id];let outcome=$('wealthOutcome')?.value||'';if(!x||!wealthPurchaseAllowed(x.price*qty,outcome))return;gearPendingId=null;gearPendingQty=1;purchaseGear(id,qty,outcome)}}}function renderCatalog(){hideCatalogTooltip();let q=key($('catalogSearch').value),f=$('catalogFilter').value,gear=catalogMode==='gear';$('catalogBalance').innerHTML='<div class="catalog-summary">'+(gear?(wealthMode()?'Riqueza: <b>'+wealthText()+'</b> · bônus de fama +'+wealthBonus():'Saldo de compra: <b>'+moneyFmt(fundsAvailable())+'</b> · inventário '+moneyFmt(inventoryCost())):'<b>'+S.selectedPowers.length+' / '+powerLimit()+' poderes</b> · '+esc(S.arcane)+' · '+((arcaneCounts[S.arcane]?.[1]||0)+(hasEdge('pontos-de-poder')?5:0))+' PP. O custo em PP é de conjuração, não de aprendizado. Só Novato na criação. Confirme restrições do cenário.')+'</div>';let data=(gear?ForjaLiberacao.availableGear(GEAR):POWERS).filter(x=>(!f||(gear?x.category:x.rank)===f)&&(!q||key(x.name+' '+(x.group||'')).includes(q)));if(gear){let order=$('catalogSort').value;if(order==='price-asc')data.sort((a,b)=>a.price-b.price||a.name.localeCompare(b.name,'pt-BR'));else if(order==='price-desc')data.sort((a,b)=>b.price-a.price||a.name.localeCompare(b.name,'pt-BR'));else if(order==='name-asc')data.sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'));else if(order==='name-desc')data.sort((a,b)=>b.name.localeCompare(a.name,'pt-BR'))}$('catalogList').innerHTML=data.map(x=>{let have=gear?(S.inventory[x.id]||0):S.selectedPowers.includes(x.id);let blocked=gear?(wealthMode()?S.wealthDie<4:fundsAvailable()<x.price):!have&&!ForjaRegras.master()&&(x.rank!=='N'||S.selectedPowers.length>=powerLimit());if(gear){let statLine=Object.entries(x.stats||{}).slice(0,3).map(([k,v])=>(GEAR_STAT_LABELS[k]||k).replace(/ \(jogo\)/g,'')+': '+v).join(' · ');let note=GEAR_NOTES[x.name]||(x.group?x.group+(statLine?' · '+statLine:''):statLine);let ico=/arma/i.test(x.category)?'icon-armas.png':/armadura|escudo/i.test(x.category)?'icon-armaduras.png':/animais|arreios/i.test(x.group||'')?'icon-animais.png':'icon-aventura.png';return '<article class="catalog-card gear-catalog-card'+(gearPendingId===x.id?' gear-buying':'')+'" tabindex="0" data-gear-card="'+esc(x.id)+'" aria-label="'+esc(x.name+', '+moneyFmt(x.price))+'"><div class="gear-card-top"><img class="gear-cat-ico" src="assets-uikit/lote8/'+ico+'" alt="" aria-hidden="true"><b>'+esc(x.name)+'</b><span class="gear-catalog-price">'+moneyFmt(x.price)+'</span><button type="button" data-gear-buy="'+esc(x.id)+'" data-catalog-id="'+esc(x.id)+'" aria-label="Comprar '+esc(x.name)+'" '+(blocked?'disabled':'')+'>'+(have?'Comprar ('+have+')':'Comprar')+'</button></div>'+(note?'<p class="gear-card-desc">'+esc(note)+'</p>':'')+gearPurchasePanel(x)+'</article>'}return '<article class="catalog-card"><b>'+esc(x.name)+'</b><small>'+esc(gear?x.group:rankLabel(x.rank))+'</small><p>'+esc(gear?moneyFmt(x.price)+' · '+Object.entries(x.stats).map(([n,v])=>n+': '+v).join(' · '):'PP '+x.pp+' · Dist. '+x.range+' · duração '+x.duration)+'</p>'+(gear?'': '<button data-power-text="'+x.id+'">Texto integral (manual local)</button>')+'<button data-catalog-id="'+x.id+'" '+(blocked?'disabled':'')+'>'+ (gear?'Comprar '+(have?'(possui '+have+')':''):have?'Remover poder':'Aprender poder')+'</button></article>'}).join('')||'<p>Nenhum resultado.</p>';if(gear)bindGearCatalog();else $('catalogList').querySelectorAll('[data-catalog-id]').forEach(b=>b.onclick=()=>choosePower(b.dataset.catalogId));$('catalogList').querySelectorAll('[data-power-text]').forEach(b=>b.onclick=()=>{let old=b.parentElement.querySelector('.power-inline');if(old){old.remove();b.textContent='Texto integral (manual local)';return}let box=document.createElement('div');box.className='power-inline';box.classList.add('manual-markdown');let t=fullText('p',b.dataset.powerText);box.innerHTML=t?markdownHtml(t):'<p>Carregue seu manual Markdown para ler o poder integralmente.</p>';b.after(box);b.textContent='Recolher texto integral'})}
 function renderInventory(){let s=S; $('gearBalance').innerHTML=wealthMode()?'<div class="wealth-panel"><div class="trait-card"><strong>Riqueza</strong><div class="wealth-controls"><b>'+wealthText()+'</b></div><small>Bônus de fama +'+wealthBonus()+' · valor automático</small></div></div>':'<div class="budget derived-grid gear-balance-grid">'+[['Fundos',cashTotal()],['Inventário',inventoryCost()],['Saldo',fundsAvailable()]].map(([n,v])=>'<button class="metric" data-info-kind="derived" data-info-name="'+esc(n)+'"><small>'+esc(n)+'</small><strong>'+moneyFmt(v)+'</strong></button>').join('')+'</div>';$('gearList').innerHTML=Object.entries(s.inventory).map(([id,q])=>{let x=gearMap[id];return x?'<article class="trait-card gear-item"><strong>'+esc(x.name)+'</strong><span class="gear-item-price">'+moneyFmt(x.price*q)+'</span><div class="trait-controls"><button data-gear-minus="'+id+'" aria-label="Remover '+esc(x.name)+'">−</button><b>'+q+'</b><button data-gear-plus="'+id+'" aria-label="Comprar '+esc(x.name)+'" '+(wealthMode()||fundsAvailable()<x.price?'disabled':'')+'>+</button></div></article>':''}).join('');$('gearList').querySelectorAll('[data-gear-minus]').forEach(b=>b.onclick=()=>purchaseGear(b.dataset.gearMinus,-1));$('gearList').querySelectorAll('[data-gear-plus]').forEach(b=>b.onclick=()=>purchaseGear(b.dataset.gearPlus,1));if($('openPowers'))$('openPowers').onclick=()=>openCatalog('powers');if($('chosenPowers')){$('chosenPowers').innerHTML=S.selectedPowers.map(id=>selectedCard('power-'+id,'','p')).join('');$('chosenPowers').querySelectorAll('[data-power-remove]').forEach(b=>b.onclick=()=>choosePower(b.dataset.powerRemove))}}
 function openBudget(which){let b=spend(),r=raceRules(),ae=Math.max(0,b.as-b.ap),se=Math.max(0,b.sc-b.sp),paid=Object.values(S.edges).filter(v=>v==='paid').length;let items=[];if(which==='Atributos'){items=['Base: 5 pontos',...(S.hinds.jovem?['Jovem: −'+S.hinds.jovem+' ponto(s)']:[]),...D.attrs.map(n=>n+': '+die(baseTrait('attrs',n))+' → '+die(S.attrs[n])+' · '+((S.attrs[n]-baseTrait('attrs',n))/2)+' ponto(s)'), 'Pontos base gastos: '+Math.min(b.ap,b.as),'Extras financiados por complicações: '+ae+' atributo(s) = '+(ae*2)+' pontos de complicação','Saldo base: '+Math.max(0,b.ap-b.as)]}else if(which==='Perícias'){items=['Base: '+b.sp+' pontos'+(S.hinds.jovem?' (Jovem)':''),...D.skills.filter(sk=>S.skills[sk.name]>baseTrait('skills',sk.name)).map(sk=>{let cost=0,attr=sk.name==='Atletismo'&&hasEdge('brutamontes')?S.attrs.Força:S.attrs[sk.attr];for(let d=Math.max(4,baseTrait('skills',sk.name)+2);d<=S.skills[sk.name];d+=2)cost+=d<=attr?1:2;return sk.name+': '+die(baseTrait('skills',sk.name))+' → '+die(S.skills[sk.name])+' · '+cost+' ponto(s)'}),...(S.hinds.idoso?['Idoso: até 5 pontos em perícias de Astúcia, já deduzidos do gasto']:[]),'Gasto líquido: '+b.sc,'Extras financiados por complicações: '+se,'Saldo base: '+Math.max(0,b.sp-b.sc)]}else{items=[...Object.entries(S.hinds).map(([id,v])=>hindMap[id].name+': +'+v),...Object.entries(r.hinds||{}).map(([id,v])=>hindMap[id].name+' (racial): +0'),'Total obtido '+b.hp+'; teto utilizável '+b.cap,'Atributos extras: −'+(ae*2),'Perícias extras: −'+se,'Vantagens pagas: −'+paid*2,'Recursos extras: −'+S.money,'Vantagens gratuitas: '+b.usedfree+'/'+b.free+' (sem custo de complicação)','Saldo: '+b.left]};$('budgetTitle').textContent='Memória de cálculo · '+which;$('budgetDetails').innerHTML='<ul class="budget-detail">'+items.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><p class="help">Bônus raciais são bases gratuitas; pontos além da base usam o orçamento de complicações.</p>';$('budgetDialog').showModal()}
 
@@ -9166,7 +9207,7 @@ function drawGear(){
  return [button('catalogo','Abrir catálogo de equipamentos',()=>openCatalog('gear'),{className:'primary criacao-inteiro'}),
   make('div',{className:'criacao-lista'},items.map(([id,q])=>{const x=gearMap[id],poor=fundsAvailable()<x.price;return make('article',{className:'criacao-cartao criacao-dado'},make('div',{},make('strong',{textContent:x.name}),make('p',{textContent:moneyFmt(x.price*q)})),make('div',{className:'criacao-contador'},button('g-menos-'+id,'−',()=>purchaseGear(id,-1),{aria:{label:'Tirar '+x.name}}),make('b',{textContent:q}),button('g-mais-'+id,'+',()=>purchaseGear(id,1),{disabled:poor,aria:{label:'Comprar mais '+x.name}}),make('small',{className:poor?'criacao-motivo':'',textContent:poor?'Falta dinheiro':''})))})),
   items.length?null:make('p',{className:'criacao-ajuda',textContent:'Nada comprado ainda.'}),
-  heading('Mais dinheiro'),make('article',{className:'criacao-cartao criacao-dado'},make('div',{},make('strong',{textContent:'Fundos extras'}),make('p',{textContent:'Regra: você pode gastar pontos de Complicação para começar com mais dinheiro. Cada 1 ponto de complicação rende +'+moneyFmt(2*Number(S.baseFunds??500))+' extras para gastar em equipamentos.'})),
+  heading('Mais dinheiro'),make('article',{className:'criacao-cartao criacao-dado criacao-fundos-card'},make('div',{className:'criacao-fundos-info'},make('img',{src:'assets-uikit/lote8/icon-fundos.png',alt:'',className:'criacao-ico-pintado',aria:{hidden:'true'}}),make('div',{},make('strong',{textContent:'Fundos extras'}),make('p',{textContent:'Regra: você pode gastar pontos de Complicação para começar com mais dinheiro. Cada 1 ponto de complicação rende +'+moneyFmt(2*Number(S.baseFunds??500))+' extras para gastar em equipamentos.'}))),
    make('div',{className:'criacao-contador'},button('d-menos','−',()=>edit(()=>S.money=Math.max(0,S.money-1)),{disabled:S.money<=0,aria:{label:'Desfazer troca por dinheiro'}}),make('b',{textContent:S.money}),button('d-mais','+',()=>edit(()=>S.money++),{disabled:!!no,aria:{label:'Trocar um ponto por dinheiro'}}),make('small',{className:no?'criacao-motivo':'',textContent:no?'Faltam pontos':'custa 1'})))].filter(Boolean);
 }
 
@@ -9196,7 +9237,7 @@ function drawReview(b,list){
 function drawReady(){
  part('passos').replaceChildren();part('saldo').replaceChildren();
  const openSheet=()=> {ready=null;render();window.ForjaEmJogo.render();renderGraph();fit()};
- part('corpo').replaceChildren(make('div',{className:'criacao-largura criacao-pronto'},make('h2',{textContent:'Personagem pronto'+(S.name?': '+S.name:''),tabIndex:-1}),make('p',{className:'criacao-ajuda',textContent:'Seu personagem está pronto para jogar! Envie a ficha ao Fantasy Grounds pela ponte do mestre ou abra sua ficha agora.'}),
+ part('corpo').replaceChildren(make('div',{className:'criacao-largura criacao-pronto'},make('img',{src:'assets-uikit/lote8/icon-pronto-selo.png',alt:'',className:'criacao-pronto-selo',aria:{hidden:'true'}}),make('h2',{textContent:'Personagem pronto'+(S.name?': '+S.name:''),tabIndex:-1}),make('p',{className:'criacao-ajuda',textContent:'Seu personagem está pronto para jogar! Envie a ficha ao Fantasy Grounds pela ponte do mestre ou abra sua ficha agora.'}),
   make('div',{className:'criacao-pronto-acoes'},
    button('exportar',ForjaFicha.exportLabel(),()=>ForjaFicha.exportFG(),{className:'primary criacao-pronto-btn'}),
    button('ficha-pronta','Abrir a ficha',openSheet,{className:'criacao-pronto-btn'})
@@ -10091,6 +10132,7 @@ else instalar();
 })();
 
 /* NAVAL:JS:END */
+
 
 
 

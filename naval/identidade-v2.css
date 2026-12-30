@@ -1458,6 +1458,11 @@ body.criando:not([data-tema=fantasia]) {
   background: #654730 url('assets-uikit/bg-conves-solar-cordas.png') center / cover fixed no-repeat !important;
 }
 
+/* Elimina barra vazia .criacao-topo quando o status foi para o header principal */
+#criacao .criacao-topo[hidden] {
+  display: none !important;
+}
+
 /* Status de conta/versões integrado no header principal (sem faixa extra pulando) */
 .criacao-header-conta {
   display: inline-flex;
@@ -1531,13 +1536,38 @@ body.criando:not([data-tema=fantasia]) {
   cursor: pointer;
 }
 
-/* Cartões de Criação em pergaminho emoldurado (elimina CSS chapado em Atributos, Perícias, Revisão) */
+/* Cartões de Criação com MOLDURA PINTADA 9-slice (Lote 8 — zero retângulo CSS chapado!) */
 body:is([data-tema-mesa=true],[data-tema=fantasia]) #criacao .criacao-cartao {
-  background: linear-gradient(180deg, #fbf3df 0%, #f1e1bc 100%) !important;
-  border: 1.5px solid #9d7640 !important;
-  border-radius: 8px !important;
-  box-shadow: inset 0 1px 0 rgba(255, 250, 235, 0.85), 0 2px 6px rgba(40, 22, 8, 0.14) !important;
-  padding: 12px 14px !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  border-image: url('assets-uikit/lote8/card-parchment-frame.png') 66 fill / 18px / 0 stretch !important;
+  box-shadow: none !important;
+  filter: drop-shadow(0 3px 6px rgba(34, 18, 6, 0.22));
+  padding: 20px 22px !important;
+}
+body:is([data-tema-mesa=true],[data-tema=fantasia]) #criacao .criacao-cartao.criacao-dado {
+  padding: 18px 20px !important;
+}
+#criacao .criacao-fundos-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+#criacao .criacao-ico-pintado {
+  width: 48px;
+  height: 48px;
+  flex: none;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 3px rgba(34, 18, 6, 0.25));
+}
+#criacao .criacao-pronto-selo {
+  width: 88px;
+  height: 88px;
+  margin: 0 auto 10px;
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 8px rgba(34, 18, 6, 0.3));
 }
 body:is([data-tema-mesa=true],[data-tema=fantasia]) #criacao .criacao-contador button,
 body:is([data-tema-mesa=true],[data-tema=fantasia]) #criacao .criacao-manual,
@@ -1556,35 +1586,36 @@ body:is([data-tema-mesa=true],[data-tema=fantasia]) #criacao .criacao-manual {
   font-size: 13px !important;
 }
 
-/* Complicações: identidade visual de penalidade/evento negativo (carmesim náutico, não buff) */
+/* Complicações: MOLDURA PINTADA DE PENALIDADE (ferro escurecido + selos carmesim — Lote 8) */
 body:is([data-tema-mesa=true],[data-tema=fantasia]) #criacao .criacao-largura:has([data-k="busca-h"]) .criacao-cartao {
-  background: linear-gradient(180deg, #faf0e4 0%, #f0ddd0 100%) !important;
-  border: 1.5px solid #a86454 !important;
-  border-top: 3px solid #8a241b !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-image: url('assets-uikit/lote8/card-hindrance-frame.png') 62 fill / 18px / 0 stretch !important;
+  box-shadow: none !important;
+  filter: drop-shadow(0 3px 6px rgba(56, 14, 10, 0.25));
+  padding: 20px 22px !important;
 }
 body:is([data-tema-mesa=true],[data-tema=fantasia]) #criacao .criacao-largura:has([data-k="busca-h"]) .criacao-cartao strong {
   color: #5e1811 !important;
   font-family: var(--mp-font-title) !important;
-  font-size: 17px !important;
+  font-size: 18px !important;
 }
 body:is([data-tema-mesa=true],[data-tema=fantasia]) #criacao .criacao-largura:has([data-k="busca-h"]) .criacao-cartao.escolhido {
-  background: linear-gradient(180deg, #f7e1d5 0%, #edd0c0 100%) !important;
-  border-color: #8a241b !important;
-  box-shadow: inset 0 0 0 2px #8a241b, 0 3px 8px rgba(94, 24, 17, 0.18) !important;
+  filter: drop-shadow(0 0 8px rgba(138, 36, 27, 0.5)) drop-shadow(0 3px 6px rgba(56, 14, 10, 0.3)) !important;
 }
 
-/* Avisos de regra em placa de pergaminho (sem barra lateral chapada de banner de notícia) */
+/* Avisos de regra em PLACA PINTADA 9-slice com nós náuticos (Lote 8) */
 body:is([data-tema-mesa=true],[data-tema=fantasia]) #criacao .regras.regras-notice,
 body:is([data-tema-mesa=true],[data-tema=fantasia]) #criacao .regras.regras-error,
 body:is([data-tema-mesa=true],[data-tema=fantasia]) #criacao .criacao-motivo:not(:empty),
 body:is([data-tema-mesa=true],[data-tema=fantasia]) #criacao .criacao-cartao .criacao-motivo:not(:empty) {
-  background: linear-gradient(180deg, #faf0d8, #f2e0ba) !important;
-  border: 1.5px solid #9f6a34 !important;
-  border-left: 1.5px solid #9f6a34 !important;
-  border-radius: 7px !important;
-  box-shadow: inset 0 1px 0 rgba(255, 250, 235, 0.8), 0 1px 4px rgba(45, 24, 10, 0.12) !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  border-image: url('assets-uikit/lote8/banner-warning-scroll.png') 36 44 fill / 12px 16px / 0 stretch !important;
+  box-shadow: none !important;
   color: #5e1b12 !important;
-  padding: 8px 12px !important;
+  padding: 12px 22px !important;
 }
 #criacao .criacao-motivo-row {
   grid-column: 1 / -1;
@@ -1689,11 +1720,13 @@ dialog.criacao-rule-dialog p {
   letter-spacing: 0.01em;
 }
 #criacao .trilha-familia-naval {
-  background: linear-gradient(180deg, rgba(251, 243, 223, 0.92), rgba(240, 224, 188, 0.88)) !important;
-  border: 1.5px solid #9d7640 !important;
-  border-radius: 10px !important;
-  box-shadow: inset 0 1px 0 rgba(255, 250, 235, 0.85), 0 3px 8px rgba(42, 24, 10, 0.14) !important;
-  padding: 12px 14px !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  border-image: url('assets-uikit/lote8/card-parchment-frame.png') 66 fill / 18px / 0 stretch !important;
+  box-shadow: none !important;
+  filter: drop-shadow(0 3px 6px rgba(38, 22, 8, 0.2));
+  padding: 20px 22px !important;
 }
 #criacao .trilha-patamar-nivel + .trilha-patamar-nivel {
   margin-top: 22px !important;
@@ -1714,28 +1747,36 @@ dialog.criacao-rule-dialog p {
   gap: 12px !important;
 }
 
-/* Catálogo de Equipamentos: 2 colunas confortáveis (zero palavra quebrada), descrição visível, stepper limpo */
+/* Catálogo de Equipamentos: MOLDURA PINTADA 9-slice + ícones pintados (Lote 8) */
 #catalogDialog #catalogList {
-  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)) !important;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)) !important;
   align-items: start !important;
-  gap: 10px !important;
+  gap: 12px !important;
 }
 #catalogDialog .gear-catalog-card {
   display: flex !important;
   flex-direction: column !important;
   gap: 6px !important;
-  padding: 11px 12px !important;
-  background: linear-gradient(180deg, #fbf3df, #f1e1bc) !important;
-  border: 1.5px solid #9d7640 !important;
-  border-radius: 8px !important;
-  box-shadow: inset 0 1px 0 rgba(255, 250, 235, 0.85), 0 2px 5px rgba(40, 22, 8, 0.12) !important;
+  padding: 18px 20px !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  border-image: url('assets-uikit/lote8/card-parchment-frame.png') 66 fill / 16px / 0 stretch !important;
+  box-shadow: none !important;
+  filter: drop-shadow(0 2px 5px rgba(38, 22, 8, 0.18));
   color: #23160a !important;
 }
 #catalogDialog .gear-card-top {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-columns: 34px minmax(0, 1fr) auto auto;
   align-items: center;
   gap: 8px;
+}
+#catalogDialog .gear-cat-ico {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  filter: drop-shadow(0 1px 2px rgba(34, 18, 6, 0.25));
 }
 #catalogDialog .gear-card-top b {
   font-family: var(--mp-font-title) !important;
