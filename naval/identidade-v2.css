@@ -1536,10 +1536,10 @@ body.criando:not([data-tema=fantasia]) {
   cursor: pointer;
 }
 
-/* Cartões de Criação com MOLDURA PINTADA 9-slice (Lote 8 — zero retângulo CSS chapado!) */
+/* Cartões de Criação com MOLDURA PINTADA 9-slice (Lote 8 — border-style:solid garante render em Atributos/Perícias!) */
 body:is([data-tema-mesa=true],[data-tema=fantasia]) #criacao .criacao-cartao {
   background: transparent !important;
-  border: 0 !important;
+  border: 1px solid transparent !important;
   border-radius: 0 !important;
   border-image: url('assets-uikit/lote8/card-parchment-frame.png') 66 fill / 18px / 0 stretch !important;
   box-shadow: none !important;
@@ -1589,7 +1589,7 @@ body:is([data-tema-mesa=true],[data-tema=fantasia]) #criacao .criacao-manual {
 /* Complicações: MOLDURA PINTADA DE PENALIDADE (ferro escurecido + selos carmesim — Lote 8) */
 body:is([data-tema-mesa=true],[data-tema=fantasia]) #criacao .criacao-largura:has([data-k="busca-h"]) .criacao-cartao {
   background: transparent !important;
-  border: 0 !important;
+  border: 1px solid transparent !important;
   border-image: url('assets-uikit/lote8/card-hindrance-frame.png') 62 fill / 18px / 0 stretch !important;
   box-shadow: none !important;
   filter: drop-shadow(0 3px 6px rgba(56, 14, 10, 0.25));
@@ -1860,4 +1860,55 @@ dialog.criacao-rule-dialog p {
   min-height: 50px !important;
   font-size: 16px !important;
   font-weight: 800 !important;
+}
+
+/* ==========================================================================
+   14. Unslop UI Pass (una/unslop-ui) — Alinhamento, Tipografia, Sem All-Caps
+   ========================================================================== */
+/* #17: Remove ALL-CAPS / tracked capitals artificiais na Criação e Catálogo */
+#criacao :is(h3, h4, .trilhas-ficha h3, .trilha-resumo-personagem h3, .trilhas-painel-fixo h3, .trilhas-painel h3),
+#catalogDialog .gear-card-desc {
+  text-transform: none !important;
+  letter-spacing: 0.01em !important;
+}
+
+/* #35 & #37: Mantém barra de etapas e saldo na mesma ordem/largura em Vantagens (sem pular ao entrar em Vantagens) */
+#criacao:has(.trilhas-naval-layout) {
+  display: flex !important;
+  flex-direction: column !important;
+}
+#criacao:has(.trilhas-naval-layout) > .criacao-passos {
+  order: 1 !important;
+  width: 100% !important;
+}
+#criacao:has(.trilhas-naval-layout) > .criacao-saldo {
+  order: 2 !important;
+  width: 100% !important;
+}
+#criacao:has(.trilhas-naval-layout) > .criacao-corpo {
+  order: 3 !important;
+}
+#criacao:has(.trilhas-naval-layout) > .criacao-rodape {
+  order: 4 !important;
+}
+
+/* #38: Números tabulares alinhados em contadores, preços e estatísticas */
+#criacao :is(.criacao-contador b, .criacao-num-btn dd, .trilha-dado b, .criacao-saldo strong),
+#catalogDialog :is(.gear-catalog-price, #gearTotal, #gearQty) {
+  font-variant-numeric: tabular-nums !important;
+}
+
+/* #44 & scrollbars silenciosas: hover só em dispositivos com ponteiro + scrollbar-gutter estável */
+#criacao .criacao-corpo,
+#criacao .trilhas-quadro-naval,
+#catalogDialog #catalogList {
+  scrollbar-width: thin;
+  scrollbar-gutter: stable;
+}
+@media (hover: hover) {
+  #criacao .criacao-num-btn:hover,
+  #criacao .trilha-no:hover,
+  #catalogDialog .gear-catalog-card:hover {
+    filter: drop-shadow(0 4px 10px rgba(18, 68, 71, 0.28)) brightness(1.02);
+  }
 }
