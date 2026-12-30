@@ -1940,8 +1940,8 @@ dialog.criacao-rule-dialog p {
    15. Revisão 1 iPhone 17 Pro Safari — P0 Vantagens 0px, Catálogo 2 cols, UX
    ========================================================================== */
 
-/* Esconde aba Navios durante a criação guiada do personagem */
-body.criando #tabNavios {
+/* Esconde aba Navios apenas durante a criação guiada (nunca no Painel do Mestre ou Navios) */
+body.criando:not(.naval-active) #tabNavios {
   display: none !important;
 }
 
