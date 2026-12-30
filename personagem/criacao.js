@@ -284,7 +284,7 @@ function drawGear(){
  return [button('catalogo','Abrir catálogo de equipamentos',()=>openCatalog('gear'),{className:'primary criacao-inteiro'}),
   make('div',{className:'criacao-lista'},items.map(([id,q])=>{const x=gearMap[id],poor=fundsAvailable()<x.price;return make('article',{className:'criacao-cartao criacao-dado'},make('div',{},make('strong',{textContent:x.name}),make('p',{textContent:moneyFmt(x.price*q)})),make('div',{className:'criacao-contador'},button('g-menos-'+id,'−',()=>purchaseGear(id,-1),{aria:{label:'Tirar '+x.name}}),make('b',{textContent:q}),button('g-mais-'+id,'+',()=>purchaseGear(id,1),{disabled:poor,aria:{label:'Comprar mais '+x.name}}),make('small',{className:poor?'criacao-motivo':'',textContent:poor?'Falta dinheiro':''})))})),
   items.length?null:make('p',{className:'criacao-ajuda',textContent:'Nada comprado ainda.'}),
-  heading('Mais dinheiro'),make('article',{className:'criacao-cartao criacao-dado'},make('div',{},make('strong',{textContent:'Fundos extras'}),make('p',{textContent:'Regra: você pode gastar pontos de Complicação para começar com mais dinheiro. Cada 1 ponto de complicação rende +'+moneyFmt(2*Number(S.baseFunds??500))+' extras para gastar em equipamentos.'})),
+  heading('Mais dinheiro'),make('article',{className:'criacao-cartao criacao-dado criacao-fundos-card'},make('div',{className:'criacao-fundos-info'},make('img',{src:'assets-uikit/lote8/icon-fundos.png',alt:'',className:'criacao-ico-pintado',aria:{hidden:'true'}}),make('div',{},make('strong',{textContent:'Fundos extras'}),make('p',{textContent:'Regra: você pode gastar pontos de Complicação para começar com mais dinheiro. Cada 1 ponto de complicação rende +'+moneyFmt(2*Number(S.baseFunds??500))+' extras para gastar em equipamentos.'}))),
    make('div',{className:'criacao-contador'},button('d-menos','−',()=>edit(()=>S.money=Math.max(0,S.money-1)),{disabled:S.money<=0,aria:{label:'Desfazer troca por dinheiro'}}),make('b',{textContent:S.money}),button('d-mais','+',()=>edit(()=>S.money++),{disabled:!!no,aria:{label:'Trocar um ponto por dinheiro'}}),make('small',{className:no?'criacao-motivo':'',textContent:no?'Faltam pontos':'custa 1'})))].filter(Boolean);
 }
 
@@ -314,7 +314,7 @@ function drawReview(b,list){
 function drawReady(){
  part('passos').replaceChildren();part('saldo').replaceChildren();
  const openSheet=()=> {ready=null;render();window.ForjaEmJogo.render();renderGraph();fit()};
- part('corpo').replaceChildren(make('div',{className:'criacao-largura criacao-pronto'},make('h2',{textContent:'Personagem pronto'+(S.name?': '+S.name:''),tabIndex:-1}),make('p',{className:'criacao-ajuda',textContent:'Seu personagem está pronto para jogar! Envie a ficha ao Fantasy Grounds pela ponte do mestre ou abra sua ficha agora.'}),
+ part('corpo').replaceChildren(make('div',{className:'criacao-largura criacao-pronto'},make('img',{src:'assets-uikit/lote8/icon-pronto-selo.png',alt:'',className:'criacao-pronto-selo',aria:{hidden:'true'}}),make('h2',{textContent:'Personagem pronto'+(S.name?': '+S.name:''),tabIndex:-1}),make('p',{className:'criacao-ajuda',textContent:'Seu personagem está pronto para jogar! Envie a ficha ao Fantasy Grounds pela ponte do mestre ou abra sua ficha agora.'}),
   make('div',{className:'criacao-pronto-acoes'},
    button('exportar',ForjaFicha.exportLabel(),()=>ForjaFicha.exportFG(),{className:'primary criacao-pronto-btn'}),
    button('ficha-pronta','Abrir a ficha',openSheet,{className:'criacao-pronto-btn'})
