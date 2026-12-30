@@ -1445,3 +1445,369 @@ body.naval-active #navalPanel .naval-pill {
     max-height: calc(100svh - 28px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) !important;
   }
 }
+
+/* ==========================================================================
+   13. Criação de Personagem — Revisão Reclamação 1 (Zero CSS chapado + Mockup)
+   ========================================================================== */
+
+/* Fundo único sem emenda/duplicação na Criação (usa o convés do body) */
+body:not([data-tema=fantasia]) #criacao {
+  background: transparent !important;
+}
+body.criando:not([data-tema=fantasia]) {
+  background: #654730 url('assets-uikit/bg-conves-solar-cordas.png') center / cover fixed no-repeat !important;
+}
+
+/* Status de conta/versões integrado no header principal (sem faixa extra pulando) */
+.criacao-header-conta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  margin-right: 6px;
+}
+.criacao-header-conta[hidden] {
+  display: none !important;
+}
+.criacao-header-conta + #toggleFiles {
+  margin-left: 0 !important;
+}
+.criacao-header-conta .ficha-conta {
+  margin: 0 !important;
+  padding: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  flex-wrap: nowrap !important;
+  gap: 6px !important;
+  font-size: 12.5px !important;
+  color: #3a2613 !important;
+}
+.criacao-header-conta .ficha-conta span[role="status"] {
+  flex: none !important;
+  white-space: nowrap;
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #462f18 !important;
+  font-family: var(--mp-font-ui) !important;
+  font-weight: 600 !important;
+}
+.criacao-header-conta .ficha-conta button {
+  padding: 4px 10px !important;
+  min-height: 32px !important;
+  font-size: 12.5px !important;
+  white-space: nowrap;
+}
+@media (max-width: 720px) {
+  .criacao-header-conta .ficha-conta span[role="status"] {
+    display: none !important;
+  }
+}
+
+/* Foto circular limpa na etapa Nome e conceito (sem asset quadrado vazando) */
+#criacao .forja-portrait-avatar {
+  overflow: hidden !important;
+  border-radius: 50% !important;
+  display: grid !important;
+  place-items: center !important;
+}
+#criacao .forja-portrait-avatar img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  border-radius: 50% !important;
+  display: block !important;
+}
+#criacao .forja-portrait-change {
+  margin-top: 8px;
+  padding: 5px 12px !important;
+  min-height: 34px !important;
+  font-family: var(--mp-font-ui) !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  background: transparent url('assets-uikit/btn-parchment.png') center/100% 100% no-repeat !important;
+  border: 0 !important;
+  color: #35210e !important;
+  cursor: pointer;
+}
+
+/* Cartões de Criação em pergaminho emoldurado (elimina CSS chapado em Atributos, Perícias, Revisão) */
+body:is([data-tema-mesa=true],[data-tema=fantasia]) #criacao .criacao-cartao {
+  background: linear-gradient(180deg, #fbf3df 0%, #f1e1bc 100%) !important;
+  border: 1.5px solid #9d7640 !important;
+  border-radius: 8px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 250, 235, 0.85), 0 2px 6px rgba(40, 22, 8, 0.14) !important;
+  padding: 12px 14px !important;
+}
+body:is([data-tema-mesa=true],[data-tema=fantasia]) #criacao .criacao-contador button,
+body:is([data-tema-mesa=true],[data-tema=fantasia]) #criacao .criacao-manual,
+body:is([data-tema-mesa=true],[data-tema=fantasia]) #criacao .criacao-regra-btn {
+  background: transparent url('assets-uikit/btn-parchment.png') center/100% 100% no-repeat !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: #35210e !important;
+  font-family: var(--mp-font-ui) !important;
+  font-weight: 700 !important;
+}
+body:is([data-tema-mesa=true],[data-tema=fantasia]) #criacao .criacao-manual {
+  margin-top: 6px;
+  padding: 5px 12px !important;
+  min-height: 36px !important;
+  font-size: 13px !important;
+}
+
+/* Complicações: identidade visual de penalidade/evento negativo (carmesim náutico, não buff) */
+body:is([data-tema-mesa=true],[data-tema=fantasia]) #criacao .criacao-largura:has([data-k="busca-h"]) .criacao-cartao {
+  background: linear-gradient(180deg, #faf0e4 0%, #f0ddd0 100%) !important;
+  border: 1.5px solid #a86454 !important;
+  border-top: 3px solid #8a241b !important;
+}
+body:is([data-tema-mesa=true],[data-tema=fantasia]) #criacao .criacao-largura:has([data-k="busca-h"]) .criacao-cartao strong {
+  color: #5e1811 !important;
+  font-family: var(--mp-font-title) !important;
+  font-size: 17px !important;
+}
+body:is([data-tema-mesa=true],[data-tema=fantasia]) #criacao .criacao-largura:has([data-k="busca-h"]) .criacao-cartao.escolhido {
+  background: linear-gradient(180deg, #f7e1d5 0%, #edd0c0 100%) !important;
+  border-color: #8a241b !important;
+  box-shadow: inset 0 0 0 2px #8a241b, 0 3px 8px rgba(94, 24, 17, 0.18) !important;
+}
+
+/* Avisos de regra em placa de pergaminho (sem barra lateral chapada de banner de notícia) */
+body:is([data-tema-mesa=true],[data-tema=fantasia]) #criacao .regras.regras-notice,
+body:is([data-tema-mesa=true],[data-tema=fantasia]) #criacao .regras.regras-error,
+body:is([data-tema-mesa=true],[data-tema=fantasia]) #criacao .criacao-motivo:not(:empty),
+body:is([data-tema-mesa=true],[data-tema=fantasia]) #criacao .criacao-cartao .criacao-motivo:not(:empty) {
+  background: linear-gradient(180deg, #faf0d8, #f2e0ba) !important;
+  border: 1.5px solid #9f6a34 !important;
+  border-left: 1.5px solid #9f6a34 !important;
+  border-radius: 7px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 250, 235, 0.8), 0 1px 4px rgba(45, 24, 10, 0.12) !important;
+  color: #5e1b12 !important;
+  padding: 8px 12px !important;
+}
+#criacao .criacao-motivo-row {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+#criacao .criacao-motivo-row .criacao-motivo {
+  flex: 1 1 220px;
+  margin: 0 !important;
+}
+#criacao .criacao-regra-btn {
+  padding: 6px 12px !important;
+  min-height: 36px !important;
+  font-size: 13px !important;
+  white-space: nowrap;
+}
+dialog.criacao-rule-dialog[open] {
+  width: min(480px, calc(100vw - 28px));
+  background: #f5e6c7 !important;
+  color: #23160a !important;
+  padding: 20px;
+}
+dialog.criacao-rule-dialog p {
+  margin: 12px 0 0;
+  line-height: 1.5;
+  font-size: 15px;
+  color: #2c1b0d;
+}
+
+/* Números de jogo na Revisão: clicáveis com explicação + visual em placa de latão */
+#criacao .criacao-numeros {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(126px, 1fr)) !important;
+  gap: 8px !important;
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+}
+#criacao .criacao-numeros > div {
+  margin: 0;
+  padding: 0;
+}
+#criacao .criacao-num-btn {
+  position: relative;
+  width: 100%;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 10px 8px !important;
+  background: linear-gradient(180deg, #fbf3df, #efe0bc) !important;
+  border: 1.5px solid #9d7640 !important;
+  border-radius: 8px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 250, 235, 0.85), 0 2px 4px rgba(40, 22, 8, 0.12) !important;
+  color: #23160a !important;
+  cursor: pointer;
+}
+#criacao .criacao-num-btn:hover {
+  border-color: #145456 !important;
+}
+#criacao .criacao-num-btn dt {
+  font-family: var(--mp-font-ui) !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  color: #4b341c !important;
+}
+#criacao .criacao-num-btn dd {
+  margin: 0;
+  font-family: var(--mp-font-ui) !important;
+  font-size: 20px !important;
+  font-weight: 800 !important;
+  color: #124447 !important;
+}
+#criacao .criacao-num-q {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #7c592a;
+}
+
+/* Vantagens (Trilhas e Lista): botões +/− tematizados, tipografia, molduras e sub-níveis de grafo */
+#criacao .trilhas-ficha .trilha-dado button:not(.trilha-dado-titulo) {
+  background: transparent url('assets-uikit/btn-parchment.png') center/100% 100% no-repeat !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: #35210e !important;
+  font-family: var(--mp-font-ui) !important;
+  font-weight: 800 !important;
+  min-width: 30px !important;
+  min-height: 30px !important;
+}
+#criacao .trilhas-ficha h3,
+#criacao .trilhas-painel-fixo h3,
+#criacao .trilhas-painel h3,
+#criacao .trilhas-lateral-naval > h3 {
+  font-family: var(--mp-font-title) !important;
+  color: #2b1a0c !important;
+  letter-spacing: 0.01em;
+}
+#criacao .trilha-familia-naval {
+  background: linear-gradient(180deg, rgba(251, 243, 223, 0.92), rgba(240, 224, 188, 0.88)) !important;
+  border: 1.5px solid #9d7640 !important;
+  border-radius: 10px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 250, 235, 0.85), 0 3px 8px rgba(42, 24, 10, 0.14) !important;
+  padding: 12px 14px !important;
+}
+#criacao .trilha-patamar-nivel + .trilha-patamar-nivel {
+  margin-top: 22px !important;
+}
+#criacao .trilha-no {
+  border: 1.5px solid #9c743c !important;
+  border-radius: 9px !important;
+  background: linear-gradient(180deg, #fcf5e3, #f1e0b8) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 252, 240, 0.9), 0 2px 6px rgba(38, 22, 8, 0.16) !important;
+}
+#criacao .trilha-no[aria-current="true"] {
+  border-color: #145456 !important;
+  box-shadow: 0 0 0 2px #145456, 0 4px 10px rgba(18, 68, 71, 0.28) !important;
+}
+#criacao .trilhas-quadro-lista .trilha-patamar-grade {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(156px, 1fr)) !important;
+  gap: 12px !important;
+}
+
+/* Catálogo de Equipamentos: alinhado no topo (não estica vizinhos), descrição visível, stepper limpo */
+#catalogDialog #catalogList {
+  align-items: start !important;
+}
+#catalogDialog .gear-catalog-card {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+  padding: 11px 12px !important;
+  background: linear-gradient(180deg, #fbf3df, #f1e1bc) !important;
+  border: 1.5px solid #9d7640 !important;
+  border-radius: 8px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 250, 235, 0.85), 0 2px 5px rgba(40, 22, 8, 0.12) !important;
+  color: #23160a !important;
+}
+#catalogDialog .gear-card-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 8px;
+}
+#catalogDialog .gear-card-top b {
+  font-family: var(--mp-font-title) !important;
+  font-size: 15.5px !important;
+  color: #23160a !important;
+  line-height: 1.2;
+}
+#catalogDialog .gear-card-desc {
+  margin: 0 !important;
+  font-size: 12.5px !important;
+  line-height: 1.35 !important;
+  color: #4b341c !important;
+}
+#catalogDialog .gear-quantity {
+  margin-top: 4px;
+  padding-top: 8px;
+  border-top: 1px dashed #b28a52;
+  display: grid;
+  gap: 8px;
+}
+#catalogDialog .gear-quantity-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+#catalogDialog .gear-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+#catalogDialog .gear-stepper button {
+  min-width: 34px !important;
+  min-height: 34px !important;
+  padding: 0 !important;
+  font-weight: 800;
+}
+#catalogDialog .gear-stepper input {
+  width: 58px !important;
+  text-align: center;
+  padding: 4px 6px !important;
+  min-height: 34px !important;
+}
+#catalogDialog .gear-confirm-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+#catalogDialog .gear-confirm-row button {
+  white-space: nowrap !important;
+  min-height: 38px !important;
+  padding: 6px 10px !important;
+}
+
+/* Tela final Personagem pronto: centralizada, botões grandes e evidentes */
+#criacao .criacao-corpo:has(.criacao-pronto) {
+  display: grid !important;
+  place-items: center !important;
+  padding: 20px 16px !important;
+}
+#criacao .criacao-largura.criacao-pronto {
+  max-width: 680px !important;
+  width: 100% !important;
+  text-align: center;
+  padding: 26px 24px !important;
+}
+#criacao .criacao-pronto-acoes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin: 18px 0 22px;
+}
+#criacao .criacao-pronto-btn {
+  min-height: 50px !important;
+  font-size: 16px !important;
+  font-weight: 800 !important;
+}

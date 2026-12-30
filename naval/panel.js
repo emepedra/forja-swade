@@ -144,6 +144,12 @@ function portraitControl(){
  if(url){const img=document.createElement('img');img.src=url;img.alt='Retrato do personagem';avatar.append(img)}
  else avatar.textContent=editable?'+ Foto':'Sem foto';
  box.append(avatar);
+ if(editable&&url){
+  const changeBtn=document.createElement('button');
+  changeBtn.type='button';changeBtn.className='forja-portrait-change';changeBtn.disabled=portraitBusy;
+  changeBtn.textContent='Trocar foto';changeBtn.onclick=pickPortrait;
+  box.append(changeBtn);
+ }
  const status=document.createElement('p');status.className='forja-portrait-status';status.setAttribute('role','status');status.textContent=portraitStatus();box.append(status);return box
 }
 function photo(url,kind,id=''){let safe=imageURL(url);return '<div class="naval-photo '+(kind==='ship'?'':'naval-avatar')+'">'+(safe?'<img alt="Retrato" src="'+escN(safe)+'">':'<span>'+(kind==='ship'?'Imagem do navio':'Retrato')+'</span>')+'</div>'+((kind!=='player'||id===store.uid)?'<button class="naval-photo-button" data-naval-picture="'+kind+'" data-id="'+escN(id)+'">'+(safe?'Trocar imagem':'Enviar imagem')+'</button>':'')}

@@ -193,20 +193,46 @@ function familiesNaval(g){
  for(const e of g.edges){if(seen.has(e.id))continue;const queue=[e.id],part=[];while(queue.length){const id=queue.pop();if(seen.has(id))continue;seen.add(id);part.push(edgeMap[id]);queue.push(...adj.get(id))}if(part.length===1)alone.push(part[0]);else families.push(part.sort((a,b)=>rankOf(a)-rankOf(b)||a.name.localeCompare(b.name,'pt-BR')))}
  const depth=(id,seen=new Set())=>{if(seen.has(id))return 0;seen.add(id);const ps=(parents[id]||[]).filter(p=>rankOf(edgeMap[p])===rankOf(edgeMap[id]));return ps.length?1+Math.max(...ps.map(p=>depth(p,new Set(seen)))):0};for(const part of families)part.sort((a,b)=>rankOf(a)-rankOf(b)||depth(a.id)-depth(b.id)||a.name.localeCompare(b.name,'pt-BR'));return {families,alone,links};
 }
-function rankRows(list){
- const {make}=kit;return ranks.map((r,i)=>{let nodes=list.filter(e=>rankOf(e)===i);return nodes.length?make('div',{className:'trilha-patamar',data:{patamar:String(i)}},make('h4',{textContent:r}),make('div',{className:'trilha-patamar-grade'},nodes.map(e=>node(e)))):null})
+function rankRows(list,family=false){
+ const {make}=kit;
+ const depthOf=(id,seen=new Set())=>{
+  if(seen.has(id))return 0;seen.add(id);
+  const ps=(parents[id]||[]).filter(p=>list.some(e=>e.id===p)&&rankOf(edgeMap[p])===rankOf(edgeMap[id]));
+  return ps.length?1+Math.max(...ps.map(p=>depthOf(p,new Set(seen)))):0;
+ };
+ return ranks.map((r,i)=>{
+  const nodes=list.filter(e=>rankOf(e)===i);
+  if(!nodes.length)return null;
+  if(!family)return make('div',{className:'trilha-patamar',data:{patamar:String(i)}},make('h4',{textContent:r}),make('div',{className:'trilha-patamar-grade'},nodes.map(e=>node(e))));
+  const maxD=Math.max(...nodes.map(e=>depthOf(e.id)));
+  if(maxD===0)return make('div',{className:'trilha-patamar',data:{patamar:String(i)}},make('h4',{textContent:r}),make('div',{className:'trilha-patamar-grade'},nodes.map(e=>node(e))));
+  const subRows=[];
+  for(let d=0;d<=maxD;d++){
+   const rowNodes=nodes.filter(e=>depthOf(e.id)===d);
+   if(rowNodes.length)subRows.push(make('div',{className:'trilha-patamar-grade trilha-patamar-nivel',data:{nivel:String(d)}},rowNodes.map(e=>node(e))));
+  }
+  return make('div',{className:'trilha-patamar',data:{patamar:String(i)}},make('h4',{textContent:r}),...subRows);
+ });
 }
 function ropeSvg(index){
  const svg=svgEl('svg',{class:'trilhas-cordas-naval','aria-hidden':'true','data-pattern':'trilhaCordaTextura'+index}),defs=svgEl('defs'),pattern=svgEl('pattern',{id:'trilhaCordaTextura'+index,patternUnits:'userSpaceOnUse',width:'9',height:'32'});
  const crop=svgEl('svg',{width:'9',height:'32',viewBox:'478 35 61 284',preserveAspectRatio:'none'}),img=svgEl('image',{href:'assets-gemini/C04-corda-canhamo-modular.png',width:'1024',height:'1024'});crop.append(img);pattern.append(crop);defs.append(pattern);svg.append(defs);return svg
 }
-function graphNaval(){
+function graphNaval(listMode=false){
  const {make,button}=kit,g=group(),{families,alone,links}=familiesNaval(g),head=make('div',{className:'trilha-ribbon'},make('h3',{textContent:g.name})),desc=make('p',{className:'trilha-mapa-sub',textContent:plural(g.edges.length,'vantagem','vantagens')});
  const goRoute=()=>{const box=document.querySelector('.trilhas-naval-layout');if(!box)return;const q=box.querySelector('[data-k="busca-t"]');if(q?.value){q.value='';text='';applySearch(box,null)}requestAnimationFrame(()=>{const n=box.querySelector('.trilhas-quadro-naval [data-requisito-meta="true"]')||box.querySelector('.trilhas-quadro-naval [data-meta="true"]');if(n){n.scrollIntoView({block:'center',behavior:'auto'});n.focus({preventScroll:true})}})};
  const route=button('ver-rota','Ver rota da meta',goRoute,{className:'trilha-ver-rota'});
+ if(listMode){
+  const sorted=[...g.edges].sort((a,b)=>rankOf(a)-rankOf(b)||a.name.localeCompare(b.name,'pt-BR'));
+  const graph=make('div',{className:'trilhas-quadro trilhas-quadro-naval trilhas-quadro-lista'},head,make('div',{className:'trilha-mapa-barra'},desc,route),
+   make('section',{className:'trilha-familia-naval trilha-lista-unificada'},rankRows(sorted,false)),
+   make('p',{className:'trilhas-nada criacao-ajuda',hidden:true,textContent:'Nada encontrado neste grupo.'}));
+  graph.dataset.rota=String(!!graph.querySelector('[data-meta="true"],[data-requisito-meta="true"]'));route.hidden=graph.dataset.rota!=='true';
+  return graph;
+ }
  const graph=make('div',{className:'trilhas-quadro trilhas-quadro-naval'},head,make('div',{className:'trilha-mapa-barra'},desc,route),gate(g),
-  make('div',{className:'trilha-familias-naval'},families.map((part,index)=>{const first=part.find(e=>e.cat===g.cat)||part[0],family=make('section',{className:'trilha-familia-naval'},make('h4',{className:'trilha-familia-titulo',textContent:first.name}),ropeSvg(index),rankRows(part));family.dataset.lanes=String(Math.min(3,Math.max(...ranks.map((_,i)=>part.filter(e=>rankOf(e)===i).length))));family.dataset.ligas=JSON.stringify(links.filter(([a,b])=>part.some(e=>e.id===a)&&part.some(e=>e.id===b)));return family})),
-  alone.length?make('section',{className:'trilha-familia-naval trilha-avulsas-naval'},make('h4',{className:'trilha-familia-titulo',textContent:'Vantagens independentes'}),rankRows(alone)):null,
+  make('div',{className:'trilha-familias-naval'},families.map((part,index)=>{const first=part.find(e=>e.cat===g.cat)||part[0],family=make('section',{className:'trilha-familia-naval'},make('h4',{className:'trilha-familia-titulo',textContent:first.name}),ropeSvg(index),rankRows(part,true));family.dataset.lanes=String(Math.min(3,Math.max(...ranks.map((_,i)=>part.filter(e=>rankOf(e)===i).length))));family.dataset.ligas=JSON.stringify(links.filter(([a,b])=>part.some(e=>e.id===a)&&part.some(e=>e.id===b)));return family})),
+  alone.length?make('section',{className:'trilha-familia-naval trilha-avulsas-naval'},make('h4',{className:'trilha-familia-titulo',textContent:'Vantagens independentes'}),rankRows(alone,false)):null,
   make('p',{className:'trilhas-nada criacao-ajuda',hidden:true,textContent:'Nada encontrado neste grupo.'}));
  for(const n of graph.querySelectorAll('[data-no]')){n.dataset.ropeIn=String(links.some(x=>x[1]===n.dataset.no));n.dataset.ropeOut=String(links.some(x=>x[0]===n.dataset.no))}
  graph.dataset.rota=String(!!graph.querySelector('[data-meta="true"],[data-requisito-meta="true"]'));route.hidden=graph.dataset.rota!=='true';
@@ -286,7 +312,7 @@ function draw(k){
   applySearch(box);
   box.querySelector('.trilhas-quadro-naval').scrollTop=0;
  },{className:'trilha-estagio',aria:{pressed:String(currentOnly)}});
- const map=make('div',{className:'trilhas-mapa trilhas-centro-naval'},make('div',{className:'trilhas-busca'},search,toggle),graphNaval());
+ const map=make('div',{className:'trilhas-mapa trilhas-centro-naval'},make('div',{className:'trilhas-busca'},search,toggle),graphNaval(k.mode==='lista'));
  box.append(...[leftNaval(summaryOpen),map,detailNaval()].flat().filter(Boolean));applySearch(box,null);
  box.onkeydown=keys;const p=box.querySelector('.trilhas-painel');if(p)p.dataset.de=sel||'';
  const quadro=box.querySelector('.trilhas-quadro-naval');quadro.dataset.category=category;

@@ -143,7 +143,7 @@ function createRules({catalog,races,powers=[],gear=[]}){
    const min=baseTrait(kind,name,s),max=maxTrait(kind,name,s);
    if(!validDie(v,kind==='attrs'?4:0)){error('trait-invalid',step,name,name+' tem um valor que não é um dado válido.');continue}
    if(v<min)(creation?error:notice)('trait-below-base',step,name,name+' começa em '+die(min)+' e não pode ficar abaixo disso na criação.',PAGE[step],min-v);
-   if(v>max)error('trait-above-max',step,name,name+' está em '+die(v)+', acima do máximo '+die(max)+' da raça.',kind==='attrs'?PAGE.attributes:PAGE.skillMax,v-max);
+   if(v>max)error('trait-above-max',step,name,name+' chegou ao limite máximo ('+die(max)+') na criação. Atributos e perícias só passam de '+die(max)+' com vantagens especiais ou progressos avançados.',kind==='attrs'?PAGE.attributes:PAGE.skillMax,v-max);
   }
 
   // Complicações
