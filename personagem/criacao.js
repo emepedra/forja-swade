@@ -308,7 +308,7 @@ function drawReview(b,list){
  const summaryLine=left?'Falta concluir: '+pendingItems.map(i=>ForjaRegras.line(i)).join(' · '):'Tudo certo: a ficha segue as regras e não falta nada.';
  return [make('p',{className:left?'criacao-motivo':'criacao-certo',textContent:summaryLine}),
   make('div',{className:'criacao-lista'},steps().filter(s=>s.id!=='review').map(s=>{const mine=list.filter(i=>i.step===s.id);return make('article',{className:'criacao-cartao'},make('div',{className:'criacao-linha'},make('strong',{textContent:s.name}),button('mudar-'+s.id,'Mudar',()=>go(s.id),{aria:{label:'Mudar '+s.name}})),make('p',{textContent:text[s.id]}),...mine.filter(i=>i.severity!=='notice').map(i=>why(ForjaRegras.line(i))),...mine.filter(i=>i.severity==='notice').map(i=>make('p',{className:'criacao-ajuda',textContent:'Confira com o mestre: '+ForjaRegras.line(i)})))})),
-  heading('Números de jogo (passe o mouse ou clique para ver o que cada um significa)'),stats(),
+  heading('Números de jogo'),stats(),
   S.campaignRules===false?make('p',{className:'criacao-ajuda',textContent:'Com as regras padrão, a ficha não tem o passo de finalizar. Ela já pode ser exportada.'}):null].filter(Boolean);
 }
 function drawReady(){
