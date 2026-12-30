@@ -17,8 +17,8 @@ const raceSelection=()=>globalThis.ForjaNivel?.races?.()===true;
 const STEPS=[
  {id:'race',get name(){return raceSelection()?'Nome e raça':'Nome e conceito'},get help(){return raceSelection()?'Dê um nome e escolha a raça. Os bônus dela entram sozinhos.':'Dê um nome e descreva em poucas palavras quem é o personagem.'},draw:drawRace},
  {id:'hindrances',name:'Complicações',help:'São opcionais. Cada uma dá pontos para gastar nas próximas etapas: Menor dá 1, Maior dá 2. Até 4 pontos contam.',draw:drawHindrances},
- {id:'attributes',name:'Atributos',help:'Todos começam em d4. Cada passo custa 1 ponto. Eles também definem até onde as perícias sobem barato.',draw:drawAttributes},
- {id:'skills',name:'Perícias',help:'Cada passo custa 1 ponto até o dado do atributo ligado a ela, e 2 pontos acima dele. As básicas já começam em d4.',draw:drawSkills},
+ {id:'attributes',name:'Atributos',help:'Todos começam em d4 (1 ponto por passo). Alguns atributos são pré-requisitos para vantagens específicas e definem o custo das perícias.',draw:drawAttributes},
+ {id:'skills',name:'Perícias',help:'1 ponto por passo até o atributo ligado (2 acima). Algumas perícias são pré-requisitos para vantagens específicas.',draw:drawSkills},
  {id:'edges',name:'Vantagens',help:'Cada vantagem custa 2 pontos de complicação, a não ser que a ficha tenha uma gratuita. São opcionais.',draw:drawEdges},
  {id:'powers',name:'Poderes',help:'Escolha a origem da magia e os poderes iniciais.',draw:drawPowers,when:()=>hasEdge('antecedente-arcano')},
  {id:'gear',name:'Equipamento',help:'Compre com o dinheiro inicial. O que sobrar vira Riqueza quando você finalizar, se a mesa usa essa regra.',draw:drawGear},
@@ -147,9 +147,12 @@ function draw(){
  }));
  const b=ForjaRegras.budget();part('saldo').replaceChildren(...balance(now.id,b).map(([value,text,empty])=>make('div',{className:empty?'vazio':''},make('strong',{textContent:value}),make('span',{textContent:text}))));
  const mine=list.filter(x=>x.step===now.id&&x.severity!=='pending');
+ const overCap=now.id==='hindrances'?mine.filter(i=>i.code==='points-over-cap'):[];
+ const otherNotes=now.id==='hindrances'?mine.filter(i=>i.code!=='points-over-cap'):mine;
+ const headRow=overCap.length?make('div',{className:'criacao-titulo-alerta'},make('h2',{textContent:now.name,tabIndex:-1}),button('alerta-comp','!',()=>showRuleHelp('Limite de pontos de Complicação',overCap.map(ForjaRegras.line).join(' ')),{className:'criacao-alerta-ico',title:overCap.map(ForjaRegras.line).join(' '),aria:{label:'Aviso sobre pontos de complicação'}})):make('h2',{textContent:now.name,tabIndex:-1});
  part('corpo').replaceChildren(make('div',{className:'criacao-largura'},
-  make('h2',{textContent:now.name,tabIndex:-1}),make('p',{className:'criacao-ajuda',textContent:now.help}),
-  now.id==='review'?null:notes(mine),now.draw(b,list)));
+  headRow,make('p',{className:'criacao-ajuda',textContent:now.help}),
+  now.id==='review'?null:notes(otherNotes),now.draw(b,list)));
  const before=all[at-1],next=all[at+1];
  part('rodape').replaceChildren(...[before?button('voltar','Voltar',()=>go(before.id)):make('span'),make('small',{textContent:(at+1)+' de '+all.length}),
   next?button('proximo','Próximo: '+next.name,()=>go(next.id),{className:'primary'}):S.campaignRules===false?button('exportar',ForjaFicha.exportLabel(),()=>ForjaFicha.exportFG(),{className:'primary'}):button('finalizar','Finalizar criação',()=>$('finalizeSheet').click(),{className:'primary'})]);
@@ -202,6 +205,25 @@ const heading=text=>make('h3',{textContent:text});
 
 function drawHindrances(){
  const racial=raceRules().hinds||{};
+ const chip=h=>{
+  const now=S.hinds[h.id],fixed=racial[h.id],lvl=fixed||now;
+  return button('chip-h-'+h.id,'',()=>{
+   let d=$('criacaoRuleDialog');
+   if(!d){d=make('dialog',{id:'criacaoRuleDialog',className:'criacao-rule-dialog'});document.body.append(d)}
+   d.replaceChildren(
+    make('div',{className:'dialog-top'},make('h2',{textContent:h.name+' ('+level(lvl)+')'}),button('fechar-regra','×',()=>d.close(),{aria:{label:'Fechar'}})),
+    make('p',{textContent:h.effect}),
+    make('div',{className:'criacao-chip-acoes'},
+     fixed?make('small',{textContent:'Concedida pela raça.'}):button('rm-h-'+h.id,'Remover complicação',()=>{chooseH(h.id,now);d.close()},{className:'primary'}),
+     fullText('h',h.id)?button('man-h-'+h.id,'Ler no manual',()=>{d.close();showManual('h',h.id,h.name)}):null
+    )
+   );
+   if(!d.open)d.showModal();
+  },{className:'criacao-hind-chip',aria:{label:h.name+' '+level(lvl)+'. Toque para ver ou remover.'},title:h.effect},
+   make('span',{className:'criacao-hind-badge',textContent:lvl===2?'+2':'+1'}),
+   make('strong',{textContent:h.name}),
+   make('small',{textContent:level(lvl)}));
+ };
  const card=h=>{
   const now=S.hinds[h.id],fixed=racial[h.id],blocked=fixed?[]:h.levels.filter(v=>v!==now).map(v=>[v,reasons({type:'hindrance',id:h.id,level:v})]).filter(([,r])=>r);
   return make('article',{className:'criacao-cartao'+(now||fixed?' escolhido':'')},make('div',{className:'criacao-linha'},make('strong',{textContent:h.name}),fixed?make('small',{textContent:'Da raça · '+level(fixed)}):null),
@@ -210,10 +232,12 @@ function drawHindrances(){
  };
  return searchable('h','Buscar complicação',[],q=>{
   const all=D.hinds.filter(h=>!q||key(h.name+' '+h.effect).includes(q)),mine=all.filter(h=>S.hinds[h.id]||racial[h.id]),rest=all.filter(h=>!mine.includes(h));
-  return [mine.length?[heading('Escolhidas'),...mine.map(card),heading('Todas')]:null,...rest.map(card),all.length?null:nothing()].filter(Boolean);
+  const chosenStrip=mine.length?make('div',{className:'criacao-hind-strip'},...mine.map(chip)):null;
+  return [mine.length?[heading('Escolhidas ('+mine.length+')'),chosenStrip,heading('Todas')]:null,...rest.map(card),all.length?null:nothing()].filter(Boolean);
  });
 }
 
+const ATTR_ICONS={Agilidade:'agility',Astúcia:'smarts',Espírito:'spirit',Força:'strength',Vigor:'vigor'};
 function showRuleHelp(title,body){
  let d=$('criacaoRuleDialog');
  if(!d){d=make('dialog',{id:'criacaoRuleDialog',className:'criacao-rule-dialog'});document.body.append(d)}
@@ -223,11 +247,13 @@ function showRuleHelp(title,body){
 function trait(kind,name,effect,tag,cost){
  const now=S[kind][name],next=now===0?4:now+2,min=baseTrait(kind,name),no=reasons({type:kind==='attrs'?'attribute':'skill',name,value:next}),money=no?.every(r=>BUDGET.includes(r.code));
  const maxBlocked=no?.some(r=>r.code==='trait-above-max');
- const note=no&&!money?make('div',{className:'criacao-motivo-row'},why(lines(no)),maxBlocked?button('regra-max-'+name,'Entender regra',()=>showRuleHelp('Limite máximo de '+name,'Na criação de personagem (Savage Worlds), atributos e perícias começam no máximo em d12. Para ultrapassar d12 (ex.: d12+1), é preciso evoluir em jogo com vantagens avançadas ou características especiais da mesa.'),{className:'criacao-regra-btn'}):null):null;
- return make('article',{className:'criacao-cartao criacao-dado'},make('div',{},make('strong',{textContent:name}),tag?make('small',{textContent:' '+tag}):null,make('p',{textContent:effect}),kind==='skills'?manual('s',key(name),name):null),
+ const attrIco=kind==='attrs'&&ATTR_ICONS[name]?make('img',{src:'assets-uikit/lote7/icon-'+ATTR_ICONS[name]+'.png',alt:'',className:'criacao-attr-ico',aria:{hidden:'true'}}):null;
+ const titleRow=make('div',{className:'criacao-trait-head'},attrIco,make('strong',{textContent:name}),tag?make('small',{textContent:' '+tag}):null);
+ const maxHint=maxBlocked?button('regra-max-'+name,'Máximo (d12) ?',()=>showRuleHelp('Limite máximo de '+name,'Na criação de personagem (Savage Worlds), atributos e perícias começam no máximo em d12. Só vantagens especiais ou progressos avançados elevam acima disso.'),{className:'criacao-max-pill',title:'Na criação, o máximo é d12. Clique para ver a regra.'}):null;
+ return make('article',{className:'criacao-cartao criacao-dado'},make('div',{},titleRow,make('p',{textContent:effect}),kind==='skills'?manual('s',key(name),name):null),
   make('div',{className:'criacao-contador'},button('menos-'+name,'−',()=>changeTrait(kind,name,-2),{disabled:now<=min,aria:{label:'Diminuir '+name}}),ForjaDadosVisual.decorate(make('b',{textContent:die(now),aria:{label:now?die(now):'sem treino'}}),die(now)),button('mais-'+name,'+',()=>changeTrait(kind,name,2),{disabled:!!no,aria:{label:'Aumentar '+name}}),
-   make('small',{className:no?'criacao-motivo':'',textContent:!no?cost(next):money?'Faltam pontos':maxBlocked?'Máximo (d12)':''})),
-  note);
+   maxHint||make('small',{className:no?'criacao-motivo':'',textContent:!no?cost(next):money?'Faltam pontos':''})),
+  no&&!money&&!maxBlocked?why(lines(no)):null);
 }
 function drawAttributes(b){
  return make('div',{className:'criacao-lista'},D.attrs.map(n=>trait('attrs',n,D.attrDescriptions[n],'',()=>b.attributes.left?'custa 1':'custa 2 de complicação')));

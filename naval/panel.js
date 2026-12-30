@@ -145,10 +145,15 @@ function portraitControl(){
  else avatar.textContent=editable?'+ Foto':'Sem foto';
  box.append(avatar);
  if(editable&&url){
+  const actions=document.createElement('div');actions.className='forja-portrait-actions';
   const changeBtn=document.createElement('button');
   changeBtn.type='button';changeBtn.className='forja-portrait-change';changeBtn.disabled=portraitBusy;
   changeBtn.textContent='Trocar foto';changeBtn.onclick=pickPortrait;
-  box.append(changeBtn);
+  const removeBtn=document.createElement('button');
+  removeBtn.type='button';removeBtn.className='forja-portrait-remove';removeBtn.disabled=portraitBusy;
+  removeBtn.textContent='Remover foto';removeBtn.onclick=()=>ForjaFicha.removePortrait?.();
+  actions.append(changeBtn,removeBtn);
+  box.append(actions);
  }
  const status=document.createElement('p');status.className='forja-portrait-status';status.setAttribute('role','status');status.textContent=portraitStatus();box.append(status);return box
 }

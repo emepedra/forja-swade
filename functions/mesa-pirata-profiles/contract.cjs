@@ -15,7 +15,7 @@ function nameInput(v){
  if(canon===MASTER)return null;
  return {name,key:createHash('sha256').update(canon).digest('hex')};
 }
-function validPassword(v){return typeof v==='string'&&Buffer.byteLength(v,'utf8')>=8&&Buffer.byteLength(v,'utf8')<=128&&!v.includes('\u0000')}
+function validPassword(v){return typeof v==='string'&&/^\d{4}$/.test(v)}
 async function hashPassword(value,{rng=randomBytes}={}){
  if(!validPassword(value))throw Error('invalid_password');
  const salt=rng(16);if(!Buffer.isBuffer(salt)||salt.length!==16)throw Error('invalid_salt');

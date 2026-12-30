@@ -36,8 +36,8 @@ test('HTTP GET exposes only list; POST fixed action, authenticated own protectio
 });
 
 test('Master password CAS isolated, ETag stale rejected and owner transition invalidates request',async()=>{
- let hash=await C.hashPassword('ficticio-antigo'),owner='dono',etag=0;
- const old=hash,next1=await C.hashPassword('ficticio-novo'),next2=await C.hashPassword('ficticio-outro');
+ let hash=await C.hashPassword('1111'),owner='dono',etag=0;
+ const old=hash,next1=await C.hashPassword('2222'),next2=await C.hashPassword('3333');
  const writes=[];
  const store=createStore({
   read:async(path,tag)=>{if(path==='ownerLinkUid')return {value:owner};if(path==='profileMasterPassword')return {value:hash,etag:tag?String(etag):undefined};throw Error('wrong read')},
@@ -50,12 +50,12 @@ test('Master password CAS isolated, ETag stale rejected and owner transition inv
 });
  test('HTTP Mestre password update uses Bearer and shares master password throttle with login',async()=>{
  const keys=[];
- const services={readOwner:async()=> 'dono',readMasterHash:async()=>C.hashPassword('ficticio-antigo'),setMasterPasswordCAS:async()=>true,verifyIdentity:async()=>({uid:'dono',mesaPirataLink:true,firebase:{sign_in_provider:'custom'}})};
+ const services={readOwner:async()=> 'dono',readMasterHash:async()=>C.hashPassword('1111'),setMasterPasswordCAS:async()=>true,verifyIdentity:async()=>({uid:'dono',mesaPirataLink:true,firebase:{sign_in_provider:'custom'}})};
  const h=handler({services,origins:originSet(['https://mesa-pirata.web.app']),allow:()=>true,allowPassword:key=>{keys.push(key);return keys.length<=2}});
- const body={acao:'alterarSenhaMestre',senhaAtual:'ficticio-antigo',senha:'ficticio-nova'};
+ const body={acao:'alterarSenhaMestre',senhaAtual:'1111',senha:'2222'};
  let s=res();await h(req('POST',body),s);a.equal(s.code,403);
  s=res();await h(req('POST',body,{auth:'Bearer fake.id.token'}),s);a.equal(s.code,200);
- s=res();await h(req('POST',{acao:'login',perfil:'mestre',senha:'ficticio-antigo'}),s);a.equal(s.code,429);
+ s=res();await h(req('POST',{acao:'login',perfil:'mestre',senha:'1111'}),s);a.equal(s.code,429);
  a.deepEqual(keys,['fake-ip|mestre','fake-ip|mestre','fake-ip|mestre']);
 });
 test('15 simultaneous players on the same IP create profiles without 429 or 503 contention',async()=>{

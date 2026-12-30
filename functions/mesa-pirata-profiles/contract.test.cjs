@@ -14,13 +14,13 @@ test('name canonicalization, accents and Mestre reserved',()=>{
  a.equal(C.nameInput('  João  Silva ').key,C.nameInput('JOAO SILVA').key);a.equal(C.nameInput(' MÉSＴRE '),null);a.equal(C.nameInput('Mestre'),null);a.equal(C.nameInput(''),null);a.equal(C.nameInput('a\u202Eb'),null);
 });
 test('scrypt salted and timing-safe, no plaintext, malformed hash denied',async()=>{
- const p='senha-ficticia';const h1=await C.hashPassword(p),h2=await C.hashPassword(p);
- a.notEqual(h1,h2);a.equal(h1.includes(p),false);a.equal(await C.verifyPassword(p,h1),true);a.equal(await C.verifyPassword('senha-incorreta',h1),false);a.equal(await C.verifyPassword(p,'broken'),false);
+ const p='1234';const h1=await C.hashPassword(p),h2=await C.hashPassword(p);
+ a.notEqual(h1,h2);a.equal(h1.includes(p),false);a.equal(await C.verifyPassword(p,h1),true);a.equal(await C.verifyPassword('9999',h1),false);a.equal(await C.verifyPassword(p,'broken'),false);
 });
 test('Mestre never accessible without existing password and current UID',async()=>{
- const s=store();a.equal((await C.login({perfil:'mestre'},s)).status,401);s.setMaster(await C.hashPassword('mestre-seguro'));
- a.deepEqual(await C.login({perfil:'mestre'},s),{status:401,error:'password_required'});a.equal((await C.login({perfil:'mestre',senha:'incorreta-senha'},s)).status,401);
- a.equal((await C.login({perfil:'mestre',senha:'mestre-seguro'},s)).status,200);a.deepEqual(s.mint,[[owner,{mesaPirataLink:true}]]);
+ const s=store();a.equal((await C.login({perfil:'mestre'},s)).status,401);s.setMaster(await C.hashPassword('0000'));
+ a.deepEqual(await C.login({perfil:'mestre'},s),{status:401,error:'password_required'});a.equal((await C.login({perfil:'mestre',senha:'9999'},s)).status,401);
+ a.equal((await C.login({perfil:'mestre',senha:'0000'},s)).status,200);a.deepEqual(s.mint,[[owner,{mesaPirataLink:true}]]);
 });
 test('open player uses immutable UID on every device, own export claim stays unchanged; revoked grant denies',async()=>{
  const s=store();for(let i=0;i<2;i++)a.equal((await C.login({perfil:uid},s)).token,'fake-'+uid);
@@ -34,14 +34,14 @@ test('public create one stable profile; name duplicate and reserved names do not
  a.equal(s.mint.length,1);a.deepEqual(C.publicProfiles({...s.dir,private:{name:'hidden',passwordHash:'x',active:true}}),[{id:'mestre',name:'Mestre'},{id:r.id,name:'João'}]);
 });
 test('only own session can protect open profile; protected login requires password; changing requires previous password',async()=>{
- const s=store();a.equal((await C.protect({senha:'nova-senha'},session(other),s)).status,403);a.equal((await C.protect({senha:'nova-senha',perfil:other},session(uid),s)).status,400);
- a.equal((await C.protect({senha:'nova-senha'},session(uid),s)).status,200);a.equal((await C.login({perfil:uid},s)).error,'password_required');a.equal((await C.login({perfil:uid,senha:'incorreta'},s)).status,401);a.equal((await C.login({perfil:uid,senha:'nova-senha'},s)).status,200);
- a.equal((await C.protect({senha:'outra-senha'},session(uid),s)).status,401);
- a.equal((await C.protect({senha:'outra-senha',senhaAtual:'nova-senha'},session(uid),s)).status,200);
- a.equal((await C.login({perfil:uid,senha:'nova-senha'},s)).status,401);a.equal((await C.login({perfil:uid,senha:'outra-senha'},s)).status,200);
+ const s=store();a.equal((await C.protect({senha:'1234'},session(other),s)).status,403);a.equal((await C.protect({senha:'1234',perfil:other},session(uid),s)).status,400);
+ a.equal((await C.protect({senha:'1234'},session(uid),s)).status,200);a.equal((await C.login({perfil:uid},s)).error,'password_required');a.equal((await C.login({perfil:uid,senha:'9999'},s)).status,401);a.equal((await C.login({perfil:uid,senha:'1234'},s)).status,200);
+ a.equal((await C.protect({senha:'5678'},session(uid),s)).status,401);
+ a.equal((await C.protect({senha:'5678',senhaAtual:'1234'},session(uid),s)).status,200);
+ a.equal((await C.login({perfil:uid,senha:'1234'},s)).status,401);a.equal((await C.login({perfil:uid,senha:'5678'},s)).status,200);
 });
 test('only current master can rename/reset player; UID unchanged and no hidden fields in list',async()=>{
- const s=store();await C.protect({senha:'senha-pessoal'},session(uid),s);
+ const s=store();await C.protect({senha:'2468'},session(uid),s);
  a.equal((await C.rename({perfil:uid,nome:'Novo'},session(uid),s)).status,403);a.equal((await C.resetPassword({perfil:uid},session(uid),s)).status,403);
  a.equal((await C.rename({perfil:uid,nome:'Novo'},session(owner),s)).status,200);
  a.deepEqual(C.publicProfiles(s.dir),[{id:'mestre',name:'Mestre'},{id:uid,name:'Novo'}]);
@@ -49,15 +49,15 @@ test('only current master can rename/reset player; UID unchanged and no hidden f
 });
 
 test('Mestre password changed by current owner only, old login denied, concurrent CAS wins once',async()=>{
- const s=store();await s.setMaster(await C.hashPassword('ficticio-antigo'));
- const body={senha:'ficticio-novo',senhaAtual:'ficticio-antigo'};
+ const s=store();await s.setMaster(await C.hashPassword('1111'));
+ const body={senha:'2222',senhaAtual:'1111'};
  a.equal((await C.alterMasterPassword(body,session(uid),s)).status,403);
  a.equal((await C.alterMasterPassword(body,{...session(owner),mesaPirataLink:false},s)).status,403);
- a.equal((await C.alterMasterPassword({senha:'ficticio-novo'},session(owner),s)).status,400);
- a.equal((await C.alterMasterPassword({...body,senhaAtual:'ficticio-incorreto'},session(owner),s)).status,401);
- const result=await Promise.all([C.alterMasterPassword(body,session(owner),s),C.alterMasterPassword({...body,senha:'ficticio-outro'},session(owner),s)]);
+ a.equal((await C.alterMasterPassword({senha:'2222'},session(owner),s)).status,400);
+ a.equal((await C.alterMasterPassword({...body,senhaAtual:'9999'},session(owner),s)).status,401);
+ const result=await Promise.all([C.alterMasterPassword(body,session(owner),s),C.alterMasterPassword({...body,senha:'3333'},session(owner),s)]);
  a.equal(result.filter(x=>x.status===200).length,1);
- a.equal((await C.login({perfil:'mestre',senha:'ficticio-antigo'},s)).status,401);
- const winning=result[0].status===200?body.senha:'ficticio-outro';
+ a.equal((await C.login({perfil:'mestre',senha:'1111'},s)).status,401);
+ const winning=result[0].status===200?body.senha:'3333';
  a.equal((await C.login({perfil:'mestre',senha:winning},s)).status,200);
 });
