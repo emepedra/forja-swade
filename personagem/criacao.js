@@ -87,9 +87,19 @@ function render(){
  const on=active();$('abrirCriacao').hidden=on||S.phase==='play'||!!ForjaFicha.viewing();
  $('voltarCriacaoBar').hidden=on||S.phase!=='creation'||!!ForjaFicha.viewing();
  if(returnSpot&&returnSpot.id!==S.characterId)returnSpot=null;
- const account=$('fichaConta'),extras=$('fichaExtras'),hdrConta=$('criacaoHeaderConta');
+ const account=$('fichaConta'),extras=$('fichaExtras');
+ let hdrConta=$('criacaoHeaderConta');
+ if(!hdrConta){
+  const bar=document.querySelector('.pirata-fullscreen-toolbar');
+  if(bar){
+   hdrConta=make('div',{id:'criacaoHeaderConta',className:'criacao-header-conta',hidden:true});
+   const menu=$('toggleFiles');if(menu)menu.before(hdrConta);else bar.append(hdrConta);
+  }
+ }
  if(on!==shown){shown=on;document.body.classList.toggle('criando',on);shell.hidden=!on;moved=on}
  if(hdrConta)hdrConta.hidden=!on;
+ const topoEl=part('topo');
+ if(topoEl)topoEl.hidden=!!hdrConta;
  const contaHost=hdrConta||$('criacaoConta');
  if(account){if(on&&account.parentNode!==contaHost)contaHost.append(...[account,extras].filter(Boolean));if(!on&&account.parentNode===contaHost)document.querySelector('#sheetPanel .sheet-heading').after(...[account,extras].filter(Boolean))}
  shell.hidden=!on;if(!on)return;
