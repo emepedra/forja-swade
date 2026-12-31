@@ -114,3 +114,20 @@ D-UIKIT-20261228 • Pedra via Agy, pedido de 28/12/2026. Aprovados kit pintado 
 ## 29/12/2026 • D-F10-20261229
 
 [Auditoria visual da fase 10](fase10-fix-auditoria-visual-20261229.md) • Pedra via Agy, Codex no PC, base 06091bb. Candidato local com aceite visual pendente. Escopo, SHA256, procedimentos, falhas, reteste e limites no relatório.
+
+## Core funcional — decisões de 31/12/2026
+
+Aprovação expressa de Pedra para implementar em `mesa-pirata-core-rebuild`. A exceção visual é pontual: candidato funcional neutro, sem arte/árvore, não autoriza alterar a direção visual da futura edição final ou publicar sobre o site usado pelo grupo. Fonte: revisão dos fluxogramas low-code com Pedra, 31/12. A lista de perfis é privada.
+
+| ID | Data | Autoridade / decisão | Escopo | Estado | Fonte |
+|---|---|---|---|---|---|
+| D-CORE-01 | 31/12 | Pedra: front-end novo sem herdar interface visual antiga; preservar regras, backend e ponte. FG continua sendo engine; somente mestre precisa abri-lo. | Criação, ficha, mestre, navios, mapa | Decidida | Plano Core |
+| D-CORE-02 | 31/12 | Pedra: montagem livre em qualquer ordem; abas no PC, seções expansíveis no celular, vantagens em lista sem árvore; loja autônoma sem IA. | Criação e ficha | Decidida | Plano Core |
+| D-CORE-03 | 31/12 | Pedra: editar a qualquer momento inclusive combate, sem gastar Level Up. FG conectado e confirmação obrigatória para concluir; offline permite rascunho. | Ficha e sincronização | Decidida | Revisão low-code |
+| D-CORE-04 | 31/12 | Pedra: D-pad, medidor de altura, Planejar/Agir; trajetória em passos com 200 ms, pausa para confirmar ações. | Mapa/turno | Decidida | Plano Core |
+| D-CORE-05 | 31/12 | Pedra: jogador encerra turno; mestre pode intervir. Exploração livre fora de iniciativa, mestre pode bloquear. | Turno e exploração | Decidida | Revisão low-code |
+| D-CORE-06 | 31/12 | Pedra: tripulantes agem conforme função. Escolha livre de função vaga ou NPC oficial, nunca desalojar outro jogador; solicitação de embarque/troca depende do mestre. | Navios | Decidida | Revisão low-code |
+| D-CORE-07 | 31/12 | Pedra: nove perfis previstos, um mestre; dados privados separados do código. | Acesso | Decidida | Revisão low-code |
+| D-CORE-08 | 31/12 | Pedra: separar jornada de usuário de lógica automática, código legível/comentado para leigo e validação independente. | Arquitetura e QA | Decidida | Revisão low-code |
+
+Referência pública sem dados de participantes: [plano Core](superpowers/plans/2026-12-31-core-rebuild.md). A decisão não é evidência de funcionalidade; consulte os relatórios de capacidades e testes.
