@@ -141,6 +141,20 @@ function resolveMapImage({fgDataDir,campaignName,mapPath,maxBytes}) {
     const entry = safe(raw), ext = path.extname(entry).toLowerCase();
     const mime = types[ext], max = limit(maxBytes);
     check(mime,'unsupported-type');
+    // O FG Unity grava mapas importados da campanha como campaign/images/...
+    // Esse prefixo aponta só para esta campanha; nunca caia no catálogo global.
+    if (/^campaign\//i.test(entry)) {
+      check(mod === undefined && /^campaign\/images\/.+/i.test(entry));
+      const relative = entry.replace(/^campaign\//i,'');
+      const file = locate(root,base+relative);
+      check(file,'not-found');
+      const campaignRoot = fs.realpathSync(path.join(root,base));
+      const within = path.relative(campaignRoot,file.filePath);
+      check(within && !path.isAbsolute(within) && within !== '..' && !within.startsWith('..'+path.sep));
+      check(path.extname(file.filePath).toLowerCase() === ext);
+      check(file.size <= max,'too-large');
+      return {ok:true,...file,...meta,mime,source:'campaign'};
+    }
     const image = entry.replace(/^images\//i,'');
     for (const [source,relative] of [['campaign',base+'images/'+image],['campaign',base+entry],['global','images/'+image]]) {
       const file = locate(root,relative);

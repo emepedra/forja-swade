@@ -940,6 +940,9 @@
                   "name": {
                     ".validate": "newData.isString() && newData.val().length <= 80 && newData.val().length >= 1"
                   },
+                  "faction": {
+                    ".validate": "newData.val() === 'friend' || newData.val() === 'foe'"
+                  },
                   "wild": {
                     ".validate": "newData.isBoolean()"
                   },
