@@ -21,22 +21,24 @@ function refresh(){
   if(k===(sent[uid]||'null'))continue;const ref=base().child(uid+'/state');if(value){if(!sent[uid])ref.onDisconnect().remove().catch(()=>{});sent[uid]=k}else{delete sent[uid];ref.onDisconnect().cancel?.().catch(()=>{})}put(ref,value);
  }
 }
-const finish=(uid,id,code)=>{done[uid]={id,code};refresh()};
+const finish=(uid,id,code,sessionId)=>{done[uid]={id,code,...(sessionId?{sessionId}:{})};refresh()};
 async function asked(uid,q){
  if(!q||seen[uid]===q.id)return;seen[uid]=q.id;
  // Pedido antigo, de antes de a ponte abrir: nao rola nada atrasado.
  if(!A.valid(q)||Date.now()+skew-q.at>LATE)return;
- const link=t.links().find(l=>l.uid===uid);if(!link||!t.players()[uid]||!t.alive())return finish(uid,q.id,'perdida');
- const current=now?.sheets[link.id],inCombat=now?.scene.list.some(c=>c.sheet===link.id);if(!current)return finish(uid,q.id,'fora');
- if(!inCombat&&!A.optionalOutside(q))return finish(uid,q.id,'fora');
- if(q.kind==='t'&&!now.scene.list.some(c=>c.sheet===link.id&&c.pc&&c.turn))return finish(uid,q.id,'turno');
- if(q.kind!=='-'&&q.kind!=='d'&&!current.acts.some(a=>a.kind===q.kind&&a.item===q.item))return finish(uid,q.id,'acao');
- if(!['x','-'].includes(q.target)&&!now.scene.list.some(c=>c.id===q.target))return finish(uid,q.id,'alvo');
- try{await t.post('/acao',{sheet:link.id,id:q.id,target:q.target,kind:q.kind,item:q.item})}catch{finish(uid,q.id,'perdida')}
+ const refuse=code=>finish(uid,q.id,code,q.sessionId);
+ if(q.sessionId!==undefined&&q.sessionId!==t.coreSession?.())return;
+ const link=t.links().find(l=>l.uid===uid);if(!link||!t.players()[uid]||!t.alive())return refuse('perdida');
+ const current=now?.sheets[link.id],inCombat=now?.scene.list.some(c=>c.sheet===link.id);if(!current)return refuse('fora');
+ if(!inCombat&&!A.optionalOutside(q))return refuse('fora');
+ if(q.kind==='t'&&!now.scene.list.some(c=>c.sheet===link.id&&c.pc&&c.turn))return refuse('turno');
+ if(q.kind!=='-'&&q.kind!=='d'&&!current.acts.some(a=>a.kind===q.kind&&a.item===q.item))return refuse('acao');
+ if(!['x','-'].includes(q.target)&&!now.scene.list.some(c=>c.id===q.target))return refuse('alvo');
+ try{await t.post('/acao',{sheet:link.id,id:q.id,target:q.target,kind:q.kind,item:q.item,...(q.sessionId?{sessionId:q.sessionId}:{})})}catch{refuse('perdida')}
 }
 return {refresh, scene:()=>now?.scene,
  show(raw){text=raw;now=text?A.read(text,ForjaFichaFG.dec):null;refresh()},
- answer({id,acao,code}){const uid=t&&uidOf(id);if(uid)finish(uid,acao,code)},
+ answer({id,acao,code,sessionId}){const uid=t&&uidOf(id);if(uid&&(!sessionId||sessionId===t.coreSession?.()))finish(uid,acao,code,sessionId)},
  open(ctx){
   t=ctx;blocked=joined=false;sentScene='';sent={};done={};seen={};
   const offset=t.db.ref('.info/serverTimeOffset'),onOffset=s=>{skew=s.val()||0},add=s=>asked(s.key,s.child('ask').val());

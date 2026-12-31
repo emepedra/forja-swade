@@ -1,0 +1,23 @@
+'use strict';
+const test=require('node:test'),a=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
+const src=fs.readFileSync(path.join(__dirname,'../naval/fg/fichas.js'),'utf8');
+const id='a'.repeat(32),characterId='b'.repeat(32),sessionId='c'.repeat(32),hash='123',link='1234abcd';
+test('painel só publica ACK de retrato convergente, digest e sessão vigentes; retry idempotente',async()=>{
+ let plan={lines:[],set:{},changed:false},live=sessionId;
+ const post=[],writes=[],watches={},fields={name:'Teste',characterId};const digest=crypto.createHash('sha256').update(JSON.stringify({characterId,name:'Teste'})).digest('hex');
+ const req={id,sessionId,characterId,digest},fg={coreRequest:req,made:1};
+ const ref=(path)=>({child:k=>ref(path+'/'+k),on:(ev,f)=>{watches[path]=f},off(){},set:async val=>writes.push({path,val})});
+ const doc={getElementById(){return null},addEventListener(){},hidden:false},window={};
+ const app={window,crypto:crypto.webcrypto,TextEncoder,fetch:async()=>({json:async()=>({})}),ForjaSheet:{fromTree:x=>x},ForjaFichaFG:{createFG:()=>({plan:()=>plan}),readBase:()=>({})},document:doc,MessageChannel:class{port1={};port2={}},localStorage:{getItem:()=>null},setTimeout:()=>1,clearTimeout(){}};
+ vm.runInNewContext(src,app);
+ const ctx={db:{ref},room:'sala',uid:'mestre',stamp:123,online:()=>true,alive:()=>true,coreSession:()=>live,players:()=>({p:{}}),sheets:()=>[{id:'id-1',ficha:characterId}],links:()=>[{id:'id-1',uid:'p',link}],post:async(u,b)=>post.push([u,b]),draw(){},warn(){}};
+ await window.PonteFichas.open(ctx); const emit=(k,val)=>watches['forjaNaval/sheets/sala/p/'+k]({val:()=>val});
+ emit('fields',fields);emit('fg',fg);window.PonteFichas.photo({id:'id-1',hash,text:'x!b'});
+ const proof={sheet:'id-1',uid:'p',link,hash,...req};
+ await window.PonteFichas.confirmCore(proof);a.equal(writes.filter(w=>w.path.endsWith('sheetReceipt')).length,1);
+ await window.PonteFichas.confirmCore(proof);a.equal(writes.filter(w=>w.path.endsWith('sheetReceipt')).length,1);
+ const n=writes.length;await window.PonteFichas.confirmCore({...proof,uid:'p2'});await window.PonteFichas.confirmCore({...proof,sessionId:'d'.repeat(32)});a.equal(writes.length,n);
+ emit('fg',{...fg,coreRequest:{...req,id:'e'.repeat(32)}});plan={...plan,changed:true};await window.PonteFichas.confirmCore({...proof,id:'e'.repeat(32)});a.equal(writes.length,n);
+ plan={...plan,changed:false};emit('fields',{...fields,name:'Outra revisão'});await window.PonteFichas.confirmCore({...proof,id:'e'.repeat(32)});a.equal(writes.length,n);
+ live=null;await window.PonteFichas.confirmCore(proof);a.equal(writes.length,n);
+});

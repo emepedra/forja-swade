@@ -38,7 +38,7 @@ async function masterProfileLogin(body,setup){
  }catch{return {status:503,data:{error:'try_later'}}}
 }
 const PROFILE_ERRORS=new Set(['invalid_credentials','password_required','invalid_request','invalid_password','request_denied','try_later']);
-function createBridge({setup={},vendor=null,hold=1000,limit=8000,patience=20000,now=Date.now,fgDataDir,campaignName,profileLogin=masterProfileLogin}={}){
+function createBridge({setup={},vendor=null,hold=1000,limit=8000,patience=20000,now=Date.now,fgDataDir,campaignName,profileLogin=masterProfileLogin,enableNavalCore=false}={}){
  const campaign=setup.mode==='campaign'?require('./campanha.cjs').createCampaign(resetCampaign,now):null;
  let panelId='';
  const activePanel=id=>!!id&&id===panelId&&usable()&&Date.now()-fgAt<15000;
@@ -59,7 +59,10 @@ function createBridge({setup={},vendor=null,hold=1000,limit=8000,patience=20000,
  const tell=(type,data)=>panel?.write('event: '+type+'\ndata: '+JSON.stringify(data)+'\n\n');
  const showFG=()=>tell('fg',{sheets:sheets.map(({id,name,cur,ficha})=>({id,name,wounds:cur[0]||0,text:describe(cur),ficha}))});
  const usable=()=>(!campaign||campaign.active())&&ready&&online&&!!panel;
+ const proof=require('./verificacao.cjs').verification({sheets:()=>sheets,photos:id=>photos.get(id),binding:id=>bindings.get(id),live:usable,emit:q=>tell('core-proof',q)});
+ const navalCore=require("./navios-core.cjs").naviosCore({enabled:enableNavalCore&&!!campaign,live:usable,matches:proof.matches,binding:id=>bindings.get(id),sheets:()=>sheets,emit:tell});
  function resetCampaign(){
+  proof.reset();navalCore.reset();
   const old=panel;panel=null;panelId='';ready=online=false;fgAt=0;
   sheets=[];raw=sceneHash='';values={};create=[];tags=[];
   clearQueues();for(const map of [links,memory,npcs])map.clear();
@@ -110,15 +113,16 @@ function createBridge({setup={},vendor=null,hold=1000,limit=8000,patience=20000,
    if(o?.hash===s.hash&&confirmed(s,o.binding)&&o.sent<3){o.sent++;if(o.sent===3)tell('teimosa',{id:s.id});out.push('W~'+s.id+'~'+s.hash,...o.lines);news=true}
   }
   for(const code of create)if(!list.some(s=>s.ficha===code)){out.push('N~'+code);news=true}
-  return {out,news};
+  out.push(...proof.commands());return {out,news:news||out.some(l=>l.startsWith('K~'))};
  }
  // Modo acao: entrega um pedido por vez a cada ficha e repete ate o FG confirmar. A extensao nao executa duas vezes o mesmo.
  function actionStep(list){
   const out=[];
   for(const [id,line] of tries){
-   const s=list.find(x=>x.id===id),end=(a,code)=>{line.shift();tell('acao',{id,acao:a.id,code})};
+   const s=list.find(x=>x.id===id),end=(a,code)=>{line.shift();tell('acao',{id,acao:a.id,code,...(a.sessionId?{sessionId:a.sessionId}:{})})};
    while(line.length){const a=line[0];
     if(bindings.get(id)!==a.binding){line.shift();continue}
+    if(a.sessionId&&!proof.matches(a.sessionId)){end(a,'perdida');continue}
     if(Date.now()-a.at>patience){end(a,'perdida');continue}
     if(!s||!confirmed(s,a.binding))break; // so depois de ecoar a chave atual do FG
     if(s.acao.startsWith(a.id)){
@@ -135,14 +139,14 @@ function createBridge({setup={},vendor=null,hold=1000,limit=8000,patience=20000,
  function npcStep(){
   const out=[];for(const [id,x] of npcs){if(x.sent>=3||out.length>=15)continue;x.sent++;if(x.sent===3)tell('npcpreso',{id});out.push(x.line)}return out;
  }
- async function answer(list,epoch){
+ async function answer(list,epoch,publicSid){
   const end=Date.now()+limit;let quiet=Date.now()+hold;
   for(;;){
-   if(campaign&&campaign.current()!==epoch)return 'mesapirata4;espera';
+   if(publicSid&&!proof.matches(publicSid)||campaign&&campaign.current()!==epoch)return 'mesapirata4;espera';
    if(!usable()){await pause(Math.max(1,quiet-Date.now()));if((campaign&&campaign.current()!==epoch)||!usable())return 'mesapirata4;espera'}
-   const acts=actionStep(list),look=sceneHash&&photos.get(SCENE)?.hash!==sceneHash;
+   const navy=navalCore.commands(),acts=actionStep(list),look=sceneHash&&photos.get(SCENE)?.hash!==sceneHash;
    const r=step(list),f=r.busy?{out:[],news:false}:sheetStep(list),folk=[...npcs.values()].some(x=>x.sent<3);
-   if(acts.length||Date.now()>=end||(!r.busy&&(r.news||f.news||look||folk||Date.now()>=quiet)))return ['mesapirata4;pronto',...[...links.values()].map(l=>'L~'+l.id+'~'+l.link),...r.out,...f.out,...(look?['Q~'+SCENE]:[]),...npcStep(),...acts].join('\n');
+   if(navy.length||acts.length||Date.now()>=end||(!r.busy&&(r.news||f.news||look||folk||Date.now()>=quiet)))return ['mesapirata4;pronto',...[...links.values()].map(l=>'L~'+l.id+'~'+l.link),...r.out,...f.out,...(look?['Q~'+SCENE]:[]),...npcStep(),...acts,...navy].join('\n');
    await pause(Math.max(1,(r.busy?end:quiet)-Date.now()));
   }
  }
@@ -151,6 +155,9 @@ function createBridge({setup={},vendor=null,hold=1000,limit=8000,patience=20000,
   res.writeHead(code,{'Content-Type':type+'; charset=utf-8','Cache-Control':'no-store','X-Frame-Options':'DENY','X-Content-Type-Options':'nosniff','Cross-Origin-Resource-Policy':'same-origin'});res.end(typeof body==='string'?body:JSON.stringify(body))};
  const fromBrowser=h=>Object.keys(h).some(k=>k==='origin'||k==='referer'||k.startsWith('sec-fetch-'));
  const posts={
+  '/core-navios-read'(b){const ok=navalCore.requestSnapshot(b);if(ok)wake();return ok},
+  '/core-navios'(b){const ok=navalCore.submit(b);if(ok)wake();return ok},
+  '/core-verificar'(b){const ok=proof.submit(b);if(ok)wake();return ok},
   // Totais de cada jogador, lidos do Firebase pelo painel, na ordem de recursos.js.
   '/valores'(b){const next={},row=(v,empty)=>Array.isArray(v)&&v.length===COUNT&&v.every(x=>whole(x)||empty&&x===null);for(const [uid,p] of Object.entries(b.players||{}))if(row(p?.total,true)&&row(p?.max)&&p.max[0])next[uid]={total:p.total,max:p.max};values=next;online=b.online===true;wake();return true},
   '/vinculos'(b){
@@ -188,11 +195,11 @@ function createBridge({setup={},vendor=null,hold=1000,limit=8000,patience=20000,
    if(attempts!==undefined&&(!attempts||typeof attempts!=='object'||Array.isArray(attempts)||Object.keys(attempts).length!==ids.length||ids.some(id=>!Object.hasOwn(attempts,id)||!Number.isSafeInteger(attempts[id])||attempts[id]<=0)))return false;
    const old=new Map(npcs);npcs.clear();for(const line of b.lines){const id=line.match(NPC)[1],was=old.get(id),attempt=attempts?.[id]??was?.attempt??null;if(was&&attempt!==null&&was.attempt!=null&&attempt<was.attempt){npcs.set(id,was);continue}const retry=was&&attempt!==null&&(was.attempt===null||was.attempt===undefined||attempt>was.attempt);npcs.set(id,was?.line===line&&!retry?was:{line,sent:0,attempt})}wake();return true},
   // Pedido de um jogador no modo acao: alvo, rolagem ou os dois.
-  '/acao'(b){if(!ID.test(b.sheet)||!A.valid(b)||!usable())return false;const binding=bindings.get(b.sheet);if(!binding)return false;
+  '/acao'(b){if(!ID.test(b.sheet)||!A.valid(b)||!usable()||b.sessionId!==undefined&&!proof.matches(b.sessionId))return false;const binding=bindings.get(b.sheet);if(!binding)return false;
    const key=b.sheet+'~'+b.id,was=actionHistory.get(key),line=tries.get(b.sheet)||[];
    if(was)return was===binding; // nao reencaminha ID ja aceito, menos ainda para outro dono
    if(line.length>=6)return false;
-   actionHistory.set(key,binding);line.push({binding,id:b.id,target:b.target,kind:b.kind,item:b.item,at:Date.now(),sent:0});tries.set(b.sheet,line);wake();return true},
+   actionHistory.set(key,binding);line.push({binding,sessionId:b.sessionId,id:b.id,target:b.target,kind:b.kind,item:b.item,at:Date.now(),sent:0});tries.set(b.sheet,line);wake();return true},
   '/resultado'(b){
    for(const [key,m] of memory)if(m.flight?.token===b.token){
     const f=m.flight,seen=vector(b.seen,'-');m.flight=null;
@@ -203,7 +210,7 @@ function createBridge({setup={},vendor=null,hold=1000,limit=8000,patience=20000,
    }
    return true}
  };
- const files={'/celular.js':['celular.js','text/javascript'],'/fg-movimento-ui.js':['../fg-movimento-ui.js','text/javascript'],'/':['painel.html','text/html'],'/painel.js':['painel.js','text/javascript'],'/sync.js':['../sync.js','text/javascript'],'/room-access.js':['../room-access.js','text/javascript'],'/recursos.js':['../recursos.js','text/javascript'],'/acao.js':['../acao.js','text/javascript'],'/cena.js':['cena.js','text/javascript'],'/mestre-regras.js':['../mestre-regras.js','text/javascript'],'/npcs.js':['npcs.js','text/javascript'],'/sheet.js':['../sheet.js','text/javascript'],'/ficha-fg.js':['../../personagem/ficha-fg.js','text/javascript'],'/fichas.js':['fichas.js','text/javascript'],'/catalogo.json':['../../catalogo.json','application/json'],'/racas.json':['../../racas.json','application/json'],'/poderes.json':['../../poderes.json','application/json'],'/equipamentos.json':['../../equipamentos.json','application/json']};
+ const files={'/navios-sync-core.js':['navios-sync-core.js','text/javascript'],'/celular.js':['celular.js','text/javascript'],'/fg-movimento-ui.js':['../fg-movimento-ui.js','text/javascript'],'/':['painel.html','text/html'],'/painel.js':['painel.js','text/javascript'],'/sync.js':['../sync.js','text/javascript'],'/room-access.js':['../room-access.js','text/javascript'],'/recursos.js':['../recursos.js','text/javascript'],'/acao.js':['../acao.js','text/javascript'],'/cena.js':['cena.js','text/javascript'],'/mestre-regras.js':['../mestre-regras.js','text/javascript'],'/npcs.js':['npcs.js','text/javascript'],'/sheet.js':['../sheet.js','text/javascript'],'/ficha-fg.js':['../../personagem/ficha-fg.js','text/javascript'],'/fichas.js':['fichas.js','text/javascript'],'/catalogo.json':['../../catalogo.json','application/json'],'/racas.json':['../../racas.json','application/json'],'/poderes.json':['../../poderes.json','application/json'],'/equipamentos.json':['../../equipamentos.json','application/json']};
 
  const server=http.createServer(async(req,res)=>{try{
   const port=server.address().port,url=new URL(req.url,'http://ponte');
@@ -225,15 +232,25 @@ function createBridge({setup={},vendor=null,hold=1000,limit=8000,patience=20000,
   }
   if(url.pathname==='/fg/sync'){
    if(req.method!=='GET'||req.headers.host!=='127.0.0.1:'+port||fromBrowser(req.headers))return reply(res,403,{});
-   if(!campaign&&q.get('hello')==='1')return reply(res,200,'mesapirata4;teste','text/plain');
+   if(!campaign&&q.get('hello')==='1'){proof.reset();return reply(res,200,'mesapirata4;teste','text/plain')}
    const status=campaign?.sync(q),epoch=campaign?.current();
    if(status){
     if(status==='espera'||status==='fim')await pause(hold);
     return reply(res,200,'mesapirata4;'+status,'text/plain');
    }
    fgAt=Date.now();const before=JSON.stringify(sheets);raw=url.searchParams.get('f')||'';sheets=readSheets(raw);for(const id of (url.searchParams.get('p')||'').split(','))if(npcs.delete(id)||/^[a-f0-9]{32}$/.test(id))tell('npc',{id});const c=url.searchParams.get('c')||'';sceneHash=/^\d{1,10}$/.test(c)?c:'';if(!sceneHash&&photos.has(SCENE)){photos.delete(SCENE);tell('cena',{text:''})}
-   if(JSON.stringify(sheets)!==before)showFG();tell('vivo',{});
-   const text=await answer(sheets,epoch);if(campaign&&campaign.current()!==epoch)return reply(res,200,'mesapirata4;espera','text/plain');fgAt=Date.now();return reply(res,200,text,'text/plain');
+   if(JSON.stringify(sheets)!==before)showFG();const publicSid=proof.beat();tell('vivo',{sessionId:publicSid,observedAt:fgAt});navalCore.beat(publicSid,q.get('nv'));navalCore.ack(q.get('na'));
+   const text=await answer(sheets,epoch,publicSid);if(campaign&&campaign.current()!==epoch)return reply(res,200,'mesapirata4;espera','text/plain');fgAt=Date.now();return reply(res,200,text,'text/plain');
+  }
+  if(url.pathname==='/fg/navios-core'){
+   if(!enableNavalCore||!campaign||req.method!=='GET'||req.headers.host!=='127.0.0.1:'+port||fromBrowser(req.headers)||!campaign.matches(q.get('sid'))||!campaign.active())return reply(res,403,{});
+   navalCore.part({id:q.get('i'),nonce:q.get('k'),index:Number(q.get('p')),total:Number(q.get('t')),data:q.get('d')});
+   return reply(res,200,'mesapirata4;recebido','text/plain');
+  }
+  if(url.pathname==='/fg/prova'){
+   if(req.method!=='GET'||req.headers.host!=='127.0.0.1:'+port||fromBrowser(req.headers)||(campaign&&(!campaign.matches(q.get('sid'))||!campaign.active())))return reply(res,403,{});
+   proof.part({sheet:q.get('i'),nonce:q.get('k'),hash:q.get('h'),index:Number(q.get('p')),total:Number(q.get('t')),data:q.get('d')});
+   return reply(res,200,'mesapirata4;recebido','text/plain');
   }
   // Um pedaco do retrato de uma ficha.
   if(url.pathname==='/fg/ficha'){
@@ -283,7 +300,7 @@ function createBridge({setup={},vendor=null,hold=1000,limit=8000,patience=20000,
   if(url.pathname==='/eventos'){
    if(campaign&&!campaign.open(q.get('once')))return reply(res,403,{});
    // Um painel por vez. O que estava em voo volta a ser perguntado pelo FG.
-   panel?.end('event: trocado\ndata: {}\n\n');panel=res;panelId=require("node:crypto").randomUUID();ready=false;online=false;for(const m of memory.values())m.flight=null;
+   proof.reset();navalCore.reset();panel?.end('event: trocado\ndata: {}\n\n');panel=res;panelId=require("node:crypto").randomUUID();ready=false;online=false;for(const m of memory.values())m.flight=null;
    res.writeHead(200,{'Content-Type':'text/event-stream','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});res.write(': ok\n\n');showFG();clearQueues();npcs.clear();create=[];tags=[];
    req.on('close',()=>{if(panel===res){if(campaign)return campaign.clear();panel=null;online=false;ready=false;clearQueues();for(const m of memory.values())m.flight=null;wake()}});return;
   }
@@ -305,11 +322,12 @@ function createBridge({setup={},vendor=null,hold=1000,limit=8000,patience=20000,
 function load(args){
  const get=k=>args.find(a=>a.startsWith('--'+k+'='))?.slice(k.length+3);
  const web=get('web')||path.join(__dirname,'..','..','firebase-public','naval'),file=get('sala'),campaign=args.includes('--campanha');
+ if(args.includes('--navios-core')&&!campaign)throw Error('O modo --navios-core exige campanha emparelhada.');
  if(campaign&&args.some(a=>a==='--sala'||a.startsWith('--sala=')))throw Error('Use --campanha ou --sala, nunca os dois.');
  if(!campaign&&!file)throw Error('Indique o arquivo da sala de teste: --sala=caminho; ou use --campanha para a Mesa Pirata publicada.');
  const room=campaign?undefined:fs.readFileSync(file,'utf8').trim();if(!campaign&&!ROOM.test(room))throw Error('O arquivo da sala não tem um código válido.');
  const text=fs.readFileSync(path.join(web,'firebase-config.js'),'utf8'),{config,accessEndpoint}=JSON.parse(text.slice(text.indexOf('{'),text.lastIndexOf('}')+1));
- return {fgDataDir:process.env.MP_MAP_DATA,campaignName:process.env.MP_MAP_CAMPAIGN,setup:{config,mode:campaign?'campaign':'test',...(room?{room}:{}),accessEndpoint},vendor:path.join(web,'vendor')};
+ return {enableNavalCore:campaign&&args.includes('--navios-core'),fgDataDir:process.env.MP_MAP_DATA,campaignName:process.env.MP_MAP_CAMPAIGN,setup:{config,mode:campaign?'campaign':'test',...(room?{room}:{}),accessEndpoint},vendor:path.join(web,'vendor')};
 }
 module.exports={createBridge,readSheets,load,PORT};
 if(require.main===module){try{

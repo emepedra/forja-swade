@@ -3,9 +3,366 @@
     ".read": false,
     ".write": false,
     "forjaNaval": {
+      "coreNaval": {
+        "$room": {
+          ".read": "(auth != null && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataLink === true && auth.uid === root.child('forjaNaval/ownerLinkUid').val()) && $room.matches(/^[a-f0-9]{32}$/) && $room === root.child('forjaNaval/campaignRoom').val() && root.child('forjaNaval/rooms').child($room).child('ship').exists()",
+          "master": {
+            ".write": "(auth != null && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataLink === true && auth.uid === root.child('forjaNaval/ownerLinkUid').val()) && $room.matches(/^[a-f0-9]{32}$/) && $room === root.child('forjaNaval/campaignRoom').val() && root.child('forjaNaval/rooms').child($room).child('ship').exists()",
+            ".validate": "newData.hasChildren([\"sessionId\", \"revision\", \"at\", \"configured\"]) && newData.child('sessionId').val() === root.child('forjaNaval/rooms').child($room).child('bridge').child('sessionId').val() && root.child('forjaNaval/rooms').child($room).child('bridge').child('at').val() >= now - 15000",
+            "sessionId": {
+              ".validate": "newData.isString() && newData.val().matches(/^[a-f0-9]{32}$/)"
+            },
+            "revision": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 2147483646 && newData.val() % 1 === 0"
+            },
+            "at": {
+              ".validate": "newData.isNumber() && newData.val() <= now + 500 && newData.val() >= now - 15000"
+            },
+            "configured": {
+              ".validate": "newData.val() === true"
+            },
+            "ships": {
+              "$i": {
+                ".validate": "$i.matches(/^[0-9]{1,3}$/) && (newData.hasChildren([\"id\", \"name\"]))",
+                "id": {
+                  ".validate": "newData.isString() && newData.val().matches(/^[a-zA-Z0-9_-]{1,96}$/)"
+                },
+                "name": {
+                  ".validate": "newData.isString() && newData.val().length <= 80"
+                },
+                "roles": {
+                  "$i": {
+                    ".validate": "$i.matches(/^[0-9]{1,3}$/) && (newData.hasChildren([\"id\", \"name\"]))",
+                    "id": {
+                      ".validate": "newData.isString() && newData.val().matches(/^[a-zA-Z0-9_-]{1,96}$/)"
+                    },
+                    "name": {
+                      ".validate": "newData.isString() && newData.val().length <= 96"
+                    },
+                    "occupant": {
+                      ".validate": "newData.hasChildren([\"kind\", \"id\", \"name\"])",
+                      "kind": {
+                        ".validate": "newData.val() === 'player' || newData.val() === 'npc'"
+                      },
+                      "id": {
+                        ".validate": "newData.isString() && newData.val().matches(/^[a-zA-Z0-9_-]{1,96}$/)"
+                      },
+                      "name": {
+                        ".validate": "newData.isString() && newData.val().length <= 80"
+                      },
+                      "$other": {
+                        ".validate": false
+                      }
+                    },
+                    "$other": {
+                      ".validate": false
+                    }
+                  }
+                },
+                "$other": {
+                  ".validate": false
+                }
+              }
+            },
+            "requests": {
+              "$i": {
+                ".validate": "$i.matches(/^[0-9]{1,3}$/) && (newData.hasChildren([\"id\", \"shipId\", \"status\", \"profileId\"]))",
+                "id": {
+                  ".validate": "newData.isString() && newData.val().matches(/^[a-f0-9]{32}$/)"
+                },
+                "shipId": {
+                  ".validate": "newData.isString() && newData.val().matches(/^[a-zA-Z0-9_-]{1,96}$/)"
+                },
+                "fromShipId": {
+                  ".validate": "newData.isString() && newData.val().matches(/^[a-zA-Z0-9_-]{1,96}$/)"
+                },
+                "status": {
+                  ".validate": "newData.val() === 'pending'"
+                },
+                "profileId": {
+                  ".validate": "newData.isString() && newData.val().matches(/^mp-link-[a-f0-9]{32}$/)"
+                },
+                "$other": {
+                  ".validate": false
+                }
+              }
+            },
+            "memberships": {
+              "$i": {
+                ".validate": "$i.matches(/^[0-9]{1,3}$/) && (newData.hasChildren([\"profileId\", \"shipId\"]))",
+                "profileId": {
+                  ".validate": "newData.isString() && newData.val().matches(/^mp-link-[a-f0-9]{32}$/)"
+                },
+                "shipId": {
+                  ".validate": "newData.isString() && newData.val().matches(/^[a-zA-Z0-9_-]{1,96}$/)"
+                },
+                "$other": {
+                  ".validate": false
+                }
+              }
+            },
+            "$other": {
+              ".validate": false
+            }
+          },
+          "players": {
+            ".write": "(auth != null && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataLink === true && auth.uid === root.child('forjaNaval/ownerLinkUid').val()) && $room.matches(/^[a-f0-9]{32}$/) && $room === root.child('forjaNaval/campaignRoom').val() && root.child('forjaNaval/rooms').child($room).child('ship').exists()",
+            "$uid": {
+              ".read": "(auth != null && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataLink === true && auth.uid === $uid && root.child('forjaNaval/access').child(auth.uid).child('role').val() === 'player') && $room.matches(/^[a-f0-9]{32}$/) && $room === root.child('forjaNaval/campaignRoom').val() && root.child('forjaNaval/rooms').child($room).child('ship').exists()",
+              ".validate": "newData.hasChildren([\"sessionId\", \"revision\", \"at\", \"configured\"]) && newData.child('sessionId').val() === root.child('forjaNaval/rooms').child($room).child('bridge').child('sessionId').val() && root.child('forjaNaval/rooms').child($room).child('bridge').child('at').val() >= now - 15000",
+              "sessionId": {
+                ".validate": "newData.isString() && newData.val().matches(/^[a-f0-9]{32}$/)"
+              },
+              "revision": {
+                ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 2147483646 && newData.val() % 1 === 0"
+              },
+              "at": {
+                ".validate": "newData.isNumber() && newData.val() <= now + 500 && newData.val() >= now - 15000"
+              },
+              "configured": {
+                ".validate": "newData.val() === true"
+              },
+              "ships": {
+                "$i": {
+                  ".validate": "$i.matches(/^[0-9]{1,3}$/) && (newData.hasChildren([\"id\", \"name\"]))",
+                  "id": {
+                    ".validate": "newData.isString() && newData.val().matches(/^[a-zA-Z0-9_-]{1,96}$/)"
+                  },
+                  "name": {
+                    ".validate": "newData.isString() && newData.val().length <= 80"
+                  },
+                  "roles": {
+                    "$i": {
+                      ".validate": "$i.matches(/^[0-9]{1,3}$/) && (newData.hasChildren([\"id\", \"name\"]))",
+                      "id": {
+                        ".validate": "newData.isString() && newData.val().matches(/^[a-zA-Z0-9_-]{1,96}$/)"
+                      },
+                      "name": {
+                        ".validate": "newData.isString() && newData.val().length <= 96"
+                      },
+                      "occupant": {
+                        ".validate": "newData.hasChildren([\"kind\", \"id\", \"name\"])",
+                        "kind": {
+                          ".validate": "newData.val() === 'player' || newData.val() === 'npc'"
+                        },
+                        "id": {
+                          ".validate": "newData.isString() && newData.val().matches(/^[a-zA-Z0-9_-]{1,96}$/)"
+                        },
+                        "name": {
+                          ".validate": "newData.isString() && newData.val().length <= 80"
+                        },
+                        "$other": {
+                          ".validate": false
+                        }
+                      },
+                      "$other": {
+                        ".validate": false
+                      }
+                    }
+                  },
+                  "$other": {
+                    ".validate": false
+                  }
+                }
+              },
+              "requests": {
+                "$i": {
+                  ".validate": "$i.matches(/^[0-9]{1,3}$/) && (newData.hasChildren([\"id\", \"shipId\", \"status\"]))",
+                  "id": {
+                    ".validate": "newData.isString() && newData.val().matches(/^[a-f0-9]{32}$/)"
+                  },
+                  "shipId": {
+                    ".validate": "newData.isString() && newData.val().matches(/^[a-zA-Z0-9_-]{1,96}$/)"
+                  },
+                  "fromShipId": {
+                    ".validate": "newData.isString() && newData.val().matches(/^[a-zA-Z0-9_-]{1,96}$/)"
+                  },
+                  "status": {
+                    ".validate": "newData.val() === 'pending'"
+                  },
+                  "$other": {
+                    ".validate": false
+                  }
+                }
+              },
+              "shipId": {
+                ".validate": "newData.isString() && newData.val().matches(/^[a-zA-Z0-9_-]{1,96}$/)"
+              },
+              "$other": {
+                ".validate": false
+              }
+            }
+          },
+          "asks": {
+            "$uid": {
+              ".read": "(auth != null && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataLink === true && auth.uid === $uid && root.child('forjaNaval/access').child(auth.uid).child('role').val() === 'player') && $room.matches(/^[a-f0-9]{32}$/) && $room === root.child('forjaNaval/campaignRoom').val() && root.child('forjaNaval/rooms').child($room).child('ship').exists()",
+              ".write": "(auth != null && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataLink === true && auth.uid === $uid && root.child('forjaNaval/access').child(auth.uid).child('role').val() === 'player') && $room.matches(/^[a-f0-9]{32}$/) && $room === root.child('forjaNaval/campaignRoom').val() && root.child('forjaNaval/rooms').child($room).child('ship').exists()",
+              ".validate": "newData.hasChildren([\"id\", \"kind\", \"sessionId\", \"revision\", \"at\", \"shipId\"]) && newData.child('sessionId').val() === root.child('forjaNaval/rooms').child($room).child('bridge').child('sessionId').val() && root.child('forjaNaval/rooms').child($room).child('bridge').child('at').val() >= now - 15000 && root.child('forjaNaval/coreNaval').child($room).child('master').child('sessionId').val() === newData.child('sessionId').val() && root.child('forjaNaval/coreNaval').child($room).child('master').child('at').val() >= now - 15000 && root.child('forjaNaval/coreNaval').child($room).child('master').child('revision').val() === newData.child('revision').val() && (newData.child('kind').val() === 'selectRole') === newData.child('roleId').exists()",
+              "sessionId": {
+                ".validate": "newData.isString() && newData.val().matches(/^[a-f0-9]{32}$/)"
+              },
+              "revision": {
+                ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 2147483646 && newData.val() % 1 === 0"
+              },
+              "at": {
+                ".validate": "newData.isNumber() && newData.val() <= now + 500 && newData.val() >= now - 15000"
+              },
+              "id": {
+                ".validate": "newData.isString() && newData.val().matches(/^[a-f0-9]{32}$/)"
+              },
+              "kind": {
+                ".validate": "newData.val() === 'requestShip' || newData.val() === 'selectRole'"
+              },
+              "shipId": {
+                ".validate": "newData.isString() && newData.val().matches(/^[a-zA-Z0-9_-]{1,96}$/)"
+              },
+              "roleId": {
+                ".validate": "newData.isString() && newData.val().matches(/^[a-zA-Z0-9_-]{1,96}$/)"
+              },
+              "$other": {
+                ".validate": false
+              }
+            }
+          },
+          "masterAsk": {
+            ".write": "(auth != null && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataLink === true && auth.uid === root.child('forjaNaval/ownerLinkUid').val()) && $room.matches(/^[a-f0-9]{32}$/) && $room === root.child('forjaNaval/campaignRoom').val() && root.child('forjaNaval/rooms').child($room).child('ship').exists()",
+            ".validate": "newData.hasChildren([\"id\", \"kind\", \"sessionId\", \"revision\", \"at\", \"requestId\", \"approve\"]) && newData.child('sessionId').val() === root.child('forjaNaval/rooms').child($room).child('bridge').child('sessionId').val() && root.child('forjaNaval/rooms').child($room).child('bridge').child('at').val() >= now - 15000 && root.child('forjaNaval/coreNaval').child($room).child('master').child('sessionId').val() === newData.child('sessionId').val() && root.child('forjaNaval/coreNaval').child($room).child('master').child('at').val() >= now - 15000 && root.child('forjaNaval/coreNaval').child($room).child('master').child('revision').val() === newData.child('revision').val()",
+            "sessionId": {
+              ".validate": "newData.isString() && newData.val().matches(/^[a-f0-9]{32}$/)"
+            },
+            "revision": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 2147483646 && newData.val() % 1 === 0"
+            },
+            "at": {
+              ".validate": "newData.isNumber() && newData.val() <= now + 500 && newData.val() >= now - 15000"
+            },
+            "id": {
+              ".validate": "newData.isString() && newData.val().matches(/^[a-f0-9]{32}$/)"
+            },
+            "kind": {
+              ".validate": "newData.val() === 'decideShipRequest'"
+            },
+            "requestId": {
+              ".validate": "newData.isString() && newData.val().matches(/^[a-f0-9]{32}$/)"
+            },
+            "approve": {
+              ".validate": "newData.isBoolean()"
+            },
+            "$other": {
+              ".validate": false
+            }
+          },
+          "receipt": {
+            ".validate": false
+          },
+          "receipts": {
+            "$uid": {
+              ".read": "(auth != null && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataLink === true && auth.uid === $uid && root.child('forjaNaval/access').child(auth.uid).child('role').val() === 'player') && $room.matches(/^[a-f0-9]{32}$/) && $room === root.child('forjaNaval/campaignRoom').val() && root.child('forjaNaval/rooms').child($room).child('ship').exists()",
+              ".write": "(auth != null && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataLink === true && auth.uid === root.child('forjaNaval/ownerLinkUid').val()) && $room.matches(/^[a-f0-9]{32}$/) && $room === root.child('forjaNaval/campaignRoom').val() && root.child('forjaNaval/rooms').child($room).child('ship').exists()",
+              ".validate": "newData.hasChildren([\"id\", \"sessionId\", \"revision\", \"at\", \"ok\", \"code\"]) && newData.child('sessionId').val() === root.child('forjaNaval/rooms').child($room).child('bridge').child('sessionId').val() && root.child('forjaNaval/rooms').child($room).child('bridge').child('at').val() >= now - 15000 && root.child('forjaNaval/coreNaval').child($room).child('asks').child($uid).child('id').val() === newData.child('id').val() && root.child('forjaNaval/coreNaval').child($room).child('asks').child($uid).child('sessionId').val() === newData.child('sessionId').val() && (newData.child('ok').val() !== true || (newData.child('code').val() === 'ok' && root.child('forjaNaval/coreNaval').child($room).child('master').child('revision').val() >= newData.child('revision').val()))",
+              "sessionId": {
+                ".validate": "newData.isString() && newData.val().matches(/^[a-f0-9]{32}$/)"
+              },
+              "revision": {
+                ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 2147483646 && newData.val() % 1 === 0"
+              },
+              "at": {
+                ".validate": "newData.isNumber() && newData.val() <= now + 500 && newData.val() >= now - 15000"
+              },
+              "id": {
+                ".validate": "newData.isString() && newData.val().matches(/^[a-f0-9]{32}$/)"
+              },
+              "ok": {
+                ".validate": "newData.isBoolean()"
+              },
+              "code": {
+                ".validate": "newData.isString() && newData.val().matches(/^[a-z_]{1,30}$/)"
+              },
+              "replayed": {
+                ".validate": "newData.isBoolean()"
+              },
+              "$other": {
+                ".validate": false
+              }
+            }
+          },
+          "masterReceipt": {
+            ".write": "(auth != null && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataLink === true && auth.uid === root.child('forjaNaval/ownerLinkUid').val()) && $room.matches(/^[a-f0-9]{32}$/) && $room === root.child('forjaNaval/campaignRoom').val() && root.child('forjaNaval/rooms').child($room).child('ship').exists()",
+            ".validate": "newData.hasChildren([\"id\", \"sessionId\", \"revision\", \"at\", \"ok\", \"code\"]) && newData.child('sessionId').val() === root.child('forjaNaval/rooms').child($room).child('bridge').child('sessionId').val() && root.child('forjaNaval/rooms').child($room).child('bridge').child('at').val() >= now - 15000 && root.child('forjaNaval/coreNaval').child($room).child('masterAsk').child('id').val() === newData.child('id').val() && root.child('forjaNaval/coreNaval').child($room).child('masterAsk').child('sessionId').val() === newData.child('sessionId').val() && (newData.child('ok').val() !== true || (newData.child('code').val() === 'ok' && root.child('forjaNaval/coreNaval').child($room).child('master').child('revision').val() >= newData.child('revision').val()))",
+            "sessionId": {
+              ".validate": "newData.isString() && newData.val().matches(/^[a-f0-9]{32}$/)"
+            },
+            "revision": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 2147483646 && newData.val() % 1 === 0"
+            },
+            "at": {
+              ".validate": "newData.isNumber() && newData.val() <= now + 500 && newData.val() >= now - 15000"
+            },
+            "id": {
+              ".validate": "newData.isString() && newData.val().matches(/^[a-f0-9]{32}$/)"
+            },
+            "ok": {
+              ".validate": "newData.isBoolean()"
+            },
+            "code": {
+              ".validate": "newData.isString() && newData.val().matches(/^[a-z_]{1,30}$/)"
+            },
+            "replayed": {
+              ".validate": "newData.isBoolean()"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        }
+      },
+      "coreDrafts": {
+        "$room": {
+          ".read": "(auth != null && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataLink === true && (auth.uid === root.child('forjaNaval/ownerLinkUid').val() || root.child('forjaNaval/access').child(auth.uid).child('role').val() === 'manager')) && $room.matches(/^[a-f0-9]{32}$/) && $room === root.child('forjaNaval/campaignRoom').val() && root.child('forjaNaval/rooms').child($room).child('ship').exists()",
+          "$uid": {
+            ".read": "(auth != null && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataLink === true && auth.uid === $uid && root.child('forjaNaval/access').child(auth.uid).child('role').val() === 'player') && $room.matches(/^[a-f0-9]{32}$/) && $room === root.child('forjaNaval/campaignRoom').val() && root.child('forjaNaval/rooms').child($room).child('ship').exists()",
+            ".write": "(auth != null && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataLink === true && auth.uid === $uid && root.child('forjaNaval/access').child(auth.uid).child('role').val() === 'player') && $room.matches(/^[a-f0-9]{32}$/) && $room === root.child('forjaNaval/campaignRoom').val() && root.child('forjaNaval/rooms').child($room).child('ship').exists()",
+            ".validate": "$uid.matches(/^mp-link-[a-f0-9]{32}$/) && newData.hasChildren(['sheetJson','at']) && newData.child('baseCharacterId').exists() === newData.child('baseRevision').exists()",
+            "revision": {
+              ".validate": "newData.isString() && newData.val().matches(/^[a-f0-9]{32}$/)"
+            },
+            "sheetJson": {
+              ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 200000"
+            },
+            "baseCharacterId": {
+              ".validate": "newData.isString() && newData.val().matches(/^[a-f0-9]{32}$/)"
+            },
+            "baseRevision": {
+              ".validate": "newData.isString() && newData.val().matches(/^[a-f0-9]{64}$/)"
+            },
+            "at": {
+              ".validate": "newData.isNumber() && newData.val() <= now + 500 && newData.val() >= now - 30000"
+            },
+            "portrait": {
+              ".validate": "newData.isString() && newData.val().beginsWith('forjaNavalCore/' + $room + '/' + $uid + '/') && newData.val().matches(/^forjaNavalCore\\/[a-f0-9]{32}\\/mp-link-[a-f0-9]{32}\\/[a-f0-9]{32}[.]jpg$/)"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        }
+      },
       "rooms": {
         "$room": {
           ".read": "(((auth != null && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataLink === true && (auth.uid === root.child('forjaNaval/ownerLinkUid').val())) || (auth != null && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataLink === true && root.child('forjaNaval/access').child(auth.uid).child('role').val() === 'manager')) || (auth != null && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataLink === true && root.child('forjaNaval/access').child(auth.uid).child('role').val() === 'player')) && $room.matches(/^[a-f0-9]{32}$/)",
+          "bridge": {
+            ".write": "((auth != null && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataLink === true && (auth.uid === root.child('forjaNaval/ownerLinkUid').val())) || (auth != null && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataLink === true && root.child('forjaNaval/access').child(auth.uid).child('role').val() === 'manager')) && $room.matches(/^[a-f0-9]{32}$/) && root.child('forjaNaval/rooms').child($room).child('ship').exists()",
+            ".validate": "newData.hasChildren(['at','sessionId'])",
+            "sessionId": {
+              ".validate": "newData.isString() && newData.val().matches(/^[a-f0-9]{32}$/)"
+            },
+            "at": {
+              ".validate": "newData.isNumber() && newData.val() >= now - 6000 && newData.val() <= now + 500"
+            },
+            "$other": {
+              ".validate": false
+            }
+          },
           "ship": {
             ".write": "(((auth != null && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataLink === true && (auth.uid === root.child('forjaNaval/ownerLinkUid').val())) || (auth != null && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataLink === true && root.child('forjaNaval/access').child(auth.uid).child('role').val() === 'manager')) || (auth != null && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataLink === true && root.child('forjaNaval/access').child(auth.uid).child('role').val() === 'player')) && $room.matches(/^[a-f0-9]{32}$/) && newData.exists()",
             ".validate": "newData.hasChildren(['schema','type','name','description','portrait','commonCrew','minOperational','baseValue','emOverride','wounds','cp','morale','ignoredWounds','cannon','economyMode','manualWealth','repairNotes','repairType'])",
@@ -305,7 +662,7 @@
           "$uid": {
             ".read": "(((auth != null && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataLink === true && (auth.uid === root.child('forjaNaval/ownerLinkUid').val())) || (auth != null && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataLink === true && root.child('forjaNaval/access').child(auth.uid).child('role').val() === 'manager')) || (auth != null && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataLink === true && root.child('forjaNaval/access').child(auth.uid).child('role').val() === 'player')) && auth.uid === $uid && $room.matches(/^[a-f0-9]{32}$/)",
             ".write": "(((((auth != null && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataLink === true && (auth.uid === root.child('forjaNaval/ownerLinkUid').val())) || (auth != null && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataLink === true && root.child('forjaNaval/access').child(auth.uid).child('role').val() === 'manager')) || (auth != null && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataLink === true && root.child('forjaNaval/access').child(auth.uid).child('role').val() === 'player')) && auth.uid === $uid) || (((auth != null && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataLink === true && (auth.uid === root.child('forjaNaval/ownerLinkUid').val())) || (auth != null && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataLink === true && root.child('forjaNaval/access').child(auth.uid).child('role').val() === 'manager')) && data.exists())) && $room.matches(/^[a-f0-9]{32}$/) && root.child('forjaNaval').child('rooms').child($room).child('ship').exists() && (newData.exists() || data.exists())",
-            ".validate": "newData.hasChildren(['fields','meta'])",
+            ".validate": "newData.hasChildren(['fields','meta']) && ((!data.child('fg/coreRequest').exists() && !newData.child('fg/coreRequest').exists()) || newData.child('fields/advances').val() === data.child('fields/advances').val() || (!data.child('fields/advances').exists() && newData.child('fields/advances').val() === 0) || (data.child('fg/coreRequest/id').isString() && newData.child('fg/coreRequest/id').val() !== data.child('fg/coreRequest/id').val() && newData.child('fields/phase').val() === 'play' && data.child('fields/phase').val() === 'play' && newData.child('fields/characterId').val() === data.child('fields/characterId').val() && newData.child('fields/progressRevision').val() === newData.child('fg/coreRequest/id').val() && newData.child('fields/advances').isNumber() && newData.child('fields/advances').val() % 1 === 0 && newData.child('fields/advances').val() > 0 && ((data.child('fields/advances').isNumber() && newData.child('fields/advances').val() === data.child('fields/advances').val() + 1) || (!data.child('fields/advances').exists() && newData.child('fields/advances').val() === 1)) && ((root.child('forjaNaval/rooms').child($room).child('unlocks/partyLevel').isNumber() && newData.child('fields/advances').val() <= root.child('forjaNaval/rooms').child($room).child('unlocks/partyLevel').val()) || (!root.child('forjaNaval/rooms').child($room).child('unlocks/partyLevel').exists() && root.child('forjaNaval/rooms').child($room).child('unlocks/levelUp').val() === true)) && newData.child('fields/advanceLog').child('' + newData.child('fields/advances').val()).isString() && root.child('forjaNaval/actions').child($room).child($uid).child('sheetReceipt').child('id').val() === data.child('fg/coreRequest/id').val() && root.child('forjaNaval/actions').child($room).child($uid).child('sheetReceipt').child('sessionId').val() === data.child('fg/coreRequest/sessionId').val() && root.child('forjaNaval/actions').child($room).child($uid).child('sheetReceipt').child('digest').val() === data.child('fg/coreRequest/digest').val() && root.child('forjaNaval/actions').child($room).child($uid).child('sheetReceipt').child('characterId').val() === data.child('fg/coreRequest/characterId').val()))",
             "fields": {
               ".validate": "newData.hasChildren(['characterId','name','attrs','skills']) && newData.child('characterId').val().matches(/^[a-f0-9]{32}$/)",
               "$group": {
@@ -363,6 +720,24 @@
               ".validate": false
             },
             "fg": {
+              "coreRequest": {
+                ".validate": "newData.hasChildren(['id','sessionId','characterId','digest']) && newData.child('characterId').val() === newData.parent().parent().child('fields/characterId').val() && (root.child('forjaNaval/rooms').child($room).child('bridge').child('at').val() >= now - 15000 && root.child('forjaNaval/rooms').child($room).child('bridge').child('sessionId').val() === newData.child('sessionId').val() || (newData.child('id').val() === data.child('id').val() && newData.child('sessionId').val() === data.child('sessionId').val() && newData.child('characterId').val() === data.child('characterId').val() && newData.child('digest').val() === data.child('digest').val()))",
+                "$other": {
+                  ".validate": false
+                },
+                "id": {
+                  ".validate": "newData.isString() && newData.val().matches(/^[a-f0-9]{32}$/)"
+                },
+                "sessionId": {
+                  ".validate": "newData.isString() && newData.val().matches(/^[a-f0-9]{32}$/)"
+                },
+                "characterId": {
+                  ".validate": "newData.isString() && newData.val().matches(/^[a-f0-9]{32}$/)"
+                },
+                "digest": {
+                  ".validate": "newData.isString() && newData.val().matches(/^[a-f0-9]{64}$/)"
+                }
+              },
               "asked": {
                 ".validate": "newData.isNumber() && newData.val() <= now"
               },
@@ -376,7 +751,7 @@
                 ".validate": "(newData.isNumber() && newData.val() <= now) && ((newData.val() === data.val()) || ((auth != null && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataLink === true && (auth.uid === root.child('forjaNaval/ownerLinkUid').val())) || (auth != null && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataLink === true && root.child('forjaNaval/access').child(auth.uid).child('role').val() === 'manager')) && $room.matches(/^[a-f0-9]{32}$/))"
               },
               "requestedCharacterId": {
-                ".validate": "newData.isString() && newData.val().matches(/^[a-f0-9]{32}$/) && newData.val() === root.child('forjaNaval/sheets').child($room).child($uid).child('fields/characterId').val()"
+                ".validate": "newData.isString() && newData.val().matches(/^[a-f0-9]{32}$/) && newData.val() === newData.parent().parent().child('fields/characterId').val()"
               },
               "error": {
                 ".validate": "(newData.isString() && newData.val() === 'identidade') && ((newData.val() === data.val()) || ((auth != null && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataLink === true && (auth.uid === root.child('forjaNaval/ownerLinkUid').val())) || (auth != null && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataLink === true && root.child('forjaNaval/access').child(auth.uid).child('role').val() === 'manager')) && $room.matches(/^[a-f0-9]{32}$/))"
@@ -390,6 +765,28 @@
           ".read": "((auth != null && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataLink === true && (auth.uid === root.child('forjaNaval/ownerLinkUid').val())) || (auth != null && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataLink === true && root.child('forjaNaval/access').child(auth.uid).child('role').val() === 'manager')) && $room.matches(/^[a-f0-9]{32}$/)",
           "$uid": {
             ".read": "(((auth != null && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataLink === true && (auth.uid === root.child('forjaNaval/ownerLinkUid').val())) || (auth != null && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataLink === true && root.child('forjaNaval/access').child(auth.uid).child('role').val() === 'manager')) || (auth != null && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataLink === true && root.child('forjaNaval/access').child(auth.uid).child('role').val() === 'player')) && auth.uid === $uid && $room.matches(/^[a-f0-9]{32}$/)",
+            "sheetReceipt": {
+              ".write": "((auth != null && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataLink === true && (auth.uid === root.child('forjaNaval/ownerLinkUid').val())) || (auth != null && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataLink === true && root.child('forjaNaval/access').child(auth.uid).child('role').val() === 'manager')) && $room.matches(/^[a-f0-9]{32}$/) && root.child('forjaNaval/sheets').child($room).child($uid).child('meta/active').val() === true",
+              ".validate": "newData.hasChildren(['id','sessionId','characterId','digest','at']) && root.child('forjaNaval/rooms').child($room).child('bridge').child('at').val() >= now - 15000 && root.child('forjaNaval/rooms').child($room).child('bridge').child('sessionId').val() === newData.child('sessionId').val() && newData.child('id').val() === root.child('forjaNaval/sheets').child($room).child($uid).child('fg/coreRequest').child('id').val() && newData.child('sessionId').val() === root.child('forjaNaval/sheets').child($room).child($uid).child('fg/coreRequest').child('sessionId').val() && newData.child('characterId').val() === root.child('forjaNaval/sheets').child($room).child($uid).child('fg/coreRequest').child('characterId').val() && newData.child('digest').val() === root.child('forjaNaval/sheets').child($room).child($uid).child('fg/coreRequest').child('digest').val()",
+              "$other": {
+                ".validate": false
+              },
+              "id": {
+                ".validate": "newData.isString() && newData.val().matches(/^[a-f0-9]{32}$/)"
+              },
+              "sessionId": {
+                ".validate": "newData.isString() && newData.val().matches(/^[a-f0-9]{32}$/)"
+              },
+              "characterId": {
+                ".validate": "newData.isString() && newData.val().matches(/^[a-f0-9]{32}$/)"
+              },
+              "digest": {
+                ".validate": "newData.isString() && newData.val().matches(/^[a-f0-9]{64}$/)"
+              },
+              "at": {
+                ".validate": "newData.isNumber() && newData.val() >= now - 6000 && newData.val() <= now + 500"
+              }
+            },
             "moveAsk": {
               ".write": "(((auth != null && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataLink === true && (auth.uid === root.child('forjaNaval/ownerLinkUid').val())) || (auth != null && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataLink === true && root.child('forjaNaval/access').child(auth.uid).child('role').val() === 'manager')) || (auth != null && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataLink === true && root.child('forjaNaval/access').child(auth.uid).child('role').val() === 'player')) && auth.uid === $uid && $room.matches(/^[a-f0-9]{32}$/) && root.child('forjaNaval/rooms').child($room).child('unlocks/movement').val() === true",
               ".validate": "newData.hasChildren(['revision','gx','gy','at'])",
@@ -413,6 +810,7 @@
               ".write": "((auth != null && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataLink === true && (auth.uid === root.child('forjaNaval/ownerLinkUid').val())) || (auth != null && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataLink === true && root.child('forjaNaval/access').child(auth.uid).child('role').val() === 'manager')) && $room.matches(/^[a-f0-9]{32}$/)"
             },
             "ask": {
+              "sessionId": { ".validate": "newData.isString() && newData.val().matches(/^[a-f0-9]{32}$/) && newData.val() === root.child('forjaNaval/rooms').child($room).child('bridge/sessionId').val() && root.child('forjaNaval/rooms').child($room).child('bridge/at').val() >= now - 15000" },
               ".write": "((((auth != null && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataLink === true && (auth.uid === root.child('forjaNaval/ownerLinkUid').val())) || (auth != null && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataLink === true && root.child('forjaNaval/access').child(auth.uid).child('role').val() === 'manager')) || (auth != null && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataLink === true && root.child('forjaNaval/access').child(auth.uid).child('role').val() === 'player')) && auth.uid === $uid && $room.matches(/^[a-f0-9]{32}$/)) || (((auth != null && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataLink === true && (auth.uid === root.child('forjaNaval/ownerLinkUid').val())) || (auth != null && auth.token.firebase.sign_in_provider === 'custom' && auth.token.mesaPirataLink === true && root.child('forjaNaval/access').child(auth.uid).child('role').val() === 'manager')) && $room.matches(/^[a-f0-9]{32}$/))",
               ".validate": "newData.hasChildren(['id','at','target','kind','item']) && ((!newData.child('kind').val().matches(/^[begokhitj]$/)) || (newData.child('target').val() === '-' && ((newData.child('kind').val() === 'b' && newData.child('item').val().matches(/^(spend|r[a-f0-9]{8})$/)) || (newData.child('kind').val().matches(/^[eg]$/) && newData.child('item').val().matches(/^[a-zA-Z0-9_-]{1,64}$/)) || (newData.child('kind').val() === 'o' && newData.child('item').val().matches(/^[a-zA-Z0-9_.-]{1,120}$/)) || (newData.child('kind').val().matches(/^[khi]$/) && newData.child('item').val() === 'self') || (newData.child('kind').val() === 'j' && newData.child('item').val().matches(/^[sr]-[a-zA-Z0-9_-]{1,62}$/)) || (newData.child('kind').val() === 't' && newData.child('item').val().matches(/^(pass|hold)-[1-9][0-9]{0,2}$/)))))",
               "id": {
@@ -489,6 +887,7 @@
                 }
               },
               "done": {
+                "sessionId": { ".validate": "newData.isString() && newData.val().matches(/^[a-f0-9]{32}$/)" },
                 ".validate": "newData.hasChildren(['id','code'])",
                 "id": {
                   ".validate": "newData.isString() && newData.val().length <= 8"

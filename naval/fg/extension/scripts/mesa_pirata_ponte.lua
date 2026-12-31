@@ -26,6 +26,7 @@ local nRun = 0;
 local nAsked = 0;
 local bWaiting = false; -- a ponte ainda nao esta pronta
 local ask;
+local sNavalAck; -- recibo temporario, nunca persiste na ficha.
 local aParts = {}; -- pedacos de retrato que a ponte pediu
 
 local function say(sText)
@@ -189,14 +190,15 @@ local function merge(node, n, sSeen, sTotal, sMax)
 end
 
 -- Corta o retrato em pedacos, porque ele nao cabe em um endereco so.
-local function queueParts(sID, s)
+local function queueParts(sID, s, proof)
+	local route = proof and ('prova?k=' .. proof .. '&i=') or 'ficha?i=';
 	local sHash, nParts = MesaPirataFicha.hash(s), math.ceil(#s / PART);
 	for i = 1, nParts do
-		table.insert(aParts, table.concat({ "ficha?i=", sID, "&h=", sHash, "&p=", i, "&t=", nParts, "&d=", s:sub((i - 1) * PART + 1, i * PART) }));
+		table.insert(aParts, table.concat({ route, sID, "&h=", sHash, "&p=", i, "&t=", nParts, "&d=", s:sub((i - 1) * PART + 1, i * PART) }));
 	end
 end
 
-local function receive(sText)
+local function receive(sText, bNaval)
 	local bReady = sText:match("^mesapirata4;pronto") ~= nil;
 	if not bReady then
 		if not bWaiting then
@@ -243,6 +245,31 @@ local function receive(sText)
 			queueParts(sID, MesaPirataAcao.scene());
 		end
 	end
+	-- Rele o no vinculado; exige o mesmo personagem e a mesma concessao.
+	for id, link, personagem, nonce in sText:gmatch("\nK~([%w_%-]+)~(%x+)~(%x+)~(%x+)") do
+		local node=tNodes[id];
+		if node and #nonce == 32 and DB.getValue(node,"mesapirata.link","")==link and DB.getValue(node,"mesapirata.ficha","")==personagem then
+			queueParts(id,MesaPirataFicha.snapshot(node),nonce);
+		end
+	end
+	-- Somente no polling de uma sessao de campanha liberada.
+	if bNaval and MesaPirataNaviosCore then
+		local sLine = sText:match("\n(J~[^\n]+)");
+		if sLine then sNavalAck = MesaPirataNaviosCore.receiveLine(sLine); end
+		local rid, nonce = sText:match("\nY~([a-f0-9]+)~([a-f0-9]+)");
+		if rid and #rid == 32 and #nonce == 32 then
+			local photo = MesaPirataNaviosCore.minimalExport();
+			if photo then
+				local wire = MesaPirataFicha.encode(photo);
+				local nParts = math.ceil(#wire / PART);
+				if nParts <= 200 then
+					for i=1,nParts do
+						table.insert(aParts, table.concat({"navios-core?i=",rid,"&k=",nonce,"&p=",i,"&t=",nParts,"&d=",wire:sub((i-1)*PART+1,i*PART)}));
+					end
+				end
+			end
+		end
+	end
 	local nNpcs = MesaPirataNpc.receive(sText);
 	if nNpcs > 0 then
 		say("NPCs importados da Forja: " .. nNpcs .. ". Estao na lista de NPCs e no encontro da cena.");
@@ -268,7 +295,7 @@ local function disconnect()
 	local old = sSession;
 	bOn = false;
 	nRun = nRun + 1;
-	sSession, sShown, aParts, bReleased = nil, nil, {}, false;
+	sSession, sShown, aParts, bReleased = nil, nil, {}, false; sNavalAck = nil;
 	movement(false);
 	if old then
 		MesaPirataNpc.confirmed();
@@ -286,6 +313,11 @@ ask = function(nMine, bHello)
 	elseif not sAsk then
 		local sScene = MesaPirataAcao.scene();
 		sAsk = "sync?c=" .. (sScene ~= "" and MesaPirataFicha.hash(sScene) or "") .. "&p=" .. MesaPirataNpc.done() .. "&f=" .. pack();
+	end
+	if sSession and bReleased and not sPart and MesaPirataNaviosCore then
+		local naval = MesaPirataNaviosCore.snapshot();
+		if naval then sAsk = sAsk .. "&nv=" .. naval.revision; end
+		if sNavalAck then sAsk = sAsk .. "&na=" .. sNavalAck; end
 	end
 	if sSession then sAsk = sAsk .. "&sid=" .. sSession; end
 	Interface.openURL(HOST .. sAsk, function(...)
@@ -323,7 +355,8 @@ ask = function(nMine, bHello)
 		elseif not sPart then
 			movement(not sSession or sText:match("^mesapirata4;pronto") ~= nil);
 			MesaPirataNpc.confirmed();
-			receive(sText);
+			if sText:match("^mesapirata4;pronto") then sNavalAck = nil; end
+			receive(sText, sSession and bReleased);
 		end
 		ask(nMine);
 	end);

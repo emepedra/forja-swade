@@ -14,6 +14,36 @@ const wants=uid=>{const f=docs[uid].fg||{};return (f.go||0)>(f.made||0)&&active(
 const ref=uid=>t.db.ref('forjaNaval/sheets/'+t.room+'/'+uid);
 const failed=e=>t?.warn(/permission/i.test(e.code||e.message)?'Esta conta não pode alterar a ficha desse jogador.':'Não sincronizei a ficha: '+e.message);
 
+// A assinatura cobre a árvore persistida, não os campos de UI nem o relógio local.
+const coreSent=new Map(),coreVerified=new Map();
+// Firebase representa mapas com chaves 1,2,... como arrays esparsos em val().
+function canonical(v){
+ if(v===null||typeof v!=='object')return JSON.stringify(v);
+ const keys=Object.keys(v).filter(k=>!Array.isArray(v)||v[k]!=null).sort();
+ return '{'+keys.map(k=>JSON.stringify(k)+':'+canonical(v[k])).join(',')+'}';
+}
+async function coreDigest(fields){
+ const encoded=new TextEncoder().encode(canonical(fields)),bytes=await crypto.subtle.digest('SHA-256',encoded);
+ return Array.from(new Uint8Array(bytes),x=>x.toString(16).padStart(2,'0')).join('');
+}
+async function checkCore(id,proof=null){
+ const ctx=t,p=photos[id],uid=ctx&&uidOf(id),d=docs[uid],r=d?.fg?.coreRequest,link=ctx?.links().find(l=>l.id===id&&l.uid===uid);
+ if(!p||!uid||!r||!link||!ctx.alive()||!ctx.online()||ctx.coreSession?.()!==r.sessionId||r.characterId!==cid(uid)||!active(uid)||!ctx.players()[uid]||ctx.sheets().filter(s=>s.ficha===r.characterId).length!==1||Object.keys(docs).filter(u=>active(u)&&cid(u)===r.characterId).length!==1)return;
+ const fields=d.fields,flat=X.fromTree(fields),plan=FG.plan(flat,p.text,{written:written[id]||{},prefer:link.from});
+ if(plan.changed||plan.lines.length||Object.keys(plan.set).length||!p.text.split('!')[1])return;
+ const q={id:r.id,sessionId:r.sessionId,characterId:r.characterId,digest:r.digest,sheet:id,uid,hash:p.hash,link:link.link};
+ const key=canonical(q);if(coreVerified.get(uid)===key||proof&&canonical(proof)!==key)return;
+ if(!proof&&coreSent.get(uid)?.key===key&&Date.now()-coreSent.get(uid).at<10000)return;
+ if(await coreDigest(fields)!==r.digest||ctx!==t||r!==docs[uid]?.fg?.coreRequest||fields!==docs[uid]?.fields||p!==photos[id]||uidOf(id)!==uid||ctx.coreSession?.()!==r.sessionId||!ctx.online()||!ctx.alive())return;
+ if(proof){
+  coreVerified.set(uid,key);
+  try{await ctx.db.ref('forjaNaval/actions/'+ctx.room+'/'+uid+'/sheetReceipt').set({id:r.id,characterId:r.characterId,sessionId:r.sessionId,digest:r.digest,at:ctx.stamp})}
+  catch(e){if(coreVerified.get(uid)===key)coreVerified.delete(uid);throw e}
+ }else{
+  coreSent.set(uid,{key,at:Date.now()});
+  await ctx.post('/core-verificar',q);
+ }
+}
 function watch(uid){
  if(docs[uid])return;const d=docs[uid]={stops:[]};
  for(const k of ['fields','meta','fg']){const r=ref(uid).child(k),f=s=>{d[k]=s.val();refresh()};r.on('value',f,()=>{});d.stops.push(()=>r.off('value',f))}
@@ -57,7 +87,7 @@ async function work(id){
    const update={'meta/at':t.stamp,'meta/by':t.uid};for(const [k,v] of Object.entries(plan.set))update['fields/'+k]=v;
    await ref(uid).update(update);written[id]={...written[id],...plan.wrote};busy[id]='again';
   }else{const b=ForjaFichaFG.readBase(p.text.split('!')[1]||'')||{};for(const [k,v] of Object.entries(written[id]||{}))if((b[k]??null)===v)delete written[id][k];
-   t.post('/ordens',{id,hash:p.hash,lines:plan.lines.length||plan.changed?[...plan.lines,'B~'+plan.base]:[]})}
+   t.post('/ordens',{id,hash:p.hash,lines:plan.lines.length||plan.changed?[...plan.lines,'B~'+plan.base]:[]});await checkCore(id)}
  }catch(e){failed(e)}
  const again=busy[id]==='again';busy[id]=false;if(again)soon(id);
 }
@@ -68,10 +98,10 @@ function draw(){
  if(!all.length)box.append(t.el('li',{textContent:'Nenhum personagem esperando importação.'}));
  const ready=all.filter(u=>docs[u].fg?.asked&&!requested(u)&&!wants(u)),b=document.getElementById('importar');b.disabled=!ready.length;b.onclick=()=>ask(ready);
 }
-return {refresh,loosen(id,on){localStorage.setItem(looseKey(),JSON.stringify([...loose().filter(x=>x!==id),...(on?[id]:[])]))},synced:id=>!!(t&&uidOf(id)&&photos[id]),
+return {refresh,confirmCore:q=>checkCore(q?.sheet,q).catch(failed),coreTick:()=>{for(const id of Object.keys(photos))if(docs[uidOf(id)]?.fg?.coreRequest)checkCore(id).catch(failed)},loosen(id,on){localStorage.setItem(looseKey(),JSON.stringify([...loose().filter(x=>x!==id),...(on?[id]:[])]))},synced:id=>!!(t&&uidOf(id)&&photos[id]),
  photo(p){photos[p.id]=p;if(!t)return;t.draw();soon(p.id)},
  async open(ctx){
   if(!FG){const [catalog,races,powers,gear]=await Promise.all(['catalogo','racas','poderes','equipamentos'].map(f=>fetch('/'+f+'.json').then(r=>r.json())));FG=ForjaFichaFG.createFG({catalog,races,powers,gear})}
   t=ctx;sentFichas='';promoting=new Set();refresh()},
- close(){for(const d of Object.values(docs))for(const f of d.stops)f();for(const k of Object.values(timers))clearTimeout(k);t=null;docs={};photos={};written={};busy={};promoting.clear()}};
+ close(){for(const d of Object.values(docs))for(const f of d.stops)f();for(const k of Object.values(timers))clearTimeout(k);t=null;docs={};photos={};written={};busy={};coreVerified.clear();coreSent.clear();promoting.clear()}};
 })();

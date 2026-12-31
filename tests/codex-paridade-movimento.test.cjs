@@ -180,7 +180,7 @@ test('M16 sem configuração não gera pacote e rejeita campo desconhecido',()=>
   for(const value of [undefined,null]) assert.equal(stage(value).files.size,0);
   assert.throws(()=>stage({extra:true}),/não previstos/);
 });
-test('M17 pacote em memória tem manifesto coerente, XML e dez scripts recuperáveis',t=>{
+test('M17 pacote em memória contém manifesto, XML e todos os scripts registrados recuperáveis',t=>{
   const config=Object.fromEntries(['apiKey','appId','authDomain','databaseURL','projectId','storageBucket'].map(k=>[k,'fixture']));
   const {manifest:m,files}=stage({config});
   assert.equal(m.version,'0.9.4');
@@ -201,7 +201,13 @@ test('M17 pacote em memória tem manifesto coerente, XML e dez scripts recuperá
     assert.deepEqual(zlib.inflateRawSync(b.subarray(start,end)),fs.readFileSync(path.join(__dirname,'../naval/fg/extension',name)));
     i=end;
   }
-  assert.equal(new Set(names).size,11);
+  // O módulo naval acrescenta um script legítimo ao XML. Validar a lista exata,
+  // sem perder a garantia de que todos os scripts registrados foram empacotados.
+  const xml=fs.readFileSync(path.join(__dirname,'../naval/fg/extension/extension.xml'),'latin1');
+  const registered=[...xml.matchAll(/<script\b[^>]*\bfile="(scripts\/[A-Za-z0-9_]+\.lua)"[^>]*\/>/g)].map(m=>m[1]);
+  assert.deepEqual(names,['extension.xml',...registered]);
+  assert.equal(new Set(names).size,names.length);
+  assert.ok(registered.includes('scripts/mesa_pirata_navios_core.lua'));
   assert.equal(names[0],'extension.xml');
   assert.ok(names.includes('scripts/mesa_pirata_movimento.lua'));
   t.diagnostic('ext reconstruída em memória '+b.length+' bytes SHA256 '+m.extension.sha256);

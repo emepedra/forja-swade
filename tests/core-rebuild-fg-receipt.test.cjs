@@ -1,0 +1,37 @@
+'use strict';
+const {test}=require('node:test'),a=require('node:assert/strict'),http=require('node:http');
+const {createBridge}=require('../naval/fg/ponte.cjs'),FG=require('./fg-simulado.cjs');
+const characterId='a'.repeat(32),id='b'.repeat(32),digest='c'.repeat(64),link='1234abcd';
+test('poll real da Lua simulada gera sessão pública e prova de revisão da mesma ficha; troca de vínculo invalida pedidos', {skip:!FG.available&&'instale fengari'},async t=>{
+ const b=createBridge({hold:1,limit:20});await new Promise(r=>b.server.listen(0,'127.0.0.1',r));const port=b.server.address().port;
+ const events=[];let rest='',stream;
+ t.after(()=>{stream?.destroy();b.server.closeAllConnections();b.server.close()});
+ await new Promise(ok=>{stream=http.get({hostname:'localhost',family:4,port,path:'/eventos',agent:false},res=>{res.setEncoding('utf8');res.on('data',d=>{rest+=d;for(let next;(next=rest.indexOf('\n\n'))>=0;){const s=rest.slice(0,next);rest=rest.slice(next+2);const m=/event: ([\w-]+)\ndata: (.*)/.exec(s);if(m)events.push([m[1],JSON.parse(m[2])]);} });ok()})});
+ const post=async(p,body)=>(await fetch('http://localhost:'+port+p,{method:'POST',headers:{'Content-Type':'application/json',Origin:'http://localhost:'+port},body:JSON.stringify(body)})).status;
+ const owner=[{id:'id-1',uid:'player-x',link,from:'forja'}];
+ a.equal(await post('/vinculos',{links:owner}),200);a.equal(await post('/valores',{online:true,players:{}}),200);
+ const w=FG.world(port,[['id-1','Tripulante Sintético',2]]);w.text('id-1','mesapirata.ficha',characterId);w.command('on');
+ for(let i=0;i<8;i++)await w.turn();
+ const beat=events.filter(e=>e[0]==='vivo').at(-1)?.[1],photo=events.find(e=>e[0]==='ficha')?.[1];a.match(beat?.sessionId||'',/^[a-f0-9]{32}$/);a.ok(photo);
+ const action={sheet:'id-1',id:'1234abcd',kind:'t',item:'pass-1',target:'-'};
+ a.equal(await post('/acao',{...action,sessionId:'f'.repeat(32)}),400);
+ const q={sheet:'id-1',uid:'player-x',link,hash:photo.hash,id,sessionId:beat.sessionId,characterId,digest};
+ a.equal(await post('/core-verificar',{...q,uid:'outro'}),400);
+ a.equal(await post('/core-verificar',{...q,sessionId:'f'.repeat(32)}),400);
+ a.equal(await post('/core-verificar',q),200);a.equal(events.some(e=>e[0]==='core-proof'),false);
+ for(let i=0;i<6;i++)await w.turn();
+ const proof=events.find(e=>e[0]==='core-proof')?.[1];a.deepEqual(proof,q);a.equal(w.ids().length,1);a.equal(w.wounds('id-1'),2);
+ a.equal(await post('/core-verificar',{...q,id:'d'.repeat(32)}),200);await post('/vinculos',{links:[]});for(let i=0;i<5;i++)await w.turn();
+ a.equal(events.filter(e=>e[0]==='core-proof').length,1);a.equal(await post('/core-verificar',q),400);
+});
+test('mestre já passou no FG: mensagem posterior do jogador para a vez anterior não avança novamente',{skip:!FG.available&&'instale fengari'},()=>{
+ const w=FG.world(47841,[['id-1','A',0],['id-2','B',0]]);w.combatant('id-00001','A',{sheet:'id-1'});w.combatant('id-00002','B',{sheet:'id-2'});
+ w.run(`DB.setValue("combattracker","round","number",1);DB.setValue(ct["id-1"],"active","number",1);
+ local active=ct["id-1"]; local g=DB.createNode("sim.g"); passed=0;
+ CombatManager.getActiveCT=function() return active end;CombatManager2.getGroupFromCombatant=function() return g end;
+ CombatManager2.getGroupCombatantNodes=function() return {active} end;CombatManager2.isGroupOnHold=function() return false end;
+ QuickChaseManager={isAnyChaseActive=function() return false end};CombatManager2.deliverEndTurnMessage=function() end;
+ CombatManager2.nextActor=function() passed=passed+1;DB.setValue(active,"active","number",0);active=ct["id-2"];DB.setValue(active,"active","number",1) end;
+ CombatManager2.nextActor();`);
+ a.equal(w.eval('MesaPirataTurno.perform(DB.findNode("charsheet.id-1"),"-","pass-1")'),'turno');a.equal(w.eval('passed'),1);
+});

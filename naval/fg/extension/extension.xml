@@ -19,6 +19,7 @@
 		<script name="MesaPirataAcao" file="scripts/mesa_pirata_acao.lua" />
 		<script name="MesaPirataNpc" file="scripts/mesa_pirata_npc.lua" />
 		<script name="MesaPirataMovimento" file="scripts/mesa_pirata_movimento.lua" />
+		<script name="MesaPirataNaviosCore" file="scripts/mesa_pirata_navios_core.lua" />
 		<script name="MesaPirataPonte" file="scripts/mesa_pirata_ponte.lua" />
 	</base>
 </root>

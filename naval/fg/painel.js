@@ -114,6 +114,19 @@ async function open(stillAllowed=()=>true,once='',fail){
   if(mode==='campaign'||campaign===room)throw Object.assign(Error('A ponte só aceita sala de teste.'),{code:'campanha'});
  }
  let base=session.db.ref('forjaNaval/rooms/'+room+'/players'),conn=session.db.ref('.info/connected');links=readLinks();
+ // Hora da observação no host: uma escrita enfileirada offline nunca renova a presença.
+ const br=session.db.ref('forjaNaval/rooms/'+room+'/bridge'),off=session.db.ref('.info/serverTimeOffset');
+ let skew=null,publicSession='',lastBeat=0,lastPublish=0;
+ const onSkew=s=>{skew=Number.isFinite(s.val())?s.val():null};off.on('value',onSkew);stops.push(()=>off.off('value',onSkew));
+ const coreSession=()=>source===es&&online&&alive&&stillAllowed()&&Date.now()-lastBeat<15000?publicSession:'';
+ function heartbeat(ev){
+  const msg=JSON.parse(ev.data||'{}'),at=msg.observedAt;
+  if(source!==es||!online||!stillAllowed()||!Number.isFinite(skew)||!Number.isSafeInteger(at)||at>Date.now()+250||Date.now()-at>4500||!/^[a-f0-9]{32}$/.test(msg.sessionId))return;
+  const changed=publicSession!==msg.sessionId;publicSession=msg.sessionId;lastBeat=at;
+  if(!changed&&at-lastPublish<3500)return;
+  lastPublish=at;br.set({sessionId:publicSession,at:Math.floor(at+skew)}).catch(()=>{lastPublish=0});
+  fichas().coreTick?.();
+ }
  let es=source=new EventSource(once?'/eventos?once='+once:'/eventos'),timer;
  if(once){
   es.onerror=fail;
@@ -124,6 +137,10 @@ async function open(stillAllowed=()=>true,once='',fail){
   $('estado').textContent='Sessão de campanha confirmada.';
  }
  stops.push(()=>clearTimeout(timer));
+ if(once&&mode==='campaign'&&window.ForjaCoreNaval)stops.push(window.ForjaCoreNaval.mount({
+  db:session.db,room,es,post,coreSession,links:()=>links,sheets:()=>sheets,players:()=>players,
+  live:()=>source===es&&online&&alive&&stillAllowed(),stamp:session.sdk.database.ServerValue.TIMESTAMP,warn
+ }));
  if(typeof mobileMovement==='function')stops.push(mobileMovement({db:session.db,room,es,scene:()=>cena().scene(),links:()=>links,players:()=>players,live:()=>source===es&&online&&alive&&stillAllowed(),warn}));
  stops.push(window.ForjaFGMovimento.mount($('movimento'),es));
  const connected=()=>{later(()=>post('/vinculos',{links}));sendValues();draw()};
@@ -134,16 +151,17 @@ async function open(stillAllowed=()=>true,once='',fail){
  es.addEventListener('cena',e=>cena().show(JSON.parse(e.data).text));es.addEventListener('acao',e=>cena().answer(JSON.parse(e.data)));
  es.addEventListener('npc',e=>npcs().made(JSON.parse(e.data).id));es.addEventListener('npcpreso',e=>npcs().stuck(JSON.parse(e.data).id));
  es.addEventListener('teimosa',e=>{const s=sheets.find(x=>x.id===JSON.parse(e.data).id);warn('O Fantasy Grounds não aceitou uma mudança na ficha de '+(s?.name||'um personagem')+'. O resto continua sincronizado.')});
- es.addEventListener('vivo',()=>{clearTimeout(timer);timer=setTimeout(()=>{if(once)return fail();alive=0;draw();cena().refresh();npcs().refresh()},15000);if(!alive){alive=1;draw();cena().refresh();fichas().refresh()}npcs().refresh()});
+ es.addEventListener('core-proof',e=>{if(coreSession())fichas().confirmCore?.(JSON.parse(e.data))});
+ es.addEventListener('vivo',e=>{heartbeat(e);clearTimeout(timer);timer=setTimeout(()=>{if(once)return fail();alive=0;draw();cena().refresh();npcs().refresh()},15000);if(!alive){alive=1;draw();cena().refresh();fichas().refresh()}npcs().refresh()});
  es.addEventListener('trocado',()=>{if(once)return fail();stop();$('estado').textContent='A ponte foi aberta em outra aba.'});
  let onPlayers=s=>{players=s.val()||{};sendValues();draw();fichas().refresh();cena().refresh()},onConn=s=>{if(once&&s.val()!==true)return fail();online=s.val()===true;sendValues();draw();cena().refresh();npcs().refresh()};
  stops.push(()=>base.off('value',onPlayers),()=>conn.off('value',onConn));
  base.on('value',onPlayers,()=>{stop();warn('O Firebase recusou a leitura da sala.')});conn.on('value',onConn);
- await fichas().open({db:session.db,uid:session.auth.currentUser.uid,stamp:session.sdk.database.ServerValue.TIMESTAMP,room,post:(u,b)=>later(()=>post(u,b)),warn,el,newId:N.roomId,sheets:()=>sheets,players:()=>players,links:()=>links,online:()=>online,alive:()=>!!alive,
+ await fichas().open({db:session.db,uid:session.auth.currentUser.uid,stamp:session.sdk.database.ServerValue.TIMESTAMP,room,coreSession,post:(u,b)=>later(()=>post(u,b)),warn,el,newId:N.roomId,sheets:()=>sheets,players:()=>players,links:()=>links,online:()=>online,alive:()=>!!alive,
   link:(id,uid)=>saveLinks([...links,{id,uid,link:key(),from:'forja'}]),unlink:id=>saveLinks(links.filter(l=>l.id!==id)),draw});
  if(es!==source||!stillAllowed()){if(!source)fichas().close();return}
  stops.push(()=>fichas().close());
- cena().open({db:session.db,stamp:session.sdk.database.ServerValue.TIMESTAMP,room,post,warn,players:()=>players,links:()=>links,online:()=>online,alive:()=>!!alive});stops.push(()=>cena().close());
+ cena().open({db:session.db,coreSession,stamp:session.sdk.database.ServerValue.TIMESTAMP,room,post,warn,players:()=>players,links:()=>links,online:()=>online,alive:()=>!!alive});stops.push(()=>cena().close());
  npcs().open({db:session.db,stamp:session.sdk.database.ServerValue.TIMESTAMP,room,post,warn,online:()=>online,alive:()=>!!alive});stops.push(()=>npcs().close());
 }
 async function start(){

@@ -42,3 +42,6 @@ Toda tela exporta componente default e recebe `{api, session, onNavigate}`. api 
 
 ## Evidências
 Cada frente escreve testes antes de implementar, executa comandos e registra resultado (incluindo falhas), alterações, arquivo/limite; commit local só dos arquivos próprios após autorização do integrador para evitar index compartilhado. O integrador valida a combinação. Não usar cotas do Codex externo nem reativar goal antigo.
+
+## Decisão complementar de Pedra (31/12)
+Mapa bloqueado até integração nativa da máscara por jogador. Nenhum fallback manual ou mapa bruto. Preparar altura e lock com APIs nativas isoladas, sem habilitar movimento web sem visibilidade comprovada.

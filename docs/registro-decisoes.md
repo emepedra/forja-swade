@@ -131,3 +131,4 @@ Aprovação expressa de Pedra para implementar em `mesa-pirata-core-rebuild`. A 
 | D-CORE-08 | 31/12 | Pedra: separar jornada de usuário de lógica automática, código legível/comentado para leigo e validação independente. | Arquitetura e QA | Decidida | Revisão low-code |
 
 Referência pública sem dados de participantes: [plano Core](superpowers/plans/2026-12-31-core-rebuild.md). A decisão não é evidência de funcionalidade; consulte os relatórios de capacidades e testes.
+**D-CORE-09 · 31/12 · Pedra (decidida):** conservar o mapa do jogador bloqueado até comprovar a integração nativa da visibilidade individual do Fantasy Grounds. Não substituir por mapa liberado manualmente, bitmap bruto ou reconstrução de neblina. Altura e bloqueio de token podem ser preparados de forma isolada; não liberam mapa nem movimento web.

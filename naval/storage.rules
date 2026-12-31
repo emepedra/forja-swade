@@ -1,6 +1,22 @@
 rules_version = '2';
 service firebase.storage {
  match /b/{bucket}/o {
+   // Core draft portrait: only the token-bearing profile can get, create or delete.
+   // Storage cannot consult the campaign/access state in Realtime Database.
+   match /forjaNavalCore/{room}/{uid}/{image} {
+     function own() {
+       return request.auth != null
+         && request.auth.token.firebase.sign_in_provider == 'custom'
+         && request.auth.token.mesaPirataLink == true
+         && request.auth.uid == uid
+         && uid.matches('^mp-link-[a-f0-9]{32}$')
+         && room.matches('^[a-f0-9]{32}$')
+         && image.matches('^[a-f0-9]{32}[.]jpg$');
+     }
+     allow get, delete: if own();
+     allow create, update: if own() && request.resource.size > 0 && request.resource.size <= 1048576 && request.resource.contentType == 'image/jpeg';
+     allow list: if false;
+   }
    match /forjaNaval/{room}/{image} {
      function access() { return request.auth != null && request.auth.token.firebase.sign_in_provider == 'custom' && request.auth.token.mesaPirataLink == true && room.matches('^[a-f0-9]{32}$') && image.matches('^[a-f0-9]{32}[.]jpg$'); }
      allow get: if access();
