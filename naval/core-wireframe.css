@@ -1,0 +1,40 @@
+/* Mesa Pirata Core: wireframe provisório para testes de funcionamento.
+   Não altera a geometria, estados hidden nem regras. As artes originais permanecem na branch principal. */
+@layer core-wireframe {
+ :root { color-scheme: light; --core-ink:#202124; --core-line:#b7bec7; --core-panel:#fff; --core-active:#dceafe; }
+ html, body { background-color:#f1f3f5!important; color:var(--core-ink)!important; }
+ html, body, body::before, body::after, body *, body *::before, body *::after {
+  background-image:none!important; border-image:none!important; box-shadow:none!important;
+  text-shadow:none!important; filter:none!important; backdrop-filter:none!important;
+  font-family:system-ui,Arial,sans-serif!important; animation:none!important; transition:none!important;
+ }
+ body * { color:var(--core-ink)!important; background-color:transparent!important; }
+ body :is(main,article,section,aside,header,footer,nav,fieldset,details,dialog[open],.ej-card,.ej-hero,.ej-resource,.ej-stat,.ms-card,.naval-card,.naval-summary>div,.naval-banner,.criacao-topo,.criacao-passos,.criacao-saldo,.criacao-largura,.criacao-rodape,.trilhas-centro-naval,.trilhas-lateral,.pirate-login-card,.pirata-fullscreen-toolbar,.ficha-conta,.mp-init-card,.mg-board,.dialog-top,.dialog-actions,.catalog-top) {
+  background-color:var(--core-panel)!important; border-color:var(--core-line)!important; border-radius:4px!important;
+ }
+ body :where(button,input:not([type=checkbox]):not([type=radio]),select,textarea,summary) {
+  color:var(--core-ink)!important; background-color:#fff!important; border:1px solid #848b95!important; border-radius:4px!important; font-weight:600!important;
+ }
+ body :is(button[aria-selected=true],button[aria-pressed=true],button[aria-current=step],button[aria-current=true],button.active,button.primary,button.ms-main,.trilha-no[data-estado=escolhida],.trilha-no[aria-current=true]) {
+  background-color:var(--core-active)!important; border-color:#2365a7!important; color:#153f72!important;
+ }
+ body :is(button:disabled,input:disabled,select:disabled,textarea:disabled,[aria-disabled=true]) { opacity:.55!important; }
+ body :focus-visible { outline:2px solid #1c64ad!important; outline-offset:2px!important; }
+ body :is(h1,h2,h3,h4,legend) { font-family:system-ui,Arial,sans-serif!important; color:var(--core-ink)!important; font-weight:700!important; letter-spacing:normal!important; text-transform:none!important; }
+ body :is(small,.muted,.ms-sub) { color:#555c66!important; }
+ body :is(dialog[open],.room-access-dialog,.pirate-login-card,.mg-board) { border:1px solid var(--core-line)!important; }
+ dialog::backdrop { background:#2228!important; backdrop-filter:none!important; }
+ body img:is([src*="assets-uikit/"],[src*="assets-gemini/"],.forja-dice-icon) { display:none!important; }
+ /* Não ocultamos mapa, token ou retrato que seja um dado funcional, nem conectores SVG de pré-requisito. */
+ body .mg-board { background-color:#f4f5f6!important; }
+ body .mg-board .mg-cell { border:1px solid #c6cbd2!important; background-color:transparent!important; border-radius:0!important; }
+ body .mg-board .reach { background-color:#e0ecfa!important; }
+ body .mg-board .danger { border-color:#a92c2c!important; }
+ body .mg-board .path { background-color:#ffdf8c!important; }
+ body .mg-board .friend { background-color:#e2f3e6!important; color:#18512a!important; }
+ body .mg-board .foe { background-color:#f9e1e1!important; color:#871a1a!important; }
+ body .mg-board .self { background-color:#bedbff!important; outline:2px solid #2365a7!important; }
+ body :is(.mg-alert,[role=alert],.swade-error) { color:#9d2424!important; }
+ body :is(.ms-fg.on,.naval-status,.ej-sync,[data-sheet-status="Sincronizado"]) { font-weight:700!important; }
+ body .pirate-brand { font-weight:700!important; font-size:16px!important; }
+}
