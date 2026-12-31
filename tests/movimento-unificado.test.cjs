@@ -50,12 +50,12 @@ test('ponte antiga, sem capability: movimento para e ficha não é interrompida'
 });
 
 test('login Mestre por senha e movimento local coexistem sem partilhar tokens de acesso',async t=>{
- const b=createBridge({hold:5,setup:{emulator:true},profileLogin:async body=>body.senha==='senha-ficticia'?{status:200,data:{token:'aaa.bbb.ccc'}}:{status:401,data:{error:'invalid_credentials'}}});
+ const b=createBridge({hold:5,setup:{emulator:true},profileLogin:async body=>body.senha==='1234'?{status:200,data:{token:'aaa.bbb.ccc'}}:{status:401,data:{error:'invalid_credentials'}}});
  await new Promise(r=>b.server.listen(0,'127.0.0.1',r));const port=b.server.address().port;
  t.after(()=>{b.server.closeAllConnections();b.server.close()});
  const poll=await fetch('http://127.0.0.1:'+port+'/movimento/fg/poll?s=');a.equal(await poll.text(),'MPM1;');
- const login=await new Promise((ok,no)=>{const r=http.request({host:'127.0.0.1',port,path:'/api/mesa-pirata/acesso',method:'POST',headers:{Host:'localhost:'+port,Origin:'http://localhost:'+port,'Content-Type':'application/json'}},resp=>{let data='';resp.on('data',v=>data+=v);resp.on('end',()=>ok({status:resp.statusCode,data:JSON.parse(data)}))});r.on('error',no);r.end(JSON.stringify({acao:'login',perfil:'mestre',senha:'senha-ficticia'}))});
+ const login=await new Promise((ok,no)=>{const r=http.request({host:'127.0.0.1',port,path:'/api/mesa-pirata/acesso',method:'POST',headers:{Host:'localhost:'+port,Origin:'http://localhost:'+port,'Content-Type':'application/json'}},resp=>{let data='';resp.on('data',v=>data+=v);resp.on('end',()=>ok({status:resp.statusCode,data:JSON.parse(data)}))});r.on('error',no);r.end(JSON.stringify({acao:'login',perfil:'mestre',senha:'1234'}))});
  a.equal(login.status,200);a.deepEqual(login.data,{token:'aaa.bbb.ccc'});
  const status=await fetch('http://127.0.0.1:'+port+'/movimento/status',{headers:{'X-MP-POC':'movimento-v1'}});
- a.equal(status.status,200);const value=await status.json();a.equal(value.capability,'movimento-v1');a.equal(value.online,true);a.doesNotMatch(JSON.stringify(value),/aaa\.bbb\.ccc|senha-ficticia/);
+ a.equal(status.status,200);const value=await status.json();a.equal(value.capability,'movimento-v1');a.equal(value.online,true);a.doesNotMatch(JSON.stringify(value),/aaa\.bbb\.ccc|1234/);
 });

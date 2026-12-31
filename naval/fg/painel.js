@@ -172,7 +172,7 @@ async function start(){
   ref.on('value',cb,()=>{if(mine===gen){authorized=false;serial++;lock('A autorização de mestre não pôde ser verificada.')}});offAccess=()=>ref.off('value',cb);
  });
  $('acessoPonte').onsubmit=async ev=>{ev.preventDefault();const input=$('linkPonte'),go=$('entrar');let senha=input.value;input.value='';
-  if(!ForjaRoomAccess.validPassword(senha)){warn('Digite a senha do mestre.');return}go.disabled=true;warn('');
+  if(!ForjaRoomAccess.validPassword(senha)){warn('Digite o PIN de 4 dígitos do mestre.');return}go.disabled=true;warn('');
   try{await session.auth.signOut();const r=await profile.login('mestre',senha);if(!r.ok)warn(r.error==='invalid_credentials'||r.error==='password_required'?'Senha do mestre incorreta.':'Não foi possível entrar. Tente novamente.')}catch{warn('Não foi possível entrar. Tente novamente.')}finally{senha='';go.disabled=false}};
  $('sairPonte').onclick=()=>{gen++;stop();return session.auth.signOut()};
  window.addEventListener?.('pagehide',stop);

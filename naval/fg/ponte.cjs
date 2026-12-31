@@ -259,7 +259,7 @@ function createBridge({setup={},vendor=null,hold=1000,limit=8000,patience=20000,
    if(req.method!=='POST'||url.search||req.headers.origin!=='http://localhost:'+port||req.headers['content-type']!=='application/json')return reply(res,403,{error:'request_denied'});
    let bytes=0,chunks=[];for await(const c of req){bytes+=c.length;if(bytes>1024)return reply(res,413,{error:'invalid_request'});chunks.push(c)}
    let body;try{body=JSON.parse(Buffer.concat(chunks).toString('utf8'))}catch{return reply(res,400,{error:'invalid_request'})}
-   if(!body||Object.keys(body).sort().join(',')!=='acao,perfil,senha'||body.acao!=='login'||body.perfil!=='mestre'||typeof body.senha!=='string'||Buffer.byteLength(body.senha)<8||Buffer.byteLength(body.senha)>128||body.senha.includes('\u0000'))return reply(res,400,{error:'invalid_request'});
+   if(!body||Object.keys(body).sort().join(',')!=='acao,perfil,senha'||body.acao!=='login'||body.perfil!=='mestre'||typeof body.senha!=='string'||!/^\d{4}$/.test(body.senha))return reply(res,400,{error:'invalid_request'});
    let result;try{result=await profileLogin(body,setup)}catch{result={status:503,data:{error:'try_later'}}}finally{body.senha='';chunks=[]}
    const token=result?.data?.token;
    if(result?.status===200&&typeof token==='string'&&token.length<=8192&&/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(token))return reply(res,200,{token});
