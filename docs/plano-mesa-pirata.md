@@ -37,7 +37,7 @@ Confira os [PRs abertos](https://github.com/emepedra/forja-swade/pulls) antes de
 1. **Modo ação (P10).** Extensão 0.6 conferida por SHA-256 no PC. Regras anteriores no ar. Pedra pediu uma única publicação com P4. [Teste real pendente](#teste-do-modo-ação-no-fg-real).
 2. **Painel do mestre (P4).** [PR 21](https://github.com/emepedra/forja-swade/pull/21) reservado. Testes locais passaram. Falta validar NPCs na extensão 0.7 no FG real, com autorização.
 3. **Liberação do mestre (P3).** [PR 23](https://github.com/emepedra/forja-swade/pull/23) separado para a regra e os testes. A integração nas telas espera o merge do PR 21. Ver [liberação](liberacao-mestre.md).
-4. **Publicar a v0.9.0 (P7).** Só depois de 1 e 3, e com o ok de Pedra para as regras do Firebase e para o site. [Passo a passo](publicacao.md), no PC de Pedra.
+4. **Publicar a v0.9.0 (P7).** Só depois de 1 e 3, e com o ok de Pedra para as regras do Firebase e para o site. [Passo a passo](archive/publicacao.md), no PC de Pedra.
 5. **Melhorias do modo ação (P10).** Nada começado. [Pontos de partida](#p10-modo-ação).
 
 **Livre, em arquivo próprio, sem conflito com os itens acima**
@@ -211,7 +211,7 @@ Como usar em P5a:
 ### P7. Pacote do mestre, publicação e contas ➕
 
 - **PC do mestre:** um ZIP com a extensão, a ponte e um guia de uma página: instalar, abrir, conferir se está ligado, desligar. Testar em um PC sem Node instalado.
-- **Publicação, preparada e esperando Pedra:** sobe a v0.9.0 depois do teste do modo ação no FG real e do bloqueio de magia e poderes. O passo a passo está em [publicacao.md](publicacao.md); o pacote e a cópia para voltar atrás, no PC de Pedra. O pacote atual ainda mostra magia e poderes, então precisa ser refeito. O deploy sai de lá, onde está a configuração de produção. As regras novas entram só no trecho `forjaNaval`, preservando os outros apps. **Ordem:** primeiro a regra, depois o site, e então todos recarregam a página. A versão antiga pode apagar ferimentos vindos do FG. Antes, anotar a versão no ar e guardar as regras atuais para poder voltar.
+- **Publicação, preparada e esperando Pedra:** sobe a v0.9.0 depois do teste do modo ação no FG real e do bloqueio de magia e poderes. O passo a passo está em [publicacao.md](archive/publicacao.md); o pacote e a cópia para voltar atrás, no PC de Pedra. O pacote atual ainda mostra magia e poderes, então precisa ser refeito. O deploy sai de lá, onde está a configuração de produção. As regras novas entram só no trecho `forjaNaval`, preservando os outros apps. **Ordem:** primeiro a regra, depois o site, e então todos recarregam a página. A versão antiga pode apagar ferimentos vindos do FG. Antes, anotar a versão no ar e guardar as regras atuais para poder voltar.
 - **Trava da ponte:** ela recusa a sala da campanha de propósito. Retirar só com o ok de Pedra. Os passos estão em [naval/fg/LEIA-ME.md](../naval/fg/LEIA-ME.md#antes-de-usar-na-campanha).
 - **Contas:** cada jogador entra com Google e é aprovado antes do ensaio. O mestre precisa do papel de mestre.
 - **Permissões:** conferir no emulador que o mestre altera o que deve em qualquer ficha, o jogador só na dele, e quem não foi aprovado não lê nada. Use `npm run test:emulator`; toda regra nova entra nesse teste.
@@ -288,4 +288,4 @@ Respondidas em 27/12: D1 (sincroniza tudo), D2 (os três lados editam) e D3 (o d
 | 04/01 | só correções | instalar no PC do mestre e testar a conexão |
 | **05/01** | nada | **ensaio** |
 
-- 29/12/2026 · Fase 6 · Movimento local implementado. Próximo passo é validar em sala fictícia e conferir as quatro larguras. [Escopo e evidências](fase6-movimento-mewgenics-20261229.md).
+- 29/12/2026 · Fase 6 · Movimento local implementado. Próximo passo é validar em sala fictícia e conferir as quatro larguras. [Escopo e evidências](archive/fase6-movimento-mewgenics-20261229.md).

@@ -9,7 +9,7 @@ Versão publicada mediante autorização de Pedra. Este PR registra o conteúdo 
 - Modais legados: tema náutico, transições funcionais de 100 ms, fechamento por Escape/backdrop quando seguro e proteção de campo editado. Não substitui os fluxos próprios de login/proteção e Modo Ação. Não confundir com revisão ampla de hierarquia futura.
 - Senha do Mestre: o mestre autenticado pode alterar a própria senha informando senha atual, nova e confirmação; verificação no backend, autorização do owner exato, comparação atômica CAS e limitador de tentativas. Só o escritor técnico autorizado pode atualizar o hash existente no caminho específico; cliente e jogadores continuam sem leitura do hash. O endpoint público validado faz a autorização no backend. Não guardar credenciais no Git.
 
-Fontes: [D-042 e D-043](registro-decisoes.md), [relatório da frente Agy](cli-agy-visual.md), [entrada por perfil](entrada-perfis-mesa-pirata.md). Arte histórica/fantasia, cordas, retrato, manual compartilhado e FG vigentes preservados. Nada da extensão FG 0.9.1 candidata ou das novas sugestões de auditoria entrou aqui.
+Fontes: [D-042 e D-043](../registro-decisoes.md), [relatório da frente Agy](../cli-agy-visual.md), [entrada por perfil](../entrada-perfis-mesa-pirata.md). Arte histórica/fantasia, cordas, retrato, manual compartilhado e FG vigentes preservados. Nada da extensão FG 0.9.1 candidata ou das novas sugestões de auditoria entrou aqui.
 
 ## Evidência de publicação e reprodutibilidade
 
@@ -19,4 +19,4 @@ Fontes: [D-042 e D-043](registro-decisoes.md), [relatório da frente Agy](cli-ag
 
 ## Reteste da cópia de PR
 
-Ver [T-033 — 0.10.4](registro-testes.md). O reteste foi necessário por retomar a branch remota posterior ao deploy e garantir que os módulos e regras registrados correspondiam à publicação. Validação local em Node24, Chromium e emulador demo Auth/RTDB.
+Ver [T-033 — 0.10.4](../registro-testes.md). O reteste foi necessário por retomar a branch remota posterior ao deploy e garantir que os módulos e regras registrados correspondiam à publicação. Validação local em Node24, Chromium e emulador demo Auth/RTDB.

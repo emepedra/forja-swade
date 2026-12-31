@@ -30,7 +30,7 @@ Estado: **Decidida** (requisito aprovado, não necessariamente implementado); **
 | D-018 | 27–28/12 | Regras navais: navio sem nível próprio; melhorias por espaço/custo, especialista e tripulação conforme a fonte. Riqueza coletiva é teste, não desconto automático de fichas. Dados não definidos ficam provisórios/explicitamente arbitrados. | P5a | Decidida quanto ao modelo; motor puro candidato, integração persistente pendente | [ficha-navio.md](ficha-navio.md); [p5a-contrato-navio.md](p5a-contrato-navio.md); PR28 |
 | D-019 | 28/12 | Solução da equipe: prévia, confirmação, reversão com nova entrada no diário, sem apagar histórico; persistência futura numa transação; sem repetir IDs de evento. | P5a | Candidato (motor puro), UI/Firebase/FG pendentes | [p5a-contrato-navio.md](p5a-contrato-navio.md), 0f5e7a2 |
 | D-020 | 28/12 | Solução de integração: exportação/importação explícita, preservar vínculos e evitar duplicar fichas. Não afirmar envio direto só porque XML avulso exportou. | P6 | Candidato e testes de base | Plano P6; PR21, checklist |
-| D-021 | 28/12 | Pedra: escolher alternativas reversíveis por etapa e integrar em rodada separada; conservar branches de origem. Sem reset da base real como forma de rollback. | Todos | Decidida | [rodada-integracao-20261228.md](rodada-integracao-20261228.md), a1c60a1 |
+| D-021 | 28/12 | Pedra: escolher alternativas reversíveis por etapa e integrar em rodada separada; conservar branches de origem. Sem reset da base real como forma de rollback. | Todos | Decidida | [rodada-integracao-20261228.md](archive/rodada-integracao-20261228.md), a1c60a1 |
 | D-022 | 28/12 | Solução da equipe: teste sem perícia usa entrada nativa do ruleset; sem criar perícia ou adicionar penalidade duplicada. Mestre arbitra tarefas permitidas. | P0/P10 | Candidato, ensaio real pendente | [teste-sem-pericia.md](teste-sem-pericia.md), 1db6b18 |
 | D-023 | 28/12 | Solução da equipe: rolagens de atributo/perícia fora do CT, sem alvo e sem inventar combatente; abertura manual, poderes fora de combate não incluídos. | P0/P10 | Candidato | [rolagens-fora-combate.md](rolagens-fora-combate.md), bcce013 |
 | D-024 | 28/12 | Solução da equipe: tela cheia quando o navegador suporta; orientação para controles do Safari quando não suporta. Não prometer fullscreen real do iPhone; dados preservados. | Interface | Candidato | [tela-cheia.md](tela-cheia.md), 685924b |
@@ -79,38 +79,38 @@ Pedra definiu os links de acesso como convites de confiança com papel/permissõ
 
 ## D-F1-20261228
 
-Pedido de Pedra via agy, implementação local por Codex em 28/12/2026. Integrar ROLL, MESTRE e NAVIO na 0.10.5. Para /ordens, decisão técnica de Codex implementada localmente após T-F1-RED. Aceitar sem efeito os dois hashes anteriores do mesmo vínculo e proteger cancelamentos pelo hash. Sem aprovação de publicação. Ver [handoff da Fase 1](fase1-merge-codex-20261228.md).
+Pedido de Pedra via agy, implementação local por Codex em 28/12/2026. Integrar ROLL, MESTRE e NAVIO na 0.10.5. Para /ordens, decisão técnica de Codex implementada localmente após T-F1-RED. Aceitar sem efeito os dois hashes anteriores do mesmo vínculo e proteger cancelamentos pelo hash. Sem aprovação de publicação. Ver [handoff da Fase 1](archive/fase1-merge-codex-20261228.md).
 
 ## Fase 2 visual (28/12/2026)
 
-- **F2-1** · 28/12 · Pedra: decisões C1–C10 aprovadas (ficha, criação, menu e Level Up). Estado: Candidato, integrado localmente e não publicado. Fonte: plano de revisão visual e [handoff](fase2-visual-codex-claude-20261228.md).
+- **F2-1** · 28/12 · Pedra: decisões C1–C10 aprovadas (ficha, criação, menu e Level Up). Estado: Candidato, integrado localmente e não publicado. Fonte: plano de revisão visual e [handoff](archive/fase2-visual-codex-claude-20261228.md).
 - **F2-2** · 28/12 · Proposta do implementador (Codex), aguarda Pedra: Mestre no computador usa o mesmo Menu dos jogadores.
 
 
 ## Fase 2.5 | 28/12/2026 | D-CRAFT-25
 
-Pedido de Pedra via agy nesta sessão. Implementação local de Codex em ficha, menu e trilhas conforme C1–C10. Consulta no menu e entrada de rolagens compacta. Aceite visual pendente. Ver [handoff](fase25-craft-codex-20261228.md).
+Pedido de Pedra via agy nesta sessão. Implementação local de Codex em ficha, menu e trilhas conforme C1–C10. Consulta no menu e entrada de rolagens compacta. Aceite visual pendente. Ver [handoff](archive/fase25-craft-codex-20261228.md).
 
 
-28/12/2026 · D26-01 · Pedra via agy · Exclusão de perfil revogado e fichas implementada localmente. [Escopo, SHA256, evidências e condições de repetição](fase26-apagar-codex-20261228.md)
+28/12/2026 · D26-01 · Pedra via agy · Exclusão de perfil revogado e fichas implementada localmente. [Escopo, SHA256, evidências e condições de repetição](archive/fase26-apagar-codex-20261228.md)
 
 - D-FAXINA-20261228 • Pedido de Pedra via Agy. Consolidação de CSS e remoção de JS morto implementadas localmente em 28/12/2026, sem aceite visual. [Escopo e evidências](faxina-css-js-20261228.md)
 
 
-D-UIKIT-20261228 • Pedra via Agy, pedido de 28/12/2026. Aprovados kit pintado no Histórico, F10 em Fantasia e C11 com categoria opcional e limite pelo estágio. Implementação local pela unidade Codex, sem aceite visual do candidato. [Escopo, hash e evidências](fase4-uikit-real-codex-20261228.md).
+D-UIKIT-20261228 • Pedra via Agy, pedido de 28/12/2026. Aprovados kit pintado no Histórico, F10 em Fantasia e C11 com categoria opcional e limite pelo estágio. Implementação local pela unidade Codex, sem aceite visual do candidato. [Escopo, hash e evidências](archive/fase4-uikit-real-codex-20261228.md).
 
 
-## Fase 5 • 29/12/2026 • Codex • [Candidato e evidências](fase5-plataforma-uikit-20261228.md)
+## Fase 5 • 29/12/2026 • Codex • [Candidato e evidências](archive/fase5-plataforma-uikit-20261228.md)
 
 - **D-UIKIT5-20261229** — Pedido de Pedra via agy. Aplicado o kit à ficha, ao Mestre sem feed, a Navios, Login e Menu. A perícia exibida no ataque é uma indicação pelo grupo e nome da arma, sem alterar a rolagem. O modelo não fornece suprimentos. Restaurar acesso continua pendente, pois a escrita do Mestre exige concessão existente (`naval/database.rules.json`, linha 247).
 
-- 29/12/2026 · D-MOV-20261229 · Liberação pelo Mestre e movimento no próprio turno, pedido de Pedra via agy, implementação local. [Escopo e evidências](fase6-movimento-mewgenics-20261229.md).
+- 29/12/2026 · D-MOV-20261229 · Liberação pelo Mestre e movimento no próprio turno, pedido de Pedra via agy, implementação local. [Escopo e evidências](archive/fase6-movimento-mewgenics-20261229.md).
 
-29/12/2026 · D-F7-01 a D-F7-03 · Pedra via agy · [Mapa opt-in, Lote 6 e dicas SWADE](fase7-lote6-hover-mapa-20261229.md). Implementação local por Codex, aceite visual pendente.
+29/12/2026 · D-F7-01 a D-F7-03 · Pedra via agy · [Mapa opt-in, Lote 6 e dicas SWADE](archive/fase7-lote6-hover-mapa-20261229.md). Implementação local por Codex, aceite visual pendente.
 
 
-- D-F9-20261229 • 29/12/2026 • [Fase 9 — corte aprovado por Pedra, execução local por Codex e limites de validação](fase9-corte-legado-20261229.md).
+- D-F9-20261229 • 29/12/2026 • [Fase 9 — corte aprovado por Pedra, execução local por Codex e limites de validação](archive/fase9-corte-legado-20261229.md).
 
 ## 29/12/2026 • D-F10-20261229
 
-[Auditoria visual da fase 10](fase10-fix-auditoria-visual-20261229.md) • Pedra via Agy, Codex no PC, base 06091bb. Candidato local com aceite visual pendente. Escopo, SHA256, procedimentos, falhas, reteste e limites no relatório.
+[Auditoria visual da fase 10](archive/fase10-fix-auditoria-visual-20261229.md) • Pedra via Agy, Codex no PC, base 06091bb. Candidato local com aceite visual pendente. Escopo, SHA256, procedimentos, falhas, reteste e limites no relatório.

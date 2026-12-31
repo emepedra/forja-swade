@@ -14,4 +14,4 @@ Substitua o caminho pelo arquivo entregue em particular. Abra o painel local ind
 
 **4. Se algo falhar.** Sem alvo? Confira o olho e o rastreador. Sem ação? Confira conta, vínculo e conexões. Sem atualização após reconectar? Use **/ponte on** novamente, sem abrir outra ponte. Para parar, digite **/ponte off** no FG e encerre o processo do ensaio com **Ctrl+C** no terminal que o iniciou. Fechar só a aba não encerra o processo.
 
-**Voltar atrás.** Com a ponte desligada, volte à extensão guardada e reabra a campanha fictícia. Se o site precisar voltar de versão, chame quem publica: a 0.8.3 pode sobrescrever ferimentos. Recarregue todos os clientes antes de retomar. Não restaure regras gerais do Firebase como parte do ensaio. [Publicação](publicacao.md) · [Checklist](checklist-ensaio-mesa.md).
+**Voltar atrás.** Com a ponte desligada, volte à extensão guardada e reabra a campanha fictícia. Se o site precisar voltar de versão, chame quem publica: a 0.8.3 pode sobrescrever ferimentos. Recarregue todos os clientes antes de retomar. Não restaure regras gerais do Firebase como parte do ensaio. [Publicação](archive/publicacao.md) · [Checklist](checklist-ensaio-mesa.md).
