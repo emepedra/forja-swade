@@ -21,7 +21,7 @@ function refresh(){
   if(k===(sent[uid]||'null'))continue;const ref=base().child(uid+'/state');if(value){if(!sent[uid])ref.onDisconnect().remove().catch(()=>{});sent[uid]=k}else{delete sent[uid];ref.onDisconnect().cancel?.().catch(()=>{})}put(ref,value);
  }
 }
-const finish=(uid,id,code,sessionId)=>{done[uid]={id,code,...(sessionId?{sessionId}:{})};refresh()};
+const finish=(uid,id,code,sessionId,roll)=>{done[uid]={id,code,...(sessionId&&roll?{roll}:{}),...(sessionId?{sessionId}:{})};refresh()};
 async function asked(uid,q){
  if(!q||seen[uid]===q.id)return;seen[uid]=q.id;
  // Pedido antigo, de antes de a ponte abrir: nao rola nada atrasado.
@@ -38,7 +38,7 @@ async function asked(uid,q){
 }
 return {refresh, scene:()=>now?.scene,
  show(raw){text=raw;now=text?A.read(text,ForjaFichaFG.dec):null;refresh()},
- answer({id,acao,code,sessionId}){const uid=t&&uidOf(id);if(uid&&(!sessionId||sessionId===t.coreSession?.()))finish(uid,acao,code,sessionId)},
+ answer({id,acao,code,sessionId,roll}){const uid=t&&uidOf(id);if(uid&&(!sessionId||sessionId===t.coreSession?.()))finish(uid,acao,code,sessionId,roll)},
  open(ctx){
   t=ctx;blocked=joined=false;sentScene='';sent={};done={};seen={};
   const offset=t.db.ref('.info/serverTimeOffset'),onOffset=s=>{skew=s.val()||0},add=s=>asked(s.key,s.child('ask').val());

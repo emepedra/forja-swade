@@ -138,7 +138,7 @@ local function pack()
 			sID, totals(node), sLink, DB.getValue(node, "mesapirata.n", 0),
 			sBase ~= "" and sBase or "x", hex(DB.getValue(node, "name", "")),
 			sFicha, sFicha ~= "" and MesaPirataFicha.hash(MesaPirataFicha.snapshot(node)) or "",
-			DB.getValue(node, "mesapirata.acao", ""),
+			DB.getValue(node, "mesapirata.acao", ""), MesaPirataAcao.resultWire(node),
 		}, "~"));
 	end
 	table.sort(aRows);
@@ -275,9 +275,9 @@ local function receive(sText, bNaval)
 		say("NPCs importados da Forja: " .. nNpcs .. ". Estao na lista de NPCs e no encontro da cena.");
 	end
 	-- Pedidos do modo acao por ultimo, com a ficha ja atualizada.
-	for sID, sAction, sTarget, sKind, sItem in sText:gmatch("\nR~([%w_%-]+)~(%x+)~([%w%.%-]+)~([%a%-])~([%w%.%-]+)") do
+	for sID, sAction, sTarget, sKind, sItem, sessionId in sText:gmatch("\nR~([%w_%-]+)~(%x+)~([%w_%.%-]+)~([%a%-])~([%w_%.%-]+)~?(%x*)") do
 		if tNodes[sID] then
-			MesaPirataAcao.run(tNodes[sID], sAction, sTarget, sKind, sItem);
+			MesaPirataAcao.run(tNodes[sID], sAction, sTarget, sKind, sItem, sessionId);
 		end
 	end
 end
@@ -429,6 +429,7 @@ function onInit()
 	if bOn then disconnect(); end
 	if Session.IsHost then
 		MesaPirataBenes.benesInit();
+		MesaPirataAcao.initResults();
 		Comm.registerSlashHandler("ponte", onCommand);
 		for _, tField in ipairs(FIELDS) do
 			if tField.path then

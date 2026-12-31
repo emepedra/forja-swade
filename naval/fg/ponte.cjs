@@ -18,9 +18,9 @@ const vector=(text,blank)=>{const v=String(text||'').split('.').slice(0,COUNT).m
 const write=v=>v.map(x=>x===null?'-':x).join('.');
 function readSheets(raw){
  return String(raw||'').split(',').filter(Boolean).slice(0,60).map(row=>{
-  const [id,cur,link,n,base,name='',ficha='',hash='',acao='']=row.split('~');
+  const [id,cur,link,n,base,name='',ficha='',hash='',acao='',result='']=row.split('~');
   const bytes=Buffer.from(/^([0-9a-f]{2})*$/.test(name)?name:'','hex');let text=bytes.toString('utf8');if(text.includes('\ufffd'))text=bytes.toString('latin1');
-  return {id,cur:vector(cur,'-'),link,n:Number(n),base:base==='x'?false:vector(base,'-'),name:text,ficha:CODE.test(ficha)?ficha:'',hash:/^\d{1,10}$/.test(hash)?hash:'',acao:/^[a-f0-9]{8}-[a-z]+$/.test(acao)?acao:''};
+  return {id,...(result?{result}:{}),cur:vector(cur,'-'),link,n:Number(n),base:base==='x'?false:vector(base,'-'),name:text,ficha:CODE.test(ficha)?ficha:'',hash:/^\d{1,10}$/.test(hash)?hash:'',acao:/^[a-f0-9]{8}-[a-z]+$/.test(acao)?acao:''};
  }).filter(s=>ID.test(s.id)&&s.cur&&whole(s.n,1e9)&&s.base!==null);
 }
 
@@ -129,7 +129,7 @@ function createBridge({setup={},vendor=null,hold=1000,limit=8000,patience=20000,
  function actionStep(list){
   const out=[];
   for(const [id,line] of tries){
-   const s=list.find(x=>x.id===id),end=(a,code)=>{line.shift();tell('acao',{id,acao:a.id,code,...(a.sessionId?{sessionId:a.sessionId}:{})})};
+   const s=list.find(x=>x.id===id),end=(a,code,roll)=>{line.shift();tell('acao',{id,acao:a.id,code,...(roll?{roll}:{}),...(a.sessionId?{sessionId:a.sessionId}:{})})};
    while(line.length){const a=line[0];
     if(bindings.get(id)!==a.binding){line.shift();continue}
     if(a.sessionId&&!proof.matches(a.sessionId)){end(a,'perdida');continue}
@@ -137,10 +137,21 @@ function createBridge({setup={},vendor=null,hold=1000,limit=8000,patience=20000,
     if(!s||!confirmed(s,a.binding))break; // so depois de ecoar a chave atual do FG
     if(s.acao.startsWith(a.id)){
      // ACK anterior a primeira entrega nao prova execucao desta operacao.
-     end(a,a.sent?s.acao.slice(9):'perdida');continue
+     const code=a.sent?s.acao.slice(9):'perdida';
+     let roll;
+     if(code==='ok'&&a.sessionId&&s.result?.startsWith(a.sessionId+':'+a.id+':')){
+      const wire=s.result.slice(42);
+      if(wire==='pending'){
+       a.ackAt??=Date.now();
+       if(Date.now()-a.ackAt<4500)break;
+      }
+      const match=/^(failure|success|raise|unknown|damage):(-?\d{1,5})$/.exec(wire);
+      if(match){const total=Number(match[2]);roll=match[1]==='damage'?{total,damage:total}:{total,outcome:match[1]}}
+     }
+     end(a,code,roll);continue
     }
     if(a.sent>=3){end(a,'perdida');continue}
-    a.sent++;out.push(['R',id,a.id,a.target,a.kind,a.item].join('~'));break}
+    a.sent++;out.push(['R',id,a.id,a.target,a.kind,a.item,...(a.sessionId?[a.sessionId]:[])].join('~'));break}
    if(!line.length)tries.delete(id);
   }
   return out;

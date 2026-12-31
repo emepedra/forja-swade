@@ -113,7 +113,7 @@ test('C07–C10 rejeita alvo ausente, arma guardada e rodada velha; dano não li
   await p.ask(query('d','ct.2.old','-','00000003'));
   assert.deepEqual(p.posts,[['/acao',{sheet:'id-1',id:'00000003',kind:'d',item:'ct.2.old',target:'-'}]]);
 });
-test('C08 caracterização do transporte ASCII simulado de receive em Lua: sublinhado trunca item aceito na ponte',async()=>{
+test('C08 caracterização do transporte ASCII simulado de receive em Lua: preserva item com sublinhado e sessão opcional',async()=>{
   const b=await bridge();
   await b.post('/acao',{sheet:'id-1',...query('w','arco_longo','ct.2')});
   const [line]=await b.poll();
@@ -121,7 +121,9 @@ test('C08 caracterização do transporte ASCII simulado de receive em Lua: subli
   // Tradução restrita das classes Lua de receive, obtidas da própria fonte.
   const pattern=script('fg/extension/scripts/mesa_pirata_ponte.lua').match(/gmatch\("(\\nR~[^"]+)"/)[1];
   const ascii=new RegExp(pattern.replaceAll('%w','a-zA-Z0-9').replaceAll('%x','[a-fA-F0-9]').replaceAll('%a','a-zA-Z').replaceAll('%.','\\.').replaceAll('%-','\\-'));
-  assert.deepEqual(ascii.exec('\n'+line).slice(1),['id-1','00000001','ct.2','w','arco']);
+  assert.deepEqual(ascii.exec('\n'+line).slice(1),['id-1','00000001','ct.2','w','arco_longo','']);
+  const sid='a'.repeat(32);
+  assert.deepEqual(ascii.exec('\n'+line+'~'+sid).slice(1),['id-1','00000001','ct.2','w','arco_longo',sid]);
 });
 test('C12–C31 /acao recusa pedidos especiais fora do contrato, id inválido e equipamento com alvo',async()=>{
   const b=await bridge();

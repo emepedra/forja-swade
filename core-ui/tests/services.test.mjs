@@ -41,8 +41,8 @@ test('sem ficha é null; sem visibilidade não vaza mapa ou nome',async()=>{
 test('escrita nativa não é ACK: ignora ID incorreto, confirma só done correto e não repete',async()=>{
  const f=fixture(), p={id:'a:vigor',requestId:'client-1'},job=f.api.command('action',p);
  await new Promise(r=>setTimeout(r,8));assert.equal(f.writes.length,1);const [path,q]=f.writes[0];assert.equal(path,a+'/ask');assert.equal(q.target,'x');
- f.put(a+'/state',{done:{id:'deadbeef',code:'ok'}}); await new Promise(r=>setTimeout(r,6));f.put(a+'/state',{done:{id:q.id,code:'ok',sessionId:q.sessionId}});
- assert.equal((await job).ok,true);assert.equal((await f.api.command('action',p)).ok,true);assert.equal(f.writes.length,1);
+ f.put(a+'/state',{done:{id:'deadbeef',code:'ok'}}); await new Promise(r=>setTimeout(r,6));f.put(a+'/state',{done:{id:q.id,code:'ok',sessionId:q.sessionId,roll:{total:9,outcome:'raise',parry:4}}});
+ assert.deepEqual((await job).data,{commandId:q.id,requestId:p.requestId,sessionId:q.sessionId,roll:{total:9,outcome:'raise'}});assert.equal((await f.api.command('action',p)).ok,true);assert.equal(f.writes.length,1);
 });
 test('fim de turno é ligado a vez, rodada e sessão do FG; recibo sem sessão nunca basta',async()=>{
  const f=fixture(),sid='a'.repeat(32),actor={id:'combattracker.list.id-1',turn:true,pc:true,uid},turnId='3:'+actor.id;
@@ -166,4 +166,28 @@ test('subscribe sessão reflete revogação e unsubscribe não dispara mais',asy
  const f=fixture(),out=[];const stop=f.api.subscribe('session',{},x=>out.push(x));await new Promise(r=>setTimeout(r,9));assert.equal(out.at(-1).data.role,'player');
  f.put('forjaNaval/access/'+uid,null);await new Promise(r=>setTimeout(r,9));assert.ok(!out.at(-1).data);stop();const n=out.length;
  f.put('forjaNaval/access/'+uid,{role:'player'});await new Promise(r=>setTimeout(r,9));assert.equal(out.length,n);
+});
+test('combate projeta iniciativa revelada, vez e permissão sem dados do mapa',async()=>{
+ const f=fixture(),id='combattracker.list.pc',sid='a'.repeat(32);
+ f.put(r+'/scene',{round:3,list:[{id:'npc',name:'Desconhecido',parry:8},{id,name:'PJ',uid,turn:true}]});
+ f.put(a+'/state',{acts:[{kind:'t',item:'pass-3'}]});
+ assert.deepEqual((await f.api.query('combat')).data,{
+  initiative:['Desconhecido','PJ'],active:'PJ',myTurn:true,canEndTurn:true,turnId:'3:'+id,sessionId:sid
+ });
+ f.put(r+'/bridge',null);
+ assert.deepEqual((await f.api.query('combat')).data.initiative,[]);
+});
+test('queda após envio: a nova sessão aceita nova intenção sem reenviar a incerta',async()=>{
+ const f=fixture(),p={id:'a:vigor',requestId:'primeira'};
+ assert.equal((await f.api.command('action',p)).pending,true);
+ f.put(r+'/bridge',{at:Date.now(),sessionId:'c'.repeat(32)});
+ assert.equal((await f.api.command('action',p)).pending,true);
+ assert.equal(f.writes.length,1);
+ f.t.write=async(path,q)=>{
+  f.writes.push([path,q]);
+  f.put(a+'/state',{done:{id:q.id,sessionId:q.sessionId,code:'ok'}});
+ };
+ const next=await f.api.command('action',{...p,requestId:'segunda'});
+ assert.equal(next.ok,true);assert.equal(f.writes.length,2);
+ assert.notEqual(f.writes[0][1].id,f.writes[1][1].id);
 });

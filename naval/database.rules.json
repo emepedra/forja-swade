@@ -897,6 +897,13 @@
                 }
               },
               "done": {
+                "roll": {
+                  ".validate": "newData.parent().child('sessionId').isString() && newData.parent().child('code').val() === 'ok' && newData.hasChild('total') && (newData.hasChild('damage') !== newData.hasChild('outcome'))",
+                  "total": { ".validate": "newData.isNumber() && newData.val() >= -99999 && newData.val() <= 99999 && newData.val() % 1 === 0" },
+                  "damage": { ".validate": "newData.isNumber() && newData.val() === newData.parent().child('total').val()" },
+                  "outcome": { ".validate": "newData.isString() && newData.val().matches(/^(failure|success|raise|unknown)$/)" },
+                  "$other": { ".validate": false }
+                },
                 "sessionId": { ".validate": "newData.isString() && newData.val().matches(/^[a-f0-9]{32}$/)" },
                 ".validate": "newData.hasChildren(['id','code'])",
                 "id": {

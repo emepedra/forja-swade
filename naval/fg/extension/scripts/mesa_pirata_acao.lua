@@ -199,7 +199,45 @@ local function shortcut(nodeCT)
 end
 
 -- Devolve "ok" ou o motivo de nao ter feito. sTarget: caminho no rastreador, "x" para limpar, "-" para deixar como esta.
-local function perform(node,sTarget,sKind,sItem,sID)
+-- O dado da resolução pode chegar depois da chamada a rollAttack/rollDamage.
+-- O marcador acompanha apenas a rolagem disparada por este pedido.
+local pendingResults, resultHooks = {}, {}
+local function captureResult(kind, roll, result, source)
+ if not Session.IsHost or type(roll) ~= "table" or roll.bSecret ~= false or roll.bTower
+   or type(result) ~= "table" or result.bSecret or not source then return end
+ local path = ActorManager.getCreatureNodeName(source)
+ local record = pendingResults[path]
+ if not record or record.kind ~= kind then return end
+ local data = RollsManager.getUserDataTable(roll)
+ if type(data) ~= "table" or data.mesaOrder ~= record.tag then return end
+ local total = kind == "damage" and result.nDamage or result.nTotal
+ if type(total) ~= "number" or total ~= math.floor(total) or math.abs(total) > 99999 then return end
+ local outcome = "unknown"
+ if kind == "damage" then outcome = "damage"
+ elseif result.bRaise == true then outcome = "raise"
+ elseif result.bHit == true then outcome = "success"
+ elseif result.bHit == false or result.bCriticalFailure == true then outcome = "failure" end
+ record.wire = record.tag .. ":" .. outcome .. ":" .. string.format("%d",total)
+end
+
+function initResults()
+ if not Session.IsHost or not RollsManager or not RollsManager.getUserDataTable
+   or not ActorManager.getCreatureNodeName then return end
+ local function register(kind, hook)
+  if hook and not resultHooks[kind] then
+   resultHooks[kind] = pcall(hook, nil, function(...) captureResult(kind, ...) end)
+  end
+ end
+ register("trait", RollsManager.registerTraitResolutionSubHandler)
+ register("damage", RollsManager.registerResolutionSubHandler)
+end
+
+function resultWire(node)
+ local record = pendingResults[DB.getPath(node)]
+ return record and record.wire or ""
+end
+
+local function perform(node,sTarget,sKind,sItem,sID,sessionId)
 	if sKind=="t" then MesaPirataBenes.benesInvalidate(node); return MesaPirataTurno.perform(node,sTarget,sItem); end
 	if sKind=="j" then return MesaPirataPP.ppPerform(node,sTarget,sItem,sID); end
 	if sKind=="b" then return MesaPirataBenes.benesPerform(node,sTarget,sItem,sID); end
@@ -272,7 +310,13 @@ local function perform(node,sTarget,sKind,sItem,sID)
 		if not unskilled or DB.getPath(unskilled)~=DB.getPath(traitNode) then MesaPirataBenes.benesPrepare(node,traitNode,rData,sID); end
 	end
 	if nodeCT then wrapTargeting(); bAim = true; else rData.bNoTargeting = true; end
-	if rHit then
+	local kind = rHit and "damage" or "trait";
+ if resultHooks[kind] and sessionId and #sessionId == 32 then
+  local tag = sessionId .. ":" .. sID
+  rData.mesaOrder = tag
+  pendingResults[DB.getPath(node)] = {tag=tag,kind=kind,wire=tag .. ":pending"}
+ end
+ if rHit then
 		TraitManager.rollDamage(rActor, rHit.attack, rData);
 	elseif sKind == "s" then
 		TraitManager.rollTrait(rActor, DB.getChild(nodeItem, "skill"), rData);
@@ -286,12 +330,13 @@ local function perform(node,sTarget,sKind,sItem,sID)
 end
 
 -- Cada pedido vale uma vez. A resposta fica na ficha, para uma repeticao da ponte nao rolar de novo.
-function run(node, sID, sTarget, sKind, sItem)
+function run(node, sID, sTarget, sKind, sItem, sessionId)
 	bAim = false;
 	if DB.getValue(node, "mesapirata.acao", ""):sub(1, 8) == sID then
 		return;
 	end
+	pendingResults[DB.getPath(node)] = nil;
 	-- Marca antes de rolar: um erro no meio nao pode virar rolagem repetida.
 	DB.setValue(node, "mesapirata.acao", "string", sID .. "-erro");
-	DB.setValue(node, "mesapirata.acao", "string", sID .. "-" .. perform(node, sTarget, sKind, sItem,sID));
+	DB.setValue(node, "mesapirata.acao", "string", sID .. "-" .. perform(node, sTarget, sKind, sItem,sID,sessionId));
 end

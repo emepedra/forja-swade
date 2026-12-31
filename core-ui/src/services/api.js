@@ -102,6 +102,7 @@ export function createApi(options={}){
    case 'master':v=await master(t,c);break;
    case 'shipDetail': {const n=await readNaval(t,c,bridge);if(n){v=navalShip(n,c,p.id);if(!v)throw Error('Navio indisponível.');break}if(p.id!==c.room)throw Error('Navio indisponível.');/* legado */}
    case 'ship': {const n=await readNaval(t,c,bridge);v=n?navalShip(n,c):projectShip(c.room,await t.read(c.r+'/ship'),{});break;}
+   case 'combat':v=await combatView(t,c);break;
    case 'map':v=await mapView(t,c);break;
    default:return fail('Consulta indisponível.');
    }
@@ -140,6 +141,15 @@ export function createApi(options={}){
   if(!tx.committed||tx.value?.portrait!==ref)throw Error('A referência final do retrato mudou.');
   // Só remova a referência privada quando a pública da mesa for confirmada.
   await t.transaction(dpath,old=>{if(!c.valid()||old?.portrait!==oldRef)return;if(old.sheetJson==='null'||(old.revision??old.at)===expectedRevision)return null;const {portrait,...rest}=old;return rest});
+ }
+ async function combatView(t,c){
+  const b=await bridge(t,c);
+  const [scene,state]=b.connected?await Promise.all([t.read(c.r+'/scene'),t.read(c.a+'/state')]):[];
+  // A cena já vem na ordem nativa e com nomes filtrados pela extensão.
+  const rows=values(scene?.list),active=rows.filter(row=>row.turn===true);
+  const actor=active.length===1?active[0]:null,myTurn=!!actor&&actor.uid===c.uid;
+  return {initiative:rows.map(row=>row.name),active:actor?.name??null,myTurn,turnId:actor?scene.round+':'+actor.id:null,
+   sessionId:b.sessionId??null,canEndTurn:myTurn&&values(state?.acts).some(a=>a.kind==='t'&&a.item==='pass-'+scene.round)};
  }
  async function mapView(t,c){
   const b=await bridge(t,c),[scene,state]=await Promise.all([t.read(c.r+'/scene'),t.read(c.a+'/state')]);
@@ -229,9 +239,9 @@ export function createApi(options={}){
      if(c&&validId(c.room)&&kind!=='session'){
       if(['sheet','draft','characterDetail'].includes(kind)){const who=kind==='characterDetail'&&c.session.role==='master'&&/^[\w-]+$/.test(p.id)?p.id:c.uid,s='forjaNaval/sheets/'+c.room+'/'+who,a='forjaNaval/actions/'+c.room+'/'+who;
        paths.push(serverDraftPath(c),s+'/fields',s+'/meta',s+'/fg/coreRequest',a+'/sheetReceipt',c.r+'/unlocks',c.r+'/players/'+who,a+'/state')}
-      if(['master','map','bridge','sheet','characterDetail'].includes(kind))paths.push(c.r+'/bridge',c.r+'/scene');
+      if(['master','combat','map','bridge','sheet','characterDetail'].includes(kind))paths.push(c.r+'/bridge',c.r+'/scene');
       if(kind==='portrait'){const who=c.session.role==='master'&&typeof p.id==='string'&&/^[\w-]{1,128}$/.test(p.id)?p.id:c.uid;paths.push(serverDraftPath(c),c.r+'/players/'+who,'forjaNaval/sheets/'+c.room+'/'+who+'/fields/portrait')}
-      if(kind==='map')paths.push(c.a+'/state');
+      if(kind==='map'||kind==='combat')paths.push(c.a+'/state');
       if(['ship','shipDetail','master'].includes(kind))paths.push(c.r+'/ship',c.r+'/bridge','forjaNaval/coreNaval/'+c.room+(c.session.role==='master'?'/master':'/players/'+c.uid));
       if(kind==='master'&&c.session.role==='master')paths.push(c.r+'/players',c.r+'/unlocks','forjaNaval/access','forjaNaval/profileAuth/directory');
      }
@@ -241,7 +251,7 @@ export function createApi(options={}){
     if(!dead&&seq===run)callback(result);
   })};
   updates.add(refresh);Promise.resolve().then(transport).then(t=>{if(!dead)offAuth=t.authChanged(refresh)}).catch(()=>{});refresh();
-  if(['bridge','master','map','ship','shipDetail','characterDetail'].includes(kind)){timer=setInterval(refresh,5000);timer.unref?.()}
+  if(['bridge','master','combat','map','ship','shipDetail','characterDetail'].includes(kind)){timer=setInterval(refresh,5000);timer.unref?.()}
   return ()=>{dead=true;run++;offAuth?.();offs.forEach(f=>f());updates.delete(refresh);clearInterval(timer)};
  }
  return {query,command,subscribe};

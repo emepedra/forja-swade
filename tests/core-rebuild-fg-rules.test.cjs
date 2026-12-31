@@ -16,6 +16,11 @@ test('emulador: só mestre publica pulso e recibo, sessão fresca e mesma requis
  const beat={sessionId:request.sessionId,at:Date.now()};
  denied(await put(roomBase+'bridge',beat,p));a.equal(await put(roomBase+'bridge',beat,m),200);a.equal(await db(roomBase+'bridge',{auth:p}),200);
  denied(await put(roomBase+'bridge',{...beat,at:Date.now()-60000},m));denied(await put(roomBase+'bridge',{...beat,pin:'never'},m));
+ const state='actions/'+room+'/p/state',done={id:'1234abcd',code:'ok',sessionId:beat.sessionId,roll:{total:8,outcome:'raise'}};
+ const result={at:Date.now(),done};
+ a.equal(await put(state,result,m),200);a.equal(await db(state,{auth:p}),200);
+ denied(await db(state,{auth:q}));denied(await put(state,result,p));
+ denied(await put(state,{...result,done:{...done,roll:{...done.roll,parry:5}}},m));
  const fields={characterId:request.characterId,name:'Teste',attrs:{Vigor:4},skills:{Lutar:1}},meta={at:Date.now(),by:'p',active:true};
  await seed(sheet,null);
  a.equal(await put(sheet,{fields,meta,fg:{coreRequest:request,asked:Date.now(),requestedCharacterId:request.characterId}},p),200);

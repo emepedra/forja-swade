@@ -3,9 +3,9 @@ const {test}=require('node:test'),a=require('node:assert/strict'),http=require('
 const {createBridge}=require('../naval/fg/ponte.cjs'),FG=require('./fg-simulado.cjs'),A=require('../naval/acao.js'),{dec}=require('../personagem/ficha-fg.js');
 const lua={skip:!FG.available&&'instale as dependências (fengari)'};
 async function table(t,opts={}){
- const b=createBridge({hold:30,limit:400,...opts});await new Promise(r=>b.server.listen(0,'127.0.0.1',r));const port=b.server.address().port,m={port,texts:[],answers:[]};
+ const b=createBridge({hold:30,limit:400,...opts});await new Promise(r=>b.server.listen(0,'127.0.0.1',r));const port=b.server.address().port,m={port,texts:[],answers:[],receipts:[]};
  m.post=(url,body)=>new Promise((ok,no)=>{const r=http.request({host:'127.0.0.1',port,path:url,method:'POST',agent:false,headers:{Host:'localhost:'+port,Origin:'http://localhost:'+port,'Content-Type':'application/json'}},x=>{x.resume();x.on('end',()=>ok(x.statusCode))});r.on('error',no);r.end(JSON.stringify(body))});
- await new Promise(ok=>{m.es=http.get({host:'127.0.0.1',port,path:'/eventos',agent:false,headers:{Host:'localhost:'+port}},r=>{let buf='';r.setEncoding('utf8');r.on('error',()=>{});r.on('data',d=>{buf+=d;let i;while((i=buf.indexOf('\n\n'))>=0){const e=buf.slice(0,i);buf=buf.slice(i+2);if(e.startsWith('event: cena'))m.texts.push(JSON.parse(e.split('data: ')[1]).text);if(e.startsWith('event: acao'))m.answers.push(JSON.parse(e.split('data: ')[1]).code)}});ok()})});
+ await new Promise(ok=>{m.es=http.get({host:'127.0.0.1',port,path:'/eventos',agent:false,headers:{Host:'localhost:'+port}},r=>{let buf='';r.setEncoding('utf8');r.on('error',()=>{});r.on('data',d=>{buf+=d;let i;while((i=buf.indexOf('\n\n'))>=0){const e=buf.slice(0,i);buf=buf.slice(i+2);if(e.startsWith('event: '))m.onEvent?.(e.split('\n')[0].slice(7),JSON.parse(e.split('data: ')[1]));if(e.startsWith('event: cena'))m.texts.push(JSON.parse(e.split('data: ')[1]).text);if(e.startsWith('event: vivo'))m.sessionId=JSON.parse(e.split('data: ')[1]).sessionId;if(e.startsWith('event: acao')){const receipt=JSON.parse(e.split('data: ')[1]);m.answers.push(receipt.code);m.receipts.push(receipt)}}});ok()})});
  await m.post('/vinculos',{links:[{id:'id-1',uid:'u1',link:'abcdef12',from:'forja'},{id:'id-2',uid:'u2',link:'abcdef34',from:'forja'}]});await m.post('/valores',{online:true,players:{}});m.scene=()=>A.read(m.texts.at(-1),dec);
  t.after(()=>{m.es.destroy();b.server.close();b.server.closeAllConnections()});return m;
 }
@@ -89,4 +89,120 @@ test('equipamento pela fila HTTP: guardar impede ataque obsoleto e equipar volta
  await m.ask('-','w',item);await m.turns(3);a.equal(m.answers.at(-1),'acao');a.equal(w.rolls(),'');
  await m.ask('-','e',item);await m.turns(4);a.equal(w.get('id-1','weaponlist.'+item+'.carried'),2);a.equal(w.rolls(),'');
  await m.ask('-','w',item);await m.turns(4);a.equal(m.answers.at(-1),'ok');a.match(w.rolls(),/Goblin/);
+});
+
+function simulateResolution(w){
+ w.run(`
+  local trait,damage
+  ActorManager.getCreatureNodeName=function(actor) return actor.recordname end
+  RollsManager={getUserDataTable=function(roll) return roll.user end,
+   registerTraitResolutionSubHandler=function(_,f) trait=f end,
+   registerResolutionSubHandler=function(_,f) damage=f end}
+  MesaPirataAcao.initResults()
+  local function wrap(original,callback)
+   return function(actor,item,data)
+    original(actor,item,data)
+    resolveRoll=function(secret,source,result)
+     callback({bSecret=secret,user=data},result,{recordname=source})
+    end
+    if autoResolve then autoResolve(actor,item,data,callback) end
+   end
+  end
+  TraitManager.rollAttack=wrap(TraitManager.rollAttack,trait)
+  TraitManager.rollTrait=wrap(TraitManager.rollTrait,trait)
+  TraitManager.rollDamage=wrap(TraitManager.rollDamage,damage)
+ `);
+}
+test('resolução só do pedido público e do próprio ator entra no recibo',lua,async t=>{
+ const {m,w}=await fight(t);simulateResolution(w);
+ const q={sheet:'id-1',sessionId:m.sessionId,id:id(),kind:'w',item:'id-00001',target:w.ctPath('id-00002')};
+ a.equal(await m.post('/acao',q),200);await m.turns(1);
+ w.run(`resolveRoll(true,'charsheet.id-1',{nTotal=99,bHit=true})
+        resolveRoll(false,'charsheet.id-2',{nTotal=88,bHit=true})`);
+ await m.turns(1);a.deepEqual(m.receipts,[]);
+ w.run(`resolveRoll(false,'charsheet.id-1',{nTotal=8,bRaise=true,nParry=44,nToughness=55})`);
+ await m.turns(3);
+ a.deepEqual(m.receipts,[{id:q.sheet,acao:q.id,sessionId:q.sessionId,code:'ok',roll:{total:8,outcome:'raise'}}]);
+});
+
+test('Core até o FG simulado: dois jogadores, erro, acerto, dano, bene e passagem de turno',lua,async t=>{
+ const {m,w}=await fight(t);
+ simulateResolution(w);
+ w.combatant('id-00005','Segundo PJ',{sheet:'id-2'});
+ w.die('id-2','agility','d6');
+ w.put('id-1','main.bennies',2);
+ w.ctSet('id-00001','active',1);
+ w.run(`
+  DB.setValue('combattracker','round','number',3)
+  CombatManager.getActiveCT=function() return ct['id-1'] end
+  CombatManager2.getGroupFromCombatant=function(n) return n end
+  CombatManager2.getGroupCombatantNodes=function(n) return {n} end
+  CombatManager2.isGroupOnHold=function() return false end
+  QuickChaseManager={isAnyChaseActive=function() return false end}
+  CombatManager2.deliverEndTurnMessage=function() end
+  CombatManager2.nextActor=function()
+   DB.setValue(ct['id-1'],'active','number',0)
+   DB.setValue(ct['id-2'],'active','number',1)
+   CombatManager.getActiveCT=function() return ct['id-2'] end
+  end
+  BennyManager={consumeOneBenny=function(actor)
+   local n=DB.findNode(actor.recordname)
+   DB.setValue(n,'main.bennies','number',DB.getValue(n,'main.bennies')-1)
+  end}
+  score=2
+  function autoResolve(actor,item,data,callback)
+   if actor.recordname=='charsheet.id-2' then
+    callback({user=data,bSecret=false},{nTotal=11,bRaise=true},actor);return
+   end
+   local damage=data.sPendingResultNodeName~=nil
+   callback({user=data,bSecret=false},damage and {nDamage=10} or {nTotal=score,bHit=score>=5},actor)
+   if not damage and score>=5 then
+    local target=DB.findNode(data.aTargets[1].recordname)
+    local hit=DB.createChild(DB.createChild(target,'pendingattacks'))
+    DB.setValue(hit,'attackernodename','string',actor.recordname)
+    DB.setValue(hit,'attacknodename','string',DB.getPath(item))
+    DB.setValue(hit,'attackresult','number',1)
+    DB.setValue(hit,'attackscore','number',score)
+    DB.setValue(hit,'defensescore','number',5)
+   end
+  end`);
+ await m.turns(5);
+ const [one,two]=await require('./core-combat-sim.cjs').players(m);
+ async function drive(p){
+  let done=false;p.finally(()=>{done=true});
+  for(let i=0;!done&&i<35;i++)await w.turn();
+  const result=await p;a.equal(result.ok,true,JSON.stringify(result));return result.data;
+ }
+ const targetId=w.ctPath('id-00002'),first={id:'w:id-00001',targetId,requestId:'miss'};
+ const both=Promise.all([one.command('action',first),two.command('action',{id:'a:agility',requestId:'other'})]);
+ await drive(both.then(data=>({ok:true,data})));
+ const [miss,other]=await both;
+ a.equal(other.ok,true,JSON.stringify(other));a.deepEqual(other.data.roll,{total:11,outcome:'raise'});
+ a.deepEqual(miss.data.roll,{total:2,outcome:'failure'});
+ a.equal(m.scene().sheets['id-1'].hits.length,0);
+ const count=w.rolls();
+ a.deepEqual((await one.command('action',first)).data,miss.data);
+ a.equal(w.rolls(),count);
+ w.run('score=7');
+ const hit=await drive(one.command('action',{...first,requestId:'hit'}));
+ a.deepEqual(hit.roll,{total:7,outcome:'success'});
+ await m.turns(4);
+ const [pendingHit]=m.scene().sheets['id-1'].hits;
+ const damage=await drive(one.command('action',{id:'d:'+pendingHit.item,requestId:'damage'}));
+ a.deepEqual(damage.roll,{total:10,damage:10});
+ const spend={id:'b:spend',requestId:'bene'};
+ const spending=one.command('action',spend);
+ for(let i=0;i<12&&w.get('id-1','main.bennies')===2;i++)await w.turn();
+ a.equal(w.get('id-1','main.bennies'),1);
+ const previous=m.sessionId;
+ w.retry();await m.turns(5);
+ a.notEqual(m.sessionId,previous);
+ a.equal((await spending).pending,true);
+ a.equal((await one.command('action',spend)).pending,true);a.equal(w.get('id-1','main.bennies'),1);
+ const turn=(await one.query('combat')).data;
+ a.equal(turn.myTurn,true);a.equal((await two.query('combat')).data.myTurn,false);
+ await drive(one.command('endTurn',{sessionId:turn.sessionId,turnId:turn.turnId,requestId:'pass'}));
+ await m.turns(4);
+ a.equal((await two.query('combat')).data.myTurn,true);
+ a.equal(w.rolls().split('|').length,4);
 });
