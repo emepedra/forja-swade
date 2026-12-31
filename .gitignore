@@ -22,3 +22,6 @@ redirect-public/
 
 !/assets-uikit/*.png
 !/assets-uikit/edges/*.png
+
+# Grafo local do Graphify
+graphify-out/

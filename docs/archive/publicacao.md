@@ -6,7 +6,7 @@
 - `fonte/firebase-public/`: pacote novo, feito da `mesa-pirata` em `81a3e66`. Se a branch mudar, refazer.
 - `firebase.novo.json` e `firebase.anterior.json`: só o site `mesa-pirata-agghhhh`. Não têm regras de banco nem de Storage, para nada disso subir por engano.
 
-**Antes de publicar:** Pedra decidiu em 28/12 esconder o conteúdo que depende da liberação do mestre. O bloqueio ainda não existe ([liberacao-mestre.md](liberacao-mestre.md)), e o pacote atual mostra tudo. Refazer o pacote depois dele.
+**Antes de publicar:** Pedra decidiu em 28/12 esconder o conteúdo que depende da liberação do mestre. O bloqueio ainda não existe ([liberacao-mestre.md](../liberacao-mestre.md)), e o pacote atual mostra tudo. Refazer o pacote depois dele.
 
 ## Ordem
 

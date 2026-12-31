@@ -4,6 +4,7 @@
   "version": "0.10.5",
   "scripts": {
     "test": "node --test tests/*.test.cjs",
+    "verify": "node naval/build.cjs --check && node scripts/checar-sintaxe.cjs && node --test tests/arquitetura.test.cjs && npm test",
     "stage": "node naval/stage.cjs",
     "emulators": "firebase emulators:start --config firebase.local.json --project demo-forja-naval --only auth,database,storage,hosting",
     "test:criacao": "node tests/criacao-guiada.cjs",
