@@ -17,3 +17,7 @@ body{overflow-wrap:anywhere}
 .brand,.status-line,.header-inner>*,.section-title>*,.profile-grid>*,.panel>*,h1,h2,h3{min-width:0;max-width:100%}
 .brand{flex:1 1 180px;overflow-wrap:anywhere}
 button{max-width:100%;overflow-wrap:anywhere}
+.build-label{font-size:.8rem;color:#465363;text-align:center;padding:.8rem;overflow-wrap:anywhere}
+
+/* Controles nativos de seleção de arquivo têm largura intrínseca; nunca estouram o cartão. */
+label,input,textarea,select{min-width:0;max-width:100%}input[type=file]{width:100%;min-width:0;display:block;overflow:hidden}label.field{grid-template-columns:minmax(0,1fr)}

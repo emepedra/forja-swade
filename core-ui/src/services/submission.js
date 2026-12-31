@@ -30,7 +30,36 @@ export function prepare(base,input,unlocks,id){
 }
 // Conjugado do ID no mesmo alfabeto aceito em history; separa a versão anterior da candidata.
 export const candidateKey=id=>((parseInt(id[0],16)^8).toString(16))+id.slice(1);
+export const masterFields=s=>[{id:'name',label:'Nome do personagem',value:s?.name||'',type:'text',maxLength:80},{id:'concept',label:'Conceito',value:s?.concept||'',type:'text',maxLength:200},{id:'background',label:'História',value:s?.background||'',type:'text',maxLength:9798}];
 export const canAdvance=(sheet,unlocks)=>sheet?.phase==='play'&&(Number.isInteger(unlocks?.partyLevel)?(sheet.advances||0)<unlocks.partyLevel:unlocks?.levelUp===true);
+// O mestre corrige apenas campos de texto nativamente suportados pelo FG, sem assumir a identidade do alvo.
+export async function editExistingCharacter({t,c,p,bridge,timeout}){
+ const uid=p.profileId;if(c.session.role!=='master'||p.kind!=='character'||typeof uid!=='string'||!/^mp-link-[a-f0-9]{32}$/.test(uid)||uid===c.uid||!validId(p.id)||!t.transaction)return fail('Ficha de jogador indisponível para edição.');
+ const path='forjaNaval/sheets/'+c.room+'/'+uid,receipt='forjaNaval/actions/'+c.room+'/'+uid+'/sheetReceipt';
+ const [doc,r,card,b]=await Promise.all([t.read(path),t.read(receipt),t.read(c.r+'/players/'+uid),bridge(t,c)]);
+ const previous=doc?.fg?.coreRequest;
+ if(!b.connected||!doc?.fields||doc.meta?.active!==true||doc.fields.characterId!==p.id||!card||!receiptMatches(previous,r)||previous.characterId!==p.id||previous.digest!==p.revision||await digest(doc.fields)!==p.revision)return fail('Esta ficha ainda não tem uma revisão confirmada para editar.');
+ const allowed=masterFields(doc.fields),keys=Object.keys(p.patch||{});if(!keys.length||keys.some(k=>{const f=allowed.find(x=>x.id===k),v=p.patch[k];return !f||typeof v!=='string'||v.length>f.maxLength||k==='name'&&!v.trim()}))return fail('Apenas nome, conceito e história estão disponíveis nesta edição.');
+ const fields={...doc.fields};for(const k of keys)fields[k]=p.patch[k];
+ if(String(fields.concept||'').length+String(fields.background||'').length+(fields.concept&&fields.background?2:0)>10000)return fail('O texto da ficha excede o limite do Fantasy Grounds.');
+ const hash=await digest(fields);if(hash===p.revision)return fail('A ficha já contém esses valores.');
+ const q={id:guid(),sessionId:b.sessionId,characterId:p.id,digest:hash};
+ const live=await bridge(t,c);if(!c.valid()||live.sessionId!==q.sessionId)return fail('A sessão do Fantasy Grounds mudou.');
+ const tx=await t.transaction(path,old=>{
+  if(!c.valid()||old?.meta?.active!==true||stable(old.fields)!==stable(doc.fields)||stable(old.fg?.coreRequest)!==stable(previous))return;
+  const h=(data,reason)=>({at:t.stamp,by:c.uid,reason,characterId:q.characterId,name:String(data.name||'').slice(0,80),json:JSON.stringify(sheetCodec.fromTree(data))});
+  const history={...old.history,[q.id]:h(old.fields,'Antes da revisão Core'),[candidateKey(q.id)]:h(fields,'Conteúdo da revisão Core')};
+  const protectedKeys=[q.id,candidateKey(q.id)],older=Object.entries(history).filter(([k])=>!protectedKeys.includes(k)).sort((a,b)=>(b[1].at||0)-(a[1].at||0));for(const [k] of older.slice(18))delete history[k];
+  // asked/go não mudam: a identidade desta ficha já foi confirmada pelo FG.
+  return {...old,fields,history,fg:{...old.fg,coreRequest:q},meta:{...old.meta,at:t.stamp,by:c.uid}};
+ });
+ if(!tx.committed)return fail('A ficha mudou em outro aparelho. Atualize antes de editar.');
+ const result=await ackChannel({t,path:receipt,valid:c.valid,timeout,send:async()=>{},disconnectPaths:[['.info/connected',v=>v===true],[c.r+'/bridge',v=>v?.sessionId===q.sessionId],['forjaNaval/campaignRoom',v=>v===c.room]],receipt:v=>receiptMatches(q,v)?success(v):null});
+ if(!result.ok)return result;
+ const current=await bridge(t,c),final=await t.read(path);
+ if(!c.valid()||current.sessionId!==q.sessionId||final?.meta?.active!==true||final?.fg?.coreRequest?.id!==q.id||final?.fields?.characterId!==p.id||await digest(final.fields)!==q.digest)return {...fail('A confirmação chegou, mas a sessão ou ficha mudou. Confira a mesa.'),pending:true};
+ return success({id:p.id,profile:{id:uid},revision:q.digest,sheet:unpack(final.fields),requestId:q.id});
+}
 export async function submit({t,c,p,kind='submitSheet',bridge,timeout,storage,localKey,signal}){
  const beat=await bridge(t,c);if(!beat.connected)return fail('Sem conexão confirmada com o Fantasy Grounds. Salve um rascunho.');
  const doc=await t.read(c.s),existing=doc?.fields?unpack(doc.fields):null,prior=doc?.fg?.coreRequest;

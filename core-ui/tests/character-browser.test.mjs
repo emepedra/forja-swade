@@ -18,13 +18,15 @@ const s=openDraft({sheet:null,editing:false});Object.assign(s,{name:'Marinheira 
 const params=new URLSearchParams(location.search);window.calls=[];const online=params.has('online'),edit=params.has('edit');const meta={id:edit?'s-ficticia':null,revision:edit?'revisao-A':null,editing:edit,sheet:edit?{...s,phase:'play',characterId:'s-ficticia',wounds:2,advances:0}:s};
 const initialRequest={id:'primeiro-pedido',characterId:'primeira-ficha',digest:'primeiro-digest',sessionId:'sessao-anterior'};let confirmed=false;
 const queryFirst=k=>k==='draft'?{ok:true,data:confirmed?{id:initialRequest.characterId,revision:initialRequest.digest,sheet:{...s,phase:'play'},editing:true,confirmedSubmission:{...initialRequest,sessionId:'sessao-nova'}}:{sheet:null,editing:false,submitted:initialRequest}}:k==='sheet'?confirmed?{ok:true,data:{id:initialRequest.characterId,revision:initialRequest.digest,sheet:{...s,phase:'play'},confirmedSubmission:{...initialRequest,sessionId:'sessao-nova'}}}:{ok:false,pending:true}:null;
-const api={async query(k){const first=params.has('first-pending')&&queryFirst(k);if(first)return first;return {ok:true,data:k==='draft'?params.has('read-only')?{...meta,readOnly:true}:meta:k==='bridge'?{connected:online}:k==='sheet'?{id:'s-ficticia',revision:'revisao-A',readOnly:params.has('pending'),pendingRevision:params.has('pending')?{id:'pedido-ficticio'}:null,sheet:{...s,phase:'play'},levelUp:{allowed:online},resources:[{kind:'wounds',label:'Ferimentos',value:2,max:3}],actions:[{id:'s:Lutar',label:'Lutar',enabled:true}]}:null}},subscribe(k,p,cb){if(k==='draft')window.pushDraft=patch=>cb({ok:true,data:{...meta,...patch}});return ()=>{}},async command(k,p){window.calls.push({k,p});if(params.has('first-pending')&&k==='recheckSheet'){confirmed=true;return {ok:true}}return k==='submitSheet'&&edit?{ok:false,pending:true}:{ok:true}}};
+const api={async query(k){if(k==='portrait'){const r=await fetch('/__portrait',{cache:'no-store'});const stored=await r.json();return {ok:true,data:stored?{ref:stored.url,blob:await (await fetch(stored.url,{cache:'no-store'})).blob()}:null}}const first=params.has('first-pending')&&queryFirst(k);if(first)return first;return {ok:true,data:k==='draft'?params.has('read-only')?{...meta,readOnly:true}:meta:k==='bridge'?{connected:online}:k==='sheet'?{id:'s-ficticia',revision:'revisao-A',readOnly:params.has('pending'),pendingRevision:params.has('pending')?{id:'pedido-ficticio'}:null,sheet:{...s,phase:'play'},levelUp:{allowed:online},resources:[{kind:'wounds',label:'Ferimentos',value:2,max:3}],actions:[{id:'s:Lutar',label:'Lutar',enabled:true}]}:null}},subscribe(k,p,cb){if(k==='draft')window.pushDraft=patch=>cb({ok:true,data:{...meta,...patch}});return ()=>{}},async command(k,p){if(k==='uploadPortrait'){window.calls.push({k,type:p.file?.type,size:p.file?.size});if(params.has('portrait-fail'))return {ok:false,error:'Falha sintética de armazenamento'};const r=await fetch('/__portrait',{method:'POST',body:p.file});return {ok:r.ok}}window.calls.push({k,p});if(k==='saveDraft'&&!online)return {ok:true,localOnly:true};if(params.has('first-pending')&&k==='recheckSheet'){confirmed=true;return {ok:true}}return k==='submitSheet'&&edit?{ok:false,pending:true}:{ok:true}}};
 const Component=params.has('sheet')?Sheet:Creation;createRoot(document.getElementById('root')).render(React.createElement(Component,{api,session:{uid:'sintetico',role:'player',profileId:'teste'},onNavigate:route=>window.dest=route}));
 `;
 test(
   'navegador: criação, edição com ACK pendente, nível bloqueado e prévia real',
   { timeout: 120000 },
   async (t) => {
+    let savedPortrait = null,
+      portraitRevision = 0;
     const server = await createServer({
       root,
       configFile: false,
@@ -48,7 +50,40 @@ test(
           },
           configureServer(server) {
             server.middlewares.use((req, res, next) => {
-              if (req.url?.split('?')[0] !== '/__character') return next();
+              const route = req.url?.split('?')[0];
+              if (route === '/__portrait') {
+                if (req.method === 'POST') {
+                  const chunks = [];
+                  req.on('data', (chunk) => chunks.push(chunk));
+                  req.on('end', () => {
+                    savedPortrait = Buffer.concat(chunks);
+                    portraitRevision++;
+                    res.end('ok');
+                  });
+                  return;
+                }
+                res.setHeader('Content-Type', 'application/json');
+                res.end(
+                  JSON.stringify(
+                    savedPortrait
+                      ? {
+                          url:
+                            'http://127.0.0.1:' +
+                            req.socket.localPort +
+                            '/__portrait.png?v=' +
+                            portraitRevision,
+                        }
+                      : null,
+                  ),
+                );
+                return;
+              }
+              if (route === '/__portrait.png' && savedPortrait) {
+                res.setHeader('Content-Type', 'image/png');
+                res.end(savedPortrait);
+                return;
+              }
+              if (route !== '/__character') return next();
               res.setHeader('Content-Type', 'text/html');
               res.end(
                 '<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><div id="root"></div><script type="module" src="/character-smoke-entry.jsx"></script>',
@@ -89,6 +124,7 @@ test(
     assert.ok(await page.getByRole('button', { name: 'Concluir no FG' }).isDisabled());
     await page.getByRole('button', { name: 'Salvar rascunho' }).click();
     await page.waitForFunction(() => window.calls.some((c) => c.k === 'saveDraft'));
+    await page.getByText(/só neste aparelho/i).waitFor();
     assert.equal(await page.evaluate(() => window.dest), undefined);
     await page.goto(url + '?online');
     await page.getByLabel('Nome do personagem').fill('Nome local não salvo');
@@ -156,6 +192,46 @@ test(
     await page.getByText(/somente para consulta/).waitFor();
     assert.equal(await page.getByRole('button', { name: 'Confirmar edição no FG' }).count(), 0);
     assert.equal(await page.getByRole('button', { name: 'Salvar rascunho' }).count(), 0);
+    await page.goto(url + '?online&portrait-fail');
+    const input = page.getByLabel('Escolher arquivo para retrato');
+    const svg = {
+      name: 'sintetico.svg',
+      mimeType: 'image/svg+xml',
+      buffer: Buffer.from('<svg xmlns="http://www.w3.org/2000/svg"/>'),
+    };
+    const png = {
+      name: 'sintetico.png',
+      mimeType: 'image/png',
+      buffer: Buffer.from(
+        'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jANsAAAAASUVORK5CYII=',
+        'base64',
+      ),
+    };
+    await input.setInputFiles(svg);
+    await page.getByText(/Formato de imagem não aceito/).waitFor();
+    assert.equal(await page.evaluate(() => window.calls.length), 0);
+    await input.setInputFiles(png);
+    await page.getByText('Falha sintética de armazenamento').waitFor();
+    assert.equal(await page.getByRole('img', { name: 'Retrato do personagem' }).count(), 0);
+    await page.goto(url + '?online');
+    await page.getByLabel('Escolher arquivo para retrato').setInputFiles(png);
+    await page.getByRole('img', { name: 'Retrato do personagem' }).waitFor();
+    assert.equal(portraitRevision, 1);
+    const other = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    await other.goto(url + '?online&sheet');
+    await other.getByRole('img', { name: 'Retrato do personagem' }).waitFor();
+    const oldImage = await other
+      .getByRole('img', { name: 'Retrato do personagem' })
+      .getAttribute('src');
+    assert.match(oldImage, /^blob:/);
+    await other.getByLabel('Escolher arquivo para retrato').setInputFiles(png);
+    await other.waitForFunction((old) => {
+      const src = document.querySelector('img[alt="Retrato do personagem"]')?.src;
+      return src?.startsWith('blob:') && src !== old;
+    }, oldImage);
+    await other.reload();
+    await other.getByRole('img', { name: 'Retrato do personagem' }).waitFor();
+    assert.equal(portraitRevision, 2);
     assert.deepEqual(errors, []);
   },
 );

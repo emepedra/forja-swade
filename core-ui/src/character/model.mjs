@@ -158,6 +158,7 @@ export function draftPayload(meta, sheet) {
     sheet,
     ...(meta.id != null ? { id: meta.id } : {}),
     ...(meta.revision != null ? { revision: meta.revision } : {}),
+    ...(Object.hasOwn(meta, 'draftRevision') ? { draftRevision: meta.draftRevision } : {}),
   };
 }
 export async function persist(api, kind, meta, sheet, connected) {

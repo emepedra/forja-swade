@@ -132,3 +132,5 @@ Aprovação expressa de Pedra para implementar em `mesa-pirata-core-rebuild`. A 
 
 Referência pública sem dados de participantes: [plano Core](superpowers/plans/2026-12-31-core-rebuild.md). A decisão não é evidência de funcionalidade; consulte os relatórios de capacidades e testes.
 **D-CORE-09 · 31/12 · Pedra (decidida):** conservar o mapa do jogador bloqueado até comprovar a integração nativa da visibilidade individual do Fantasy Grounds. Não substituir por mapa liberado manualmente, bitmap bruto ou reconstrução de neblina. Altura e bloqueio de token podem ser preparados de forma isolada; não liberam mapa nem movimento web.
+
+**D-CORE-10 (31/12, decidida):** Pedra confirmou que somente marinheiros comuns contam para a tripulação operacional/ideal e o limite de CP. PJs e oficiais NPCs não aumentam esse contador; continuam a bordo e mantêm suas funções. A decisão resolve a divergência de contagem, não a integração das mecânicas navais à autoridade nativa do FG.

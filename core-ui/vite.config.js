@@ -2,14 +2,23 @@ import { defineConfig } from 'vite';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {createRequire} from 'node:module';
+import {execFileSync} from 'node:child_process';
 import {verifyCorePackage} from './build/bridge-package.js';
+import {planRoster} from './build/roster.js';
 import { mkdirSync, copyFileSync, writeFileSync, existsSync, readFileSync, appendFileSync } from 'node:fs';
 
 const root = dirname(fileURLToPath(import.meta.url));
+function buildId(){
+ try{
+  const run=arg=>execFileSync('git',arg,{cwd:root,encoding:'utf8'}).trim();
+  return run(['rev-parse','--short','HEAD'])+(run(['status','--porcelain'])?'+local':'');
+ }catch{return 'local';}
+}
 // O novo front usa apenas os módulos de regras/serviços legados, nunca as folhas de estilos ou renderizadores antigos.
 export default defineConfig({
   root,
   publicDir: false,
+  define:{__CORE_BUILD__:JSON.stringify(buildId())},
   esbuild: { jsx: 'automatic' },
   build: {
     outDir: 'dist',
@@ -41,6 +50,12 @@ export default defineConfig({
         if (!manifest) throw Error('Pacote candidato não gerado.');
         const verified = verifyCorePackage(manifest, name=>readFileSync(resolve(root,'dist/downloads',name)));
         appendFileSync(output, '\nwindow.FORJA_CORE_BRIDGE_PACKAGE='+JSON.stringify(verified)+';\n');
+      }
+      // O nome de exibição do mestre só é injetado quando o operador escolhe a configuração privada.
+      if(process.env.CORE_STAGE_ROSTER==='1'){
+        const roster=JSON.parse(readFileSync(resolve(root,'profiles.local.json'),'utf8'));
+        const {masterLabel}=planRoster(roster,[]);
+        appendFileSync(output,'\nwindow.FORJA_CORE_MASTER_LABEL='+JSON.stringify(masterLabel)+';\n');
       }
     }
   }]

@@ -184,3 +184,5 @@ Branch isolada `mesa-pirata-core-rebuild`, base `01e57e2`, primeiro commit de fr
 | T-CORE-08 · 31/12 | Revisão técnica de mapa: documentação oficial e rulesets instalados confirmam altura/lock nativos, não visibilidade per player. Helper Lua isolado 9/9. | tests/core-rebuild-fg-mapa.test.cjs; decisão D-CORE-09 | Mapa bloqueado por decisão de Pedra até integração nativa comprovada. |
 
 **Repetição obrigatória:** suíte atualizada, integração em ambiente de teste e ensaio físico com o pacote candidato na campanha autorizada. Não promover a interface neutra a versão publicada sem aceite expresso.
+
+**T-CORE-09 (31/12):** regressão sequencial backend 447 aprovados / 454, 7 opt-ins pulados, 0 falhas; build legado verificado. Regressão UI Core após correções finais: 95 aprovados / 96, 1 opt-in pulado, 0 falhas; build Vite e smoke do artefato passaram. Em provas separadas, dois fluxos integrados UI + Firebase Emulator + Lua/Fengari passaram; serviços focais 21/21 com prova Chromium emulada de liberações globais e edição descritiva mestre, recibos sintéticos. Pendentes ensaio FG físico e integração nativa de mapa/ações navais; nenhuma publicação.

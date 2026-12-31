@@ -16,7 +16,7 @@ export default function Login({ api, onSession, onNotice }) {
     setLoading(true); setMessage('');
     try {
       const result = await api.query('profiles');
-      if (result.ok) setProfiles(safeProfileList(result.data?.profiles));
+      if (result.ok) setProfiles(safeProfileList(result.data?.profiles).map(profile=>profile.role==='master' && typeof globalThis.FORJA_CORE_MASTER_LABEL==='string' ? {...profile,name:globalThis.FORJA_CORE_MASTER_LABEL}:profile));
       else { setProfiles([]); setMessage(result.error || 'Não foi possível carregar os perfis.'); }
     } catch { setMessage('Não foi possível conectar à mesa.'); }
     finally { setLoading(false); }

@@ -1,5 +1,5 @@
 import React,{useState} from 'react';
-import {list,has} from '../master/domain.mjs';
+import {list,has,navalVersion} from '../master/domain.mjs';
 import {useRecord,useCommand,Sections,Portrait,Health,Loading,Notice,ActionForm,RequestList,RecordData} from '../master/Surface.jsx';
 import {roleOption,roleCommand,canRequest,boardingCommand,navalCommand} from './domain.mjs';
 function Boarding({ship,session,run}){
@@ -7,7 +7,7 @@ function Boarding({ship,session,run}){
  const pending=list(ship.requests).filter(r=>!r.profileId || r.profileId===session.profileId);
  const [id,setId]=useState('');const label=ship.id && ship.membershipKnown!==false?'Solicitar troca de navio':'Solicitar embarque';
  return <><h2>Embarque e troca de navio</h2><p>{ship.id && ship.membershipKnown!==false?'O navio atual não muda até o mestre aprovar a troca.':'O mestre precisa aprovar o embarque antes que você assuma uma função.'}</p>
- {has(ship,'requestShip')&&options.length>0?<form className="stack" onSubmit={e=>{e.preventDefault();run.send(()=>boardingCommand(ship,id,session));}}><label className="field">Navio de destino<select value={id} onChange={e=>setId(e.target.value)}><option value="">Escolher navio…</option>{options.map(s=><option key={s.id} value={s.id}>{s.name||'Navio sem nome'}</option>)}</select></label><button className="primary" disabled={run.busy||!canRequest(ship,session)||!options.some(s=>s.id===id)}>{label}</button></form>:<p>{has(ship,'requestShip')?'Não há outro navio elegível.':'A mesa não aceita solicitações de embarque pelo site no momento.'}</p>}
+ {ship.membershipKnown===true&&navalVersion(ship)&&has(ship,'requestShip')&&options.length>0?<form className="stack" onSubmit={e=>{e.preventDefault();run.send(()=>boardingCommand(ship,id,session));}}><label className="field">Navio de destino<select value={id} onChange={e=>setId(e.target.value)}><option value="">Escolher navio…</option>{options.map(s=><option key={s.id} value={s.id}>{s.name||'Navio sem nome'}</option>)}</select></label><button className="primary" disabled={run.busy||!canRequest(ship,session)||!options.some(s=>s.id===id)}>{label}</button></form>:<p>{ship.membershipKnown===true&&navalVersion(ship)&&has(ship,'requestShip')?'Não há outro navio elegível.':'A mesa não aceita solicitações de embarque pelo site no momento.'}</p>}
  <h3>Meus pedidos</h3><RequestList items={pending}/></>;
 }
 function Stations({ship,session,run}){
@@ -20,10 +20,10 @@ function Crew({ship}){
 }
 function ShipRoom({api,session,onNavigate}){
  const [record,refresh]=useRecord(api,'ship'),run=useCommand(api,refresh,record.data),ship=record.data;
- return <main className="stack"><header><h1>Navio</h1></header><Notice notice={run.notice}/>{record.state!=='ready'?<Loading record={record} refresh={refresh}/>:!ship?<p>Nenhum navio disponível.</p>:<><article className="panel"><div className="row"><Portrait src={ship.portrait} name={ship.name}/><h2>{ship.id?ship.name||'Navio sem nome':'Sem navio confirmado'}</h2></div>{ship.membershipKnown===false && <p>Navio da mesa. Seu embarque não foi confirmado.</p>}{ship.id&&<Health label="Casco" value={ship.hull} max={ship.maxHull}/>}</article><Sections title="Seções do navio" sections={[
+ return <main className="stack"><header><h1>Navio</h1></header><Notice notice={run.notice} recheck={run.recheck}/>{record.state!=='ready'?<Loading record={record} refresh={refresh}/>:!ship?<p>Nenhum navio disponível.</p>:<><article className="panel"><div className="row"><Portrait src={ship.portrait} name={ship.name}/><h2>{ship.id?ship.name||'Navio sem nome':'Sem navio confirmado'}</h2></div>{ship.membershipKnown===false && <p>Navio da mesa. Seu embarque não foi confirmado.</p>}{ship.id&&<Health label="Casco" value={ship.hull} max={ship.maxHull}/>}</article><Sections title="Seções do navio" sections={[
  ...(ship.id?[{id:'overview',label:'Resumo',body:<><Crew ship={ship}/><details><summary>Dados do navio</summary><RecordData object={ship}/></details></>}]:[]),
- {id:'boarding',label:'Embarque',body:<Boarding ship={ship} session={session} run={run}/>},
- ...(ship.id?[{id:'roles',label:'Funções',body:<Stations ship={ship} session={session} run={run}/>},{id:'actions',label:'Manobras',body:<><h2>Ações da sua função</h2>{list(ship.actions).map(a=><ActionForm key={a.id} action={a} enabled={ship.membershipKnown!==false&&has(ship,'navalAction')&&a.enabled===true} busy={run.busy} send={values=>run.send(()=>navalCommand(ship,a.id,values,session,globalThis.crypto.randomUUID()))}/>)}{!list(ship.actions).length||!has(ship,'navalAction')?<p>A mesa não liberou manobras executáveis para sua função. Resolva no Fantasy Grounds com o mestre.</p>:null}</>}]:[])
+ {id:'boarding',label:'Embarque',body:<Boarding key={ship.sessionId+':'+ship.revision} ship={ship} session={session} run={run}/>},
+ ...(ship.id?[{id:'roles',label:'Funções',body:<Stations key={ship.sessionId+':'+ship.revision} ship={ship} session={session} run={run}/>},{id:'actions',label:'Manobras',body:<><h2>Ações da sua função</h2>{list(ship.actions).map(a=><ActionForm key={a.id} action={a} enabled={ship.membershipKnown===true&&navalVersion(ship)&&has(ship,'navalAction')&&a.enabled===true} busy={run.busy} send={values=>run.send(()=>navalCommand(ship,a.id,values,session,globalThis.crypto.randomUUID()))}/>)}{!list(ship.actions).length||!has(ship,'navalAction')?<p>A mesa não liberou manobras executáveis para sua função. Resolva no Fantasy Grounds com o mestre.</p>:null}</>}]:[])
  ]}/></>}<button type="button" className="secondary" onClick={()=>onNavigate(session.role==='master'?'master':'sheet')}>{session.role==='master'?'Voltar ao mestre':'Voltar à minha ficha'}</button></main>;
 }
 export default function Ship(props){

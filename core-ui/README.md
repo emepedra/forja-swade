@@ -25,3 +25,8 @@ Este front-end é independente da interface antiga. Tem seu próprio ponto de en
 ## Garantias e limites
 Cada operação precisa de confirmação da fonte que a executa. Sem conexão com o FG, a criação/edição fica em rascunho. A consulta não transforma um pedido pendente em ficha concluída. O mapa sem projeção de visibilidade comprovada não é exibido; o navio da sala não prova vínculo nem cargo. O botão para baixar a ponte precisa de um manifesto validado do candidato, nunca oferece um pacote legado como compatível.
 Não confunda teste unitário, navegador com dados fictícios, Firebase Emulator, Lua em Fengari e Fantasy Grounds de verdade. Consulte o relatório de capacidades e evidências antes de decidir publicar.
+
+## Preparar lista de perfis sem duplicar
+O arquivo local ignorado tem os perfis previstos. A ferramenta de preparação compara os nomes com a normalização do servidor e nunca cria um segundo mestre. Com a API do ambiente já autorizado, `node build/provision-roster.mjs --endpoint <URL autorizada>/api/mesa-pirata/acesso` só consulta e mostra os perfis faltantes. A opção `--apply` efetua os cadastros faltantes; executar exclusivamente após autorização de preparação daquela mesa, nunca por padrão. Não imprime tokens nem define PIN inicial. `CORE_STAGE_ROSTER=1` injeta apenas o nome de exibição do mestre a partir do arquivo privado; os jogadores aparecem pela API. Nenhum provisionamento real ocorreu nesta branch.
+
+O build opcional `CORE_STAGE_BRIDGE=1` exige uma configuração web local válida: gera a ponte candidata, valida versão, bytes e SHA-256 de cada artefato e disponibiliza os downloads por manifesto. Não instala nem publica.

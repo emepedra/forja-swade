@@ -52,7 +52,7 @@ test('shell real: entrada, papel, PIN, troca de perfil e navegação responsiva'
   await page.getByRole('button',{name:'Entrar',exact:true}).click();
   await page.getByRole('button',{name:'Trocar perfil',exact:true}).waitFor();
   await page.getByRole('button',{name:'Salvar rascunho'}).waitFor();
-  for (const width of [1440,686,430,390,320]) {await page.setViewportSize({width,height:844});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Overflow em '+width);}
+  for (const width of [1440,686,430,390,320]) {await page.setViewportSize({width,height:844});const overflow=await page.evaluate(()=>({w:document.documentElement.scrollWidth,v:innerWidth,bad:[...document.querySelectorAll('*')].filter(el=>el.getBoundingClientRect().right>innerWidth+1).slice(0,8).map(el=>[el.tagName,el.className,Math.round(el.getBoundingClientRect().right)])}));assert.ok(overflow.w<=width+1,'Overflow em '+width+': '+JSON.stringify(overflow));}
     assert.deepEqual(errors,[]);
   // Uma consulta antiga não pode restaurar sessão/ponte revogada pela inscrição.
   await page.goto('http://127.0.0.1:'+server.httpServer.address().port+'/__shell?race');

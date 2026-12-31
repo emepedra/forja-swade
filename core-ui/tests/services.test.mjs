@@ -75,6 +75,93 @@ test('CAS recusado não cria nem altera cartão; recibo antigo não valida campo
  assert.equal((await f.api.command('submitSheet',{sheet:{...choose(x,{type:'edge',id:'ambidestro'}).sheet,name:'Nova'}})).ok,false);assert.deepEqual(calls,[s]);
  const req={id:'1'.repeat(32),characterId:cid,sessionId:'a'.repeat(32),digest:'b'.repeat(64)};f.put(s+'/fg/coreRequest',req);f.put(a+'/sheetReceipt',{...req,at:123});const surf=await f.api.query('sheet');assert.equal(surf.ok,false);
 });
+test('retrato é lido somente por referência autorizada; upload exige persistência explícita',async()=>{
+ const f=fixture(),key='5'.repeat(32),ref='forjaNaval/'+key+'/'+'6'.repeat(32)+'.jpg';
+ const path=r+'/players/'+uid;f.put(path,{name:'Sintético',portrait:ref,wounds:2,maxWounds:3});let reads=0, uploads=0;
+ f.t.readPortrait=async received=>{assert.equal(received,ref);reads++;return new Blob(['test'],{type:'image/jpeg'})};
+ f.t.uploadPortrait=async()=>{uploads++;return ref};
+ f.t.transaction=async(p,fn)=>{assert.equal(p,path);const v=fn(f.rows.get(p));if(!v)return{committed:false};f.put(p,v);return{committed:true,value:v}};
+ assert.equal((await f.api.query('portrait',{id:'mp-link-'+'1'.repeat(32)})).ok,false);assert.equal(reads,0);
+ assert.equal((await f.api.query('portrait',{id:uid})).data.ref,ref);assert.equal(reads,1);
+ assert.equal((await f.api.command('uploadPortrait',{file:new Blob(['x'],{type:'text/plain'})})).ok,false);assert.equal(uploads,0);
+ assert.equal((await f.api.command('uploadPortrait',{file:new Blob(['jpg'],{type:'image/jpeg'})})).ok,true);assert.equal(uploads,1);assert.equal(f.rows.get(path).wounds,2);
+ f.t.transaction=async()=>({committed:false});assert.equal((await f.api.command('uploadPortrait',{file:new Blob(['jpg'],{type:'image/jpeg'})})).ok,false);
+});
+test('naval projeção exige sessão e revisão; pedido não muda embarque sem recibo+projeção',async()=>{
+ const f=fixture(),sid='a'.repeat(32),base='forjaNaval/coreNaval/'+room,path=base+'/players/'+uid;
+ const projection={configured:true,sessionId:sid,revision:3,at:Date.now(),ships:[{id:'ship-a',name:'A',roles:[]}],requests:[]};
+ f.put(path,projection);
+ const ship=(await f.api.query('ship')).data;assert.equal(ship.id,null);assert.equal(ship.capabilities.requestShip,true);
+ assert.equal((await f.api.command('requestShip',{shipId:'ship-a',sessionId:sid,revision:2})).ok,false);
+ f.t.transaction=async(p,fn)=>{const v=fn(f.rows.get(p));if(!v)return {committed:false};f.put(p,v);f.writes.push([p,v]);return {committed:true,value:v}};
+ const job=f.api.command('requestShip',{shipId:'ship-a',sessionId:sid,revision:3});await new Promise(r=>setTimeout(r,9));
+ const ask=f.writes[0][1];assert.equal(ask.shipId,'ship-a');assert.equal((await f.api.query('ship')).data.id,null);
+ let done=false;job.then(()=>done=true);
+ // Mesmo ID e sessão não comprovam commit se código/revisão não correspondem.
+ f.put(base+'/receipts/'+uid,{id:ask.id,sessionId:sid,ok:true,code:'ok',revision:3,at:Date.now()});await new Promise(r=>setTimeout(r,6));assert.equal(done,false);
+ f.put(base+'/receipts/'+uid,{id:ask.id,sessionId:sid,ok:true,code:'invalido',revision:4,at:Date.now()});f.put(path,{...projection,revision:4});await new Promise(r=>setTimeout(r,6));assert.equal(done,false);
+ f.put(path,projection);f.put(base+'/receipts/'+uid,{id:ask.id,sessionId:sid,ok:true,code:'ok',revision:4,at:Date.now()});await new Promise(r=>setTimeout(r,8));assert.equal(done,false);
+ f.put(path,{...projection,revision:4,requests:[{id:ask.id,shipId:'ship-a',status:'pending'}]});assert.equal((await job).ok,true);assert.equal((await f.api.query('ship')).data.id,null);
+});
+test('navio não revela ocupação como livre se identidade não veio; vagas de outro jogador não são assumidas',async()=>{
+ const f=fixture(),sid='a'.repeat(32),base='forjaNaval/coreNaval/'+room,path=base+'/players/'+uid;
+ f.put(path,{configured:true,sessionId:sid,revision:3,at:Date.now(),shipId:'ship-a',ships:[{id:'ship-a',name:'A',roles:[{id:'r1',name:'Função',occupant:{kind:'player',id:'outro'}}]}],requests:[]});
+ assert.equal((await f.api.query('ship')).data.membershipKnown,true);
+ assert.equal((await f.api.command('selectRole',{shipId:'ship-a',roleId:'r1',sessionId:sid,revision:3})).ok,false);
+ assert.equal(f.writes.length,0);
+});
+test('mestre decide embarque; concorrente perde sem criar novo vínculo até ACK',async()=>{
+ const f=fixture({owner:true}),sid='a'.repeat(32),base='forjaNaval/coreNaval/'+room,path=base+'/master';
+ const req='8'.repeat(32),v={configured:true,sessionId:sid,revision:9,at:Date.now(),ships:[{id:'navio',name:'Navio',roles:[]}],requests:[{id:req,shipId:'navio',profileId:uid,status:'pending'}],memberships:[]};f.put(path,v);
+ f.t.transaction=async(p,fn)=>{const x=fn(f.rows.get(p));if(!x)return {committed:false};f.put(p,x);f.writes.push([p,x]);return {committed:true,value:x}};
+ const d=f.api.command('decideShipRequest',{sessionId:sid,revision:9,requestId:req,approve:true});await new Promise(r=>setTimeout(r,9));const ask=f.writes[0][1];
+ assert.equal((await f.api.command('decideShipRequest',{sessionId:sid,revision:9,requestId:req,approve:false})).pending,true);
+ f.put(base+'/masterReceipt',{id:ask.id,sessionId:sid,revision:10,ok:true,code:'ok',at:Date.now()});f.put(path,{...v,revision:10,requests:[],memberships:[{profileId:uid,shipId:'navio'}]});assert.equal((await d).ok,true);
+ assert.equal((await f.api.command('decideShipRequest',{sessionId:sid,revision:9,requestId:req,approve:false})).ok,false);
+});
+test('conflito naval correlacionado só desbloqueia após recibo terminal e snapshot atual; timeout não autoriza retry',async()=>{
+ const f=fixture(),sid='a'.repeat(32),base='forjaNaval/coreNaval/'+room,path=base+'/players/'+uid,receipts=base+'/receipts/'+uid;
+ const proj={configured:true,sessionId:sid,revision:3,at:Date.now(),ships:[{id:'ship-a',name:'A'}],requests:[]};
+ f.put(path,proj);f.t.transaction=async(p,fn)=>{const x=fn(f.rows.get(p));if(!x)return{committed:false};f.put(p,x);f.writes.push([p,x]);return{committed:true,value:x}};
+ const p={shipId:'ship-a',revision:3,sessionId:sid},job=f.api.command('requestShip',p);await new Promise(r=>setTimeout(r,9));const id=f.writes[0][1].id;
+ f.put(receipts,{id,sessionId:sid,ok:false,code:'conflict',revision:4,at:Date.now()});
+ let done=false;job.then(()=>done=true);await new Promise(r=>setTimeout(r,7));assert.equal(done,false);
+ assert.equal((await f.api.command('requestShip',p)).pending,true);assert.equal(f.writes.length,1);
+ f.put(path,{...proj,revision:4});const rejected=await job;assert.equal(rejected.ok,false);assert.equal(rejected.pending,undefined);
+ assert.equal((await f.api.command('requestShip',p)).ok,false);assert.equal(f.writes.length,1);
+ const fresh={...p,revision:4},lost=await f.api.command('requestShip',fresh);assert.equal(lost.pending,true);assert.equal(f.writes.length,2);
+ f.put(path,{...proj,revision:5});assert.equal((await f.api.command('requestShip',{...fresh,revision:5})).pending,true);assert.equal(f.writes.length,2);
+ // Nem o ID correto de uma sessão diferente, nem código de resultado incerto podem liberar a fila.
+ const second=f.writes[1][1].id;f.put(receipts,{id:second,sessionId:'b'.repeat(32),ok:false,code:'conflict',revision:5,at:Date.now()});
+ assert.equal((await f.api.command('requestShip',{...fresh,revision:5})).pending,true);f.put(receipts,{id:second,sessionId:sid,ok:false,code:'uncertain',revision:5,at:Date.now()});
+ assert.equal((await f.api.command('requestShip',{...fresh,revision:5})).pending,true);assert.equal(f.writes.length,2);
+ f.put(r+'/bridge',{at:Date.now(),sessionId:'b'.repeat(32)});f.put(path,{...proj,sessionId:'b'.repeat(32),revision:6});
+ assert.equal((await f.api.command('requestShip',{...fresh,revision:6})).ok,false);assert.equal(f.writes.length,2);
+});
+test('liberações globais são próprias do mestre e usam CAS com confirmação; não fingem liberação individual',async()=>{
+ const f=fixture({owner:true}),path=r+'/unlocks';f.put(path,{levelUp:true,partyLevel:2});
+ const m=(await f.api.query('master')).data;assert.equal(m.capabilities.masterGlobalRelease,true);assert.equal(m.globalReleases.find(a=>a.id==='partyLevel').value,2);assert.equal(m.globalReleases.find(a=>a.id==='arcane').value,false);
+ f.t.transaction=async(p,fn)=>{assert.equal(p,path);const next=fn(f.rows.get(p));if(next===undefined)return{committed:false};f.put(p,next);f.writes.push([p,next]);return{committed:true,value:next}};
+ let result=await f.api.command('masterRelease',{scope:'party',feature:'arcane',value:true,expectedValue:false});assert.equal(result.ok,true);assert.equal(f.rows.get(path).arcane,true);
+ assert.equal((await f.api.command('masterRelease',{scope:'party',feature:'arcane',value:false,expectedValue:false})).ok,false);
+ assert.equal((await f.api.command('masterRelease',{scope:'party',feature:'partyLevel',value:21,expectedValue:2})).ok,false);
+ assert.equal((await f.api.command('masterRelease',{scope:'character',feature:'arcane',value:true})).ok,false);
+ assert.equal((await f.api.command('masterRelease',{scope:'party',feature:'partyLevel',value:null,expectedValue:2})).ok,true);assert.equal(f.rows.get(path).partyLevel,undefined);
+ assert.equal((await f.api.command('masterRelease',{scope:'party',feature:'levelUp',value:false,expectedValue:true})).ok,true);assert.equal(f.rows.get(path).levelUp,undefined);
+ const player=fixture();assert.equal((await player.api.command('masterRelease',{scope:'party',feature:'arcane',value:true})).ok,false);assert.equal(player.writes.length,0);
+});
+test('mestre edita descrição de ficha Core existente e só confirma via recibo correlacionado; ator é mestre real',async()=>{
+ const {digest}=await import('../src/services/projections.js');const f=fixture({owner:true}),target='mp-link-'+'7'.repeat(32),targetS='forjaNaval/sheets/'+room+'/'+target,targetA='forjaNaval/actions/'+room+'/'+target;
+ const fields={characterId:cid,name:'Teste',phase:'play',attrs:{Vigor:6},skills:{Curar:4},advances:1},rev=await digest(fields),sid='a'.repeat(32),q={id:'2'.repeat(32),characterId:cid,sessionId:sid,digest:rev},old={fields,meta:{active:true,by:target,at:1},fg:{coreRequest:q,asked:1,made:1,requestedCharacterId:cid}};
+ const card={name:'Teste',wounds:2,maxWounds:3};f.put(targetS,old);f.put(targetS+'/fields',fields);f.put(targetS+'/meta',old.meta);f.put(targetS+'/fg/coreRequest',q);f.put(targetA+'/sheetReceipt',{...q,at:2});f.put(r+'/players/'+target,card);
+ const detail=await f.api.query('characterDetail',{id:target});assert.ok(detail.data.editableFields.some(x=>x.id==='name'));
+ f.t.transaction=async(p,fn)=>{assert.equal(p,targetS);const row=fn(f.rows.get(p));if(!row)return {committed:false};f.put(p,row);f.put(p+'/fields',row.fields);f.put(p+'/meta',row.meta);f.put(p+'/fg/coreRequest',row.fg.coreRequest);f.writes.push([p,row]);return {committed:true,value:row}};
+ const payload={kind:'character',profileId:target,id:cid,revision:rev,patch:{name:'Nova'}};
+ assert.equal((await f.api.command('masterEdit',{...payload,profileId:'mp-link-'+'0'.repeat(32)})).ok,false);
+ assert.equal((await f.api.command('masterEdit',{...payload,patch:{advances:99}})).ok,false);
+ const job=f.api.command('masterEdit',payload);await new Promise(r=>setTimeout(r,10));const row=f.writes[0][1];assert.equal(row.meta.by,uid);assert.equal(row.fields.characterId,cid);assert.equal(row.fields.advances,1);assert.equal(row.fields.name,'Nova');assert.equal(row.history[row.fg.coreRequest.id].by,uid);
+ f.put(targetA+'/sheetReceipt',{...row.fg.coreRequest,at:4});assert.equal((await job).ok,true);assert.deepEqual(f.rows.get(r+'/players/'+target),card);
+});
 test('subscribe sessão reflete revogação e unsubscribe não dispara mais',async()=>{
  const f=fixture(),out=[];const stop=f.api.subscribe('session',{},x=>out.push(x));await new Promise(r=>setTimeout(r,9));assert.equal(out.at(-1).data.role,'player');
  f.put('forjaNaval/access/'+uid,null);await new Promise(r=>setTimeout(r,9));assert.ok(!out.at(-1).data);stop();const n=out.length;

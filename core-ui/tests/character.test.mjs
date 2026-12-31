@@ -267,3 +267,13 @@ test('recibo renovado em outro dispositivo libera o mesmo pedido sem reenvio', a
     false,
   );
 });
+
+test('rascunho carrega a revisão de concorrência própria, inclusive null para primeira gravação', () => {
+  const s = begin();
+  assert.equal(
+    engine.draftPayload({ draftRevision: 123, revision: 'ficha' }, s).draftRevision,
+    123,
+  );
+  assert.equal(engine.draftPayload({ draftRevision: null }, s).draftRevision, null);
+  assert.equal(Object.hasOwn(engine.draftPayload({}, s), 'draftRevision'), false);
+});

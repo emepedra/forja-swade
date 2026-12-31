@@ -1,6 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { book, choices, die, playMetrics, previewAdvance, rankName } from './model.mjs';
 import { errorText, Pairs, Retry, Sections, useQuery } from './controls.jsx';
+import Portrait from './Portrait.jsx';
 
 const names = (xs) => new Map(xs.map((x) => [x.id, x]));
 const edgeMap = names(book.catalog.edges),
@@ -429,6 +430,10 @@ export default function Sheet({ api, session, onNavigate }) {
     <main className="stack">
       <header>
         <h1>{s.name || 'Ficha em jogo'}</h1>
+        <Portrait
+          api={api}
+          disabled={busy || pending || data.readOnly === true || !!data.pendingRevision}
+        />
         <p>
           {race.name || s.race} · {rankName(s)} · {s.advances || 0} progresso(s)
         </p>

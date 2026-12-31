@@ -7,7 +7,7 @@ import PinPanel from './PinPanel.jsx';
 
 
 
-import { Panel, Status } from './ui.jsx';
+import { Panel, Status, BuildLabel } from './ui.jsx';
 const screens = {
  creation: lazy(()=>import('./character/Creation.jsx')),
  sheet: lazy(()=>import('./character/Sheet.jsx')),
@@ -64,7 +64,7 @@ export default function App({api}) {
     if(!session)return; identity.current=''; await onSession(session);
   };
   if(checking) return <main className="usable-width"><Status>Consultando sua ficha…</Status></main>;
-  if(!session || route==='login') return <><Login api={api} onSession={onSession} onNotice={setNotice}/>{error&&<div className="usable-width login"><Status error>{error}</Status></div>}</>;
+  if(!session || route==='login') return <><Login api={api} onSession={onSession} onNotice={setNotice}/>{error&&<div className="usable-width login"><Status error>{error}</Status></div>}<BuildLabel/></>;
   const Screen=screens[route];
   return <>
     <header className="app-header"><div className="header-inner">
@@ -81,5 +81,6 @@ export default function App({api}) {
       {showPin&&<PinPanel key={session.uid} api={api} session={session} onClose={()=>setShowPin(false)}/>}
       {route==='unavailable'?<Panel title="Não foi possível consultar sua ficha"><p>Não iniciaremos outra ficha enquanto o estado da anterior for desconhecido.</p><button onClick={retry}>Tentar novamente</button></Panel>:Screen?<Suspense fallback={<Status>Carregando tela…</Status>}><Screen key={session.uid+':'+route} api={api} session={session} onNavigate={onNavigate}/></Suspense>:<Status error>Tela indisponível.</Status>}
     </main>
+    <BuildLabel/>
   </>;
 }

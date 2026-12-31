@@ -13,6 +13,7 @@ import {
   verifySubmission,
 } from './model.mjs';
 import { errorText, Pairs, Retry, SearchList, Sections, useQuery } from './controls.jsx';
+import Portrait from './Portrait.jsx';
 
 function Trait({ name, value, description, onChange, attr, minimum = 0 }) {
   const options = [...new Set([0, 4, 6, 8, 10, 12, 14, 16, value])]
@@ -113,6 +114,7 @@ function Workshop({ api, meta, connected, onNavigate }) {
     f = funds(s);
   // O rascunho mantém a revisão pela qual começou; uma atualização ao vivo não substitui as escolhas locais.
   const revision = useRef(meta.revision).current;
+  const draftRevision = useRef(meta.draftRevision);
   const changed = meta.revision !== revision;
   useEffect(() => {
     setNote('');
@@ -137,15 +139,41 @@ function Workshop({ api, meta, connected, onNavigate }) {
     try {
       const r =
         kind === 'cancelEdit'
-          ? await api.command(kind, { id: meta.id })
-          : await persist(api, kind, { ...meta, revision }, s, connected);
+          ? await api.command(kind, {
+              id: meta.id,
+              ...(draftRevision.current !== undefined
+                ? { draftRevision: draftRevision.current }
+                : {}),
+            })
+          : await persist(
+              api,
+              kind,
+              {
+                id: meta.id,
+                editing: meta.editing,
+                revision,
+                ...(draftRevision.current !== undefined
+                  ? { draftRevision: draftRevision.current }
+                  : {}),
+              },
+              s,
+              connected,
+            );
       if (!r?.ok || r.pending) {
         if (r?.pending && kind === 'submitSheet') setWaiting(true);
         setNote(errorText(r));
         return;
       }
       if (kind === 'saveDraft') {
-        setNote('Rascunho salvo. A ficha em jogo não mudou.');
+        // Somente o retorno da minha própria gravação autoriza trocar o token.
+        // Atualizações de outros aparelhos não passam a valer para as edições locais.
+        if (r.data && Object.hasOwn(r.data, 'draftRevision'))
+          draftRevision.current = r.data.draftRevision;
+        setNote(
+          r.localOnly
+            ? 'Rascunho salvo só neste aparelho. Conecte-se à mesa e salve novamente para guardar no servidor.'
+            : 'Rascunho salvo. A ficha em jogo não mudou.',
+        );
         return;
       }
       onNavigate('sheet');
@@ -181,6 +209,7 @@ function Workshop({ api, meta, connected, onNavigate }) {
     ];
   const id = (
     <div className="stack">
+      <Portrait api={api} disabled={busy || waiting || changed} />
       <label className="field">
         Nome do personagem
         <input maxLength={80} value={s.name} onChange={(e) => field('name', e.target.value)} />

@@ -1,5 +1,5 @@
 import React,{useEffect,useReducer,useRef,useState} from 'react';
-import {list,verdict} from './domain.mjs';
+import {list,verdict,navalProjectionChanged} from './domain.mjs';
 const EMPTY={state:'loading'};
 // O primeiro evento ao vivo prevalece sobre consultas antigas, inclusive quando revoga o acesso.
 export function useRecord(api,kind,id=null){
@@ -33,17 +33,16 @@ export function useCommand(api,onRead,data){
  }
  useEffect(()=>{
   const op=waiting.current;if(!op || !data)return;
-  const p=op.payload;
-  const applied=op.kind==='selectRole' ? data.id===p.shipId && data.myRoleId===p.roleId
-   :op.kind==='decideShipRequest' ? list(data.requests).some(r=>r.id===p.requestId && (p.approve?r.status==='approved':['denied','rejected'].includes(r.status)))
-   :false;
-  if(applied){waiting.current=null;setState({state:'done',text:'Mudança confirmada na mesa.'});}
+  // O snapshot pode refletir outro pedido (ou outra campanha). Só o recibo correlacionado confirma o nosso.
+  if(['requestShip','selectRole','decideShipRequest','navalAction'].includes(op.kind)&&navalProjectionChanged(op.payload,data)){
+   waiting.current=null;setState({state:'review',text:'A mesa mudou após o envio. Confira o registro atual: isso não confirma seu pedido.'});
+  }
  },[data,state?.state]);
- return {send,notice:state,busy:state?.state==='busy'||state?.state==='pending'};
+ return {send,notice:state,recheck:onRead,busy:state?.state==='busy'||state?.state==='pending'};
 }
-export function Notice({notice}){
+export function Notice({notice,recheck}){
  if(!notice)return null;
- return <p className="status" role={notice.state==='error'?'alert':'status'}>{notice.text}</p>;
+ return <div className="stack"><p className="status" role={notice.state==='error'?'alert':'status'}>{notice.text}</p>{['pending','error','review'].includes(notice.state)&&recheck&&<button type="button" className="secondary" onClick={recheck}>Atualizar dados da mesa</button>}</div>;
 }
 export function Loading({record,refresh}){
  return record.state==='error'?<div className="panel"><p role="alert">{record.error}</p><button type="button" onClick={refresh}>Tentar novamente</button></div>:<p role="status">Consultando a mesa…</p>;
@@ -55,10 +54,28 @@ export function Sections({title,sections}){
  if(compact)return <div className="stack">{sections.map(s=><details key={s.id} className="panel" open={selected===s.id} onToggle={e=>{if(e.currentTarget.open)setSelected(s.id);}}><summary><strong>{s.label}</strong></summary>{s.body}</details>)}</div>;
  return <div className="stack"><nav className="tabs" aria-label={title}>{sections.map(s=><button type="button" key={s.id} aria-current={s.id===selected?'page':undefined} className={s.id===selected?'primary':'secondary'} onClick={()=>setSelected(s.id)}>{s.label}</button>)}</nav><section className="panel stack" aria-label={sections.find(s=>s.id===selected)?.label}>{sections.find(s=>s.id===selected)?.body}</section></div>;
 }
-export function Portrait({src,name}){
- const [failed,setFailed]=useState(null);
- const safe=typeof src==='string' && (/^data:image\/(?:png|jpe?g|webp);base64,/i.test(src)||/^https:\/\//i.test(src)||/^\/(?!\/)/.test(src));
- return safe && failed!==src?<img src={src} alt={'Retrato de '+(name||'personagem')} referrerPolicy="no-referrer" loading="lazy" width="52" height="52" style={{objectFit:'cover',borderRadius:6}} onError={()=>setFailed(src)}/>:<span aria-hidden="true" className="muted">{String(name||'?').trim().slice(0,1).toLocaleUpperCase('pt-BR')}</span>;
+// Sem endpoint autorizado para a imagem de uma entidade, mostramos apenas a inicial.
+export function Portrait({name}){
+ return <span aria-hidden="true" className="muted">{String(name||'?').trim().slice(0,1).toLocaleUpperCase('pt-BR')}</span>;
+}
+function PrivatePortrait({api,profileId,name}){
+ const [record]=useRecord(api,'portrait',profileId);
+ const blob=record.state==='ready'?record.data?.blob:null;
+ const valid=blob instanceof Blob && blob.size>0 && /^image\/(png|jpeg|webp|gif)$/.test(blob.type);
+ const [image,setImage]=useState(null),[failed,setFailed]=useState(null);
+ useEffect(()=>{
+  // O adaptador autoriza e fornece os bytes; nunca usamos o caminho ou URL gravado na ficha.
+  if(!valid)return;
+  const url=URL.createObjectURL(blob);setImage({blob,url});
+  return ()=>URL.revokeObjectURL(url);
+ },[blob,valid]);
+ const src=valid && image?.blob===blob ? image.url : null;
+ return src && failed!==src?<img src={src} alt={'Retrato de '+(name||'personagem')} referrerPolicy="no-referrer" loading="lazy" width="52" height="52" style={{objectFit:'cover',borderRadius:6}} onError={()=>setFailed(src)}/>:<Portrait name={name}/>;
+}
+export function PlayerPortrait({api,profileId,name}){
+ // Sem ID comprovado, não consulta o retrato padrão de quem está conectado.
+ if(!api || typeof profileId!=='string'||!profileId.trim())return <Portrait name={name}/>;
+ return <PrivatePortrait key={profileId} api={api} profileId={profileId} name={name}/>;
 }
 export function Health({label,value,max}){
  const n=Number.isFinite(value),m=Number.isFinite(max);

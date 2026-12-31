@@ -31,3 +31,8 @@
 
 ## Critério de aceite
 O candidato ainda não é uma versão completa pronta para jogar: mapa nativo está formalmente bloqueado e ações navais sem implementação nativa devem ficar indisponíveis. O valor deste trabalho é a base funcional limpa com integrações já verificadas em ambientes isolados, sem esconder lacunas, duplicar a engine ou alterar produção.
+
+## Fechamento da rodada
+- Liberações globais de magia, raças, equipamentos e teto de progresso passam por CAS autorizado e confirmação do Firebase; alteração por jogador é recusada. Edição mestre confirma nome, conceito e história de uma ficha existente pelo recibo da ponte, preservando ID, progresso e ferimentos; demais edições mecânicas permanecem limitadas.
+- D-CORE-10: somente marinheiros comuns contam para tripulação operacional/ideal e CP; jogadores e oficiais NPCs não contam. Isso resolve a divergência de semântica, sem liberar mecânicas não integradas.
+- Regressão do backend anterior: 447 aprovados, 7 opt-ins pulados, nenhum falhou; suíte sequencial de 454. A rodada paralela mostrou duas falhas intermediárias, corrigidas/retestadas (manifesto XML e corrida do harness). Regressão UI final: 95 aprovados, 1 opt-in pulado, zero falhas; build produzido. Provas combinadas opt-in de ficha e vínculo naval: 2/2 anteriores à última edição mestre. Prova focal de serviços com Auth/RTDB/Storage confirma liberações e edição mestre com recibo sintético; não confundir com instalação física.

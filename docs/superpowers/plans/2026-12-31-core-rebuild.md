@@ -45,3 +45,5 @@ Cada frente escreve testes antes de implementar, executa comandos e registra res
 
 ## Decisão complementar de Pedra (31/12)
 Mapa bloqueado até integração nativa da máscara por jogador. Nenhum fallback manual ou mapa bruto. Preparar altura e lock com APIs nativas isoladas, sem habilitar movimento web sem visibilidade comprovada.
+
+**Complemento aprovado D-CORE-10:** contar só marinheiros comuns para dimensionamento operacional e CP; oficiais NPCs e jogadores são vínculos/postos distintos. Conservar a execução mecânica no FG, com a mesma autoridade naval.
