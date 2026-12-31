@@ -13,7 +13,7 @@ async function game(t,start=flat()){
   if(Object.keys(plan.set).length){if(plan.conflict)m.conflicts++;m.sets.push(plan.set);m.flat=X.apply(m.flat,plan.set);Object.assign(m.written,plan.wrote);plan=fg.plan(m.flat,p.text,{written:m.written})}
   await post('/ordens',{id:p.id,hash:p.hash,lines:plan.lines.length||plan.changed?[...plan.lines,'B~'+plan.base]:[]})};
  await new Promise(ok=>{m.es=http.get({host:'127.0.0.1',port,path:'/eventos',agent:false,headers:{Host:'localhost:'+port}},r=>{let buf='';r.setEncoding('utf8');r.on('error',()=>{});r.on('data',async d=>{buf+=d;let i;while((i=buf.indexOf('\n\n'))>=0){const e=buf.slice(0,i);buf=buf.slice(i+2);if(e.startsWith('event: teimosa'))m.stuck++;if(!e.startsWith('event: ficha'))continue;m.photo=JSON.parse(e.split('data: ')[1]);if(closing)continue;const job=work().catch(err=>{if(!closing||!['ECONNRESET','EPIPE'].includes(err.code))asyncError=err});pending.add(job);await job;pending.delete(job)}});ok()})});
- t.after(async()=>{closing=true;m.es.destroy();await Promise.allSettled([...pending]);b.server.close();b.server.closeAllConnections();if(asyncError)throw asyncError});
+ t.after(async()=>{closing=true;await Promise.allSettled([...pending]);m.es.destroy();b.server.close();b.server.closeAllConnections();if(asyncError)throw asyncError});
  await post('/vinculos',{links:[{id:'id-00001',uid:'u1',link:'abcdef12',from:'forja'}]});await post('/valores',{online:true,players:{}});await post('/fichas',{create:[CODE],tags:[]});
  const w=Sim.world(port,[]);w.command('on');m.w=w;m.post=post;m.work=work;
  m.settle=async(n=9)=>{for(let i=0;i<n;i++){await w.turn();await new Promise(r=>setTimeout(r,3))}};

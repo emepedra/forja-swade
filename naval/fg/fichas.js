@@ -87,7 +87,7 @@ async function work(id){
    const update={'meta/at':t.stamp,'meta/by':t.uid};for(const [k,v] of Object.entries(plan.set))update['fields/'+k]=v;
    await ref(uid).update(update);written[id]={...written[id],...plan.wrote};busy[id]='again';
   }else{const b=ForjaFichaFG.readBase(p.text.split('!')[1]||'')||{};for(const [k,v] of Object.entries(written[id]||{}))if((b[k]??null)===v)delete written[id][k];
-   t.post('/ordens',{id,hash:p.hash,lines:plan.lines.length||plan.changed?[...plan.lines,'B~'+plan.base]:[]});await checkCore(id)}
+   await t.post('/ordens',{id,hash:p.hash,...(p.grant!==undefined?{grant:p.grant}:{}),lines:plan.lines.length||plan.changed?[...plan.lines,'B~'+plan.base]:[]});await checkCore(id)}
  }catch(e){failed(e)}
  const again=busy[id]==='again';busy[id]=false;if(again)soon(id);
 }

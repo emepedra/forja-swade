@@ -186,17 +186,18 @@ function createBridge({setup={},vendor=null,hold=1000,limit=8000,patience=20000,
     if(retiredKeys.has(l.link)||was&&!same(was,l))return false;
    }
    for(const [id,old] of links)if(!same(old,next.get(id))){retiredKeys.add(old.link);cancelBinding(id)}
-   for(const [id,l] of next)if(!bindings.has(id)){cancelBinding(id);bindings.set(id,{id,uid:l.uid,link:l.link})}
+   for(const [id,l] of next)if(!bindings.has(id)){cancelBinding(id);bindings.set(id,{id,uid:l.uid,link:l.link,photoGrant:require('node:crypto').randomUUID(),photoHashes:new Set()})}
    links=next;
    const live=new Set(b.links.map(l=>l.link));for(const k of memory.keys())if(!live.has(k))memory.delete(k);for(const k of live)if(!memory.has(k))memory.set(k,{});
    ready=true;wake();return true},
   // Pacote para uma ficha do FG, valido so para o retrato de onde saiu.
   '/ordens'(b){if(!ID.test(b.id)||!/^\d{1,10}$/.test(b.hash)||!Array.isArray(b.lines)||b.lines.length>400||!b.lines.every(l=>typeof l==='string'&&LINE.test(l)))return false;
    const binding=bindings.get(b.id);if(!usable()||!binding)return false;
-   const photo=photos.get(b.id);if(!photo)return false;
+   if((coreMode||b.grant!==undefined)&&b.grant!==binding.photoGrant)return false;
+   const photo=photos.get(b.id);
    // Um POST atrasado da mesma ficha pode chegar depois de uma nova foto e seu eco.
    // Reconhecer sem executar nem cancelar. A troca de vinculo descarta a foto e o historico.
-   if(photo.hash!==b.hash)return photo.previous.includes(b.hash);
+   if(photo?.hash!==b.hash)return binding.photoHashes.has(b.hash);
    const old=orders.get(b.id);if(!b.lines.length)orders.delete(b.id);else{
     if(old?.binding!==binding||old.hash!==b.hash||old.lines.join()!==b.lines.join())orders.set(b.id,{binding,hash:b.hash,lines:b.lines,sent:0,at:Date.now()});
    }wake();return true},
@@ -273,9 +274,9 @@ function createBridge({setup={},vendor=null,hold=1000,limit=8000,patience=20000,
    const q=k=>url.searchParams.get(k)||'',id=q('i'),hash=q('h'),p=Number(q('p')),t=Number(q('t'));if(!ID.test(id)||!/^\d{1,10}$/.test(hash)||!whole(p,200)||!whole(t,200)||p<1||p>t)return reply(res,400,{});
    let x=parts.get(id);if(x?.hash!==hash)parts.set(id,x={hash,d:[]});x.d[p-1]=q('d');fgAt=Date.now();
    if(x.d.filter(v=>v!==undefined).length===t){
-    parts.delete(id);const old=photos.get(id),text=x.d.join('');
-    const previous=!old?[]:old.hash===hash?old.previous:[old.hash,...old.previous.slice(0,1)];
-    photos.set(id,{hash,text,previous});tell(id===SCENE?'cena':'ficha',{id,hash,text})}
+    parts.delete(id);const text=x.d.join('');
+    const binding=bindings.get(id);binding?.photoHashes.add(hash);
+    photos.set(id,{hash,text});tell(id===SCENE?'cena':'ficha',{id,hash,text,...(coreMode&&id!==SCENE?{grant:binding?.photoGrant??null}:{})})}
    return reply(res,200,'mesapirata4;recebido','text/plain');
   }
   // Abrir o painel por um link ou por outro programa pode. Outro site ler ou embutir a ponte, nao.
