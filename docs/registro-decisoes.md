@@ -114,3 +114,7 @@ D-UIKIT-20261228 • Pedra via Agy, pedido de 28/12/2026. Aprovados kit pintado 
 ## 29/12/2026 • D-F10-20261229
 
 [Auditoria visual da fase 10](archive/fase10-fix-auditoria-visual-20261229.md) • Pedra via Agy, Codex no PC, base 06091bb. Candidato local com aceite visual pendente. Escopo, SHA256, procedimentos, falhas, reteste e limites no relatório.
+
+## 31/12/2026 • D-FASE2-20261231
+
+Pedido de Pedra ao Claude Code. Escopo: governança e quality gate do repositório. Estado: **Candidato** no PR 44, sem merge. `npm run verify` e o CI em todo PR para `mesa-pirata`; documentos concluídos em `docs/archive/`; tabela de roteamento no AGENTS.md; `graphify-out/` local e fora do Git. Decisões técnicas do Claude Code: `build.cjs` ignora CRLF na conferência; CI instala sem lock porque a raiz não tem `package-lock.json`.

@@ -167,3 +167,14 @@ T-UIKIT-NODE-20261228 e T-UIKIT-BROWSER-20261228 • Codex, 28/12/2026. 389/389 
 ## 29/12/2026 • T-F10-BUILD, T-F10-NODE, T-F10-VIS e T-F10-GRADE
 
 [Auditoria visual da fase 10](archive/fase10-fix-auditoria-visual-20261229.md) • Pedra via Agy, Codex no PC, base 06091bb. Candidato local com aceite visual pendente. Escopo, SHA256, procedimentos, falhas, reteste e limites no relatório.
+
+## 31/12/2026 • T-FASE2-01 a T-FASE2-04
+
+Claude Code, commit `396c8a8`, PR 44. **SIM.** Sem FG, emulador, Firebase real nem aparelho; não é aceite visual (nenhuma tela mudou).
+
+- **T-FASE2-01** (PC Windows, Node 26.15.1, base `834b938` sem alterações): `build.cjs --check` **FAIL** e `npm test` 416/417, falha em `build.test.cjs`. Na exportação da mesma base com LF, `--check` PASS: a falha é do CRLF no Windows.
+- **T-FASE2-02** (PC Windows, Node 24.24.0): reteste com a correção, `npm run verify` PASS, sintaxe 194/194, fronteira 4/4, `npm test` 421/421.
+- **T-FASE2-03** (PC Windows): `document.title` injetado numa cópia de `model.js`; o teste de fronteira falhou nos 2 casos desse arquivo, como esperado.
+- **T-FASE2-04** (GitHub Actions, Ubuntu, Node 24): `npm run verify` PASS, [execução 52973540599](https://github.com/emepedra/forja-swade/actions/runs/52973540599).
+
+Repetir se mudar `build.cjs`, os módulos puros, os testes ou o workflow. Os 2 links relativos que já estavam quebrados na base continuam quebrados.

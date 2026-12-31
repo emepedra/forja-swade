@@ -289,3 +289,5 @@ Respondidas em 27/12: D1 (sincroniza tudo), D2 (os três lados editam) e D3 (o d
 | **05/01** | nada | **ensaio** |
 
 - 29/12/2026 · Fase 6 · Movimento local implementado. Próximo passo é validar em sala fictícia e conferir as quatro larguras. [Escopo e evidências](archive/fase6-movimento-mewgenics-20261229.md).
+
+- 31/12/2026 · Fase 2 de governança · `npm run verify`, CI e arquivo em `docs/archive/` no PR 44, esperando o merge de Pedra. Decisão D-FASE2-20261231, testes T-FASE2-01 a 04.
