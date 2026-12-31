@@ -6,12 +6,12 @@ const admin=(p,body)=>fetch('http://127.0.0.1:9000/'+p+'.json?ns='+NS,{method:'P
 const seed=()=>admin('forjaNaval',{ownerLinkUid:'bridge-owner',ownerReady:true,campaignRoom:ROOM,rooms:{[ROOM]:{ship:M.initial('escuna')},[OTHER]:{ship:M.initial('escuna')}}});
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 (async()=>{
- const b=createBridge({setup:{mode:'campaign',config,emulator:true},vendor:path.resolve(__dirname,'../firebase-public/naval/vendor'),hold:150,profileLogin:async body=>body.senha==='senha-ficticia'?{status:200,data:{token:customToken('bridge-owner')}}:{status:401,data:{error:'invalid_credentials'}}});
+ const b=createBridge({setup:{mode:'campaign',config,emulator:true},vendor:path.resolve(__dirname,'../firebase-public/naval/vendor'),hold:150,profileLogin:async body=>body.senha==='1234'?{status:200,data:{token:customToken('bridge-owner')}}:{status:401,data:{error:'invalid_credentials'}}});
  await new Promise(r=>b.server.listen(0,'127.0.0.1',r));const port=b.server.address().port,br=await chromium.launch({headless:true});
  const fg=p=>new Promise((resolve,reject)=>require('node:http').get('http://127.0.0.1:'+port+p,r=>{let text='';r.on('data',c=>text+=c);r.on('end',()=>{a.equal(r.statusCode,200);resolve(text)})}).on('error',reject));
  async function begin(page){
   await page.goto('http://localhost:'+port+'/');const pass=page.getByLabel('Senha do mestre',{exact:true}),login=page.getByRole('button',{name:'Entrar como mestre'});
-  await pass.waitFor();await pass.fill('senha-ficticia');await login.click();await page.locator('#confirmarCampanha').waitFor();
+  await pass.waitFor();await pass.fill('1234');await login.click();await page.locator('#confirmarCampanha').waitFor();
   a.equal(await page.locator('#mesa').isVisible(),false);
   const hello=await fg('/fg/sync?hello=1');const sid=hello.split('~')[1];a.match(sid,/^[a-f0-9]{32}$/);
   const input=page.locator('#nomeCampanhaFG'),button=page.locator('#conectarCampanha');
