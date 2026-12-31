@@ -31,7 +31,8 @@ const js='/* NAVAL:JS:START */\nconst FORJA_NAVAL_CATALOG='+JSON.stringify(JSON.
 // --check nao grava: so confere se o index.html traz a versao atual dos arquivos.
 const check=process.argv.includes('--check');
 function update(f){
- let h=fs.readFileSync(f,'utf8');const before=h;function replace(a,b){if(!h.includes(a))throw Error('Marcador ausente: '+a);h=h.replace(a,()=>b)}
+ /* CRLF do checkout no Windows nao conta como diferenca */
+ let h=fs.readFileSync(f,'utf8').replace(/\r\n/g,'\n');const before=h;function replace(a,b){if(!h.includes(a))throw Error('Marcador ausente: '+a);h=h.replace(a,()=>b)}
  if(h.includes('/* NAVAL:CSS:START */'))h=h.replace(/\/\* NAVAL:CSS:START \*\/[\s\S]*?\/\* NAVAL:CSS:END \*\//,()=>css);else replace('</style>',css+'</style>');
  if(!h.includes('id="tabPersonagem"')){replace('<body>', '<body>'+html);replace('<main>','<main id="personagemWorkspace">');replace('</main><dialog id="campaignRulesDialog"', '</main>'+panel+'<dialog id="campaignRulesDialog"');replace("const initial=()=>({campaignRules:", "const initial=()=>({characterId:Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join(''),currentWounds:0,campaignRules:");replace('function renderContent(){renderSheet();','function renderContent(){renderSheet();window.ForjaNaval?.personalControls();window.ForjaNaval?.syncPersonal();');replace("num('wounds',0)","num('wounds',Math.max(0,Number(s.currentWounds)||0))");
  }
