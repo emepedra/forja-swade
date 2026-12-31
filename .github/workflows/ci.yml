@@ -1,0 +1,22 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [mesa-pirata]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          package-manager-cache: false
+      # O repositório não versiona package-lock.json na raiz, por isso não é "npm ci".
+      - run: npm install --no-package-lock --no-audit --no-fund
+      - run: npm run verify
