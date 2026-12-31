@@ -36,3 +36,20 @@ O candidato ainda não é uma versão completa pronta para jogar: mapa nativo es
 - Liberações globais de magia, raças, equipamentos e teto de progresso passam por CAS autorizado e confirmação do Firebase; alteração por jogador é recusada. Edição mestre confirma nome, conceito e história de uma ficha existente pelo recibo da ponte, preservando ID, progresso e ferimentos; demais edições mecânicas permanecem limitadas.
 - D-CORE-10: somente marinheiros comuns contam para tripulação operacional/ideal e CP; jogadores e oficiais NPCs não contam. Isso resolve a divergência de semântica, sem liberar mecânicas não integradas.
 - Regressão do backend anterior: 447 aprovados, 7 opt-ins pulados, nenhum falhou; suíte sequencial de 454. A rodada paralela mostrou duas falhas intermediárias, corrigidas/retestadas (manifesto XML e corrida do harness). Regressão UI final: 95 aprovados, 1 opt-in pulado, zero falhas; build produzido. Provas combinadas opt-in de ficha e vínculo naval: 2/2 anteriores à última edição mestre. Prova focal de serviços com Auth/RTDB/Storage confirma liberações e edição mestre com recibo sintético; não confundir com instalação física.
+
+## Pré-ensaio físico autorizado em 31/12/2026
+
+Aplicativo Fantasy Grounds Unity 5.1.20 / SWADE 5.20.5, com a campanha descartável existente de Pedra. A extensão RC 0.9.5 foi construída e conferida por SHA-256; extensão anterior e campanha foram copiadas antes da troca. O nome do arquivo de extensão selecionado pela campanha foi mantido por compatibilidade; a versão interna é 0.9.5. Software FG é o produto real, em execução como host; serviços Firebase permanecem em Auth/RTDB/Storage Emulator localhost, com perfis e dados de RPG sintéticos. Não há publicação.
+
+| Prova | Resultado confirmado |
+|---|---|
+| Pareamento da sessão local e carga da extensão | Passou; código efêmero específico para a campanha, heartbeat confirmado; nenhuma chamada de produção. |
+| Criar e editar ficha por serviços Core / painel local / FG | Passou; recibos da sessão e revisão correlacionados, mesmo personagem; nome editado confirmado na seleção de personagens. |
+| Rolagem FG | Passou; Agilidade d8 e dado selvagem d6; resultado 2 mostrado no chat nativo. |
+| Edição descritiva mestre | Passou; nome atualizado no FG, mesmo ID. |
+| Level Up | Passou; teto 1 liberado pelo mestre, Força d4 para d6, 1 avanço visto na aba Traits, ferimentos preservados. |
+| Embarque e função | Passou; cadastro de veículo e NPC no FG; rev 0 capitão NPC, rev 1 pedido, rev 2 aprovação e vínculo, rev 3 jogador assume posto. Todos recibos mesmo sessionId, sem caminhos FG na projeção do PJ. NPC original permanece visível na lista de NPCs. |
+| FG→Core | Passou; clique na ficha nativa mudou ferimentos de 0 para 1 e movimento derivado de 6 para 5 no FG. Card RTDB e consulta Core autenticada como jogador observaram 1 ferimento, mesmo ID. |
+| Visibilidade individual do mapa / mecânicas de navio | Não habilitadas nesta sessão; não afirmar que ações nativas ainda ausentes passaram. |
+
+A integração física usa SDK real dos serviços Core, painel headless conectado ao host, e infraestrutura demo local. Ela não testa a Cloud Function de produção, nem constitui uma auditoria de todos os fluxos interativos do React num iPhone físico. O monitor de ferimento usou somente leitura autenticada como PJ. O painel da ponte e os emuladores foram mantidos abertos por solicitação de Pedra para que possa acompanhar a prévia privada. Não iniciar a ponte de produção simultaneamente. Para reproduzir, executar build de core-ui, emuladores locais com namespace demo-forja-naval e Rules desta branch, depois o launcher tests/fg-core-physical-rc-demo.cjs --demo-confirmado; exige sessão de teste sem outro usuário, porta 47841 livre, setup explícito no FG. O launcher não publica, não instala e não presume pareamento.
