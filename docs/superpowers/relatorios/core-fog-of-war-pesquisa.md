@@ -20,3 +20,12 @@
 6. Se a API não entregar a visão de pixels necessária, avaliar streaming de cliente nativo isolado, com autorização explícita sobre visão comum ou perspectivas individuais.
 
 Ainda não há fog web aprovado. Nenhuma conclusão deste relatório autoriza substituir a engine ou publicar uma aproximação como integração nativa.
+
+## Prova física — FG 5.1.20 / SWADE 5.20.5
+Diagnóstico host-only separado, executado na campanha descartável. Três relatórios locais de leitura; nenhuma alteração de código da extensão principal nem envio ao navegador.
+- APIs de FOW, sight, line-of-sight, line-of-effect, owner, vision e manual visibility presentes. Mapa sintético 700×500, grid 50, offset 0,0, máscara manual desabilitada.
+- Token aliado A em (-175,25): FOW 67 bytes, polígono em CSV float delimitado por `|`, seis pares, limites aproximadamente x=-351..0 e y=-251..251. A API de sight retornou apenas aliado B, não os dois inimigos além da parede.
+- Movimento nativo até cerca de (-3.1,-175): FOW 78 bytes, sete pares; parede bloqueou travessia. Aliado B continuou sendo único token da lista.
+- Para testar a perspectiva realmente oposta, desabilitamos temporariamente LoS, deslocamos A para (196.9,-175) e reativamos LoS. FOW 70 bytes, seis pares, x≈-12.5..351, outro lado. Como houve toggle de LoS, isto NÃO prova se a API conserva exploração histórica em movimento contínuo. A visão geométrica passou a listar os dois inimigos (inclusive o oculto manualmente); aliado B deixou de aparecer. O inimigo oculto tinha CT tokenvis=0 e isVisible (false,false); o visível tinha CT tokenvis=1 e setting nil. Portanto filtrar por ambos, nunca por sight sozinho.
+- O segundo retorno de visibilidade manual se mantém relevante; o primeiro mudou conforme seleção/preview do GM, não equivale à perspectiva de A. Ambos os observadores eram NPCs aliados sem proprietário, não PCs autenticados. Falta validar ownership, iluminação e preenchimento/holes múltiplos em cliente real.
+- O formato CSV float é evidência positiva suficiente para prototipar parser conservador, mas não prova o framebuffer, máscara global ou iluminação corrente. O mapa do jogador permanece bloqueado até essas verificações.
