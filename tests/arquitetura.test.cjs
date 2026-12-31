@@ -7,11 +7,11 @@ const vm = require('node:vm');
 
 for (const nome of ['model.js', 'regras-navio.js']) {
   const fonte = fs.readFileSync(path.join(__dirname, '..', 'naval', nome), 'utf8');
-  const codigo = fonte.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:])\/\/.*$/gm, '$1');
 
+  // Confere o texto inteiro, comentários inclusive: filtrar comentários por regex deixava código passar.
   test(`${nome} não usa DOM, Firebase nem outros módulos`, () => {
     for (const proibido of [/\bwindow\b/, /\bdocument\b/, /firebase/i, /\brequire\s*\(/, /\bimport\b/]) {
-      assert.doesNotMatch(codigo, proibido);
+      assert.doesNotMatch(fonte, proibido);
     }
   });
 

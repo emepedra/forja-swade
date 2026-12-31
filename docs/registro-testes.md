@@ -178,3 +178,5 @@ Claude Code, commit `396c8a8`, PR 44. **SIM.** Sem FG, emulador, Firebase real n
 - **T-FASE2-04** (GitHub Actions, Ubuntu, Node 24): `npm run verify` PASS, [execução 52973540599](https://github.com/emepedra/forja-swade/actions/runs/52973540599).
 
 Repetir se mudar `build.cjs`, os módulos puros, os testes ou o workflow. Os 2 links relativos que já estavam quebrados na base continuam quebrados.
+
+31/12/2026 • **T-FASE2-05** (Claude Code e verificador independente, PC Windows, PR 44). **FAIL** em `396c8a8`: um `document` entre `"/*"` e `*/` passava no teste de fronteira, porque os comentários eram removidos por regex. Correção: conferir o texto inteiro. Reteste no commit seguinte: o caso injetado falha como esperado e `npm run verify` passa com Node 24.24.0.
