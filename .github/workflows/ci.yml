@@ -1,0 +1,107 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [mesa-pirata, mesa-pirata-core-rebuild]
+
+permissions:
+  contents: read
+
+env:
+  NODE_PATH: ${{ github.workspace }}/core-ui/node_modules:${{ github.workspace }}/node_modules
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: &node
+          node-version: 24
+          package-manager-cache: false
+      - run: npm install --no-package-lock --no-audit --no-fund
+      - run: npm ci --prefix core-ui
+      - run: node naval/build.cjs --check
+      - run: node --test --test-concurrency=2 tests/*.test.cjs
+
+  core-ui:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: *node
+      - run: npm ci --prefix core-ui
+      - working-directory: core-ui
+        run: |
+          shopt -s extglob
+          node --test --test-concurrency=2 tests/!(*browser*|services-emulator).test.mjs
+
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: *node
+      - run: npm ci --prefix core-ui
+      - working-directory: core-ui
+        run: |
+          npx playwright install --with-deps chromium
+          npm run build
+          CORE_BUILD_SMOKE=1 node --test --test-concurrency=1 tests/*browser.test.mjs
+
+  emulator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - project: demo-core-proof
+            ports: '[19499,19400,19419]'
+            command: >-
+              MESA_CORE_RULES_EMULATOR=1 MESA_CORE_PANEL_EMULATOR=1 MESA_CORE_FULL_DEMO=1 MESA_CORE_NAVAL_FULL_DEMO=1
+              node --test --test-concurrency=1 --test-force-exit tests/core-rebuild-fg-rules.test.cjs tests/core-rebuild-fg-browser.test.cjs core-ui/tests/*full-integration.emulator.mjs
+          - project: demo-core-draft
+            ports: '[19599,19500,19598]'
+            command: >-
+              MESA_CORE_DRAFT_EMULATOR=1 node --test --test-concurrency=1 --test-force-exit
+              tests/core-rebuild-fg-draft-portrait.test.cjs tests/core-rebuild-fg-naval-sync.test.cjs
+          - project: demo-core-map-policy
+            ports: '[19699,19600,19698]'
+            command: MESA_CORE_MAP_POLICY_EMULATOR=1 node --test tests/core-rebuild-fg-map-policy.test.cjs
+          - project: demo-core-servicos
+            ports: '[9099,9000,9199]'
+            command: CORE_SERVICES_DEMO=1 node --test core-ui/tests/services-emulator.test.mjs
+          - project: demo-forja-naval
+            ports: '[9099,9000,9199]'
+            command: >-
+              node --test --test-concurrency=1 --test-force-exit tests/link-auth.emulator.cjs tests/naval-wounds.emulator.cjs
+              && MESA_CORE_PHYSICAL_DEMO=1 node --test tests/core-rebuild-fg-npc-faction.test.cjs
+              && node tests/ficha-e2e.cjs && node tests/naval-fg-e2e.cjs
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: *node
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: npm install --no-package-lock --no-audit --no-fund
+      - run: npm ci --prefix core-ui
+      - run: npm run stage
+      - run: npx playwright install --with-deps chromium
+        working-directory: core-ui
+      - name: Executar com regras locais em projeto demonstrativo isolado
+        env:
+          MESA_CORE_VENDOR: ${{ github.workspace }}/node_modules/firebase
+          DEMO_PROJECT: ${{ matrix.project }}
+          DEMO_PORTS: ${{ matrix.ports }}
+          DEMO_COMMAND: ${{ matrix.command }}
+        run: |
+          export CHROME_BIN="$(node -p "require('playwright').chromium.executablePath()")"
+          export CHROME_PATH="$CHROME_BIN"
+          jq --argjson ports "$DEMO_PORTS" '.emulators.auth.port=$ports[0] | .emulators.database.port=$ports[1] | .emulators.storage.port=$ports[2]' firebase.local.json > firebase.ci.json
+          npx firebase emulators:exec --config firebase.ci.json --project "$DEMO_PROJECT" --only auth,database,storage "$DEMO_COMMAND"
