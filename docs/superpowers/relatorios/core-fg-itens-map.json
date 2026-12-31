@@ -1,0 +1,4960 @@
+{
+  "titulo": "Proposta de reuso de equipamentos e navios no Core — auditoria local de metadados",
+  "revisao": "2026-12-31 / um módulo nativo e dois módulos custom de FG lidos localmente, sem chamada à rede, sem acesso a campanha",
+  "origens": [
+    {
+      "arquivo": "equipamentos.json",
+      "quantidade": 186,
+      "sha256": "76b32e1806f3bc98ae74ccdfdf73a7ad385944acfb9e7291bafbf6c0598ae602"
+    },
+    {
+      "arquivo": "swade_pg.mod",
+      "xml": "client.xml",
+      "modulo": "SWADE Player Guide",
+      "sha256": "2fba9b1dab1405ab44e90bc1745a2b92ac42c9c448b88e6beb2f25ecd8d7eac4",
+      "contagens": {
+        "items": 76,
+        "armor": 45,
+        "weapons": 132,
+        "vehicles": 48,
+        "modifications": 19
+      }
+    },
+    {
+      "arquivo": "naval/catalog.json",
+      "sha256": "0b6b763c9a6c18ff5504d78905f8c9b8066bb26ef4a36d857622ff5f7991c77f",
+      "contagens": {
+        "ships": 6,
+        "upgrades": 21,
+        "cannons": 3,
+        "specialists": 13,
+        "repairs": 3
+      }
+    },
+    {
+      "arquivo": "Navios - SWADE - Catalogo v0.1.mod",
+      "xml": "db.xml",
+      "modulo": "Navios - SWADE - Catalogo v0.1",
+      "sha256": "79a7b83a3af48cc7e19a61490f1fb8b41fa5be36d78f2ebf350ce4dc825db643",
+      "veiculos": 6
+    },
+    {
+      "arquivo": "Navios - SWADE.mod",
+      "xml": "db.xml",
+      "modulo": "Navios — SWADE",
+      "sha256": "a767e2f323c629462eab5b69f539d864c38740afe7b824be7d3082215865f5a9",
+      "veiculos": 1
+    },
+    {
+      "arquivo": "SavageWorlds.pak",
+      "sha256": "64bba507b813f53b751ac960517c3da70c347585c38a4067c84c573d14eeae25",
+      "escopo": "somente classes e caminho nativos de importação, sem código copiado integralmente"
+    }
+  ],
+  "escopo": "Cada linha PT recebe candidato identificado pelo nome e grupo, verificado contra campos numéricos de jogo existentes. Não é cópia de textos de conteúdo nem comprovação de automação no FG físico. Nenhuma descrição ou tabela de livro exportada. IDs de registros referem-se exclusivamente aos módulos locais identificados.",
+  "criterios": {
+    "match": "Nome/conceito e grupo coerentes, todos os metadados comparáveis disponíveis conferidos. Não garante regras especiais, texto ou automatização idêntica, nem autorização para redistribuição.",
+    "incerto": "Candidato identificado pelo nome/grupo, mas há divergência, dado faltante ou ambiguidade de variante. Não converter automaticamente; validar o catálogo PT com documentação autorizada.",
+    "custom": "Não é equivalente a um registro nativo. Se houver ficha de veículo do módulo local próprio, ela é identificada separadamente.",
+    "peso": "Comparou a convenção editorial PT de duplicar peso para unidade FG, não uma estimativa física real.",
+    "metadados": "Preços, peso e demais valores são exclusivamente regras do RPG, não características reais; relatório registra critérios e apenas pares normalizados de valores divergentes; não republica tabelas completas. Metadados adicionais do FG (notas/efeitos/subataques) não foram igualados por descrição textual.",
+    "protecoes": "Marcador especial (*), escudos, cobertura ampla e tipos especiais podem carregar automação adicional; exigir teste.",
+    "duplicatas": "Os dois modos de Adaga, Lança e Machado de Mão dividem um registro nativo com subattack thrown. Manter IDs PT estáveis; planejar identidade de objeto físico separadamente de opção de ataque."
+  },
+  "contagens": {
+    "equipamentos": {
+      "match": 168,
+      "incerto": 18
+    },
+    "equipamentosPorCategoria": {
+      "items": {
+        "match": 61,
+        "incerto": 1
+      },
+      "armor": {
+        "match": 41,
+        "incerto": 2
+      },
+      "weapons": {
+        "match": 66,
+        "incerto": 15
+      }
+    },
+    "naval": {
+      "ship": 6,
+      "upgrades": 21,
+      "cannons": 3,
+      "specialists": 13,
+      "repairs": 3
+    }
+  },
+  "equipamentos": [
+    {
+      "idPt": "equipamento-comum-animais-e-arreios-cavalo",
+      "labelPt": "Cavalo",
+      "grupoPt": "EQUIPAMENTO COMUM · ANIMAIS E ARREIOS",
+      "status": "match",
+      "categoriaFg": "items",
+      "idFg": "horse",
+      "nomeFg": "Horse",
+      "grupoFg": "Animals & Tack",
+      "reference": "reference.items.horse@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo"
+      ],
+      "divergencias": [],
+      "classeFg": "item",
+      "listaFichaNativa": "invlist"
+    },
+    {
+      "idPt": "equipamento-comum-animais-e-arreios-cavalo-de-guerra",
+      "labelPt": "Cavalo de Guerra",
+      "grupoPt": "EQUIPAMENTO COMUM · ANIMAIS E ARREIOS",
+      "status": "match",
+      "categoriaFg": "items",
+      "idFg": "warhorse",
+      "nomeFg": "War Horse",
+      "grupoFg": "Animals & Tack",
+      "reference": "reference.items.warhorse@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo"
+      ],
+      "divergencias": [],
+      "classeFg": "item",
+      "listaFichaNativa": "invlist"
+    },
+    {
+      "idPt": "equipamento-comum-animais-e-arreios-sela",
+      "labelPt": "Sela",
+      "grupoPt": "EQUIPAMENTO COMUM · ANIMAIS E ARREIOS",
+      "status": "match",
+      "categoriaFg": "items",
+      "idFg": "saddle",
+      "nomeFg": "Saddle",
+      "grupoFg": "Animals & Tack",
+      "reference": "reference.items.saddle@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)"
+      ],
+      "divergencias": [],
+      "classeFg": "item",
+      "listaFichaNativa": "invlist"
+    },
+    {
+      "idPt": "equipamento-comum-animais-e-arreios-sela-elaborada",
+      "labelPt": "Sela Elaborada",
+      "grupoPt": "EQUIPAMENTO COMUM · ANIMAIS E ARREIOS",
+      "status": "match",
+      "categoriaFg": "items",
+      "idFg": "elaboratesaddle",
+      "nomeFg": "Elaborate Saddle",
+      "grupoFg": "Animals & Tack",
+      "reference": "reference.items.elaboratesaddle@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)"
+      ],
+      "divergencias": [],
+      "classeFg": "item",
+      "listaFichaNativa": "invlist"
+    },
+    {
+      "idPt": "equipamento-comum-equipamento-de-aventura-algemas-grilhoes",
+      "labelPt": "Algemas (grilhões)",
+      "grupoPt": "EQUIPAMENTO COMUM · EQUIPAMENTO DE AVENTURA",
+      "status": "match",
+      "categoriaFg": "items",
+      "idFg": "handcuffs",
+      "nomeFg": "Handcuffs",
+      "grupoFg": "Adventuring Gear",
+      "reference": "reference.items.handcuffs@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)"
+      ],
+      "divergencias": [],
+      "classeFg": "item",
+      "listaFichaNativa": "invlist"
+    },
+    {
+      "idPt": "equipamento-comum-equipamento-de-aventura-aljava-contem-20-flechas-virotes",
+      "labelPt": "Aljava (contém 20 flechas/virotes)",
+      "grupoPt": "EQUIPAMENTO COMUM · EQUIPAMENTO DE AVENTURA",
+      "status": "match",
+      "categoriaFg": "items",
+      "idFg": "quiver",
+      "nomeFg": "Quiver",
+      "grupoFg": "Adventuring Gear",
+      "reference": "reference.items.quiver@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)"
+      ],
+      "divergencias": [],
+      "classeFg": "item",
+      "listaFichaNativa": "invlist"
+    },
+    {
+      "idPt": "equipamento-comum-equipamento-de-aventura-apito",
+      "labelPt": "Apito",
+      "grupoPt": "EQUIPAMENTO COMUM · EQUIPAMENTO DE AVENTURA",
+      "status": "match",
+      "categoriaFg": "items",
+      "idFg": "whistle",
+      "nomeFg": "Whistle",
+      "grupoFg": "Adventuring Gear",
+      "reference": "reference.items.whistle@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo"
+      ],
+      "divergencias": [],
+      "classeFg": "item",
+      "listaFichaNativa": "invlist"
+    },
+    {
+      "idPt": "equipamento-comum-equipamento-de-aventura-camera-descartavel",
+      "labelPt": "Câmera (descartável)",
+      "grupoPt": "EQUIPAMENTO COMUM · EQUIPAMENTO DE AVENTURA",
+      "status": "match",
+      "categoriaFg": "items",
+      "idFg": "cameradisposable",
+      "nomeFg": "Camera (disposable)",
+      "grupoFg": "Adventuring Gear",
+      "reference": "reference.items.cameradisposable@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)"
+      ],
+      "divergencias": [],
+      "classeFg": "item",
+      "listaFichaNativa": "invlist"
+    },
+    {
+      "idPt": "equipamento-comum-equipamento-de-aventura-camera-digital",
+      "labelPt": "Câmera (digital)",
+      "grupoPt": "EQUIPAMENTO COMUM · EQUIPAMENTO DE AVENTURA",
+      "status": "match",
+      "categoriaFg": "items",
+      "idFg": "cameradigital",
+      "nomeFg": "Camera (digital)",
+      "grupoFg": "Adventuring Gear",
+      "reference": "reference.items.cameradigital@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)"
+      ],
+      "divergencias": [],
+      "classeFg": "item",
+      "listaFichaNativa": "invlist"
+    },
+    {
+      "idPt": "equipamento-comum-equipamento-de-aventura-camera-normal",
+      "labelPt": "Câmera (normal)",
+      "grupoPt": "EQUIPAMENTO COMUM · EQUIPAMENTO DE AVENTURA",
+      "status": "match",
+      "categoriaFg": "items",
+      "idFg": "cameraregular",
+      "nomeFg": "Camera (regular)",
+      "grupoFg": "Adventuring Gear",
+      "reference": "reference.items.cameraregular@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)"
+      ],
+      "divergencias": [],
+      "classeFg": "item",
+      "listaFichaNativa": "invlist"
+    },
+    {
+      "idPt": "equipamento-comum-equipamento-de-aventura-cantil-odre",
+      "labelPt": "Cantil (odre)",
+      "grupoPt": "EQUIPAMENTO COMUM · EQUIPAMENTO DE AVENTURA",
+      "status": "match",
+      "categoriaFg": "items",
+      "idFg": "canteen",
+      "nomeFg": "Canteen",
+      "grupoFg": "Adventuring Gear",
+      "reference": "reference.items.canteen@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)"
+      ],
+      "divergencias": [],
+      "classeFg": "item",
+      "listaFichaNativa": "invlist"
+    },
+    {
+      "idPt": "equipamento-comum-equipamento-de-aventura-cobertor",
+      "labelPt": "Cobertor",
+      "grupoPt": "EQUIPAMENTO COMUM · EQUIPAMENTO DE AVENTURA",
+      "status": "match",
+      "categoriaFg": "items",
+      "idFg": "blanket",
+      "nomeFg": "Blanket",
+      "grupoFg": "Adventuring Gear",
+      "reference": "reference.items.blanket@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)"
+      ],
+      "divergencias": [],
+      "classeFg": "item",
+      "listaFichaNativa": "invlist"
+    },
+    {
+      "idPt": "equipamento-comum-equipamento-de-aventura-corda-canhamo-10-quadros-20-metros",
+      "labelPt": "Corda, canhamo (10 quadros/20 metros)",
+      "grupoPt": "EQUIPAMENTO COMUM · EQUIPAMENTO DE AVENTURA",
+      "status": "match",
+      "categoriaFg": "items",
+      "idFg": "ropehemp",
+      "nomeFg": "Rope, hemp",
+      "grupoFg": "Adventuring Gear",
+      "reference": "reference.items.ropehemp@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)"
+      ],
+      "divergencias": [],
+      "classeFg": "item",
+      "listaFichaNativa": "invlist"
+    },
+    {
+      "idPt": "equipamento-comum-equipamento-de-aventura-corda-nylon-10-quadros-20-metros",
+      "labelPt": "Corda, nylon (10 quadros/20 metros)",
+      "grupoPt": "EQUIPAMENTO COMUM · EQUIPAMENTO DE AVENTURA",
+      "status": "match",
+      "categoriaFg": "items",
+      "idFg": "ropenylon",
+      "nomeFg": "Rope, nylon",
+      "grupoFg": "Adventuring Gear",
+      "reference": "reference.items.ropenylon@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)"
+      ],
+      "divergencias": [],
+      "classeFg": "item",
+      "listaFichaNativa": "invlist"
+    },
+    {
+      "idPt": "equipamento-comum-equipamento-de-aventura-frasco-ceramica",
+      "labelPt": "Frasco (cerâmica)",
+      "grupoPt": "EQUIPAMENTO COMUM · EQUIPAMENTO DE AVENTURA",
+      "status": "match",
+      "categoriaFg": "items",
+      "idFg": "flask",
+      "nomeFg": "Flask",
+      "grupoFg": "Adventuring Gear",
+      "reference": "reference.items.flask@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)"
+      ],
+      "divergencias": [],
+      "classeFg": "item",
+      "listaFichaNativa": "invlist"
+    },
+    {
+      "idPt": "equipamento-comum-equipamento-de-aventura-gancho-de-escalada",
+      "labelPt": "Gancho de Escalada",
+      "grupoPt": "EQUIPAMENTO COMUM · EQUIPAMENTO DE AVENTURA",
+      "status": "match",
+      "categoriaFg": "items",
+      "idFg": "grapplinghook",
+      "nomeFg": "Grappling Hook",
+      "grupoFg": "Adventuring Gear",
+      "reference": "reference.items.grapplinghook@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)"
+      ],
+      "divergencias": [],
+      "classeFg": "item",
+      "listaFichaNativa": "invlist"
+    },
+    {
+      "idPt": "equipamento-comum-equipamento-de-aventura-gazuas",
+      "labelPt": "Gazúas",
+      "grupoPt": "EQUIPAMENTO COMUM · EQUIPAMENTO DE AVENTURA",
+      "status": "match",
+      "categoriaFg": "items",
+      "idFg": "lockpicks",
+      "nomeFg": "Lockpicks",
+      "grupoFg": "Adventuring Gear",
+      "reference": "reference.items.lockpicks@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)"
+      ],
+      "divergencias": [],
+      "classeFg": "item",
+      "listaFichaNativa": "invlist"
+    },
+    {
+      "idPt": "equipamento-comum-equipamento-de-aventura-guarda-chuva",
+      "labelPt": "Guarda-Chuva",
+      "grupoPt": "EQUIPAMENTO COMUM · EQUIPAMENTO DE AVENTURA",
+      "status": "match",
+      "categoriaFg": "items",
+      "idFg": "umbrella",
+      "nomeFg": "Umbrella",
+      "grupoFg": "Adventuring Gear",
+      "reference": "reference.items.umbrella@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)"
+      ],
+      "divergencias": [],
+      "classeFg": "item",
+      "listaFichaNativa": "invlist"
+    },
+    {
+      "idPt": "equipamento-comum-equipamento-de-aventura-isqueiro",
+      "labelPt": "Isqueiro",
+      "grupoPt": "EQUIPAMENTO COMUM · EQUIPAMENTO DE AVENTURA",
+      "status": "match",
+      "categoriaFg": "items",
+      "idFg": "lighter",
+      "nomeFg": "Lighter",
+      "grupoFg": "Adventuring Gear",
+      "reference": "reference.items.lighter@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo"
+      ],
+      "divergencias": [],
+      "classeFg": "item",
+      "listaFichaNativa": "invlist"
+    },
+    {
+      "idPt": "equipamento-comum-equipamento-de-aventura-kit-de-ferramentas",
+      "labelPt": "Kit de Ferramentas",
+      "grupoPt": "EQUIPAMENTO COMUM · EQUIPAMENTO DE AVENTURA",
+      "status": "match",
+      "categoriaFg": "items",
+      "idFg": "toolkit",
+      "nomeFg": "Tool Kit",
+      "grupoFg": "Adventuring Gear",
+      "reference": "reference.items.toolkit@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)"
+      ],
+      "divergencias": [],
+      "classeFg": "item",
+      "listaFichaNativa": "invlist"
+    },
+    {
+      "idPt": "equipamento-comum-equipamento-de-aventura-kit-de-primeiros-socorros",
+      "labelPt": "Kit de Primeiros Socorros",
+      "grupoPt": "EQUIPAMENTO COMUM · EQUIPAMENTO DE AVENTURA",
+      "status": "match",
+      "categoriaFg": "items",
+      "idFg": "firstaidkit",
+      "nomeFg": "First Aid Kit",
+      "grupoFg": "Adventuring Gear",
+      "reference": "reference.items.firstaidkit@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)"
+      ],
+      "divergencias": [],
+      "classeFg": "item",
+      "listaFichaNativa": "invlist"
+    },
+    {
+      "idPt": "equipamento-comum-equipamento-de-aventura-kit-medico",
+      "labelPt": "Kit Médico",
+      "grupoPt": "EQUIPAMENTO COMUM · EQUIPAMENTO DE AVENTURA",
+      "status": "match",
+      "categoriaFg": "items",
+      "idFg": "medickit",
+      "nomeFg": "Medic Kit",
+      "grupoFg": "Adventuring Gear",
+      "reference": "reference.items.medickit@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)"
+      ],
+      "divergencias": [],
+      "classeFg": "item",
+      "listaFichaNativa": "invlist"
+    },
+    {
+      "idPt": "equipamento-comum-equipamento-de-aventura-lamparina-4-horas-4-quadros-de-raio",
+      "labelPt": "Lamparina (4 horas, 4 quadros de raio)",
+      "grupoPt": "EQUIPAMENTO COMUM · EQUIPAMENTO DE AVENTURA",
+      "status": "match",
+      "categoriaFg": "items",
+      "idFg": "lantern",
+      "nomeFg": "Lantern",
+      "grupoFg": "Adventuring Gear",
+      "reference": "reference.items.lantern@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)"
+      ],
+      "divergencias": [],
+      "classeFg": "item",
+      "listaFichaNativa": "invlist"
+    },
+    {
+      "idPt": "equipamento-comum-equipamento-de-aventura-lanterna-10-quadros-de-feixe",
+      "labelPt": "Lanterna (10 quadros de feixe)",
+      "grupoPt": "EQUIPAMENTO COMUM · EQUIPAMENTO DE AVENTURA",
+      "status": "match",
+      "categoriaFg": "items",
+      "idFg": "flashlight",
+      "nomeFg": "Flashlight",
+      "grupoFg": "Adventuring Gear",
+      "reference": "reference.items.flashlight@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)"
+      ],
+      "divergencias": [],
+      "classeFg": "item",
+      "listaFichaNativa": "invlist"
+    },
+    {
+      "idPt": "equipamento-comum-equipamento-de-aventura-martelo",
+      "labelPt": "Martelo",
+      "grupoPt": "EQUIPAMENTO COMUM · EQUIPAMENTO DE AVENTURA",
+      "status": "match",
+      "categoriaFg": "items",
+      "idFg": "hammer",
+      "nomeFg": "Hammer",
+      "grupoFg": "Adventuring Gear",
+      "reference": "reference.items.hammer@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)"
+      ],
+      "divergencias": [],
+      "classeFg": "item",
+      "listaFichaNativa": "invlist"
+    },
+    {
+      "idPt": "equipamento-comum-equipamento-de-aventura-mochila",
+      "labelPt": "Mochila",
+      "grupoPt": "EQUIPAMENTO COMUM · EQUIPAMENTO DE AVENTURA",
+      "status": "match",
+      "categoriaFg": "items",
+      "idFg": "backpack",
+      "nomeFg": "Backpack",
+      "grupoFg": "Adventuring Gear",
+      "reference": "reference.items.backpack@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)"
+      ],
+      "divergencias": [],
+      "classeFg": "item",
+      "listaFichaNativa": "invlist"
+    },
+    {
+      "idPt": "equipamento-comum-equipamento-de-aventura-oculos",
+      "labelPt": "Óculos",
+      "grupoPt": "EQUIPAMENTO COMUM · EQUIPAMENTO DE AVENTURA",
+      "status": "match",
+      "categoriaFg": "items",
+      "idFg": "goggles",
+      "nomeFg": "Goggles",
+      "grupoFg": "Adventuring Gear",
+      "reference": "reference.items.goggles@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)"
+      ],
+      "divergencias": [],
+      "classeFg": "item",
+      "listaFichaNativa": "invlist"
+    },
+    {
+      "idPt": "equipamento-comum-equipamento-de-aventura-oleo-para-lamparina-meio-litro",
+      "labelPt": "Óleo (para lamparina; meio litro)",
+      "grupoPt": "EQUIPAMENTO COMUM · EQUIPAMENTO DE AVENTURA",
+      "status": "match",
+      "categoriaFg": "items",
+      "idFg": "oil",
+      "nomeFg": "Oil",
+      "grupoFg": "Adventuring Gear",
+      "reference": "reference.items.oil@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)"
+      ],
+      "divergencias": [],
+      "classeFg": "item",
+      "listaFichaNativa": "invlist"
+    },
+    {
+      "idPt": "equipamento-comum-equipamento-de-aventura-pa",
+      "labelPt": "Pá",
+      "grupoPt": "EQUIPAMENTO COMUM · EQUIPAMENTO DE AVENTURA",
+      "status": "match",
+      "categoriaFg": "items",
+      "idFg": "shovel",
+      "nomeFg": "Shovel",
+      "grupoFg": "Adventuring Gear",
+      "reference": "reference.items.shovel@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)"
+      ],
+      "divergencias": [],
+      "classeFg": "item",
+      "listaFichaNativa": "invlist"
+    },
+    {
+      "idPt": "equipamento-comum-equipamento-de-aventura-pe-de-cabra",
+      "labelPt": "Pé de Cabra",
+      "grupoPt": "EQUIPAMENTO COMUM · EQUIPAMENTO DE AVENTURA",
+      "status": "match",
+      "categoriaFg": "items",
+      "idFg": "crowbar",
+      "nomeFg": "Crowbar",
+      "grupoFg": "Adventuring Gear",
+      "reference": "reference.items.crowbar@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)"
+      ],
+      "divergencias": [],
+      "classeFg": "item",
+      "listaFichaNativa": "invlist"
+    },
+    {
+      "idPt": "equipamento-comum-equipamento-de-aventura-pederneira-e-aco",
+      "labelPt": "Pederneira e Aço",
+      "grupoPt": "EQUIPAMENTO COMUM · EQUIPAMENTO DE AVENTURA",
+      "status": "match",
+      "categoriaFg": "items",
+      "idFg": "flintandsteel",
+      "nomeFg": "Flint and Steel",
+      "grupoFg": "Adventuring Gear",
+      "reference": "reference.items.flintandsteel@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)"
+      ],
+      "divergencias": [],
+      "classeFg": "item",
+      "listaFichaNativa": "invlist"
+    },
+    {
+      "idPt": "equipamento-comum-equipamento-de-aventura-pedra-de-amolar",
+      "labelPt": "Pedra de Amolar",
+      "grupoPt": "EQUIPAMENTO COMUM · EQUIPAMENTO DE AVENTURA",
+      "status": "match",
+      "categoriaFg": "items",
+      "idFg": "whetstone",
+      "nomeFg": "Whetstone",
+      "grupoFg": "Adventuring Gear",
+      "reference": "reference.items.whetstone@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)"
+      ],
+      "divergencias": [],
+      "classeFg": "item",
+      "listaFichaNativa": "invlist"
+    },
+    {
+      "idPt": "equipamento-comum-equipamento-de-aventura-sabao",
+      "labelPt": "Sabão",
+      "grupoPt": "EQUIPAMENTO COMUM · EQUIPAMENTO DE AVENTURA",
+      "status": "match",
+      "categoriaFg": "items",
+      "idFg": "soap",
+      "nomeFg": "Soap",
+      "grupoFg": "Adventuring Gear",
+      "reference": "reference.items.soap@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)"
+      ],
+      "divergencias": [],
+      "classeFg": "item",
+      "listaFichaNativa": "invlist"
+    },
+    {
+      "idPt": "equipamento-comum-equipamento-de-aventura-saco-de-dormir-cobertor-preparado-para-o-inverno",
+      "labelPt": "Saco de dormir (cobertor; preparado para o inverno)",
+      "grupoPt": "EQUIPAMENTO COMUM · EQUIPAMENTO DE AVENTURA",
+      "status": "match",
+      "categoriaFg": "items",
+      "idFg": "bedroll",
+      "nomeFg": "Bedroll",
+      "grupoFg": "Adventuring Gear",
+      "reference": "reference.items.bedroll@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)"
+      ],
+      "divergencias": [],
+      "classeFg": "item",
+      "listaFichaNativa": "invlist"
+    },
+    {
+      "idPt": "equipamento-comum-equipamento-de-aventura-tocha-uma-hora-4-quadros-de-raio",
+      "labelPt": "Tocha (uma hora, 4 quadros de raio)",
+      "grupoPt": "EQUIPAMENTO COMUM · EQUIPAMENTO DE AVENTURA",
+      "status": "match",
+      "categoriaFg": "items",
+      "idFg": "torch",
+      "nomeFg": "Torch",
+      "grupoFg": "Adventuring Gear",
+      "reference": "reference.items.torch@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)"
+      ],
+      "divergencias": [],
+      "classeFg": "item",
+      "listaFichaNativa": "invlist"
+    },
+    {
+      "idPt": "equipamento-comum-equipamento-de-aventura-vela-uma-hora-2-quadros-de-raio",
+      "labelPt": "Vela (uma hora, 2 quadros de raio)",
+      "grupoPt": "EQUIPAMENTO COMUM · EQUIPAMENTO DE AVENTURA",
+      "status": "match",
+      "categoriaFg": "items",
+      "idFg": "candle",
+      "nomeFg": "Candle",
+      "grupoFg": "Adventuring Gear",
+      "reference": "reference.items.candle@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)"
+      ],
+      "divergencias": [],
+      "classeFg": "item",
+      "listaFichaNativa": "invlist"
+    },
+    {
+      "idPt": "equipamento-comum-vestuario-botas-de-inverno",
+      "labelPt": "Botas de Inverno",
+      "grupoPt": "EQUIPAMENTO COMUM · VESTUÁRIO",
+      "status": "match",
+      "categoriaFg": "items",
+      "idFg": "winterboots",
+      "nomeFg": "Winter Boots",
+      "grupoFg": "Clothing",
+      "reference": "reference.items.winterboots@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)"
+      ],
+      "divergencias": [],
+      "classeFg": "item",
+      "listaFichaNativa": "invlist"
+    },
+    {
+      "idPt": "equipamento-comum-vestuario-botas-caminhada",
+      "labelPt": "Botas, Caminhada",
+      "grupoPt": "EQUIPAMENTO COMUM · VESTUÁRIO",
+      "status": "match",
+      "categoriaFg": "items",
+      "idFg": "bootshiking",
+      "nomeFg": "Boots, Hiking",
+      "grupoFg": "Clothing",
+      "reference": "reference.items.bootshiking@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)"
+      ],
+      "divergencias": [],
+      "classeFg": "item",
+      "listaFichaNativa": "invlist"
+    },
+    {
+      "idPt": "equipamento-comum-vestuario-equipamento-de-inverno-capa-jaqueta",
+      "labelPt": "Equipamento de Inverno (capa/jaqueta)",
+      "grupoPt": "EQUIPAMENTO COMUM · VESTUÁRIO",
+      "status": "match",
+      "categoriaFg": "items",
+      "idFg": "wintergear",
+      "nomeFg": "Winter Gear",
+      "grupoFg": "Clothing",
+      "reference": "reference.items.wintergear@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)"
+      ],
+      "divergencias": [],
+      "classeFg": "item",
+      "listaFichaNativa": "invlist"
+    },
+    {
+      "idPt": "equipamento-comum-vestuario-vestuario-camuflado",
+      "labelPt": "Vestuário Camuflado",
+      "grupoPt": "EQUIPAMENTO COMUM · VESTUÁRIO",
+      "status": "match",
+      "categoriaFg": "items",
+      "idFg": "camouflagefatigues",
+      "nomeFg": "Camouflage Fatigues",
+      "grupoFg": "Clothing",
+      "reference": "reference.items.camouflagefatigues@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)"
+      ],
+      "divergencias": [],
+      "classeFg": "item",
+      "listaFichaNativa": "invlist"
+    },
+    {
+      "idPt": "equipamento-comum-vestuario-vestuario-casual",
+      "labelPt": "Vestuário, Casual",
+      "grupoPt": "EQUIPAMENTO COMUM · VESTUÁRIO",
+      "status": "match",
+      "categoriaFg": "items",
+      "idFg": "clothingcasual",
+      "nomeFg": "Clothing, Casual",
+      "grupoFg": "Clothing",
+      "reference": "reference.items.clothingcasual@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)"
+      ],
+      "divergencias": [],
+      "classeFg": "item",
+      "listaFichaNativa": "invlist"
+    },
+    {
+      "idPt": "equipamento-comum-vestuario-vestuario-formal",
+      "labelPt": "Vestuário, Formal",
+      "grupoPt": "EQUIPAMENTO COMUM · VESTUÁRIO",
+      "status": "match",
+      "categoriaFg": "items",
+      "idFg": "clothingformal",
+      "nomeFg": "Clothing, Formal",
+      "grupoFg": "Clothing",
+      "reference": "reference.items.clothingformal@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)"
+      ],
+      "divergencias": [],
+      "classeFg": "item",
+      "listaFichaNativa": "invlist"
+    },
+    {
+      "idPt": "equipamento-comum-computador-e-eletronicos-desktop",
+      "labelPt": "Desktop",
+      "grupoPt": "EQUIPAMENTO COMUM · COMPUTADOR E ELETRÔNICOS",
+      "status": "match",
+      "categoriaFg": "items",
+      "idFg": "computerdesktop",
+      "nomeFg": "Computer, desktop",
+      "grupoFg": "Computers & Electronics",
+      "reference": "reference.items.computerdesktop@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)"
+      ],
+      "divergencias": [],
+      "classeFg": "item",
+      "listaFichaNativa": "invlist"
+    },
+    {
+      "idPt": "equipamento-comum-computador-e-eletronicos-de-mao",
+      "labelPt": "De Mão",
+      "grupoPt": "EQUIPAMENTO COMUM · COMPUTADOR E ELETRÔNICOS",
+      "status": "match",
+      "categoriaFg": "items",
+      "idFg": "handheld",
+      "nomeFg": "Hand held",
+      "grupoFg": "Computers & Electronics",
+      "reference": "reference.items.handheld@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)"
+      ],
+      "divergencias": [],
+      "classeFg": "item",
+      "listaFichaNativa": "invlist"
+    },
+    {
+      "idPt": "equipamento-comum-computador-e-eletronicos-gps",
+      "labelPt": "GPS",
+      "grupoPt": "EQUIPAMENTO COMUM · COMPUTADOR E ELETRÔNICOS",
+      "status": "match",
+      "categoriaFg": "items",
+      "idFg": "gps",
+      "nomeFg": "GPS",
+      "grupoFg": "Computers & Electronics",
+      "reference": "reference.items.gps@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)"
+      ],
+      "divergencias": [],
+      "classeFg": "item",
+      "listaFichaNativa": "invlist"
+    },
+    {
+      "idPt": "equipamento-comum-computador-e-eletronicos-laptop",
+      "labelPt": "Laptop",
+      "grupoPt": "EQUIPAMENTO COMUM · COMPUTADOR E ELETRÔNICOS",
+      "status": "match",
+      "categoriaFg": "items",
+      "idFg": "computerlaptop",
+      "nomeFg": "Computer, laptop",
+      "grupoFg": "Computers & Electronics",
+      "reference": "reference.items.computerlaptop@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)"
+      ],
+      "divergencias": [],
+      "classeFg": "item",
+      "listaFichaNativa": "invlist"
+    },
+    {
+      "idPt": "equipamento-comum-acessorios-para-armas-de-fogo-bipe-tripe",
+      "labelPt": "Bipé/Tripé",
+      "grupoPt": "EQUIPAMENTO COMUM · ACESSÓRIOS PARA ARMAS DE FOGO",
+      "status": "match",
+      "categoriaFg": "items",
+      "idFg": "bipodtripod",
+      "nomeFg": "Bipod/Tripod",
+      "grupoFg": "Firearms Accessories",
+      "reference": "reference.items.bipodtripod@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)"
+      ],
+      "divergencias": [],
+      "classeFg": "item",
+      "listaFichaNativa": "invlist"
+    },
+    {
+      "idPt": "equipamento-comum-acessorios-para-armas-de-fogo-luneta-de-rifle",
+      "labelPt": "Luneta de Rifle",
+      "grupoPt": "EQUIPAMENTO COMUM · ACESSÓRIOS PARA ARMAS DE FOGO",
+      "status": "match",
+      "categoriaFg": "items",
+      "idFg": "riflescope",
+      "nomeFg": "Rifle Scope",
+      "grupoFg": "Firearms Accessories",
+      "reference": "reference.items.riflescope@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)"
+      ],
+      "divergencias": [],
+      "classeFg": "item",
+      "listaFichaNativa": "invlist"
+    },
+    {
+      "idPt": "equipamento-comum-acessorios-para-armas-de-fogo-mira-laser-red-dot",
+      "labelPt": "Mira Laser/Red Dot",
+      "grupoPt": "EQUIPAMENTO COMUM · ACESSÓRIOS PARA ARMAS DE FOGO",
+      "status": "match",
+      "categoriaFg": "items",
+      "idFg": "laserreddotsight",
+      "nomeFg": "Laser/Red Dot Sight",
+      "grupoFg": "Firearms Accessories",
+      "reference": "reference.items.laserreddotsight@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)"
+      ],
+      "divergencias": [],
+      "classeFg": "item",
+      "listaFichaNativa": "invlist"
+    },
+    {
+      "idPt": "equipamento-comum-comida-refeicao-fast-food",
+      "labelPt": "Refeição Fast Food",
+      "grupoPt": "EQUIPAMENTO COMUM · COMIDA",
+      "status": "match",
+      "categoriaFg": "items",
+      "idFg": "fastfoodmeal",
+      "nomeFg": "Fast Food Meal",
+      "grupoFg": "Food",
+      "reference": "reference.items.fastfoodmeal@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)"
+      ],
+      "divergencias": [],
+      "classeFg": "item",
+      "listaFichaNativa": "invlist"
+    },
+    {
+      "idPt": "equipamento-comum-comida-rpc-refeicao-pronta-para-comer",
+      "labelPt": "RPC (Refeição Pronta para Comer)",
+      "grupoPt": "EQUIPAMENTO COMUM · COMIDA",
+      "status": "match",
+      "categoriaFg": "items",
+      "idFg": "mremealreadytoeat",
+      "nomeFg": "MRE (Meal Ready to Eat)",
+      "grupoFg": "Food",
+      "reference": "reference.items.mremealreadytoeat@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)"
+      ],
+      "divergencias": [],
+      "classeFg": "item",
+      "listaFichaNativa": "invlist"
+    },
+    {
+      "idPt": "equipamento-comum-comida-racoes-de-viagem",
+      "labelPt": "Rações de Viagem",
+      "grupoPt": "EQUIPAMENTO COMUM · COMIDA",
+      "status": "match",
+      "categoriaFg": "items",
+      "idFg": "trailrations",
+      "nomeFg": "Trail Rations",
+      "grupoFg": "Food",
+      "reference": "reference.items.trailrations@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)"
+      ],
+      "divergencias": [],
+      "classeFg": "item",
+      "listaFichaNativa": "invlist"
+    },
+    {
+      "idPt": "equipamento-comum-defesa-arma-atordoante",
+      "labelPt": "Arma Atordoante",
+      "grupoPt": "EQUIPAMENTO COMUM · DEFESA",
+      "status": "match",
+      "categoriaFg": "items",
+      "idFg": "stungun",
+      "nomeFg": "Stun Gun",
+      "grupoFg": "Personal Defense",
+      "reference": "reference.items.stungun@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)"
+      ],
+      "divergencias": [],
+      "observacoes": [
+        "Existe registro de arma/ação separado homônimo em reference.weapons; avaliar integração de teste/efeito sem duplicar a compra."
+      ],
+      "alternativaNaoEquivalenteAutomaticamente": {
+        "categoriaFg": "weapons",
+        "idFg": "stungun",
+        "nomeFg": "Stun Gun",
+        "reference": "reference.weapons.stungun@SWADE Player Guide"
+      },
+      "classeFg": "item",
+      "listaFichaNativa": "invlist"
+    },
+    {
+      "idPt": "equipamento-comum-defesa-spray-de-pimenta",
+      "labelPt": "Spray de Pimenta",
+      "grupoPt": "EQUIPAMENTO COMUM · DEFESA",
+      "status": "match",
+      "categoriaFg": "items",
+      "idFg": "pepperspray",
+      "nomeFg": "Pepper Spray",
+      "grupoFg": "Personal Defense",
+      "reference": "reference.items.pepperspray@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)"
+      ],
+      "divergencias": [],
+      "observacoes": [
+        "Existe registro de arma/ação separado homônimo em reference.weapons; avaliar integração de teste/efeito sem duplicar a compra."
+      ],
+      "alternativaNaoEquivalenteAutomaticamente": {
+        "categoriaFg": "weapons",
+        "idFg": "pepperspray",
+        "nomeFg": "Pepper Spray",
+        "reference": "reference.weapons.pepperspray@SWADE Player Guide"
+      },
+      "classeFg": "item",
+      "listaFichaNativa": "invlist"
+    },
+    {
+      "idPt": "equipamento-comum-vigilancia-botao-camera",
+      "labelPt": "Botão Câmera",
+      "grupoPt": "EQUIPAMENTO COMUM · VIGILÂNCIA",
+      "status": "match",
+      "categoriaFg": "items",
+      "idFg": "buttoncamera",
+      "nomeFg": "Button Camera",
+      "grupoFg": "Surveillance",
+      "reference": "reference.items.buttoncamera@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo"
+      ],
+      "divergencias": [],
+      "classeFg": "item",
+      "listaFichaNativa": "invlist"
+    },
+    {
+      "idPt": "equipamento-comum-vigilancia-bug-micro-transmissor",
+      "labelPt": "“Bug” (Micro-Transmissor)",
+      "grupoPt": "EQUIPAMENTO COMUM · VIGILÂNCIA",
+      "status": "match",
+      "categoriaFg": "items",
+      "idFg": "abugamicrotransmitter",
+      "nomeFg": "“Bug” (Micro Transmitter)",
+      "grupoFg": "Surveillance",
+      "reference": "reference.items.abugamicrotransmitter@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo"
+      ],
+      "divergencias": [],
+      "classeFg": "item",
+      "listaFichaNativa": "invlist"
+    },
+    {
+      "idPt": "equipamento-comum-vigilancia-detector-de-transmissao",
+      "labelPt": "Detector de Transmissão",
+      "grupoPt": "EQUIPAMENTO COMUM · VIGILÂNCIA",
+      "status": "match",
+      "categoriaFg": "items",
+      "idFg": "transmitterdetector",
+      "nomeFg": "Transmitter Detector",
+      "grupoFg": "Surveillance",
+      "reference": "reference.items.transmitterdetector@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)"
+      ],
+      "divergencias": [],
+      "classeFg": "item",
+      "listaFichaNativa": "invlist"
+    },
+    {
+      "idPt": "equipamento-comum-vigilancia-escuta-telefonica",
+      "labelPt": "Escuta Telefônica",
+      "grupoPt": "EQUIPAMENTO COMUM · VIGILÂNCIA",
+      "status": "match",
+      "categoriaFg": "items",
+      "idFg": "telephonetap",
+      "nomeFg": "Telephone Tap",
+      "grupoFg": "Surveillance",
+      "reference": "reference.items.telephonetap@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo"
+      ],
+      "divergencias": [],
+      "classeFg": "item",
+      "listaFichaNativa": "invlist"
+    },
+    {
+      "idPt": "equipamento-comum-vigilancia-interceptador-de-celular",
+      "labelPt": "Interceptador de Celular",
+      "grupoPt": "EQUIPAMENTO COMUM · VIGILÂNCIA",
+      "status": "match",
+      "categoriaFg": "items",
+      "idFg": "cellularinterceptor",
+      "nomeFg": "Cellular Interceptor",
+      "grupoFg": "Surveillance",
+      "reference": "reference.items.cellularinterceptor@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)"
+      ],
+      "divergencias": [],
+      "classeFg": "item",
+      "listaFichaNativa": "invlist"
+    },
+    {
+      "idPt": "equipamento-comum-vigilancia-telefone-de-reparos",
+      "labelPt": "Telefone de Reparos",
+      "grupoPt": "EQUIPAMENTO COMUM · VIGILÂNCIA",
+      "status": "incerto",
+      "categoriaFg": "items",
+      "idFg": "linemanstelephone",
+      "nomeFg": "Lineman's Telephone",
+      "grupoFg": "Surveillance",
+      "reference": "reference.items.linemanstelephone@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo"
+      ],
+      "divergencias": [
+        {
+          "campo": "peso de jogo (PT × 2 → FG em lb)",
+          "motivo": "divergente ou ausência no registro correspondente",
+          "ptNormalizado": "4",
+          "fgNormalizado": "2"
+        }
+      ],
+      "classeFg": "item",
+      "listaFichaNativa": "invlist"
+    },
+    {
+      "idPt": "equipamento-comum-vigilancia-microfone-parabolico",
+      "labelPt": "Microfone Parabólico",
+      "grupoPt": "EQUIPAMENTO COMUM · VIGILÂNCIA",
+      "status": "match",
+      "categoriaFg": "items",
+      "idFg": "parabolicmicrophone",
+      "nomeFg": "Parabolic Microphone",
+      "grupoFg": "Surveillance",
+      "reference": "reference.items.parabolicmicrophone@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)"
+      ],
+      "divergencias": [],
+      "classeFg": "item",
+      "listaFichaNativa": "invlist"
+    },
+    {
+      "idPt": "equipamento-comum-vigilancia-oculos-de-visao-noturna",
+      "labelPt": "Óculos de Visão Noturna",
+      "grupoPt": "EQUIPAMENTO COMUM · VIGILÂNCIA",
+      "status": "match",
+      "categoriaFg": "items",
+      "idFg": "nightvisiongoggles",
+      "nomeFg": "Night Vision Goggles",
+      "grupoFg": "Surveillance",
+      "reference": "reference.items.nightvisiongoggles@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)"
+      ],
+      "divergencias": [],
+      "classeFg": "item",
+      "listaFichaNativa": "invlist"
+    },
+    {
+      "idPt": "armaduras-antigas-e-medievais-tecido-couro-leve-jaqueta-tronco-bracos",
+      "labelPt": "Jaqueta (tronco, braços)",
+      "grupoPt": "ARMADURAS ANTIGAS E MEDIEVAIS · TECIDO/COURO LEVE",
+      "status": "match",
+      "categoriaFg": "armor",
+      "idFg": "lightleatherjacket",
+      "nomeFg": "Light Leather Jacket",
+      "grupoFg": "Light Leather",
+      "reference": "reference.armor.lightleatherjacket@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "proteção de jogo",
+        "localização corporal básica"
+      ],
+      "divergencias": [],
+      "classeFg": "armor",
+      "listaFichaNativa": "armorlist"
+    },
+    {
+      "idPt": "armaduras-antigas-e-medievais-tecido-couro-leve-manto-tronco-bracos-pernas",
+      "labelPt": "Manto (tronco, braços, pernas)",
+      "grupoPt": "ARMADURAS ANTIGAS E MEDIEVAIS · TECIDO/COURO LEVE",
+      "status": "match",
+      "categoriaFg": "armor",
+      "idFg": "robe",
+      "nomeFg": "Robe",
+      "grupoFg": "Light Leather",
+      "reference": "reference.armor.robe@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "proteção de jogo",
+        "localização corporal básica"
+      ],
+      "divergencias": [],
+      "classeFg": "armor",
+      "listaFichaNativa": "armorlist"
+    },
+    {
+      "idPt": "armaduras-antigas-e-medievais-tecido-couro-leve-calcas-pernas",
+      "labelPt": "Calças (pernas)",
+      "grupoPt": "ARMADURAS ANTIGAS E MEDIEVAIS · TECIDO/COURO LEVE",
+      "status": "match",
+      "categoriaFg": "armor",
+      "idFg": "lightleatherleggings",
+      "nomeFg": "Light Leather Leggings",
+      "grupoFg": "Light Leather",
+      "reference": "reference.armor.lightleatherleggings@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "proteção de jogo",
+        "localização corporal básica"
+      ],
+      "divergencias": [],
+      "classeFg": "armor",
+      "listaFichaNativa": "armorlist"
+    },
+    {
+      "idPt": "armaduras-antigas-e-medievais-tecido-couro-leve-capuz-cabeca",
+      "labelPt": "Capuz (cabeça)",
+      "grupoPt": "ARMADURAS ANTIGAS E MEDIEVAIS · TECIDO/COURO LEVE",
+      "status": "match",
+      "categoriaFg": "armor",
+      "idFg": "lightleathercap",
+      "nomeFg": "Light Leather Cap",
+      "grupoFg": "Light Leather",
+      "reference": "reference.armor.lightleathercap@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "proteção de jogo",
+        "localização corporal básica"
+      ],
+      "divergencias": [],
+      "classeFg": "armor",
+      "listaFichaNativa": "armorlist"
+    },
+    {
+      "idPt": "armaduras-antigas-e-medievais-couro-grosso-pele-rigida-jaqueta-tronco-bracos",
+      "labelPt": "Jaqueta (tronco, braços)",
+      "grupoPt": "ARMADURAS ANTIGAS E MEDIEVAIS · COURO GROSSO/PELE RÍGIDA",
+      "status": "match",
+      "categoriaFg": "armor",
+      "idFg": "thickleatherjacket",
+      "nomeFg": "Thick Leather Jacket",
+      "grupoFg": "Thick Leather",
+      "reference": "reference.armor.thickleatherjacket@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "proteção de jogo",
+        "localização corporal básica"
+      ],
+      "divergencias": [],
+      "classeFg": "armor",
+      "listaFichaNativa": "armorlist"
+    },
+    {
+      "idPt": "armaduras-antigas-e-medievais-couro-grosso-pele-rigida-calcas-pernas",
+      "labelPt": "Calças (pernas)",
+      "grupoPt": "ARMADURAS ANTIGAS E MEDIEVAIS · COURO GROSSO/PELE RÍGIDA",
+      "status": "match",
+      "categoriaFg": "armor",
+      "idFg": "thickleatherleggings",
+      "nomeFg": "Thick Leather Leggings",
+      "grupoFg": "Thick Leather",
+      "reference": "reference.armor.thickleatherleggings@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "proteção de jogo",
+        "localização corporal básica"
+      ],
+      "divergencias": [],
+      "classeFg": "armor",
+      "listaFichaNativa": "armorlist"
+    },
+    {
+      "idPt": "armaduras-antigas-e-medievais-couro-grosso-pele-rigida-capuz-cabeca",
+      "labelPt": "Capuz (cabeça)",
+      "grupoPt": "ARMADURAS ANTIGAS E MEDIEVAIS · COURO GROSSO/PELE RÍGIDA",
+      "status": "match",
+      "categoriaFg": "armor",
+      "idFg": "thickleathercap",
+      "nomeFg": "Thick Leather Cap",
+      "grupoFg": "Thick Leather",
+      "reference": "reference.armor.thickleathercap@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "proteção de jogo",
+        "localização corporal básica"
+      ],
+      "divergencias": [],
+      "classeFg": "armor",
+      "listaFichaNativa": "armorlist"
+    },
+    {
+      "idPt": "armaduras-antigas-e-medievais-cota-de-malha-camisa-tronco-bracos",
+      "labelPt": "Camisa (tronco, braços)",
+      "grupoPt": "ARMADURAS ANTIGAS E MEDIEVAIS · COTA DE MALHA",
+      "status": "match",
+      "categoriaFg": "armor",
+      "idFg": "chainmailshirt",
+      "nomeFg": "Chain Mail Shirt",
+      "grupoFg": "Chain Mail",
+      "reference": "reference.armor.chainmailshirt@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "proteção de jogo",
+        "localização corporal básica"
+      ],
+      "divergencias": [],
+      "classeFg": "armor",
+      "listaFichaNativa": "armorlist"
+    },
+    {
+      "idPt": "armaduras-antigas-e-medievais-cota-de-malha-calcas-pernas",
+      "labelPt": "Calças (pernas)",
+      "grupoPt": "ARMADURAS ANTIGAS E MEDIEVAIS · COTA DE MALHA",
+      "status": "match",
+      "categoriaFg": "armor",
+      "idFg": "chainmailleggings",
+      "nomeFg": "Chain Mail Leggings",
+      "grupoFg": "Chain Mail",
+      "reference": "reference.armor.chainmailleggings@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "proteção de jogo",
+        "localização corporal básica"
+      ],
+      "divergencias": [],
+      "classeFg": "armor",
+      "listaFichaNativa": "armorlist"
+    },
+    {
+      "idPt": "armaduras-antigas-e-medievais-cota-de-malha-capuz-de-cota-ou-elmo-cabeca",
+      "labelPt": "Capuz de Cota ou Elmo (cabeça)",
+      "grupoPt": "ARMADURAS ANTIGAS E MEDIEVAIS · COTA DE MALHA",
+      "status": "match",
+      "categoriaFg": "armor",
+      "idFg": "chainmailhoodorhelm",
+      "nomeFg": "Chain Mail Hood or Helm",
+      "grupoFg": "Chain Mail",
+      "reference": "reference.armor.chainmailhoodorhelm@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "proteção de jogo",
+        "localização corporal básica"
+      ],
+      "divergencias": [],
+      "classeFg": "armor",
+      "listaFichaNativa": "armorlist"
+    },
+    {
+      "idPt": "armaduras-antigas-e-medievais-armadura-de-bronze-cenarios-pre-idade-do-ferro-barda-de-bronze-cavalo",
+      "labelPt": "Barda de Bronze (cavalo)",
+      "grupoPt": "ARMADURAS ANTIGAS E MEDIEVAIS · ARMADURA DE BRONZE (CENÁRIOS PRÉ IDADE DO FERRO)",
+      "status": "match",
+      "categoriaFg": "armor",
+      "idFg": "bronzebardinghorse",
+      "nomeFg": "Bronze Barding (horse)",
+      "grupoFg": "Bronze Armor",
+      "reference": "reference.armor.bronzebardinghorse@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "proteção de jogo"
+      ],
+      "divergencias": [],
+      "observacoes": [
+        "Conferir área de cobertura ampla/animal/rosto na ficha nativa."
+      ],
+      "classeFg": "armor",
+      "listaFichaNativa": "armorlist"
+    },
+    {
+      "idPt": "armaduras-antigas-e-medievais-armadura-de-bronze-cenarios-pre-idade-do-ferro-corselete-de-bronze-tronco",
+      "labelPt": "Corselete de Bronze (tronco)",
+      "grupoPt": "ARMADURAS ANTIGAS E MEDIEVAIS · ARMADURA DE BRONZE (CENÁRIOS PRÉ IDADE DO FERRO)",
+      "status": "match",
+      "categoriaFg": "armor",
+      "idFg": "bronzecorselet",
+      "nomeFg": "Bronze Corselet",
+      "grupoFg": "Bronze Armor",
+      "reference": "reference.armor.bronzecorselet@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "proteção de jogo",
+        "localização corporal básica"
+      ],
+      "divergencias": [],
+      "classeFg": "armor",
+      "listaFichaNativa": "armorlist"
+    },
+    {
+      "idPt": "armaduras-antigas-e-medievais-armadura-de-bronze-cenarios-pre-idade-do-ferro-bracadeiras-bracos",
+      "labelPt": "Braçadeiras (braços)",
+      "grupoPt": "ARMADURAS ANTIGAS E MEDIEVAIS · ARMADURA DE BRONZE (CENÁRIOS PRÉ IDADE DO FERRO)",
+      "status": "match",
+      "categoriaFg": "armor",
+      "idFg": "bronzevambraces",
+      "nomeFg": "Bronze Vambraces",
+      "grupoFg": "Bronze Armor",
+      "reference": "reference.armor.bronzevambraces@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "proteção de jogo",
+        "localização corporal básica"
+      ],
+      "divergencias": [],
+      "classeFg": "armor",
+      "listaFichaNativa": "armorlist"
+    },
+    {
+      "idPt": "armaduras-antigas-e-medievais-armadura-de-bronze-cenarios-pre-idade-do-ferro-grevas-pernas",
+      "labelPt": "Grevas (pernas)",
+      "grupoPt": "ARMADURAS ANTIGAS E MEDIEVAIS · ARMADURA DE BRONZE (CENÁRIOS PRÉ IDADE DO FERRO)",
+      "status": "match",
+      "categoriaFg": "armor",
+      "idFg": "bronzegreaves",
+      "nomeFg": "Bronze Greaves",
+      "grupoFg": "Bronze Armor",
+      "reference": "reference.armor.bronzegreaves@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "proteção de jogo",
+        "localização corporal básica"
+      ],
+      "divergencias": [],
+      "classeFg": "armor",
+      "listaFichaNativa": "armorlist"
+    },
+    {
+      "idPt": "armaduras-antigas-e-medievais-armadura-de-bronze-cenarios-pre-idade-do-ferro-elmo-de-bronze-cabeca",
+      "labelPt": "Elmo de Bronze (cabeça)",
+      "grupoPt": "ARMADURAS ANTIGAS E MEDIEVAIS · ARMADURA DE BRONZE (CENÁRIOS PRÉ IDADE DO FERRO)",
+      "status": "match",
+      "categoriaFg": "armor",
+      "idFg": "bronzehelmet",
+      "nomeFg": "Bronze Helmet",
+      "grupoFg": "Bronze Armor",
+      "reference": "reference.armor.bronzehelmet@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "proteção de jogo",
+        "localização corporal básica"
+      ],
+      "divergencias": [],
+      "classeFg": "armor",
+      "listaFichaNativa": "armorlist"
+    },
+    {
+      "idPt": "armaduras-antigas-e-medievais-malha-de-placas-barda-de-placas-cavalo",
+      "labelPt": "Barda de Placas (cavalo)",
+      "grupoPt": "ARMADURAS ANTIGAS E MEDIEVAIS · MALHA DE PLACAS",
+      "status": "match",
+      "categoriaFg": "armor",
+      "idFg": "platebardinghorse",
+      "nomeFg": "Plate Barding (horse)",
+      "grupoFg": "Plate Mail",
+      "reference": "reference.armor.platebardinghorse@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "proteção de jogo"
+      ],
+      "divergencias": [],
+      "observacoes": [
+        "Conferir área de cobertura ampla/animal/rosto na ficha nativa."
+      ],
+      "classeFg": "armor",
+      "listaFichaNativa": "armorlist"
+    },
+    {
+      "idPt": "armaduras-antigas-e-medievais-malha-de-placas-corselete-tronco",
+      "labelPt": "Corselete (tronco)",
+      "grupoPt": "ARMADURAS ANTIGAS E MEDIEVAIS · MALHA DE PLACAS",
+      "status": "match",
+      "categoriaFg": "armor",
+      "idFg": "platecorselet",
+      "nomeFg": "Plate Corselet",
+      "grupoFg": "Plate Mail",
+      "reference": "reference.armor.platecorselet@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "proteção de jogo",
+        "localização corporal básica"
+      ],
+      "divergencias": [],
+      "classeFg": "armor",
+      "listaFichaNativa": "armorlist"
+    },
+    {
+      "idPt": "armaduras-antigas-e-medievais-malha-de-placas-bracadeiras-bracos",
+      "labelPt": "Braçadeiras (braços)",
+      "grupoPt": "ARMADURAS ANTIGAS E MEDIEVAIS · MALHA DE PLACAS",
+      "status": "match",
+      "categoriaFg": "armor",
+      "idFg": "platevambraces",
+      "nomeFg": "Plate Vambraces",
+      "grupoFg": "Plate Mail",
+      "reference": "reference.armor.platevambraces@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "proteção de jogo",
+        "localização corporal básica"
+      ],
+      "divergencias": [],
+      "classeFg": "armor",
+      "listaFichaNativa": "armorlist"
+    },
+    {
+      "idPt": "armaduras-antigas-e-medievais-malha-de-placas-grevas-pernas",
+      "labelPt": "Grevas (pernas)",
+      "grupoPt": "ARMADURAS ANTIGAS E MEDIEVAIS · MALHA DE PLACAS",
+      "status": "match",
+      "categoriaFg": "armor",
+      "idFg": "plategreaves",
+      "nomeFg": "Plate Greaves",
+      "grupoFg": "Plate Mail",
+      "reference": "reference.armor.plategreaves@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "proteção de jogo",
+        "localização corporal básica"
+      ],
+      "divergencias": [],
+      "classeFg": "armor",
+      "listaFichaNativa": "armorlist"
+    },
+    {
+      "idPt": "armaduras-antigas-e-medievais-malha-de-placas-elmo-pesado-cabeca",
+      "labelPt": "Elmo Pesado (cabeça)",
+      "grupoPt": "ARMADURAS ANTIGAS E MEDIEVAIS · MALHA DE PLACAS",
+      "status": "match",
+      "categoriaFg": "armor",
+      "idFg": "platehelmpot",
+      "nomeFg": "Plate Helm (Pot)",
+      "grupoFg": "Plate Mail",
+      "reference": "reference.armor.platehelmpot@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "proteção de jogo",
+        "localização corporal básica"
+      ],
+      "divergencias": [],
+      "classeFg": "armor",
+      "listaFichaNativa": "armorlist"
+    },
+    {
+      "idPt": "armaduras-antigas-e-medievais-malha-de-placas-elmo-pesado-fechado-cabeca",
+      "labelPt": "Elmo Pesado, Fechado (cabeça)",
+      "grupoPt": "ARMADURAS ANTIGAS E MEDIEVAIS · MALHA DE PLACAS",
+      "status": "incerto",
+      "categoriaFg": "armor",
+      "idFg": "platehelmenclosed",
+      "nomeFg": "Plate Helm (Enclosed)",
+      "grupoFg": "Plate Mail",
+      "reference": "reference.armor.platehelmenclosed@SWADE Player Guide",
+      "criteriosConferidos": [
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "proteção de jogo",
+        "localização corporal básica"
+      ],
+      "divergencias": [
+        {
+          "campo": "preço do jogo",
+          "motivo": "divergente ou ausência no registro correspondente",
+          "ptNormalizado": "200",
+          "fgNormalizado": "100"
+        }
+      ],
+      "classeFg": "armor",
+      "listaFichaNativa": "armorlist"
+    },
+    {
+      "idPt": "armaduras-modernas-tecido-couro-casaco-grosso-jaqueta-de-couro-tronco-bracos",
+      "labelPt": "Casaco Grosso, Jaqueta de Couro (tronco, braços)",
+      "grupoPt": "ARMADURAS MODERNAS · TECIDO/COURO",
+      "status": "match",
+      "categoriaFg": "armor",
+      "idFg": "thickcoatleatherjacket",
+      "nomeFg": "Thick Coat, Leather Jacket",
+      "grupoFg": "Leather",
+      "reference": "reference.armor.thickcoatleatherjacket@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "proteção de jogo",
+        "localização corporal básica"
+      ],
+      "divergencias": [],
+      "classeFg": "armor",
+      "listaFichaNativa": "armorlist"
+    },
+    {
+      "idPt": "armaduras-modernas-tecido-couro-calcoes-de-couro-para-cavalgar-pernas",
+      "labelPt": "Calções de Couro para Cavalgar (pernas)",
+      "grupoPt": "ARMADURAS MODERNAS · TECIDO/COURO",
+      "status": "match",
+      "categoriaFg": "armor",
+      "idFg": "leatherridingchaps",
+      "nomeFg": "Leather Riding Chaps",
+      "grupoFg": "Leather",
+      "reference": "reference.armor.leatherridingchaps@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "proteção de jogo",
+        "localização corporal básica"
+      ],
+      "divergencias": [],
+      "classeFg": "armor",
+      "listaFichaNativa": "armorlist"
+    },
+    {
+      "idPt": "armaduras-modernas-tecido-couro-jaqueta-de-motociclista-de-kevlar-tronco-bracos",
+      "labelPt": "Jaqueta de Motociclista de Kevlar (tronco, braços).",
+      "grupoPt": "ARMADURAS MODERNAS · TECIDO/COURO",
+      "status": "match",
+      "categoriaFg": "armor",
+      "idFg": "kevlarridingjacket",
+      "nomeFg": "Kevlar Riding Jacket",
+      "grupoFg": "Leather",
+      "reference": "reference.armor.kevlarridingjacket@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "proteção de jogo",
+        "localização corporal básica"
+      ],
+      "divergencias": [],
+      "classeFg": "armor",
+      "listaFichaNativa": "armorlist"
+    },
+    {
+      "idPt": "armaduras-modernas-tecido-couro-calcas-de-motociclista-de-kevlar-pernas",
+      "labelPt": "Calças de Motociclista de Kevlar (pernas)",
+      "grupoPt": "ARMADURAS MODERNAS · TECIDO/COURO",
+      "status": "match",
+      "categoriaFg": "armor",
+      "idFg": "kevlarridingjeans",
+      "nomeFg": "Kevlar Riding Jeans",
+      "grupoFg": "Leather",
+      "reference": "reference.armor.kevlarridingjeans@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "proteção de jogo",
+        "localização corporal básica"
+      ],
+      "divergencias": [],
+      "classeFg": "armor",
+      "listaFichaNativa": "armorlist"
+    },
+    {
+      "idPt": "armaduras-modernas-tecido-couro-capacete-de-bicicleta-cabeca",
+      "labelPt": "Capacete de Bicicleta (cabeça)",
+      "grupoPt": "ARMADURAS MODERNAS · TECIDO/COURO",
+      "status": "match",
+      "categoriaFg": "armor",
+      "idFg": "bikehelmet",
+      "nomeFg": "Bike helmet",
+      "grupoFg": "Leather",
+      "reference": "reference.armor.bikehelmet@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "proteção de jogo",
+        "localização corporal básica"
+      ],
+      "divergencias": [],
+      "classeFg": "armor",
+      "listaFichaNativa": "armorlist"
+    },
+    {
+      "idPt": "armaduras-modernas-tecido-couro-capacete-de-motociclista-cabeca",
+      "labelPt": "Capacete de Motociclista (cabeça)",
+      "grupoPt": "ARMADURAS MODERNAS · TECIDO/COURO",
+      "status": "match",
+      "categoriaFg": "armor",
+      "idFg": "motorcyclehelmet",
+      "nomeFg": "Motorcycle Helmet",
+      "grupoFg": "Leather",
+      "reference": "reference.armor.motorcyclehelmet@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "proteção de jogo",
+        "localização corporal básica"
+      ],
+      "divergencias": [],
+      "classeFg": "armor",
+      "listaFichaNativa": "armorlist"
+    },
+    {
+      "idPt": "armaduras-modernas-armadura-corporal-jaqueta-a-prova-de-balas-era-do-vietna-tronco",
+      "labelPt": "Jaqueta à Prova de Balas (Era do Vietnã, tronco)",
+      "grupoPt": "ARMADURAS MODERNAS · ARMADURA CORPORAL",
+      "status": "match",
+      "categoriaFg": "armor",
+      "idFg": "flakjacket",
+      "nomeFg": "Flak Jacket",
+      "grupoFg": "Body Armor",
+      "reference": "reference.armor.flakjacket@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "proteção de jogo",
+        "localização corporal básica"
+      ],
+      "divergencias": [],
+      "classeFg": "armor",
+      "listaFichaNativa": "armorlist"
+    },
+    {
+      "idPt": "armaduras-modernas-armadura-corporal-colete-de-kevlar-tronco",
+      "labelPt": "Colete de Kevlar (tronco)",
+      "grupoPt": "ARMADURAS MODERNAS · ARMADURA CORPORAL",
+      "status": "match",
+      "categoriaFg": "armor",
+      "idFg": "kevlarvest",
+      "nomeFg": "Kevlar Vest",
+      "grupoFg": "Body Armor",
+      "reference": "reference.armor.kevlarvest@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "proteção de jogo",
+        "localização corporal básica"
+      ],
+      "divergencias": [],
+      "observacoes": [
+        "Marcador especial (*) no PT: não supor que o número de proteção esgote as regras do registro. Conferir efeito nativo."
+      ],
+      "classeFg": "armor",
+      "listaFichaNativa": "armorlist"
+    },
+    {
+      "idPt": "armaduras-modernas-armadura-corporal-colete-de-kevlar-com-placas-de-ceramica-tronco",
+      "labelPt": "Colete de Kevlar com placas de cerâmica (tronco)",
+      "grupoPt": "ARMADURAS MODERNAS · ARMADURA CORPORAL",
+      "status": "match",
+      "categoriaFg": "armor",
+      "idFg": "kevlarvestwithceramicinserts",
+      "nomeFg": "Kevlar Vest with ceramic inserts",
+      "grupoFg": "Body Armor",
+      "reference": "reference.armor.kevlarvestwithceramicinserts@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "proteção de jogo",
+        "localização corporal básica"
+      ],
+      "divergencias": [],
+      "observacoes": [
+        "Marcador especial (*) no PT: não supor que o número de proteção esgote as regras do registro. Conferir efeito nativo."
+      ],
+      "classeFg": "armor",
+      "listaFichaNativa": "armorlist"
+    },
+    {
+      "idPt": "armaduras-modernas-armadura-corporal-capacete-de-kevlar-cabeca",
+      "labelPt": "Capacete de Kevlar (cabeça)",
+      "grupoPt": "ARMADURAS MODERNAS · ARMADURA CORPORAL",
+      "status": "match",
+      "categoriaFg": "armor",
+      "idFg": "kevlarhelmet",
+      "nomeFg": "Kevlar helmet",
+      "grupoFg": "Body Armor",
+      "reference": "reference.armor.kevlarhelmet@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "proteção de jogo",
+        "localização corporal básica"
+      ],
+      "divergencias": [],
+      "observacoes": [
+        "Marcador especial (*) no PT: não supor que o número de proteção esgote as regras do registro. Conferir efeito nativo."
+      ],
+      "classeFg": "armor",
+      "listaFichaNativa": "armorlist"
+    },
+    {
+      "idPt": "armaduras-modernas-armadura-corporal-traje-antibombas-corpo-inteiro",
+      "labelPt": "Traje Antibombas (corpo inteiro)",
+      "grupoPt": "ARMADURAS MODERNAS · ARMADURA CORPORAL",
+      "status": "match",
+      "categoriaFg": "armor",
+      "idFg": "bombproofsuit",
+      "nomeFg": "Bombproof Suit",
+      "grupoFg": "Body Armor",
+      "reference": "reference.armor.bombproofsuit@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "proteção de jogo"
+      ],
+      "divergencias": [],
+      "observacoes": [
+        "Conferir área de cobertura ampla/animal/rosto na ficha nativa."
+      ],
+      "classeFg": "armor",
+      "listaFichaNativa": "armorlist"
+    },
+    {
+      "idPt": "armaduras-futuristicas-leve-civil-armadura-corporal-tronco-bracos-pernas",
+      "labelPt": "Armadura Corporal (tronco, braços, pernas)",
+      "grupoPt": "ARMADURAS FUTURÍSTICAS · LEVE/CIVIL",
+      "status": "match",
+      "categoriaFg": "armor",
+      "idFg": "futuristiclightbodyarmor",
+      "nomeFg": "Futuristic Light Body Armor",
+      "grupoFg": "Futuristic Civilian",
+      "reference": "reference.armor.futuristiclightbodyarmor@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "proteção de jogo",
+        "localização corporal básica"
+      ],
+      "divergencias": [],
+      "observacoes": [
+        "Marcador especial (*) no PT: não supor que o número de proteção esgote as regras do registro. Conferir efeito nativo.",
+        "Há variante adicional Skein na versão FG; não escolher apenas pela proteção numérica."
+      ],
+      "alternativaNaoEquivalenteAutomaticamente": {
+        "categoriaFg": "armor",
+        "idFg": "futuristiclightskeinbodyarmor",
+        "nomeFg": "Futuristic Light Skein Body Armor",
+        "reference": "reference.armor.futuristiclightskeinbodyarmor@SWADE Player Guide"
+      },
+      "classeFg": "armor",
+      "listaFichaNativa": "armorlist"
+    },
+    {
+      "idPt": "armaduras-futuristicas-armadura-militar-traje-de-batalha-de-infantaria-tronco-bracos-pernas",
+      "labelPt": "Traje de Batalha de Infantaria (tronco, braços, pernas)",
+      "grupoPt": "ARMADURAS FUTURÍSTICAS · ARMADURA MILITAR",
+      "status": "match",
+      "categoriaFg": "armor",
+      "idFg": "infantrybattlesuit",
+      "nomeFg": "Infantry Battle Suit",
+      "grupoFg": "Futuristic Military",
+      "reference": "reference.armor.infantrybattlesuit@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "proteção de jogo",
+        "localização corporal básica"
+      ],
+      "divergencias": [],
+      "observacoes": [
+        "Marcador especial (*) no PT: não supor que o número de proteção esgote as regras do registro. Conferir efeito nativo.",
+        "Há variante adicional Skein na versão FG; não escolher apenas pela proteção numérica."
+      ],
+      "alternativaNaoEquivalenteAutomaticamente": {
+        "categoriaFg": "armor",
+        "idFg": "infantrybattleskeinsuit",
+        "nomeFg": "Infantry Battle Skein Suit",
+        "reference": "reference.armor.infantrybattleskeinsuit@SWADE Player Guide"
+      },
+      "classeFg": "armor",
+      "listaFichaNativa": "armorlist"
+    },
+    {
+      "idPt": "armaduras-futuristicas-armadura-militar-capacete-de-batalha-cabeca-rosto-inteiro",
+      "labelPt": "Capacete de Batalha (cabeça, rosto inteiro)",
+      "grupoPt": "ARMADURAS FUTURÍSTICAS · ARMADURA MILITAR",
+      "status": "match",
+      "categoriaFg": "armor",
+      "idFg": "futuristicbattlehelmet",
+      "nomeFg": "Futuristic Battle Helmet",
+      "grupoFg": "Futuristic Military",
+      "reference": "reference.armor.futuristicbattlehelmet@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "proteção de jogo",
+        "localização corporal básica"
+      ],
+      "divergencias": [],
+      "observacoes": [
+        "Marcador especial (*) no PT: não supor que o número de proteção esgote as regras do registro. Conferir efeito nativo.",
+        "Conferir área de cobertura ampla/animal/rosto na ficha nativa."
+      ],
+      "classeFg": "armor",
+      "listaFichaNativa": "armorlist"
+    },
+    {
+      "idPt": "escudos-antigas-e-medievais-pequeno",
+      "labelPt": "Escudo Pequeno",
+      "grupoPt": "ESCUDOS · ANTIGAS E MEDIEVAIS",
+      "status": "match",
+      "categoriaFg": "armor",
+      "idFg": "shieldsmall",
+      "nomeFg": "Shield, Small",
+      "grupoFg": "Medieval Shield",
+      "reference": "reference.armor.shieldsmall@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "tipo escudo",
+        "bônus de Aparar"
+      ],
+      "divergencias": [],
+      "observacoes": [
+        "FG codifica modificadores adicionais do escudo; não substituir só número de Aparar."
+      ],
+      "classeFg": "armor",
+      "listaFichaNativa": "armorlist"
+    },
+    {
+      "idPt": "escudos-antigas-e-medievais-media",
+      "labelPt": "Escudo Médio",
+      "grupoPt": "ESCUDOS · ANTIGAS E MEDIEVAIS",
+      "status": "match",
+      "categoriaFg": "armor",
+      "idFg": "shieldmedium",
+      "nomeFg": "Shield, Medium",
+      "grupoFg": "Medieval Shield",
+      "reference": "reference.armor.shieldmedium@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "tipo escudo",
+        "bônus de Aparar",
+        "magnitude da cobertura"
+      ],
+      "divergencias": [],
+      "observacoes": [
+        "FG codifica modificadores adicionais do escudo; não substituir só número de Aparar."
+      ],
+      "classeFg": "armor",
+      "listaFichaNativa": "armorlist"
+    },
+    {
+      "idPt": "escudos-antigas-e-medievais-grande",
+      "labelPt": "Escudo Grande",
+      "grupoPt": "ESCUDOS · ANTIGAS E MEDIEVAIS",
+      "status": "match",
+      "categoriaFg": "armor",
+      "idFg": "shieldlarge",
+      "nomeFg": "Shield, Large",
+      "grupoFg": "Medieval Shield",
+      "reference": "reference.armor.shieldlarge@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "tipo escudo",
+        "bônus de Aparar",
+        "magnitude da cobertura"
+      ],
+      "divergencias": [],
+      "observacoes": [
+        "FG codifica modificadores adicionais do escudo; não substituir só número de Aparar."
+      ],
+      "classeFg": "armor",
+      "listaFichaNativa": "armorlist"
+    },
+    {
+      "idPt": "escudos-modernas-escudo-anti-choque",
+      "labelPt": "Escudo Anti choque",
+      "grupoPt": "ESCUDOS · MODERNAS",
+      "status": "incerto",
+      "categoriaFg": "armor",
+      "idFg": "riotshield",
+      "nomeFg": "Riot Shield",
+      "grupoFg": "Modern Shield",
+      "reference": "reference.armor.riotshield@SWADE Player Guide",
+      "criteriosConferidos": [
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "tipo escudo",
+        "bônus de Aparar",
+        "magnitude da cobertura"
+      ],
+      "divergencias": [
+        {
+          "campo": "preço do jogo",
+          "motivo": "divergente ou ausência no registro correspondente",
+          "ptNormalizado": "80",
+          "fgNormalizado": "200"
+        }
+      ],
+      "observacoes": [
+        "FG codifica modificadores adicionais do escudo; não substituir só número de Aparar."
+      ],
+      "classeFg": "armor",
+      "listaFichaNativa": "armorlist"
+    },
+    {
+      "idPt": "escudos-modernas-escudo-balistico",
+      "labelPt": "Escudo Balístico",
+      "grupoPt": "ESCUDOS · MODERNAS",
+      "status": "match",
+      "categoriaFg": "armor",
+      "idFg": "ballisticshield",
+      "nomeFg": "Ballistic Shield",
+      "grupoFg": "Modern Shield",
+      "reference": "reference.armor.ballisticshield@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "tipo escudo",
+        "bônus de Aparar",
+        "magnitude da cobertura"
+      ],
+      "divergencias": [],
+      "observacoes": [
+        "FG codifica modificadores adicionais do escudo; não substituir só número de Aparar."
+      ],
+      "classeFg": "armor",
+      "listaFichaNativa": "armorlist"
+    },
+    {
+      "idPt": "escudos-futuristas-escudo-de-polimero-pequeno",
+      "labelPt": "Escudo de Polímero, Pequeno",
+      "grupoPt": "ESCUDOS · FUTURISTAS",
+      "status": "match",
+      "categoriaFg": "armor",
+      "idFg": "polymershieldsmall",
+      "nomeFg": "Polymer Shield, Small",
+      "grupoFg": "Futuristic Shield",
+      "reference": "reference.armor.polymershieldsmall@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "tipo escudo",
+        "bônus de Aparar"
+      ],
+      "divergencias": [],
+      "observacoes": [
+        "FG codifica modificadores adicionais do escudo; não substituir só número de Aparar."
+      ],
+      "classeFg": "armor",
+      "listaFichaNativa": "armorlist"
+    },
+    {
+      "idPt": "escudos-futuristas-escudo-de-polimero-medio",
+      "labelPt": "Escudo de Polímero, Médio",
+      "grupoPt": "ESCUDOS · FUTURISTAS",
+      "status": "match",
+      "categoriaFg": "armor",
+      "idFg": "polymershieldmedium",
+      "nomeFg": "Polymer Shield, Medium",
+      "grupoFg": "Futuristic Shield",
+      "reference": "reference.armor.polymershieldmedium@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "tipo escudo",
+        "bônus de Aparar",
+        "magnitude da cobertura"
+      ],
+      "divergencias": [],
+      "observacoes": [
+        "FG codifica modificadores adicionais do escudo; não substituir só número de Aparar."
+      ],
+      "classeFg": "armor",
+      "listaFichaNativa": "armorlist"
+    },
+    {
+      "idPt": "escudos-futuristas-escudo-de-polimero-grande",
+      "labelPt": "Escudo de Polímero, Grande",
+      "grupoPt": "ESCUDOS · FUTURISTAS",
+      "status": "match",
+      "categoriaFg": "armor",
+      "idFg": "polymershieldlarge",
+      "nomeFg": "Polymer Shield, Large",
+      "grupoFg": "Futuristic Shield",
+      "reference": "reference.armor.polymershieldlarge@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "tipo escudo",
+        "bônus de Aparar",
+        "magnitude da cobertura"
+      ],
+      "divergencias": [],
+      "observacoes": [
+        "FG codifica modificadores adicionais do escudo; não substituir só número de Aparar."
+      ],
+      "classeFg": "armor",
+      "listaFichaNativa": "armorlist"
+    },
+    {
+      "idPt": "armas-de-combate-corpo-a-corpo-medievais-adaga-faca",
+      "labelPt": "Adaga/Faca",
+      "grupoPt": "ARMAS DE COMBATE CORPO A CORPO · MEDIEVAIS",
+      "status": "match",
+      "categoriaFg": "weapons",
+      "idFg": "dagger",
+      "nomeFg": "Dagger",
+      "grupoFg": "Medieval",
+      "reference": "reference.weapons.dagger@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "expressão de dano de jogo"
+      ],
+      "divergencias": [],
+      "observacoes": [
+        "O registro também tem subattack de arremesso; evitar duplicar objeto físico com ID PT de distância.",
+        "Preservar subataques nativos; não achatar o registro."
+      ],
+      "classeFg": "weapon",
+      "listaFichaNativa": "weaponlist"
+    },
+    {
+      "idPt": "armas-de-combate-corpo-a-corpo-medievais-alabarda",
+      "labelPt": "Alabarda",
+      "grupoPt": "ARMAS DE COMBATE CORPO A CORPO · MEDIEVAIS",
+      "status": "match",
+      "categoriaFg": "weapons",
+      "idFg": "halberd",
+      "nomeFg": "Halberd",
+      "grupoFg": "Medieval",
+      "reference": "reference.weapons.halberd@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "expressão de dano de jogo"
+      ],
+      "divergencias": [],
+      "classeFg": "weapon",
+      "listaFichaNativa": "weaponlist"
+    },
+    {
+      "idPt": "armas-de-combate-corpo-a-corpo-medievais-bastao",
+      "labelPt": "Bastão",
+      "grupoPt": "ARMAS DE COMBATE CORPO A CORPO · MEDIEVAIS",
+      "status": "match",
+      "categoriaFg": "weapons",
+      "idFg": "staff",
+      "nomeFg": "Staff",
+      "grupoFg": "Medieval",
+      "reference": "reference.weapons.staff@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "expressão de dano de jogo"
+      ],
+      "divergencias": [],
+      "classeFg": "weapon",
+      "listaFichaNativa": "weaponlist"
+    },
+    {
+      "idPt": "armas-de-combate-corpo-a-corpo-medievais-clava-leve",
+      "labelPt": "Clava Leve",
+      "grupoPt": "ARMAS DE COMBATE CORPO A CORPO · MEDIEVAIS",
+      "status": "match",
+      "categoriaFg": "weapons",
+      "idFg": "lightclub",
+      "nomeFg": "Light Club",
+      "grupoFg": "Medieval",
+      "reference": "reference.weapons.lightclub@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "expressão de dano de jogo"
+      ],
+      "divergencias": [],
+      "classeFg": "weapon",
+      "listaFichaNativa": "weaponlist"
+    },
+    {
+      "idPt": "armas-de-combate-corpo-a-corpo-medievais-clava-pesada",
+      "labelPt": "Clava Pesada",
+      "grupoPt": "ARMAS DE COMBATE CORPO A CORPO · MEDIEVAIS",
+      "status": "match",
+      "categoriaFg": "weapons",
+      "idFg": "heavyclub",
+      "nomeFg": "Heavy Club",
+      "grupoFg": "Medieval",
+      "reference": "reference.weapons.heavyclub@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "expressão de dano de jogo"
+      ],
+      "divergencias": [],
+      "classeFg": "weapon",
+      "listaFichaNativa": "weaponlist"
+    },
+    {
+      "idPt": "armas-de-combate-corpo-a-corpo-medievais-espada-curta",
+      "labelPt": "Espada Curta",
+      "grupoPt": "ARMAS DE COMBATE CORPO A CORPO · MEDIEVAIS",
+      "status": "match",
+      "categoriaFg": "weapons",
+      "idFg": "shortsword",
+      "nomeFg": "Short Sword",
+      "grupoFg": "Medieval",
+      "reference": "reference.weapons.shortsword@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "expressão de dano de jogo"
+      ],
+      "divergencias": [],
+      "classeFg": "weapon",
+      "listaFichaNativa": "weaponlist"
+    },
+    {
+      "idPt": "armas-de-combate-corpo-a-corpo-medievais-espada-grande",
+      "labelPt": "Espada Grande",
+      "grupoPt": "ARMAS DE COMBATE CORPO A CORPO · MEDIEVAIS",
+      "status": "match",
+      "categoriaFg": "weapons",
+      "idFg": "greatsword",
+      "nomeFg": "Great Sword",
+      "grupoFg": "Medieval",
+      "reference": "reference.weapons.greatsword@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "expressão de dano de jogo"
+      ],
+      "divergencias": [],
+      "classeFg": "weapon",
+      "listaFichaNativa": "weaponlist"
+    },
+    {
+      "idPt": "armas-de-combate-corpo-a-corpo-medievais-espada-longa",
+      "labelPt": "Espada Longa",
+      "grupoPt": "ARMAS DE COMBATE CORPO A CORPO · MEDIEVAIS",
+      "status": "match",
+      "categoriaFg": "weapons",
+      "idFg": "longsword",
+      "nomeFg": "Long Sword",
+      "grupoFg": "Medieval",
+      "reference": "reference.weapons.longsword@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "expressão de dano de jogo"
+      ],
+      "divergencias": [],
+      "classeFg": "weapon",
+      "listaFichaNativa": "weaponlist"
+    },
+    {
+      "idPt": "armas-de-combate-corpo-a-corpo-medievais-katana",
+      "labelPt": "Katana",
+      "grupoPt": "ARMAS DE COMBATE CORPO A CORPO · MEDIEVAIS",
+      "status": "match",
+      "categoriaFg": "weapons",
+      "idFg": "katana",
+      "nomeFg": "Katana",
+      "grupoFg": "Medieval",
+      "reference": "reference.weapons.katana@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "expressão de dano de jogo"
+      ],
+      "divergencias": [],
+      "classeFg": "weapon",
+      "listaFichaNativa": "weaponlist"
+    },
+    {
+      "idPt": "armas-de-combate-corpo-a-corpo-medievais-lanca",
+      "labelPt": "Lança",
+      "grupoPt": "ARMAS DE COMBATE CORPO A CORPO · MEDIEVAIS",
+      "status": "match",
+      "categoriaFg": "weapons",
+      "idFg": "spear",
+      "nomeFg": "Spear",
+      "grupoFg": "Medieval",
+      "reference": "reference.weapons.spear@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "expressão de dano de jogo"
+      ],
+      "divergencias": [],
+      "observacoes": [
+        "O registro também tem subattack de arremesso; evitar duplicar objeto físico com ID PT de distância.",
+        "Preservar subataques nativos; não achatar o registro."
+      ],
+      "classeFg": "weapon",
+      "listaFichaNativa": "weaponlist"
+    },
+    {
+      "idPt": "armas-de-combate-corpo-a-corpo-medievais-lanca-de-cavalaria",
+      "labelPt": "Lança de Cavalaria",
+      "grupoPt": "ARMAS DE COMBATE CORPO A CORPO · MEDIEVAIS",
+      "status": "match",
+      "categoriaFg": "weapons",
+      "idFg": "lance",
+      "nomeFg": "Lance",
+      "grupoFg": "Medieval",
+      "reference": "reference.weapons.lance@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "expressão de dano de jogo"
+      ],
+      "divergencias": [],
+      "classeFg": "weapon",
+      "listaFichaNativa": "weaponlist"
+    },
+    {
+      "idPt": "armas-de-combate-corpo-a-corpo-medievais-maca",
+      "labelPt": "Maça",
+      "grupoPt": "ARMAS DE COMBATE CORPO A CORPO · MEDIEVAIS",
+      "status": "match",
+      "categoriaFg": "weapons",
+      "idFg": "mace",
+      "nomeFg": "Mace",
+      "grupoFg": "Medieval",
+      "reference": "reference.weapons.mace@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "expressão de dano de jogo"
+      ],
+      "divergencias": [],
+      "classeFg": "weapon",
+      "listaFichaNativa": "weaponlist"
+    },
+    {
+      "idPt": "armas-de-combate-corpo-a-corpo-medievais-machado-de-batalha",
+      "labelPt": "Machado de Batalha",
+      "grupoPt": "ARMAS DE COMBATE CORPO A CORPO · MEDIEVAIS",
+      "status": "match",
+      "categoriaFg": "weapons",
+      "idFg": "battleaxe",
+      "nomeFg": "Battle Axe",
+      "grupoFg": "Medieval",
+      "reference": "reference.weapons.battleaxe@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "expressão de dano de jogo"
+      ],
+      "divergencias": [],
+      "classeFg": "weapon",
+      "listaFichaNativa": "weaponlist"
+    },
+    {
+      "idPt": "armas-de-combate-corpo-a-corpo-medievais-machado-de-mao",
+      "labelPt": "Machado de Mão",
+      "grupoPt": "ARMAS DE COMBATE CORPO A CORPO · MEDIEVAIS",
+      "status": "match",
+      "categoriaFg": "weapons",
+      "idFg": "axe",
+      "nomeFg": "Axe",
+      "grupoFg": "Medieval",
+      "reference": "reference.weapons.axe@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "expressão de dano de jogo"
+      ],
+      "divergencias": [],
+      "observacoes": [
+        "O registro também tem subattack de arremesso; evitar duplicar objeto físico com ID PT de distância.",
+        "Preservar subataques nativos; não achatar o registro."
+      ],
+      "classeFg": "weapon",
+      "listaFichaNativa": "weaponlist"
+    },
+    {
+      "idPt": "armas-de-combate-corpo-a-corpo-medievais-machado-grande",
+      "labelPt": "Machado Grande",
+      "grupoPt": "ARMAS DE COMBATE CORPO A CORPO · MEDIEVAIS",
+      "status": "incerto",
+      "categoriaFg": "weapons",
+      "idFg": "greataxe",
+      "nomeFg": "Great Axe",
+      "grupoFg": "Medieval",
+      "reference": "reference.weapons.greataxe@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "expressão de dano de jogo"
+      ],
+      "divergencias": [
+        {
+          "campo": "penetração de armadura de jogo",
+          "motivo": "FG possui valor; catálogo PT não informa",
+          "ptNormalizado": null,
+          "fgNormalizado": "2"
+        }
+      ],
+      "classeFg": "weapon",
+      "listaFichaNativa": "weaponlist"
+    },
+    {
+      "idPt": "armas-de-combate-corpo-a-corpo-medievais-malho",
+      "labelPt": "Malho",
+      "grupoPt": "ARMAS DE COMBATE CORPO A CORPO · MEDIEVAIS",
+      "status": "match",
+      "categoriaFg": "weapons",
+      "idFg": "maul",
+      "nomeFg": "Maul",
+      "grupoFg": "Medieval",
+      "reference": "reference.weapons.maul@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "expressão de dano de jogo"
+      ],
+      "divergencias": [],
+      "classeFg": "weapon",
+      "listaFichaNativa": "weaponlist"
+    },
+    {
+      "idPt": "armas-de-combate-corpo-a-corpo-medievais-mangual",
+      "labelPt": "Mangual",
+      "grupoPt": "ARMAS DE COMBATE CORPO A CORPO · MEDIEVAIS",
+      "status": "match",
+      "categoriaFg": "weapons",
+      "idFg": "flail",
+      "nomeFg": "Flail",
+      "grupoFg": "Medieval",
+      "reference": "reference.weapons.flail@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "expressão de dano de jogo"
+      ],
+      "divergencias": [],
+      "classeFg": "weapon",
+      "listaFichaNativa": "weaponlist"
+    },
+    {
+      "idPt": "armas-de-combate-corpo-a-corpo-medievais-martelo-de-guerra",
+      "labelPt": "Martelo de Guerra",
+      "grupoPt": "ARMAS DE COMBATE CORPO A CORPO · MEDIEVAIS",
+      "status": "incerto",
+      "categoriaFg": "weapons",
+      "idFg": "warhammer",
+      "nomeFg": "Warhammer",
+      "grupoFg": "Medieval",
+      "reference": "reference.weapons.warhammer@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "expressão de dano de jogo"
+      ],
+      "divergencias": [
+        {
+          "campo": "penetração de armadura de jogo",
+          "motivo": "FG possui valor; catálogo PT não informa",
+          "ptNormalizado": null,
+          "fgNormalizado": "1"
+        }
+      ],
+      "classeFg": "weapon",
+      "listaFichaNativa": "weaponlist"
+    },
+    {
+      "idPt": "armas-de-combate-corpo-a-corpo-medievais-pique",
+      "labelPt": "Pique",
+      "grupoPt": "ARMAS DE COMBATE CORPO A CORPO · MEDIEVAIS",
+      "status": "match",
+      "categoriaFg": "weapons",
+      "idFg": "pike",
+      "nomeFg": "Pike",
+      "grupoFg": "Medieval",
+      "reference": "reference.weapons.pike@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "expressão de dano de jogo"
+      ],
+      "divergencias": [],
+      "classeFg": "weapon",
+      "listaFichaNativa": "weaponlist"
+    },
+    {
+      "idPt": "armas-de-combate-corpo-a-corpo-medievais-rapieira",
+      "labelPt": "Rapieira",
+      "grupoPt": "ARMAS DE COMBATE CORPO A CORPO · MEDIEVAIS",
+      "status": "match",
+      "categoriaFg": "weapons",
+      "idFg": "rapier",
+      "nomeFg": "Rapier",
+      "grupoFg": "Medieval",
+      "reference": "reference.weapons.rapier@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "expressão de dano de jogo"
+      ],
+      "divergencias": [],
+      "classeFg": "weapon",
+      "listaFichaNativa": "weaponlist"
+    },
+    {
+      "idPt": "armas-de-combate-corpo-a-corpo-modernas-baioneta",
+      "labelPt": "Baioneta",
+      "grupoPt": "ARMAS DE COMBATE CORPO A CORPO · MODERNAS",
+      "status": "match",
+      "categoriaFg": "weapons",
+      "idFg": "bayonet",
+      "nomeFg": "Bayonet",
+      "grupoFg": "Modern",
+      "reference": "reference.weapons.bayonet@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "expressão de dano de jogo"
+      ],
+      "divergencias": [],
+      "classeFg": "weapon",
+      "listaFichaNativa": "weaponlist"
+    },
+    {
+      "idPt": "armas-de-combate-corpo-a-corpo-modernas-bastao-de-disparo",
+      "labelPt": "Bastão de Disparo",
+      "grupoPt": "ARMAS DE COMBATE CORPO A CORPO · MODERNAS",
+      "status": "match",
+      "categoriaFg": "weapons",
+      "idFg": "bangstick",
+      "nomeFg": "Bangstick",
+      "grupoFg": "Modern",
+      "reference": "reference.weapons.bangstick@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "expressão de dano de jogo"
+      ],
+      "divergencias": [],
+      "classeFg": "weapon",
+      "listaFichaNativa": "weaponlist"
+    },
+    {
+      "idPt": "armas-de-combate-corpo-a-corpo-modernas-canivete",
+      "labelPt": "Canivete",
+      "grupoPt": "ARMAS DE COMBATE CORPO A CORPO · MODERNAS",
+      "status": "incerto",
+      "categoriaFg": "weapons",
+      "idFg": "switchblade",
+      "nomeFg": "Switchblade",
+      "grupoFg": "Modern",
+      "reference": "reference.weapons.switchblade@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "expressão de dano de jogo"
+      ],
+      "divergencias": [],
+      "observacoes": [
+        "Canivete é o termo mais amplo; o FG nomeia Switchblade. Confirmar intenção da tradução antes de associar uma variante específica."
+      ],
+      "classeFg": "weapon",
+      "listaFichaNativa": "weaponlist"
+    },
+    {
+      "idPt": "armas-de-combate-corpo-a-corpo-modernas-cassetete-porrete",
+      "labelPt": "Cassetete/ Porrete",
+      "grupoPt": "ARMAS DE COMBATE CORPO A CORPO · MODERNAS",
+      "status": "match",
+      "categoriaFg": "weapons",
+      "idFg": "billyclubbaton",
+      "nomeFg": "Billy Club/Baton",
+      "grupoFg": "Modern",
+      "reference": "reference.weapons.billyclubbaton@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "expressão de dano de jogo"
+      ],
+      "divergencias": [],
+      "classeFg": "weapon",
+      "listaFichaNativa": "weaponlist"
+    },
+    {
+      "idPt": "armas-de-combate-corpo-a-corpo-modernas-faca-de-sobrevivencia",
+      "labelPt": "Faca de Sobrevivência",
+      "grupoPt": "ARMAS DE COMBATE CORPO A CORPO · MODERNAS",
+      "status": "match",
+      "categoriaFg": "weapons",
+      "idFg": "survivalknife",
+      "nomeFg": "Survival Knife",
+      "grupoFg": "Modern",
+      "reference": "reference.weapons.survivalknife@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "expressão de dano de jogo"
+      ],
+      "divergencias": [],
+      "classeFg": "weapon",
+      "listaFichaNativa": "weaponlist"
+    },
+    {
+      "idPt": "armas-de-combate-corpo-a-corpo-modernas-motoserra",
+      "labelPt": "Motoserra",
+      "grupoPt": "ARMAS DE COMBATE CORPO A CORPO · MODERNAS",
+      "status": "match",
+      "categoriaFg": "weapons",
+      "idFg": "chainsaw",
+      "nomeFg": "Chainsaw",
+      "grupoFg": "Modern",
+      "reference": "reference.weapons.chainsaw@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "expressão de dano de jogo"
+      ],
+      "divergencias": [],
+      "classeFg": "weapon",
+      "listaFichaNativa": "weaponlist"
+    },
+    {
+      "idPt": "armas-de-combate-corpo-a-corpo-modernas-soqueiras",
+      "labelPt": "Soqueiras",
+      "grupoPt": "ARMAS DE COMBATE CORPO A CORPO · MODERNAS",
+      "status": "match",
+      "categoriaFg": "weapons",
+      "idFg": "brassknuckles",
+      "nomeFg": "Brass Knuckles",
+      "grupoFg": "Modern",
+      "reference": "reference.weapons.brassknuckles@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "expressão de dano de jogo"
+      ],
+      "divergencias": [],
+      "classeFg": "weapon",
+      "listaFichaNativa": "weaponlist"
+    },
+    {
+      "idPt": "armas-de-combate-corpo-a-corpo-futuristas-espada-laser",
+      "labelPt": "Espada Laser",
+      "grupoPt": "ARMAS DE COMBATE CORPO A CORPO · FUTURISTAS",
+      "status": "incerto",
+      "categoriaFg": "weapons",
+      "idFg": "lasersword",
+      "nomeFg": "Laser Sword",
+      "grupoFg": "Futuristic",
+      "reference": "reference.weapons.lasersword@SWADE Player Guide",
+      "criteriosConferidos": [
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "expressão de dano de jogo"
+      ],
+      "divergencias": [
+        {
+          "campo": "preço do jogo",
+          "motivo": "divergente ou ausência no registro correspondente",
+          "ptNormalizado": "1",
+          "fgNormalizado": "1000"
+        },
+        {
+          "campo": "penetração de armadura de jogo",
+          "motivo": "FG possui valor; catálogo PT não informa",
+          "ptNormalizado": null,
+          "fgNormalizado": "12"
+        }
+      ],
+      "classeFg": "weapon",
+      "listaFichaNativa": "weaponlist"
+    },
+    {
+      "idPt": "armas-de-combate-corpo-a-corpo-futuristas-espada-molecular",
+      "labelPt": "Espada Molecular",
+      "grupoPt": "ARMAS DE COMBATE CORPO A CORPO · FUTURISTAS",
+      "status": "incerto",
+      "categoriaFg": "weapons",
+      "idFg": "molecularsword",
+      "nomeFg": "Molecular Sword",
+      "grupoFg": "Futuristic",
+      "reference": "reference.weapons.molecularsword@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "expressão de dano de jogo"
+      ],
+      "divergencias": [
+        {
+          "campo": "penetração de armadura de jogo",
+          "motivo": "FG possui valor; catálogo PT não informa",
+          "ptNormalizado": null,
+          "fgNormalizado": "4"
+        }
+      ],
+      "classeFg": "weapon",
+      "listaFichaNativa": "weaponlist"
+    },
+    {
+      "idPt": "armas-de-combate-corpo-a-corpo-futuristas-faca-molecular",
+      "labelPt": "Faca Molecular",
+      "grupoPt": "ARMAS DE COMBATE CORPO A CORPO · FUTURISTAS",
+      "status": "incerto",
+      "categoriaFg": "weapons",
+      "idFg": "molecularknife",
+      "nomeFg": "Molecular Knife",
+      "grupoFg": "Futuristic",
+      "reference": "reference.weapons.molecularknife@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "expressão de dano de jogo"
+      ],
+      "divergencias": [
+        {
+          "campo": "penetração de armadura de jogo",
+          "motivo": "FG possui valor; catálogo PT não informa",
+          "ptNormalizado": null,
+          "fgNormalizado": "2"
+        }
+      ],
+      "classeFg": "weapon",
+      "listaFichaNativa": "weaponlist"
+    },
+    {
+      "idPt": "armas-de-combate-a-distancia-medievais-adaga-faca",
+      "labelPt": "Adaga/Faca",
+      "grupoPt": "ARMAS DE COMBATE A DISTÂNCIA · MEDIEVAIS",
+      "status": "match",
+      "categoriaFg": "weapons",
+      "idFg": "dagger",
+      "nomeFg": "Dagger",
+      "grupoFg": "Medieval",
+      "reference": "reference.weapons.dagger@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "modo arremesso nativo",
+        "Força mínima (dado de jogo)",
+        "expressão de dano de jogo",
+        "faixas de alcance de jogo",
+        "cadência de jogo"
+      ],
+      "divergencias": [],
+      "subattackFg": "thrown",
+      "classeFg": "weapon",
+      "listaFichaNativa": "weaponlist"
+    },
+    {
+      "idPt": "armas-de-combate-a-distancia-medievais-arco",
+      "labelPt": "Arco",
+      "grupoPt": "ARMAS DE COMBATE A DISTÂNCIA · MEDIEVAIS",
+      "status": "match",
+      "categoriaFg": "weapons",
+      "idFg": "bow",
+      "nomeFg": "Bow",
+      "grupoFg": "Medieval",
+      "reference": "reference.weapons.bow@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "expressão de dano de jogo",
+        "faixas de alcance de jogo",
+        "cadência de jogo"
+      ],
+      "divergencias": [],
+      "classeFg": "weapon",
+      "listaFichaNativa": "weaponlist"
+    },
+    {
+      "idPt": "armas-de-combate-a-distancia-medievais-arco-longo",
+      "labelPt": "Arco Longo",
+      "grupoPt": "ARMAS DE COMBATE A DISTÂNCIA · MEDIEVAIS",
+      "status": "match",
+      "categoriaFg": "weapons",
+      "idFg": "longbow",
+      "nomeFg": "Long Bow",
+      "grupoFg": "Medieval",
+      "reference": "reference.weapons.longbow@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "expressão de dano de jogo",
+        "faixas de alcance de jogo",
+        "cadência de jogo",
+        "penetração de armadura de jogo"
+      ],
+      "divergencias": [],
+      "classeFg": "weapon",
+      "listaFichaNativa": "weaponlist"
+    },
+    {
+      "idPt": "armas-de-combate-a-distancia-medievais-besta-engatilhada-manualmente",
+      "labelPt": "Besta (Engatilhada Manualmente)",
+      "grupoPt": "ARMAS DE COMBATE A DISTÂNCIA · MEDIEVAIS",
+      "status": "match",
+      "categoriaFg": "weapons",
+      "idFg": "crossbowhanddrawn",
+      "nomeFg": "Crossbow (Hand Drawn)",
+      "grupoFg": "Medieval",
+      "reference": "reference.weapons.crossbowhanddrawn@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "expressão de dano de jogo",
+        "faixas de alcance de jogo",
+        "cadência de jogo",
+        "penetração de armadura de jogo"
+      ],
+      "divergencias": [],
+      "classeFg": "weapon",
+      "listaFichaNativa": "weaponlist"
+    },
+    {
+      "idPt": "armas-de-combate-a-distancia-medievais-besta-pesada",
+      "labelPt": "Besta, Pesada",
+      "grupoPt": "ARMAS DE COMBATE A DISTÂNCIA · MEDIEVAIS",
+      "status": "match",
+      "categoriaFg": "weapons",
+      "idFg": "crossbowheavy",
+      "nomeFg": "Crossbow, Heavy",
+      "grupoFg": "Medieval",
+      "reference": "reference.weapons.crossbowheavy@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "expressão de dano de jogo",
+        "faixas de alcance de jogo",
+        "cadência de jogo",
+        "penetração de armadura de jogo"
+      ],
+      "divergencias": [],
+      "classeFg": "weapon",
+      "listaFichaNativa": "weaponlist"
+    },
+    {
+      "idPt": "armas-de-combate-a-distancia-medievais-funda-atletismo-arremessar",
+      "labelPt": "Funda (Atletismo (Arremessar))",
+      "grupoPt": "ARMAS DE COMBATE A DISTÂNCIA · MEDIEVAIS",
+      "status": "match",
+      "categoriaFg": "weapons",
+      "idFg": "sling",
+      "nomeFg": "Sling",
+      "grupoFg": "Medieval",
+      "reference": "reference.weapons.sling@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "expressão de dano de jogo",
+        "faixas de alcance de jogo",
+        "cadência de jogo"
+      ],
+      "divergencias": [],
+      "classeFg": "weapon",
+      "listaFichaNativa": "weaponlist"
+    },
+    {
+      "idPt": "armas-de-combate-a-distancia-medievais-lanca-dardo",
+      "labelPt": "Lança/Dardo",
+      "grupoPt": "ARMAS DE COMBATE A DISTÂNCIA · MEDIEVAIS",
+      "status": "match",
+      "categoriaFg": "weapons",
+      "idFg": "spear",
+      "nomeFg": "Spear",
+      "grupoFg": "Medieval",
+      "reference": "reference.weapons.spear@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "modo arremesso nativo",
+        "Força mínima (dado de jogo)",
+        "expressão de dano de jogo",
+        "faixas de alcance de jogo",
+        "cadência de jogo"
+      ],
+      "divergencias": [],
+      "subattackFg": "thrown",
+      "classeFg": "weapon",
+      "listaFichaNativa": "weaponlist"
+    },
+    {
+      "idPt": "armas-de-combate-a-distancia-medievais-machado-arremesso",
+      "labelPt": "Machado, Arremesso",
+      "grupoPt": "ARMAS DE COMBATE A DISTÂNCIA · MEDIEVAIS",
+      "status": "incerto",
+      "categoriaFg": "weapons",
+      "idFg": "axe",
+      "nomeFg": "Axe",
+      "grupoFg": "Medieval",
+      "reference": "reference.weapons.axe@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "modo arremesso nativo",
+        "Força mínima (dado de jogo)",
+        "expressão de dano de jogo",
+        "faixas de alcance de jogo",
+        "cadência de jogo"
+      ],
+      "divergencias": [
+        {
+          "campo": "peso de jogo (PT × 2 → FG em lb)",
+          "motivo": "divergente ou ausência no registro correspondente",
+          "ptNormalizado": "3.0",
+          "fgNormalizado": "2"
+        }
+      ],
+      "subattackFg": "thrown",
+      "classeFg": "weapon",
+      "listaFichaNativa": "weaponlist"
+    },
+    {
+      "idPt": "armas-de-combate-a-distancia-medievais-rede-balanceada",
+      "labelPt": "Rede (Balanceada)",
+      "grupoPt": "ARMAS DE COMBATE A DISTÂNCIA · MEDIEVAIS",
+      "status": "match",
+      "categoriaFg": "weapons",
+      "idFg": "netweighted",
+      "nomeFg": "Net (Weighted)",
+      "grupoFg": "Medieval",
+      "reference": "reference.weapons.netweighted@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "faixas de alcance de jogo",
+        "cadência de jogo"
+      ],
+      "divergencias": [],
+      "observacoes": [
+        "Rede não possui DANO no PT: não é motivo para torná-la equipamento inerte se um teste nativo existir."
+      ],
+      "classeFg": "weapon",
+      "listaFichaNativa": "weaponlist"
+    },
+    {
+      "idPt": "armas-de-combate-a-distancia-modernas-arco-composto",
+      "labelPt": "Arco Composto",
+      "grupoPt": "ARMAS DE COMBATE A DISTÂNCIA · MODERNAS",
+      "status": "match",
+      "categoriaFg": "weapons",
+      "idFg": "compoundbow",
+      "nomeFg": "Compound Bow",
+      "grupoFg": "Modern",
+      "reference": "reference.weapons.compoundbow@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "expressão de dano de jogo",
+        "faixas de alcance de jogo",
+        "cadência de jogo",
+        "penetração de armadura de jogo"
+      ],
+      "divergencias": [],
+      "classeFg": "weapon",
+      "listaFichaNativa": "weaponlist"
+    },
+    {
+      "idPt": "armas-de-combate-a-distancia-modernas-besta",
+      "labelPt": "Besta",
+      "grupoPt": "ARMAS DE COMBATE A DISTÂNCIA · MODERNAS",
+      "status": "match",
+      "categoriaFg": "weapons",
+      "idFg": "crossbowmodern",
+      "nomeFg": "Crossbow, modern",
+      "grupoFg": "Modern",
+      "reference": "reference.weapons.crossbowmodern@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "expressão de dano de jogo",
+        "faixas de alcance de jogo",
+        "cadência de jogo",
+        "penetração de armadura de jogo"
+      ],
+      "divergencias": [],
+      "classeFg": "weapon",
+      "listaFichaNativa": "weaponlist"
+    },
+    {
+      "idPt": "armas-de-polvora-negra-pistolas-pistola-flintlock",
+      "labelPt": "Pistola Flintlock",
+      "grupoPt": "ARMAS DE PÓLVORA NEGRA · PISTOLAS",
+      "status": "match",
+      "categoriaFg": "weapons",
+      "idFg": "flintlockpistol",
+      "nomeFg": "Flintlock Pistol",
+      "grupoFg": "Black Powder",
+      "reference": "reference.weapons.flintlockpistol@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "expressão de dano de jogo",
+        "faixas de alcance de jogo",
+        "cadência de jogo"
+      ],
+      "divergencias": [],
+      "classeFg": "weapon",
+      "listaFichaNativa": "weaponlist"
+    },
+    {
+      "idPt": "armas-de-polvora-negra-mosquetes-bacamarte",
+      "labelPt": "Bacamarte",
+      "grupoPt": "ARMAS DE PÓLVORA NEGRA · MOSQUETES",
+      "status": "match",
+      "categoriaFg": "weapons",
+      "idFg": "blunderbuss",
+      "nomeFg": "Blunderbuss",
+      "grupoFg": "Black Powder",
+      "reference": "reference.weapons.blunderbuss@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "dano por faixa de alcance (subattacks nativos)",
+        "faixas de alcance de jogo",
+        "cadência de jogo"
+      ],
+      "divergencias": [],
+      "observacoes": [
+        "Preservar subataques nativos; não achatar o registro."
+      ],
+      "classeFg": "weapon",
+      "listaFichaNativa": "weaponlist"
+    },
+    {
+      "idPt": "armas-de-polvora-negra-mosquetes-brown-bess-ou-mosquetes-similares",
+      "labelPt": "Brown Bess ou Mosquetes Similares",
+      "grupoPt": "ARMAS DE PÓLVORA NEGRA · MOSQUETES",
+      "status": "match",
+      "categoriaFg": "weapons",
+      "idFg": "brownbessmusket",
+      "nomeFg": "Brown Bess Musket",
+      "grupoFg": "Black Powder",
+      "reference": "reference.weapons.brownbessmusket@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "expressão de dano de jogo",
+        "faixas de alcance de jogo",
+        "cadência de jogo"
+      ],
+      "divergencias": [],
+      "observacoes": [
+        "Correspondência do exemplo Brown Bess, não promessa de equivalência a qualquer outro mosquete."
+      ],
+      "classeFg": "weapon",
+      "listaFichaNativa": "weaponlist"
+    },
+    {
+      "idPt": "armas-de-polvora-negra-mosquetes-estriados-rifle-kentucky",
+      "labelPt": "Rifle Kentucky",
+      "grupoPt": "ARMAS DE PÓLVORA NEGRA · MOSQUETES ESTRIADOS",
+      "status": "match",
+      "categoriaFg": "weapons",
+      "idFg": "kentuckyrifle",
+      "nomeFg": "Kentucky Rifle",
+      "grupoFg": "Black Powder",
+      "reference": "reference.weapons.kentuckyrifle@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "expressão de dano de jogo",
+        "faixas de alcance de jogo",
+        "cadência de jogo",
+        "penetração de armadura de jogo"
+      ],
+      "divergencias": [],
+      "classeFg": "weapon",
+      "listaFichaNativa": "weaponlist"
+    },
+    {
+      "idPt": "armas-de-polvora-negra-mosquetes-estriados-springfield-modelo-1861",
+      "labelPt": "Springfield Modelo 1861",
+      "grupoPt": "ARMAS DE PÓLVORA NEGRA · MOSQUETES ESTRIADOS",
+      "status": "match",
+      "categoriaFg": "weapons",
+      "idFg": "springfieldmodel1861",
+      "nomeFg": "Springfield Model 1861",
+      "grupoFg": "Black Powder",
+      "reference": "reference.weapons.springfieldmodel1861@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "expressão de dano de jogo",
+        "faixas de alcance de jogo",
+        "cadência de jogo"
+      ],
+      "divergencias": [],
+      "classeFg": "weapon",
+      "listaFichaNativa": "weaponlist"
+    },
+    {
+      "idPt": "pistolas-revolveres-colt-peacemaker-45",
+      "labelPt": "Colt Peacemaker (.45)",
+      "grupoPt": "PISTOLAS · REVÓLVERES",
+      "status": "match",
+      "categoriaFg": "weapons",
+      "idFg": "coltpeacemaker45",
+      "nomeFg": "Colt Peacemaker (.45)",
+      "grupoFg": "Modern Revolver",
+      "reference": "reference.weapons.coltpeacemaker45@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "expressão de dano de jogo",
+        "faixas de alcance de jogo",
+        "cadência de jogo",
+        "penetração de armadura de jogo",
+        "capacidade de munição de jogo"
+      ],
+      "divergencias": [],
+      "classeFg": "weapon",
+      "listaFichaNativa": "weaponlist"
+    },
+    {
+      "idPt": "pistolas-revolveres-derringer-41",
+      "labelPt": "Derringer (.41)",
+      "grupoPt": "PISTOLAS · REVÓLVERES",
+      "status": "match",
+      "categoriaFg": "weapons",
+      "idFg": "derringer41",
+      "nomeFg": "Derringer (.41)",
+      "grupoFg": "Modern Revolver",
+      "reference": "reference.weapons.derringer41@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "expressão de dano de jogo",
+        "faixas de alcance de jogo",
+        "cadência de jogo",
+        "capacidade de munição de jogo"
+      ],
+      "divergencias": [],
+      "classeFg": "weapon",
+      "listaFichaNativa": "weaponlist"
+    },
+    {
+      "idPt": "pistolas-revolveres-revolver-policial-38",
+      "labelPt": "Revólver Policial (.38)",
+      "grupoPt": "PISTOLAS · REVÓLVERES",
+      "status": "incerto",
+      "categoriaFg": "weapons",
+      "idFg": "policerevolver38",
+      "nomeFg": "Police Revolver (.38)",
+      "grupoFg": "Modern Revolver",
+      "reference": "reference.weapons.policerevolver38@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "Força mínima (dado de jogo)",
+        "expressão de dano de jogo",
+        "faixas de alcance de jogo",
+        "cadência de jogo",
+        "capacidade de munição de jogo"
+      ],
+      "divergencias": [
+        {
+          "campo": "peso de jogo (PT × 2 → FG em lb)",
+          "motivo": "divergente ou ausência no registro correspondente",
+          "ptNormalizado": "2",
+          "fgNormalizado": "4"
+        }
+      ],
+      "classeFg": "weapon",
+      "listaFichaNativa": "weaponlist"
+    },
+    {
+      "idPt": "pistolas-revolveres-smith-wesson-357",
+      "labelPt": "Smith & Wesson (.357)",
+      "grupoPt": "PISTOLAS · REVÓLVERES",
+      "status": "match",
+      "categoriaFg": "weapons",
+      "idFg": "smithwesson357",
+      "nomeFg": "Smith & Wesson (.357)",
+      "grupoFg": "Modern Revolver",
+      "reference": "reference.weapons.smithwesson357@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "expressão de dano de jogo",
+        "faixas de alcance de jogo",
+        "cadência de jogo",
+        "penetração de armadura de jogo",
+        "capacidade de munição de jogo"
+      ],
+      "divergencias": [],
+      "classeFg": "weapon",
+      "listaFichaNativa": "weaponlist"
+    },
+    {
+      "idPt": "pistolas-semi-automaticas-colt-1911-45",
+      "labelPt": "Colt 1911 (.45)",
+      "grupoPt": "PISTOLAS · SEMI-AUTOMÁTICAS",
+      "status": "match",
+      "categoriaFg": "weapons",
+      "idFg": "colt191145",
+      "nomeFg": "Colt 1911 (.45)",
+      "grupoFg": "Modern Pistol",
+      "reference": "reference.weapons.colt191145@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "expressão de dano de jogo",
+        "faixas de alcance de jogo",
+        "cadência de jogo",
+        "penetração de armadura de jogo",
+        "capacidade de munição de jogo"
+      ],
+      "divergencias": [],
+      "classeFg": "weapon",
+      "listaFichaNativa": "weaponlist"
+    },
+    {
+      "idPt": "pistolas-semi-automaticas-desert-eagle-50",
+      "labelPt": "Desert Eagle (.50)",
+      "grupoPt": "PISTOLAS · SEMI-AUTOMÁTICAS",
+      "status": "match",
+      "categoriaFg": "weapons",
+      "idFg": "deserteagle50",
+      "nomeFg": "Desert Eagle (.50)",
+      "grupoFg": "Modern Pistol",
+      "reference": "reference.weapons.deserteagle50@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "expressão de dano de jogo",
+        "faixas de alcance de jogo",
+        "cadência de jogo",
+        "penetração de armadura de jogo",
+        "capacidade de munição de jogo"
+      ],
+      "divergencias": [],
+      "classeFg": "weapon",
+      "listaFichaNativa": "weaponlist"
+    },
+    {
+      "idPt": "pistolas-semi-automaticas-glock-9mm",
+      "labelPt": "Glock (9mm)",
+      "grupoPt": "PISTOLAS · SEMI-AUTOMÁTICAS",
+      "status": "match",
+      "categoriaFg": "weapons",
+      "idFg": "glock9mm",
+      "nomeFg": "Glock (9mm)",
+      "grupoFg": "Modern Pistol",
+      "reference": "reference.weapons.glock9mm@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "expressão de dano de jogo",
+        "faixas de alcance de jogo",
+        "cadência de jogo",
+        "penetração de armadura de jogo",
+        "capacidade de munição de jogo"
+      ],
+      "divergencias": [],
+      "classeFg": "weapon",
+      "listaFichaNativa": "weaponlist"
+    },
+    {
+      "idPt": "pistolas-semi-automaticas-ruger-22",
+      "labelPt": "Ruger (.22)",
+      "grupoPt": "PISTOLAS · SEMI-AUTOMÁTICAS",
+      "status": "incerto",
+      "categoriaFg": "weapons",
+      "idFg": "ruger22",
+      "nomeFg": "Ruger (.22)",
+      "grupoFg": "Modern Pistol",
+      "reference": "reference.weapons.ruger22@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "Força mínima (dado de jogo)",
+        "expressão de dano de jogo",
+        "faixas de alcance de jogo",
+        "cadência de jogo",
+        "capacidade de munição de jogo"
+      ],
+      "divergencias": [
+        {
+          "campo": "peso de jogo (PT × 2 → FG em lb)",
+          "motivo": "divergente ou ausência no registro correspondente",
+          "ptNormalizado": "2",
+          "fgNormalizado": "3"
+        }
+      ],
+      "classeFg": "weapon",
+      "listaFichaNativa": "weaponlist"
+    },
+    {
+      "idPt": "submetralhadoras-h-k-mp5-9mm",
+      "labelPt": "H&K MP5 (9mm)",
+      "grupoPt": "SUBMETRALHADORAS",
+      "status": "match",
+      "categoriaFg": "weapons",
+      "idFg": "hkmp59mm",
+      "nomeFg": "H&K MP5 (9mm)",
+      "grupoFg": "Modern SMG",
+      "reference": "reference.weapons.hkmp59mm@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "expressão de dano de jogo",
+        "faixas de alcance de jogo",
+        "cadência de jogo",
+        "penetração de armadura de jogo",
+        "capacidade de munição de jogo"
+      ],
+      "divergencias": [],
+      "classeFg": "weapon",
+      "listaFichaNativa": "weaponlist"
+    },
+    {
+      "idPt": "submetralhadoras-tommy-gun-45",
+      "labelPt": "Tommy Gun (.45)",
+      "grupoPt": "SUBMETRALHADORAS",
+      "status": "incerto",
+      "categoriaFg": "weapons",
+      "idFg": "tommygun45",
+      "nomeFg": "Tommy Gun (.45)",
+      "grupoFg": "Modern SMG",
+      "reference": "reference.weapons.tommygun45@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "Força mínima (dado de jogo)",
+        "expressão de dano de jogo",
+        "faixas de alcance de jogo",
+        "cadência de jogo",
+        "penetração de armadura de jogo",
+        "capacidade de munição de jogo"
+      ],
+      "divergencias": [
+        {
+          "campo": "peso de jogo (PT × 2 → FG em lb)",
+          "motivo": "divergente ou ausência no registro correspondente",
+          "ptNormalizado": "13.0",
+          "fgNormalizado": "10"
+        }
+      ],
+      "classeFg": "weapon",
+      "listaFichaNativa": "weaponlist"
+    },
+    {
+      "idPt": "submetralhadoras-uzi-9mm",
+      "labelPt": "Uzi (9mm)",
+      "grupoPt": "SUBMETRALHADORAS",
+      "status": "match",
+      "categoriaFg": "weapons",
+      "idFg": "uzi9mm",
+      "nomeFg": "Uzi (9mm)",
+      "grupoFg": "Modern SMG",
+      "reference": "reference.weapons.uzi9mm@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "expressão de dano de jogo",
+        "faixas de alcance de jogo",
+        "cadência de jogo",
+        "penetração de armadura de jogo",
+        "capacidade de munição de jogo"
+      ],
+      "divergencias": [],
+      "classeFg": "weapon",
+      "listaFichaNativa": "weaponlist"
+    },
+    {
+      "idPt": "escopetas-cano-duplo",
+      "labelPt": "Cano Duplo",
+      "grupoPt": "ESCOPETAS",
+      "status": "match",
+      "categoriaFg": "weapons",
+      "idFg": "doublebarrel",
+      "nomeFg": "Double-Barrel",
+      "grupoFg": "Modern Shotgun",
+      "reference": "reference.weapons.doublebarrel@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "dano por faixa de alcance (subattacks nativos)",
+        "faixas de alcance de jogo",
+        "cadência de jogo",
+        "capacidade de munição de jogo"
+      ],
+      "divergencias": [],
+      "observacoes": [
+        "Preservar subataques nativos; não achatar o registro."
+      ],
+      "classeFg": "weapon",
+      "listaFichaNativa": "weaponlist"
+    },
+    {
+      "idPt": "escopetas-cano-serrado-cd",
+      "labelPt": "Cano Serrado CD",
+      "grupoPt": "ESCOPETAS",
+      "status": "match",
+      "categoriaFg": "weapons",
+      "idFg": "sawedoffdoublebarrel",
+      "nomeFg": "Sawed-Off Double-Barrel",
+      "grupoFg": "Modern Shotgun",
+      "reference": "reference.weapons.sawedoffdoublebarrel@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "dano por faixa de alcance (subattacks nativos)",
+        "faixas de alcance de jogo",
+        "cadência de jogo",
+        "capacidade de munição de jogo"
+      ],
+      "divergencias": [],
+      "observacoes": [
+        "Preservar subataques nativos; não achatar o registro."
+      ],
+      "classeFg": "weapon",
+      "listaFichaNativa": "weaponlist"
+    },
+    {
+      "idPt": "escopetas-pump-action",
+      "labelPt": "Pump Action",
+      "grupoPt": "ESCOPETAS",
+      "status": "match",
+      "categoriaFg": "weapons",
+      "idFg": "pumpaction",
+      "nomeFg": "Pump Action",
+      "grupoFg": "Modern Shotgun",
+      "reference": "reference.weapons.pumpaction@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "dano por faixa de alcance (subattacks nativos)",
+        "faixas de alcance de jogo",
+        "cadência de jogo",
+        "capacidade de munição de jogo"
+      ],
+      "divergencias": [],
+      "observacoes": [
+        "Preservar subataques nativos; não achatar o registro."
+      ],
+      "classeFg": "weapon",
+      "listaFichaNativa": "weaponlist"
+    },
+    {
+      "idPt": "escopetas-espingarda-de-assalto",
+      "labelPt": "Espingarda de Assalto",
+      "grupoPt": "ESCOPETAS",
+      "status": "incerto",
+      "categoriaFg": "weapons",
+      "idFg": "streetsweeper",
+      "nomeFg": "Streetsweeper",
+      "grupoFg": "Modern Shotgun",
+      "reference": "reference.weapons.streetsweeper@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "dano por faixa de alcance (subattacks nativos)",
+        "faixas de alcance de jogo",
+        "cadência de jogo",
+        "capacidade de munição de jogo"
+      ],
+      "divergencias": [],
+      "observacoes": [
+        "Preservar subataques nativos; não achatar o registro.",
+        "Nome PT genérico vs exemplo nomeado em inglês (\"Streetsweeper\"); confirmar equivalência sem impor modelo."
+      ],
+      "classeFg": "weapon",
+      "listaFichaNativa": "weaponlist"
+    },
+    {
+      "idPt": "rifles-rifles-com-acao-por-alavanda-e-ferrolho-barrett-50",
+      "labelPt": "Barrett (.50)",
+      "grupoPt": "RIFLES · RIFLES COM AÇÃO POR ALAVANDA E FERROLHO",
+      "status": "incerto",
+      "categoriaFg": "weapons",
+      "idFg": "barrett50",
+      "nomeFg": "Barrett (.50)",
+      "grupoFg": "Modern Rifle",
+      "reference": "reference.weapons.barrett50@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "faixas de alcance de jogo",
+        "cadência de jogo",
+        "penetração de armadura de jogo",
+        "capacidade de munição de jogo"
+      ],
+      "divergencias": [
+        {
+          "campo": "expressão de dano de jogo",
+          "motivo": "divergente ou ausência no registro correspondente",
+          "ptNormalizado": "2d10",
+          "fgNormalizado": "2d10hw"
+        }
+      ],
+      "classeFg": "weapon",
+      "listaFichaNativa": "weaponlist"
+    },
+    {
+      "idPt": "rifles-rifles-com-acao-por-alavanda-e-ferrolho-carabina-spencer-52",
+      "labelPt": "Carabina Spencer (.52)",
+      "grupoPt": "RIFLES · RIFLES COM AÇÃO POR ALAVANDA E FERROLHO",
+      "status": "match",
+      "categoriaFg": "weapons",
+      "idFg": "spencercarbine52",
+      "nomeFg": "Spencer Carbine (.52)",
+      "grupoFg": "Modern Rifle",
+      "reference": "reference.weapons.spencercarbine52@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "expressão de dano de jogo",
+        "faixas de alcance de jogo",
+        "cadência de jogo",
+        "penetração de armadura de jogo",
+        "capacidade de munição de jogo"
+      ],
+      "divergencias": [],
+      "classeFg": "weapon",
+      "listaFichaNativa": "weaponlist"
+    },
+    {
+      "idPt": "rifles-rifles-com-acao-por-alavanda-e-ferrolho-m1-garand-30-06",
+      "labelPt": "M1 Garand (.30-06)",
+      "grupoPt": "RIFLES · RIFLES COM AÇÃO POR ALAVANDA E FERROLHO",
+      "status": "match",
+      "categoriaFg": "weapons",
+      "idFg": "m1garand3006",
+      "nomeFg": "M1 Garand (.30-06)",
+      "grupoFg": "Modern Rifle",
+      "reference": "reference.weapons.m1garand3006@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "expressão de dano de jogo",
+        "faixas de alcance de jogo",
+        "cadência de jogo",
+        "penetração de armadura de jogo",
+        "capacidade de munição de jogo"
+      ],
+      "divergencias": [],
+      "classeFg": "weapon",
+      "listaFichaNativa": "weaponlist"
+    },
+    {
+      "idPt": "rifles-rifles-com-acao-por-alavanda-e-ferrolho-rifle-de-caca-308",
+      "labelPt": "Rifle de Caça (.308)",
+      "grupoPt": "RIFLES · RIFLES COM AÇÃO POR ALAVANDA E FERROLHO",
+      "status": "match",
+      "categoriaFg": "weapons",
+      "idFg": "huntingrifle308",
+      "nomeFg": "Hunting Rifle (.308)",
+      "grupoFg": "Modern Rifle",
+      "reference": "reference.weapons.huntingrifle308@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "expressão de dano de jogo",
+        "faixas de alcance de jogo",
+        "cadência de jogo",
+        "penetração de armadura de jogo",
+        "capacidade de munição de jogo"
+      ],
+      "divergencias": [],
+      "classeFg": "weapon",
+      "listaFichaNativa": "weaponlist"
+    },
+    {
+      "idPt": "rifles-rifles-com-acao-por-alavanda-e-ferrolho-sharps-big-50-50",
+      "labelPt": "Sharps Big 50 (.50)",
+      "grupoPt": "RIFLES · RIFLES COM AÇÃO POR ALAVANDA E FERROLHO",
+      "status": "match",
+      "categoriaFg": "weapons",
+      "idFg": "sharpsbig5050",
+      "nomeFg": "Sharps Big 50 (.50)",
+      "grupoFg": "Modern Rifle",
+      "reference": "reference.weapons.sharpsbig5050@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "expressão de dano de jogo",
+        "faixas de alcance de jogo",
+        "cadência de jogo",
+        "penetração de armadura de jogo",
+        "capacidade de munição de jogo"
+      ],
+      "divergencias": [],
+      "classeFg": "weapon",
+      "listaFichaNativa": "weaponlist"
+    },
+    {
+      "idPt": "rifles-rifles-com-acao-por-alavanda-e-ferrolho-winchester-73-44-40",
+      "labelPt": "Winchester ‘73 (.44-40)",
+      "grupoPt": "RIFLES · RIFLES COM AÇÃO POR ALAVANDA E FERROLHO",
+      "status": "match",
+      "categoriaFg": "weapons",
+      "idFg": "winchestera734440",
+      "nomeFg": "Winchester ‘73 (.44-40)",
+      "grupoFg": "Modern Rifle",
+      "reference": "reference.weapons.winchestera734440@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "expressão de dano de jogo",
+        "faixas de alcance de jogo",
+        "cadência de jogo",
+        "penetração de armadura de jogo",
+        "capacidade de munição de jogo"
+      ],
+      "divergencias": [],
+      "classeFg": "weapon",
+      "listaFichaNativa": "weaponlist"
+    },
+    {
+      "idPt": "rifles-rifles-de-assalto-a-k-4-7-7-62mm",
+      "labelPt": "A K 4 7 (7.62mm)",
+      "grupoPt": "RIFLES · RIFLES DE ASSALTO",
+      "status": "match",
+      "categoriaFg": "weapons",
+      "idFg": "ak47762mm",
+      "nomeFg": "AK47 (7.62mm)",
+      "grupoFg": "Modern Assault Rifle",
+      "reference": "reference.weapons.ak47762mm@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "expressão de dano de jogo",
+        "faixas de alcance de jogo",
+        "cadência de jogo",
+        "penetração de armadura de jogo",
+        "capacidade de munição de jogo"
+      ],
+      "divergencias": [],
+      "classeFg": "weapon",
+      "listaFichaNativa": "weaponlist"
+    },
+    {
+      "idPt": "rifles-rifles-de-assalto-m-1-6-5-56mm",
+      "labelPt": "M - 1 6 (5.56mm)",
+      "grupoPt": "RIFLES · RIFLES DE ASSALTO",
+      "status": "incerto",
+      "categoriaFg": "weapons",
+      "idFg": "m16556mm",
+      "nomeFg": "M-16 (5.56mm)",
+      "grupoFg": "Modern Assault Rifle",
+      "reference": "reference.weapons.m16556mm@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "expressão de dano de jogo",
+        "faixas de alcance de jogo",
+        "cadência de jogo",
+        "penetração de armadura de jogo"
+      ],
+      "divergencias": [
+        {
+          "campo": "munição de jogo",
+          "motivo": "PT oferece variantes; FG distingue registros e não deve reduzir a primeira",
+          "ptNormalizado": [
+            "20",
+            "30"
+          ],
+          "fgNormalizado": "30"
+        }
+      ],
+      "observacoes": [
+        "M-16 e M-16A2 são registros próprios; escolher variante conforme ficha e confirmação."
+      ],
+      "alternativaNaoEquivalenteAutomaticamente": {
+        "categoriaFg": "weapons",
+        "idFg": "m16a2556mm",
+        "nomeFg": "M-16A2 (5.56mm)",
+        "reference": "reference.weapons.m16a2556mm@SWADE Player Guide"
+      },
+      "classeFg": "weapon",
+      "listaFichaNativa": "weaponlist"
+    },
+    {
+      "idPt": "rifles-rifles-de-assalto-steyr-aug-5-56mm",
+      "labelPt": "Steyr AUG (5.56mm)",
+      "grupoPt": "RIFLES · RIFLES DE ASSALTO",
+      "status": "match",
+      "categoriaFg": "weapons",
+      "idFg": "steyraug556mm",
+      "nomeFg": "Steyr AUG (5.56mm)",
+      "grupoFg": "Modern Assault Rifle",
+      "reference": "reference.weapons.steyraug556mm@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "expressão de dano de jogo",
+        "faixas de alcance de jogo",
+        "cadência de jogo",
+        "penetração de armadura de jogo",
+        "capacidade de munição de jogo"
+      ],
+      "divergencias": [],
+      "classeFg": "weapon",
+      "listaFichaNativa": "weaponlist"
+    },
+    {
+      "idPt": "metralhadoras-browning-bar-30-06",
+      "labelPt": "Browning (BAR) (.30-06)",
+      "grupoPt": "METRALHADORAS",
+      "status": "match",
+      "categoriaFg": "weapons",
+      "idFg": "browningautomaticriflebar",
+      "nomeFg": "Browning Automatic Rifle (BAR) (.30-06)",
+      "grupoFg": "Modern MG",
+      "reference": "reference.weapons.browningautomaticriflebar@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "expressão de dano de jogo",
+        "faixas de alcance de jogo",
+        "cadência de jogo",
+        "penetração de armadura de jogo",
+        "capacidade de munição de jogo"
+      ],
+      "divergencias": [],
+      "classeFg": "weapon",
+      "listaFichaNativa": "weaponlist"
+    },
+    {
+      "idPt": "metralhadoras-gatling-45",
+      "labelPt": "Gatling (.45)",
+      "grupoPt": "METRALHADORAS",
+      "status": "match",
+      "categoriaFg": "weapons",
+      "idFg": "gatling45",
+      "nomeFg": "Gatling (.45)",
+      "grupoFg": "Modern MG",
+      "reference": "reference.weapons.gatling45@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "expressão de dano de jogo",
+        "faixas de alcance de jogo",
+        "cadência de jogo",
+        "penetração de armadura de jogo",
+        "capacidade de munição de jogo"
+      ],
+      "divergencias": [],
+      "classeFg": "weapon",
+      "listaFichaNativa": "weaponlist"
+    },
+    {
+      "idPt": "metralhadoras-minigun-7-62mm",
+      "labelPt": "Minigun (7.62mm)",
+      "grupoPt": "METRALHADORAS",
+      "status": "incerto",
+      "categoriaFg": "weapons",
+      "idFg": "minigun762mm",
+      "nomeFg": "Minigun (7.62mm)",
+      "grupoFg": "Modern MG",
+      "reference": "reference.weapons.minigun762mm@SWADE Player Guide",
+      "criteriosConferidos": [
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "expressão de dano de jogo",
+        "faixas de alcance de jogo",
+        "cadência de jogo",
+        "penetração de armadura de jogo",
+        "capacidade de munição de jogo"
+      ],
+      "divergencias": [
+        {
+          "campo": "preço do jogo",
+          "motivo": "divergente ou ausência no registro correspondente",
+          "ptNormalizado": "100000",
+          "fgNormalizado": "4000"
+        }
+      ],
+      "classeFg": "weapon",
+      "listaFichaNativa": "weaponlist"
+    },
+    {
+      "idPt": "metralhadoras-mg42-7-92mm",
+      "labelPt": "MG42 (7.92mm)",
+      "grupoPt": "METRALHADORAS",
+      "status": "match",
+      "categoriaFg": "weapons",
+      "idFg": "mg42792mm",
+      "nomeFg": "MG42 (7.92mm)",
+      "grupoFg": "Modern MG",
+      "reference": "reference.weapons.mg42792mm@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "expressão de dano de jogo",
+        "faixas de alcance de jogo",
+        "cadência de jogo",
+        "penetração de armadura de jogo",
+        "capacidade de munição de jogo"
+      ],
+      "divergencias": [],
+      "classeFg": "weapon",
+      "listaFichaNativa": "weaponlist"
+    },
+    {
+      "idPt": "metralhadoras-m2-browning-50",
+      "labelPt": "M2 Browning (.50)",
+      "grupoPt": "METRALHADORAS",
+      "status": "incerto",
+      "categoriaFg": "weapons",
+      "idFg": "m2browning50cal",
+      "nomeFg": "M2 Browning (.50 Cal)",
+      "grupoFg": "Modern MG",
+      "reference": "reference.weapons.m2browning50cal@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "Força mínima (dado de jogo)",
+        "faixas de alcance de jogo",
+        "cadência de jogo",
+        "penetração de armadura de jogo",
+        "capacidade de munição de jogo"
+      ],
+      "divergencias": [
+        {
+          "campo": "peso de jogo (PT × 2 → FG em lb)",
+          "motivo": "divergente ou ausência no registro correspondente",
+          "ptNormalizado": "85.0",
+          "fgNormalizado": "84"
+        },
+        {
+          "campo": "expressão de dano de jogo",
+          "motivo": "divergente ou ausência no registro correspondente",
+          "ptNormalizado": "2d10",
+          "fgNormalizado": "2d10hw"
+        }
+      ],
+      "classeFg": "weapon",
+      "listaFichaNativa": "weaponlist"
+    },
+    {
+      "idPt": "metralhadoras-m60-7-62mm",
+      "labelPt": "M60 (7.62mm)",
+      "grupoPt": "METRALHADORAS",
+      "status": "match",
+      "categoriaFg": "weapons",
+      "idFg": "m60762mm",
+      "nomeFg": "M60 (7.62mm)",
+      "grupoFg": "Modern MG",
+      "reference": "reference.weapons.m60762mm@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "expressão de dano de jogo",
+        "faixas de alcance de jogo",
+        "cadência de jogo",
+        "penetração de armadura de jogo",
+        "capacidade de munição de jogo"
+      ],
+      "divergencias": [],
+      "classeFg": "weapon",
+      "listaFichaNativa": "weaponlist"
+    },
+    {
+      "idPt": "metralhadoras-saw-5-56mm",
+      "labelPt": "SAW (5.56mm)",
+      "grupoPt": "METRALHADORAS",
+      "status": "match",
+      "categoriaFg": "weapons",
+      "idFg": "saw556mm",
+      "nomeFg": "SAW (5.56mm)",
+      "grupoFg": "Modern MG",
+      "reference": "reference.weapons.saw556mm@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "expressão de dano de jogo",
+        "faixas de alcance de jogo",
+        "cadência de jogo",
+        "penetração de armadura de jogo",
+        "capacidade de munição de jogo"
+      ],
+      "divergencias": [],
+      "classeFg": "weapon",
+      "listaFichaNativa": "weaponlist"
+    },
+    {
+      "idPt": "lasers-futuristas-pistola",
+      "labelPt": "Pistola",
+      "grupoPt": "LASERS (FUTURISTAS)",
+      "status": "match",
+      "categoriaFg": "weapons",
+      "idFg": "laserpistol",
+      "nomeFg": "Laser Pistol",
+      "grupoFg": "Futuristic Laser",
+      "reference": "reference.weapons.laserpistol@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "expressão de dano de jogo",
+        "faixas de alcance de jogo",
+        "cadência de jogo",
+        "penetração de armadura de jogo",
+        "capacidade de munição de jogo"
+      ],
+      "divergencias": [],
+      "classeFg": "weapon",
+      "listaFichaNativa": "weaponlist"
+    },
+    {
+      "idPt": "lasers-futuristas-rifle",
+      "labelPt": "Rifle",
+      "grupoPt": "LASERS (FUTURISTAS)",
+      "status": "match",
+      "categoriaFg": "weapons",
+      "idFg": "laserrifle",
+      "nomeFg": "Laser Rifle",
+      "grupoFg": "Futuristic Laser",
+      "reference": "reference.weapons.laserrifle@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "expressão de dano de jogo",
+        "faixas de alcance de jogo",
+        "cadência de jogo",
+        "penetração de armadura de jogo",
+        "capacidade de munição de jogo"
+      ],
+      "divergencias": [],
+      "classeFg": "weapon",
+      "listaFichaNativa": "weaponlist"
+    },
+    {
+      "idPt": "lasers-futuristas-submetralhadora",
+      "labelPt": "Submetralhadora",
+      "grupoPt": "LASERS (FUTURISTAS)",
+      "status": "match",
+      "categoriaFg": "weapons",
+      "idFg": "lasersmg",
+      "nomeFg": "Laser SMG",
+      "grupoFg": "Futuristic Laser",
+      "reference": "reference.weapons.lasersmg@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "expressão de dano de jogo",
+        "faixas de alcance de jogo",
+        "cadência de jogo",
+        "penetração de armadura de jogo",
+        "capacidade de munição de jogo"
+      ],
+      "divergencias": [],
+      "classeFg": "weapon",
+      "listaFichaNativa": "weaponlist"
+    },
+    {
+      "idPt": "lasers-futuristas-gatling-laser",
+      "labelPt": "Gatling Laser",
+      "grupoPt": "LASERS (FUTURISTAS)",
+      "status": "match",
+      "categoriaFg": "weapons",
+      "idFg": "lasermg",
+      "nomeFg": "Laser MG",
+      "grupoFg": "Futuristic Laser",
+      "reference": "reference.weapons.lasermg@SWADE Player Guide",
+      "criteriosConferidos": [
+        "preço do jogo",
+        "peso de jogo (PT × 2 → FG em lb)",
+        "Força mínima (dado de jogo)",
+        "expressão de dano de jogo",
+        "faixas de alcance de jogo",
+        "cadência de jogo",
+        "penetração de armadura de jogo",
+        "capacidade de munição de jogo"
+      ],
+      "divergencias": [],
+      "observacoes": [
+        "Correspondência candidata é Laser MG pessoal; não confundir com Laser, Gatling veicular."
+      ],
+      "alternativaNaoEquivalenteAutomaticamente": {
+        "categoriaFg": "weapons",
+        "idFg": "lasergatling",
+        "nomeFg": "Laser, Gatling",
+        "reference": "reference.weapons.lasergatling@SWADE Player Guide"
+      },
+      "classeFg": "weapon",
+      "listaFichaNativa": "weaponlist"
+    }
+  ],
+  "navios": [
+    {
+      "idPt": "escuna",
+      "labelPt": "Escuna",
+      "status": "custom",
+      "tipo": "ship",
+      "idFg": "id-00001",
+      "nomeFg": "Escuna",
+      "reference": "vehicle.id-00001@Navios - SWADE - Catalogo v0.1",
+      "confirmacaoLocal": "match",
+      "criteriosConferidos": [
+        "CP máx.",
+        "CP atual",
+        "Ferim. máx.",
+        "Ferimentos",
+        "Desloc.",
+        "Carga",
+        "CdT máx.",
+        "Resistência e Armadura de jogo",
+        "Tripulação ideal/máxima",
+        "EM máxima (ou ausente nas duas fontes)",
+        "EM inicial gasta zero (template)",
+        "manobra Boating",
+        "Bateria de Canhão Padrão (dano e PA de jogo)"
+      ],
+      "divergencias": [],
+      "observacoes": [
+        "Registro customizado local, não nativo de SWADE Player Guide. Nome e metadados de jogo comparados.",
+        "Moral, Carta e Flanco iniciam indefinidos no módulo local; não inferir estado corrente nem importar template para sobrescrever veículo existente.",
+        "Custos, variações e automações de ação exigem regras de campanha e validação FG; campos label/field não são prova de motor nativo."
+      ],
+      "bateriaLocal": {
+        "reference": "vehicle.id-00001.weaponlist.id-00001@Navios - SWADE - Catalogo v0.1",
+        "nomeFg": "Bateria naval — Canhão padrão",
+        "confirmacaoLocal": "match",
+        "observacoes": "Ficha de arma embutida no template do navio; link.recordname vazio. Não é referência a arma independente. A CdT de jogo inicial do registro não demonstra a bateria dinâmica."
+      },
+      "legadoNaoPreferencial": {
+        "reference": "vehicle.id-00001@Navios — SWADE",
+        "motivo": "módulo anterior, um registro sem metadados completos; preferir Catálogo v0.1."
+      },
+      "classeFg": "vehicle",
+      "listaFichaNativa": "vehicles"
+    },
+    {
+      "idPt": "brig",
+      "labelPt": "Brig",
+      "status": "custom",
+      "tipo": "ship",
+      "idFg": "id-00002",
+      "nomeFg": "Brig",
+      "reference": "vehicle.id-00002@Navios - SWADE - Catalogo v0.1",
+      "confirmacaoLocal": "match",
+      "criteriosConferidos": [
+        "CP máx.",
+        "CP atual",
+        "Ferim. máx.",
+        "Ferimentos",
+        "Desloc.",
+        "Carga",
+        "CdT máx.",
+        "Resistência e Armadura de jogo",
+        "Tripulação ideal/máxima",
+        "EM máxima (ou ausente nas duas fontes)",
+        "EM inicial gasta zero (template)",
+        "manobra Boating",
+        "Bateria de Canhão Padrão (dano e PA de jogo)"
+      ],
+      "divergencias": [],
+      "observacoes": [
+        "Registro customizado local, não nativo de SWADE Player Guide. Nome e metadados de jogo comparados.",
+        "Moral, Carta e Flanco iniciam indefinidos no módulo local; não inferir estado corrente nem importar template para sobrescrever veículo existente.",
+        "Custos, variações e automações de ação exigem regras de campanha e validação FG; campos label/field não são prova de motor nativo."
+      ],
+      "bateriaLocal": {
+        "reference": "vehicle.id-00002.weaponlist.id-00001@Navios - SWADE - Catalogo v0.1",
+        "nomeFg": "Bateria naval — Canhão padrão",
+        "confirmacaoLocal": "match",
+        "observacoes": "Ficha de arma embutida no template do navio; link.recordname vazio. Não é referência a arma independente. A CdT de jogo inicial do registro não demonstra a bateria dinâmica."
+      },
+      "classeFg": "vehicle",
+      "listaFichaNativa": "vehicles"
+    },
+    {
+      "idPt": "navio-pirata",
+      "labelPt": "Navio Pirata",
+      "status": "custom",
+      "tipo": "ship",
+      "idFg": "id-00003",
+      "nomeFg": "Navio Pirata",
+      "reference": "vehicle.id-00003@Navios - SWADE - Catalogo v0.1",
+      "confirmacaoLocal": "match",
+      "criteriosConferidos": [
+        "CP máx.",
+        "CP atual",
+        "Ferim. máx.",
+        "Ferimentos",
+        "Desloc.",
+        "Carga",
+        "CdT máx.",
+        "Resistência e Armadura de jogo",
+        "Tripulação ideal/máxima",
+        "EM máxima (ou ausente nas duas fontes)",
+        "EM inicial gasta zero (template)",
+        "manobra Boating",
+        "Bateria de Canhão Padrão (dano e PA de jogo)"
+      ],
+      "divergencias": [],
+      "observacoes": [
+        "Registro customizado local, não nativo de SWADE Player Guide. Nome e metadados de jogo comparados.",
+        "Moral, Carta e Flanco iniciam indefinidos no módulo local; não inferir estado corrente nem importar template para sobrescrever veículo existente.",
+        "Custos, variações e automações de ação exigem regras de campanha e validação FG; campos label/field não são prova de motor nativo."
+      ],
+      "bateriaLocal": {
+        "reference": "vehicle.id-00003.weaponlist.id-00001@Navios - SWADE - Catalogo v0.1",
+        "nomeFg": "Bateria naval — Canhão padrão",
+        "confirmacaoLocal": "match",
+        "observacoes": "Ficha de arma embutida no template do navio; link.recordname vazio. Não é referência a arma independente. A CdT de jogo inicial do registro não demonstra a bateria dinâmica."
+      },
+      "classeFg": "vehicle",
+      "listaFichaNativa": "vehicles"
+    },
+    {
+      "idPt": "fragata",
+      "labelPt": "Fragata",
+      "status": "custom",
+      "tipo": "ship",
+      "idFg": "id-00004",
+      "nomeFg": "Fragata",
+      "reference": "vehicle.id-00004@Navios - SWADE - Catalogo v0.1",
+      "confirmacaoLocal": "match",
+      "criteriosConferidos": [
+        "CP máx.",
+        "CP atual",
+        "Ferim. máx.",
+        "Ferimentos",
+        "Desloc.",
+        "Carga",
+        "CdT máx.",
+        "Resistência e Armadura de jogo",
+        "Tripulação ideal/máxima",
+        "EM máxima (ou ausente nas duas fontes)",
+        "EM inicial gasta zero (template)",
+        "manobra Boating",
+        "Bateria de Canhão Padrão (dano e PA de jogo)"
+      ],
+      "divergencias": [],
+      "observacoes": [
+        "Registro customizado local, não nativo de SWADE Player Guide. Nome e metadados de jogo comparados.",
+        "Moral, Carta e Flanco iniciam indefinidos no módulo local; não inferir estado corrente nem importar template para sobrescrever veículo existente.",
+        "Custos, variações e automações de ação exigem regras de campanha e validação FG; campos label/field não são prova de motor nativo."
+      ],
+      "bateriaLocal": {
+        "reference": "vehicle.id-00004.weaponlist.id-00001@Navios - SWADE - Catalogo v0.1",
+        "nomeFg": "Bateria naval — Canhão padrão",
+        "confirmacaoLocal": "match",
+        "observacoes": "Ficha de arma embutida no template do navio; link.recordname vazio. Não é referência a arma independente. A CdT de jogo inicial do registro não demonstra a bateria dinâmica."
+      },
+      "classeFg": "vehicle",
+      "listaFichaNativa": "vehicles"
+    },
+    {
+      "idPt": "galeao",
+      "labelPt": "Galeão",
+      "status": "custom",
+      "tipo": "ship",
+      "idFg": "id-00005",
+      "nomeFg": "Galeão",
+      "reference": "vehicle.id-00005@Navios - SWADE - Catalogo v0.1",
+      "confirmacaoLocal": "match",
+      "criteriosConferidos": [
+        "CP máx.",
+        "CP atual",
+        "Ferim. máx.",
+        "Ferimentos",
+        "Desloc.",
+        "Carga",
+        "CdT máx.",
+        "Resistência e Armadura de jogo",
+        "Tripulação ideal/máxima",
+        "EM máxima (ou ausente nas duas fontes)",
+        "EM inicial gasta zero (template)",
+        "manobra Boating",
+        "Bateria de Canhão Padrão (dano e PA de jogo)"
+      ],
+      "divergencias": [],
+      "observacoes": [
+        "Registro customizado local, não nativo de SWADE Player Guide. Nome e metadados de jogo comparados.",
+        "Moral, Carta e Flanco iniciam indefinidos no módulo local; não inferir estado corrente nem importar template para sobrescrever veículo existente.",
+        "Custos, variações e automações de ação exigem regras de campanha e validação FG; campos label/field não são prova de motor nativo."
+      ],
+      "bateriaLocal": {
+        "reference": "vehicle.id-00005.weaponlist.id-00001@Navios - SWADE - Catalogo v0.1",
+        "nomeFg": "Bateria naval — Canhão padrão",
+        "confirmacaoLocal": "match",
+        "observacoes": "Ficha de arma embutida no template do navio; link.recordname vazio. Não é referência a arma independente. A CdT de jogo inicial do registro não demonstra a bateria dinâmica."
+      },
+      "alternativaNativaNaoEquivalente": {
+        "idFg": "galleon",
+        "nomeFg": "Galleon",
+        "reference": "reference.vehicles.galleon@SWADE Player Guide",
+        "motivo": "nome aproximado, Resistência/Armadura, manobra e configuração da tripulação diferem; não substituir navio de campanha."
+      },
+      "classeFg": "vehicle",
+      "listaFichaNativa": "vehicles"
+    },
+    {
+      "idPt": "nau",
+      "labelPt": "Nau",
+      "status": "custom",
+      "tipo": "ship",
+      "idFg": "id-00006",
+      "nomeFg": "Nau",
+      "reference": "vehicle.id-00006@Navios - SWADE - Catalogo v0.1",
+      "confirmacaoLocal": "match",
+      "criteriosConferidos": [
+        "CP máx.",
+        "CP atual",
+        "Ferim. máx.",
+        "Ferimentos",
+        "Desloc.",
+        "Carga",
+        "CdT máx.",
+        "Resistência e Armadura de jogo",
+        "Tripulação ideal/máxima",
+        "EM máxima (ou ausente nas duas fontes)",
+        "EM inicial gasta zero (template)",
+        "manobra Boating",
+        "Bateria de Canhão Padrão (dano e PA de jogo)"
+      ],
+      "divergencias": [],
+      "observacoes": [
+        "Registro customizado local, não nativo de SWADE Player Guide. Nome e metadados de jogo comparados.",
+        "Moral, Carta e Flanco iniciam indefinidos no módulo local; não inferir estado corrente nem importar template para sobrescrever veículo existente.",
+        "Custos, variações e automações de ação exigem regras de campanha e validação FG; campos label/field não são prova de motor nativo."
+      ],
+      "bateriaLocal": {
+        "reference": "vehicle.id-00006.weaponlist.id-00001@Navios - SWADE - Catalogo v0.1",
+        "nomeFg": "Bateria naval — Canhão padrão",
+        "confirmacaoLocal": "match",
+        "observacoes": "Ficha de arma embutida no template do navio; link.recordname vazio. Não é referência a arma independente. A CdT de jogo inicial do registro não demonstra a bateria dinâmica."
+      },
+      "classeFg": "vehicle",
+      "listaFichaNativa": "vehicles"
+    },
+    {
+      "idPt": "ampliacao-cdt-1-2",
+      "labelPt": "Ampliação CdT 1 → 2",
+      "tipo": "upgrades",
+      "status": "custom",
+      "idFg": null,
+      "nomeFg": null,
+      "reference": null,
+      "observacoes": [
+        "Melhoria usa EM e percentuais de campanha; modification nativa não comprova equivalência. Manter definição própria e validar efeito sobre veículo."
+      ]
+    },
+    {
+      "idPt": "ampliacao-cdt-2-3",
+      "labelPt": "Ampliação CdT 2 → 3",
+      "tipo": "upgrades",
+      "status": "custom",
+      "idFg": null,
+      "nomeFg": null,
+      "reference": null,
+      "observacoes": [
+        "Melhoria usa EM e percentuais de campanha; modification nativa não comprova equivalência. Manter definição própria e validar efeito sobre veículo."
+      ]
+    },
+    {
+      "idPt": "ampliacao-cdt-3-4",
+      "labelPt": "Ampliação CdT 3 → 4",
+      "tipo": "upgrades",
+      "status": "custom",
+      "idFg": null,
+      "nomeFg": null,
+      "reference": null,
+      "observacoes": [
+        "Melhoria usa EM e percentuais de campanha; modification nativa não comprova equivalência. Manter definição própria e validar efeito sobre veículo."
+      ]
+    },
+    {
+      "idPt": "ampliacao-cdt-4-5",
+      "labelPt": "Ampliação CdT 4 → 5",
+      "tipo": "upgrades",
+      "status": "custom",
+      "idFg": null,
+      "nomeFg": null,
+      "reference": null,
+      "observacoes": [
+        "Melhoria usa EM e percentuais de campanha; modification nativa não comprova equivalência. Manter definição própria e validar efeito sobre veículo."
+      ]
+    },
+    {
+      "idPt": "recarga-aprimorada",
+      "labelPt": "Recarga Aprimorada",
+      "tipo": "upgrades",
+      "status": "custom",
+      "idFg": null,
+      "nomeFg": null,
+      "reference": null,
+      "observacoes": [
+        "Melhoria usa EM e percentuais de campanha; modification nativa não comprova equivalência. Manter definição própria e validar efeito sobre veículo."
+      ]
+    },
+    {
+      "idPt": "canhoes-frontais",
+      "labelPt": "Canhões Frontais",
+      "tipo": "upgrades",
+      "status": "custom",
+      "idFg": null,
+      "nomeFg": null,
+      "reference": null,
+      "observacoes": [
+        "Melhoria usa EM e percentuais de campanha; modification nativa não comprova equivalência. Manter definição própria e validar efeito sobre veículo."
+      ]
+    },
+    {
+      "idPt": "canhoes-traseiros",
+      "labelPt": "Canhões Traseiros",
+      "tipo": "upgrades",
+      "status": "custom",
+      "idFg": null,
+      "nomeFg": null,
+      "reference": null,
+      "observacoes": [
+        "Melhoria usa EM e percentuais de campanha; modification nativa não comprova equivalência. Manter definição própria e validar efeito sobre veículo."
+      ]
+    },
+    {
+      "idPt": "morteiro",
+      "labelPt": "Morteiro",
+      "tipo": "upgrades",
+      "status": "custom",
+      "idFg": null,
+      "nomeFg": null,
+      "reference": null,
+      "observacoes": [
+        "Melhoria usa EM e percentuais de campanha; modification nativa não comprova equivalência. Manter definição própria e validar efeito sobre veículo."
+      ]
+    },
+    {
+      "idPt": "bateria-de-morteiros",
+      "labelPt": "Bateria de Morteiros",
+      "tipo": "upgrades",
+      "status": "custom",
+      "idFg": null,
+      "nomeFg": null,
+      "reference": null,
+      "observacoes": [
+        "Melhoria usa EM e percentuais de campanha; modification nativa não comprova equivalência. Manter definição própria e validar efeito sobre veículo."
+      ]
+    },
+    {
+      "idPt": "casco-reforcado",
+      "labelPt": "Casco Reforçado",
+      "tipo": "upgrades",
+      "status": "custom",
+      "idFg": null,
+      "nomeFg": null,
+      "reference": null,
+      "observacoes": [
+        "Melhoria usa EM e percentuais de campanha; modification nativa não comprova equivalência. Manter definição própria e validar efeito sobre veículo."
+      ]
+    },
+    {
+      "idPt": "blindagem-adicional",
+      "labelPt": "Blindagem Adicional",
+      "tipo": "upgrades",
+      "status": "custom",
+      "idFg": null,
+      "nomeFg": null,
+      "reference": null,
+      "observacoes": [
+        "Melhoria usa EM e percentuais de campanha; modification nativa não comprova equivalência. Manter definição própria e validar efeito sobre veículo."
+      ]
+    },
+    {
+      "idPt": "estrutura-reforcada",
+      "labelPt": "Estrutura Reforçada",
+      "tipo": "upgrades",
+      "status": "custom",
+      "idFg": null,
+      "nomeFg": null,
+      "reference": null,
+      "observacoes": [
+        "Melhoria usa EM e percentuais de campanha; modification nativa não comprova equivalência. Manter definição própria e validar efeito sobre veículo."
+      ]
+    },
+    {
+      "idPt": "velas-aprimoradas",
+      "labelPt": "Velas Aprimoradas",
+      "tipo": "upgrades",
+      "status": "custom",
+      "idFg": null,
+      "nomeFg": null,
+      "reference": null,
+      "observacoes": [
+        "Melhoria usa EM e percentuais de campanha; modification nativa não comprova equivalência. Manter definição própria e validar efeito sobre veículo."
+      ]
+    },
+    {
+      "idPt": "navegacao-aprimorada",
+      "labelPt": "Navegação Aprimorada",
+      "tipo": "upgrades",
+      "status": "custom",
+      "idFg": null,
+      "nomeFg": null,
+      "reference": null,
+      "observacoes": [
+        "Melhoria usa EM e percentuais de campanha; modification nativa não comprova equivalência. Manter definição própria e validar efeito sobre veículo."
+      ]
+    },
+    {
+      "idPt": "alojamentos-ampliados",
+      "labelPt": "Alojamentos Ampliados",
+      "tipo": "upgrades",
+      "status": "custom",
+      "idFg": null,
+      "nomeFg": null,
+      "reference": null,
+      "observacoes": [
+        "Melhoria usa EM e percentuais de campanha; modification nativa não comprova equivalência. Manter definição própria e validar efeito sobre veículo."
+      ]
+    },
+    {
+      "idPt": "instalacoes-de-suporte",
+      "labelPt": "Instalações de Suporte",
+      "tipo": "upgrades",
+      "status": "custom",
+      "idFg": null,
+      "nomeFg": null,
+      "reference": null,
+      "observacoes": [
+        "Melhoria usa EM e percentuais de campanha; modification nativa não comprova equivalência. Manter definição própria e validar efeito sobre veículo."
+      ]
+    },
+    {
+      "idPt": "equipamentos-de-abordagem",
+      "labelPt": "Equipamentos de Abordagem",
+      "tipo": "upgrades",
+      "status": "custom",
+      "idFg": null,
+      "nomeFg": null,
+      "reference": null,
+      "observacoes": [
+        "Melhoria usa EM e percentuais de campanha; modification nativa não comprova equivalência. Manter definição própria e validar efeito sobre veículo."
+      ]
+    },
+    {
+      "idPt": "arsenal-de-bordo",
+      "labelPt": "Arsenal de Bordo",
+      "tipo": "upgrades",
+      "status": "custom",
+      "idFg": null,
+      "nomeFg": null,
+      "reference": null,
+      "observacoes": [
+        "Melhoria usa EM e percentuais de campanha; modification nativa não comprova equivalência. Manter definição própria e validar efeito sobre veículo."
+      ]
+    },
+    {
+      "idPt": "protecoes-de-combate",
+      "labelPt": "Proteções de Combate",
+      "tipo": "upgrades",
+      "status": "custom",
+      "idFg": null,
+      "nomeFg": null,
+      "reference": null,
+      "observacoes": [
+        "Melhoria usa EM e percentuais de campanha; modification nativa não comprova equivalência. Manter definição própria e validar efeito sobre veículo."
+      ]
+    },
+    {
+      "idPt": "porao-ampliado",
+      "labelPt": "Porão Ampliado",
+      "tipo": "upgrades",
+      "status": "custom",
+      "idFg": null,
+      "nomeFg": null,
+      "reference": null,
+      "observacoes": [
+        "Melhoria usa EM e percentuais de campanha; modification nativa não comprova equivalência. Manter definição própria e validar efeito sobre veículo."
+      ]
+    },
+    {
+      "idPt": "compartimento-especial",
+      "labelPt": "Compartimento Especial",
+      "tipo": "upgrades",
+      "status": "custom",
+      "idFg": null,
+      "nomeFg": null,
+      "reference": null,
+      "observacoes": [
+        "Melhoria usa EM e percentuais de campanha; modification nativa não comprova equivalência. Manter definição própria e validar efeito sobre veículo."
+      ]
+    },
+    {
+      "idPt": "canhoes-pequenos",
+      "labelPt": "Canhões Pequenos",
+      "tipo": "cannons",
+      "status": "custom",
+      "idFg": null,
+      "nomeFg": null,
+      "reference": null,
+      "observacoes": [
+        "Categoria e modificador naval da campanha, não tipo de munição/default do armamento nativo. Não atribuir registro de armamento por semelhança de nome."
+      ]
+    },
+    {
+      "idPt": "canhoes-padrao",
+      "labelPt": "Canhões Padrão",
+      "tipo": "cannons",
+      "status": "custom",
+      "idFg": null,
+      "nomeFg": null,
+      "reference": null,
+      "observacoes": [
+        "Existem 6 baterias locais embutidas, todas com dano e PA de jogo correspondentes se confirmacaoLocal=match; não existe ID independente para equipar globalmente. Alterações de CdT, recarga e custos continuam nas regras próprias."
+      ],
+      "ocorrenciasFgCustom": [
+        {
+          "reference": "vehicle.id-00001.weaponlist.id-00001@Navios - SWADE - Catalogo v0.1",
+          "nomeFg": "Bateria naval — Canhão padrão",
+          "confirmacaoLocal": "match",
+          "observacoes": "Ficha de arma embutida no template do navio; link.recordname vazio. Não é referência a arma independente. A CdT de jogo inicial do registro não demonstra a bateria dinâmica."
+        },
+        {
+          "reference": "vehicle.id-00002.weaponlist.id-00001@Navios - SWADE - Catalogo v0.1",
+          "nomeFg": "Bateria naval — Canhão padrão",
+          "confirmacaoLocal": "match",
+          "observacoes": "Ficha de arma embutida no template do navio; link.recordname vazio. Não é referência a arma independente. A CdT de jogo inicial do registro não demonstra a bateria dinâmica."
+        },
+        {
+          "reference": "vehicle.id-00003.weaponlist.id-00001@Navios - SWADE - Catalogo v0.1",
+          "nomeFg": "Bateria naval — Canhão padrão",
+          "confirmacaoLocal": "match",
+          "observacoes": "Ficha de arma embutida no template do navio; link.recordname vazio. Não é referência a arma independente. A CdT de jogo inicial do registro não demonstra a bateria dinâmica."
+        },
+        {
+          "reference": "vehicle.id-00004.weaponlist.id-00001@Navios - SWADE - Catalogo v0.1",
+          "nomeFg": "Bateria naval — Canhão padrão",
+          "confirmacaoLocal": "match",
+          "observacoes": "Ficha de arma embutida no template do navio; link.recordname vazio. Não é referência a arma independente. A CdT de jogo inicial do registro não demonstra a bateria dinâmica."
+        },
+        {
+          "reference": "vehicle.id-00005.weaponlist.id-00001@Navios - SWADE - Catalogo v0.1",
+          "nomeFg": "Bateria naval — Canhão padrão",
+          "confirmacaoLocal": "match",
+          "observacoes": "Ficha de arma embutida no template do navio; link.recordname vazio. Não é referência a arma independente. A CdT de jogo inicial do registro não demonstra a bateria dinâmica."
+        },
+        {
+          "reference": "vehicle.id-00006.weaponlist.id-00001@Navios - SWADE - Catalogo v0.1",
+          "nomeFg": "Bateria naval — Canhão padrão",
+          "confirmacaoLocal": "match",
+          "observacoes": "Ficha de arma embutida no template do navio; link.recordname vazio. Não é referência a arma independente. A CdT de jogo inicial do registro não demonstra a bateria dinâmica."
+        }
+      ],
+      "confirmacaoLocal": "match"
+    },
+    {
+      "idPt": "canhoes-de-elite",
+      "labelPt": "Canhões de Elite",
+      "tipo": "cannons",
+      "status": "custom",
+      "idFg": null,
+      "nomeFg": null,
+      "reference": null,
+      "observacoes": [
+        "Categoria e modificador naval da campanha, não tipo de munição/default do armamento nativo. Não atribuir registro de armamento por semelhança de nome."
+      ]
+    },
+    {
+      "idPt": "timoneiro",
+      "labelPt": "Timoneiro",
+      "tipo": "specialists",
+      "status": "custom",
+      "idFg": null,
+      "nomeFg": null,
+      "reference": null,
+      "observacoes": [
+        "Especialidade da tripulação da campanha; não confundir NPC de ficha com posto ocupado."
+      ]
+    },
+    {
+      "idPt": "navegador",
+      "labelPt": "Navegador",
+      "tipo": "specialists",
+      "status": "custom",
+      "idFg": null,
+      "nomeFg": null,
+      "reference": null,
+      "observacoes": [
+        "Especialidade da tripulação da campanha; não confundir NPC de ficha com posto ocupado."
+      ]
+    },
+    {
+      "idPt": "mestre-artilheiro",
+      "labelPt": "Mestre Artilheiro",
+      "tipo": "specialists",
+      "status": "custom",
+      "idFg": null,
+      "nomeFg": null,
+      "reference": null,
+      "observacoes": [
+        "Especialidade da tripulação da campanha; não confundir NPC de ficha com posto ocupado."
+      ]
+    },
+    {
+      "idPt": "cozinheiro",
+      "labelPt": "Cozinheiro",
+      "tipo": "specialists",
+      "status": "custom",
+      "idFg": null,
+      "nomeFg": null,
+      "reference": null,
+      "observacoes": [
+        "Especialidade da tripulação da campanha; não confundir NPC de ficha com posto ocupado."
+      ]
+    },
+    {
+      "idPt": "capataz",
+      "labelPt": "Capataz",
+      "tipo": "specialists",
+      "status": "custom",
+      "idFg": null,
+      "nomeFg": null,
+      "reference": null,
+      "observacoes": [
+        "Especialidade da tripulação da campanha; não confundir NPC de ficha com posto ocupado."
+      ]
+    },
+    {
+      "idPt": "olheiro",
+      "labelPt": "Olheiro",
+      "tipo": "specialists",
+      "status": "custom",
+      "idFg": null,
+      "nomeFg": null,
+      "reference": null,
+      "observacoes": [
+        "Especialidade da tripulação da campanha; não confundir NPC de ficha com posto ocupado."
+      ]
+    },
+    {
+      "idPt": "carpinteiro-naval",
+      "labelPt": "Carpinteiro Naval",
+      "tipo": "specialists",
+      "status": "custom",
+      "idFg": null,
+      "nomeFg": null,
+      "reference": null,
+      "observacoes": [
+        "Especialidade da tripulação da campanha; não confundir NPC de ficha com posto ocupado."
+      ]
+    },
+    {
+      "idPt": "medico-de-bordo",
+      "labelPt": "Médico de Bordo",
+      "tipo": "specialists",
+      "status": "custom",
+      "idFg": null,
+      "nomeFg": null,
+      "reference": null,
+      "observacoes": [
+        "Especialidade da tripulação da campanha; não confundir NPC de ficha com posto ocupado."
+      ]
+    },
+    {
+      "idPt": "contramestre",
+      "labelPt": "Contramestre",
+      "tipo": "specialists",
+      "status": "custom",
+      "idFg": null,
+      "nomeFg": null,
+      "reference": null,
+      "observacoes": [
+        "Especialidade da tripulação da campanha; não confundir NPC de ficha com posto ocupado."
+      ]
+    },
+    {
+      "idPt": "intendente",
+      "labelPt": "Intendente",
+      "tipo": "specialists",
+      "status": "custom",
+      "idFg": null,
+      "nomeFg": null,
+      "reference": null,
+      "observacoes": [
+        "Especialidade da tripulação da campanha; não confundir NPC de ficha com posto ocupado."
+      ]
+    },
+    {
+      "idPt": "veterano-de-guerra",
+      "labelPt": "Veterano de Guerra",
+      "tipo": "specialists",
+      "status": "custom",
+      "idFg": null,
+      "nomeFg": null,
+      "reference": null,
+      "observacoes": [
+        "Especialidade da tripulação da campanha; não confundir NPC de ficha com posto ocupado."
+      ]
+    },
+    {
+      "idPt": "mestre-dos-marinheiros",
+      "labelPt": "Mestre dos Marinheiros",
+      "tipo": "specialists",
+      "status": "custom",
+      "idFg": null,
+      "nomeFg": null,
+      "reference": null,
+      "observacoes": [
+        "Especialidade da tripulação da campanha; não confundir NPC de ficha com posto ocupado."
+      ]
+    },
+    {
+      "idPt": "mestre-de-abordagem",
+      "labelPt": "Mestre de Abordagem",
+      "tipo": "specialists",
+      "status": "custom",
+      "idFg": null,
+      "nomeFg": null,
+      "reference": null,
+      "observacoes": [
+        "Especialidade da tripulação da campanha; não confundir NPC de ficha com posto ocupado."
+      ]
+    },
+    {
+      "idPt": "emergencia",
+      "labelPt": "Emergência",
+      "tipo": "repairs",
+      "status": "custom",
+      "idFg": null,
+      "nomeFg": null,
+      "reference": null,
+      "observacoes": [
+        "Procedimento/condição de reparo da campanha, não item ou modificação nativa."
+      ]
+    },
+    {
+      "idPt": "porto",
+      "labelPt": "Porto",
+      "tipo": "repairs",
+      "status": "custom",
+      "idFg": null,
+      "nomeFg": null,
+      "reference": null,
+      "observacoes": [
+        "Procedimento/condição de reparo da campanha, não item ou modificação nativa."
+      ]
+    },
+    {
+      "idPt": "alto-mar",
+      "labelPt": "Alto-mar",
+      "tipo": "repairs",
+      "status": "custom",
+      "idFg": null,
+      "nomeFg": null,
+      "reference": null,
+      "observacoes": [
+        "Procedimento/condição de reparo da campanha, não item ou modificação nativa."
+      ]
+    }
+  ],
+  "limitesGearFields": [
+    "personagem/ficha-fg.js gearFields gera linhas de invlist para qualquer item que não satisfaça exatamente category == Armas (jogo) e DANO. Armaduras, escudos, rede/teste e equipamentos de defesa sem expressão de dano ficam genéricos. Não cria shortcut de registro oficial para equipamento; outros domínios usam link().",
+    "Converte nome PT, count, weight e custo; usa parseFloat PT sem corrigir explicitamente a unidade nativa em lb. Ausência vira zero. Não preservar peso incorreto na migração.",
+    "Armas com dano viram weaponlist em uso (carried=2), independente do estado escolhido pelo usuário; traittype é inferido pela string da categoria/nome; isEquipment é marcado. Reusar record nativo e selecionar modo explicitamente, não marcar tudo equipado.",
+    "gearFields transmite dano, PA, alcance, CdT e shots (parseInt; perde alternativas), Força mínima e uma nota resumida. Não preserva ammo/max, estrutura de subattacks, bônus/efeitos, rolltype, traittype especial ou outros metadados nativos. A expressão de dano por faixas não é uma única rolagem.",
+    "O pareamento inventory/<id> já estabiliza sincronização; a migração deve preservar essa chave, não duplicar IDs entre listas. Ensaiar dois dispositivos, ACK/perfil e quantidades/estado/munição existentes antes de qualquer escrita em ficha real.",
+    "Os registros de veículos nativos têm campos de veículo, melhorias e armas vinculadas; os seis locais usam label/field para recursos de campanha, mas sua existência não prova automatização. A associação de jogador/navio e os postos não podem ser inferidos por nome do veículo.",
+    "Mesmo que o nome/ID seja match, não converter automaticamente arquivos ou fichas. Verificar disponibilidade do módulo, classe/windowreference e comportamento de drag/drop nativo numa campanha sintética, usar link/referência em vez de duplicar conteúdo protegido e preservar fallback local até ACK."
+  ],
+  "passosPropostos": [
+    "1. Mapear apenas os match com chave estável PT → caminho de referência nativo; iniciar em modo leitura, sem atualizar banco ou ficha.",
+    "2. Ensaiar drag/drop nativo (ou caminho ItemManager.handleItem com identidade/ACK sob controle do host) para um item comum, escudo, armadura, arma com modo de ataque adicional, ação sem dano, variantes de munição e um veículo. Comparar classes, listas, hooks, estado e efeitos reais; o relatório não implementa chamadas.",
+    "3. Separar estrutura de inventário físico de ações equipadas. Preservar itens/recursos atuais, links (origem da regra), contagem, escolhas do personagem e estado de equipamento; validar ACK/round-trip/concorrência.",
+    "4. Manter incerto em fallback com explicação; resolver divergências por revisão humana da edição e edição/versão dos módulos, sem adivinhar.",
+    "5. Usar os seis templates custom do catálogo naval como identidade candidato, não a Galleon nativa. Definir vínculo com veículo da campanha e validar regras navais antes de expor botões; não presumir CP/moral/avarias ou funções automatizadas."
+  ],
+  "possibilidadesNativasComEvidenciaLocal": [
+    {
+      "fonte": "SavageWorlds.pak/scripts/data_library_sw.lua, getItemRecordDisplayClass e aDataMap de item (linhas 37–51, 325–336)",
+      "observado": "O ruleset inclui reference.items, reference.armor, reference.weapons no mesmo índice de itens; escolhe classe item, weapon ou armor por gerenciadores nativos. A janela de modification tem classe modification (registry 448–459)."
+    },
+    {
+      "fonte": "SavageWorlds.pak/scripts/manager_weapon.lua isWeapon (155) e scripts/manager_armor.lua isArmor (168)",
+      "observado": "Os caminhos reference.weapons e reference.armor são reconhecidos pelos gerenciadores respectivos. As classes de registro não precisam ser inferidas do nome PT."
+    },
+    {
+      "fonte": "SavageWorlds.pak/scripts/manager_item2.lua (19–34, 50–55, 57–69, 93–108, 147–152)",
+      "observado": "Registra item→invlist, armor→armorlist, weapon→weaponlist, vehicle→vehicles. ItemManager2 escolhe a lista alvo e copia nó fonte para temporário, preservando classe e identificação. ItemManager.handleItem é chamado por transferência nativa da Party Sheet; este é um caminho candidato a ensaio, não API da ponte já comprovada. O hook ItemManager2.onItemAdded normaliza dados de dano, penalidades de Força mínima e importa subataques para arma; vehicle recebe link local, itens iniciam carried=1. Ao migrar, encaixar no fluxo nativo com validação, em vez de replicar dados ou chamar DB.copyNode isoladamente."
+    },
+    {
+      "fonte": "SavageWorlds.pak/scripts/manager_item2.lua getItemEffects (289–292), getModificationEffects (314–316)",
+      "observado": "O gerenciador lê campos que podem representar efeitos de itens/modificações e condiciona efeitos do equipamento ao estado carried=2. Resumo de texto ou link sozinho não comprova que os efeitos nativos funcionam."
+    },
+    {
+      "fonte": "SavageWorlds.pak/scripts/manager_vehicle.lua getActor (338–345)",
+      "observado": "O mecanismo de veículo aceita referências tanto do módulo quanto da campanha/ficha do jogador, com classe vehicle; vínculo de condutor exige nós apropriados, não mera semelhança de nome."
+    }
+  ]
+}
