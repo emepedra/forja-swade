@@ -1,0 +1,1994 @@
+{
+  "version": "SWADE 5.20.5 / FGU 5.1.20 — 31/12/2026",
+  "notes": "Mapa de referência validado por IDs e nomes no módulo local SWADE Player Guide. Não prova automação de efeitos. Sem descrições licenciadas. Ferir é proposta ainda não aplicada no código.",
+  "groups": {
+    "skills": {
+      "Atirar": {
+        "pt": "Atirar",
+        "fgName": "Shooting",
+        "fgId": "shooting",
+        "fgRecord": "reference.skills.shooting@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "Atletismo": {
+        "pt": "Atletismo",
+        "fgName": "Athletics",
+        "fgId": "athletics",
+        "fgRecord": "reference.skills.athletics@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "Cavalgar": {
+        "pt": "Cavalgar",
+        "fgName": "Riding",
+        "fgId": "riding",
+        "fgRecord": "reference.skills.riding@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "Ciência": {
+        "pt": "Ciência",
+        "fgName": "Science",
+        "fgId": "science",
+        "fgRecord": "reference.skills.science@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "Ciência Estranha": {
+        "pt": "Ciência Estranha",
+        "fgName": "Weird Science",
+        "fgId": "weirdscience",
+        "fgRecord": "reference.skills.weirdscience@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "Conhecimento Acadêmico": {
+        "pt": "Conhecimento Acadêmico",
+        "fgName": "Academics",
+        "fgId": "academics",
+        "fgRecord": "reference.skills.academics@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "Conhecimento Batalha": {
+        "pt": "Conhecimento Batalha",
+        "fgName": "Battle",
+        "fgId": "battle",
+        "fgRecord": "reference.skills.battle@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "Conhecimento Geral": {
+        "pt": "Conhecimento Geral",
+        "fgName": "Common Knowledge",
+        "fgId": "commonknowledge",
+        "fgRecord": "reference.skills.commonknowledge@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "Conjurar": {
+        "pt": "Conjurar",
+        "fgName": "Spellcasting",
+        "fgId": "spellcasting",
+        "fgRecord": "reference.skills.spellcasting@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "Consertar": {
+        "pt": "Consertar",
+        "fgName": "Repair",
+        "fgId": "repair",
+        "fgRecord": "reference.skills.repair@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "Curar": {
+        "pt": "Curar",
+        "fgName": "Healing",
+        "fgId": "healing",
+        "fgRecord": "reference.skills.healing@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "Dirigir": {
+        "pt": "Dirigir",
+        "fgName": "Driving",
+        "fgId": "driving",
+        "fgRecord": "reference.skills.driving@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "Eletrônica": {
+        "pt": "Eletrônica",
+        "fgName": "Electronics",
+        "fgId": "electronics",
+        "fgRecord": "reference.skills.electronics@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "Fé": {
+        "pt": "Fé",
+        "fgName": "Faith",
+        "fgId": "faith",
+        "fgRecord": "reference.skills.faith@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "Foco": {
+        "pt": "Foco",
+        "fgName": "Focus",
+        "fgId": "focus",
+        "fgRecord": "reference.skills.focus@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "Furtividade": {
+        "pt": "Furtividade",
+        "fgName": "Stealth",
+        "fgId": "stealth",
+        "fgRecord": "reference.skills.stealth@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "Hackear": {
+        "pt": "Hackear",
+        "fgName": "Hacking",
+        "fgId": "hacking",
+        "fgRecord": "reference.skills.hacking@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "Idiomas": {
+        "pt": "Idiomas",
+        "fgName": "Language",
+        "fgId": "language",
+        "fgRecord": "reference.skills.language@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "Intimidar": {
+        "pt": "Intimidar",
+        "fgName": "Intimidation",
+        "fgId": "intimidation",
+        "fgRecord": "reference.skills.intimidation@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "Jogar": {
+        "pt": "Jogar",
+        "fgName": "Gambling",
+        "fgId": "gambling",
+        "fgRecord": "reference.skills.gambling@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "Ladinagem": {
+        "pt": "Ladinagem",
+        "fgName": "Thievery",
+        "fgId": "thievery",
+        "fgRecord": "reference.skills.thievery@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "Lutar": {
+        "pt": "Lutar",
+        "fgName": "Fighting",
+        "fgId": "fighting",
+        "fgRecord": "reference.skills.fighting@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "Navegar": {
+        "pt": "Navegar",
+        "fgName": "Boating",
+        "fgId": "boating",
+        "fgRecord": "reference.skills.boating@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "Ocultismo": {
+        "pt": "Ocultismo",
+        "fgName": "Occult",
+        "fgId": "occult",
+        "fgRecord": "reference.skills.occult@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "Perceber": {
+        "pt": "Perceber",
+        "fgName": "Notice",
+        "fgId": "notice",
+        "fgRecord": "reference.skills.notice@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "Performance": {
+        "pt": "Performance",
+        "fgName": "Performance",
+        "fgId": "performance",
+        "fgRecord": "reference.skills.performance@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "Persuadir": {
+        "pt": "Persuadir",
+        "fgName": "Persuasion",
+        "fgId": "persuasion",
+        "fgRecord": "reference.skills.persuasion@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "Pesquisar": {
+        "pt": "Pesquisar",
+        "fgName": "Research",
+        "fgId": "research",
+        "fgRecord": "reference.skills.research@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "Pilotar": {
+        "pt": "Pilotar",
+        "fgName": "Piloting",
+        "fgId": "piloting",
+        "fgRecord": "reference.skills.piloting@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "Provocar": {
+        "pt": "Provocar",
+        "fgName": "Taunt",
+        "fgId": "taunt",
+        "fgRecord": "reference.skills.taunt@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "Psiônicos": {
+        "pt": "Psiônicos",
+        "fgName": "Psionics",
+        "fgId": "psionics",
+        "fgRecord": "reference.skills.psionics@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "Sobrevivência": {
+        "pt": "Sobrevivência",
+        "fgName": "Survival",
+        "fgId": "survival",
+        "fgRecord": "reference.skills.survival@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      }
+    },
+    "edges": {
+      "ambidestro": {
+        "pt": "Ambidestro",
+        "fgName": "Ambidextrous",
+        "fgId": "ambidextrous",
+        "fgRecord": "reference.edges.ambidextrous@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "antecedente-arcano": {
+        "pt": "Antecedente Arcano",
+        "status": "resolvido_dinamicamente",
+        "options": {
+          "miracles": "reference.edges.arcanebackgroundmiracles@SWADE Player Guide",
+          "gifted": "reference.edges.arcanebackgroundgifted@SWADE Player Guide",
+          "weirdscience": "reference.edges.arcanebackgroundweirdscience@SWADE Player Guide",
+          "psionics": "reference.edges.arcanebackgroundpsionics@SWADE Player Guide",
+          "magic": "reference.edges.arcanebackgroundmagic@SWADE Player Guide"
+        }
+      },
+      "aristocrata": {
+        "pt": "Aristocrata",
+        "fgName": "Aristocrat",
+        "fgId": "aristocrat",
+        "fgRecord": "reference.edges.aristocrat@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "atraente": {
+        "pt": "Atraente",
+        "fgName": "Attractive",
+        "fgId": "attractive",
+        "fgRecord": "reference.edges.attractive@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "muito-atraente": {
+        "pt": "Muito Atraente",
+        "fgName": "Very Attractive",
+        "fgId": "veryattractive",
+        "fgRecord": "reference.edges.veryattractive@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "brutamontes": {
+        "pt": "Brutamontes",
+        "fgName": "Brute",
+        "fgId": "brute",
+        "fgRecord": "reference.edges.brute@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "carismatico": {
+        "pt": "Carismático",
+        "fgName": "Charismatic",
+        "fgId": "charismatic",
+        "fgRecord": "reference.edges.charismatic@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "corajoso": {
+        "pt": "Corajoso",
+        "fgName": "Brave",
+        "fgId": "brave",
+        "fgRecord": "reference.edges.brave@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "cura-rapida": {
+        "pt": "Cura Rápida",
+        "fgName": "Fast Healer",
+        "fgId": "fasthealer",
+        "fgRecord": "reference.edges.fasthealer@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "famoso": {
+        "pt": "Famoso",
+        "fgName": "Fame",
+        "fgId": "fame",
+        "fgRecord": "reference.edges.fame@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "muito-famoso": {
+        "pt": "Muito Famoso",
+        "fgName": "Famous",
+        "fgId": "famous",
+        "fgRecord": "reference.edges.famous@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "furioso": {
+        "pt": "Furioso",
+        "fgName": "Berserk",
+        "fgId": "berserk",
+        "fgRecord": "reference.edges.berserk@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "impulso": {
+        "pt": "Impulso",
+        "fgName": "Elan",
+        "fgId": "elan",
+        "fgRecord": "reference.edges.elan@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "ligeiro": {
+        "pt": "Ligeiro",
+        "fgName": "Fleet-Footed",
+        "fgId": "fleetfooted",
+        "fgRecord": "reference.edges.fleetfooted@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "linguista": {
+        "pt": "Linguista",
+        "fgName": "Linguist",
+        "fgId": "linguist",
+        "fgRecord": "reference.edges.linguist@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "musculoso": {
+        "pt": "Musculoso",
+        "fgName": "Brawny",
+        "fgId": "brawny",
+        "fgRecord": "reference.edges.brawny@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "prontidao": {
+        "pt": "Prontidão",
+        "fgName": "Alertness",
+        "fgId": "alertness",
+        "fgRecord": "reference.edges.alertness@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "rapido": {
+        "pt": "Rápido",
+        "fgName": "Quick",
+        "fgId": "quick",
+        "fgRecord": "reference.edges.quick@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "resistencia-arcana": {
+        "pt": "Resistência Arcana",
+        "fgName": "Arcane Resistance",
+        "fgId": "arcaneresistance",
+        "fgRecord": "reference.edges.arcaneresistance@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "resistencia-arcana-aprimorada": {
+        "pt": "Resistência Arcana Aprimorada",
+        "fgName": "Improved Arcane Resistance",
+        "fgId": "improvedarcaneresistance",
+        "fgRecord": "reference.edges.improvedarcaneresistance@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "rico": {
+        "pt": "Rico",
+        "fgName": "Rich",
+        "fgId": "rich",
+        "fgRecord": "reference.edges.rich@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "podre-de-rico": {
+        "pt": "Podre de Rico",
+        "fgName": "Filthy Rich",
+        "fgId": "filthyrich",
+        "fgRecord": "reference.edges.filthyrich@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "sorte": {
+        "pt": "Sorte",
+        "fgName": "Luck",
+        "fgId": "luck",
+        "fgRecord": "reference.edges.luck@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "sorte-grande": {
+        "pt": "Sorte Grande",
+        "fgName": "Great Luck",
+        "fgId": "greatluck",
+        "fgRecord": "reference.edges.greatluck@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "arma-predileta": {
+        "pt": "Arma Predileta",
+        "fgName": "Trademark Weapon",
+        "fgId": "trademarkweapon",
+        "fgRecord": "reference.edges.trademarkweapon@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "arma-predileta-aprimorada": {
+        "pt": "Arma Predileta Aprimorada",
+        "fgName": "Improved Trademark Weapon",
+        "fgId": "improvedtrademarkweapon",
+        "fgRecord": "reference.edges.improvedtrademarkweapon@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "artista-marcial": {
+        "pt": "Artista Marcial",
+        "fgName": "Martial Artist",
+        "fgId": "martialartist",
+        "fgRecord": "reference.edges.martialartist@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "guerreiro-marcial": {
+        "pt": "Guerreiro Marcial",
+        "fgName": "Martial Warrior",
+        "fgId": "martialwarrior",
+        "fgRecord": "reference.edges.martialwarrior@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "atacar-primeiro": {
+        "pt": "Atacar Primeiro",
+        "fgName": "First Strike",
+        "fgId": "firststrike",
+        "fgRecord": "reference.edges.firststrike@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "atacar-primeiro-aprimorado": {
+        "pt": "Atacar Primeiro Aprimorado",
+        "fgName": "Improved First Strike",
+        "fgId": "improvedfirststrike",
+        "fgRecord": "reference.edges.improvedfirststrike@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "atirador": {
+        "pt": "Atirador",
+        "fgName": "Marksman",
+        "fgId": "marksman",
+        "fgRecord": "reference.edges.marksman@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "atirar-com-duas-armas": {
+        "pt": "Atirar com Duas Armas",
+        "fgName": "Two-Gun Kid",
+        "fgId": "twogunkid",
+        "fgRecord": "reference.edges.twogunkid@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "bloquear": {
+        "pt": "Bloquear",
+        "fgName": "Block",
+        "fgId": "block",
+        "fgRecord": "reference.edges.block@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "bloquear-aprimorado": {
+        "pt": "Bloquear Aprimorado",
+        "fgName": "Improved Block",
+        "fgId": "improvedblock",
+        "fgRecord": "reference.edges.improvedblock@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "brigao": {
+        "pt": "Brigão",
+        "fgName": "Brawler",
+        "fgId": "brawler",
+        "fgRecord": "reference.edges.brawler@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "calculista": {
+        "pt": "Calculista",
+        "fgName": "Calculating",
+        "fgId": "calculating",
+        "fgRecord": "reference.edges.calculating@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "contra-ataque": {
+        "pt": "Contra-Ataque",
+        "fgName": "Counterattack",
+        "fgId": "counterattack",
+        "fgRecord": "reference.edges.counterattack@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "contra-ataque-aprimorado": {
+        "pt": "Contra-Ataque Aprimorado",
+        "fgName": "Improved Counterattack",
+        "fgId": "improvedcounterattack",
+        "fgRecord": "reference.edges.improvedcounterattack@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "corredor": {
+        "pt": "Corredor",
+        "fgName": "Free Runner",
+        "fgId": "freerunner",
+        "fgRecord": "reference.edges.freerunner@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "disparo-rapido": {
+        "pt": "Disparo Rápido",
+        "fgName": "Rapid Fire",
+        "fgId": "rapidfire",
+        "fgRecord": "reference.edges.rapidfire@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "disparo-rapido-aprimorado": {
+        "pt": "Disparo Rápido Aprimorado",
+        "fgName": "Improved Rapid Fire",
+        "fgId": "improvedrapidfire",
+        "fgRecord": "reference.edges.improvedrapidfire@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "disparo-duplo": {
+        "pt": "Disparo Duplo",
+        "fgName": "Double Tap",
+        "fgId": "doubletap",
+        "fgRecord": "reference.edges.doubletap@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "duro-de-matar": {
+        "pt": "Duro de Matar",
+        "fgName": "Hard To Kill",
+        "fgId": "hardtokill",
+        "fgRecord": "reference.edges.hardtokill@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "muito-duro-de-matar": {
+        "pt": "Muito Duro de Matar",
+        "fgName": "Harder to Kill",
+        "fgId": "hardertokill",
+        "fgRecord": "reference.edges.hardertokill@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "esquiva": {
+        "pt": "Esquiva",
+        "fgName": "Dodge",
+        "fgId": "dodge",
+        "fgRecord": "reference.edges.dodge@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "esquiva-aprimorada": {
+        "pt": "Esquiva Aprimorada",
+        "fgName": "Improved Dodge",
+        "fgId": "improveddodge",
+        "fgRecord": "reference.edges.improveddodge@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "finta": {
+        "pt": "Finta",
+        "fgName": "Feint",
+        "fgId": "feint",
+        "fgRecord": "reference.edges.feint@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "focado": {
+        "pt": "Focado",
+        "fgName": "Level Headed",
+        "fgId": "levelheaded",
+        "fgRecord": "reference.edges.levelheaded@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "extremamente-focado": {
+        "pt": "Extremamente Focado",
+        "fgName": "Improved Level Headed",
+        "fgId": "improvedlevelheaded",
+        "fgRecord": "reference.edges.improvedlevelheaded@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "frenesi": {
+        "pt": "Frenesi",
+        "fgName": "Frenzy",
+        "fgId": "frenzy",
+        "fgRecord": "reference.edges.frenzy@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "frenesi-aprimorado": {
+        "pt": "Frenesi Aprimorado",
+        "fgName": "Improved Frenzy",
+        "fgId": "improvedfrenzy",
+        "fgRecord": "reference.edges.improvedfrenzy@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "golpe-poderoso": {
+        "pt": "Golpe Poderoso",
+        "fgName": "Mighty Blow",
+        "fgId": "mightyblow",
+        "fgRecord": "reference.edges.mightyblow@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "impiedoso": {
+        "pt": "Impiedoso",
+        "fgName": "No Mercy",
+        "fgId": "nomercy",
+        "fgRecord": "reference.edges.nomercy@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "instinto-assassino": {
+        "pt": "Instinto Assassino",
+        "fgName": "Killer Instinct",
+        "fgId": "killerinstinct",
+        "fgRecord": "reference.edges.killerinstinct@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "lutador-improvisador": {
+        "pt": "Lutador Improvisador",
+        "fgName": "Improvisational Fighter",
+        "fgId": "improvisationalfighter",
+        "fgRecord": "reference.edges.improvisationalfighter@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "lutar-com-duas-armas": {
+        "pt": "Lutar com Duas Armas",
+        "fgName": "Two-Fisted",
+        "fgId": "twofisted",
+        "fgRecord": "reference.edges.twofisted@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "maos-firmes": {
+        "pt": "Mãos Firmes",
+        "fgName": "Steady Hands",
+        "fgId": "steadyhands",
+        "fgRecord": "reference.edges.steadyhands@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "matador-de-gigantes": {
+        "pt": "Matador de Gigantes",
+        "fgName": "Giant Killer",
+        "fgId": "giantkiller",
+        "fgRecord": "reference.edges.giantkiller@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "nervos-de-aco": {
+        "pt": "Nervos de Aço",
+        "fgName": "Nerves of Steel",
+        "fgId": "nervesofsteel",
+        "fgRecord": "reference.edges.nervesofsteel@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "nervos-de-aco-aprimorados": {
+        "pt": "Nervos de Aço Aprimorados",
+        "fgName": "Improved Nerves of Steel",
+        "fgId": "improvednervesofsteel",
+        "fgRecord": "reference.edges.improvednervesofsteel@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "pugilista": {
+        "pt": "Pugilista",
+        "fgName": "Bruiser",
+        "fgId": "bruiser",
+        "fgRecord": "reference.edges.bruiser@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "queixo-de-ferro": {
+        "pt": "Queixo de Ferro",
+        "fgName": "Iron Jaw",
+        "fgId": "ironjaw",
+        "fgRecord": "reference.edges.ironjaw@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "reflexos-de-combate": {
+        "pt": "Reflexos de Combate",
+        "fgName": "Combat Reflexes",
+        "fgId": "combatreflexes",
+        "fgRecord": "reference.edges.combatreflexes@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "retirada": {
+        "pt": "Retirada",
+        "fgName": "Extraction",
+        "fgId": "extraction",
+        "fgRecord": "reference.edges.extraction@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "retirada-aprimorada": {
+        "pt": "Retirada Aprimorada",
+        "fgName": "Improved Extraction",
+        "fgId": "improvedextraction",
+        "fgRecord": "reference.edges.improvedextraction@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "rock-and-roll": {
+        "pt": "Rock and Roll!",
+        "fgName": "Rock and Roll!",
+        "fgId": "rockandroll",
+        "fgRecord": "reference.edges.rockandroll@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "tiro-mortal": {
+        "pt": "Tiro Mortal",
+        "fgName": "Dead Shot",
+        "fgId": "deadshot",
+        "fgRecord": "reference.edges.deadshot@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "varredura": {
+        "pt": "Varredura",
+        "fgName": "Sweep",
+        "fgId": "sweep",
+        "fgRecord": "reference.edges.sweep@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "varredura-aprimorada": {
+        "pt": "Varredura Aprimorada",
+        "fgName": "Improved Sweep",
+        "fgId": "improvedsweep",
+        "fgRecord": "reference.edges.improvedsweep@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "campeao": {
+        "pt": "Campeão",
+        "fgName": "Champion",
+        "fgId": "champion",
+        "fgRecord": "reference.edges.champion@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "chi": {
+        "pt": "Chi",
+        "fgName": "Chi",
+        "fgId": "chi",
+        "fgRecord": "reference.edges.chi@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "coragem-liquida": {
+        "pt": "Coragem Líquida",
+        "fgName": "Liquid Courage",
+        "fgId": "liquidcourage",
+        "fgRecord": "reference.edges.liquidcourage@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "curandeiro": {
+        "pt": "Curandeiro",
+        "fgName": "Healer",
+        "fgId": "healer",
+        "fgRecord": "reference.edges.healer@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "elo-animal": {
+        "pt": "Elo Animal",
+        "fgName": "Beast Bond",
+        "fgId": "beastbond",
+        "fgRecord": "reference.edges.beastbond@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "nocao-do-perigo": {
+        "pt": "Noção do Perigo",
+        "fgName": "Danger Sense",
+        "fgId": "dangersense",
+        "fgRecord": "reference.edges.dangersense@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "senhor-das-feras": {
+        "pt": "Senhor das Feras",
+        "fgName": "Beast Master",
+        "fgId": "beastmaster",
+        "fgRecord": "reference.edges.beastmaster@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "sucateiro": {
+        "pt": "Sucateiro",
+        "fgName": "Scavenger",
+        "fgId": "scavenger",
+        "fgRecord": "reference.edges.scavenger@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "comando": {
+        "pt": "Comando",
+        "fgName": "Command",
+        "fgId": "command",
+        "fgRecord": "reference.edges.command@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "presenca-de-comando": {
+        "pt": "Presença de Comando",
+        "fgName": "Command Presence",
+        "fgId": "commandpresence",
+        "fgRecord": "reference.edges.commandpresence@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "estrategista": {
+        "pt": "Estrategista",
+        "fgName": "Tactician",
+        "fgId": "tactician",
+        "fgRecord": "reference.edges.tactician@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "mestre-estrategista": {
+        "pt": "Mestre Estrategista",
+        "fgName": "Master Tactician",
+        "fgId": "mastertactician",
+        "fgRecord": "reference.edges.mastertactician@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "fervor": {
+        "pt": "Fervor",
+        "fgName": "Fervor",
+        "fgId": "fervor",
+        "fgRecord": "reference.edges.fervor@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "inspirar": {
+        "pt": "Inspirar",
+        "fgName": "Inspire",
+        "fgId": "inspire",
+        "fgRecord": "reference.edges.inspire@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "lider-nato": {
+        "pt": "Líder Nato",
+        "fgName": "Natural Leader",
+        "fgId": "naturalleader",
+        "fgRecord": "reference.edges.naturalleader@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "mantenham-a-formacao": {
+        "pt": "Mantenham a Formação!",
+        "fgName": "Hold the Line!",
+        "fgId": "holdtheline",
+        "fgRecord": "reference.edges.holdtheline@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "artifice": {
+        "pt": "Artífice",
+        "fgName": "Artificer",
+        "fgId": "artificer",
+        "fgRecord": "reference.edges.artificer@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "canalizacao": {
+        "pt": "Canalização",
+        "fgName": "Channeling",
+        "fgId": "channeling",
+        "fgRecord": "reference.edges.channeling@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "concentracao": {
+        "pt": "Concentração",
+        "fgName": "Concentration",
+        "fgId": "concentration",
+        "fgRecord": "reference.edges.concentration@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "drenar-a-alma": {
+        "pt": "Drenar a Alma",
+        "fgName": "Soul Drain",
+        "fgId": "souldrain",
+        "fgRecord": "reference.edges.souldrain@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "engenhoqueiro": {
+        "pt": "Engenhoqueiro",
+        "fgName": "Gadgeteer",
+        "fgId": "gadgeteer",
+        "fgRecord": "reference.edges.gadgeteer@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "esforco-extra": {
+        "pt": "Esforço Extra",
+        "fgName": "Extra Effort",
+        "fgId": "extraeffort",
+        "fgRecord": "reference.edges.extraeffort@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "guerreiro-sagrado-profano": {
+        "pt": "Guerreiro Sagrado/ Profano",
+        "fgName": "Holy/Unholy Warrior",
+        "fgId": "holyunholywarrior",
+        "fgRecord": "reference.edges.holyunholywarrior@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "mago": {
+        "pt": "Mago",
+        "fgName": "Wizard",
+        "fgId": "wizard",
+        "fgRecord": "reference.edges.wizard@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "mentalista": {
+        "pt": "Mentalista",
+        "fgName": "Mentalist",
+        "fgId": "mentalist",
+        "fgRecord": "reference.edges.mentalist@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "novos-poderes": {
+        "pt": "Novos Poderes",
+        "fgName": "New Power",
+        "fgId": "newpower",
+        "fgRecord": "reference.edges.newpower@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "pontos-de-poder": {
+        "pt": "Pontos de Poder",
+        "fgName": "Power Points",
+        "fgId": "powerpoints",
+        "fgRecord": "reference.edges.powerpoints@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "recarga-rapida": {
+        "pt": "Recarga Rápida",
+        "fgName": "Rapid Recharge",
+        "fgId": "rapidrecharge",
+        "fgRecord": "reference.edges.rapidrecharge@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "recarga-rapida-aprimorada": {
+        "pt": "Recarga Rápida Aprimorada",
+        "fgName": "Improved Rapid Recharge",
+        "fgId": "improvedrapidrecharge",
+        "fgRecord": "reference.edges.improvedrapidrecharge@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "surto-de-poder": {
+        "pt": "Surto de Poder",
+        "fgName": "Power Surge",
+        "fgId": "powersurge",
+        "fgRecord": "reference.edges.powersurge@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "acrobata": {
+        "pt": "Acrobata",
+        "fgName": "Acrobat",
+        "fgId": "acrobat",
+        "fgRecord": "reference.edges.acrobat@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "as": {
+        "pt": "Ás",
+        "fgName": "Ace",
+        "fgId": "ace",
+        "fgRecord": "reference.edges.ace@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "assassino": {
+        "pt": "Assassino",
+        "fgName": "Assassin",
+        "fgId": "assassin",
+        "fgRecord": "reference.edges.assassin@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "combatente-acrobata": {
+        "pt": "Combatente Acrobata",
+        "fgName": "Combat Acrobat",
+        "fgId": "combatacrobat",
+        "fgRecord": "reference.edges.combatacrobat@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "erudito": {
+        "pt": "Erudito",
+        "fgName": "Scholar",
+        "fgId": "scholar",
+        "fgRecord": "reference.edges.scholar@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "investigador": {
+        "pt": "Investigador",
+        "fgName": "Investigator",
+        "fgId": "investigator",
+        "fgRecord": "reference.edges.investigator@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "ladrao": {
+        "pt": "Ladrão",
+        "fgName": "Thief",
+        "fgId": "thief",
+        "fgRecord": "reference.edges.thief@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "mateiro": {
+        "pt": "Mateiro",
+        "fgName": "Woodsman",
+        "fgId": "woodsman",
+        "fgRecord": "reference.edges.woodsman@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "mcgyver": {
+        "pt": "McGyver",
+        "fgName": "McGyver",
+        "fgId": "mcgyver",
+        "fgRecord": "reference.edges.mcgyver@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "pau-pra-toda-obra": {
+        "pt": "Pau Pra Toda Obra",
+        "fgName": "Jack-Of-All-Trades",
+        "fgId": "jackofalltrades",
+        "fgRecord": "reference.edges.jackofalltrades@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "senhor-conserta-tudo": {
+        "pt": "Senhor Conserta Tudo",
+        "fgName": "Mr. Fix It",
+        "fgId": "mrfixit",
+        "fgRecord": "reference.edges.mrfixit@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "soldado": {
+        "pt": "Soldado",
+        "fgName": "Soldier",
+        "fgId": "soldier",
+        "fgRecord": "reference.edges.soldier@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "agitador": {
+        "pt": "Agitador",
+        "fgName": "Rabble Rouse",
+        "fgId": "rabblerouse",
+        "fgRecord": "reference.edges.rabblerouse@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "ameacador": {
+        "pt": "Ameaçador",
+        "fgName": "Menacing",
+        "fgId": "menacing",
+        "fgRecord": "reference.edges.menacing@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "cativar-o-ambiente": {
+        "pt": "Cativar o Ambiente",
+        "fgName": "Work the Room",
+        "fgId": "worktheroom",
+        "fgRecord": "reference.edges.worktheroom@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "cativar-a-multidao": {
+        "pt": "Cativar a Multidão",
+        "fgName": "Work the Crowd",
+        "fgId": "workthecrowd",
+        "fgRecord": "reference.edges.workthecrowd@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "conexoes": {
+        "pt": "Conexões",
+        "fgName": "Connections",
+        "fgId": "connections",
+        "fgRecord": "reference.edges.connections@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "confiavel": {
+        "pt": "Confiável",
+        "fgName": "Reliable",
+        "fgId": "reliable",
+        "fgRecord": "reference.edges.reliable@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "elevar-o-moral": {
+        "pt": "Elevar o Moral",
+        "fgName": "Bolster",
+        "fgId": "bolster",
+        "fgRecord": "reference.edges.bolster@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "elo-comum": {
+        "pt": "Elo Comum",
+        "fgName": "Common Bond",
+        "fgId": "commonbond",
+        "fgRecord": "reference.edges.commonbond@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "humilhar": {
+        "pt": "Humilhar",
+        "fgName": "Humiliate",
+        "fgId": "humiliate",
+        "fgRecord": "reference.edges.humiliate@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "manha": {
+        "pt": "Manha",
+        "fgName": "Streetwise",
+        "fgId": "streetwise",
+        "fgRecord": "reference.edges.streetwise@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "obstinado": {
+        "pt": "Obstinado",
+        "fgName": "Strong Willed",
+        "fgId": "strongwilled",
+        "fgRecord": "reference.edges.strongwilled@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "vontade-de-ferro": {
+        "pt": "Vontade de Ferro",
+        "fgName": "Iron Will",
+        "fgId": "ironwill",
+        "fgRecord": "reference.edges.ironwill@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "provocador": {
+        "pt": "Provocador",
+        "fgName": "Provoke",
+        "fgId": "provoke",
+        "fgRecord": "reference.edges.provoke@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "replica": {
+        "pt": "Réplica",
+        "fgName": "Retort",
+        "fgId": "retort",
+        "fgRecord": "reference.edges.retort@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "duro-na-queda": {
+        "pt": "Duro na Queda",
+        "fgName": "Tough As Nails",
+        "fgId": "toughasnails",
+        "fgRecord": "reference.edges.toughasnails@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "muito-duro-na-queda": {
+        "pt": "Muito Duro na Queda",
+        "fgName": "Tougher Than Nails",
+        "fgId": "tougherthannails",
+        "fgRecord": "reference.edges.tougherthannails@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "mestre-de-arma": {
+        "pt": "Mestre de Arma",
+        "fgName": "Weapon Master",
+        "fgId": "weaponmaster",
+        "fgRecord": "reference.edges.weaponmaster@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "mestre-das-armas": {
+        "pt": "Mestre das Armas",
+        "fgName": "Master of Arms",
+        "fgId": "masterofarms",
+        "fgRecord": "reference.edges.masterofarms@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "parceiro": {
+        "pt": "Parceiro",
+        "fgName": "Sidekick",
+        "fgId": "sidekick",
+        "fgRecord": "reference.edges.sidekick@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "profissional": {
+        "pt": "Profissional",
+        "fgName": "Professional",
+        "fgId": "professional",
+        "fgRecord": "reference.edges.professional@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "especialista": {
+        "pt": "Especialista",
+        "fgName": "Expert",
+        "fgId": "expert",
+        "fgRecord": "reference.edges.expert@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "mestre": {
+        "pt": "Mestre",
+        "fgName": "Master",
+        "fgId": "master",
+        "fgRecord": "reference.edges.master@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "seguidores": {
+        "pt": "Seguidores",
+        "fgName": "Followers",
+        "fgId": "followers",
+        "fgRecord": "reference.edges.followers@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      }
+    },
+    "hindrances": {
+      "almofadinha": {
+        "pt": "Almofadinha",
+        "fgName": "Mild Mannered (Minor)",
+        "fgId": "mildmannered",
+        "fgRecord": "reference.hindrances.mildmannered@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "analfabeto": {
+        "pt": "Analfabeto",
+        "fgName": "Illiterate (Minor)",
+        "fgId": "illiterate",
+        "fgRecord": "reference.hindrances.illiterate@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "anemico": {
+        "pt": "Anêmico",
+        "fgName": "Anemic (Minor)",
+        "fgId": "anemic",
+        "fgRecord": "reference.hindrances.anemic@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "arrogante": {
+        "pt": "Arrogante",
+        "fgName": "Arrogant (Major)",
+        "fgId": "arrogant",
+        "fgRecord": "reference.hindrances.arrogant@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "atrapalhado": {
+        "pt": "Atrapalhado",
+        "fgName": "All Thumbs (Minor)",
+        "fgId": "allthumbs",
+        "fgRecord": "reference.hindrances.allthumbs@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "boca-grande": {
+        "pt": "Boca Grande",
+        "fgName": "Big Mouth (Minor)",
+        "fgId": "bigmouth",
+        "fgRecord": "reference.hindrances.bigmouth@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "cauteloso": {
+        "pt": "Cauteloso",
+        "fgName": "Cautious (Minor)",
+        "fgId": "cautious",
+        "fgRecord": "reference.hindrances.cautious@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "cego": {
+        "pt": "Cego",
+        "fgName": "Blind (Major)",
+        "fgId": "blind",
+        "fgRecord": "reference.hindrances.blind@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "codigo-de-honra": {
+        "pt": "Código de Honra",
+        "fgName": "Code of Honor (Major)",
+        "fgId": "codeofhonor",
+        "fgRecord": "reference.hindrances.codeofhonor@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "covarde": {
+        "pt": "Covarde",
+        "fgName": "Yellow (Major)",
+        "fgId": "yellow",
+        "fgRecord": "reference.hindrances.yellow@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "curioso": {
+        "pt": "Curioso",
+        "fgName": "Curious (Major)",
+        "fgId": "curious",
+        "fgRecord": "reference.hindrances.curious@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "deficiente-auditivo": {
+        "pt": "Deficiente Auditivo",
+        "fgName": "Hard of Hearing (Minor or Major)",
+        "fgId": "hardofhearing",
+        "fgRecord": "reference.hindrances.hardofhearing@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "delirante": {
+        "pt": "Delirante",
+        "fgName": "Delusional (Minor or Major)",
+        "fgId": "delusional",
+        "fgRecord": "reference.hindrances.delusional@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "desagradavel": {
+        "pt": "Desagradável",
+        "fgName": "Mean (Minor)",
+        "fgId": "mean",
+        "fgRecord": "reference.hindrances.mean@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "desastrado": {
+        "pt": "Desastrado",
+        "fgName": "Clumsy (Major)",
+        "fgId": "clumsy",
+        "fgRecord": "reference.hindrances.clumsy@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "desconfiado": {
+        "pt": "Desconfiado",
+        "fgName": "Suspicious (Minor or Major)",
+        "fgId": "suspicious",
+        "fgRecord": "reference.hindrances.suspicious@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "desejo-de-morrer": {
+        "pt": "Desejo de Morrer",
+        "fgName": "Death Wish (Minor)",
+        "fgId": "deathwish",
+        "fgRecord": "reference.hindrances.deathwish@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "excesso-de-confianca": {
+        "pt": "Excesso de Confiança",
+        "fgName": "Overconfident (Major)",
+        "fgId": "overconfident",
+        "fgRecord": "reference.hindrances.overconfident@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "feio": {
+        "pt": "Feio",
+        "fgName": "Ugly (Minor or Major)",
+        "fgId": "ugly",
+        "fgRecord": "reference.hindrances.ugly@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "fobia": {
+        "pt": "Fobia",
+        "fgName": "Phobia (Minor or Major)",
+        "fgId": "phobia",
+        "fgRecord": "reference.hindrances.phobia@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "forasteiro": {
+        "pt": "Forasteiro",
+        "fgName": "Outsider (Minor or Major)",
+        "fgId": "outsider",
+        "fgRecord": "reference.hindrances.outsider@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "ganancioso": {
+        "pt": "Ganancioso",
+        "fgName": "Greedy (Minor or Major)",
+        "fgId": "greedy",
+        "fgRecord": "reference.hindrances.greedy@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "guiado": {
+        "pt": "Guiado",
+        "fgName": "Driven (Minor or Major)",
+        "fgId": "driven",
+        "fgRecord": "reference.hindrances.driven@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "habito": {
+        "pt": "Hábito",
+        "fgName": "Habit (Minor or Major)",
+        "fgId": "habit",
+        "fgRecord": "reference.hindrances.habit@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "heroico": {
+        "pt": "Heroico",
+        "fgName": "Heroic (Major)",
+        "fgId": "heroic",
+        "fgRecord": "reference.hindrances.heroic@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "hesitante": {
+        "pt": "Hesitante",
+        "fgName": "Hesitant (Minor)",
+        "fgId": "hesitant",
+        "fgRecord": "reference.hindrances.hesitant@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "idoso": {
+        "pt": "Idoso",
+        "fgName": "Elderly (Major)",
+        "fgId": "elderly",
+        "fgRecord": "reference.hindrances.elderly@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "impulsivo": {
+        "pt": "Impulsivo",
+        "fgName": "Impulsive (Major)",
+        "fgId": "impulsive",
+        "fgRecord": "reference.hindrances.impulsive@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "incredulo": {
+        "pt": "Incrédulo",
+        "fgName": "Doubting Thomas (Minor)",
+        "fgId": "doubtingthomas",
+        "fgRecord": "reference.hindrances.doubtingthomas@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "inimigo": {
+        "pt": "Inimigo",
+        "fgName": "Enemy (Minor or Major)",
+        "fgId": "enemy",
+        "fgRecord": "reference.hindrances.enemy@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "invejoso": {
+        "pt": "Invejoso",
+        "fgName": "Jealous (Minor or Major)",
+        "fgId": "jealous",
+        "fgRecord": "reference.hindrances.jealous@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "jovem": {
+        "pt": "Jovem",
+        "fgName": "Young (Minor or Major)",
+        "fgId": "young",
+        "fgRecord": "reference.hindrances.young@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "leal": {
+        "pt": "Leal",
+        "fgName": "Loyal (Minor)",
+        "fgId": "loyal",
+        "fgRecord": "reference.hindrances.loyal@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "lento": {
+        "pt": "Lento",
+        "fgName": "Slow (Minor or Major)",
+        "fgId": "slow",
+        "fgRecord": "reference.hindrances.slow@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "lingua-presa": {
+        "pt": "Língua Presa",
+        "fgName": "Tongue-Tied (Major)",
+        "fgId": "tonguetied",
+        "fgRecord": "reference.hindrances.tonguetied@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "ma-sorte": {
+        "pt": "Má Sorte",
+        "fgName": "Bad Luck (Major)",
+        "fgId": "badluck",
+        "fgRecord": "reference.hindrances.badluck@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "mudo": {
+        "pt": "Mudo",
+        "fgName": "Mute (Major)",
+        "fgId": "mute",
+        "fgRecord": "reference.hindrances.mute@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "nao-sabe-nadar": {
+        "pt": "Não Sabe Nadar",
+        "fgName": "Can't Swim (Minor)",
+        "fgId": "cantswim",
+        "fgRecord": "reference.hindrances.cantswim@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "obeso": {
+        "pt": "Obeso",
+        "fgName": "Obese (Minor)",
+        "fgId": "obese",
+        "fgRecord": "reference.hindrances.obese@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "obrigacao": {
+        "pt": "Obrigação",
+        "fgName": "Obligation (Minor or Major)",
+        "fgId": "obligation",
+        "fgRecord": "reference.hindrances.obligation@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "pacifista": {
+        "pt": "Pacifista",
+        "fgName": "Pacifist (Minor or Major)",
+        "fgId": "pacifist",
+        "fgRecord": "reference.hindrances.pacifist@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "peculiaridade": {
+        "pt": "Peculiaridade",
+        "fgName": "Quirk (Minor)",
+        "fgId": "quirk",
+        "fgRecord": "reference.hindrances.quirk@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "pequeno": {
+        "pt": "Pequeno",
+        "fgName": "Small (Minor)",
+        "fgId": "small",
+        "fgRecord": "reference.hindrances.small@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "pobreza": {
+        "pt": "Pobreza",
+        "fgName": "Poverty (Minor)",
+        "fgId": "poverty",
+        "fgRecord": "reference.hindrances.poverty@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "procurado": {
+        "pt": "Procurado",
+        "fgName": "Wanted (Minor or Major)",
+        "fgId": "wanted",
+        "fgRecord": "reference.hindrances.wanted@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "sanguinario": {
+        "pt": "Sanguinário",
+        "fgName": "Bloodthirsty (Major)",
+        "fgId": "bloodthirsty",
+        "fgRecord": "reference.hindrances.bloodthirsty@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "segredo": {
+        "pt": "Segredo",
+        "fgName": "Secret (Minor or Major)",
+        "fgId": "secret",
+        "fgRecord": "reference.hindrances.secret@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "sem-escrupulos": {
+        "pt": "Sem Escrúpulos",
+        "fgName": "Ruthless (Minor or Major)",
+        "fgId": "ruthless",
+        "fgRecord": "reference.hindrances.ruthless@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "sem-nocao": {
+        "pt": "Sem Noção",
+        "fgName": "Clueless (Major)",
+        "fgId": "clueless",
+        "fgRecord": "reference.hindrances.clueless@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "sensivel": {
+        "pt": "Sensível",
+        "fgName": "Thin Skinned (Minor or Major)",
+        "fgId": "thinskinned",
+        "fgRecord": "reference.hindrances.thinskinned@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "teimoso": {
+        "pt": "Teimoso",
+        "fgName": "Stubborn (Minor)",
+        "fgId": "stubborn",
+        "fgRecord": "reference.hindrances.stubborn@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "um-braco-so": {
+        "pt": "Um Braço Só",
+        "fgName": "One Arm (Major)",
+        "fgId": "onearm",
+        "fgRecord": "reference.hindrances.onearm@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "um-olho-so": {
+        "pt": "Um Olho Só",
+        "fgName": "One Eye (Major)",
+        "fgId": "oneeye",
+        "fgRecord": "reference.hindrances.oneeye@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "vergonha": {
+        "pt": "Vergonha",
+        "fgName": "Shamed (Minor or Major)",
+        "fgId": "shamed",
+        "fgRecord": "reference.hindrances.shamed@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "vingativo": {
+        "pt": "Vingativo",
+        "fgName": "Vengeful (Minor or Major)",
+        "fgId": "vengeful",
+        "fgRecord": "reference.hindrances.vengeful@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "visao-ruim": {
+        "pt": "Visão Ruim",
+        "fgName": "Bad Eyes (Minor or Major)",
+        "fgId": "badeyes",
+        "fgRecord": "reference.hindrances.badeyes@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "voto": {
+        "pt": "Voto",
+        "fgName": "Vow (Minor or Major)",
+        "fgId": "vow",
+        "fgRecord": "reference.hindrances.vow@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      }
+    },
+    "powers": {
+      "adivinhacao": {
+        "pt": "Adivinhação",
+        "fgName": "Divination",
+        "fgId": "divination",
+        "fgRecord": "reference.powers.divination@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "ajuda": {
+        "pt": "Ajuda",
+        "fgName": "Relief",
+        "fgId": "relief",
+        "fgRecord": "reference.powers.relief@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "amigo-das-feras": {
+        "pt": "Amigo das Feras",
+        "fgName": "Beast Friend",
+        "fgId": "beastfriend",
+        "fgRecord": "reference.powers.beastfriend@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "andar-nas-paredes": {
+        "pt": "Andar Nas Paredes",
+        "fgName": "Wall Walker",
+        "fgId": "wallwalker",
+        "fgRecord": "reference.powers.wallwalker@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "atordoar": {
+        "pt": "Atordoar",
+        "fgName": "Stun",
+        "fgId": "stun",
+        "fgRecord": "reference.powers.stun@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "aumentar-reduzir-caracteristica": {
+        "pt": "Aumentar/Reduzir Característica",
+        "fgName": "Boost/Lower Trait",
+        "fgId": "boostlowertrait",
+        "fgRecord": "reference.powers.boostlowertrait@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "banir": {
+        "pt": "Banir",
+        "fgName": "Banish",
+        "fgId": "banish",
+        "fgRecord": "reference.powers.banish@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "barreira": {
+        "pt": "Barreira",
+        "fgName": "Barrier",
+        "fgId": "barrier",
+        "fgRecord": "reference.powers.barrier@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "campo-de-dano": {
+        "pt": "Campo de Dano",
+        "fgName": "Damage Field",
+        "fgId": "damagefield",
+        "fgRecord": "reference.powers.damagefield@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "cavar": {
+        "pt": "Cavar",
+        "fgName": "Burrow",
+        "fgId": "burrow",
+        "fgRecord": "reference.powers.burrow@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "cegar": {
+        "pt": "Cegar",
+        "fgName": "Blind",
+        "fgId": "blind",
+        "fgRecord": "reference.powers.blind@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "confusao": {
+        "pt": "Confusão",
+        "fgName": "Confusion",
+        "fgId": "confusion",
+        "fgRecord": "reference.powers.confusion@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "conjurar-aliado": {
+        "pt": "Conjurar Aliado",
+        "fgName": "Summon Ally",
+        "fgId": "summonally",
+        "fgRecord": "reference.powers.summonally@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "crescimento-encolhimento": {
+        "pt": "Crescimento/Encolhimento",
+        "fgName": "Growth/Shrink",
+        "fgId": "growthshrink",
+        "fgRecord": "reference.powers.growthshrink@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "cura": {
+        "pt": "Cura",
+        "fgName": "Healing",
+        "fgId": "healing",
+        "fgRecord": "reference.powers.healing@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "dadiva-do-guerreiro": {
+        "pt": "Dádiva do Guerreiro",
+        "fgName": "Warrior's Gift",
+        "fgId": "warriorsgift",
+        "fgRecord": "reference.powers.warriorsgift@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "deflexao": {
+        "pt": "Deflexão",
+        "fgName": "Deflection",
+        "fgId": "deflection",
+        "fgRecord": "reference.powers.deflection@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "detectar-ocultar-arcano": {
+        "pt": "Detectar/Ocultar Arcano",
+        "fgName": "Detect/Conceal Arcana",
+        "fgId": "detectconcealarcana",
+        "fgRecord": "reference.powers.detectconcealarcana@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "devastacao": {
+        "pt": "Devastação",
+        "fgName": "Havoc",
+        "fgId": "havoc",
+        "fgRecord": "reference.powers.havoc@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "disfarce": {
+        "pt": "Disfarce",
+        "fgName": "Disguise",
+        "fgId": "disguise",
+        "fgRecord": "reference.powers.disguise@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "dissipar": {
+        "pt": "Dissipar",
+        "fgName": "Dispel",
+        "fgId": "dispel",
+        "fgRecord": "reference.powers.dispel@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "drenar-pontos-de-poder": {
+        "pt": "Drenar Pontos de Poder",
+        "fgName": "Drain Power Points",
+        "fgId": "drainpowerpoints",
+        "fgRecord": "reference.powers.drainpowerpoints@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "elo-mental": {
+        "pt": "Elo Mental",
+        "fgName": "Mind Link",
+        "fgId": "mindlink",
+        "fgRecord": "reference.powers.mindlink@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "empatia": {
+        "pt": "Empatia",
+        "fgName": "Empathy",
+        "fgId": "empathy",
+        "fgRecord": "reference.powers.empathy@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "enredar": {
+        "pt": "Enredar",
+        "fgName": "Entangle",
+        "fgId": "entangle",
+        "fgRecord": "reference.powers.entangle@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "explosao": {
+        "pt": "Explosão",
+        "fgName": "Blast",
+        "fgId": "blast",
+        "fgRecord": "reference.powers.blast@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "falar-idioma": {
+        "pt": "Falar Idioma",
+        "fgName": "Speak Language",
+        "fgId": "speaklanguage",
+        "fgRecord": "reference.powers.speaklanguage@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "fantoche": {
+        "pt": "Fantoche",
+        "fgName": "Puppet",
+        "fgId": "puppet",
+        "fgRecord": "reference.powers.puppet@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "ferir": {
+        "pt": "Ferir",
+        "fgName": "Smite",
+        "fgId": "smite",
+        "fgRecord": "reference.powers.smite@SWADE Player Guide",
+        "status": "correspondencia_confirmada_falta_vinculo"
+      },
+      "iluminar-obscurecer": {
+        "pt": "Iluminar/Obscurecer",
+        "fgName": "Light/Darkness",
+        "fgId": "lightdarkness",
+        "fgRecord": "reference.powers.lightdarkness@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "ilusao": {
+        "pt": "Ilusão",
+        "fgName": "Illusion",
+        "fgId": "illusion",
+        "fgRecord": "reference.powers.illusion@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "intangibilidade": {
+        "pt": "Intangibilidade",
+        "fgName": "Intangibility",
+        "fgId": "intangibility",
+        "fgRecord": "reference.powers.intangibility@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "invisibilidade": {
+        "pt": "Invisibilidade",
+        "fgName": "Invisibility",
+        "fgId": "invisibility",
+        "fgRecord": "reference.powers.invisibility@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "leitura-de-objeto": {
+        "pt": "Leitura de Objeto",
+        "fgName": "Object Reading",
+        "fgId": "objectreading",
+        "fgRecord": "reference.powers.objectreading@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "leitura-mental": {
+        "pt": "Leitura Mental",
+        "fgName": "Mind Reading",
+        "fgId": "mindreading",
+        "fgRecord": "reference.powers.mindreading@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "limpeza-mental": {
+        "pt": "Limpeza Mental",
+        "fgName": "Mind Wipe",
+        "fgId": "mindwipe",
+        "fgRecord": "reference.powers.mindwipe@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "manipulacao-elemental": {
+        "pt": "Manipulação Elemental",
+        "fgName": "Elemental Manipulation",
+        "fgId": "elementalmanipulation",
+        "fgRecord": "reference.powers.elementalmanipulation@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "medo": {
+        "pt": "Medo",
+        "fgName": "Fear",
+        "fgId": "fear",
+        "fgRecord": "reference.powers.fear@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "morosidade-velocidade": {
+        "pt": "Morosidade/Velocidade",
+        "fgName": "Sloth/Speed",
+        "fgId": "slothspeed",
+        "fgRecord": "reference.powers.slothspeed@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "mudanca-de-forma": {
+        "pt": "Mudança de Forma",
+        "fgName": "Shape Change",
+        "fgId": "shapechange",
+        "fgRecord": "reference.powers.shapechange@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "protecao": {
+        "pt": "Proteção",
+        "fgName": "Protection",
+        "fgId": "protection",
+        "fgRecord": "reference.powers.protection@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "protecao-ambiental": {
+        "pt": "Proteção Ambiental",
+        "fgName": "Environmental Protection",
+        "fgId": "environmentalprotection",
+        "fgRecord": "reference.powers.environmentalprotection@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "protecao-arcana": {
+        "pt": "Proteção Arcana",
+        "fgName": "Arcane Protection",
+        "fgId": "arcaneprotection",
+        "fgRecord": "reference.powers.arcaneprotection@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "raio": {
+        "pt": "Raio",
+        "fgName": "Bolt",
+        "fgId": "bolt",
+        "fgRecord": "reference.powers.bolt@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "rajada": {
+        "pt": "Rajada",
+        "fgName": "Burst",
+        "fgId": "burst",
+        "fgRecord": "reference.powers.burst@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "ressurreicao": {
+        "pt": "Ressurreição",
+        "fgName": "Resurrection",
+        "fgId": "resurrection",
+        "fgRecord": "reference.powers.resurrection@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "som-silencio": {
+        "pt": "Som/Silêncio",
+        "fgName": "Sound/Silence",
+        "fgId": "soundsilence",
+        "fgRecord": "reference.powers.soundsilence@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "sono": {
+        "pt": "Sono",
+        "fgName": "Slumber",
+        "fgId": "slumber",
+        "fgRecord": "reference.powers.slumber@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "telecinese": {
+        "pt": "Telecinese",
+        "fgName": "Telekinesis",
+        "fgId": "telekinesis",
+        "fgRecord": "reference.powers.telekinesis@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "teleporte": {
+        "pt": "Teleporte",
+        "fgName": "Teleport",
+        "fgId": "teleport",
+        "fgRecord": "reference.powers.teleport@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "visao-distante": {
+        "pt": "Visão Distante",
+        "fgName": "Farsight",
+        "fgId": "farsight",
+        "fgRecord": "reference.powers.farsight@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "visao-sombria": {
+        "pt": "Visão Sombria",
+        "fgName": "Darksight",
+        "fgId": "darksight",
+        "fgRecord": "reference.powers.darksight@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "voar": {
+        "pt": "Voar",
+        "fgName": "Fly",
+        "fgId": "fly",
+        "fgRecord": "reference.powers.fly@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "zumbi": {
+        "pt": "Zumbi",
+        "fgName": "Zombie",
+        "fgId": "zombie",
+        "fgRecord": "reference.powers.zombie@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      }
+    },
+    "arcanebackgrounds": {
+      "miracles": {
+        "pt": "Milagres",
+        "fgName": "Miracles",
+        "fgId": "miracles",
+        "fgRecord": "reference.arcanebackgrounds.miracles@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "gifted": {
+        "pt": "Dom",
+        "fgName": "Gifted",
+        "fgId": "gifted",
+        "fgRecord": "reference.arcanebackgrounds.gifted@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "weirdscience": {
+        "pt": "Ciência Estranha",
+        "fgName": "Weird Science",
+        "fgId": "weirdscience",
+        "fgRecord": "reference.arcanebackgrounds.weirdscience@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "psionics": {
+        "pt": "Psiônicos",
+        "fgName": "Psionics",
+        "fgId": "psionics",
+        "fgRecord": "reference.arcanebackgrounds.psionics@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      },
+      "magic": {
+        "pt": "Magia",
+        "fgName": "Magic",
+        "fgId": "magic",
+        "fgRecord": "reference.arcanebackgrounds.magic@SWADE Player Guide",
+        "status": "vinculo_existente_id_nome_confirmados"
+      }
+    }
+  }
+}
