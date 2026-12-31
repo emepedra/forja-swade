@@ -1,7 +1,7 @@
 (function(){
 'use strict';
 const $=id=>document.getElementById(id),N=ForjaNavalSync,R=ForjaRecursos;
-let session,room,mode='test',confirmTimer=null,confirmGate=0,players={},sheets=[],links=[],online=false,alive=0,source=null,stops=[],choice={},queue=Promise.resolve();
+let session,room,mode='test',coreMode=true,confirmTimer=null,confirmGate=0,players={},sheets=[],links=[],online=false,alive=0,source=null,stops=[],choice={},queue=Promise.resolve();
 let attempt='';
 async function post(url,body,id=attempt){
  const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json',...(id?{'X-MP-Campaign':id}:{})},body:JSON.stringify(body),keepalive:url==='/campanha/sair'});
@@ -137,14 +137,26 @@ async function open(stillAllowed=()=>true,once='',fail){
   $('estado').textContent='Sessão de campanha confirmada.';
  }
  stops.push(()=>clearTimeout(timer));
+ if(coreMode){
+  // Sem regras novas ou marcador confirmado, não publicamos presença nem abrimos relay.
+  let timerPolicy;
+  try{
+   await Promise.race([window.ForjaCoreMapPolicy.lockCoreMap({db:session.db,room,valid:()=>es===source&&stillAllowed()}),
+    new Promise((_,reject)=>{timerPolicy=setTimeout(()=>reject(Error('Prazo da política Core.')),8000)})]);
+   if(es!==source||!stillAllowed())return;
+   await post('/core-map-policy',{room,blocked:true});
+  }catch(e){if(once)return fail();stop();warn('Política de mapa Core não confirmada. A ponte ficou bloqueada.');return}
+  finally{clearTimeout(timerPolicy)}
+ }
+
  if(once&&mode==='campaign'&&window.ForjaCoreNaval)stops.push(window.ForjaCoreNaval.mount({
   db:session.db,room,es,post,coreSession,links:()=>links,sheets:()=>sheets,players:()=>players,
   live:()=>source===es&&online&&alive&&stillAllowed(),stamp:session.sdk.database.ServerValue.TIMESTAMP,warn
  }));
- if(typeof mobileMovement==='function')stops.push(mobileMovement({db:session.db,room,es,scene:()=>cena().scene(),links:()=>links,players:()=>players,live:()=>source===es&&online&&alive&&stillAllowed(),warn}));
+ if(!coreMode&&typeof mobileMovement==='function')stops.push(mobileMovement({db:session.db,room,es,scene:()=>cena().scene(),links:()=>links,players:()=>players,live:()=>source===es&&online&&alive&&stillAllowed(),warn}));
  stops.push(window.ForjaFGMovimento.mount($('movimento'),es));
  const connected=()=>{later(()=>post('/vinculos',{links}));sendValues();draw()};
- if(once)connected();else es.onopen=connected;
+ if(once||es.readyState===1)connected();else es.onopen=connected;
  es.addEventListener('op',e=>{if(es===source&&stillAllowed())run(JSON.parse(e.data))});
  es.addEventListener('fg',e=>{sheets=JSON.parse(e.data).sheets;draw();fichas().refresh()});
  es.addEventListener('ficha',e=>fichas().photo(JSON.parse(e.data)));
@@ -165,7 +177,7 @@ async function open(stillAllowed=()=>true,once='',fail){
  npcs().open({db:session.db,stamp:session.sdk.database.ServerValue.TIMESTAMP,room,post,warn,online:()=>online,alive:()=>!!alive});stops.push(()=>npcs().close());
 }
 async function start(){
- let s=await (await fetch('/setup')).json();mode=s.mode==='campaign'?'campaign':'test';room=s.room;session=await N.connectAuth(s);
+ let s=await (await fetch('/setup')).json();mode=s.mode==='campaign'?'campaign':'test';coreMode=s.coreMode!==false;room=s.room;session=await N.connectAuth(s);
  let gen=0,offAccess=null;const incoming=mode==='test'&&N.takeAccessLink(),profile=ForjaRoomAccess.createClient({endpoint:'/api/mesa-pirata/acesso',session});
  if(incoming){try{await session.auth.signOut();await N.signInLink(session.auth,incoming,s.accessEndpoint)}catch{warn('O link não funcionou. Confira se ainda está válido.')}}
  const lock=msg=>{stop();$('estado').textContent=msg;$('acessoPonte').hidden=false;$('sairPonte').hidden=!session.auth.currentUser};

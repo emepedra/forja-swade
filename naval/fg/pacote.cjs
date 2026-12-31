@@ -5,7 +5,7 @@ const hash=b=>crypto.createHash('sha256').update(b).digest('hex');
 const WEB_KEYS=new Set(['apiKey','appId','authDomain','databaseURL','projectId','storageBucket','messagingSenderId','measurementId','projectNumber','version']);
 const VENDOR=['app','auth','database','storage'];
 const BRIDGE_FILES=[
- 'Abrir-Ponte-Mesa-Pirata.cmd','naval/fg/ponte.cjs','naval/fg/verificacao.cjs','naval/fg/navios-core.cjs','naval/fg/navios-sync-core.js','naval/fg/campanha.cjs','naval/fg/movimento.cjs','naval/fg/painel.html','naval/fg/painel.js',
+ 'Abrir-Ponte-Mesa-Pirata.cmd','naval/fg/ponte.cjs','naval/fg/verificacao.cjs','naval/fg/navios-core.cjs','naval/fg/navios-sync-core.js','naval/fg/map-policy.js','naval/fg/campanha.cjs','naval/fg/movimento.cjs','naval/fg/painel.html','naval/fg/painel.js',
  'naval/fg/mapa-imagem.cjs','naval/fg/celular.js','naval/fg/cena.js','naval/fg/fichas.js','naval/fg/npcs.js','naval/fg-movimento-ui.js',
  'naval/sync.js','naval/room-access.js','naval/recursos.js','naval/acao.js','naval/mestre-regras.js','naval/sheet.js',
  'personagem/ficha-fg.js','catalogo.json','racas.json','poderes.json','equipamentos.json'
@@ -71,7 +71,7 @@ function stagePackage({root=path.resolve(__dirname,'../..'),out=path.join(root,'
  if(!scripts.includes('scripts/mesa_pirata_movimento.lua')||!scripts.includes('scripts/mesa_pirata_ponte.lua')||new Set(scripts).size!==scripts.length)throw Error('Extensão unificada incompleta.');
  const ext=zip([['extension.xml',sourceXml],...scripts.map(n=>[n,fs.readFileSync(path.join(extRoot,n))])]);
  const guideBytes=guide(version,hash(ext)),extFile='mesa-pirata-ponte-'+artifact+'.ext',zipFile='mesa-pirata-ponte-'+artifact+'.zip',guideFile='guia-ponte-'+artifact+'.txt',manifest='manifesto-ponte-'+artifact+'.json';
- const all=[...BRIDGE_FILES.map(n=>[n,fs.readFileSync(path.join(root,n))]),['Mesa-Pirata-Ponte-'+version+'.ext',ext],['LEIA-ME.txt',guideBytes],['firebase-public/naval/firebase-config.js',cfg],...VENDOR.map(n=>{
+ const all=[...BRIDGE_FILES.map(n=>[n,fs.readFileSync(path.join(root,n))]),['naval/fg/bridge-channel.json',Buffer.from(JSON.stringify({channel})+'\n')],['Mesa-Pirata-Ponte-'+version+'.ext',ext],['LEIA-ME.txt',guideBytes],['firebase-public/naval/firebase-config.js',cfg],...VENDOR.map(n=>{
   const f='firebase-'+n+'-compat.js';return ['firebase-public/naval/vendor/'+f,fs.readFileSync(path.join(web,'vendor',f))];
  })];
  const bundle=zip(all),meta=(f,b)=>({file:f,bytes:b.length,sha256:hash(b)}),m={version,channel,build:'core-receipt.1',extension:meta(extFile,ext),zip:meta(zipFile,bundle),guide:meta(guideFile,guideBytes),manifest};

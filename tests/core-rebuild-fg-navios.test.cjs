@@ -110,6 +110,7 @@ test('pipeline HTTP pareado e Lua FG: comandos enfileirados só confirmam após 
  await w.turn();const code=w.chat.join(' ').match(/\b\d{8}\b/)[0];
  const once=(await (await post('/campanha/confirmar',{code})).json()).once;assert.ok(once);
  await new Promise(ok=>{stream=http.get({hostname:'localhost',family:4,port,path:'/eventos?once='+once,agent:false},res=>{res.setEncoding('utf8');res.on('data',d=>{buf+=d;for(let i;(i=buf.indexOf('\n\n'))>=0;){const x=buf.slice(0,i);buf=buf.slice(i+2);const m=/event: ([\w-]+)\ndata: (.*)/.exec(x);if(m)events.push([m[1],JSON.parse(m[2])]);}});ok();});});
+ assert.equal((await post('/core-map-policy',{room:'a'.repeat(32),blocked:true})).status,200);
  assert.equal((await post('/vinculos',{links:[{id:'id-00001',uid:'p',link:linkP,from:'forja'},{id:'id-00002',uid:'q',link:linkQ,from:'forja'}]})).status,200);
  assert.equal((await post('/valores',{online:true,players:{}})).status,200);
  for(let i=0;i<10;i++)await w.turn();

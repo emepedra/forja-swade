@@ -38,7 +38,17 @@ async function masterProfileLogin(body,setup){
  }catch{return {status:503,data:{error:'try_later'}}}
 }
 const PROFILE_ERRORS=new Set(['invalid_credentials','password_required','invalid_request','invalid_password','request_denied','try_later']);
-function createBridge({setup={},vendor=null,hold=1000,limit=8000,patience=20000,now=Date.now,fgDataDir,campaignName,profileLogin=masterProfileLogin,enableNavalCore=false}={}){
+function packagedChannel(){
+ const file=path.join(__dirname,'bridge-channel.json');
+ if(!fs.existsSync(file))return null;
+ // Pacote desconhecido/corrompido nunca ativa movimento legado.
+ try{return JSON.parse(fs.readFileSync(file,'utf8'))?.channel==='compat'?'compat':'core-rc'}catch{return 'core-rc'}
+}
+function createBridge({setup={},vendor=null,hold=1000,limit=8000,patience=20000,now=Date.now,fgDataDir,campaignName,profileLogin=masterProfileLogin,enableNavalCore=false,coreMode=setup.coreMode===true||enableNavalCore}={}){
+ coreMode=packagedChannel()==='core-rc'||enableNavalCore||coreMode===true;
+ setup={...setup,coreMode};
+ let mapPolicyReady=!coreMode,mapPolicyAnnounce=false;
+
  const campaign=setup.mode==='campaign'?require('./campanha.cjs').createCampaign(resetCampaign,now):null;
  let panelId='';
  const activePanel=id=>!!id&&id===panelId&&usable()&&Date.now()-fgAt<15000;
@@ -58,11 +68,11 @@ function createBridge({setup={},vendor=null,hold=1000,limit=8000,patience=20000,
  const pause=ms=>new Promise(r=>{const end=()=>{clearTimeout(t);waiters.delete(end);r()},t=setTimeout(end,ms);waiters.add(end)});
  const tell=(type,data)=>panel?.write('event: '+type+'\ndata: '+JSON.stringify(data)+'\n\n');
  const showFG=()=>tell('fg',{sheets:sheets.map(({id,name,cur,ficha})=>({id,name,wounds:cur[0]||0,text:describe(cur),ficha}))});
- const usable=()=>(!campaign||campaign.active())&&ready&&online&&!!panel;
+ const usable=()=>(!campaign||campaign.active())&&mapPolicyReady&&ready&&online&&!!panel;
  const proof=require('./verificacao.cjs').verification({sheets:()=>sheets,photos:id=>photos.get(id),binding:id=>bindings.get(id),live:usable,emit:q=>tell('core-proof',q)});
  const navalCore=require("./navios-core.cjs").naviosCore({enabled:enableNavalCore&&!!campaign,live:usable,matches:proof.matches,binding:id=>bindings.get(id),sheets:()=>sheets,emit:tell});
  function resetCampaign(){
-  proof.reset();navalCore.reset();
+  proof.reset();navalCore.reset();mapPolicyReady=!coreMode;mapPolicyAnnounce=false;
   const old=panel;panel=null;panelId='';ready=online=false;fgAt=0;
   sheets=[];raw=sceneHash='';values={};create=[];tags=[];
   clearQueues();for(const map of [links,memory,npcs])map.clear();
@@ -155,6 +165,10 @@ function createBridge({setup={},vendor=null,hold=1000,limit=8000,patience=20000,
   res.writeHead(code,{'Content-Type':type+'; charset=utf-8','Cache-Control':'no-store','X-Frame-Options':'DENY','X-Content-Type-Options':'nosniff','Cross-Origin-Resource-Policy':'same-origin'});res.end(typeof body==='string'?body:JSON.stringify(body))};
  const fromBrowser=h=>Object.keys(h).some(k=>k==='origin'||k==='referer'||k.startsWith('sec-fetch-'));
  const posts={
+  // A Rules monotônica é a fronteira de acesso. O painel só confirma aqui depois
+  // de gravá-la/limpar; painel legado que desconhece o contrato fica indisponível.
+  '/core-map-policy'(b){if(!coreMode||!panel||!b||Object.keys(b).sort().join(',')!=='blocked,room'||b.blocked!==true||!ROOM.test(b.room)||setup.room&&setup.room!==b.room)return false;mapPolicyReady=true;mapPolicyAnnounce=true;wake();return true},
+
   '/core-navios-read'(b){const ok=navalCore.requestSnapshot(b);if(ok)wake();return ok},
   '/core-navios'(b){const ok=navalCore.submit(b);if(ok)wake();return ok},
   '/core-verificar'(b){const ok=proof.submit(b);if(ok)wake();return ok},
@@ -210,7 +224,7 @@ function createBridge({setup={},vendor=null,hold=1000,limit=8000,patience=20000,
    }
    return true}
  };
- const files={'/navios-sync-core.js':['navios-sync-core.js','text/javascript'],'/celular.js':['celular.js','text/javascript'],'/fg-movimento-ui.js':['../fg-movimento-ui.js','text/javascript'],'/':['painel.html','text/html'],'/painel.js':['painel.js','text/javascript'],'/sync.js':['../sync.js','text/javascript'],'/room-access.js':['../room-access.js','text/javascript'],'/recursos.js':['../recursos.js','text/javascript'],'/acao.js':['../acao.js','text/javascript'],'/cena.js':['cena.js','text/javascript'],'/mestre-regras.js':['../mestre-regras.js','text/javascript'],'/npcs.js':['npcs.js','text/javascript'],'/sheet.js':['../sheet.js','text/javascript'],'/ficha-fg.js':['../../personagem/ficha-fg.js','text/javascript'],'/fichas.js':['fichas.js','text/javascript'],'/catalogo.json':['../../catalogo.json','application/json'],'/racas.json':['../../racas.json','application/json'],'/poderes.json':['../../poderes.json','application/json'],'/equipamentos.json':['../../equipamentos.json','application/json']};
+ const files={'/map-policy.js':['map-policy.js','text/javascript'],'/navios-sync-core.js':['navios-sync-core.js','text/javascript'],'/celular.js':['celular.js','text/javascript'],'/fg-movimento-ui.js':['../fg-movimento-ui.js','text/javascript'],'/':['painel.html','text/html'],'/painel.js':['painel.js','text/javascript'],'/sync.js':['../sync.js','text/javascript'],'/room-access.js':['../room-access.js','text/javascript'],'/recursos.js':['../recursos.js','text/javascript'],'/acao.js':['../acao.js','text/javascript'],'/cena.js':['cena.js','text/javascript'],'/mestre-regras.js':['../mestre-regras.js','text/javascript'],'/npcs.js':['npcs.js','text/javascript'],'/sheet.js':['../sheet.js','text/javascript'],'/ficha-fg.js':['../../personagem/ficha-fg.js','text/javascript'],'/fichas.js':['fichas.js','text/javascript'],'/catalogo.json':['../../catalogo.json','application/json'],'/racas.json':['../../racas.json','application/json'],'/poderes.json':['../../poderes.json','application/json'],'/equipamentos.json':['../../equipamentos.json','application/json']};
 
  const server=http.createServer(async(req,res)=>{try{
   const port=server.address().port,url=new URL(req.url,'http://ponte');
@@ -239,7 +253,7 @@ function createBridge({setup={},vendor=null,hold=1000,limit=8000,patience=20000,
     return reply(res,200,'mesapirata4;'+status,'text/plain');
    }
    fgAt=Date.now();const before=JSON.stringify(sheets);raw=url.searchParams.get('f')||'';sheets=readSheets(raw);for(const id of (url.searchParams.get('p')||'').split(','))if(npcs.delete(id)||/^[a-f0-9]{32}$/.test(id))tell('npc',{id});const c=url.searchParams.get('c')||'';sceneHash=/^\d{1,10}$/.test(c)?c:'';if(!sceneHash&&photos.has(SCENE)){photos.delete(SCENE);tell('cena',{text:''})}
-   if(JSON.stringify(sheets)!==before)showFG();const publicSid=proof.beat();tell('vivo',{sessionId:publicSid,observedAt:fgAt});navalCore.beat(publicSid,q.get('nv'));navalCore.ack(q.get('na'));
+   if(JSON.stringify(sheets)!==before||mapPolicyAnnounce&&usable()){showFG();if(usable())mapPolicyAnnounce=false}const publicSid=proof.beat();tell('vivo',{sessionId:publicSid,observedAt:fgAt});if(usable()){navalCore.beat(publicSid,q.get('nv'));navalCore.ack(q.get('na'));}
    const text=await answer(sheets,epoch,publicSid);if(campaign&&campaign.current()!==epoch)return reply(res,200,'mesapirata4;espera','text/plain');fgAt=Date.now();return reply(res,200,text,'text/plain');
   }
   if(url.pathname==='/fg/navios-core'){
@@ -300,7 +314,7 @@ function createBridge({setup={},vendor=null,hold=1000,limit=8000,patience=20000,
   if(url.pathname==='/eventos'){
    if(campaign&&!campaign.open(q.get('once')))return reply(res,403,{});
    // Um painel por vez. O que estava em voo volta a ser perguntado pelo FG.
-   proof.reset();navalCore.reset();panel?.end('event: trocado\ndata: {}\n\n');panel=res;panelId=require("node:crypto").randomUUID();ready=false;online=false;for(const m of memory.values())m.flight=null;
+   proof.reset();navalCore.reset();mapPolicyReady=!coreMode;mapPolicyAnnounce=false;panel?.end('event: trocado\ndata: {}\n\n');panel=res;panelId=require("node:crypto").randomUUID();ready=false;online=false;for(const m of memory.values())m.flight=null;
    res.writeHead(200,{'Content-Type':'text/event-stream','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});res.write(': ok\n\n');showFG();clearQueues();npcs.clear();create=[];tags=[];
    req.on('close',()=>{if(panel===res){if(campaign)return campaign.clear();panel=null;online=false;ready=false;clearQueues();for(const m of memory.values())m.flight=null;wake()}});return;
   }
@@ -321,13 +335,16 @@ function createBridge({setup={},vendor=null,hold=1000,limit=8000,patience=20000,
 
 function load(args){
  const get=k=>args.find(a=>a.startsWith('--'+k+'='))?.slice(k.length+3);
+ const channel=packagedChannel(),compat=args.includes('--legacy-movement');
+ if((channel==='core-rc'||args.includes('--navios-core'))&&compat)throw Error('Core RC não permite movimento legado.');
+ const coreMode=args.includes('--navios-core')||channel==='core-rc'||(channel!=='compat'&&!compat);
  const web=get('web')||path.join(__dirname,'..','..','firebase-public','naval'),file=get('sala'),campaign=args.includes('--campanha');
  if(args.includes('--navios-core')&&!campaign)throw Error('O modo --navios-core exige campanha emparelhada.');
  if(campaign&&args.some(a=>a==='--sala'||a.startsWith('--sala=')))throw Error('Use --campanha ou --sala, nunca os dois.');
  if(!campaign&&!file)throw Error('Indique o arquivo da sala de teste: --sala=caminho; ou use --campanha para a Mesa Pirata publicada.');
  const room=campaign?undefined:fs.readFileSync(file,'utf8').trim();if(!campaign&&!ROOM.test(room))throw Error('O arquivo da sala não tem um código válido.');
  const text=fs.readFileSync(path.join(web,'firebase-config.js'),'utf8'),{config,accessEndpoint}=JSON.parse(text.slice(text.indexOf('{'),text.lastIndexOf('}')+1));
- return {enableNavalCore:campaign&&args.includes('--navios-core'),fgDataDir:process.env.MP_MAP_DATA,campaignName:process.env.MP_MAP_CAMPAIGN,setup:{config,mode:campaign?'campaign':'test',...(room?{room}:{}),accessEndpoint},vendor:path.join(web,'vendor')};
+ return {coreMode,enableNavalCore:campaign&&args.includes('--navios-core'),fgDataDir:process.env.MP_MAP_DATA,campaignName:process.env.MP_MAP_CAMPAIGN,setup:{config,coreMode,mode:campaign?'campaign':'test',...(room?{room}:{}),accessEndpoint},vendor:path.join(web,'vendor')};
 }
 module.exports={createBridge,readSheets,load,PORT};
 if(require.main===module){try{
