@@ -18,9 +18,9 @@ const vector=(text,blank)=>{const v=String(text||'').split('.').slice(0,COUNT).m
 const write=v=>v.map(x=>x===null?'-':x).join('.');
 function readSheets(raw){
  return String(raw||'').split(',').filter(Boolean).slice(0,60).map(row=>{
-  const [id,cur,link,n,base,name='',ficha='',hash='',acao='']=row.split('~');
+  const [id,cur,link,n,base,name='',ficha='',hash='',acao='',result='']=row.split('~');
   const bytes=Buffer.from(/^([0-9a-f]{2})*$/.test(name)?name:'','hex');let text=bytes.toString('utf8');if(text.includes('\ufffd'))text=bytes.toString('latin1');
-  return {id,cur:vector(cur,'-'),link,n:Number(n),base:base==='x'?false:vector(base,'-'),name:text,ficha:CODE.test(ficha)?ficha:'',hash:/^\d{1,10}$/.test(hash)?hash:'',acao:/^[a-f0-9]{8}-[a-z]+$/.test(acao)?acao:''};
+  return {id,...(result?{result}:{}),cur:vector(cur,'-'),link,n:Number(n),base:base==='x'?false:vector(base,'-'),name:text,ficha:CODE.test(ficha)?ficha:'',hash:/^\d{1,10}$/.test(hash)?hash:'',acao:/^[a-f0-9]{8}-[a-z]+$/.test(acao)?acao:''};
  }).filter(s=>ID.test(s.id)&&s.cur&&whole(s.n,1e9)&&s.base!==null);
 }
 
@@ -129,7 +129,7 @@ function createBridge({setup={},vendor=null,hold=1000,limit=8000,patience=20000,
  function actionStep(list){
   const out=[];
   for(const [id,line] of tries){
-   const s=list.find(x=>x.id===id),end=(a,code)=>{line.shift();tell('acao',{id,acao:a.id,code,...(a.sessionId?{sessionId:a.sessionId}:{})})};
+   const s=list.find(x=>x.id===id),end=(a,code,roll)=>{line.shift();tell('acao',{id,acao:a.id,code,...(roll?{roll}:{}),...(a.sessionId?{sessionId:a.sessionId}:{})})};
    while(line.length){const a=line[0];
     if(bindings.get(id)!==a.binding){line.shift();continue}
     if(a.sessionId&&!proof.matches(a.sessionId)){end(a,'perdida');continue}
@@ -137,10 +137,21 @@ function createBridge({setup={},vendor=null,hold=1000,limit=8000,patience=20000,
     if(!s||!confirmed(s,a.binding))break; // so depois de ecoar a chave atual do FG
     if(s.acao.startsWith(a.id)){
      // ACK anterior a primeira entrega nao prova execucao desta operacao.
-     end(a,a.sent?s.acao.slice(9):'perdida');continue
+     const code=a.sent?s.acao.slice(9):'perdida';
+     let roll;
+     if(code==='ok'&&a.sessionId&&s.result?.startsWith(a.sessionId+':'+a.id+':')){
+      const wire=s.result.slice(42);
+      if(wire==='pending'){
+       a.ackAt??=Date.now();
+       if(Date.now()-a.ackAt<4500)break;
+      }
+      const match=/^(failure|success|raise|unknown|damage):(-?\d{1,5})$/.exec(wire);
+      if(match){const total=Number(match[2]);roll=match[1]==='damage'?{total,damage:total}:{total,outcome:match[1]}}
+     }
+     end(a,code,roll);continue
     }
     if(a.sent>=3){end(a,'perdida');continue}
-    a.sent++;out.push(['R',id,a.id,a.target,a.kind,a.item].join('~'));break}
+    a.sent++;out.push(['R',id,a.id,a.target,a.kind,a.item,...(a.sessionId?[a.sessionId]:[])].join('~'));break}
    if(!line.length)tries.delete(id);
   }
   return out;
@@ -186,17 +197,18 @@ function createBridge({setup={},vendor=null,hold=1000,limit=8000,patience=20000,
     if(retiredKeys.has(l.link)||was&&!same(was,l))return false;
    }
    for(const [id,old] of links)if(!same(old,next.get(id))){retiredKeys.add(old.link);cancelBinding(id)}
-   for(const [id,l] of next)if(!bindings.has(id)){cancelBinding(id);bindings.set(id,{id,uid:l.uid,link:l.link})}
+   for(const [id,l] of next)if(!bindings.has(id)){cancelBinding(id);bindings.set(id,{id,uid:l.uid,link:l.link,photoGrant:require('node:crypto').randomUUID(),photoHashes:new Set()})}
    links=next;
    const live=new Set(b.links.map(l=>l.link));for(const k of memory.keys())if(!live.has(k))memory.delete(k);for(const k of live)if(!memory.has(k))memory.set(k,{});
    ready=true;wake();return true},
   // Pacote para uma ficha do FG, valido so para o retrato de onde saiu.
   '/ordens'(b){if(!ID.test(b.id)||!/^\d{1,10}$/.test(b.hash)||!Array.isArray(b.lines)||b.lines.length>400||!b.lines.every(l=>typeof l==='string'&&LINE.test(l)))return false;
    const binding=bindings.get(b.id);if(!usable()||!binding)return false;
-   const photo=photos.get(b.id);if(!photo)return false;
+   if((coreMode||b.grant!==undefined)&&b.grant!==binding.photoGrant)return false;
+   const photo=photos.get(b.id);
    // Um POST atrasado da mesma ficha pode chegar depois de uma nova foto e seu eco.
    // Reconhecer sem executar nem cancelar. A troca de vinculo descarta a foto e o historico.
-   if(photo.hash!==b.hash)return photo.previous.includes(b.hash);
+   if(photo?.hash!==b.hash)return binding.photoHashes.has(b.hash);
    const old=orders.get(b.id);if(!b.lines.length)orders.delete(b.id);else{
     if(old?.binding!==binding||old.hash!==b.hash||old.lines.join()!==b.lines.join())orders.set(b.id,{binding,hash:b.hash,lines:b.lines,sent:0,at:Date.now()});
    }wake();return true},
@@ -273,9 +285,9 @@ function createBridge({setup={},vendor=null,hold=1000,limit=8000,patience=20000,
    const q=k=>url.searchParams.get(k)||'',id=q('i'),hash=q('h'),p=Number(q('p')),t=Number(q('t'));if(!ID.test(id)||!/^\d{1,10}$/.test(hash)||!whole(p,200)||!whole(t,200)||p<1||p>t)return reply(res,400,{});
    let x=parts.get(id);if(x?.hash!==hash)parts.set(id,x={hash,d:[]});x.d[p-1]=q('d');fgAt=Date.now();
    if(x.d.filter(v=>v!==undefined).length===t){
-    parts.delete(id);const old=photos.get(id),text=x.d.join('');
-    const previous=!old?[]:old.hash===hash?old.previous:[old.hash,...old.previous.slice(0,1)];
-    photos.set(id,{hash,text,previous});tell(id===SCENE?'cena':'ficha',{id,hash,text})}
+    parts.delete(id);const text=x.d.join('');
+    const binding=bindings.get(id);binding?.photoHashes.add(hash);
+    photos.set(id,{hash,text});tell(id===SCENE?'cena':'ficha',{id,hash,text,...(coreMode&&id!==SCENE?{grant:binding?.photoGrant??null}:{})})}
    return reply(res,200,'mesapirata4;recebido','text/plain');
   }
   // Abrir o painel por um link ou por outro programa pode. Outro site ler ou embutir a ponte, nao.

@@ -13,7 +13,7 @@ async function setup(opts={}){
  const poll=async(...rows)=>(await call('/fg/sync?f='+encodeURIComponent(rows.join(',')))).body;
  const photo=async(id=L.id)=>call('/fg/ficha?i='+id+'&h=8&t=1&p=1&d=A');
  const links=async(...links)=>a.equal((await call('/vinculos',{links})).status,200);
- const connect=async()=>{await call('/eventos');await links(L,L2);await call('/valores',{online:true,players:{}})};
+ const connect=async()=>{await call('/eventos');if(opts.coreMode)await call('/core-map-policy',{blocked:true,room:'a'.repeat(32)});await links(L,L2);await call('/valores',{online:true,players:{}})};
  await connect();return {call,poll,photo,links,events,connect};
 }
 const emitted=(body,kind,id=L.id)=>body.split('\n').some(x=>x.startsWith(kind+'~'+id+'~'));
@@ -27,6 +27,7 @@ test('ordens atrasadas da foto anterior não substituem nem cancelam a fila atua
   a.equal((await m.call('/ordens',{id:'pj3',hash:'8',lines:payload})).status,400,'sem vínculo');
  }
  await m.call('/fg/ficha?i=pj&h=7&t=1&p=1&d=old');
+ for(const hash of ['5','6','10'])await m.call('/fg/ficha?i=pj&h='+hash+'&t=1&p=1&d=next');
  await m.photo();
  a.equal((await m.call('/ordens',order())).status,200);
  for(const payload of [[],lines]){
@@ -76,4 +77,15 @@ test('photo received during unlink cannot authorize an edit immediately after re
 });
 test('W with three failed deliveries is not rearmed by elapsed time without a change',async()=>{
  const m=await setup({patience:35});await m.photo();await m.call('/ordens',order());for(let i=0;i<3;i++)a.equal(emitted(await m.poll(row()),'W'),true);await new Promise(r=>setTimeout(r,55));const b=await m.poll(row());a.equal(emitted(b,'W'),false);a.doesNotMatch(b,/Q~pj/);a.equal(m.events.filter(([k])=>k==='teimosa').length,1);
+});
+
+test('Core rejeita a resposta do vínculo anterior mesmo quando o novo dono tem o mesmo hash',async()=>{
+ const m=await setup({coreMode:true});
+ const grant=()=>m.events.filter(([type])=>type==='ficha').at(-1)[1].grant;
+ await m.photo();const old=grant();
+ await m.links(N);await m.photo();
+ for(const lines of [[],order().lines]){
+  a.equal((await m.call('/ordens',{...order(),grant:old,lines})).status,400);
+  a.equal((await m.call('/ordens',{...order(),grant:grant(),lines})).status,200);
+ }
 });

@@ -42,3 +42,7 @@ Commands:
 - D-CORE-10: somente marinheiros comuns entram na contagem operacional/ideal e CP; PJs e NPCs oficiais mantêm vínculos e funções separados. A regra não libera mecanicamente ações navais sem integração FG.
 - Liberações globais: masterRelease({feature,value,scope:"party",expectedValue?}) com CAS no Firebase; teto de 0 a 20, remoção para voltar ao padrão. Não são liberações individuais.
 - Edição mestre: masterEdit({kind:"character",id,profileId,revision,patch}) para ficha confirmada, aceita apenas name/concept/background. Requer capacidade, mesmo perfil/personagem/revisão e recibo da ponte. Campos mecânicos não estão habilitados.
+
+- `query('combat')` e `subscribe('combat', {}, callback)` retornam `{initiative: string[], active: string|null, myTurn, canEndTurn, sessionId, turnId}`. A ordem e os nomes vêm do rastreador filtrado pelo FG. Só a ação nativa de passar a rodada atual habilita a confirmação. Sem pulso vigente a ordem fica vazia. A ficha confirma com `endTurn({sessionId,turnId,requestId})` e aguarda o recibo do próprio jogador.
+
+- O recibo de `action` identifica `requestId`, `commandId` e `sessionId`. Um resultado público correlacionado pode incluir `roll:{total,outcome}` (failure, success, raise ou unknown) ou `roll:{total,damage}`. Sem resolução reconhecida, o ACK confirma apenas a execução. A ponte aguarda até 4,5 s após observar um ACK com resolução pendente. Os campos de callback e a indicação explícita de rolagem pública estão testados com Fengari e pendem de confirmação no SWADE físico.

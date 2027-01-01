@@ -31,15 +31,17 @@ async function panel(bridge){
  const s={room:'a'.repeat(32),owner:true,streams:0,watch:{},calls:[]};
  const snap=v=>({val:()=>v});
  const auth={currentUser:{uid:'u'},onAuthStateChanged(fn){s.auth=fn;fn(this.currentUser)},signOut(){this.currentUser=null;return s.auth(null)}};
+ const stored=new Map();
  const db={ref:path=>({
-  once:async()=>snap(path.endsWith('ownerReady')?s.owner:path==='.info/connected'?true:s.room),
+  set:async value=>stored.set(path,value),
+  once:async()=>snap(stored.has(path)?stored.get(path):path.startsWith('forjaNaval/actions/')?null:path.endsWith('ownerReady')?s.owner:path==='.info/connected'?true:s.room),
   on(_,fn,err){s.watch[path]={fn,err};if(path.includes('/access/'))fn(snap({role:'manager'}))},off(){}
  })};
  const unit={open(){},close(){},refresh(){}};
- const ctx={document:{getElementById:el,createElement:()=>({append(){}})},window:{PonteFichas:unit,PonteNpcs:unit,PonteCena:unit,ForjaFGMovimento:{mount:()=>()=>{}}},
+ const ctx={document:{getElementById:el,createElement:()=>({append(){}})},window:{ForjaCoreMapPolicy:require('../naval/fg/map-policy.js'),PonteFichas:unit,PonteNpcs:unit,PonteCena:unit,ForjaFGMovimento:{mount:()=>()=>{}}},
  ForjaNavalSync:{connectAuth:async()=>({db,auth,sdk:{database:{ServerValue:{}}}}),isLinkUser:async u=>!!u},
  ForjaRoomAccess:{createClient:()=>({})},ForjaRecursos:{},localStorage:{getItem:()=>null},
- setInterval:fn=>{s.poll=fn;ready()},clearInterval(){},clearTimeout,
+ setInterval:fn=>{s.poll=fn;ready()},clearInterval(){},setTimeout,clearTimeout,
  EventSource:class{constructor(path){
   s.streams++;s.es=this;
   if(!bridge)queueMicrotask(()=>this.onopen?.());
@@ -143,7 +145,7 @@ for(const reason of ['owner','room','logout','offline','erro SSE','permissão'])
   const {s,el,snap}=await panel(),input=el('nomeCampanhaFG'),go=el('conectarCampanha');
   input.value='12345678';input.oninput();
   await Promise.all([go.onclick(),go.onclick()]);await tick();
-  assert.equal(s.streams,1);assert.ok(!s.closed);assert.equal(input.value,'');assert.ok(s.calls.includes('/vinculos'));
+  assert.equal(s.streams,1);assert.ok(!s.closed);assert.equal(input.value,'');assert.ok(s.calls.includes('/vinculos'));assert.ok(s.calls.indexOf('/core-map-policy')>=0&&s.calls.indexOf('/core-map-policy')<s.calls.indexOf('/vinculos'));
   if(reason==='owner')s.watch['forjaNaval/ownerReady'].fn(snap(false));
   if(reason==='permissão')s.watch['forjaNaval/ownerReady'].err();
   if(reason==='room')s.watch['forjaNaval/campaignRoom'].fn(snap('b'.repeat(32)));

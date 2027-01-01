@@ -144,6 +144,15 @@ function Progression({ s, cap, revision, disabled, run }) {
     </div>
   );
 }
+function receiptText(kind,payload,data) {
+  if(kind==='endTurn') return 'Fim do turno confirmado pelo Fantasy Grounds.';
+  if(kind!=='action'||!/^([wsapd]):/.test(payload.id)) return 'Alteração confirmada pelo Fantasy Grounds.';
+  const roll=data?.roll;
+  if(!roll) return 'Ação confirmada. Resultado no Fantasy Grounds.';
+  if(roll.damage!=null) return 'Dano: '+roll.damage+'.';
+  const labels={failure:'Falha',success:'Sucesso',raise:'Ampliação',unknown:'Resultado no Fantasy Grounds'};
+  return 'Total: '+roll.total+' · '+labels[roll.outcome]+'.';
+}
 function GameAction({ a, disabled, run }) {
   const [target, setTarget] = useState('');
   return (
@@ -185,6 +194,23 @@ function GameAction({ a, disabled, run }) {
     </article>
   );
 }
+function CombatTurn({combat, disabled, run}) {
+  const [confirm, setConfirm] = useState(false);
+  const [ended, setEnded] = useState(false);
+  return <section className="panel">
+    <h2>Iniciativa</h2>
+    <ol>{combat.initiative.map((name, i) => <li key={i}>{name}</li>)}</ol>
+    <p>{combat.myTurn ? 'Sua vez' : combat.active ? 'Vez de ' + combat.active : 'Aguardando combatente revelado'}</p>
+    {combat.canEndTurn && !ended && (confirm ? <div className="row">
+      <button disabled={disabled} onClick={async () => {
+        setConfirm(false);
+        const ok = await run('endTurn', {sessionId:combat.sessionId,turnId:combat.turnId,requestId:crypto.randomUUID()});
+        if (ok) setEnded(true);
+      }}>Confirmar fim do turno</button>
+      <button onClick={() => setConfirm(false)}>Cancelar</button>
+    </div> : <button disabled={disabled} onClick={() => setConfirm(true)}>Encerrar turno</button>)}
+  </section>;
+}
 function DetailList({ ids, lookup, extra = () => '' }) {
   return ids.length ? (
     <ul>
@@ -208,9 +234,10 @@ function DetailList({ ids, lookup, extra = () => '' }) {
 }
 export default function Sheet({ api, session, onNavigate }) {
   const [state, reload] = useQuery(api, 'sheet', true),
-    [bridge] = useQuery(api, 'bridge', true);
+    [bridge] = useQuery(api, 'bridge', true),
+    [combat] = useQuery(api, 'combat', true);
   const [busy, setBusy] = useState(false),
-    [pending, setPending] = useState(false),
+    [pending, setPending] = useState(null),
     [status, setStatus] = useState(''),
     lock = useRef(false);
   if (!state?.ok) return <Retry state={state} reload={reload} />;
@@ -234,17 +261,45 @@ export default function Sheet({ api, session, onNavigate }) {
     try {
       const r = await api.command(kind, payload);
       if (r.pending) {
-        setPending(true);
+        setPending({kind,payload,sessionId:bridge.data.sessionId});
         setStatus(errorText(r));
       } else if (!r.ok) setStatus(errorText(r));
       else {
-        setStatus('Alteração confirmada pelo Fantasy Grounds.');
+        setStatus(receiptText(kind,payload,r.data));
         reload();
+        return true;
       }
     } catch (e) {
       setStatus(e.message);
     } finally {
       lock.current = false;
+      setBusy(false);
+    }
+  }
+  async function checkPending() {
+    if (!pending || lock.current || !connected) return;
+    if (pending.sessionId !== bridge.data.sessionId) {
+      setPending(null);
+      setStatus('A sessão anterior terminou sem recibo. Confira no FG antes de fazer outra ação.');
+      reload();
+      return;
+    }
+    if (!pending.payload.requestId) {
+      // Sem identificador não há recibo a consultar: relê a ficha e devolve a decisão ao jogador.
+      setPending(null);
+      setStatus('Ficha consultada. Confira os valores antes de repetir.');
+      reload();
+      return;
+    }
+    lock.current=true;
+    setBusy(true);
+    try {
+      const r=await api.command(pending.kind,pending.payload);
+      if (!r.pending) setPending(null);
+      setStatus(r.ok ? receiptText(pending.kind,pending.payload,r.data) : errorText(r));
+      reload();
+    } finally {
+      lock.current=false;
       setBusy(false);
     }
   }
@@ -427,7 +482,7 @@ export default function Sheet({ api, session, onNavigate }) {
     />,
   ]);
   return (
-    <main className="stack">
+    <main className="stack player-sheet">
       <header>
         <h1>{s.name || 'Ficha em jogo'}</h1>
         <Portrait
@@ -470,9 +525,11 @@ export default function Sheet({ api, session, onNavigate }) {
       {pending && (
         <div className="panel">
           <p>Confira a ficha confirmada antes de repetir uma operação.</p>
-          <button onClick={reload}>Consultar novamente</button>
+          <button disabled={!connected || busy} onClick={checkPending}>Consultar novamente</button>
         </div>
       )}
+      {combat?.ok && combat.data?.initiative?.length > 0 && <CombatTurn
+        key={combat.data.sessionId + '/' + combat.data.turnId} combat={combat.data} disabled={disabled} run={run} />}
       <Sections items={sections} />
     </main>
   );

@@ -26,7 +26,7 @@ createRoot(document.querySelector('#root')).render(React.createElement(MapTurn,{
 `;
 // Só o adaptador é fictício. O módulo abaixo existe no servidor de teste, nunca no build.
 test('Mapa real no navegador: privacidade, D-pad, rascunho, ação e confirmação', {timeout:60000},async()=>{
-  const srv=await createServer({root,configFile:false,cacheDir:'node_modules/.cache/ensaio-mapa-vite',server:{host:'127.0.0.1',port:0},
+  const srv=await createServer({root,configFile:false,cacheDir:'node_modules/.cache/ensaio-mapa-vite',resolve:{dedupe:['react','react-dom']},optimizeDeps:{noDiscovery:true,include:['react','react-dom/client','react/jsx-runtime','react/jsx-dev-runtime']},server:{host:'127.0.0.1',port:0},
     logLevel:'error',plugins:[{name:'ensaio-isolado',resolveId(id){return id==='/gameplay-fixture.jsx'?entry:null},
       load(id){return id===entry?fixture:null},configureServer(server){server.middlewares.use((req,res,next)=>{
         if(req.url?.split('?')[0]!=='/ensaio')return next();res.setHeader('Content-Type','text/html; charset=utf-8');

@@ -30,7 +30,7 @@ const api={
 };createRoot(document.getElementById('root')).render(React.createElement(App,{api}));
 `;
 test('shell real: entrada, papel, PIN, troca de perfil e navegação responsiva', {timeout:90000}, async t=>{
-  const server=await createServer({root,configFile:false,esbuild:{jsx:"automatic"},logLevel:'error',server:{host:'127.0.0.1',port:0,fs:{allow:[resolve(root,'..')]}},plugins:[{
+  const server=await createServer({root,configFile:false,cacheDir:resolve(root,"node_modules/.vite-shell-test"),esbuild:{jsx:"automatic"},resolve:{dedupe:['react','react-dom']},optimizeDeps:{noDiscovery:true,include:['react','react-dom/client','react/jsx-runtime','react/jsx-dev-runtime']},logLevel:'error',server:{host:'127.0.0.1',port:0,fs:{allow:[resolve(root,'..')]}},plugins:[{
     name:'shell-fixture-local',resolveId(id){return id==='/shell-fixture.jsx'?entry:null;},load(id){return id===entry?script:null;},
     configureServer(s){s.middlewares.use((req,res,next)=>{if(req.url?.split('?')[0]!=='/__shell')return next();res.setHeader('Content-Type','text/html');res.end('<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><div id="root"></div><script type="module" src="/shell-fixture.jsx"></script>');});}
   }]});
@@ -38,6 +38,7 @@ test('shell real: entrada, papel, PIN, troca de perfil e navegação responsiva'
   const options={headless:true};if(!existsSync(chromium.executablePath())){const exe=[process.env.PROGRAMFILES+'/Google/Chrome/Application/chrome.exe',process.env['PROGRAMFILES(X86)']+'/Google/Chrome/Application/chrome.exe','/usr/bin/chromium'].find(existsSync); if(exe)options.executablePath=exe;}
   const browser=await chromium.launch(options);t.after(()=>browser.close());
   const page=await browser.newPage({viewport:{width:1440,height:900}}); const errors=[];page.setDefaultTimeout(7000);page.on('pageerror',e=>errors.push(e.message));
+  const trail=[];page.on('framenavigated',()=>trail.push('navegou'));page.on('requestfailed',r=>trail.push('falhou '+r.url().slice(-60)));page.on('console',m=>m.type()==='error'&&trail.push(m.text().slice(0,200)));
   await page.goto('http://127.0.0.1:'+server.httpServer.address().port+'/__shell');
   await page.getByRole('button',{name:/Mestre fictício/}).click();
   await page.getByLabel(/PIN obrigatório/).fill('0000');
@@ -51,7 +52,11 @@ test('shell real: entrada, papel, PIN, troca de perfil e navegação responsiva'
   await page.getByRole('button',{name:/Jogador fictício/}).click();
   await page.getByRole('button',{name:'Entrar',exact:true}).click();
   await page.getByRole('button',{name:'Trocar perfil',exact:true}).waitFor();
-  await page.getByRole('button',{name:'Salvar rascunho'}).waitFor();
+  // Registra (T-CORE-18) o que estava na tela em vez de só o tempo esgotado.
+  await page.getByRole('button',{name:'Salvar rascunho'}).waitFor().catch(async e=>{
+    const seen=await page.evaluate(()=>document.body.innerText.slice(0,600));
+    throw Error(e.message+'\nTela: '+JSON.stringify(seen)+'\nEventos: '+JSON.stringify(trail.slice(-12))+'\nErros: '+errors.join(' | '));
+  });
   for (const width of [1440,686,430,390,320]) {await page.setViewportSize({width,height:844});const overflow=await page.evaluate(()=>({w:document.documentElement.scrollWidth,v:innerWidth,bad:[...document.querySelectorAll('*')].filter(el=>el.getBoundingClientRect().right>innerWidth+1).slice(0,8).map(el=>[el.tagName,el.className,Math.round(el.getBoundingClientRect().right)])}));assert.ok(overflow.w<=width+1,'Overflow em '+width+': '+JSON.stringify(overflow));}
     assert.deepEqual(errors,[]);
   // Uma consulta antiga não pode restaurar sessão/ponte revogada pela inscrição.
