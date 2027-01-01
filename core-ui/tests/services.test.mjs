@@ -62,6 +62,31 @@ test('ACK perdido e reconexão não repetem comando',async()=>{
  assert.equal(res.ok,false);assert.equal(res.pending,true);assert.equal((await f.api.command('action',p)).pending,true);assert.equal(f.writes.length,1);
  f.put('.info/connected',false);assert.equal((await f.api.command('action',{...p,requestId:'client-3'})).ok,false); assert.equal(f.writes.length,1);
 });
+test('consultar uma ação barrada pela anterior nunca a envia; só um novo clique envia',async()=>{
+ const f=fixture(),p={id:'a:vigor'},sid='a'.repeat(32);
+ assert.equal((await f.api.command('action',{...p,requestId:'primeira'})).pending,true);
+ const blocked=await f.api.command('action',{...p,requestId:'barrada'});
+ // Não foi enviada: a tela não pode guardá-la como pendente e reenviá-la ao consultar.
+ assert.equal(blocked.ok,false);assert.notEqual(blocked.pending,true);assert.equal(f.writes.length,1);
+ f.put(a+'/state',{acts:f.rows.get(a+'/state').acts,done:{id:f.writes[0][1].id,sessionId:sid,code:'ok'}});
+ assert.equal((await f.api.command('action',{...p,requestId:'primeira'})).ok,true);assert.equal(f.writes.length,1);
+});
+test('ação perdida encerra a espera, avisa para conferir no FG e libera uma nova intenção',async()=>{
+ const f=fixture(),p={id:'a:vigor'},sid='a'.repeat(32),acts=f.rows.get(a+'/state').acts;
+ const job=f.api.command('action',{...p,requestId:'some'});await new Promise(r=>setTimeout(r,8));
+ f.put(a+'/state',{acts,done:{id:f.writes[0][1].id,sessionId:sid,code:'perdida'}});
+ const lost=await job;assert.equal(lost.ok,false);assert.notEqual(lost.pending,true);assert.match(lost.error,/Confira/);
+ const again=await f.api.command('action',{...p,requestId:'some'});
+ assert.notEqual(again.pending,true);assert.equal(f.writes.length,1,'consultar não reenvia');
+ const next=f.api.command('action',{...p,requestId:'nova'});await new Promise(r=>setTimeout(r,8));
+ assert.equal(f.writes.length,2);f.put(a+'/state',{acts,done:{id:f.writes[1][1].id,sessionId:sid,code:'ok'}});assert.equal((await next).ok,true);
+});
+test('ação que expirou e depois foi perdida também libera ao consultar',async()=>{
+ const f=fixture(),p={id:'a:vigor',requestId:'tarde'},sid='a'.repeat(32);
+ assert.equal((await f.api.command('action',p)).pending,true);
+ f.put(a+'/state',{acts:f.rows.get(a+'/state').acts,done:{id:f.writes[0][1].id,sessionId:sid,code:'perdida'}});
+ const seen=await f.api.command('action',p);assert.equal(seen.ok,false);assert.notEqual(seen.pending,true);assert.equal(f.writes.length,1);
+});
 test('cadastro com PIN aplica proteção separada e informa falha parcial sem recadastrar',async()=>{
  const f=fixture();let count=0,protectedCount=0;f.t.client.create=async()=>{count++;return {ok:true}};f.t.client.protect=async()=>{protectedCount++;return {ok:false,error:'try_later'}};
  const r=await f.api.command('createProfile',{name:'Teste',pin:'1234'});assert.equal(r.code,'profile_created_unprotected');assert.equal(r.data.uid,uid);assert.equal(count,1);assert.equal(protectedCount,1);

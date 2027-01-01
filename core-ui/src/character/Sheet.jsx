@@ -284,7 +284,13 @@ export default function Sheet({ api, session, onNavigate }) {
       reload();
       return;
     }
-    if (!pending.payload.requestId) { reload(); return; }
+    if (!pending.payload.requestId) {
+      // Sem identificador não há recibo a consultar: relê a ficha e devolve a decisão ao jogador.
+      setPending(null);
+      setStatus('Ficha consultada. Confira os valores antes de repetir.');
+      reload();
+      return;
+    }
     lock.current=true;
     setBusy(true);
     try {
