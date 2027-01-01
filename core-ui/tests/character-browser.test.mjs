@@ -32,6 +32,11 @@ test(
       configFile: false,
       cacheDir: resolve(root, 'node_modules/.vite-character-test'),
       esbuild: { jsx: 'automatic' },
+      resolve: { dedupe: ['react', 'react-dom'] },
+      optimizeDeps: {
+        noDiscovery: true,
+        include: ['react', 'react-dom/client', 'react/jsx-runtime', 'react/jsx-dev-runtime'],
+      },
       logLevel: 'error',
       server: {
         host: '127.0.0.1',

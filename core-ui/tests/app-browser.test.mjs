@@ -30,7 +30,7 @@ const api={
 };createRoot(document.getElementById('root')).render(React.createElement(App,{api}));
 `;
 test('shell real: entrada, papel, PIN, troca de perfil e navegação responsiva', {timeout:90000}, async t=>{
-  const server=await createServer({root,configFile:false,esbuild:{jsx:"automatic"},logLevel:'error',server:{host:'127.0.0.1',port:0,fs:{allow:[resolve(root,'..')]}},plugins:[{
+  const server=await createServer({root,configFile:false,cacheDir:resolve(root,"node_modules/.vite-shell-test"),esbuild:{jsx:"automatic"},resolve:{dedupe:['react','react-dom']},optimizeDeps:{noDiscovery:true,include:['react','react-dom/client','react/jsx-runtime','react/jsx-dev-runtime']},logLevel:'error',server:{host:'127.0.0.1',port:0,fs:{allow:[resolve(root,'..')]}},plugins:[{
     name:'shell-fixture-local',resolveId(id){return id==='/shell-fixture.jsx'?entry:null;},load(id){return id===entry?script:null;},
     configureServer(s){s.middlewares.use((req,res,next)=>{if(req.url?.split('?')[0]!=='/__shell')return next();res.setHeader('Content-Type','text/html');res.end('<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><div id="root"></div><script type="module" src="/shell-fixture.jsx"></script>');});}
   }]});
@@ -52,7 +52,7 @@ test('shell real: entrada, papel, PIN, troca de perfil e navegação responsiva'
   await page.getByRole('button',{name:/Jogador fictício/}).click();
   await page.getByRole('button',{name:'Entrar',exact:true}).click();
   await page.getByRole('button',{name:'Trocar perfil',exact:true}).waitFor();
-  // Falha rara e ainda sem causa (T-CORE-18): registra o que estava na tela em vez de só o tempo esgotado.
+  // Registra (T-CORE-18) o que estava na tela em vez de só o tempo esgotado.
   await page.getByRole('button',{name:'Salvar rascunho'}).waitFor().catch(async e=>{
     const seen=await page.evaluate(()=>document.body.innerText.slice(0,600));
     throw Error(e.message+'\nTela: '+JSON.stringify(seen)+'\nEventos: '+JSON.stringify(trail.slice(-12))+'\nErros: '+errors.join(' | '));
