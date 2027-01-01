@@ -75,12 +75,12 @@ jobs:
           - project: demo-core-servicos
             ports: '[9099,9000,9199]'
             command: CORE_SERVICES_DEMO=1 node --test core-ui/tests/services-emulator.test.mjs
+          # ficha-e2e e naval-fg-e2e ficam fora: abrem o index.html antigo, que o Core substitui (T-CORE-17).
           - project: demo-forja-naval
             ports: '[9099,9000,9199]'
             command: >-
               node --test --test-concurrency=1 --test-force-exit tests/link-auth.emulator.cjs tests/naval-wounds.emulator.cjs
               && MESA_CORE_PHYSICAL_DEMO=1 node --test tests/core-rebuild-fg-npc-faction.test.cjs
-              && node tests/ficha-e2e.cjs && node tests/naval-fg-e2e.cjs
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
