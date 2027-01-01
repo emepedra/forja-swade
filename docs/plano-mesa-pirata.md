@@ -22,6 +22,23 @@ A lista de itens é de Pedra. Os marcados com ➕ são sugestões do Claude, ain
 - **O Codex assume o código.** O Claude parou por falta de cota e só documenta. Nada ficou fora do GitHub, exceto o pacote do site e a configuração de produção, no PC de Pedra.
 - **O PC do mestre é lento.** Não aumente a frequência das consultas entre o FG e a ponte.
 
+## O que Pedra decidiu em 31/12 (vale sobre o que for diferente abaixo)
+
+Funcional até **03/01** e com a arte aplicada até **05/01**. A base é o Core (`mesa-pirata-core-rebuild`). Ordem:
+
+| # | Item | Estado em 31/12 |
+|---|---|---|
+| 1 | Navios dentro do FG | Candidato pronto, testado só em simulação. Falta o FG real, em 02/01 ([roteiro](superpowers/relatorios/navio-fg.md)) |
+| 2 | Recursos dos personagens do FG fora do FG | Existe no Core. Falta o FG real |
+| 3 | Navio no app, para os jogadores | Leitura pronta no candidato do item 1. Falta o FG real |
+| 4 | Criação simples e ficha autoexplicativa | A conferir no Core |
+| 5 | Recursos em via dupla | A conferir no Core |
+| 6 | Level up no app | A conferir no Core |
+| 7 | Ações no app | Só se sobrar tempo (PR 46 corrigiu os defeitos conhecidos) |
+| 8 | Movimento no app | Depois de 05/01 |
+
+Detalhes: D-NAVIO-FG-01, D-ESCOPO-01 e D-ARTE-01 no [registro de decisões](registro-decisoes.md).
+
 ## Retomar aqui
 
 Confira os [PRs abertos](https://github.com/emepedra/forja-swade/pulls) antes de começar. Eles valem mais que esta lista.

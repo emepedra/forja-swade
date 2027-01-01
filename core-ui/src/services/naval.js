@@ -5,9 +5,9 @@ const pending=()=>({...fail('A operação naval aguarda confirmação. Não repi
 const list=x=>values(x).filter(v=>v&&typeof v==='object');
 const label=x=>typeof x==='string'?x.slice(0,120):'';
 function project(v){
- const ships=list(v.ships).filter(x=>ident(x.id)).map(x=>({id:x.id,name:label(x.name),roles:list(x.roles).filter(r=>ident(r.id)).map(r=>({id:r.id,name:label(r.name),...(r.occupant?{occupant:ident(r.occupant.id)&&['npc','player'].includes(r.occupant.kind)?{id:r.occupant.id,kind:r.occupant.kind,name:label(r.occupant.name)}:{kind:'unknown'}}:{})}))}));
+ const ships=list(v.ships).filter(x=>ident(x.id)).map(x=>({id:x.id,name:label(x.name),...(x.state?{state:Object.fromEntries(['type','cp','cpLimit','wounds','woundsMax','morale','commonCrew'].filter(k=>x.state[k]!==undefined).map(k=>[k,x.state[k]]))}:{}),roles:list(x.roles).filter(r=>ident(r.id)).map(r=>({id:r.id,name:label(r.name),...(r.occupant?{occupant:ident(r.occupant.id)&&['npc','player'].includes(r.occupant.kind)?{id:r.occupant.id,kind:r.occupant.kind,name:label(r.occupant.name)}:{kind:'unknown'}}:{})}))}));
  const ids=new Set(ships.map(s=>s.id)),requests=list(v.requests).filter(r=>ident(r.id)&&ids.has(r.shipId)&&r.status==='pending').map(r=>({id:r.id,shipId:r.shipId,fromShipId:ids.has(r.fromShipId)?r.fromShipId:null,profileId:ident(r.profileId)?r.profileId:null,name:label(r.name),shipName:ships.find(s=>s.id===r.shipId)?.name,status:r.status}));
- return {sessionId:v.sessionId,revision:v.revision,shipId:ids.has(v.shipId)?v.shipId:null,ships,requests,memberships:list(v.memberships).filter(m=>ident(m.profileId||m.id)&&ids.has(m.shipId)).map(m=>({profileId:m.profileId||m.id,shipId:m.shipId}))};
+ return {hostOnly:v.hostOnly===true,sessionId:v.sessionId,revision:v.revision,shipId:ids.has(v.shipId)?v.shipId:null,ships,requests,memberships:list(v.memberships).filter(m=>ident(m.profileId||m.id)&&ids.has(m.shipId)).map(m=>({profileId:m.profileId||m.id,shipId:m.shipId}))};
 }
 const pathOf=c=>'forjaNaval/coreNaval/'+c.room;
 const projectionPath=c=>pathOf(c)+(c.session.role==='master'?'/master':'/players/'+c.uid);
@@ -18,20 +18,21 @@ export async function readNaval(t,c,bridge){
  if(v?.configured!==true||v.sessionId!==beat.sessionId||!Number.isFinite(age)||age<-1000||age>15000||!Number.isSafeInteger(v.revision)||v.revision<0||!c.valid())return null;
  const p=project(v);if(v.shipId&&!p.shipId)return null;return p;
 }
-const simpleShip=s=>({id:s.id,name:s.name,roles:s.roles,hull:null,maxHull:null,crew:[],actions:[],membershipKnown:true,capabilities:{navalAction:false}});
+const simpleShip=s=>({id:s.id,name:s.name,roles:s.roles,...s.state,hull:Number.isFinite(s.state?.wounds)&&Number.isFinite(s.state?.woundsMax)?Math.max(0,s.state.woundsMax-s.state.wounds):null,maxHull:s.state?.woundsMax??null,crew:[],actions:[],membershipKnown:true,capabilities:{navalAction:false}});
 export function navalShip(v,c,selected){
  if(!v)return null;
  const s=v.ships.find(x=>x.id===(selected??v.shipId));
  if(selected&&!s)return null;
  const myRoleId=c.session.role==='player'?s?.roles.find(r=>r.occupant?.kind==='player'&&r.occupant.id===c.uid)?.id:null;
  return {...(s?simpleShip(s):{id:null,name:'',roles:[],crew:[],hull:null,maxHull:null,actions:[],membershipKnown:true}),
- sessionId:v.sessionId,revision:v.revision,myRoleId,eligibleShips:c.session.role==='player'?v.ships.map(({id,name})=>({id,name})):[],requests:v.requests,
- capabilities:{requestShip:c.session.role==='player',selectRole:c.session.role==='player'&&!!s,navalAction:false}};
+ hostOnly:v.hostOnly===true,sessionId:v.sessionId,revision:v.revision,myRoleId,eligibleShips:c.session.role==='player'?v.ships.map(({id,name})=>({id,name})):[],requests:v.requests,
+ capabilities:{requestShip:!v.hostOnly&&c.session.role==='player',selectRole:!v.hostOnly&&c.session.role==='player'&&!!s,navalAction:false}};
 }
 export function navalMaster(v){return {sessionId:v.sessionId,revision:v.revision,ships:v.ships.map(simpleShip),requests:v.requests,memberships:v.memberships}}
 export async function sendNaval({t,c,kind,p,bridge,timeout,storage}){
  const master=c.session.role==='master',root=pathOf(c),view=await readNaval(t,c,bridge);
  if(!view||!validId(p.sessionId)||p.sessionId!==view.sessionId||p.revision!==view.revision||!t.transaction||!storage)return fail('A sessão ou a revisão naval mudou. Atualize a mesa.');
+ if(view.hostOnly)return fail('O mestre edita o navio no Fantasy Grounds.');
  if(master!==(kind==='decideShipRequest'))return fail('Seu perfil não permite esta operação naval.');
  let body;
  if(kind==='requestShip'){

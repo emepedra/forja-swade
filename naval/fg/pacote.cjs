@@ -56,6 +56,12 @@ function guide(version,extHash){
   'Se necessário desfazer: feche o FG, retire esta extensão e restaure o backup anterior. A versão anterior exige a ponte correspondente.', ''
  ].join('\r\n'),'utf8');
 }
+function extensionBytes(extRoot,sourceXml){
+ const txt=sourceXml.toString('latin1');
+ const scripts=[...txt.matchAll(/<script\b[^>]*\bfile="(scripts\/[A-Za-z0-9_]+\.lua)"[^>]*\/>/g)].map(m=>m[1]);
+ if(!scripts.includes('scripts/mesa_pirata_movimento.lua')||!scripts.includes('scripts/mesa_pirata_ponte.lua')||new Set(scripts).size!==scripts.length)throw Error('Extensão unificada incompleta.');
+ return zip([['extension.xml',sourceXml],...scripts.map(n=>[n,fs.readFileSync(path.join(extRoot,n))])]);
+}
 function stagePackage({root=path.resolve(__dirname,'../..'),out=path.join(root,'firebase-public'),web=path.join(out,'naval'),channel='compat'}={}){
  const file=path.join(web,'firebase-config.js');
  if(!fs.existsSync(file))return null;
@@ -67,9 +73,7 @@ function stagePackage({root=path.resolve(__dirname,'../..'),out=path.join(root,'
  // O RC distingue inclusive o XML lido pelo FG. O pipeline antigo mantém os nomes de download.
  const rc=channel==='core-rc',version=rc?'0.9.5':baseVersion,artifact=rc?version+'-core-rc':version;
  const sourceXml=rc?Buffer.from(txt.replace('<version>'+baseVersion+'</version>','<version>'+version+'</version>'),'latin1'):xml;
- const scripts=[...txt.matchAll(/<script\b[^>]*\bfile="(scripts\/[A-Za-z0-9_]+\.lua)"[^>]*\/>/g)].map(m=>m[1]);
- if(!scripts.includes('scripts/mesa_pirata_movimento.lua')||!scripts.includes('scripts/mesa_pirata_ponte.lua')||new Set(scripts).size!==scripts.length)throw Error('Extensão unificada incompleta.');
- const ext=zip([['extension.xml',sourceXml],...scripts.map(n=>[n,fs.readFileSync(path.join(extRoot,n))])]);
+ const ext=extensionBytes(extRoot,sourceXml);
  const guideBytes=guide(version,hash(ext)),extFile='mesa-pirata-ponte-'+artifact+'.ext',zipFile='mesa-pirata-ponte-'+artifact+'.zip',guideFile='guia-ponte-'+artifact+'.txt',manifest='manifesto-ponte-'+artifact+'.json';
  const all=[...BRIDGE_FILES.map(n=>[n,fs.readFileSync(path.join(root,n))]),['naval/fg/bridge-channel.json',Buffer.from(JSON.stringify({channel})+'\n')],['Mesa-Pirata-Ponte-'+version+'.ext',ext],['LEIA-ME.txt',guideBytes],['firebase-public/naval/firebase-config.js',cfg],...VENDOR.map(n=>{
   const f='firebase-'+n+'-compat.js';return ['firebase-public/naval/vendor/'+f,fs.readFileSync(path.join(web,'vendor',f))];
@@ -80,5 +84,13 @@ function stagePackage({root=path.resolve(__dirname,'../..'),out=path.join(root,'
  return m;
 }
 module.exports={stagePackage};
-if(require.main===module){const m=stagePackage({channel:process.argv.includes('--core-rc')?'core-rc':'compat'});if(m)console.log(JSON.stringify(m,null,2));else console.log('Sem configuração web pública: downloads não gerados.');}
+if(require.main===module && process.argv[2]==='--ext'){
+ require('./gerar-catalogo.cjs').generate(true);
+ const dest=process.argv[3];
+ if(!dest||!dest.endsWith('.ext'))throw Error('Informe o caminho do arquivo .ext de teste.');
+ const extRoot=path.join(__dirname,'extension');
+ const bytes=extensionBytes(extRoot,fs.readFileSync(path.join(extRoot,'extension.xml')));
+ fs.writeFileSync(dest,bytes);
+ console.log(hash(bytes)+'  '+dest);
+}else if(require.main===module){const m=stagePackage({channel:process.argv.includes('--core-rc')?'core-rc':'compat'});if(m)console.log(JSON.stringify(m,null,2));else console.log('Sem configuração web pública: downloads não gerados.');}
 

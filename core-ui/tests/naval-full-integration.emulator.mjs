@@ -21,7 +21,7 @@ async function until(fn,label){for(let i=0;i<140;i++){const v=await fn();if(v)re
 async function admin(path,value){const res=await fetch('http://'+host+'/'+path+'.json?ns='+ns,{method:value===undefined?'GET':'PUT',headers:{Authorization:'Bearer owner'},body:value===undefined?undefined:JSON.stringify(value)});assert.equal(res.status,200,path);return res.json()}
 const patch=s=>s.replace('127.0.0.1:9099','127.0.0.1:19499').replace("'127.0.0.1',9000","'127.0.0.1',19400").replace("'127.0.0.1',9199","'127.0.0.1',19419");
 const config={apiKey:'demo-key',authDomain:project+'.firebaseapp.com',projectId:project,databaseURL:'https://'+ns+'.firebaseio.com',storageBucket:project+'.appspot.com'};
-test('App/Core real + Auth/RTDB Emulator + painel do host real + Lua: embarque, aprovação e posto NPC',{skip:process.env.MESA_CORE_NAVAL_FULL_DEMO!=='1',timeout:120000},async t=>{
+test('App/Core real + Auth/RTDB Emulator + painel do host real + Lua: ficha naval do host e projeção privada somente leitura',{skip:process.env.MESA_CORE_NAVAL_FULL_DEMO!=='1',timeout:120000},async t=>{
  assert.equal(process.env.FIREBASE_AUTH_EMULATOR_HOST,auth);assert.equal(process.env.FIREBASE_DATABASE_EMULATOR_HOST,host);
  assert.equal(JSON.parse(process.env.FIREBASE_CONFIG).projectId,project);
  // Dados de preparação sintéticos; jamais semear recibo, pulso, estado de ação ou ficha.
@@ -38,9 +38,9 @@ test('App/Core real + Auth/RTDB Emulator + painel do host real + Lua: embarque, 
   if(p==='/api/mesa-pirata/acesso'){res.setHeader('Content-Type','application/json');if(req.method==='GET'){res.end(JSON.stringify({perfis:[{id:uid,name:'Jogador integrado'},{id:'mestre',name:'Mestre integrado'}]}));return}let body='';for await(const c of req)body+=c;const data=JSON.parse(body);if(data.acao==='login'&&(data.perfil===uid||(data.perfil==='mestre'&&data.senha==='1234'))){res.end(JSON.stringify({token:fixture.customToken(data.perfil==='mestre'?gm:uid)}));return}res.statusCode=400;res.end('{}');return}
   next()})}}]});
  await vite.listen();const browser=await chromium.launch(process.env.CHROME_BIN?{executablePath:process.env.CHROME_BIN}:{}),panel=await browser.newPage(),player=await browser.newPage({viewport:{width:390,height:844}});
- const master=await browser.newPage({viewport:{width:1280,height:900}});const errors=[];let going=true,loop;
+ const errors=[];let going=true,loop;
  t.after(async()=>{going=false;if(loop)await loop.catch(()=>{});await browser.close();await vite.close();bridge.server.closeAllConnections();bridge.server.close()});
- for(const page of [panel,player,master]) {
+ for(const page of [panel,player]) {
   page.on('pageerror',e=>errors.push([page===panel?'painel':'jogador',e.stack||e.message]));
   await page.route('**/*',async route=>{const url=new URL(route.request().url());if(!['localhost','127.0.0.1'].includes(url.hostname))return route.abort();
    if(url.pathname==='/sync.js'){return route.fulfill({contentType:'text/javascript',body:patch(await readFile(resolve(root,'../naval/sync.js'),'utf8'))})}
@@ -49,9 +49,13 @@ test('App/Core real + Auth/RTDB Emulator + painel do host real + Lua: embarque, 
  }
  const w=FG.world(port,[]);
  w.run('DB.setPublic=function(n,b) n.public=b end; DB.isPublic=function(n) return n.public==true end; DB.createNode("vehicle.id-00002"); DB.setValue("vehicle.id-00002","name","string","Brig Teste"); DB.createNode("npc.id-00001")');
- const lua=await readFile(resolve(root,'../naval/fg/extension/scripts/mesa_pirata_navios_core.lua'),'latin1');
- w.run('MesaPirataNaviosCore=setmetatable({},{__index=_G}); local _ENV=MesaPirataNaviosCore\n'+lua);
- w.run('assert(MesaPirataNaviosCore.configure({b={recordPath="vehicle.id-00002",roles={helm={kind="npc",id="npc.id-00001"}},npcs={["npc.id-00001"]=true}}},{}).ok)');
+ for(const [name,file] of [['MesaPirataNaviosCore','navios_core'],['MesaPirataCatalogo','catalogo'],['MesaPirataEstaleiro','estaleiro'],['MesaPirataNavio','navio']]){
+  const lua=await readFile(resolve(root,'../naval/fg/extension/scripts/mesa_pirata_'+file+'.lua'),'ascii');
+  w.run(name+'=setmetatable({},{__index=_G}); local _ENV='+name+'\n'+lua);
+ }
+ w.run(`ship=DB.findNode("vehicle.id-00002")
+ for k,v in pairs({group="Navios",label4="Ferimentos",field4="1",label2="CP atual",field2="3",label8="Moral",field8="A definir"}) do DB.setValue(ship,k,"string",v) end
+ enemy=DB.createNode("vehicle.id-00003");DB.setValue(enemy,"group","string","Navios");DB.setValue(enemy,"name","string","Inimigo privado")`);
  w.command('on');loop=(async()=>{while(going)await w.turn()})().catch(e=>{errors.push(e.message)});
  try{
   await panel.goto('http://localhost:'+port+'/');await panel.waitForFunction(()=>!!window.PonteFG?.session());await panel.evaluate(token=>PonteFG.session().auth.signInWithCustomToken(token).then(()=>1),fixture.customToken(gm));
@@ -74,28 +78,25 @@ test('App/Core real + Auth/RTDB Emulator + painel do host real + Lua: embarque, 
   const second=await admin(ap+'/sheetReceipt');assert.notEqual(second.id,first.id);assert.equal(second.characterId,first.characterId);assert.deepEqual(w.ids(),[id]);assert.equal(w.get(id,'name'),'Capitã integrada');
   assert.equal((await q()).data.confirmedSubmission.id,second.id);
   const np='forjaNaval/coreNaval/'+room;
-  const nav=await until(()=>admin(np+'/players/'+uid),'projeção naval do painel');
-  assert.equal(nav.revision,0);assert.doesNotMatch(JSON.stringify(nav),/vehicle\.id-|npc\.id-|charsheet\./);
+  // O cadastro inicial pertence ao mestre do FG e usa a ficha que acabou de ser importada.
+  w.run(`assert(MesaPirataNaviosCore.configure({
+   b={recordPath="vehicle.id-00002",roles={helm={kind="npc",id="npc.id-00001"}},npcs={["npc.id-00001"]=true}},
+   enemy={recordPath="vehicle.id-00003",roles={},npcs={}}
+  },{["charsheet.${id}"]="b"}).ok)
+  local p=MesaPirataNavio.preview(ship,{key="type",value="brig"});assert(MesaPirataNavio.confirm(ship,p))`);
+  const readNav=()=>admin(np+'/players/'+uid);
+  const nav=await until(async()=>{const v=await readNav();return v?.shipId==='b'&&v},'navio do jogador');
+  assert.equal(nav.hostOnly,true);assert.equal(Object.values(nav.ships).length,1);
+  assert.doesNotMatch(JSON.stringify(nav),/Inimigo privado|enemy|vehicle\.id-|npc\.id-|charsheet\./);
   await player.getByRole('button',{name:'Meu navio',exact:true}).click();
-  await player.getByLabel('Navio de destino').selectOption('b');
-  await player.getByRole('button',{name:'Solicitar embarque'}).click();
-  const reqNav=await until(async()=>{const p=await admin(np+'/players/'+uid);return p?.revision===1&&Object.values(p.requests||{})[0]},'pedido projetado');
-  assert.equal((await admin(np+'/receipts/'+uid)).id,reqNav.id);
-  await master.goto(vite.resolvedUrls.local[0]+'proof');
-  await master.getByRole('button',{name:/Mestre integrado/}).click();await master.getByLabel(/PIN obrigatório/).fill('1234');await master.getByRole('button',{name:'Entrar',exact:true}).click();
-  await master.getByRole('button',{name:'Embarques',exact:true}).click();
-  await master.getByRole('button',{name:'Aprovar pedido'}).click();await master.getByRole('button',{name:'Confirmar',exact:true}).click();
-  await until(async()=>{const p=await admin(np+'/players/'+uid);return p?.revision===2&&p.shipId==='b'},'embarque aprovado');
   await player.getByRole('heading',{name:'Brig Teste'}).waitFor();
-  await player.locator('summary').filter({hasText:/^Funções$/}).click();
-  await player.getByRole('button',{name:'Assumir helm'}).click();await player.getByRole('button',{name:'Confirmar',exact:true}).click();
-  const end=await until(async()=>{const p=await admin(np+'/players/'+uid);return p?.revision===3&&p},'posto confirmado');
-  assert.equal(Object.values(end.ships)[0].roles[0].occupant.id,uid);
-  assert.equal((await admin(np+'/receipts/'+uid)).revision,3);
-  assert.doesNotMatch(JSON.stringify(end),/vehicle\.id-|npc\.id-|charsheet\./);
-  assert.equal(w.ids().length,1);
-  w.run('assert(MesaPirataNaviosCore.snapshot().ships.b.npcs["npc.id-00001"]); assert(MesaPirataNaviosCore.snapshot().ships.b.roles.helm.id=="charsheet.'+id+'")');
-  const rejected=await player.evaluate(async init=>api.command('selectRole',{shipId:'b',roleId:'helm',sessionId:init.sessionId,revision:1}),nav);assert.equal(rejected.ok,false);
+  assert.equal(await player.getByText('Não definida',{exact:true}).count(),1);
+  w.run('local p=MesaPirataNavio.preview(ship,{key="wounds",direction=1});assert(MesaPirataNavio.confirm(ship,p))');
+  await until(async()=>Object.values((await readNav())?.ships||{})[0]?.state?.wounds===2,'ferimento editado pelo mestre');
+  await player.getByText('2 / 3',{exact:true}).waitFor();
+  const rejected=await player.evaluate(init=>api.command('selectRole',{shipId:'b',roleId:'helm',sessionId:init.sessionId,revision:init.revision}),nav);
+  assert.equal(rejected.ok,false);
+  w.run('assert(MesaPirataNaviosCore.snapshot().ships.b.roles.helm.id=="npc.id-00001")');
   assert.deepEqual(errors,[]);
  }catch(e){e.message+='; '+JSON.stringify({errors,player:await player.locator('body').innerText().catch(()=>''),aviso:await panel.locator('#aviso').textContent().catch(()=>''),estado:await panel.locator('#estado').textContent().catch(()=>''),fg:await admin(sp+'/fg'),ids:w.ids()});throw e;}
 });

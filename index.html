@@ -6245,8 +6245,8 @@ function create({catalog:c,provisorios:ps,model:m}){
   function provisional(k,sub){if(!own(mo,k)||(sub!==undefined&&!own(mo[k]||{},sub)))marks.add(k)}
   const baseValue=s.baseValue>=0?s.baseValue:(provisional('N1'),values('N1',ctx));
   const emMax=s.emOverride>=0?s.emOverride:t.em??(provisional('N2',t.id),values('N2',ctx)[t.id]);
-  const n3=values('N3',ctx);if(d.crew>0&&d.crew<t.idealMin)provisional('N3','fracao');
-  const cpLimit=!d.crew||!s.morale?0:d.crew>=t.idealMin?d.cpMax:Math.floor(d.cpMax*n3.fracao);
+  const n3=values('N3',ctx);if(d.crew>0&&d.crew<t.idealMin){provisional('N3','zeroAte');if(d.crew>n3.zeroAte)provisional('N3','fracao')}
+  const cpLimit=!d.crew||!s.morale?0:d.crew>=t.idealMin?d.cpMax:d.crew<=n3.zeroAte?0:Math.floor(d.cpMax*n3.fracao);
   let n4=values('N4',ctx),maxBase=t.maxCrew;if(own(n4,t.id)){provisional('N4',t.id);maxBase=n4[t.id]}
   const maxCrew=Math.floor(maxBase*(u['alojamentos-ampliados']?1.2:1));
   const order=values('N6',ctx),bonus=u['porao-ampliado']||0,i=order.indexOf(t.cargo);if(bonus)provisional('N6');

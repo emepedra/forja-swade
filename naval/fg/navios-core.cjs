@@ -87,15 +87,25 @@ function naviosCore({enabled,live,matches,binding,sheets,emit,now=Date.now}){
  return {reset,beat,submit,commands,ack,requestSnapshot,part};
 }
 function parseSnapshot(raw){
- const ships=new Map(),memberships=[],requests=[];let revision=null;
+ const ships=new Map(),memberships=[],requests=[];let revision=null,hostOnly=false;
  const pc=x=>/^charsheet\.id-\d+$/.test(x),npc=x=>/^npc\.id-\d+$/.test(x);
  const occupied=new Set(),requestIds=new Set();
  for(const row of raw.split('\n')){
   const a=row.split('|'),[type,k,v,w,x]=a;
-  if(type==='V'&&a.length===2&&revision===null&&/^\d{1,10}$/.test(k)&&rev(Number(k)))revision=Number(k);
+  if(type==='V'&&(a.length===2||a.length===3&&v==='host')&&revision===null&&/^\d{1,10}$/.test(k)&&rev(Number(k))){revision=Number(k);hostOnly=v==='host'}
   else if(type==='S'&&a.length===3&&key(k)&&!ships.has(k)&&/^([a-f0-9]{2}){0,320}$/.test(v)){
    const b=Buffer.from(v,'hex');let name=b.toString('utf8');if(name.includes('\ufffd'))name=b.toString('latin1');
    ships.set(k,{id:k,name,roles:[]});
+  }else if(type==='D'&&hostOnly&&a.length===9&&ships.has(k)&&!ships.get(k).state){
+   if(!['-','escuna','brig','navio-pirata','fragata','galeao','nau'].includes(v))return null;
+   const state=v==='-'?{}:{type:v};
+   const fields=['cp','wounds','morale','commonCrew','woundsMax','cpLimit'];
+   for(const [i,field] of fields.entries()){
+    const raw=a[i+3];if(raw==='-')continue;
+    if(!/^\d{1,10}$/.test(raw)||Number(raw)>(field==='morale'?3:1000000000))return null;
+    state[field]=Number(raw);
+   }
+   ships.get(k).state=state;
   }else if(type==='R'&&a.length===5&&ships.has(k)&&key(v)&&!ships.get(k).roles.some(r=>r.id===v)&&
     (w==='-'&&x==='-'||w==='player'&&pc(x)||w==='npc'&&npc(x))){
    if(x!=='-'&&occupied.has(x))return null;if(x!=='-')occupied.add(x);
@@ -107,6 +117,6 @@ function parseSnapshot(raw){
  }
  if(revision===null)return null;
  for(const s of ships.values())for(const r of s.roles)if(r.occupant?.kind==='player'&&!memberships.some(m=>m.id===r.occupant.id&&m.shipId===s.id))return null;
- return {revision,ships:[...ships.values()],memberships,requests};
+ return {revision,...(hostOnly?{hostOnly:true}:{}),ships:[...ships.values()],memberships,requests};
 }
 module.exports={naviosCore};

@@ -40,14 +40,14 @@ test('disputa CAS e substituição de NPC preserva cadastro e FG; idempotência 
  assert(apply(q,{kind="selectRole",shipId="b",roleId="spare"},3,"claim").code=="duplicate_id")
  assert(snapshot().revision==3)`);
 });
-test('host obrigatório; configuração não sobrepõe; inexistência de veículo impede confirmação',()=>{
+test('host obrigatório; configuração não sobrepõe; navio apagado é recusado sem derrubar os outros',()=>{
  const w=setup();w.run(`
  assert(not configure(ships,{}).ok)
  Session.IsHost=false
  assert(not snapshot());assert(not apply(p,{kind="requestShip",shipId="b"},0,"req").ok)
  Session.IsHost=true;DB.deleteNode(DB.findNode("vehicle.id-00002"))
  assert(not apply(p,{kind="requestShip",shipId="b"},0,"req").ok)
- assert(not snapshot())`);
+ assert(snapshot() and not snapshot().ships.b and snapshot().ships.a)`);
 });
 test('não autoriza segunda tomada de posto livre, nem clona estado; nenhuma ação mecânica',()=>{
  const w=setup();w.run(`
