@@ -68,6 +68,32 @@
                 },
                 "$other": {
                   ".validate": false
+                },
+                "state": {
+                  "type": {
+                    ".validate": "newData.isString() && newData.val().matches(/^(escuna|brig|navio-pirata|fragata|galeao|nau)$/)"
+                  },
+                  "cp": {
+                    ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 1000000000"
+                  },
+                  "wounds": {
+                    ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 1000000000"
+                  },
+                  "morale": {
+                    ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 3"
+                  },
+                  "commonCrew": {
+                    ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 1000000000"
+                  },
+                  "woundsMax": {
+                    ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 1000000000"
+                  },
+                  "cpLimit": {
+                    ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 1000000000"
+                  },
+                  "$other": {
+                    ".validate": false
+                  }
                 }
               }
             },
@@ -110,6 +136,9 @@
             },
             "$other": {
               ".validate": false
+            },
+            "hostOnly": {
+              ".validate": "newData.val() === true"
             }
           },
           "players": {
@@ -131,7 +160,7 @@
               },
               "ships": {
                 "$i": {
-                  ".validate": "$i.matches(/^[0-9]{1,3}$/) && (newData.hasChildren([\"id\", \"name\"]))",
+                  ".validate": "$i.matches(/^[0-9]{1,3}$/) && (newData.hasChildren([\"id\", \"name\"])) && (newData.parent().parent().child('hostOnly').val() !== true || newData.child('id').val() === newData.parent().parent().child('shipId').val())",
                   "id": {
                     ".validate": "newData.isString() && newData.val().matches(/^[a-zA-Z0-9_-]{1,96}$/)"
                   },
@@ -169,6 +198,32 @@
                   },
                   "$other": {
                     ".validate": false
+                  },
+                  "state": {
+                    "type": {
+                      ".validate": "newData.isString() && newData.val().matches(/^(escuna|brig|navio-pirata|fragata|galeao|nau)$/)"
+                    },
+                    "cp": {
+                      ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 1000000000"
+                    },
+                    "wounds": {
+                      ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 1000000000"
+                    },
+                    "morale": {
+                      ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 3"
+                    },
+                    "commonCrew": {
+                      ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 1000000000"
+                    },
+                    "woundsMax": {
+                      ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 1000000000"
+                    },
+                    "cpLimit": {
+                      ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 1000000000"
+                    },
+                    "$other": {
+                      ".validate": false
+                    }
                   }
                 }
               },
@@ -197,6 +252,9 @@
               },
               "$other": {
                 ".validate": false
+              },
+              "hostOnly": {
+                ".validate": "newData.val() === true"
               }
             }
           },

@@ -6,17 +6,17 @@ function project(snapshot,bindings,at){
  const bySheet=new Map(bindings.map(b=>['charsheet.'+b.sheet,b]));
  const memberMap=new Map(rows(snapshot.memberships).map(m=>[m.id,m.shipId]));
  let ordinal=0;
- const ships=rows(snapshot.ships).map(s=>({id:s.id,name:String(s.name||s.id).slice(0,80),roles:rows(s.roles).map(r=>{
+ const ships=rows(snapshot.ships).map(s=>({id:s.id,name:String(s.name||s.id).slice(0,80),...(s.state?{state:Object.fromEntries(['type','wounds','woundsMax','cp','cpLimit','morale','commonCrew'].filter(k=>s.state[k]!==undefined).map(k=>[k,s.state[k]]))}:{}),roles:rows(s.roles).map(r=>{
   const item={id:r.id,name:String(r.id).slice(0,96)};
   if(r.occupant){const b=bySheet.get(r.occupant.id);item.occupant=r.occupant.kind==='npc'?{kind:'npc',id:'npc-'+(++ordinal),name:'Oficial NPC'}:{kind:'player',id:b?.uid||'unlinked-'+(++ordinal),name:b?.name||'Tripulante'};
   }return item
  })}));
  const requests=rows(snapshot.requests).flatMap(q=>{const b=bySheet.get(q.member);return b?[{id:q.id,shipId:q.shipId,...(q.fromShipId?{fromShipId:q.fromShipId}:{}),status:'pending',profileId:b.uid}]:[]});
- const meta={sessionId:snapshot.sessionId,revision:snapshot.revision,at,configured:true};
+ const meta={sessionId:snapshot.sessionId,revision:snapshot.revision,at,configured:true,...(snapshot.hostOnly?{hostOnly:true}:{})};
  const master={...meta,ships,requests,memberships:bindings.flatMap(b=>memberMap.has('charsheet.'+b.sheet)?[{profileId:b.uid,shipId:memberMap.get('charsheet.'+b.sheet)}]:[])};
  const players=Object.fromEntries(bindings.map(b=>{
   const id=memberMap.get('charsheet.'+b.sheet);
-  return [b.uid,{...meta,...(id?{shipId:id}:{}),ships:ships.map(s=>s.id===id?s:{id:s.id,name:s.name}),requests:requests.filter(r=>r.profileId===b.uid).map(({profileId,...r})=>r)}];
+  return [b.uid,{...meta,...(id?{shipId:id}:{}),ships:ships.filter(s=>s.id===id),requests:requests.filter(r=>r.profileId===b.uid&&r.shipId===id).map(r=>({id:r.id,shipId:id,status:r.status}))}];
  }));
  return {master,players};
 }
@@ -71,7 +71,7 @@ function mount({db,room,es,post,coreSession,links,sheets,players,live,warn,stamp
     const f=inFlight,r=f.result;if(r.ok&&view.revision<r.revision)return;
     const dest=f.uid?'receipts/'+f.uid:'masterReceipt';await base.child(dest).set({...r,revision:rev(r.revision)?r.revision:view.revision,at:stamp});if(inFlight===f){done.add(f.q.id);inFlight=null}
    }
-   if(inFlight||reading)return;
+   if(view.hostOnly||inFlight||reading)return;
    for(const [uid,q] of [[null,masterAsk],...Object.entries(askMap)]){
     if(!q||done.has(q.id))continue;
     const context={sessionId:coreSession(),revision:view.revision,now:clock(),bindings:bs};

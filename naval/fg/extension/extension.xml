@@ -21,5 +21,58 @@
 		<script name="MesaPirataMovimento" file="scripts/mesa_pirata_movimento.lua" />
 		<script name="MesaPirataNaviosCore" file="scripts/mesa_pirata_navios_core.lua" />
 		<script name="MesaPirataPonte" file="scripts/mesa_pirata_ponte.lua" />
+		<script name="MesaPirataCatalogo" file="scripts/mesa_pirata_catalogo.lua" />
+		<script name="MesaPirataEstaleiro" file="scripts/mesa_pirata_estaleiro.lua" />
+		<script name="MesaPirataNavio" file="scripts/mesa_pirata_navio.lua" />
+        <string name="mp_navio_sonda">&#231;</string>
+        <windowclass name="mp_navio">
+            <frame>storybox</frame>
+            <placement><size><width>628</width><height>626</height></size></placement>
+            <tooltip><text>Navio</text></tooltip>
+            <script file="scripts/mesa_pirata_janela_navio.lua" />
+            <sheetdata>
+                <stringcontrol name="title"><bounds>23,18,420,24</bounds><font>sheettext</font><readonly /></stringcontrol>
+                <buttoncontrol name="quit"><bounds>529,18,75,25</bounds><backcolor>#FFE4DBC9</backcolor><font>sheettext</font><text>Fechar</text><script>function onButtonPress() window.close() end</script></buttoncontrol>
+                <stringcontrol name="modelname"><bounds>23,47,315,23</bounds><font>sheettext</font><readonly /></stringcontrol>
+                <stringcontrol name="woundstext"><bounds>23,78,340,25</bounds><font>sheettext</font><readonly /></stringcontrol>
+                <buttoncontrol name="woundsdown"><bounds>508,78,44,25</bounds><backcolor>#FFE4DBC9</backcolor><font>sheettext</font><text>-</text><script>function onButtonPress() window.adjust("wounds",-1) end</script></buttoncontrol>
+                <buttoncontrol name="woundsup"><bounds>557,78,44,25</bounds><backcolor>#FFE4DBC9</backcolor><font>sheettext</font><text>+</text><script>function onButtonPress() window.adjust("wounds",1) end</script></buttoncontrol>
+                <stringcontrol name="cptext"><bounds>23,109,340,25</bounds><font>sheettext</font><readonly /></stringcontrol>
+                <buttoncontrol name="cpdown"><bounds>508,109,44,25</bounds><backcolor>#FFE4DBC9</backcolor><font>sheettext</font><text>-</text><script>function onButtonPress() window.adjust("cp",-1) end</script></buttoncontrol>
+                <buttoncontrol name="cpup"><bounds>557,109,44,25</bounds><backcolor>#FFE4DBC9</backcolor><font>sheettext</font><text>+</text><script>function onButtonPress() window.adjust("cp",1) end</script></buttoncontrol>
+                <stringcontrol name="moraletext"><bounds>23,140,340,25</bounds><font>sheettext</font><readonly /></stringcontrol>
+                <buttoncontrol name="moraledown"><bounds>508,140,44,25</bounds><backcolor>#FFE4DBC9</backcolor><font>sheettext</font><text>-</text><script>function onButtonPress() window.adjust("morale",-1) end</script></buttoncontrol>
+                <buttoncontrol name="moraleup"><bounds>557,140,44,25</bounds><backcolor>#FFE4DBC9</backcolor><font>sheettext</font><text>+</text><script>function onButtonPress() window.adjust("morale",1) end</script></buttoncontrol>
+                <stringcontrol name="crewtext"><bounds>23,171,340,25</bounds><font>sheettext</font><readonly /></stringcontrol>
+                <buttoncontrol name="commonCrewdown"><bounds>508,171,44,25</bounds><backcolor>#FFE4DBC9</backcolor><font>sheettext</font><text>-</text><script>function onButtonPress() window.adjust("commonCrew",-1) end</script></buttoncontrol>
+                <buttoncontrol name="commonCrewup"><bounds>557,171,44,25</bounds><backcolor>#FFE4DBC9</backcolor><font>sheettext</font><text>+</text><script>function onButtonPress() window.adjust("commonCrew",1) end</script></buttoncontrol>
+                <stringcontrol name="entrymoral"><bounds>375,140,121,24</bounds><font>sheettext</font><backcolor>#FFFFF2DE</backcolor><empty><text>Inicial (0 a 3)</text></empty></stringcontrol>
+                <stringcontrol name="emtext"><bounds>23,210,400,24</bounds><font>sheettext</font><readonly /></stringcontrol>
+                <buttoncontrol name="upgrades"><bounds>23,242,140,25</bounds><backcolor>#FFE4DBC9</backcolor><font>sheettext</font><text>Melhorias</text><script>function onButtonPress() window.section("upgrades") end</script></buttoncontrol>
+                <buttoncontrol name="cannons"><bounds>170,242,140,25</bounds><backcolor>#FFE4DBC9</backcolor><font>sheettext</font><text>Canh&#245;es</text><script>function onButtonPress() window.section("cannons") end</script></buttoncontrol>
+                <buttoncontrol name="specialists"><bounds>317,242,140,25</bounds><backcolor>#FFE4DBC9</backcolor><font>sheettext</font><text>Especialistas</text><script>function onButtonPress() window.section("specialists") end</script></buttoncontrol>
+                <buttoncontrol name="repairs"><bounds>464,242,140,25</bounds><backcolor>#FFE4DBC9</backcolor><font>sheettext</font><text>Reparos</text><script>function onButtonPress() window.section("repairs") end</script></buttoncontrol>
+                <buttoncontrol name="stations"><bounds>23,272,140,25</bounds><backcolor>#FFE4DBC9</backcolor><font>sheettext</font><text>Postos</text><script>function onButtonPress() window.section("stations") end</script></buttoncontrol>
+                <buttoncontrol name="ships"><bounds>170,272,140,25</bounds><backcolor>#FFE4DBC9</backcolor><font>sheettext</font><text>Modelo</text><script>function onButtonPress() window.section("ships") end</script></buttoncontrol>
+                <buttoncontrol name="settings"><bounds>317,272,140,25</bounds><backcolor>#FFE4DBC9</backcolor><font>sheettext</font><text>Provis&#243;rios</text><script>function onButtonPress() window.section("settings") end</script></buttoncontrol>
+                <buttoncontrol name="events"><bounds>464,272,140,25</bounds><backcolor>#FFE4DBC9</backcolor><font>sheettext</font><text>Di&#225;rio</text><script>function onButtonPress() window.section("events") end</script></buttoncontrol>
+                <stringcontrol name="selection"><bounds>23,311,360,24</bounds><font>sheettext</font><readonly /></stringcontrol>
+                <buttoncontrol name="prev"><bounds>425,308,83,25</bounds><backcolor>#FFE4DBC9</backcolor><font>sheettext</font><text>Anterior</text><script>function onButtonPress() window.step(-1) end</script></buttoncontrol>
+                <buttoncontrol name="nextitem"><bounds>515,308,87,25</bounds><backcolor>#FFE4DBC9</backcolor><font>sheettext</font><text>Seguinte</text><script>function onButtonPress() window.step(1) end</script></buttoncontrol>
+                <stringcontrol name="detail"><bounds>23,344,578,100</bounds><font>sheettext</font><readonly /><multilinespacing>20</multilinespacing></stringcontrol>
+                <stringcontrol name="entry"><bounds>23,445,345,26</bounds><font>sheettext</font><backcolor>#FFFFF2DE</backcolor><empty><text>Nome ou valor para este navio</text></empty></stringcontrol>
+                <buttoncontrol name="additem"><bounds>375,446,112,25</bounds><backcolor>#FFE4DBC9</backcolor><font>sheettext</font><text>Aplicar</text><script>function onButtonPress() window.item(1) end</script></buttoncontrol>
+                <buttoncontrol name="chooseperson"><bounds>428,408,175,25</bounds><backcolor>#FFE4DBC9</backcolor><font>sheettext</font><text>Trocar ocupante</text><script>function onButtonPress() window.chooseOccupant() end</script></buttoncontrol>
+                <buttoncontrol name="renamebtn"><bounds>492,446,111,25</bounds><backcolor>#FFE4DBC9</backcolor><font>sheettext</font><text>Renomear</text><script>function onButtonPress() window.rename() end</script></buttoncontrol>
+                <buttoncontrol name="removeitem"><bounds>492,446,111,25</bounds><backcolor>#FFE4DBC9</backcolor><font>sheettext</font><text>Remover</text><script>function onButtonPress() window.item(-1) end</script></buttoncontrol>
+                <buttoncontrol name="crewlist"><bounds>375,171,121,25</bounds><backcolor>#FFE4DBC9</backcolor><font>sheettext</font><text>Tripula&#231;&#227;o</text><script>function onButtonPress() window.section("crew") end</script></buttoncontrol>
+                <buttoncontrol name="embark"><bounds>375,446,112,25</bounds><backcolor>#FFE4DBC9</backcolor><font>sheettext</font><text>Embarcar</text><script>function onButtonPress() window.board(true) end</script></buttoncontrol>
+                <buttoncontrol name="disembark"><bounds>492,446,111,25</bounds><backcolor>#FFE4DBC9</backcolor><font>sheettext</font><text>Desembarcar</text><script>function onButtonPress() window.board(false) end</script></buttoncontrol>
+                <stringcontrol name="status"><bounds>23,488,578,62</bounds><font>sheettext</font><readonly /><multilinespacing>20</multilinespacing></stringcontrol>
+                <buttoncontrol name="undobtn"><bounds>23,568,149,25</bounds><backcolor>#FFE4DBC9</backcolor><font>sheettext</font><text>Desfazer &#250;ltimo</text><script>function onButtonPress() window.undo() end</script></buttoncontrol>
+                <buttoncontrol name="cancel"><bounds>374,568,109,25</bounds><backcolor>#FFE4DBC9</backcolor><font>sheettext</font><text>Cancelar</text><script>function onButtonPress() window.discard() end</script></buttoncontrol>
+                <buttoncontrol name="accept"><bounds>491,568,112,25</bounds><backcolor>#FFE4DBC9</backcolor><font>sheettext</font><text>Confirmar</text><script>function onButtonPress() window.submit() end</script></buttoncontrol>
+            </sheetdata>
+        </windowclass>
 	</base>
 </root>

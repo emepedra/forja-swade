@@ -216,3 +216,14 @@ test('queda após envio: a nova sessão aceita nova intenção sem reenviar a in
  assert.equal(next.ok,true);assert.equal(f.writes.length,2);
  assert.notEqual(f.writes[0][1].id,f.writes[1][1].id);
 });
+test('ficha FG somente leitura, sem fallback de navio para jogador desconectado',async()=>{
+ const f=fixture(),sid='a'.repeat(32),path='forjaNaval/coreNaval/'+room+'/players/'+uid;
+ f.put(path,{hostOnly:true,configured:true,at:Date.now(),sessionId:sid,revision:3,shipId:'um',ships:[{id:'um',name:'Teste',state:{cp:2,wounds:1,woundsMax:4,commonCrew:8,notes:'texto privado'},roles:[{id:'leme'}]}]});
+ const result=(await f.api.query('ship')).data;
+ assert.equal(result.cp,2);assert.equal(result.hull,3);assert.equal(result.notes,undefined);assert.equal(result.hostOnly,true);
+ assert.equal(result.capabilities.selectRole,false);
+ assert.equal((await f.api.command('selectRole',{shipId:'um',roleId:'leme',sessionId:sid,revision:3})).ok,false);
+ assert.equal(f.writes.length,0);
+ f.put(r+'/bridge',null);f.put(r+'/ship',{name:'Navio de outra tripulação'});
+ assert.equal((await f.api.query('ship')).data,null);
+});

@@ -140,3 +140,43 @@ Referência pública sem dados de participantes: [plano Core](superpowers/plans/
 **D-CORE-12 (31/12, solução técnica da equipe, candidata):** o recibo de uma ação pode levar o resultado que o FG calculou (total com falha, sucesso, ampliação ou desconhecido; ou dano), ligado ao pedido, à sessão e ao próprio ator. Só entra rolagem que o FG marca explicitamente como pública; sem essa marca, a ficha diz "Resultado no Fantasy Grounds". O site não calcula resultado e não recebe Aparar nem Resistência de NPC. Exige publicar juntos site, regras do Firebase e extensão. Os campos do ruleset real ainda não foram confirmados. Fonte: `core-ui/CONTRATOS.md`; prova T-CORE-15.
 
 **D-CORE-13 (31/12, solução técnica da equipe, candidata):** no Core, cada vínculo de ficha recebe uma identificação própria, que acompanha a foto e volta em `/ordens`. Resposta velha do mesmo vínculo é reconhecida sem executar nem cancelar nada; resposta de vínculo trocado é recusada, mesmo com hash igual. Substitui a memória de apenas duas fotos anteriores. Prova T-CORE-15.
+
+### D-NAVIO-FG-01 · 31/12/2026 · Decidida por Pedra
+
+A primeira prioridade é o navio no FG, testável em campanha real em 02/01/2027. O mestre edita na janela do FG, com jogo e estaleiro. O primeiro app consulta o navio do jogador. As próximas prioridades são recursos de personagem fora do FG, navio no app, criação/ficha simples, recursos em via dupla, level up, ações e movimento no app, nesta ordem. Fonte: bilhete de Pedra encaminhado pelo Claude Code em 31/12. Escopo desta entrega: a primeira prioridade e sua projeção de leitura.
+
+### D-NAVIO-FG-02 · 31/12/2026 · Candidato técnico de Codex
+
+Janela própria ligada ao veículo local. Nome e três contadores usam os campos nativos; pares de texto são identificados por rótulo único. Moral indefinida e texto inválido sobrevivem à migração. A capacidade nativa tem precedência sobre a base de catálogo. O mestre identifica tipos desconhecidos. A bateria reconhecida e os EM são atualizados no veículo. O estaleiro gera prévia com custo em dinheiro e depende da confirmação do mestre. Fonte e precedências por campo no [relatório](superpowers/relatorios/navio-fg.md).
+
+### D-NAVIO-FG-03 · 31/12/2026 · Candidato técnico de Codex
+
+Checkpoint e 64 eventos por veículo, IDs crescentes, pré-condições para recuperar gravação interrompida e inversão registrada para desfazer. Postos são lidos e gravados em MesaPirataNaviosCore. O painel publica apenas o navio do vínculo na projeção individual e omite a ficha legada quando falta projeção do jogador. O protocolo do candidato anuncia edição exclusiva do host. Fonte: decisão de Pedra acima, [contrato naval](p5a-contrato-navio.md) e [implementação](../naval/fg/extension/scripts/mesa_pirata_navio.lua).
+
+### D-NAVIO-FG-04 · 31/12/2026 · Candidato técnico de Claude Code, na revisão
+
+O diário é gravado em uma linha só, com espaços e separadores codificados, para não depender de como o FG grava quebras de linha em disco. Os textos da janela passam por uma sonda de acento definida no XML: se o FG entregar acentos em um byte, o texto é convertido antes de aparecer. As duas proteções existem porque o comportamento real do FG ainda não foi observado.
+
+### D-NAVIO-FG-05 · 31/12/2026 · Candidato técnico de Claude Code, na revisão
+
+- Em conflito entre o diário e o veículo, vale o que está no veículo e a mudança aparece no diário. Antes, o navio ficava travado.
+- O uso de EM é o maior entre `mods_current` e o que foi instalado pela janela, porque o ruleset pode recalcular o campo.
+- O modelo só pode ser trocado sem melhorias instaladas.
+- O mestre embarca e desembarca pela janela, e o primeiro embarque cadastra o navio. Os pedidos de embarque pelo app ficam recusados enquanto só o mestre edita (D-ESCOPO-01).
+- Navio, personagem ou NPC apagado no FG sai do cadastro sem invalidar os demais. O teste anterior exigia que o cadastro inteiro parasse; o pedido para um navio apagado continua recusado.
+
+### D-ESCOPO-01 · 31/12/2026 · Decidida por Pedra
+
+- **Prazo:** funcional até 03/01/2027 e com a arte aplicada até 05/01/2027. Itens 1 a 6 da ordem de D-NAVIO-FG-01 até 03/01; ações no app só se sobrar tempo; movimento no app depois de 05/01.
+- **Onde se edita:** no primeiro teste, só o mestre, no FG. Futuramente, qualquer mestre ou jogador, em qualquer lugar. Os dados já nascem com evento identificado para permitir isso.
+- **Navio:** janela com estado em jogo e estaleiro. Combate naval automático fica fora.
+
+Fonte: conversa de Pedra com o Claude Code em 31/12.
+
+### D-ARTE-01 · 31/12/2026 · Decidida por Pedra
+
+- A página inteira deve parecer uma coisa só, com ilustração, arte estilizada e efeitos, e não vários remendos de PNG.
+- Em 05/01 entra só a versão **Histórico**, em ficha e navio, com movimento natural (sombra das velas, mar na escotilha). A versão **Fantasia**, com os efeitos mágicos, fica guardada e não aparece aos jogadores.
+- As imagens feitas até aqui, pelo Gemini, são boas; o problema foi a direção de arte. O Gemini continua pintando, e Pedra aprova cada imagem antes de ela virar código.
+
+Fonte: conversa de Pedra com o Claude Code em 31/12. Os critérios de [aceite visual](criterios-aceite-visual.md) continuam valendo.

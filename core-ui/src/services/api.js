@@ -81,7 +81,7 @@ export function createApi(options={}){
   const [players,ship,scene,b,grants,directory,naval,unlocks]=await Promise.all([t.read(c.r+'/players'),t.read(c.r+'/ship'),t.read(c.r+'/scene'),bridge(t,c),t.read('forjaNaval/access'),t.read('forjaNaval/profileAuth/directory'),readNaval(t,c,bridge),t.read(c.r+'/unlocks')]);
   const ids=Object.keys(grants||{}).filter(id=>validProfile(id)&&grants[id]?.role==='player'),profiles=Object.entries(directory||{}).filter(([id,p])=>validProfile(id)&&p.active===true&&!ids.includes(id)&&!own(grants,id)).map(([id,p])=>({id,profileId:id,name:p.name,profileOperations:profileOperations(false)}));
   return {players:[...new Set([...Object.keys(players||{}),...ids])].map(id=>{const p=players?.[id];return {id,profileId:id,shipId:naval?.memberships.find(m=>m.profileId===id)?.shipId,name:p?.name||grants?.[id]?.name,portrait:p?.portrait,wounds:p?.wounds,maxWounds:p?.maxWounds,resources:infoResources(p),profileOperations:ids.includes(id)?profileOperations(true):[]}}),
-  ships:ship?[projectShip(c.room,ship,players)]:[],profiles,initiative:values(scene?.list),requests:[],commands:[],bridge:b,...(naval?navalMaster(naval):{}),globalReleases:globalReleases(unlocks),capabilities:{masterEdit:b.connected===true,masterRelease:false,masterGlobalRelease:true,manageProfile:true,decideShipRequest:!!naval}};
+  ships:ship?[projectShip(c.room,ship,players)]:[],profiles,initiative:values(scene?.list),requests:[],commands:[],bridge:b,...(naval?navalMaster(naval):{}),globalReleases:globalReleases(unlocks),capabilities:{masterEdit:b.connected===true,masterRelease:false,masterGlobalRelease:true,manageProfile:true,decideShipRequest:!!naval&&!naval.hostOnly}};
  }
  async function query(kind,p={}){
   try{
@@ -101,7 +101,7 @@ export function createApi(options={}){
    case 'characterDetail':if(!/^[\w-]{1,128}$/.test(p.id)||!p.id)throw Error('Perfil inválido.');v=await sheetData(t,c,p.id);if(!v)throw Error('Ficha não encontrada.');v={...v,editableFields:!v.readOnly&&v.confirmedSubmission&&validProfile(p.id)&&(await bridge(t,c)).connected&&await t.read(c.r+'/players/'+p.id)?masterFields(v.sheet):[]};break;
    case 'master':v=await master(t,c);break;
    case 'shipDetail': {const n=await readNaval(t,c,bridge);if(n){v=navalShip(n,c,p.id);if(!v)throw Error('Navio indisponível.');break}if(p.id!==c.room)throw Error('Navio indisponível.');/* legado */}
-   case 'ship': {const n=await readNaval(t,c,bridge);v=n?navalShip(n,c):projectShip(c.room,await t.read(c.r+'/ship'),{});break;}
+   case 'ship': {const n=await readNaval(t,c,bridge);v=n?navalShip(n,c):c.session.role==='master'?projectShip(c.room,await t.read(c.r+'/ship'),{}):null;break;}
    case 'combat':v=await combatView(t,c);break;
    case 'map':v=await mapView(t,c);break;
    default:return fail('Consulta indisponível.');
@@ -242,7 +242,7 @@ export function createApi(options={}){
       if(['master','combat','map','bridge','sheet','characterDetail'].includes(kind))paths.push(c.r+'/bridge',c.r+'/scene');
       if(kind==='portrait'){const who=c.session.role==='master'&&typeof p.id==='string'&&/^[\w-]{1,128}$/.test(p.id)?p.id:c.uid;paths.push(serverDraftPath(c),c.r+'/players/'+who,'forjaNaval/sheets/'+c.room+'/'+who+'/fields/portrait')}
       if(kind==='map'||kind==='combat')paths.push(c.a+'/state');
-      if(['ship','shipDetail','master'].includes(kind))paths.push(c.r+'/ship',c.r+'/bridge','forjaNaval/coreNaval/'+c.room+(c.session.role==='master'?'/master':'/players/'+c.uid));
+      if(['ship','shipDetail','master'].includes(kind))paths.push(...(c.session.role==='master'?[c.r+'/ship']:[]),c.r+'/bridge','forjaNaval/coreNaval/'+c.room+(c.session.role==='master'?'/master':'/players/'+c.uid));
       if(kind==='master'&&c.session.role==='master')paths.push(c.r+'/players',c.r+'/unlocks','forjaNaval/access','forjaNaval/profileAuth/directory');
      }
      if(dead||seq!==run)return;

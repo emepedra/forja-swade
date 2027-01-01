@@ -78,12 +78,31 @@ local function encode(s)
  for _,k in ipairs(keys(s.receipts)) do
   local r=s.receipts[k]; line("A",k,r.actor,r.signature,tostring(r.revision));
  end
- return table.concat(lines,"\n");
+ -- Uma linha so: a gravacao em disco do FG pode alterar quebras de linha.
+ return table.concat(lines,";");
+end
+-- Personagem, NPC ou navio apagado no FG sai do cadastro sem invalidar o resto.
+local function prune(s)
+ for k,ship in pairs(s.ships) do
+  if not path(ship.recordPath,"vehicle") then s.ships[k]=nil;
+  else
+   for n in pairs(ship.npcs) do if not path(n,"npc") then ship.npcs[n]=nil;end;end
+   for role,slot in pairs(ship.roles) do
+    if slot.id and not path(slot.id,slot.kind=="npc" and "npc" or "charsheet") then ship.roles[role]={};end
+   end
+  end
+ end
+ for m,k in pairs(s.memberships) do if not s.ships[k] or not path(m,"charsheet") then s.memberships[m]=nil;end;end
+ for k,r in pairs(s.requests) do
+  if not path(r.member,"charsheet") or not s.ships[r.ship] or r.from and not s.ships[r.from] then s.requests[k]=nil;end
+ end
+ for k,r in pairs(s.receipts) do if r.actor~="master" and not path(r.actor,"charsheet") then s.receipts[k]=nil;end;end
 end
 local function decode(raw)
  if type(raw)~="string" or raw=="" or #raw>LIMIT then return nil; end
+ raw=raw:gsub("[\r\n]+",";"); -- cadastros gravados antes de 31/12/2026
  local s={ships={},memberships={},requests={},receipts={}};
- for row in raw:gmatch("[^\n]+") do
+ for row in raw:gmatch("[^;]+") do
   local a={}; for x in row:gmatch("[^|]+") do a[#a+1]=x; end
   local t,k=a[1],a[2];
   if t=="V" and #a==2 and not s.revision then s.revision=tonumber(k);
@@ -97,7 +116,9 @@ local function decode(raw)
   elseif t=="A" and #a==5 and not s.receipts[k] then s.receipts[k]={actor=a[3],signature=a[4],revision=tonumber(a[5])};
   else return nil; end
  end
- if not valid(s) or encode(s)~=raw then return nil; end
+ if not integer(s.revision) or encode(s)~=raw then return nil; end
+ prune(s);
+ if not valid(s) then return nil; end
  return s;
 end
 local function read()
@@ -140,10 +161,99 @@ function snapshot()
  if not host() or busy then return nil; end
  local ok,s=pcall(read);return ok and s or nil;
 end
+-- Editor local da janela Navio. Reaproveita o mesmo cadastro e o validador
+-- de vinculos. Alterar o posto nunca move nem exclui um tripulante.
+local function aboard(s,record)
+ if s then
+  for shipId,ship in pairs(s.ships) do
+   if ship.recordPath==record then return ship,shipId end
+  end
+ end
+end
+function stationRoster(record)
+ local s=snapshot()
+ local ship,shipId=aboard(s,record)
+ if not ship then return nil end
+ local roster={}
+ for member,k in pairs(s.memberships) do if k==shipId then roster[#roster+1]=member end end
+ for n in pairs(ship.npcs) do roster[#roster+1]=n end
+ table.sort(roster)
+ return ship.roles,roster
+end
+local function stationEdit(s,record,key,value)
+ local ship=aboard(s,record)
+ if not ship or not id(key) then return nil end
+ local slot=ship.roles[key]
+ local old=slot and (slot.id or "-") or ""
+ if value=="" then ship.roles[key]=nil
+ elseif value=="-" then ship.roles[key]={}
+ elseif path(value,"npc") then ship.roles[key]={kind="npc",id=value}
+ elseif path(value,"charsheet") then ship.roles[key]={kind="player",id=value}
+ else return nil end
+ if not valid(s) then return nil end
+ return old
+end
+function checkStation(record,key,value)
+ return stationEdit(snapshot(),record,key,value)
+end
+function setStation(record,key,expected,value)
+ return serialized(function()
+  local s=read()
+  local old=stationEdit(s,record,key,value)
+  if old==nil or (old~=expected and old~=value) then return fail("conflict") end
+  if old==value then return {ok=true,revision=s.revision} end
+  s.revision=s.revision+1
+  return write(s)
+ end)
+end
 local function release(ship,member)
  for k,slot in pairs(ship.roles) do
   if slot.kind=="player" and slot.id==member then ship.roles[k]={}; end
  end
+end
+-- Embarque feito pelo mestre na janela Navio. O primeiro embarque cadastra o navio.
+-- Trocar de navio libera o posto antigo; o registro da pessoa no FG nunca muda.
+function shipOf(ref)
+ local s=snapshot();if not s then return nil;end
+ local k=s.memberships[ref];
+ for shipId,ship in pairs(s.ships) do if ship.npcs[ref] then k=shipId;end;end
+ return k and s.ships[k].recordPath or nil;
+end
+function enlist(record,ref,join)
+ return serialized(function()
+  if not path(record,"vehicle") or not (path(ref,"charsheet") or path(ref,"npc")) then return fail("invalid_command");end
+  local s=read();
+  if not s then
+   if DB.findNode(ROOT) then return fail("invalid_state");end
+   s={ships={},memberships={},requests={},receipts={},revision=0};
+  end
+  local target;
+  for k,ship in pairs(s.ships) do if ship.recordPath==record then target=k;end;end
+  if join and not target then
+   target="navio-"..record:match("(%d+)$");
+   if s.ships[target] then return fail("duplicate_id");end
+   s.ships[target]={recordPath=record,roles={},npcs={}};
+  end
+  if not target then return fail("unknown_ship");end
+  local player=path(ref,"charsheet");
+  local now=s.memberships[ref];
+  for k,ship in pairs(s.ships) do if ship.npcs[ref] then now=k;end;end
+  if join and now==target then return fail("already_member");end
+  if not join and now~=target then return fail("not_member");end
+  for _,ship in pairs(s.ships) do
+   ship.npcs[ref]=nil;
+   for role,slot in pairs(ship.roles) do if slot.id==ref then ship.roles[role]={};end;end
+  end
+  s.memberships[ref]=nil;
+  if join and player then s.memberships[ref]=target;
+  elseif join then s.ships[target].npcs[ref]=true;end
+  for _,r in pairs(s.requests) do
+   if r.member==ref and r.status=="pending" then r.status=join and r.ship==target and "approved" or "denied";end
+  end
+  s.revision=s.revision+1;
+  if not valid(s) then return fail("invalid_state");end
+  return write(s);
+ end);
 end
 local function signature(cmd)
  if type(cmd)~="table" then return nil; end
@@ -218,6 +328,7 @@ function receiveLine(line)
    actor={role="player",id=p};cmd={kind=kind,shipId=target};if kind=="selectRole" then cmd.roleId=arg;end
   else r=fail("binding_changed");end
  else return nil;end
+ if MesaPirataNavio then r=fail("forbidden");end
  if not r then r=apply(actor,cmd,expected,cid);end
  local s=snapshot();
  return table.concat({cid,nonce,r.ok and "ok" or r.code,r.ok and r.revision or s and s.revision or "-",r.replayed and "yes" or "no"},"~");
@@ -247,7 +358,7 @@ function onCommand(_,params)
  local a={};for token in tostring(params or ""):gmatch("%S+") do a[#a+1]=token;end
  local op,k,v=a[1],a[2],a[3];
  if op=="listar" and #a==1 then listRecords("vehicle");listRecords("charsheet");listRecords("npc");return;end
- if DB.findNode(ROOT) then localMessage("Ja configurado; alteracao por este comando bloqueada.");return;end
+ if DB.findNode(ROOT) then localMessage("Ja configurado. Para mudar a tripulacao, use /navio e o botao Tripulacao.");return;end
  local s=draftShips[k];
  if op=="limpar" and #a==1 then draftShips,draftMembers,draftReviewed={},{},false;localMessage("Rascunho descartado.");return;
  elseif op=="resumo" and #a==1 then
@@ -289,7 +400,7 @@ end
 -- O nome e lido agora do registro nativo vehicle. Campo vazio continua vazio.
 function minimalExport()
  local s=snapshot();if not s then return nil;end
- local out={"V|"..s.revision};
+ local out={"V|"..s.revision..(MesaPirataNavio and "|host" or "")};
  local function line(...) out[#out+1]=table.concat({...},"|");end
  local function nameHex(n)
   if type(n)~="string" then return "";end
@@ -299,6 +410,9 @@ function minimalExport()
   local v=s.ships[k];local node=DB.findNode(v.recordPath);
   if not node then return nil;end
   line("S",k,nameHex(DB.getValue(node,"name","")));
+  if MesaPirataNavio then
+   local state=MesaPirataNavio.publicLine(node);if state then line("D",k,state);end
+  end
   for _,r in ipairs(keys(v.roles)) do local slot=v.roles[r];line("R",k,r,slot.kind or "-",slot.id or "-");end
  end
  for _,m in ipairs(keys(s.memberships)) do line("M",m,s.memberships[m]);end
